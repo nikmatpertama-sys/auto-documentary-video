@@ -1,10 +1,10 @@
 {
   "status": "failed",
-  "current_stage": "fact_checking",
+  "current_stage": "footage_search_download_and_visual_verification",
   "error_type": "RuntimeError",
-  "error_message": "Fact check could not support 3 claim(s) after 2 repair attempt(s) and could not remove them from the narration, so the script is not safe to narrate: The ash cloud drifted over Calabarzon and Metro Manila, forcing school closures, disrupting flights. | Taal remained unsettled, with smaller eruptions in July 2021 and a short‑lived blast on 26 March 2022 that lifted the alert to level 3. | Volcanoes like Taal are formed when magma from the Earth's interior rises through a vent or fissure in the crust, releasing hot lava, volcanic ash, and gases.. Set ALLOW_UNSUPPORTED_CLAIMS=1 only to keep such wording with an explicit flag in fact_check.json.",
-  "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/main.py\", line 8797, in run_with_diagnostics\n    main()\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/main.py\", line 8638, in main\n    verification = fact_check_plan(plan, research_data)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/main.py\", line 2239, in fact_check_plan\n    _fail_fact_check(\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/main.py\", line 1851, in _fail_fact_check\n    raise RuntimeError(message)\nRuntimeError: Fact check could not support 3 claim(s) after 2 repair attempt(s) and could not remove them from the narration, so the script is not safe to narrate: The ash cloud drifted over Calabarzon and Metro Manila, forcing school closures, disrupting flights. | Taal remained unsettled, with smaller eruptions in July 2021 and a short‑lived blast on 26 March 2022 that lifted the alert to level 3. | Volcanoes like Taal are formed when magma from the Earth's interior rises through a vent or fissure in the crust, releasing hot lava, volcanic ash, and gases.. Set ALLOW_UNSUPPORTED_CLAIMS=1 only to keep such wording with an explicit flag in fact_check.json.\n",
-  "finished_at_epoch": 1795886921.1362944,
+  "error_message": "Visual verification cannot continue after automatic provider failover. All visual verification routes failed for this candidate. Groq key 1 (qwen/qwen3.8-27b): returned confidence 0.00, no evidence (The frames show a close-up of a textured, grey surface (likely concrete or stone) with no visible ants or ant trail. The) | Visual failover recovery wait budget exhausted; next provider reset is in 51982.2s.",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/main.py\", line 6840, in fetch_footage\n    ) = verify_footage_visually(\n        ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/main.py\", line 6086, in verify_footage_visually\n    raise VisionVerificationError(\nVisionVerificationError: All visual verification routes failed for this candidate. Groq key 1 (qwen/qwen3.8-27b): returned confidence 0.00, no evidence (The frames show a close-up of a textured, grey surface (likely concrete or stone) with no visible ants or ant trail. The) | Visual failover recovery wait budget exhausted; next provider reset is in 51982.2s.\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/main.py\", line 8826, in run_with_diagnostics\n    main()\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/main.py\", line 8779, in main\n    fetch_footage(plan)\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/main.py\", line 7000, in fetch_footage\n    raise RuntimeError(\nRuntimeError: Visual verification cannot continue after automatic provider failover. All visual verification routes failed for this candidate. Groq key 1 (qwen/qwen3.8-27b): returned confidence 0.00, no evidence (The frames show a close-up of a textured, grey surface (likely concrete or stone) with no visible ants or ant trail. The) | Visual failover recovery wait budget exhausted; next provider reset is in 51982.2s.\n",
+  "finished_at_epoch": 1795887217.1364014,
   "configuration": {
     "project_release": "MM6",
     "visual_verification_required": true,
@@ -26,7 +26,15 @@
       "Pexels",
       "Pixabay"
     ],
-    "footage_source_requests": {},
+    "footage_source_requests": {
+      "Coverr": 1,
+      "Internet Archive": 15,
+      "Wikimedia Commons": 8,
+      "NASA": 7,
+      "Web Search": 4,
+      "Google Search": 2,
+      "Pixabay": 10
+    },
     "footage_source_cooldowns_seconds": {}
   }
 }

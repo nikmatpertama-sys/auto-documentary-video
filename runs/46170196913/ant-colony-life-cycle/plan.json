@@ -1,0 +1,92 @@
+{
+  "title": "The Hidden Life Cycle of an Ant Colony",
+  "hook": "Ever wondered how a single ant builds an entire empire?",
+  "script": "Ever wondered how a single ant builds an entire empire? Beneath a leaf or in a garden floor lies a superorganism, an ant colony that carries out its whole life cycle together. A typical colony is organized around one or more egg‑laying queens, countless sterile female workers, and, at certain seasons, winged males and females called alates. The queen continuously deposits eggs, while workers feed the larvae, tend the pupae, and maintain the nest tunnels. As the brood matures, some females develop wings and join the males in massive nuptial flights that happen at species‑specific times of day. After the flight, the males soon die, most females also perish, but a few fertilized queens descend to the ground to start new nests alone. These founding queens excavate a small chamber, raise their first brood with their own stored energy, and once the first workers emerge, the new colony can expand. Through this tightly timed cycle of egg, larva, pupa, and adult, the colony perpetuates itself without any single ant needing to live forever. That relentless cooperation turns a handful of insects into one of the most successful groups on Earth. If you enjoyed this glimpse into ant society, follow us for the next documentary and share your thoughts in the comments.",
+  "scenes": [
+    {
+      "narration": "Ever wondered how a single ant builds an entire empire? Beneath a leaf or in a garden floor lies a superorganism, an ant colony that carries out its whole life cycle together.",
+      "visual_query": "ant trail close-up",
+      "visual_queries": [
+        "soil surface with marching ants",
+        "leaf surface with ant line"
+      ],
+      "source_label": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Ant_colony",
+      "visual_type": "footage",
+      "sentence_start": 0,
+      "sentence_end": 1
+    },
+    {
+      "narration": "A typical colony is organized around one or more egg‑laying queens, countless sterile female workers, and, at certain seasons, winged males and females called alates.",
+      "visual_query": "queen ant with workers",
+      "visual_queries": [
+        "workers surrounding queen entrance",
+        "queen among nest chambers"
+      ],
+      "source_label": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Ant_colony",
+      "sentence_start": 2,
+      "sentence_end": 2
+    },
+    {
+      "narration": "The queen continuously deposits eggs, while workers feed the larvae, tend the pupae, and maintain the nest tunnels.",
+      "visual_query": "worker ant feeding larva",
+      "visual_queries": [
+        "ant brood chamber close-up",
+        "worker tending pupae"
+      ],
+      "source_label": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Ant",
+      "sentence_start": 3,
+      "sentence_end": 3
+    },
+    {
+      "narration": "As the brood matures, some females develop wings and join the males in massive nuptial flights that happen at species‑specific times of day.",
+      "visual_query": "winged alates taking off",
+      "visual_queries": [
+        "mass of flying ants",
+        "nuptial flight skyward"
+      ],
+      "source_label": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Ant_colony",
+      "sentence_start": 4,
+      "sentence_end": 4
+    },
+    {
+      "narration": "After the flight, the males soon die, most females also perish, but a few fertilized queens descend to the ground to start new nests alone. These founding queens excavate a small chamber, raise their first brood with their own stored energy, and once the first workers emerge, the new colony can expand.",
+      "visual_query": "queen ant digging nest",
+      "visual_queries": [
+        "isolated queen in leaf litter",
+        "founding queen excavating chamber"
+      ],
+      "source_label": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Ant_colony",
+      "sentence_start": 5,
+      "sentence_end": 6
+    },
+    {
+      "narration": "Through this tightly timed cycle of egg, larva, pupa, and adult, the colony perpetuates itself without any single ant needing to live forever. That relentless cooperation turns a handful of insects into one of the most successful groups on Earth. If you enjoyed this glimpse into ant society, follow us for the next documentary and share your thoughts in the comments.",
+      "visual_query": "large ant mound sunrise",
+      "visual_queries": [
+        "panoramic view of ant hill",
+        "ant colony hill at dusk"
+      ],
+      "source_label": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Ant",
+      "sentence_start": 7,
+      "sentence_end": 9
+    }
+  ],
+  "cta": {
+    "text": "If you enjoyed this glimpse into ant society, follow us for the next documentary and share your thoughts in the comments.",
+    "source": "script"
+  },
+  "fact_check": {
+    "overall": "pass",
+    "checked": 8,
+    "supported": 8,
+    "unsupported": 0,
+    "contradicted": 0,
+    "claim_source": "semantic:Groq key 1"
+  }
+}
