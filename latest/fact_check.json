@@ -1,311 +1,194 @@
 {
+  "status": "unsupported",
+  "overall": "fail",
   "claims": [
     {
-      "claim": "Beneath the soil, ants build a society that works together.",
+      "claim": "Rainforests are forests that have a closed and continuous tree canopy, moisture-dependent vegetation, the presence of epiphytes and lianas.",
+      "kind": "",
+      "verdict": "unsupported",
+      "evidence": "Evidence was too thin to verify the claim: 'Definition of rainforests'",
+      "quote": "Rainforests are forests characterized by a closed and continuous tree canopy, moisture-dependent vegetation, the presence of epiphytes and lianas",
+      "source": {
+        "id": "S1",
+        "title": "Rainforest",
+        "url": "https://en.wikipedia.org/wiki/Rainforest"
+      },
+      "evidence_type": "unsupported"
+    },
+    {
+      "claim": "The Amazon rainforest is a significant part of the Amazon basin.",
+      "kind": "",
+      "verdict": "unsupported",
+      "evidence": "Evidence was too thin to verify the claim: 'Amazon basin description'",
+      "quote": "The Amazon basin is the part of South America drained by the Amazon River and its tributaries.",
+      "source": {
+        "id": "S6",
+        "title": "Amazon basin",
+        "url": "https://en.wikipedia.org/wiki/Amazon_basin"
+      },
+      "evidence_type": "unsupported"
+    },
+    {
+      "claim": "These forests cover a large area and are home to many plant, mammal, bird, reptile, amphibian, fish, and insect species.",
+      "kind": "",
+      "verdict": "unsupported",
+      "evidence": "Evidence was too thin to verify the claim: 'Amazon basin biodiversity'",
+      "quote": "The Amazon basin is the most biodiverse region in the world, being home to many of the Earth's plant, mammal, bird, reptile, amphibian, fish and insect species.",
+      "source": {
+        "id": "S6",
+        "title": "Amazon basin",
+        "url": "https://en.wikipedia.org/wiki/Amazon_basin"
+      },
+      "evidence_type": "unsupported"
+    },
+    {
+      "claim": "The Amazon basin is the most biodiverse region in the world.",
+      "kind": "",
+      "verdict": "unsupported",
+      "evidence": "Evidence was too thin to verify the claim: 'Amazon basin biodiversity'",
+      "quote": "The Amazon basin is the most biodiverse region in the world, being home to many of the Earth's plant, mammal, bird, reptile, amphibian, fish and insect species.",
+      "source": {
+        "id": "S6",
+        "title": "Amazon basin",
+        "url": "https://en.wikipedia.org/wiki/Amazon_basin"
+      },
+      "evidence_type": "unsupported"
+    },
+    {
+      "claim": "In 2019, satellite monitoring recorded a significant number of fire detections across Brazil, with many of those fires burning within the Amazon rainforest.",
       "kind": "",
       "verdict": "supported",
-      "evidence": "Ants form colonies that range in size from a few dozen individuals to highly organised colonies",
-      "quote": "Ants form colonies that range in size from a few dozen individuals often living in small natural cavities to highly organised colonies",
+      "evidence": "2019 Amazon rainforest wildfires",
+      "quote": "The 2019 Amazon rainforest wildfires season saw a year-to-year surge in fires occurring in the Amazon rainforest and Amazon biome within Brazil",
       "source": {
         "id": "S2",
-        "title": "Ant",
-        "url": "https://en.wikipedia.org/wiki/Ant"
+        "title": "2019 Amazon rainforest wildfires",
+        "url": "https://en.wikipedia.org/wiki/2019_Amazon_rainforest_wildfires"
       },
       "evidence_type": "source_quote"
     },
     {
-      "claim": "An ant colony is a population of ants, typically from a single species, capable of maintaining their complete lifecycle.",
+      "claim": "The smoke from these fires was visible from space and had a significant impact on the environment.",
       "kind": "",
       "verdict": "supported",
-      "evidence": "Definition of an ant colony",
-      "quote": "An ant colony is a population of ants, typically from a single species, capable of maintaining their complete lifecycle.",
-      "source": {
-        "id": "S1",
-        "title": "Ant colony",
-        "url": "https://en.wikipedia.org/wiki/Ant_colony"
-      },
-      "evidence_type": "source_quote"
-    },
-    {
-      "claim": "Ant colonies are eusocial, communal, and efficiently organized, with a social structure that has been refined over millions of years through convergent evolution.",
-      "kind": "",
-      "verdict": "supported",
-      "evidence": "Ant colonies are eusocial, communal, and efficiently organized",
-      "quote": "Ant colonies are eusocial, communal, and efficiently organized and are very much like those found in other social Hymenoptera, though the various groups of these developed sociality independently through convergent evolution.",
-      "source": {
-        "id": "S1",
-        "title": "Ant colony",
-        "url": "https://en.wikipedia.org/wiki/Ant_colony"
-      },
-      "evidence_type": "source_quote"
-    },
-    {
-      "claim": "The typical colony consists of one or more egg-laying queens, numerous sterile females, and seasonally, many winged sexual males and females.",
-      "kind": "",
-      "verdict": "supported",
-      "evidence": "Composition of a typical ant colony",
-      "quote": "The typical colony consists of one or more egg-laying queens, numerous sterile females (workers, soldiers) and, seasonally, many winged sexual males and females.",
-      "source": {
-        "id": "S1",
-        "title": "Ant colony",
-        "url": "https://en.wikipedia.org/wiki/Ant_colony"
-      },
-      "evidence_type": "source_quote"
-    },
-    {
-      "claim": "In order to establish new colonies, ants undertake flights that occur at species-characteristic times of the day.",
-      "kind": "",
-      "verdict": "supported",
-      "evidence": "Method of establishing new colonies",
-      "quote": "In order to establish new colonies, ants undertake flights that occur at species-characteristic times of the day.",
-      "source": {
-        "id": "S1",
-        "title": "Ant colony",
-        "url": "https://en.wikipedia.org/wiki/Ant_colony"
-      },
-      "evidence_type": "source_quote"
-    },
-    {
-      "claim": "Swarms of the winged sexuals depart the nest in search of other nests.",
-      "kind": "",
-      "verdict": "supported",
-      "evidence": "Behavior of winged sexuals",
-      "quote": "Swarms of the winged sexuals (known as alates) depart the nest in search of other nests.",
-      "source": {
-        "id": "S1",
-        "title": "Ant colony",
-        "url": "https://en.wikipedia.org/wiki/Ant_colony"
-      },
-      "evidence_type": "source_quote"
-    },
-    {
-      "claim": "A small percentage of the females survive to initiate new nests.",
-      "kind": "",
-      "verdict": "supported",
-      "evidence": "Survival rate of females",
-      "quote": "A small percentage of the females survive to initiate new nests.",
-      "source": {
-        "id": "S1",
-        "title": "Ant colony",
-        "url": "https://en.wikipedia.org/wiki/Ant_colony"
-      },
-      "evidence_type": "source_quote"
-    },
-    {
-      "claim": "Ants form colonies that range in size from a few dozen individuals to highly organised colonies that may occupy large territories with millions of individuals.",
-      "kind": "",
-      "verdict": "supported",
-      "evidence": "Size range of ant colonies",
-      "quote": "Ants form colonies that range in size from a few dozen individuals often living in small natural cavities to highly organised colonies that may occupy large territories with a sizeable nest (or nests) that consist of millions of individuals.",
+      "evidence": "2019 Amazon rainforest wildfires impact",
+      "quote": "smoke from the fires, visible from satellite imagery, darkened the city of São Paulo despite being thousands of kilometers from the Amazon",
       "source": {
         "id": "S2",
-        "title": "Ant",
-        "url": "https://en.wikipedia.org/wiki/Ant"
+        "title": "2019 Amazon rainforest wildfires",
+        "url": "https://en.wikipedia.org/wiki/2019_Amazon_rainforest_wildfires"
       },
       "evidence_type": "source_quote"
     },
     {
-      "claim": "Some species, like the meat ant, are known for their complex social structures and ability to thrive in a variety of environments.",
+      "claim": "The Amazon rainforest plays a crucial role in mitigating global warming, and its preservation is essential for climate stability and biodiversity.",
       "kind": "",
-      "verdict": "supported",
-      "evidence": "Characteristics of the meat ant species",
-      "quote": "The meat ant is associated with many common names due to its appearance, nest-building behaviour and abundance, of which its specific name, purpureus, refers to its coloured appearance.",
-      "source": {
-        "id": "S8",
-        "title": "Meat ant",
-        "url": "https://en.wikipedia.org/wiki/Meat_ant"
-      },
-      "evidence_type": "source_quote"
-    },
-    {
-      "claim": "With over 13,800 described species, ants can be found in almost every corner of the globe, from the freezing tundra to the hottest deserts.",
-      "kind": "",
-      "verdict": "supported",
-      "evidence": "Number of described ant species and their global distribution",
-      "quote": "More than 13,800 of an estimated total of 22,000 species have been described.",
+      "verdict": "unsupported",
+      "evidence": "Evidence was too thin to verify the claim: 'Amazon rainforest importance'",
+      "quote": "the Amazon rainforest, which is the world's largest terrestrial carbon dioxide sink and plays a significant role in mitigating global warming",
       "source": {
         "id": "S2",
-        "title": "Ant",
-        "url": "https://en.wikipedia.org/wiki/Ant"
+        "title": "2019 Amazon rainforest wildfires",
+        "url": "https://en.wikipedia.org/wiki/2019_Amazon_rainforest_wildfires"
       },
-      "evidence_type": "source_quote"
+      "evidence_type": "unsupported"
+    },
+    {
+      "claim": "Protecting this aerial world is vital for the health of our planet and for the discovery of new medicines.",
+      "kind": "",
+      "verdict": "unsupported",
+      "evidence": "Evidence was too thin to verify the claim: 'Rainforests importance'",
+      "quote": "Tropical rainforests have been called the 'jewels of the Earth' and the 'world's largest pharmacy', because over one quarter of natural medicines have been discovered there",
+      "source": {
+        "id": "S1",
+        "title": "Rainforest",
+        "url": "https://en.wikipedia.org/wiki/Rainforest"
+      },
+      "evidence_type": "unsupported"
     }
   ],
-  "checked": 10,
-  "supported": 10,
-  "unsupported": 0,
+  "checked": 8,
+  "supported": 2,
+  "unsupported": 6,
   "contradicted": 0,
-  "sourced_supports": 10,
-  "general_knowledge_supports": 0,
-  "sources": [
+  "rejected_claims": [
     {
-      "id": "S1",
-      "title": "Ant colony",
-      "url": "https://en.wikipedia.org/wiki/Ant_colony"
+      "claim": "Rainforests are forests that have a closed and continuous tree canopy, moisture-dependent vegetation, the presence of epiphytes and lianas.",
+      "verdict": "unsupported",
+      "evidence": "Evidence was too thin to verify the claim: 'Definition of rainforests'"
     },
     {
-      "id": "S2",
-      "title": "Ant",
-      "url": "https://en.wikipedia.org/wiki/Ant"
+      "claim": "The Amazon rainforest is a significant part of the Amazon basin.",
+      "verdict": "unsupported",
+      "evidence": "Evidence was too thin to verify the claim: 'Amazon basin description'"
     },
     {
-      "id": "S3",
-      "title": "Koloni semut",
-      "url": "https://id.wikipedia.org/wiki/Koloni_semut"
+      "claim": "These forests cover a large area and are home to many plant, mammal, bird, reptile, amphibian, fish, and insect species.",
+      "verdict": "unsupported",
+      "evidence": "Evidence was too thin to verify the claim: 'Amazon basin biodiversity'"
     },
     {
-      "id": "S4",
-      "title": "Semut",
-      "url": "https://id.wikipedia.org/wiki/Semut"
+      "claim": "The Amazon basin is the most biodiverse region in the world.",
+      "verdict": "unsupported",
+      "evidence": "Evidence was too thin to verify the claim: 'Amazon basin biodiversity'"
     },
     {
-      "id": "S5",
-      "title": "Ant colony",
-      "url": "https://en.wikipedia.org/wiki/Ant_colony"
+      "claim": "The Amazon rainforest plays a crucial role in mitigating global warming, and its preservation is essential for climate stability and biodiversity.",
+      "verdict": "unsupported",
+      "evidence": "Evidence was too thin to verify the claim: 'Amazon rainforest importance'"
     },
     {
-      "id": "S6",
-      "title": "Ant",
-      "url": "https://en.wikipedia.org/wiki/Ant"
-    },
-    {
-      "id": "S7",
-      "title": "Queen ant",
-      "url": "https://en.wikipedia.org/wiki/Queen_ant"
-    },
-    {
-      "id": "S8",
-      "title": "Meat ant",
-      "url": "https://en.wikipedia.org/wiki/Meat_ant"
-    },
-    {
-      "id": "S9",
-      "title": "Ant colony",
-      "url": "https://en.wikipedia.org/wiki/Ant_colony"
-    },
-    {
-      "id": "S10",
-      "title": "Italian Eritrea",
-      "url": "https://en.wikipedia.org/wiki/Italian_Eritrea"
-    },
-    {
-      "id": "S11",
-      "title": "Myrmecocystus mexicanus",
-      "url": "https://en.wikipedia.org/wiki/Myrmecocystus_mexicanus"
-    },
-    {
-      "id": "S12",
-      "title": "Colony of Niger",
-      "url": "https://en.wikipedia.org/wiki/Colony_of_Niger"
-    },
-    {
-      "id": "S13",
-      "title": "Meat ant",
-      "url": "https://en.wikipedia.org/wiki/Meat_ant"
+      "claim": "Protecting this aerial world is vital for the health of our planet and for the discovery of new medicines.",
+      "verdict": "unsupported",
+      "evidence": "Evidence was too thin to verify the claim: 'Rainforests importance'"
     }
   ],
-  "overall": "pass",
-  "checked_at": "2026-11-28T17:09:54+00:00",
-  "provider": "Cloudflare AI key pair 1",
-  "research_articles": [
-    {
-      "title": "Ant colony",
-      "url": "https://en.wikipedia.org/wiki/Ant_colony"
-    },
-    {
-      "title": "Ant",
-      "url": "https://en.wikipedia.org/wiki/Ant"
-    },
-    {
-      "title": "Koloni semut",
-      "url": "https://id.wikipedia.org/wiki/Koloni_semut"
-    },
-    {
-      "title": "Semut",
-      "url": "https://id.wikipedia.org/wiki/Semut"
-    },
-    {
-      "title": "Ant colony",
-      "url": "https://en.wikipedia.org/wiki/Ant_colony"
-    },
-    {
-      "title": "Ant",
-      "url": "https://en.wikipedia.org/wiki/Ant"
-    },
-    {
-      "title": "Queen ant",
-      "url": "https://en.wikipedia.org/wiki/Queen_ant"
-    },
-    {
-      "title": "Meat ant",
-      "url": "https://en.wikipedia.org/wiki/Meat_ant"
-    },
-    {
-      "title": "Ant colony",
-      "url": "https://en.wikipedia.org/wiki/Ant_colony"
-    },
-    {
-      "title": "Italian Eritrea",
-      "url": "https://en.wikipedia.org/wiki/Italian_Eritrea"
-    },
-    {
-      "title": "Myrmecocystus mexicanus",
-      "url": "https://en.wikipedia.org/wiki/Myrmecocystus_mexicanus"
-    },
-    {
-      "title": "Colony of Niger",
-      "url": "https://en.wikipedia.org/wiki/Colony_of_Niger"
-    },
-    {
-      "title": "Meat ant",
-      "url": "https://en.wikipedia.org/wiki/Meat_ant"
-    }
-  ],
-  "evidence_retrieval": {
-    "queries": [
-      "ant colony typical colony consist",
-      "ant colony order establish colonie",
-      "order establish colonie undertake flight occur specie",
-      "order establish colonie undertake",
-      "ant colony small percentage female",
-      "ant colony form colonie range",
-      "form colonie range size dozen individual highly",
-      "form colonie range size",
-      "form colonie",
-      "ant colony specie like meat"
-    ],
-    "characters": 4431,
-    "sources": [
-      {
-        "title": "Ant colony",
-        "url": "https://en.wikipedia.org/wiki/Ant_colony"
-      },
-      {
-        "title": "Italian Eritrea",
-        "url": "https://en.wikipedia.org/wiki/Italian_Eritrea"
-      },
-      {
-        "title": "Myrmecocystus mexicanus",
-        "url": "https://en.wikipedia.org/wiki/Myrmecocystus_mexicanus"
-      },
-      {
-        "title": "Colony of Niger",
-        "url": "https://en.wikipedia.org/wiki/Colony_of_Niger"
-      },
-      {
-        "title": "Meat ant",
-        "url": "https://en.wikipedia.org/wiki/Meat_ant"
-      }
-    ]
-  },
-  "claim_source": "semantic:Cloudflare AI key pair 1",
+  "claim_source": "semantic:Groq key 1",
   "coverage": {
-    "script_sentences": 12,
+    "script_sentences": 14,
     "claimed_sentences": 10,
-    "non_factual_sentences": 2,
+    "non_factual_sentences": 4,
     "uncovered_sentences": [],
     "coverage": 1.0
   },
   "skipped_sentences": [],
-  "status": "checked"
+  "error": null,
+  "research_articles": [
+    {
+      "title": "Rainforest",
+      "url": "https://en.wikipedia.org/wiki/Rainforest"
+    },
+    {
+      "title": "2019 Amazon rainforest wildfires",
+      "url": "https://en.wikipedia.org/wiki/2019_Amazon_rainforest_wildfires"
+    },
+    {
+      "title": "Hutan hujan",
+      "url": "https://id.wikipedia.org/wiki/Hutan_hujan"
+    },
+    {
+      "title": "Kebakaran hutan Brasil 2019",
+      "url": "https://id.wikipedia.org/wiki/Kebakaran_hutan_Brasil_2019"
+    },
+    {
+      "title": "Manaus",
+      "url": "https://en.wikipedia.org/wiki/Manaus"
+    },
+    {
+      "title": "Amazon basin",
+      "url": "https://en.wikipedia.org/wiki/Amazon_basin"
+    },
+    {
+      "title": "Amazon biome",
+      "url": "https://en.wikipedia.org/wiki/Amazon_biome"
+    },
+    {
+      "title": "Amazon River",
+      "url": "https://en.wikipedia.org/wiki/Amazon_River"
+    },
+    {
+      "title": "Amazon rainforest",
+      "url": "https://en.wikipedia.org/wiki/Amazon_rainforest"
+    }
+  ]
 }

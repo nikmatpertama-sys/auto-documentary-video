@@ -1,6 +1,6 @@
 Markdown cleanup: no generated upgrade/validation files found.
 Pipeline stage started: research
-1/8 Researching credible sources for: Ant colony life cycle
+1/8 Researching credible sources for: Amazon rainforest canopy aerial
 Research complete: 4 source article(s) stored in research.json.
 Pipeline stage started: documentary_plan_generation
 2/8 Generating documentary plan from the research material...
@@ -25,288 +25,93 @@ Quota-aware routing snapshot:
 Quota-aware selection: Groq key 1 (best currently known capacity).
 Documentary plan generated successfully by Groq key 1.
 Narration length is decided by the measured voice-over, not by a word count; the script is measured and extended after speech.
-Script ready: 205 words, 6 scenes.
+Script ready: 265 words, 9 scenes.
 Pipeline stage started: fact_checking
 3/8 Fact-checking claims against the research material...
 Quota-aware routing snapshot:
-  - Groq key 1: 54.9% measured (RPD 999/1000, TPM 4391/8000)
+  - Groq key 1: 55.6% measured (RPD 999/1000, TPM 4449/8000)
   - Gemini key 1: UNKNOWN (neutral scheduling; not yet observed)
   - DeepSeek key 1: UNKNOWN (neutral scheduling; not yet observed)
   - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
   - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
   Selected next: Groq key 1
 Quota-aware routing snapshot:
-  - Groq key 1: 18.9% measured (RPD 998/1000, TPM 1516/8000)
+  - Groq key 1: 13.5% measured (RPD 998/1000, TPM 1083/8000)
   - Gemini key 1: UNKNOWN (neutral scheduling; not yet observed)
   - DeepSeek key 1: UNKNOWN (neutral scheduling; not yet observed)
   - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
   - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
   Selected next: Gemini key 1
-Temporary AI service issue; retrying once in 5s...
+AI connection issue; retrying once in 5s...
 fact check: Gemini key 1: Gemini HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
 Quota-aware routing snapshot:
-  - Groq key 1: 18.9% measured (RPD 998/1000, TPM 1516/8000)
+  - Groq key 1: 13.5% measured (RPD 998/1000, TPM 1083/8000)
   - DeepSeek key 1: UNKNOWN (neutral scheduling; not yet observed)
   - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
   - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
   Selected next: DeepSeek key 1
-fact check: DeepSeek key 1: DeepSeek HTTP 402: {"error":{"message":"Insufficient Balance (request_id: 39a5de77-43f1-46a6-971c-a2d627d6bc9b)","type":"insufficient_balance_error","param":null,"code":"invalid_request_error"}}
+fact check: DeepSeek key 1: DeepSeek HTTP 402: {"error":{"message":"Insufficient Balance (request_id: 500a6d95-38df-4e5a-beea-3b0980a6d896)","type":"insufficient_balance_error","param":null,"code":"invalid_request_error"}}
 Quota-aware routing snapshot:
-  - Groq key 1: 18.9% measured (RPD 998/1000, TPM 1516/8000)
+  - Groq key 1: 13.5% measured (RPD 998/1000, TPM 1083/8000)
   - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
   - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
   Selected next: Cloudflare AI key pair 1
-Retrieved 4 additional source(s) for 5 rejected claim(s); re-verifying against the enriched brief.
+Retrieved 5 additional source(s) for 7 rejected claim(s); re-verifying against the enriched brief.
 Quota-aware routing snapshot:
-  - Groq key 1: 18.9% measured (RPD 998/1000, TPM 1516/8000)
-  - Gemini key 1: UNKNOWN (neutral scheduling; temporary provider error HTTP 503)
+  - Groq key 1: 13.5% measured (RPD 998/1000, TPM 1083/8000)
   - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
   - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
   Selected next: Cloudflare AI key pair 2
-Fact check: 7 supported (7 with a cited source), 2 unsupported, 0 contradicted (overall revise); sentence coverage 100%.
+Fact check: 7 supported (7 with a cited source), 3 unsupported, 0 contradicted (overall revise); sentence coverage 100%.
 Quota-aware routing snapshot:
-  - Groq key 1: 18.9% measured (RPD 998/1000, TPM 1516/8000)
+  - Groq key 1: 13.5% measured (RPD 998/1000, TPM 1083/8000)
   - Gemini key 1: UNKNOWN (neutral scheduling; temporary provider error HTTP 503)
   - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
   - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
   Selected next: Gemini key 1
-fact-check repair: Gemini key 1: Gemini HTTP 429: {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 14h51m43.832423469s.",     "status": "RESOURCE_EXHAUSTED",     "details": [       {         "@type": "type.googleapis.com/google.rpc.Hel
+Temporary AI service issue; retrying once in 5s...
+fact-check repair: Gemini key 1: Gemini HTTP 429: {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 14h35m31.23866933s.",     "status": "RESOURCE_EXHAUSTED",     "details": [       {         "@type": "type.googleapis.com/google.rpc.Help
 Quota-aware routing snapshot:
-  - Groq key 1: 18.9% measured (RPD 998/1000, TPM 1516/8000)
+  - Groq key 1: 13.5% measured (RPD 998/1000, TPM 1083/8000)
   - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
   - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
   Selected next: Cloudflare AI key pair 1
 Quota-aware routing snapshot:
-  - Groq key 1: 18.9% measured (RPD 998/1000, TPM 1516/8000)
+  - Groq key 1: 13.5% measured (RPD 998/1000, TPM 1083/8000)
   - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
   - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
   Selected next: Cloudflare AI key pair 2
 Quota-aware routing snapshot:
-  - Groq key 1: 18.9% measured (RPD 998/1000, TPM 1516/8000)
+  - Groq key 1: 13.5% measured (RPD 998/1000, TPM 1083/8000)
   - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
   - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
   Selected next: Cloudflare AI key pair 1
-Fact check after repair 1: 8 supported, 0 unsupported, 0 contradicted.
-Fact check stored in fact_check.json (overall pass, 8 claim(s) checked).
-Pipeline stage started: voiceover_and_subtitle_generation
-4/8 Generating the verified voice-over and subtitles...
-Speechify voice catalog key slot 1 unavailable; trying the next configured key: Speechify voice catalog HTTP 403: {"error":{"code":"insufficient_scope","message":"You do not have permission to perform this operation."},"request_id":"05288ec0498938de818fdcbe"}
-
-Speechify voice catalog is not readable with the configured credential (403 insufficient_scope is a token scope limit, not a bad key). Falling back to the documented shared voice id.
-Speechify VO sentence 1/10 rendered (3.83s).
-Speechify VO sentence 2/10 rendered (4.15s).
-Speechify VO sentence 3/10 rendered (7.08s).
-Speechify VO sentence 4/10 rendered (4.51s).
-Speechify VO sentence 5/10 rendered (9.45s).
-Speechify VO sentence 6/10 rendered (6.52s).
-Speechify VO sentence 7/10 rendered (4.18s).
-Speechify VO sentence 8/10 rendered (4.16s).
-Speechify VO sentence 9/10 rendered (8.33s).
-Speechify VO sentence 10/10 rendered (6.22s).
-Voice-over provider: Speechify (model simba-3.5, voice geffen_32, locale en-US).
-VO speaks 62.27s of narration, below the 70s format minimum. No silence padding is added; the script/delivery must be adjusted and the VO regenerated.
-VO audio check: 62.57s, mean -23.7 dBFS, peak -6.7 dBFS
-VO timeline ready: 62.57s (minimum 70s; no maximum duration).
-Voice-over speaks 62.27s of narration; extending the script (attempt 1/4) instead of padding with silence.
-Duration planning: 62.27s for 151 words (2.42 words/s); about 184 words are needed at this rate (no word limit is enforced).
+Fact check after repair 1: 7 supported, 1 unsupported, 0 contradicted.
 Quota-aware routing snapshot:
-  - Groq key 1: 18.9% measured (RPD 998/1000, TPM 1516/8000)
+  - Groq key 1: 13.5% measured (RPD 998/1000, TPM 1083/8000)
   - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
   - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
   Selected next: Cloudflare AI key pair 2
-Duration recovery: script expanded to 216 words by Cloudflare AI key pair 2 (length is not judged by a word rule; the next voice-over is measured).
 Quota-aware routing snapshot:
-  - Groq key 1: 18.9% measured (RPD 998/1000, TPM 1516/8000)
+  - Groq key 1: 13.5% measured (RPD 998/1000, TPM 1083/8000)
   - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
   - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
   Selected next: Cloudflare AI key pair 1
 Quota-aware routing snapshot:
-  - Groq key 1: 18.9% measured (RPD 998/1000, TPM 1516/8000)
+  - Groq key 1: 13.5% measured (RPD 998/1000, TPM 1083/8000)
   - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
   - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
   Selected next: Cloudflare AI key pair 2
-Retrieved 5 additional source(s) for 5 rejected claim(s); re-verifying against the enriched brief.
-Quota-aware routing snapshot:
-  - Groq key 1: 18.9% measured (RPD 998/1000, TPM 1516/8000)
-  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
-  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
-  Selected next: Cloudflare AI key pair 1
-Fact check: 10 supported (10 with a cited source), 0 unsupported, 0 contradicted (overall pass); sentence coverage 100%.
-Speechify voice catalog key slot 1 unavailable; trying the next configured key: Speechify voice catalog HTTP 403: {"error":{"code":"insufficient_scope","message":"You do not have permission to perform this operation."},"request_id":"55a17b4f84b8295fb7b1a6e0"}
-
-Speechify voice catalog is not readable with the configured credential (403 insufficient_scope is a token scope limit, not a bad key). Falling back to the documented shared voice id.
-Speechify VO sentence 1/12 rendered (3.83s).
-Speechify VO sentence 2/12 rendered (4.15s).
-Speechify VO sentence 3/12 rendered (7.25s).
-Speechify VO sentence 4/12 rendered (9.05s).
-Speechify VO sentence 5/12 rendered (8.72s).
-Speechify VO sentence 6/12 rendered (6.52s).
-Speechify VO sentence 7/12 rendered (4.36s).
-Speechify VO sentence 8/12 rendered (4.16s).
-Speechify VO sentence 9/12 rendered (10.33s).
-Speechify VO sentence 10/12 rendered (7.24s).
-Speechify VO sentence 11/12 rendered (9.59s).
-Speechify VO sentence 12/12 rendered (6.22s).
-Voice-over provider: Speechify (model simba-3.5, voice geffen_32, locale en-US).
-VO audio check: 86.18s, mean -23.7 dBFS, peak -6.2 dBFS
-VO timeline ready: 86.18s (minimum 70s; no maximum duration).
-CTA verified in the audio: final spoken sentence ends at 85.88s (follow + comment).
-Voice-over verified: 85.88s of narration (minimum 70s), ending with the spoken CTA: If you enjoyed this glimpse into ant life, follow us for the next documentary and share your thoughts in the comments.
-Pipeline stage started: footage_search_download_and_visual_verification
-5/8 Searching, downloading and visually verifying footage...
-Footage request budget for 6 scene(s): Coverr=30, Internet Archive=240, Wikimedia Commons=200, NASA=240, Web Search=88, Google Search=58. Cached searches do not consume it.
-Footage discovery priority: Coverr native-vertical API -> Internet Archive -> Wikimedia Commons -> NASA -> Google Search direct reusable-video files. Coverr vertical/free/non-AI search is enabled via COVERR_API_KEY. Pexels/Pixabay remain disabled unless explicitly enabled.
-Visual verification enabled with automatic failover: Groq (1 key(s), qwen/qwen3.8-27b) -> OpenRouter (1 key(s), nvidia/nemotron-3.5-super-vl:free) -> OpenRouter backup model (inclusionai/ling-3.2-flash:free) -> Gemini (1 key(s), gemini-3.8-flash) -> Cloudflare Workers AI (2 key pair(s), @cf/meta/llama-3.2-11b-vision-instruct). Minimum confidence=0.72.
-Scene 1: applying metadata anchors independently to each of 6 search variants.
-  Coverr: 0 candidate(s); source result cached.
-  Internet Archive: 1 candidate(s); source result cached.
-  Wikimedia Commons: relaxed query 'ant tunnel' produced 4 candidate(s).
-  Wikimedia Commons: 4 candidate(s); source result cached.
-  NASA: 0 candidate(s); source result cached.
-  DuckDuckGo web discovery: 0 result page(s).
-  Google web discovery: 0 result page(s).
-  Web Search: 0 candidate(s); source result cached.
-  DuckDuckGo web discovery: 0 result page(s).
-Web Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
-  Google web discovery unavailable: 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Dant%2Btunnel%2Bentrance%2Bclose%2Bvideo%2B%2528%2522cre
-  Google Search: 0 candidate(s); source result cached.
-  Pixabay: 25 candidate(s); source result cached.
-  Internet Archive: 1 candidate(s); source result cached.
-  Wikimedia Commons: relaxed query 'ant tunnel' produced 4 candidate(s).
-  Wikimedia Commons: 4 candidate(s); source result cached.
-  NASA: 0 candidate(s); source result cached.
-  Web Search: skipped during persisted cooldown (87s remaining); no stale cache available.
-Google Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
-Google Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
-  Google Search search unavailable for 'ant tunnel entrance': 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Dant%2Btunnel%2Bentrance%2Bfiletype%253Amp4%2B%2528%2522public%2Bdomain%2522%2BOR%2B%2522Creative%2BCommons%2522%2BOR%2BCC0%2BOR%2B%2522CC%2BBY%2522%2529%26num%3D30%26filter%3D0&q=EgQUeKUzGIqWrNgGIjALFlfrFFSrfKkJnn9SABOeShvbZ6eWlTJBXNrC1BqwsA9_tZMoUKbMaD73ZZjHRiYyAnJSWgFDYOqDvtz75pDfFQ
-  Pixabay: 25 candidate(s); source result cached.
-  Internet Archive: 1 candidate(s); source result cached.
-  Wikimedia Commons: 14 candidate(s); source result cached.
-  NASA: 0 candidate(s); source result cached.
-  Web Search: skipped during persisted cooldown (84s remaining); no stale cache available.
-  Google Search: skipped during persisted cooldown (87s remaining); no stale cache available.
-  Pixabay: 25 candidate(s); source result cached.
-  Internet Archive: 30 item(s) matched 'insect tunnel entrance' but none had a reusable licence and a usable video file (16 rejected for licence).
-  Internet Archive: 30 item(s) matched 'insect tunnel' but none had a reusable licence and a usable video file (16 rejected for licence).
-  Internet Archive: 30 item(s) matched 'insect' but none had a reusable licence and a usable video file (16 rejected for licence).
-  Internet Archive: 0 candidate(s); source result cached.
-  Wikimedia Commons: relaxed query 'insect tunnel' produced 1 candidate(s).
-  Wikimedia Commons: 1 candidate(s); source result cached.
-  NASA: 0 candidate(s); source result cached.
-  Web Search: skipped during persisted cooldown (78s remaining); no stale cache available.
-  Google Search: skipped during persisted cooldown (81s remaining); no stale cache available.
-  Pixabay: 25 candidate(s); source result cached.
-  Internet Archive: 30 item(s) matched 'ant hill surface view' but none had a reusable licence and a usable video file (16 rejected for licence).
-  Internet Archive: 30 item(s) matched 'ant hill surface' but none had a reusable licence and a usable video file (16 rejected for licence).
-  Internet Archive: 30 item(s) matched 'ant hill' but none had a reusable licence and a usable video file (16 rejected for licence).
-  Internet Archive: 0 candidate(s); source result cached.
-  Wikimedia Commons: relaxed query 'ant hill surface' produced 15 candidate(s).
-  Wikimedia Commons: 15 candidate(s); source result cached.
-  NASA: 0 candidate(s); source result cached.
-  Web Search: skipped during persisted cooldown (71s remaining); no stale cache available.
-  Google Search: skipped during persisted cooldown (74s remaining); no stale cache available.
-  Pixabay: 25 candidate(s); source result cached.
-  Internet Archive: 30 item(s) matched 'ant hill surface' but none had a reusable licence and a usable video file (16 rejected for licence).
-  Internet Archive: 30 item(s) matched 'ant hill' but none had a reusable licence and a usable video file (16 rejected for licence).
-  Internet Archive: relaxed query 'ant' produced 1 candidate(s).
-  Internet Archive: 1 candidate(s); source result cached.
-  Wikimedia Commons: 15 candidate(s); source result cached.
-  NASA: 0 candidate(s); source result cached.
-  Web Search: skipped during persisted cooldown (68s remaining); no stale cache available.
-  Google Search: skipped during persisted cooldown (72s remaining); no stale cache available.
-  Pixabay: 25 candidate(s); source result cached.
-Scene 1: footage discovery summary — strict=121, relaxed=0, ranked=14, partial-metadata-for-visual-review=11, visual-check-limit=26; filtered=metadata:86, resolution:5, relevance:1, context:5
-Scene 1: portrait metadata hints=0; orientation deferred to downloaded-file ffprobe=14.
-Scene 1: 41 metadata-qualified candidate(s) across 6 search variants; checking up to 14 candidates.
-  Candidate rank 1: Pixabay ID=2800 score=0.90 match=1/1 query='ant close' metadata=ant, nighttime, active, red ant, red, bite https://pixabay.com/videos/id-2800/
-  Candidate rank 2: Pixabay ID=26593 score=0.90 match=1/1 query='ant close' metadata=ant, macro, forest, moss, close up, nature, insect, macro shot https://pixabay.com/videos/id-26593/
-  Candidate rank 3: Pixabay ID=111394 score=0.90 match=1/1 query='ant close' metadata=ant, wood ant, anthill, bustling, red wood ant https://pixabay.com/videos/id-111394/
-  Candidate rank 4: Pixabay ID=35564 score=0.90 match=1/1 query='ant close' metadata=wood ants, ants, creepy-crawlies, sonnung, insects, ant people, crawl, wood ant colony, animals, Germany, Baden-Württemberg, Süßen https://pixabay.com/videos/id
-  Candidate rank 5: Internet Archive ID=Flickr-16780887326 score=0.72 match=1/1 query='ant close' metadata=AntLapse  <br /><br />Source: <a href="https://www.flickr.com/photos/61332248@N08/16780887326" rel="ugc nofollow">https://www.flickr.com/photos/61332248@N08/167
-Scene 1: candidate download budget=900 MB (metadata relevance 0.90).
-Quota-aware routing snapshot:
-  - Groq key 1 (qwen/qwen3.8-27b): 18.9% measured (RPD 998/1000, TPM 1516/8000)
-  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
-  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
-  Selected next: Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)
-Visual verifier: quota-aware selection -> Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
-Visual verifier Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) reported no evidence (confidence 0.00); retiring this route and asking the next verifier.
-Quota-aware routing snapshot:
-  - Groq key 1 (qwen/qwen3.8-27b): 18.9% measured (RPD 998/1000, TPM 1516/8000)
-  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
-  Selected next: Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)
-Visual verifier: quota-aware selection -> Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
-Visual verifier Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) reported no evidence (confidence 0.00); retiring this route and asking the next verifier.
-Quota-aware routing snapshot:
-  - Groq key 1 (qwen/qwen3.8-27b): 18.9% measured (RPD 998/1000, TPM 1516/8000)
-  Selected next: Groq key 1 (qwen/qwen3.8-27b)
-Visual verifier: quota-aware selection -> Groq key 1 (qwen/qwen3.8-27b) (attempt 1/3)...
-Visual verifier: Groq key 1 (qwen/qwen3.8-27b) returned PASS (0.90).
-Scene 1: visual check 1/14 via Groq key 1 (qwen/qwen3.8-27b) — PASS (0.90): The frames show a close-up of red ants on a textured surface, which aligns with the 'ant close' search variant and the general context of the narration about ants. While a distinct 'tunnel entrance' is not explicitly vis
-Quota-aware routing snapshot:
-  - Groq crop tracker key 1 (qwen/qwen3.8-27b): 59.0% measured (RPD 999/1000, TPM 4723/8000)
-  Selected next: Groq crop tracker key 1 (qwen/qwen3.8-27b)
-Scene 1: candidate rejected/skipped (Pixabay): No vision provider produced a safe dynamic crop plan. Groq visual verification HTTP 400: {"error":{"message":"Too many images provided.  This model supports up to 3 images","type":"invalid_request_error"}} 
-Scene 1: candidate download budget=900 MB (metadata relevance 0.90).
-Quota-aware routing snapshot:
-  - Groq key 1 (qwen/qwen3.8-27b): 59.0% measured (RPD 999/1000, TPM 4723/8000)
-  Selected next: Groq key 1 (qwen/qwen3.8-27b)
-Visual verifier: quota-aware selection -> Groq key 1 (qwen/qwen3.8-27b) (attempt 1/3)...
-Visual verifier: Groq key 1 (qwen/qwen3.8-27b) returned REJECT (0.90).
-Scene 1: visual check 2/14 via Groq key 1 (qwen/qwen3.8-27b) — REJECT (0.90): The frames show a macro close-up of a moss-covered surface with a small ant visible, but they do not show an ant tunnel entrance. The primary visual query specifically requires a tunnel entrance, which is absent.
-Scene 1: candidate download budget=900 MB (metadata relevance 0.90).
-Quota-aware routing snapshot:
-  - Groq key 1 (qwen/qwen3.8-27b): 18.3% measured (RPD 998/1000, TPM 1467/8000)
-  Selected next: Groq key 1 (qwen/qwen3.8-27b)
-Visual verifier: quota-aware selection -> Groq key 1 (qwen/qwen3.8-27b) (attempt 1/3)...
-Visual verifier Groq key 1 (qwen/qwen3.8-27b) returned HTTP 429; temporary rate limit; retry after provider reset. It will be reconsidered after 30s. Detail: Groq visual verification HTTP 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 6808, Requested 2897. Please try again in 23.185714285s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing","type":"tokens","code":"rate_limit_exceeded"}} 
-All remaining visual routes are temporarily cooling down; waiting 173.0s for quota/service recovery (budget remaining 600.0s).
-Quota-aware routing snapshot:
-  - Groq key 1 (qwen/qwen3.8-27b): 13.7% measured (Groq rate limit reached; retry after about 173s)
-  Selected next: Groq key 1 (qwen/qwen3.8-27b)
-Visual verifier: quota-aware selection -> Groq key 1 (qwen/qwen3.8-27b) (attempt 2/3)...
-Visual verifier: Groq key 1 (qwen/qwen3.8-27b) returned PASS (0.95).
-Scene 1: visual check 3/14 via Groq key 1 (qwen/qwen3.8-27b) — PASS (0.95): The frames show a close-up, ground-level view of a dense colony of ants on soil and debris, which aligns with the 'ant tunnel entrance close-up' query and the metadata describing a bustling anthill.
-Quota-aware routing snapshot:
-  - Groq crop tracker key 1 (qwen/qwen3.8-27b): 62.6% measured (RPD 999/1000, TPM 5005/8000)
-  Selected next: Groq crop tracker key 1 (qwen/qwen3.8-27b)
-Scene 1: candidate rejected/skipped (Pixabay): No vision provider produced a safe dynamic crop plan. Groq visual verification HTTP 400: {"error":{"message":"Too many images provided.  This model supports up to 3 images","type":"invalid_request_error"}} 
-Scene 1: candidate download budget=900 MB (metadata relevance 0.90).
-Quota-aware routing snapshot:
-  - Groq key 1 (qwen/qwen3.8-27b): 62.6% measured (RPD 999/1000, TPM 5005/8000)
-  Selected next: Groq key 1 (qwen/qwen3.8-27b)
-Visual verifier: quota-aware selection -> Groq key 1 (qwen/qwen3.8-27b) (attempt 1/3)...
-Visual verifier: Groq key 1 (qwen/qwen3.8-27b) returned REJECT (0.90).
-Scene 1: visual check 4/14 via Groq key 1 (qwen/qwen3.8-27b) — REJECT (0.90): The frames show a close-up of a dense colony of wood ants on a twig, but the primary visual query specifically requests an 'ant tunnel entrance close-up.' No tunnel entrance or soil structure is visible in the footage.
-Scene 1: candidate download budget=650 MB (metadata relevance 0.72).
-Quota-aware routing snapshot:
-  - Groq key 1 (qwen/qwen3.8-27b): 25.5% measured (RPD 998/1000, TPM 2042/8000)
-  Selected next: Groq key 1 (qwen/qwen3.8-27b)
-Visual verifier: quota-aware selection -> Groq key 1 (qwen/qwen3.8-27b) (attempt 1/3)...
-Visual verifier Groq key 1 (qwen/qwen3.8-27b) returned HTTP 429; temporary rate limit; retry after provider reset. It will be reconsidered after 30s. Detail: Groq visual verification HTTP 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 5450, Requested 3044. Please try again in 12.805714285s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing","type":"tokens","code":"rate_limit_exceeded"}} 
-All remaining visual routes are temporarily cooling down; waiting 173.0s for quota/service recovery (budget remaining 600.0s).
-Quota-aware routing snapshot:
-  - Groq key 1 (qwen/qwen3.8-27b): 31.9% measured (Groq rate limit reached; retry after about 173s)
-  Selected next: Groq key 1 (qwen/qwen3.8-27b)
-Visual verifier: quota-aware selection -> Groq key 1 (qwen/qwen3.8-27b) (attempt 2/3)...
-Visual verifier Groq key 1 (qwen/qwen3.8-27b) reported no evidence (confidence 0.00); retiring this route and asking the next verifier.
-Scene 1: candidate rejected/skipped (Internet Archive): All visual verification routes failed for this candidate. Groq visual verification HTTP 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 5450, Requested 3044. Please try again in 12.805714285s. Need 
-Traceback (most recent call last):
-  File "/home/runner/work/auto-documentary-video/auto-documentary-video/main.py", line 6824, in fetch_footage
-    ) = verify_footage_visually(
-        ^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/auto-documentary-video/auto-documentary-video/main.py", line 6071, in verify_footage_visually
-    raise VisionVerificationError(
-VisionVerificationError: All visual verification routes failed for this candidate. Groq visual verification HTTP 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 5450, Requested 3044. Please try again in 12.805714285s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing","type":"tokens","code":"rate_limit_exceeded"}}  | Groq key 1 (qwen/qwen3.8-27b): returned confidence 0.00, no evidence (The frames show a close-up of a textured, grey surface (resembling concrete or stone) with a single ant visible in the b) | Visual failover recovery wait budget exhausted; next provider reset is in 52971.7s.
-
-The above exception was the direct cause of the following exception:
-
+Fact check after repair 2: 2 supported, 6 unsupported, 0 contradicted.
 Traceback (most recent call last):
   File "/home/runner/work/auto-documentary-video/auto-documentary-video/main.py", line 8797, in run_with_diagnostics
     main()
-  File "/home/runner/work/auto-documentary-video/auto-documentary-video/main.py", line 8750, in main
-    fetch_footage(plan)
-  File "/home/runner/work/auto-documentary-video/auto-documentary-video/main.py", line 6971, in fetch_footage
-    raise RuntimeError(
-RuntimeError: Visual verification cannot continue after automatic provider failover. All visual verification routes failed for this candidate. Groq visual verification HTTP 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 5450, Requested 3044. Please try again in 12.805714285s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing","type":"tokens","code":"rate_limit_exceeded"}}  | Groq key 1 (qwen/qwen3.8-27b): returned confidence 0.00, no evidence (The frames show a close-up of a textured, grey surface (resembling concrete or stone) with a single ant visible in the b) | Visual failover recovery wait budget exhausted; next provider reset is in 52971.7s.
+  File "/home/runner/work/auto-documentary-video/auto-documentary-video/main.py", line 8638, in main
+    verification = fact_check_plan(plan, research_data)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/auto-documentary-video/auto-documentary-video/main.py", line 2239, in fact_check_plan
+    _fail_fact_check(
+  File "/home/runner/work/auto-documentary-video/auto-documentary-video/main.py", line 1851, in _fail_fact_check
+    raise RuntimeError(message)
+RuntimeError: Fact check could not support 6 claim(s) after 2 repair attempt(s) and could not remove them from the narration, so the script is not safe to narrate: Rainforests are forests that have a closed and continuous tree canopy, moisture-dependent vegetation, the presence of epiphytes and lianas. | The Amazon rainforest is a significant part of the Amazon basin. | These forests cover a large area and are home to many plant, mammal, bird, reptile, amphibian, fish, and insect species. | The Amazon basin is the most biodiverse region in the world. | The Amazon rainforest plays a crucial role in mitigating global warming, and its preservation is essential for climate stability and biodiversity. | Protecting this aerial world is vital for the health of our planet and for the discovery of new medicines.. Set ALLOW_UNSUPPORTED_CLAIMS=1 only to keep such wording with an explicit flag in fact_check.json.
 Markdown cleanup: no generated upgrade/validation files found.

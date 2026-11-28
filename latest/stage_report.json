@@ -1,59 +1,33 @@
 {
   "status": "failed",
-  "current_stage": "footage_search_download_and_visual_verification",
+  "current_stage": "fact_checking",
   "stages": [
     {
       "name": "research",
       "status": "completed",
-      "started_at_epoch": 1795885619.1267078,
-      "finished_at_epoch": 1795885622.4834142,
-      "duration_seconds": 3.36
+      "started_at_epoch": 1795886288.0852194,
+      "finished_at_epoch": 1795886290.4678702,
+      "duration_seconds": 2.38
     },
     {
       "name": "documentary_plan_generation",
       "status": "completed",
-      "started_at_epoch": 1795885622.4837193,
-      "finished_at_epoch": 1795885629.8682048,
-      "duration_seconds": 7.38
+      "started_at_epoch": 1795886290.468108,
+      "finished_at_epoch": 1795886299.3026407,
+      "duration_seconds": 8.83
     },
     {
       "name": "fact_checking",
-      "status": "completed",
-      "started_at_epoch": 1795885629.908271,
-      "finished_at_epoch": 1795885721.230015,
-      "duration_seconds": 91.32
-    },
-    {
-      "name": "voiceover_and_subtitle_generation",
-      "status": "completed",
-      "started_at_epoch": 1795885721.230635,
-      "finished_at_epoch": 1795885815.3902934,
-      "duration_seconds": 94.16
-    },
-    {
-      "name": "footage_search_download_and_visual_verification",
       "status": "failed",
-      "started_at_epoch": 1795885815.3907044,
-      "finished_at_epoch": 1795886227.501765,
+      "started_at_epoch": 1795886299.3064446,
+      "finished_at_epoch": 1795886737.1050165,
       "failure_type": "RuntimeError",
-      "failure_message": "Visual verification cannot continue after automatic provider failover. All visual verification routes failed for this candidate. Groq visual verification HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 5450, Requested 3044. Please try again in 12.805714285s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}  | Groq key 1 (qwen/qwen3.8-27b): returned confidence 0.00, no evidence (The frames show a close-up of a textured, grey surface (resembling concrete or stone) with a single ant visible in the b) | Visual failover recovery wait budget exhausted; next provider reset is in 52971.7s."
+      "failure_message": "Fact check could not support 6 claim(s) after 2 repair attempt(s) and could not remove them from the narration, so the script is not safe to narrate: Rainforests are forests that have a closed and continuous tree canopy, moisture-dependent vegetation, the presence of epiphytes and lianas. | The Amazon rainforest is a significant part of the Amazon basin. | These forests cover a large area and are home to many plant, mammal, bird, reptile, amphibian, fish, and insect species. | The Amazon basin is the most biodiverse region in the world. | The Amazon rainforest plays a crucial role in mitigating global warming, and its preservation is essential for climate stability and biodiversity. | Protecting this aerial world is vital for the health of our planet and for the discovery of new medicines.. Set ALLOW_UNSUPPORTED_CLAIMS=1 only to keep such wording with an explicit flag in fact_check.json."
     }
   ],
-  "voice_narration_duration": 85.877,
-  "voice_provider": "Speechify",
-  "voice": "geffen_32",
-  "voice_model": "simba-3.5",
-  "language": "en",
-  "voiceover_manifest": "output/voiceover_manifest.json",
-  "cta": "If you enjoyed this glimpse into ant life, follow us for the next documentary and share your thoughts in the comments.",
-  "cta_verification": {
-    "text": "If you enjoyed this glimpse into ant life, follow us for the next documentary and share your thoughts in the comments.",
-    "end": 85.877,
-    "source": "script"
-  },
   "failure": {
     "error_type": "RuntimeError",
-    "error_message": "Visual verification cannot continue after automatic provider failover. All visual verification routes failed for this candidate. Groq visual verification HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 5450, Requested 3044. Please try again in 12.805714285s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}  | Groq key 1 (qwen/qwen3.8-27b): returned confidence 0.00, no evidence (The frames show a close-up of a textured, grey surface (resembling concrete or stone) with a single ant visible in the b) | Visual failover recovery wait budget exhausted; next provider reset is in 52971.7s.",
-    "finished_at_epoch": 1795886227.5042968
+    "error_message": "Fact check could not support 6 claim(s) after 2 repair attempt(s) and could not remove them from the narration, so the script is not safe to narrate: Rainforests are forests that have a closed and continuous tree canopy, moisture-dependent vegetation, the presence of epiphytes and lianas. | The Amazon rainforest is a significant part of the Amazon basin. | These forests cover a large area and are home to many plant, mammal, bird, reptile, amphibian, fish, and insect species. | The Amazon basin is the most biodiverse region in the world. | The Amazon rainforest plays a crucial role in mitigating global warming, and its preservation is essential for climate stability and biodiversity. | Protecting this aerial world is vital for the health of our planet and for the discovery of new medicines.. Set ALLOW_UNSUPPORTED_CLAIMS=1 only to keep such wording with an explicit flag in fact_check.json.",
+    "finished_at_epoch": 1795886737.106293
   }
 }
