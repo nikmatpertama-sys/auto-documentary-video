@@ -1,0 +1,578 @@
+Markdown cleanup: no generated upgrade/validation files found.
+Pipeline stage started: research
+1/8 Researching credible sources for: Ant colony life cycle
+Research complete: 4 source article(s) stored in research.json.
+Pipeline stage started: documentary_plan_generation
+2/8 Generating documentary plan from the research material...
+Quota-aware routing snapshot:
+  - Groq key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - OpenRouter key 1: 100.0% measured ($100 of $100 remaining)
+  - Gemini key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - DeepSeek key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1
+Quota-aware selection: OpenRouter key 1 (best currently known capacity).
+Closing CTA added to the final scene: Follow to catch the next documentary, and let us know your thoughts in the comments below.
+Documentary plan generated successfully by OpenRouter key 1.
+Narration length is decided by the measured voice-over, not by a word count; the script is measured and extended after speech.
+Script ready: 178 words, 7 scenes.
+Pipeline stage started: fact_checking
+3/8 Fact-checking claims against the research material...
+Quota-aware routing snapshot:
+  - Groq key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - OpenRouter key 1: 100.0% measured ($100 of $100 remaining)
+  - Gemini key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - DeepSeek key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1
+Quota-aware routing snapshot:
+  - Groq key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - OpenRouter key 1: 100.0% measured ($100 of $100 remaining)
+  - Gemini key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - DeepSeek key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1
+fact check: OpenRouter key 1: OpenRouter returned an unreadable response: Provider response did not contain a complete JSON object.; body={'id': 'gen-1795880314-8GoUXUgOuE9CS6rj2JA3', 'object': 'chat.completion', 'created': 1795880314, 'model': 'nvidia/nemotron-3.5-lightning:free', 'provider': 'Nvidia', 'system_fingerprint': None, 'service_tier': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': 'Here\'s a thinking process:\n\n1.  **Analyze User Request:**\n   - I need to verify 8 claims against provided source material and source list.\n   - I must output exactly one JSON object following a strict schema.\n   - No markdown, just JSON.\n   - I can only use source material (S1-S4) and unive
+Quota-aware routing snapshot:
+  - Groq key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Gemini key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - DeepSeek key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Groq key 1
+Retrieved 3 additional source(s) for 3 rejected claim(s); re-verifying against the enriched brief.
+Quota-aware routing snapshot:
+  - Groq key 1: 73.0% measured (RPD 999/1000, TPM 5841/8000)
+  - OpenRouter key 1: 100.0% measured ($100 of $100 remaining)
+  - Gemini key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - DeepSeek key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1
+fact check with retrieved evidence: OpenRouter key 1: OpenRouter returned an unreadable response: Provider response did not contain a complete JSON object.; body={'id': 'gen-1795880368-ZyAolNAa8XKYVyW5gcUg', 'object': 'chat.completion', 'created': 1795880368, 'model': 'nvidia/nemotron-3.5-lightning:free', 'provider': 'Nvidia', 'system_fingerprint': None, 'service_tier': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': 'Here\'s a thinking process:\n\n1.  **Analyze User Request:**\n   - I need to act as a strict documentary fact-checker.\n   - I can only use the provided SOURCE MATERIAL and SOURCE LIST, plus universally established knowledge.\n   - I must not invent sources, numbers, dates, or quotations.\n   - I 
+Quota-aware routing snapshot:
+  - Groq key 1: 73.0% measured (RPD 999/1000, TPM 5841/8000)
+  - Gemini key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - DeepSeek key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Groq key 1
+Fact check: 7 supported (7 with a cited source), 1 unsupported, 0 contradicted (overall revise); sentence coverage 100%.
+Quota-aware routing snapshot:
+  - Groq key 1: 63.6% measured (RPD 998/1000, TPM 5086/8000)
+  - OpenRouter key 1: 100.0% measured ($100 of $100 remaining)
+  - Gemini key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - DeepSeek key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1
+fact-check repair: OpenRouter key 1: OpenRouter returned an unreadable response: Provider response did not contain a complete JSON object.; body={'id': 'gen-1795880409-oY8yLbeoIu3osawu7lJe', 'object': 'chat.completion', 'created': 1795880409, 'model': 'baidu/ernie-5.5-flash-preview:free', 'provider': 'Baidu', 'system_fingerprint': None, 'service_tier': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': 'We need answer user\'s request. Need produce final only valid JSON object no markdown. Need correct script per rules. Need keep same story and same visual queries. Need exactly 7 scenes each with narration, visual_query, visual_queries, source_label, source_url. Also schema includes title, hook, sc
+Quota-aware routing snapshot:
+  - Groq key 1: 63.6% measured (RPD 998/1000, TPM 5086/8000)
+  - Gemini key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - DeepSeek key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Groq key 1
+Quota-aware routing snapshot:
+  - Groq key 1: 51.0% measured (RPD 997/1000, TPM 4077/8000)
+  - OpenRouter key 1: 100.0% measured ($100 of $100 remaining)
+  - Gemini key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - DeepSeek key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1
+claim extraction: OpenRouter key 1: OpenRouter returned an unreadable response: Provider response did not contain a complete JSON object.; body={'id': 'gen-1795880440-K7ghIpIsWLNFyHnksR7z', 'object': 'chat.completion', 'created': 1795880440, 'model': 'liquid/lfm-3-1.7b:free', 'provider': 'Liquid', 'system_fingerprint': None, 'service_tier': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': 'We need to parse the given NARRATION and split into sentences. Then classify each sentence as either in "claims" list (if it asserts a verifiable fact about the world: mechanism, behaviour, quantity, date, place, cause, identification, comparison) or in "non_factual" list (mood, imagery, rhetorical question, 
+Quota-aware routing snapshot:
+  - Groq key 1: 51.0% measured (RPD 997/1000, TPM 4077/8000)
+  - Gemini key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - DeepSeek key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Groq key 1
+Quota-aware routing snapshot:
+  - Groq key 1: 74.8% measured (RPD 996/1000, TPM 5985/8000)
+  - OpenRouter key 1: 100.0% measured ($100 of $100 remaining)
+  - Gemini key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - DeepSeek key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1
+fact-check re-verification: OpenRouter key 1: OpenRouter returned an unreadable response: Provider response did not contain a complete JSON object.; body={'id': 'gen-1795880470-USUhnhdAE6gODgvZIA08', 'object': 'chat.completion', 'created': 1795880470, 'model': 'nvidia/nemotron-3.5-super-vl:free', 'provider': 'Nvidia', 'system_fingerprint': None, 'service_tier': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': 'The user wants me to act as a strict documentary fact-checker. I need to verify 7 claims against the provided source material and return exactly one JSON object with no markdown.\n\nLet me analyze each claim against the source material:\n\nSource material available:\n- S1: Ant colony (en.wikipedia.
+Quota-aware routing snapshot:
+  - Groq key 1: 74.8% measured (RPD 996/1000, TPM 5985/8000)
+  - Gemini key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - DeepSeek key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Groq key 1
+Fact check after repair 1: 7 supported, 0 unsupported, 0 contradicted.
+Fact check stored in fact_check.json (overall pass, 7 claim(s) checked).
+Pipeline stage started: voiceover_and_subtitle_generation
+4/8 Generating the verified voice-over and subtitles...
+Speechify voice catalog key slot 1 unavailable; trying the next configured key: Speechify voice catalog HTTP 403: {"error":{"code":"insufficient_scope","message":"You do not have permission to perform this operation."},"request_id":"b8d1b25fe6fe11356c5ffe25"}
+
+Speechify voice catalog is not readable with the configured credential (403 insufficient_scope is a token scope limit, not a bad key). Falling back to the documented shared voice id.
+Speechify VO sentence 1/8 rendered (9.12s).
+Speechify VO sentence 2/8 rendered (7.96s).
+Speechify VO sentence 3/8 rendered (7.78s).
+Speechify VO sentence 4/8 rendered (8.52s).
+Speechify VO sentence 5/8 rendered (6.00s).
+Speechify VO sentence 6/8 rendered (9.94s).
+Speechify VO sentence 7/8 rendered (6.88s).
+Speechify VO sentence 8/8 rendered (4.56s).
+Voice-over provider: Speechify (model simba-3.5, voice geffen_32, locale en-US).
+VO speaks 64.00s of narration, below the 70s format minimum. No silence padding is added; the script/delivery must be adjusted and the VO regenerated.
+VO audio check: 64.30s, mean -23.5 dBFS, peak -6.2 dBFS
+VO timeline ready: 64.30s (minimum 70s; no maximum duration).
+Voice-over speaks 64.00s of narration; extending the script (attempt 1/4) instead of padding with silence.
+Duration planning: 64.00s for 159 words (2.48 words/s); about 188 words are needed at this rate (no word limit is enforced).
+Quota-aware routing snapshot:
+  - Groq key 1: 42.0% measured (RPD 995/1000, TPM 3357/8000)
+  - OpenRouter key 1: 100.0% measured ($100 of $100 remaining)
+  - Gemini key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - DeepSeek key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1
+duration extension: OpenRouter key 1: OpenRouter returned an unreadable response: Provider response did not contain a complete JSON object.; body={'id': 'gen-1795880527-Xc8Wa8N7A8bo1WhnOQba', 'object': 'chat.completion', 'created': 1795880527, 'model': 'liquid/lfm-3-1.7b:free', 'provider': 'Liquid', 'system_fingerprint': None, 'service_tier': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': 'We need to output a single JSON object matching the given "CURRENT PLAN JSON" but we must adjust it according to requirements:\n\n- The documentary voice-over measured shorter than required 70 seconds. Need to deepen narration so spoken voice-over reaches at least 70 seconds.\n- Measured speaking rate suggest
+Quota-aware routing snapshot:
+  - Groq key 1: 42.0% measured (RPD 995/1000, TPM 3357/8000)
+  - Gemini key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - DeepSeek key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Gemini key 1
+AI connection issue; retrying once in 5s...
+duration extension: Gemini key 1: Gemini HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
+Quota-aware routing snapshot:
+  - Groq key 1: 42.0% measured (RPD 995/1000, TPM 3357/8000)
+  - DeepSeek key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: DeepSeek key 1
+duration extension: DeepSeek key 1: DeepSeek HTTP 402: {"error":{"message":"Insufficient Balance (request_id: 04e56648-122e-44c6-a5dc-a8b4f5c7d0b4)","type":"insufficient_balance_error","param":null,"code":"invalid_request_error"}}
+Quota-aware routing snapshot:
+  - Groq key 1: 42.0% measured (RPD 995/1000, TPM 3357/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 1
+Duration recovery: script expanded to 199 words by Cloudflare AI key pair 1 (length is not judged by a word rule; the next voice-over is measured).
+Quota-aware routing snapshot:
+  - Groq key 1: 42.0% measured (RPD 995/1000, TPM 3357/8000)
+  - OpenRouter key 1: 100.0% measured ($100 of $100 remaining)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1
+Quota-aware routing snapshot:
+  - Groq key 1: 42.0% measured (RPD 995/1000, TPM 3357/8000)
+  - OpenRouter key 1: 100.0% measured ($100 of $100 remaining)
+  - Gemini key 1: UNKNOWN (neutral scheduling; temporary provider error HTTP 503)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1
+fact check: OpenRouter key 1: OpenRouter returned an unreadable response: Provider response did not contain a complete JSON object.; body={'id': 'gen-1795880786-2zLa4tMRMH2BhQksanHu', 'object': 'chat.completion', 'created': 1795880786, 'model': 'baidu/ernie-5.5-flash-preview:free', 'provider': 'Baidu', 'system_fingerprint': None, 'service_tier': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': 'Let me work through each claim carefully against the source material.\n\nClaim 1: "Ant colonies are eusocial societies built around one or more egg-laying queens, sterile female workers and soldiers, and seasonal winged males and females."\n\nS1 says: "Ant colonies are eusocial, communal, and effic
+Quota-aware routing snapshot:
+  - Groq key 1: 42.0% measured (RPD 995/1000, TPM 3357/8000)
+  - Gemini key 1: UNKNOWN (neutral scheduling; temporary provider error HTTP 503)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 2
+Fact check: 9 supported (9 with a cited source), 0 unsupported, 0 contradicted (overall pass); sentence coverage 100%.
+Speechify voice catalog key slot 1 unavailable; trying the next configured key: Speechify voice catalog HTTP 403: {"error":{"code":"insufficient_scope","message":"You do not have permission to perform this operation."},"request_id":"f18f827c16cbb0f049c648e5"}
+
+Speechify voice catalog is not readable with the configured credential (403 insufficient_scope is a token scope limit, not a bad key). Falling back to the documented shared voice id.
+Speechify VO sentence 1/10 rendered (9.12s).
+Speechify VO sentence 2/10 rendered (7.96s).
+Speechify VO sentence 3/10 rendered (7.78s).
+Speechify VO sentence 4/10 rendered (8.70s).
+Speechify VO sentence 5/10 rendered (5.82s).
+Speechify VO sentence 6/10 rendered (9.94s).
+Speechify VO sentence 7/10 rendered (6.88s).
+Speechify VO sentence 8/10 rendered (9.95s).
+Speechify VO sentence 9/10 rendered (7.27s).
+Speechify VO sentence 10/10 rendered (4.56s).
+Voice-over provider: Speechify (model simba-3.5, voice geffen_32, locale en-US).
+VO audio check: 82.11s, mean -23.5 dBFS, peak -6.2 dBFS
+VO timeline ready: 82.11s (minimum 70s; no maximum duration).
+CTA verified in the audio: final spoken sentence ends at 81.81s (Follow + comment).
+Voice-over verified: 81.81s of narration (minimum 70s), ending with the spoken CTA: Follow to catch the next documentary, and let us know your thoughts in the comments below.
+Pipeline stage started: footage_search_download_and_visual_verification
+5/8 Searching, downloading and visually verifying footage...
+Footage request budget for 7 scene(s): Coverr=30, Internet Archive=240, Wikimedia Commons=200, NASA=240, Web Search=96, Google Search=61. Cached searches do not consume it.
+Footage discovery priority: Coverr native-vertical API -> Internet Archive -> Wikimedia Commons -> NASA -> Google Search direct reusable-video files. Coverr vertical/free/non-AI search is enabled via COVERR_API_KEY. Pexels/Pixabay remain disabled unless explicitly enabled.
+Visual verification enabled with automatic failover: Groq (1 key(s), qwen/qwen3.8-27b) -> OpenRouter (1 key(s), nvidia/nemotron-3.5-super-vl:free) -> OpenRouter backup model (inclusionai/ling-3.2-flash:free) -> Gemini (1 key(s), gemini-3.8-flash) -> Cloudflare Workers AI (2 key pair(s), @cf/meta/llama-3.2-11b-vision-instruct). Minimum confidence=0.72.
+Scene 1: applying metadata anchors independently to each of 6 search variants.
+  Coverr: 0 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'ant queen close' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'ant queen' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'queen ant' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: 1 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  DuckDuckGo web discovery: 0 result page(s).
+  Google web discovery: 0 result page(s).
+  Web Search: 0 candidate(s); source result cached.
+  DuckDuckGo web discovery: 0 result page(s).
+Web Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+  Google web discovery unavailable: 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Dant%2Bqueen%2Bclose%2Bvideo%2B%2528%2522creative%2Bcomm
+  Google Search: 0 candidate(s); source result cached.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'queen ant close' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'queen ant' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'queen' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: 1 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Web Search: skipped during persisted cooldown (87s remaining); no stale cache available.
+Google Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+Google Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+  Google Search search unavailable for 'queen ant close': 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Dqueen%2Bant%2Bclose%2Bfiletype%253Amp4%2B%2528%2522public%2Bdomain%2522%2BOR%2B%2522Creative%2BCommons%2522%2BOR%2BCC0%2BOR%2B%2522CC%2BBY%2522%2529%26num%3D30%26filter%3D0&q=EgQUar9RGJPvq9gGIjC-B-9PzVJqmCjSo1H6N2yNiJZXVugHTEoLTbODSpfd-9QvgP8EYCJmObEzCEgwXB0yAnJSWgFDYMOYjKDNjq_rRA
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'queen close' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'queen' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: 16 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Web Search: skipped during persisted cooldown (84s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (88s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'queen ant' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'queen' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: 3 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Web Search: skipped during persisted cooldown (82s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (86s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'ant nest entrance' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'ant nest' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: relaxed query 'ant' produced 1 candidate(s).
+  Internet Archive: 1 candidate(s); source result cached.
+  Wikimedia Commons: 2 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Web Search: skipped during persisted cooldown (77s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (80s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'ant entrance' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: relaxed query 'ant' produced 1 candidate(s).
+  Internet Archive: 1 candidate(s); source result cached.
+  Wikimedia Commons: 3 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Web Search: skipped during persisted cooldown (74s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (78s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+Scene 1: strict metadata produced 7 candidates; running a second, AI-gated discovery pass with softer metadata matching.
+  Internet Archive: 0 cached candidate(s) (independent source cache, age 0m).
+  Wikimedia Commons: 1 cached candidate(s) (independent source cache, age 0m).
+  NASA: 0 cached candidate(s) (independent source cache, age 0m).
+  Web Search: 0 cached candidate(s) (independent source cache, age 0m).
+  Google Search: 0 cached candidate(s) (independent source cache, age 0m).
+  Pixabay: 25 cached candidate(s) (independent source cache, age 0m).
+  Internet Archive: 0 cached candidate(s) (independent source cache, age 0m).
+  Wikimedia Commons: 1 cached candidate(s) (independent source cache, age 0m).
+  NASA: 0 cached candidate(s) (independent source cache, age 0m).
+  Web Search: skipped during persisted cooldown (74s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (78s remaining); no stale cache available.
+  Pixabay: 25 cached candidate(s) (independent source cache, age 0m).
+  Internet Archive: 0 cached candidate(s) (independent source cache, age 0m).
+  Wikimedia Commons: 16 cached candidate(s) (independent source cache, age 0m).
+  NASA: 0 cached candidate(s) (independent source cache, age 0m).
+  Web Search: skipped during persisted cooldown (74s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (78s remaining); no stale cache available.
+  Pixabay: 25 cached candidate(s) (independent source cache, age 0m).
+  Internet Archive: 0 cached candidate(s) (independent source cache, age 0m).
+  Wikimedia Commons: 3 cached candidate(s) (independent source cache, age 0m).
+  NASA: 0 cached candidate(s) (independent source cache, age 0m).
+  Web Search: skipped during persisted cooldown (74s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (78s remaining); no stale cache available.
+  Pixabay: 25 cached candidate(s) (independent source cache, age 0m).
+  Internet Archive: 1 cached candidate(s) (independent source cache, age 0m).
+  Wikimedia Commons: 2 cached candidate(s) (independent source cache, age 0m).
+  NASA: 0 cached candidate(s) (independent source cache, age 0m).
+  Web Search: skipped during persisted cooldown (74s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (78s remaining); no stale cache available.
+  Pixabay: 25 cached candidate(s) (independent source cache, age 0m).
+  Internet Archive: 1 cached candidate(s) (independent source cache, age 0m).
+  Wikimedia Commons: 3 cached candidate(s) (independent source cache, age 0m).
+  NASA: 0 cached candidate(s) (independent source cache, age 0m).
+  Web Search: skipped during persisted cooldown (74s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (78s remaining); no stale cache available.
+  Pixabay: 25 cached candidate(s) (independent source cache, age 0m).
+Scene 1: trying 3 additional subject-preserving fallback searches.
+  Internet Archive: 30 item(s) matched 'queen ant macro nature' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'queen ant macro' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'queen ant' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'queen ant' produced 3 candidate(s).
+  Wikimedia Commons: 3 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Web Search: skipped during persisted cooldown (68s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (71s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'queen ant leaf closeup' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'queen ant leaf' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'queen ant' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'queen ant' produced 3 candidate(s).
+  Wikimedia Commons: 3 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Web Search: skipped during persisted cooldown (61s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (65s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'queen ant crawling plant' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'queen ant crawling' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'queen ant' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'queen ant' produced 3 candidate(s).
+  Wikimedia Commons: 3 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Web Search: skipped during persisted cooldown (54s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (58s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+Scene 1: footage discovery summary — strict=129, relaxed=150, ranked=8, partial-metadata-for-visual-review=26, visual-check-limit=26; filtered=metadata:161, resolution:6, relevance:29, context:10
+Scene 1: portrait metadata hints=0; orientation deferred to downloaded-file ffprobe=8.
+Scene 1: 54 metadata-qualified candidate(s) across 9 search variants; checking up to 8 candidates.
+  Candidate rank 1: Wikimedia Commons ID=183628588 score=1.00 match=3/3 query='ant nest entrance' metadata=File:Entrance to a jet ant (Lasius fuliginosus) nest.webm Entrance to a jet ant (Lasius fuliginosus) nest Ant nests Hymenoptera of the United Kingdom Lasius ful
+  Candidate rank 2: Wikimedia Commons ID=30657733 score=1.00 match=2/2 query='ant entrance' metadata=File:Red ant colony entrance.webm Entrance of a red ant colony at Bandelier National Monument, New Mexico Unidentified Formicidae
+  Candidate rank 3: Pixabay ID=375601 score=0.90 match=1/1 query='queen close' metadata=bee, bees, beekeeping, honey, hive, nature, macro, wings, entomology, colony, bug, yellow, herd, animal, fly, queen, employee, needle, poison, healthy, health, 
+  Candidate rank 4: Pixabay ID=100569 score=0.90 match=2/2 query='queen ant' metadata=ant, insects, queen ant, macro, species, habitat, garden, animals, wildlife https://pixabay.com/videos/id-100569/
+  Candidate rank 5: Pixabay ID=118431 score=0.90 match=3/3 query='ant nest entrance' metadata=ants, ant nest, insects, bugs, outside, entrance, tiny https://pixabay.com/videos/id-118431/
+Scene 1: candidate download budget=900 MB (metadata relevance 1.00).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 42.0% measured (RPD 995/1000, TPM 3357/8000)
+  - OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free): 100.0% measured ($100 of $100 remaining)
+  - OpenRouter key 1 (inclusionai/ling-3.2-flash:free): 100.0% measured ($100 of $100 remaining)
+  - Gemini key 1 (gemini-3.8-flash): UNKNOWN (neutral scheduling; temporary provider error HTTP 503)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free)
+Visual verifier: quota-aware selection -> OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) (attempt 1/3)...
+Visual verifier: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) returned REJECT (0.95).
+Scene 1: visual check 1/8 via OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) — REJECT (0.95): The frames show an ant nest entrance with worker ants, not a close-up of an ant queen as required by the primary visual query.
+Scene 1: candidate download budget=900 MB (metadata relevance 1.00).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 42.0% measured (RPD 995/1000, TPM 3357/8000)
+  - OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free): 100.0% measured ($100 of $100 remaining)
+  - OpenRouter key 1 (inclusionai/ling-3.2-flash:free): 100.0% measured ($100 of $100 remaining)
+  - Gemini key 1 (gemini-3.8-flash): UNKNOWN (neutral scheduling; temporary provider error HTTP 503)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1 (inclusionai/ling-3.2-flash:free)
+Visual verifier: quota-aware selection -> OpenRouter key 1 (inclusionai/ling-3.2-flash:free) (attempt 1/3)...
+Visual verifier OpenRouter key 1 (inclusionai/ling-3.2-flash:free) has a non-retryable configuration/auth error (HTTP 404); disabling this route. Detail: OpenRouter visual verification HTTP 404: {"error":{"message":"This model is unavailable for free. The paid version is available now - use this slug instead: inclusionai/ling-3.2-flash","code":404},"user_id":"user_3MTit2u509g6tN6XA61JvYMNVrh"}
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 42.0% measured (RPD 995/1000, TPM 3357/8000)
+  - OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free): 100.0% measured ($100 of $100 remaining)
+  - Gemini key 1 (gemini-3.8-flash): UNKNOWN (neutral scheduling; temporary provider error HTTP 503)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free)
+Visual verifier: quota-aware selection -> OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) (attempt 1/3)...
+Visual verifier: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) returned REJECT (0.00).
+Scene 1: visual check 2/8 via OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) — REJECT (0.00): The frames show an ant colony entrance with worker ants, not a close-up of an ant queen as required by the primary visual query.
+Scene 1: candidate download budget=900 MB (metadata relevance 0.90).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 42.0% measured (RPD 995/1000, TPM 3357/8000)
+  - OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free): 100.0% measured ($100 of $100 remaining)
+  - Gemini key 1 (gemini-3.8-flash): UNKNOWN (neutral scheduling; temporary provider error HTTP 503)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free)
+Visual verifier: quota-aware selection -> OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) (attempt 1/3)...
+Visual verifier: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) returned REJECT (0.00).
+Scene 1: visual check 3/8 via OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) — REJECT (0.00): The frames show a dense cluster of honey bees, not an ant queen close-up; metadata confirms bees/hive rather than ants.
+Scene 1: candidate download budget=900 MB (metadata relevance 0.90).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 42.0% measured (RPD 995/1000, TPM 3357/8000)
+  - OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free): 100.0% measured ($100 of $100 remaining)
+  - Gemini key 1 (gemini-3.8-flash): UNKNOWN (neutral scheduling; temporary provider error HTTP 503)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free)
+Visual verifier: quota-aware selection -> OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) (attempt 1/3)...
+Visual verifier: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) returned PASS (0.85).
+Scene 1: visual check 4/8 via OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) — PASS (0.85): Image 1 shows a macro close-up of a winged ant, consistent with a queen ant, surrounded by smaller ants on wood; metadata explicitly tags queen ant and macro. Image 2 is blurry but shows the same wooden surface and ant f
+Quota-aware routing snapshot:
+  - Groq crop tracker key 1 (qwen/qwen3.8-27b): 42.0% measured (RPD 995/1000, TPM 3357/8000)
+  - OpenRouter crop tracker key 1 (nvidia/nemotron-3.5-super-vl:free): 100.0% measured ($100 of $100 remaining)
+  - OpenRouter crop tracker key 1 (inclusionai/ling-3.2-flash:free): 100.0% measured ($100 of $100 remaining)
+  - Gemini crop tracker key 1 (gemini-3.8-flash): UNKNOWN (neutral scheduling; temporary provider error HTTP 503)
+  Selected next: OpenRouter crop tracker key 1 (nvidia/nemotron-3.5-super-vl:free)
+Scene 1: candidate rejected/skipped (Pixabay): Required visual content is too wide for 9:16 at sample 1; the generator will not cut off scene-critical subjects.
+Scene 1: candidate download budget=900 MB (metadata relevance 0.90).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 42.0% measured (RPD 995/1000, TPM 3357/8000)
+  - OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free): 100.0% measured ($100 of $100 remaining)
+  - Gemini key 1 (gemini-3.8-flash): UNKNOWN (neutral scheduling; temporary provider error HTTP 503)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free)
+Visual verifier: quota-aware selection -> OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) (attempt 1/3)...
+Visual verifier: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) returned REJECT (0.95).
+Scene 1: visual check 5/8 via OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) — REJECT (0.95): The frames show an ant nest entrance with worker ants, but the primary visual query requires a close-up of an ant queen; no queen is visible and the metadata only supports an ant nest, not a queen close-up.
+Scene 1: candidate download budget=900 MB (metadata relevance 0.88).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 42.0% measured (RPD 995/1000, TPM 3357/8000)
+  - OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free): 100.0% measured ($100 of $100 remaining)
+  - Gemini key 1 (gemini-3.8-flash): UNKNOWN (neutral scheduling; temporary provider error HTTP 503)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free)
+Visual verifier: quota-aware selection -> OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) (attempt 1/3)...
+Visual verifier: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) returned REJECT (0.00).
+Scene 1: visual check 6/8 via OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) — REJECT (0.00): The frames show chess pieces on a board, not an ant queen close-up; metadata confirms chess/game content, which conflicts with the requested insect subject.
+Scene 1: candidate rejected/skipped (Internet Archive): Candidate file is 191.1 MB, above its relevance-based 180 MB download budget.
+Scene 1: candidate download budget=180 MB (metadata relevance 0.26).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 42.0% measured (RPD 995/1000, TPM 3357/8000)
+  - OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free): 100.0% measured ($100 of $100 remaining)
+  - Gemini key 1 (gemini-3.8-flash): UNKNOWN (neutral scheduling; temporary provider error HTTP 503)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free)
+Visual verifier: quota-aware selection -> OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) (attempt 1/3)...
+Visual verifier: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) returned REJECT (0.90).
+Scene 1: visual check 8/8 via OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) — REJECT (0.90): The frames show two Vespula germanica wasps mating on a white surface, not an ant queen close-up; metadata confirms wasps, contradicting the requested ant subject.
+Scene 1: candidate download budget=180 MB (metadata relevance 0.35).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 42.0% measured (RPD 995/1000, TPM 3357/8000)
+  - OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free): 100.0% measured ($100 of $100 remaining)
+  - Gemini key 1 (gemini-3.8-flash): UNKNOWN (neutral scheduling; temporary provider error HTTP 503)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free)
+Visual verifier: quota-aware selection -> OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) (attempt 1/3)...
+Visual verifier: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) returned REJECT (0.90).
+Scene 1: visual check 9/8 via OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) — REJECT (0.90): The frames show multiple small worker ants on bark, but no visibly enlarged ant queen is present; metadata describes generic active red ants, not a queen close-up.
+Scene 1: candidate download budget=180 MB (metadata relevance 0.35).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 42.0% measured (RPD 995/1000, TPM 3357/8000)
+  - OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free): 100.0% measured ($100 of $100 remaining)
+  - Gemini key 1 (gemini-3.8-flash): UNKNOWN (neutral scheduling; temporary provider error HTTP 503)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free)
+Visual verifier: quota-aware selection -> OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) (attempt 1/3)...
+Visual verifier: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) returned REJECT (0.00).
+Scene 1: visual check 10/8 via OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) — REJECT (0.00): The frames show moss with only a tiny indistinct insect, not a clear ant queen close-up; metadata supports macro nature footage but not the specific requested subject.
+Scene 1: candidate download budget=180 MB (metadata relevance 0.35).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 42.0% measured (RPD 995/1000, TPM 3357/8000)
+  - OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free): 100.0% measured ($100 of $100 remaining)
+  - Gemini key 1 (gemini-3.8-flash): UNKNOWN (neutral scheduling; temporary provider error HTTP 503)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free)
+Visual verifier: quota-aware selection -> OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) (attempt 1/3)...
+Visual verifier: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) returned REJECT (0.00).
+Scene 1: visual check 11/8 via OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) — REJECT (0.00): The frames show numerous worker ants on soil/debris, but no ant queen is visible; the primary query requires a queen ant close-up.
+Scene 1: candidate download budget=180 MB (metadata relevance 0.35).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 42.0% measured (RPD 995/1000, TPM 3357/8000)
+  - OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free): 100.0% measured ($100 of $100 remaining)
+  - Gemini key 1 (gemini-3.8-flash): UNKNOWN (neutral scheduling; temporary provider error HTTP 503)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free)
+Visual verifier: quota-aware selection -> OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) (attempt 1/3)...
+Visual verifier: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) returned REJECT (0.85).
+Scene 1: visual check 12/8 via OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) — REJECT (0.85): Frames show a dense mass of worker ants on forest floor debris; no distinct ant queen is visible. Metadata confirms wood ants in Germany but does not identify a queen close-up.
+Scene 1: candidate download budget=180 MB (metadata relevance 0.35).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 42.0% measured (RPD 995/1000, TPM 3357/8000)
+  - OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free): 100.0% measured ($100 of $100 remaining)
+  - Gemini key 1 (gemini-3.8-flash): UNKNOWN (neutral scheduling; temporary provider error HTTP 503)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free)
+Visual verifier: quota-aware selection -> OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) (attempt 1/3)...
+Visual verifier: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) returned REJECT (0.85).
+Scene 1: visual check 13/8 via OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) — REJECT (0.85): Frames show worker ants on plant stems, not a close-up of an ant queen; metadata describes wood ants/grey-black slave ants without confirming a queen subject.
+Scene 1: candidate download budget=180 MB (metadata relevance 0.35).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 42.0% measured (RPD 995/1000, TPM 3357/8000)
+  - OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free): 100.0% measured ($100 of $100 remaining)
+  - Gemini key 1 (gemini-3.8-flash): UNKNOWN (neutral scheduling; temporary provider error HTTP 503)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free)
+Visual verifier: quota-aware selection -> OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) (attempt 1/3)...
+Visual verifier: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) returned REJECT (0.90).
+Scene 1: visual check 14/8 via OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) — REJECT (0.90): The frames show numerous worker ants crawling on pine needles and forest floor litter, but no ant queen is visible. The primary visual query specifically requires an ant queen close-up, which is absent.
+Scene 1: candidate download budget=180 MB (metadata relevance 0.35).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 42.0% measured (RPD 995/1000, TPM 3357/8000)
+  - OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free): 100.0% measured ($100 of $100 remaining)
+  - Gemini key 1 (gemini-3.8-flash): UNKNOWN (neutral scheduling; temporary provider error HTTP 503)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free)
+Visual verifier: quota-aware selection -> OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) (attempt 1/3)...
+Visual verifier: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) returned REJECT (0.00).
+Scene 1: visual check 15/8 via OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) — REJECT (0.00): The frames show small ants crawling on a rock near wood, but no ant queen is visible; the primary visual query requires a close-up of an ant queen.
+Scene 1: candidate download budget=180 MB (metadata relevance 0.35).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 42.0% measured (RPD 995/1000, TPM 3357/8000)
+  - OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free): 100.0% measured ($100 of $100 remaining)
+  - Gemini key 1 (gemini-3.8-flash): UNKNOWN (neutral scheduling; temporary provider error HTTP 503)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free)
+Visual verifier: quota-aware selection -> OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) (attempt 1/3)...
+Visual verifier: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) returned PASS (0.90).
+Scene 1: visual check 16/8 via OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) — PASS (0.90): The frames show a close-up of a large ant on a green flower bud, matching the ant queen close-up query; metadata tags include ant and insects, supporting the subject.
+Quota-aware routing snapshot:
+  - Groq crop tracker key 1 (qwen/qwen3.8-27b): 42.0% measured (RPD 995/1000, TPM 3357/8000)
+  - OpenRouter crop tracker key 1 (nvidia/nemotron-3.5-super-vl:free): 100.0% measured ($100 of $100 remaining)
+  - OpenRouter crop tracker key 1 (inclusionai/ling-3.2-flash:free): 100.0% measured ($100 of $100 remaining)
+  - Gemini crop tracker key 1 (gemini-3.8-flash): UNKNOWN (neutral scheduling; temporary provider error HTTP 503)
+  Selected next: OpenRouter crop tracker key 1 (inclusionai/ling-3.2-flash:free)
+Quota-aware routing snapshot:
+  - Groq crop tracker key 1 (qwen/qwen3.8-27b): 42.0% measured (RPD 995/1000, TPM 3357/8000)
+  - OpenRouter crop tracker key 1 (nvidia/nemotron-3.5-super-vl:free): 100.0% measured ($100 of $100 remaining)
+  - Gemini crop tracker key 1 (gemini-3.8-flash): UNKNOWN (neutral scheduling; temporary provider error HTTP 503)
+  Selected next: OpenRouter crop tracker key 1 (nvidia/nemotron-3.5-super-vl:free)
+Scene 1: candidate rejected/skipped (Pixabay): Required visual content is too wide for 9:16 at sample 1; the generator will not cut off scene-critical subjects.
+Scene 1: initial candidates exhausted; starting one rejection-guided search retry with 2 targeted query variant(s).
+  Coverr: 0 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'queen ant macro closeup natural leaf detailed footage' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'queen ant macro' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'queen ant' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'queen ant' produced 3 candidate(s).
+  Wikimedia Commons: 3 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  DuckDuckGo web discovery: 0 result page(s).
+  Google web discovery: 0 result page(s).
+  Web Search: 0 candidate(s); source result cached.
+  DuckDuckGo web discovery: 0 result page(s).
+Web Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+  Google web discovery unavailable: 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Dqueen%2Bant%2Bmacro%2Bcloseup%2Bon%2Bnatural%2Bleaf%2Bd
+  Google Search: 0 candidate(s); source result cached.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'wild queen ant crawling plant macro documentary video' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'wild queen ant' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'wild queen' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'wild queen ant' produced 18 candidate(s).
+  Wikimedia Commons: 18 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Web Search: skipped during persisted cooldown (85s remaining); no stale cache available.
+Google Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+Google Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+  Google Search search unavailable for 'wild queen ant crawling on plant macro documentary video': 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Dwild%2Bqueen%2Bant%2Bcrawling%2Bon%2Bplant%2Bmacro%2Bdocumentary%2Bvideo%2Bfiletype%253Amp4%2B%2528%2522public%2Bdomain%2522%2BOR%2B%2522Creative%2BCommons%2522%2BOR%2BCC0%2BOR%2B%2522CC%2BBY%2522%2529%26num%3D30%26filter%3D0&q=EgQUar9RGJnwq9gGIjCitL5EEaiJ8YHnHMZPb4yTJjS4Di5gxzTRhvlXVCJctA96ArCEKdoiyqAs0Eiq2ckyAnJSWgFDYOCh9brS-IuJDw
+  Pixabay: 25 candidate(s); source result cached.
+Scene 1: adaptive retry added no new eligible candidates.
+Traceback (most recent call last):
+  File "/home/runner/work/auto-documentary-video/auto-documentary-video/main.py", line 8429, in run_with_diagnostics
+    main()
+  File "/home/runner/work/auto-documentary-video/auto-documentary-video/main.py", line 8382, in main
+    fetch_footage(plan)
+  File "/home/runner/work/auto-documentary-video/auto-documentary-video/main.py", line 6753, in fetch_footage
+    raise RuntimeError(
+RuntimeError: Scene 1 could not obtain verified relevant footage. None of the 16 candidates checked from 8 metadata-ranked candidates passed visual verification or downloaded successfully. Details: Pixabay 100569: Required visual content is too wide for 9:16 at sample 1; the generator will not cut off scene-critical subjects. | Internet Archive miteiya-kya-kalyug-ka-ant-hone-wala-hai_202007: Candidate file is 191.1 MB, above its relevance-based 180 MB download budget. | Pixabay 146883: Required visual content is too wide for 9:16 at sample 1; the generator will not cut off scene-critical subjects. Queries tried: ['ant queen close', 'queen ant close', 'queen close', 'queen ant', 'ant nest entrance', 'ant entrance', 'queen ant macro nature', 'queen ant on leaf closeup', 'queen ant crawling plant', 'queen ant macro closeup on natural leaf detailed footage', 'wild queen ant crawling on plant macro documentary video']. No unrelated footage or diagram will be substituted.
+Markdown cleanup: no generated upgrade/validation files found.

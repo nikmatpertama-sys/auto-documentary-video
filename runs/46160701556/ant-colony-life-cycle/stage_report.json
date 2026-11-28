@@ -1,0 +1,59 @@
+{
+  "status": "failed",
+  "current_stage": "footage_search_download_and_visual_verification",
+  "stages": [
+    {
+      "name": "research",
+      "status": "completed",
+      "started_at_epoch": 1795880203.5549645,
+      "finished_at_epoch": 1795880205.9994283,
+      "duration_seconds": 2.44
+    },
+    {
+      "name": "documentary_plan_generation",
+      "status": "completed",
+      "started_at_epoch": 1795880205.9996235,
+      "finished_at_epoch": 1795880258.04628,
+      "duration_seconds": 52.05
+    },
+    {
+      "name": "fact_checking",
+      "status": "completed",
+      "started_at_epoch": 1795880258.0465128,
+      "finished_at_epoch": 1795880517.5587664,
+      "duration_seconds": 259.51
+    },
+    {
+      "name": "voiceover_and_subtitle_generation",
+      "status": "completed",
+      "started_at_epoch": 1795880517.5590582,
+      "finished_at_epoch": 1795880835.4129353,
+      "duration_seconds": 317.85
+    },
+    {
+      "name": "footage_search_download_and_visual_verification",
+      "status": "failed",
+      "started_at_epoch": 1795880835.413229,
+      "finished_at_epoch": 1795880986.039824,
+      "failure_type": "RuntimeError",
+      "failure_message": "Scene 1 could not obtain verified relevant footage. None of the 16 candidates checked from 8 metadata-ranked candidates passed visual verification or downloaded successfully. Details: Pixabay 100569: Required visual content is too wide for 9:16 at sample 1; the generator will not cut off scene-critical subjects. | Internet Archive miteiya-kya-kalyug-ka-ant-hone-wala-hai_202007: Candidate file is 191.1 MB, above its relevance-based 180 MB download budget. | Pixabay 146883: Required visual content is too wide for 9:16 at sample 1; the generator will not cut off scene-critical subjects. Queries tried: ['ant queen close', 'queen ant close', 'queen close', 'queen ant', 'ant nest entrance', 'ant entrance', 'queen ant macro nature', 'queen ant on leaf closeup', 'queen ant crawling plant', 'queen ant macro closeup on natural leaf detailed footage', 'wild queen ant crawling on plant macro documentary video']. No unrelated footage or diagram will be substituted."
+    }
+  ],
+  "voice_narration_duration": 81.814,
+  "voice_provider": "Speechify",
+  "voice": "geffen_32",
+  "voice_model": "simba-3.5",
+  "language": "en",
+  "voiceover_manifest": "output/voiceover_manifest.json",
+  "cta": "Follow to catch the next documentary, and let us know your thoughts in the comments below.",
+  "cta_verification": {
+    "text": "Follow to catch the next documentary, and let us know your thoughts in the comments below.",
+    "end": 81.814,
+    "source": "script"
+  },
+  "failure": {
+    "error_type": "RuntimeError",
+    "error_message": "Scene 1 could not obtain verified relevant footage. None of the 16 candidates checked from 8 metadata-ranked candidates passed visual verification or downloaded successfully. Details: Pixabay 100569: Required visual content is too wide for 9:16 at sample 1; the generator will not cut off scene-critical subjects. | Internet Archive miteiya-kya-kalyug-ka-ant-hone-wala-hai_202007: Candidate file is 191.1 MB, above its relevance-based 180 MB download budget. | Pixabay 146883: Required visual content is too wide for 9:16 at sample 1; the generator will not cut off scene-critical subjects. Queries tried: ['ant queen close', 'queen ant close', 'queen close', 'queen ant', 'ant nest entrance', 'ant entrance', 'queen ant macro nature', 'queen ant on leaf closeup', 'queen ant crawling plant', 'queen ant macro closeup on natural leaf detailed footage', 'wild queen ant crawling on plant macro documentary video']. No unrelated footage or diagram will be substituted.",
+    "finished_at_epoch": 1795880986.0416665
+  }
+}
