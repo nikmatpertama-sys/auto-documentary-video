@@ -1,0 +1,59 @@
+{
+  "status": "failed",
+  "current_stage": "footage_search_download_and_visual_verification",
+  "stages": [
+    {
+      "name": "research",
+      "status": "completed",
+      "started_at_epoch": 1795887281.4025002,
+      "finished_at_epoch": 1795887283.6488533,
+      "duration_seconds": 2.25
+    },
+    {
+      "name": "documentary_plan_generation",
+      "status": "completed",
+      "started_at_epoch": 1795887283.6490095,
+      "finished_at_epoch": 1795887291.4484856,
+      "duration_seconds": 7.8
+    },
+    {
+      "name": "fact_checking",
+      "status": "completed",
+      "started_at_epoch": 1795887291.448784,
+      "finished_at_epoch": 1795887311.9493523,
+      "duration_seconds": 20.5
+    },
+    {
+      "name": "voiceover_and_subtitle_generation",
+      "status": "completed",
+      "started_at_epoch": 1795887311.9496186,
+      "finished_at_epoch": 1795887327.7988157,
+      "duration_seconds": 15.85
+    },
+    {
+      "name": "footage_search_download_and_visual_verification",
+      "status": "failed",
+      "started_at_epoch": 1795887327.799142,
+      "finished_at_epoch": 1795887874.0362656,
+      "failure_type": "RuntimeError",
+      "failure_message": "Visual verification cannot continue after automatic provider failover. All visual verification routes failed for this candidate. Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): returned confidence 0.00, no evidence (brief visible evidence and metadata basis) | Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): returned confidence 0.00, no evidence (brief visible evidence and metadata basis) | Groq visual verification HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 5075, Requested 3012. Please try again in 9.317142857s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}  | Groq key 1 (qwen/qwen3.8-27b): returned confidence 0.00, no evidence (The primary visual query requires an 'epiphyte macro' (a close-up shot of plants growing on other plants). The provided ) | Visual failover recovery wait budget exhausted; next provider reset is in 51325.0s."
+    }
+  ],
+  "voice_narration_duration": 111.071,
+  "voice_provider": "Speechify",
+  "voice": "geffen_32",
+  "voice_model": "simba-3.5",
+  "language": "en",
+  "voiceover_manifest": "output/voiceover_manifest.json",
+  "cta": "Follow us for the next documentary and share your thoughts in the comments.",
+  "cta_verification": {
+    "text": "Follow us for the next documentary and share your thoughts in the comments.",
+    "end": 111.071,
+    "source": "script"
+  },
+  "failure": {
+    "error_type": "RuntimeError",
+    "error_message": "Visual verification cannot continue after automatic provider failover. All visual verification routes failed for this candidate. Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): returned confidence 0.00, no evidence (brief visible evidence and metadata basis) | Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): returned confidence 0.00, no evidence (brief visible evidence and metadata basis) | Groq visual verification HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 5075, Requested 3012. Please try again in 9.317142857s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}  | Groq key 1 (qwen/qwen3.8-27b): returned confidence 0.00, no evidence (The primary visual query requires an 'epiphyte macro' (a close-up shot of plants growing on other plants). The provided ) | Visual failover recovery wait budget exhausted; next provider reset is in 51325.0s.",
+    "finished_at_epoch": 1795887874.038369
+  }
+}

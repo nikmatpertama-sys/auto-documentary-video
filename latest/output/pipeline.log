@@ -1,6 +1,6 @@
 Markdown cleanup: no generated upgrade/validation files found.
 Pipeline stage started: research
-1/8 Researching credible sources for: Ant colony life cycle
+1/8 Researching credible sources for: Amazon rainforest canopy aerial
 Research complete: 4 source article(s) stored in research.json.
 Pipeline stage started: documentary_plan_generation
 2/8 Generating documentary plan from the research material...
@@ -25,247 +25,517 @@ Quota-aware routing snapshot:
 Quota-aware selection: Groq key 1 (best currently known capacity).
 Documentary plan generated successfully by Groq key 1.
 Narration length is decided by the measured voice-over, not by a word count; the script is measured and extended after speech.
-Script ready: 211 words, 6 scenes.
+Script ready: 267 words, 5 scenes.
 Pipeline stage started: fact_checking
 3/8 Fact-checking claims against the research material...
 Quota-aware routing snapshot:
-  - Groq key 1: 58.3% measured (RPD 999/1000, TPM 4664/8000)
+  - Groq key 1: 55.2% measured (RPD 999/1000, TPM 4417/8000)
   - Gemini key 1: UNKNOWN (neutral scheduling; not yet observed)
   - DeepSeek key 1: UNKNOWN (neutral scheduling; not yet observed)
   - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
   - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
   Selected next: Groq key 1
 Quota-aware routing snapshot:
-  - Groq key 1: 17.2% measured (RPD 998/1000, TPM 1374/8000)
+  - Groq key 1: 16.4% measured (RPD 998/1000, TPM 1314/8000)
   - Gemini key 1: UNKNOWN (neutral scheduling; not yet observed)
   - DeepSeek key 1: UNKNOWN (neutral scheduling; not yet observed)
   - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
   - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
   Selected next: Gemini key 1
-fact check: Gemini key 1: Gemini HTTP 429: {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 14h35m41.649652509s.",     "status": "RESOURCE_EXHAUSTED",     "details": [       {         "@type": "type.googleapis.com/google.rpc.Hel
+fact check: Gemini key 1: Gemini HTTP 429: {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 14h25m2.990606762s.",     "status": "RESOURCE_EXHAUSTED",     "details": [       {         "@type": "type.googleapis.com/google.rpc.Help
 Quota-aware routing snapshot:
-  - Groq key 1: 17.2% measured (RPD 998/1000, TPM 1374/8000)
+  - Groq key 1: 16.4% measured (RPD 998/1000, TPM 1314/8000)
   - DeepSeek key 1: UNKNOWN (neutral scheduling; not yet observed)
   - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
   - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
   Selected next: DeepSeek key 1
-fact check: DeepSeek key 1: DeepSeek HTTP 402: {"error":{"message":"Insufficient Balance (request_id: 59c6e9d9-c4bc-4d02-a77e-cc263e513c62)","type":"insufficient_balance_error","param":null,"code":"invalid_request_error"}}
+fact check: DeepSeek key 1: DeepSeek HTTP 402: {"error":{"message":"Insufficient Balance (request_id: 06216bc0-270c-40ef-9c49-9554bcd581e0)","type":"insufficient_balance_error","param":null,"code":"invalid_request_error"}}
 Quota-aware routing snapshot:
-  - Groq key 1: 17.2% measured (RPD 998/1000, TPM 1374/8000)
+  - Groq key 1: 16.4% measured (RPD 998/1000, TPM 1314/8000)
   - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
   - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
   Selected next: Cloudflare AI key pair 1
-Retrieved 2 additional source(s) for 2 rejected claim(s); re-verifying against the enriched brief.
-Quota-aware routing snapshot:
-  - Groq key 1: 17.2% measured (RPD 998/1000, TPM 1374/8000)
-  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
-  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
-  Selected next: Cloudflare AI key pair 2
-Fact check: 8 supported (8 with a cited source), 0 unsupported, 0 contradicted (overall pass); sentence coverage 100%.
-Fact check stored in fact_check.json (overall pass, 8 claim(s) checked).
+Fact check: 11 supported (11 with a cited source), 0 unsupported, 0 contradicted (overall pass); sentence coverage 100%.
+Fact check stored in fact_check.json (overall pass, 11 claim(s) checked).
 Pipeline stage started: voiceover_and_subtitle_generation
 4/8 Generating the verified voice-over and subtitles...
-Speechify voice catalog key slot 1 unavailable; trying the next configured key: Speechify voice catalog HTTP 403: {"error":{"code":"insufficient_scope","message":"You do not have permission to perform this operation."},"request_id":"4c2433d2ba2cfa40e2b1e969"}
+Speechify voice catalog key slot 1 unavailable; trying the next configured key: Speechify voice catalog HTTP 403: {"error":{"code":"insufficient_scope","message":"You do not have permission to perform this operation."},"request_id":"2ba69b1c6cb9e7cda4160e5d"}
 
 Speechify voice catalog is not readable with the configured credential (403 insufficient_scope is a token scope limit, not a bad key). Falling back to the documented shared voice id.
-Speechify VO sentence 1/10 rendered (3.50s).
-Speechify VO sentence 2/10 rendered (7.41s).
-Speechify VO sentence 3/10 rendered (10.17s).
-Speechify VO sentence 4/10 rendered (7.07s).
-Speechify VO sentence 5/10 rendered (8.36s).
-Speechify VO sentence 6/10 rendered (9.08s).
-Speechify VO sentence 7/10 rendered (10.12s).
-Speechify VO sentence 8/10 rendered (9.04s).
-Speechify VO sentence 9/10 rendered (6.16s).
-Speechify VO sentence 10/10 rendered (6.76s).
+Speechify VO sentence 1/14 rendered (4.18s).
+Speechify VO sentence 2/14 rendered (9.81s).
+Speechify VO sentence 3/14 rendered (7.75s).
+Speechify VO sentence 4/14 rendered (8.69s).
+Speechify VO sentence 5/14 rendered (7.07s).
+Speechify VO sentence 6/14 rendered (7.05s).
+Speechify VO sentence 7/14 rendered (8.35s).
+Speechify VO sentence 8/14 rendered (4.90s).
+Speechify VO sentence 9/14 rendered (11.77s).
+Speechify VO sentence 10/14 rendered (8.50s).
+Speechify VO sentence 11/14 rendered (8.90s).
+Speechify VO sentence 12/14 rendered (7.96s).
+Speechify VO sentence 13/14 rendered (7.04s).
+Speechify VO sentence 14/14 rendered (4.03s).
 Voice-over provider: Speechify (model simba-3.5, voice geffen_32, locale en-US).
-VO audio check: 81.83s, mean -23.7 dBFS, peak -6.1 dBFS
-VO timeline ready: 81.83s (minimum 70s; no maximum duration).
-CTA verified in the audio: final spoken sentence ends at 81.53s (follow + comment).
-Voice-over verified: 81.53s of narration (minimum 70s), ending with the spoken CTA: If you enjoyed this glimpse into ant society, follow us for the next documentary and share your thoughts in the comments.
+VO audio check: 111.37s, mean -23.7 dBFS, peak -5.2 dBFS
+VO timeline ready: 111.37s (minimum 70s; no maximum duration).
+CTA verified in the audio: final spoken sentence ends at 111.07s (Follow + comment).
+Voice-over verified: 111.07s of narration (minimum 70s), ending with the spoken CTA: Follow us for the next documentary and share your thoughts in the comments.
 Pipeline stage started: footage_search_download_and_visual_verification
 5/8 Searching, downloading and visually verifying footage...
-Footage request budget for 6 scene(s): Coverr=30, Internet Archive=240, Wikimedia Commons=200, NASA=240, Web Search=88, Google Search=58. Cached searches do not consume it.
+Footage request budget for 5 scene(s): Coverr=30, Internet Archive=240, Wikimedia Commons=200, NASA=240, Web Search=80, Google Search=55. Cached searches do not consume it.
 Footage discovery priority: Coverr native-vertical API -> Internet Archive -> Wikimedia Commons -> NASA -> Google Search direct reusable-video files. Coverr vertical/free/non-AI search is enabled via COVERR_API_KEY. Pexels/Pixabay remain disabled unless explicitly enabled.
 Visual verification enabled with automatic failover: Groq (1 key(s), qwen/qwen3.8-27b) -> OpenRouter (1 key(s), nvidia/nemotron-3.5-super-vl:free) -> OpenRouter backup model (inclusionai/ling-3.2-flash:free) -> Gemini (1 key(s), gemini-3.8-flash) -> Cloudflare Workers AI (2 key pair(s), @cf/meta/llama-3.2-11b-vision-instruct). Minimum confidence=0.72.
 Scene 1: applying metadata anchors independently to each of 6 search variants.
   Coverr: 0 candidate(s); source result cached.
-  Internet Archive: 1 candidate(s); source result cached.
-  Wikimedia Commons: 1 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'amazon canopy aerial' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'amazon canopy' but none had a reusable licence and a usable video file (15 rejected for licence).
+  Internet Archive: 30 item(s) matched 'amazon' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: 2 candidate(s); source result cached.
   NASA: 0 candidate(s); source result cached.
   DuckDuckGo web discovery: 0 result page(s).
   Google web discovery: 0 result page(s).
   Web Search: 0 candidate(s); source result cached.
   DuckDuckGo web discovery: 0 result page(s).
 Web Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
-  Google web discovery unavailable: 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Dant%2Btrail%2Bclose%2Bvideo%2B%2528%2522creative%2Bcomm
+  Google web discovery unavailable: 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Damazon%2Bcanopy%2Baerial%2Bvideo%2B%2528%2522creative%2
   Google Search: 0 candidate(s); source result cached.
   Pixabay: 25 candidate(s); source result cached.
-  Internet Archive: 1 candidate(s); source result cached.
-  Wikimedia Commons: 16 candidate(s); source result cached.
-  NASA: 0 candidate(s); source result cached.
-  Web Search: skipped during persisted cooldown (88s remaining); no stale cache available.
+  Internet Archive: 30 item(s) matched 'amazon canopy' but none had a reusable licence and a usable video file (15 rejected for licence).
+  Internet Archive: 30 item(s) matched 'amazon' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: 3 candidate(s); source result cached.
+  NASA: 2 candidate(s); source result cached.
+  Web Search: skipped during persisted cooldown (84s remaining); no stale cache available.
 Google Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
 Google Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
-  Google Search search unavailable for 'ant trail': 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Dant%2Btrail%2Bfiletype%253Amp4%2B%2528%2522public%2Bdomain%2522%2BOR%2B%2522Creative%2BCommons%2522%2BOR%2BCC0%2BOR%2B%2522CC%2BBY%2522%2529%26num%3D30%26filter%3D0&q=EgSs0o8rGPWcrNgGIjAc_vZUXwZ7vZCrj-5OawhfifNl5RrLiB9TOEL8ekbmJwD0VBJRZWsbaomoumBPBOkyAnJSWgFDYKv9xuv-383z6AE
+  Google Search search unavailable for 'amazon canopy': 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Damazon%2Bcanopy%2Bfiletype%253Amp4%2B%2528%2522public%2Bdomain%2522%2BOR%2B%2522Creative%2BCommons%2522%2BOR%2BCC0%2BOR%2B%2522CC%2BBY%2522%2529%26num%3D30%26filter%3D0&q=EgQUDtYmGPKhrNgGIjC6xYJ6YXLZoclW_NVVxdt3Yf3AD2TEe4xmRV1h5rvfL6rXl-LRVOotAG4jfl3H4PIyAnJSWgFDYPjY05q7rNeTGw
   Pixabay: 25 candidate(s); source result cached.
-  Internet Archive: 1 candidate(s); source result cached.
-  Wikimedia Commons: 14 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'amazon aerial' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'amazon' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: 6 candidate(s); source result cached.
   NASA: 0 candidate(s); source result cached.
-  Web Search: skipped during persisted cooldown (86s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (82s remaining); no stale cache available.
   Google Search: skipped during persisted cooldown (88s remaining); no stale cache available.
   Pixabay: 25 candidate(s); source result cached.
-  Internet Archive: 30 item(s) matched 'ant colony trail' but none had a reusable licence and a usable video file (16 rejected for licence).
-  Internet Archive: relaxed query 'ant colony' produced 1 candidate(s).
-  Internet Archive: 1 candidate(s); source result cached.
-  Wikimedia Commons: 1 candidate(s); source result cached.
-  NASA: 0 candidate(s); source result cached.
-  Web Search: skipped during persisted cooldown (83s remaining); no stale cache available.
-  Google Search: skipped during persisted cooldown (85s remaining); no stale cache available.
-  Pixabay: 25 candidate(s); source result cached.
-  Internet Archive: 30 item(s) matched 'soil surface marching ants' but none had a reusable licence and a usable video file (16 rejected for licence).
-  Internet Archive: 30 item(s) matched 'soil surface marching' but none had a reusable licence and a usable video file (16 rejected for licence).
-  Internet Archive: 30 item(s) matched 'soil surface' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'rainforest canopy' but none had a reusable licence and a usable video file (15 rejected for licence).
+  Internet Archive: 30 item(s) matched 'rainforest' but none had a reusable licence and a usable video file (15 rejected for licence).
   Internet Archive: 0 candidate(s); source result cached.
-  Wikimedia Commons: relaxed query 'soil surface marching' produced 11 candidate(s).
-  Wikimedia Commons: 11 candidate(s); source result cached.
-  NASA: 0 candidate(s); source result cached.
-  Web Search: skipped during persisted cooldown (77s remaining); no stale cache available.
-  Google Search: skipped during persisted cooldown (79s remaining); no stale cache available.
+  Wikimedia Commons: 4 candidate(s); source result cached.
+  NASA: 3 candidate(s); source result cached.
+  Web Search: skipped during persisted cooldown (79s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (84s remaining); no stale cache available.
   Pixabay: 25 candidate(s); source result cached.
-  Internet Archive: 30 item(s) matched 'soil surface marching' but none had a reusable licence and a usable video file (16 rejected for licence).
-  Internet Archive: 30 item(s) matched 'soil surface' but none had a reusable licence and a usable video file (16 rejected for licence).
-  Internet Archive: relaxed query 'soil' produced 1 candidate(s).
-  Internet Archive: 1 candidate(s); source result cached.
-  Wikimedia Commons: 11 candidate(s); source result cached.
-  NASA: 1 candidate(s); source result cached.
-  Web Search: skipped during persisted cooldown (71s remaining); no stale cache available.
+  Internet Archive: 30 item(s) matched 'bird eye view rainforest canopy' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'bird eye view' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'bird eye' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'bird eye view' produced 18 candidate(s).
+  Wikimedia Commons: 18 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Web Search: skipped during persisted cooldown (67s remaining); no stale cache available.
   Google Search: skipped during persisted cooldown (73s remaining); no stale cache available.
   Pixabay: 25 candidate(s); source result cached.
-Scene 1: footage discovery summary — strict=143, relaxed=0, ranked=20, partial-metadata-for-visual-review=19, visual-check-limit=26; filtered=metadata:67, resolution:4, duration:1, relevance:7, context:6
-Scene 1: portrait metadata hints=1; orientation deferred to downloaded-file ffprobe=19.
-Scene 1: 52 metadata-qualified candidate(s) across 6 search variants; checking up to 20 candidates.
-  Candidate rank 1: Wikimedia Commons ID=116234697 score=1.00 match=2/2 query='ant trail' metadata=File:Ant trail on concrete kerb.webm Ants running to and from the camera on a concrete kerb 
-  Candidate rank 2: Pixabay ID=35564 score=0.91 match=1/1 query='ant close' metadata=wood ants, ants, creepy-crawlies, sonnung, insects, ant people, crawl, wood ant colony, animals, Germany, Baden-Württemberg, Süßen https://pixabay.com/videos/id
-  Candidate rank 3: Pixabay ID=152054 score=0.91 match=1/1 query='ant close' metadata=ant, insects, forest, nature, biotope, crawlies, wood ant, needles, forest floor https://pixabay.com/videos/id-152054/
-  Candidate rank 4: Pixabay ID=219826 score=0.91 match=1/1 query='ant close' metadata=ant, flower, insect, insect behavior, flower feeding, close up, garden, pollinator, wildlife, macro, spring blossom, nature https://pixabay.com/videos/id-219826
-  Candidate rank 5: Pixabay ID=9024 score=0.91 match=1/1 query='ant close' metadata=ant, insect, nature, cactus, macro, close up, life, flora, botany, animal, yard, exterior, fauna https://pixabay.com/videos/id-9024/
-Scene 1: candidate download budget=900 MB (metadata relevance 1.00).
+  Internet Archive: 30 item(s) matched 'rainforest bird eye' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'rainforest bird' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'rainforest' but none had a reusable licence and a usable video file (15 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: 1 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Web Search: skipped during persisted cooldown (63s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (69s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+Scene 1: strict metadata produced 9 candidates; running a second, AI-gated discovery pass with softer metadata matching.
+  Internet Archive: 0 cached candidate(s) (independent source cache, age 1m).
+  Wikimedia Commons: 2 cached candidate(s) (independent source cache, age 1m).
+  NASA: 0 cached candidate(s) (independent source cache, age 1m).
+  Web Search: 0 cached candidate(s) (independent source cache, age 1m).
+  Google Search: 0 cached candidate(s) (independent source cache, age 0m).
+  Pixabay: 25 cached candidate(s) (independent source cache, age 0m).
+  Internet Archive: 0 cached candidate(s) (independent source cache, age 0m).
+  Wikimedia Commons: 3 cached candidate(s) (independent source cache, age 0m).
+  NASA: 2 cached candidate(s) (independent source cache, age 0m).
+  Web Search: skipped during persisted cooldown (63s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (69s remaining); no stale cache available.
+  Pixabay: 25 cached candidate(s) (independent source cache, age 0m).
+  Internet Archive: 0 cached candidate(s) (independent source cache, age 0m).
+  Wikimedia Commons: 6 cached candidate(s) (independent source cache, age 0m).
+  NASA: 0 cached candidate(s) (independent source cache, age 0m).
+  Web Search: skipped during persisted cooldown (63s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (69s remaining); no stale cache available.
+  Pixabay: 25 cached candidate(s) (independent source cache, age 0m).
+  Internet Archive: 0 cached candidate(s) (independent source cache, age 0m).
+  Wikimedia Commons: 4 cached candidate(s) (independent source cache, age 0m).
+  NASA: 3 cached candidate(s) (independent source cache, age 0m).
+  Web Search: skipped during persisted cooldown (63s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (69s remaining); no stale cache available.
+  Pixabay: 25 cached candidate(s) (independent source cache, age 0m).
+  Internet Archive: 0 cached candidate(s) (independent source cache, age 0m).
+  Wikimedia Commons: 18 cached candidate(s) (independent source cache, age 0m).
+  NASA: 0 cached candidate(s) (independent source cache, age 0m).
+  Web Search: skipped during persisted cooldown (63s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (69s remaining); no stale cache available.
+  Pixabay: 25 cached candidate(s) (independent source cache, age 0m).
+  Internet Archive: 0 cached candidate(s) (independent source cache, age 0m).
+  Wikimedia Commons: 1 cached candidate(s) (independent source cache, age 0m).
+  NASA: 0 cached candidate(s) (independent source cache, age 0m).
+  Web Search: skipped during persisted cooldown (63s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (69s remaining); no stale cache available.
+  Pixabay: 25 cached candidate(s) (independent source cache, age 0m).
+Scene 1: trying 6 additional subject-preserving fallback searches.
+  Internet Archive: 30 item(s) matched 'tropical rainforest canopy aerial' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'tropical rainforest canopy' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'tropical rainforest' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'tropical rainforest' produced 17 candidate(s).
+  Wikimedia Commons: 17 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Web Search: skipped during persisted cooldown (55s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (61s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'rainforest treetops drone' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: relaxed query 'rainforest treetops' produced 2 candidate(s).
+  Internet Archive: 2 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'rainforest treetops' produced 1 candidate(s).
+  Wikimedia Commons: 1 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Web Search: skipped during persisted cooldown (49s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (55s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'jungle canopy overhead' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'jungle canopy' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'jungle' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'jungle canopy' produced 2 candidate(s).
+  Wikimedia Commons: 2 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Web Search: skipped during persisted cooldown (43s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (49s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'tropical forest canopy aerial' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'tropical forest canopy' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'tropical forest' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'tropical forest' produced 9 candidate(s).
+  Wikimedia Commons: 9 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Web Search: skipped during persisted cooldown (36s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (42s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'jungle treetops aerial' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'jungle treetops' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'jungle' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'jungle' produced 16 candidate(s).
+  Wikimedia Commons: 16 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Web Search: skipped during persisted cooldown (28s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (34s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'amazon basin forest canopy' but none had a reusable licence and a usable video file (15 rejected for licence).
+  Internet Archive: 30 item(s) matched 'amazon basin forest' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'amazon basin' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'amazon basin forest' produced 1 candidate(s).
+  Wikimedia Commons: 1 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Web Search: skipped during persisted cooldown (23s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (29s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+Scene 1: footage discovery summary — strict=97, relaxed=282, ranked=21, partial-metadata-for-visual-review=26, visual-check-limit=26; filtered=metadata:197, resolution:7, duration:1, relevance:26, context:44
+Scene 1: portrait metadata hints=2; orientation deferred to downloaded-file ffprobe=18.
+Scene 1: 169 metadata-qualified candidate(s) across 12 search variants; checking up to 21 candidates.
+  Candidate rank 1: Pixabay ID=386378 score=0.94 match=3/3 query='tropical rainforest canopy aerial' metadata=mossman gorge, daintree national park, queensland, australia, aerial view, drone shot, rainforest river, tropical jungle, emerald water, river gorge, lush green
+  Candidate rank 2: Pixabay ID=364525 score=0.89 match=3/3 query='tropical rainforest canopy aerial' metadata=rocky stream, turquoise pool, lush jungle, natural oasis, rainforest canopy, aerial drone shot, scenic landscape, wilderness travel, untouched nature, forest ri
+  Candidate rank 3: Wikimedia Commons ID=70041921 score=0.95 match=2/2 query='amazon canopy' metadata=File:Amazon Canopy Comes to Life through Laser Data.webm Flying over the Brazilian Amazon with an instrument firing 300,000 laser pulses per second, NASA scient
+  Candidate rank 4: NASA ID=GSFC_20180612_Amazon_m12982_Lidar_2018yr score=0.95 match=2/2 query='amazon canopy' metadata=Amazon Canopy Comes to Life through Laser Data Flying over the Brazilian Amazon with an instrument firing 300,000 laser pulses per second, NASA scientists have 
+  Candidate rank 5: Pixabay ID=234124 score=0.89 match=2/2 query='amazon aerial' metadata=trees, forest, amazon, drone, aerial view, panorama https://pixabay.com/videos/id-234124/
+Scene 1: candidate download budget=900 MB (metadata relevance 0.94).
 Quota-aware routing snapshot:
-  - Groq key 1 (qwen/qwen3.8-27b): 17.2% measured (RPD 998/1000, TPM 1374/8000)
+  - Groq key 1 (qwen/qwen3.8-27b): 16.4% measured (RPD 998/1000, TPM 1314/8000)
   - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
   - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
   Selected next: Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)
 Visual verifier: quota-aware selection -> Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
 Visual verifier Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) reported no evidence (confidence 0.00, 1/3); asking the next verifier.
 Quota-aware routing snapshot:
-  - Groq key 1 (qwen/qwen3.8-27b): 17.2% measured (RPD 998/1000, TPM 1374/8000)
+  - Groq key 1 (qwen/qwen3.8-27b): 16.4% measured (RPD 998/1000, TPM 1314/8000)
   - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
   Selected next: Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)
 Visual verifier: quota-aware selection -> Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
 Visual verifier Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) reported no evidence (confidence 0.00, 1/3); asking the next verifier.
 Quota-aware routing snapshot:
-  - Groq key 1 (qwen/qwen3.8-27b): 17.2% measured (RPD 998/1000, TPM 1374/8000)
+  - Groq key 1 (qwen/qwen3.8-27b): 16.4% measured (RPD 998/1000, TPM 1314/8000)
   Selected next: Groq key 1 (qwen/qwen3.8-27b)
 Visual verifier: quota-aware selection -> Groq key 1 (qwen/qwen3.8-27b) (attempt 1/3)...
-Visual verifier: Groq key 1 (qwen/qwen3.8-27b) returned PASS (0.95).
-Scene 1: visual check 1/20 via Groq key 1 (qwen/qwen3.8-27b) — PASS (0.95): The frames show a close-up, low-angle view of a concrete surface with a distinct trail of ants moving across it, which directly matches the primary visual query for an 'ant trail close-up'. The source metadata explicitly
+Visual verifier: Groq key 1 (qwen/qwen3.8-27b) returned REJECT (0.95).
+Scene 1: visual check 1/21 via Groq key 1 (qwen/qwen3.8-27b) — REJECT (0.95): The frames show an aerial view of a river gorge with a prominent waterway and rocky riverbed, not a seamless, closed canopy roof. The source metadata explicitly identifies the location as Mossman Gorge in Queensland, Aus
+Scene 1: candidate download budget=900 MB (metadata relevance 0.89).
 Quota-aware routing snapshot:
-  - Groq crop tracker key 1 (qwen/qwen3.8-27b): 58.8% measured (RPD 999/1000, TPM 4705/8000)
-  Selected next: Groq crop tracker key 1 (qwen/qwen3.8-27b)
-Scene 1: candidate rejected/skipped (Wikimedia Commons): No vision provider produced a safe dynamic crop plan. Groq visual verification HTTP 400: {"error":{"message":"Too many images provided.  This model supports up to 3 images","type":"invalid_request_error"}} 
-Scene 1: candidate download budget=900 MB (metadata relevance 0.91).
-Quota-aware routing snapshot:
-  - Groq key 1 (qwen/qwen3.8-27b): 58.8% measured (RPD 999/1000, TPM 4705/8000)
+  - Groq key 1 (qwen/qwen3.8-27b): 61.0% measured (RPD 999/1000, TPM 4878/8000)
   - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
   - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
   Selected next: Groq key 1 (qwen/qwen3.8-27b)
 Visual verifier: quota-aware selection -> Groq key 1 (qwen/qwen3.8-27b) (attempt 1/3)...
-Visual verifier: Groq key 1 (qwen/qwen3.8-27b) returned PASS (0.95).
-Scene 1: visual check 2/20 via Groq key 1 (qwen/qwen3.8-27b) — PASS (0.95): The frames show a dense, close-up view of a large cluster of wood ants on the ground, which aligns with the 'ant close' search variant and the narration's description of a superorganism. The source metadata explicitly id
+Visual verifier: Groq key 1 (qwen/qwen3.8-27b) returned PASS (0.85).
+Scene 1: visual check 2/21 via Groq key 1 (qwen/qwen3.8-27b) — PASS (0.85): The frames show a high-angle aerial drone shot of a dense, continuous green forest canopy with a rocky stream and turquoise pool cutting through it. This matches the primary visual query for a tropical rainforest canopy 
+Scene 1: accepted Pixabay metadata=0.89, visual confidence=0.85 — rocky stream, turquoise pool, lush jungle, natural oasis, rainforest canopy, aerial drone shot, scenic landscape, wilderness travel, untouch
+Scene 2: applying metadata anchors independently to each of 6 search variants.
+  Coverr: 0 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'epiphyte macro' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 1 item(s) matched 'epiphyte' but none had a reusable licence and a usable video file (1 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'epiphyte' produced 1 candidate(s).
+  Wikimedia Commons: 1 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Web Search: skipped during persisted cooldown (3s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (9s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 1 item(s) matched 'epiphyte' but none had a reusable licence and a usable video file (1 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: 1 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Web Search: skipped during persisted cooldown (2s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (8s remaining); no stale cache available.
+  Pixabay: 0 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'liana branch close' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'liana branch' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'liana' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'liana' produced 2 candidate(s).
+  Wikimedia Commons: 2 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  DuckDuckGo web discovery: 0 result page(s).
+Web Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+  Google web discovery unavailable: 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Dliana%2Bbranch%2Bclose%2Bvideo%2B%2528%2522creative%2Bc
+  Web Search: source entered cooldown mid-search; partial results were not cached.
+Google Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+Google Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+  Google Search search unavailable for 'liana branch close': 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Dliana%2Bbranch%2Bclose%2Bfiletype%253Amp4%2B%2528%2522public%2Bdomain%2522%2BOR%2B%2522Creative%2BCommons%2522%2BOR%2BCC0%2BOR%2B%2522CC%2BBY%2522%2529%26num%3D30%26filter%3D0&q=EgQUDtYmGM-irNgGIjA1G-NAG09GAUYJ-gvAzaSIILPt6u4lHqYemFFEldnmFe3iE2MtybmaRrfZVNYZSGUyAnJSWgFDYIbWsIeYnr6BCw
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'liana branch' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'liana' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'liana' produced 2 candidate(s).
+  Wikimedia Commons: 2 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Web Search: skipped during persisted cooldown (86s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (86s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'liana close' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'liana' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'liana' produced 2 candidate(s).
+  Wikimedia Commons: 2 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Web Search: skipped during persisted cooldown (82s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (82s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'liana' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: 2 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Web Search: skipped during persisted cooldown (80s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (80s remaining); no stale cache available.
+  Pixabay: 0 candidate(s); source result cached.
+Scene 2: strict metadata produced 5 candidates; running a second, AI-gated discovery pass with softer metadata matching.
+  Internet Archive: 0 cached candidate(s) (independent source cache, age 0m).
+  Wikimedia Commons: 1 cached candidate(s) (independent source cache, age 0m).
+  NASA: 0 cached candidate(s) (independent source cache, age 0m).
+  Web Search: skipped during persisted cooldown (80s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (80s remaining); no stale cache available.
+  Pixabay: 25 cached candidate(s) (independent source cache, age 0m).
+  Internet Archive: 0 cached candidate(s) (independent source cache, age 0m).
+  Wikimedia Commons: 1 cached candidate(s) (independent source cache, age 0m).
+  NASA: 0 cached candidate(s) (independent source cache, age 0m).
+  Web Search: skipped during persisted cooldown (80s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (80s remaining); no stale cache available.
+  Pixabay: 0 cached candidate(s) (independent source cache, age 0m).
+  Internet Archive: 0 cached candidate(s) (independent source cache, age 0m).
+  Wikimedia Commons: 2 cached candidate(s) (independent source cache, age 0m).
+  NASA: 0 cached candidate(s) (independent source cache, age 0m).
+  Web Search: skipped during persisted cooldown (80s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (80s remaining); no stale cache available.
+  Pixabay: 25 cached candidate(s) (independent source cache, age 0m).
+  Internet Archive: 0 cached candidate(s) (independent source cache, age 0m).
+  Wikimedia Commons: 2 cached candidate(s) (independent source cache, age 0m).
+  NASA: 0 cached candidate(s) (independent source cache, age 0m).
+  Web Search: skipped during persisted cooldown (80s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (80s remaining); no stale cache available.
+  Pixabay: 25 cached candidate(s) (independent source cache, age 0m).
+  Internet Archive: 0 cached candidate(s) (independent source cache, age 0m).
+  Wikimedia Commons: 2 cached candidate(s) (independent source cache, age 0m).
+  NASA: 0 cached candidate(s) (independent source cache, age 0m).
+  Web Search: skipped during persisted cooldown (80s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (80s remaining); no stale cache available.
+  Pixabay: 25 cached candidate(s) (independent source cache, age 0m).
+  Internet Archive: 0 cached candidate(s) (independent source cache, age 0m).
+  Wikimedia Commons: 2 cached candidate(s) (independent source cache, age 0m).
+  NASA: 0 cached candidate(s) (independent source cache, age 0m).
+  Web Search: skipped during persisted cooldown (80s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (80s remaining); no stale cache available.
+  Pixabay: 0 cached candidate(s) (independent source cache, age 0m).
+Scene 2: trying 9 additional subject-preserving fallback searches.
+  Internet Archive: 30 item(s) matched 'scientist conducting outdoor field research' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'scientist conducting outdoor' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'scientist conducting' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'scientist conducting' produced 18 candidate(s).
+  Wikimedia Commons: 18 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Web Search: skipped during persisted cooldown (72s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (73s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'field researcher recording environmental measurements' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: relaxed query 'field researcher recording' produced 1 candidate(s).
+  Internet Archive: 1 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'field researcher recording' produced 6 candidate(s).
+  Wikimedia Commons: 6 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Web Search: skipped during persisted cooldown (67s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (67s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'research team monitoring scientific instruments outdoors' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'research team monitoring' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'research team' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'research team monitoring' produced 20 candidate(s).
+  Wikimedia Commons: 20 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Web Search: skipped during persisted cooldown (60s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (61s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'weather station sensors monitoring equipment' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'weather station sensors' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'weather station' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'weather station sensors' produced 20 candidate(s).
+  Wikimedia Commons: 20 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Web Search: skipped during persisted cooldown (55s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (55s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'temperature humidity data logger field equipment' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'temperature humidity data' but none had a reusable licence and a usable video file (15 rejected for licence).
+  Internet Archive: 30 item(s) matched 'temperature humidity' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'temperature humidity data' produced 17 candidate(s).
+  Wikimedia Commons: 17 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Web Search: skipped during persisted cooldown (48s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (48s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'meteorological instruments research station' but none had a reusable licence and a usable video file (15 rejected for licence).
+  Internet Archive: 30 item(s) matched 'meteorological instruments research' but none had a reusable licence and a usable video file (15 rejected for licence).
+  Internet Archive: 30 item(s) matched 'meteorological instruments' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: 2 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Web Search: skipped during persisted cooldown (43s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (44s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'forest canopy aerial' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'forest canopy' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'forest' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'forest canopy' produced 16 candidate(s).
+  Wikimedia Commons: 16 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Web Search: skipped during persisted cooldown (37s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (37s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'tree canopy drone' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'tree canopy' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'tree' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: 2 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Web Search: skipped during persisted cooldown (33s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (34s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'forest treetops aerial' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'forest treetops' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'forest' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'forest treetops' produced 1 candidate(s).
+  Wikimedia Commons: 1 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Web Search: skipped during persisted cooldown (29s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (29s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+Scene 2: footage discovery summary — strict=374, relaxed=109, ranked=20, partial-metadata-for-visual-review=26, visual-check-limit=26; filtered=metadata:64, resolution:7, relevance:146, context:29
+Scene 2: portrait metadata hints=2; orientation deferred to downloaded-file ffprobe=18.
+Scene 2: 173 metadata-qualified candidate(s) across 15 search variants; checking up to 20 candidates.
+  Candidate rank 1: Wikimedia Commons ID=106395343 score=0.90 match=1/1 query='liana close' metadata=File:Liana Krakirian - At a Civilized Hour.webm A couple reads in bed together at the end of the day.
+Made this one-week film to kick off my last year at calart
+  Candidate rank 2: Pixabay ID=386378 score=0.86 match=3/3 query='forest canopy aerial' metadata=mossman gorge, daintree national park, queensland, australia, aerial view, drone shot, rainforest river, tropical jungle, emerald water, river gorge, lush green
+  Candidate rank 3: Pixabay ID=234381 score=0.86 match=3/3 query='forest canopy aerial' metadata=valley, trees, gorge, aerial, quartzite rock, monolith, rocky cliff face, green, forest, indigenous, hazy valley, blue sky, pastel sky, pinnacle, graskop, south
+  Candidate rank 4: Pixabay ID=231602 score=0.84 match=3/3 query='forest canopy aerial' metadata=trees, forest, woods, wilderness, foliage, greenery, drone, aerial, aerial view, outdoor, environment, drone footage, scenic, wildlife, lush, forest canopy, eco
+  Candidate rank 5: Pixabay ID=231603 score=0.84 match=3/3 query='forest canopy aerial' metadata=trees, forest, woods, wilderness, foliage, greenery, drone, aerial, aerial view, outdoor, environment, drone footage, scenic, wildlife, lush, forest canopy, eco
+Scene 2: candidate download budget=900 MB (metadata relevance 0.90).
 Quota-aware routing snapshot:
-  - Groq crop tracker key 1 (qwen/qwen3.8-27b): 22.8% measured (RPD 998/1000, TPM 1824/8000)
-  Selected next: Groq crop tracker key 1 (qwen/qwen3.8-27b)
-Scene 1: candidate rejected/skipped (Pixabay): No vision provider produced a safe dynamic crop plan. Groq visual verification HTTP 400: {"error":{"message":"Too many images provided.  This model supports up to 3 images","type":"invalid_request_error"}} 
-Scene 1: candidate download budget=900 MB (metadata relevance 0.91).
-Quota-aware routing snapshot:
-  - Groq key 1 (qwen/qwen3.8-27b): 22.8% measured (RPD 998/1000, TPM 1824/8000)
+  - Groq key 1 (qwen/qwen3.8-27b): 13.2% measured (RPD 998/1000, TPM 1055/8000)
   - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
   - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
   Selected next: Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)
 Visual verifier: quota-aware selection -> Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
 Visual verifier Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) reported no evidence (confidence 0.00, 2/3); asking the next verifier.
 Quota-aware routing snapshot:
-  - Groq key 1 (qwen/qwen3.8-27b): 22.8% measured (RPD 998/1000, TPM 1824/8000)
+  - Groq key 1 (qwen/qwen3.8-27b): 13.2% measured (RPD 998/1000, TPM 1055/8000)
   - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
   Selected next: Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)
 Visual verifier: quota-aware selection -> Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
 Visual verifier Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) reported no evidence (confidence 0.00, 2/3); asking the next verifier.
 Quota-aware routing snapshot:
-  - Groq key 1 (qwen/qwen3.8-27b): 22.8% measured (RPD 998/1000, TPM 1824/8000)
+  - Groq key 1 (qwen/qwen3.8-27b): 13.2% measured (RPD 998/1000, TPM 1055/8000)
   Selected next: Groq key 1 (qwen/qwen3.8-27b)
 Visual verifier: quota-aware selection -> Groq key 1 (qwen/qwen3.8-27b) (attempt 1/3)...
-Visual verifier Groq key 1 (qwen/qwen3.8-27b) returned HTTP 429; temporary rate limit; retry after provider reset. It will be reconsidered after 30s. Detail: Groq visual verification HTTP 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 5049, Requested 2925. Please try again in 8.348571428s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing","type":"tokens","code":"rate_limit_exceeded"}} 
-All remaining visual routes are temporarily cooling down; waiting 173.0s for quota/service recovery (budget remaining 600.0s).
+Visual verifier: Groq key 1 (qwen/qwen3.8-27b) returned REJECT (1.00).
+Scene 2: visual check 1/20 via Groq key 1 (qwen/qwen3.8-27b) — REJECT (1.00): The frames show a stylized 2D animation of a couple reading in a bedroom, which completely contradicts the primary visual query for an epiphyte macro shot. The source metadata confirms the content is an animated film, no
+Scene 2: candidate download budget=650 MB (metadata relevance 0.86).
 Quota-aware routing snapshot:
-  - Groq key 1 (qwen/qwen3.8-27b): 36.9% measured (Groq rate limit reached; retry after about 173s)
-  Selected next: Groq key 1 (qwen/qwen3.8-27b)
-Visual verifier: quota-aware selection -> Groq key 1 (qwen/qwen3.8-27b) (attempt 2/3)...
-Visual verifier: Groq key 1 (qwen/qwen3.8-27b) returned PASS (0.95).
-Scene 1: visual check 3/20 via Groq key 1 (qwen/qwen3.8-27b) — PASS (0.95): The frames show a clear close-up of numerous ants crawling on a small pine sprig and the surrounding forest floor, which directly matches the 'ant trail close-up' query. The source metadata explicitly tags the footage wi
-Quota-aware routing snapshot:
-  - Groq crop tracker key 1 (qwen/qwen3.8-27b): 61.3% measured (RPD 999/1000, TPM 4905/8000)
-  Selected next: Groq crop tracker key 1 (qwen/qwen3.8-27b)
-Scene 1: candidate rejected/skipped (Pixabay): No vision provider produced a safe dynamic crop plan. Groq visual verification HTTP 400: {"error":{"message":"Too many images provided.  This model supports up to 3 images","type":"invalid_request_error"}} 
-Scene 1: candidate download budget=900 MB (metadata relevance 0.91).
-Quota-aware routing snapshot:
-  - Groq key 1 (qwen/qwen3.8-27b): 61.3% measured (RPD 999/1000, TPM 4905/8000)
+  - Groq key 1 (qwen/qwen3.8-27b): 61.5% measured (RPD 997/1000, TPM 4923/8000)
   - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
   - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
   Selected next: Groq key 1 (qwen/qwen3.8-27b)
 Visual verifier: quota-aware selection -> Groq key 1 (qwen/qwen3.8-27b) (attempt 1/3)...
 Visual verifier: Groq key 1 (qwen/qwen3.8-27b) returned REJECT (0.95).
-Scene 1: visual check 4/20 via Groq key 1 (qwen/qwen3.8-27b) — REJECT (0.95): The frames show a close-up of a plant with green flower buds and leaves, not an ant trail. While the metadata mentions ants, the primary visual query specifically requires an 'ant trail close-up,' which is absent from th
-Scene 1: candidate download budget=900 MB (metadata relevance 0.91).
+Scene 2: visual check 2/20 via Groq key 1 (qwen/qwen3.8-27b) — REJECT (0.95): The primary visual query requires an 'epiphyte macro' (a close-up shot of plants growing on other plants). The provided frames show a wide aerial drone shot of a river gorge and forest canopy, which is a completely diffe
+Scene 2: candidate download budget=650 MB (metadata relevance 0.86).
 Quota-aware routing snapshot:
-  - Groq key 1 (qwen/qwen3.8-27b): 28.8% measured (RPD 998/1000, TPM 2303/8000)
+  - Groq key 1 (qwen/qwen3.8-27b): 24.1% measured (RPD 996/1000, TPM 1931/8000)
   - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
   - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
   Selected next: Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)
 Visual verifier: quota-aware selection -> Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
 Visual verifier Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) gave no evidence for 3 candidate(s); retiring this route.
 Quota-aware routing snapshot:
-  - Groq key 1 (qwen/qwen3.8-27b): 28.8% measured (RPD 998/1000, TPM 2303/8000)
+  - Groq key 1 (qwen/qwen3.8-27b): 24.1% measured (RPD 996/1000, TPM 1931/8000)
   - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
   Selected next: Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)
 Visual verifier: quota-aware selection -> Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
 Visual verifier Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) gave no evidence for 3 candidate(s); retiring this route.
 Quota-aware routing snapshot:
-  - Groq key 1 (qwen/qwen3.8-27b): 28.8% measured (RPD 998/1000, TPM 2303/8000)
+  - Groq key 1 (qwen/qwen3.8-27b): 24.1% measured (RPD 996/1000, TPM 1931/8000)
   Selected next: Groq key 1 (qwen/qwen3.8-27b)
 Visual verifier: quota-aware selection -> Groq key 1 (qwen/qwen3.8-27b) (attempt 1/3)...
-Visual verifier Groq key 1 (qwen/qwen3.8-27b) returned HTTP 429; temporary rate limit; retry after provider reset. It will be reconsidered after 30s. Detail: Groq visual verification HTTP 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 5512, Requested 2937. Please try again in 12.42s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing","type":"tokens","code":"rate_limit_exceeded"}} 
-All remaining visual routes are temporarily cooling down; waiting 173.0s for quota/service recovery (budget remaining 600.0s).
+Visual verifier Groq key 1 (qwen/qwen3.8-27b) returned HTTP 429; temporary rate limit; retry after provider reset. It will be reconsidered after 30s. Detail: Groq visual verification HTTP 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 5075, Requested 3012. Please try again in 9.317142857s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing","type":"tokens","code":"rate_limit_exceeded"}} 
+All remaining visual routes are temporarily cooling down; waiting 345.8s for quota/service recovery (budget remaining 600.0s).
 Quota-aware routing snapshot:
-  - Groq key 1 (qwen/qwen3.8-27b): 31.1% measured (Groq rate limit reached; retry after about 173s)
+  - Groq key 1 (qwen/qwen3.8-27b): 36.6% measured (Groq rate limit reached; retry after about 346s)
   Selected next: Groq key 1 (qwen/qwen3.8-27b)
 Visual verifier: quota-aware selection -> Groq key 1 (qwen/qwen3.8-27b) (attempt 2/3)...
-Visual verifier: Groq key 1 (qwen/qwen3.8-27b) returned REJECT (0.95).
-Scene 1: visual check 5/20 via Groq key 1 (qwen/qwen3.8-27b) — REJECT (0.95): The frames show a close-up of a green cactus stem with small white flowers or buds, not an ant trail. While the metadata mentions 'ant', the primary visual query requires a visible ant trail, which is absent.
-Scene 1: candidate download budget=650 MB (metadata relevance 0.72).
-Quota-aware routing snapshot:
-  - Groq key 1 (qwen/qwen3.8-27b): 62.2% measured (RPD 999/1000, TPM 4978/8000)
-  Selected next: Groq key 1 (qwen/qwen3.8-27b)
-Visual verifier: quota-aware selection -> Groq key 1 (qwen/qwen3.8-27b) (attempt 1/3)...
 Visual verifier Groq key 1 (qwen/qwen3.8-27b) reported no evidence (confidence 0.00, 1/3); asking the next verifier.
-Scene 1: candidate rejected/skipped (Internet Archive): All visual verification routes failed for this candidate. Groq key 1 (qwen/qwen3.8-27b): returned confidence 0.00, no evidence (The frames show a close-up of a textured, grey surface (likely concrete or stone) with no visible ants or ant trail. The) | Visual failover recovery wait budget exhausted; next provider reset is in 51982.2s.
+Scene 2: candidate rejected/skipped (Pixabay): All visual verification routes failed for this candidate. Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): returned confidence 0.00, no evidence (brief visible evidence and metadata basis) | Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): returned confidence 0.00, no evidence (brief visible evidence and 
 Traceback (most recent call last):
   File "/home/runner/work/auto-documentary-video/auto-documentary-video/main.py", line 6840, in fetch_footage
     ) = verify_footage_visually(
         ^^^^^^^^^^^^^^^^^^^^^^^^
   File "/home/runner/work/auto-documentary-video/auto-documentary-video/main.py", line 6086, in verify_footage_visually
     raise VisionVerificationError(
-VisionVerificationError: All visual verification routes failed for this candidate. Groq key 1 (qwen/qwen3.8-27b): returned confidence 0.00, no evidence (The frames show a close-up of a textured, grey surface (likely concrete or stone) with no visible ants or ant trail. The) | Visual failover recovery wait budget exhausted; next provider reset is in 51982.2s.
+VisionVerificationError: All visual verification routes failed for this candidate. Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): returned confidence 0.00, no evidence (brief visible evidence and metadata basis) | Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): returned confidence 0.00, no evidence (brief visible evidence and metadata basis) | Groq visual verification HTTP 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 5075, Requested 3012. Please try again in 9.317142857s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing","type":"tokens","code":"rate_limit_exceeded"}}  | Groq key 1 (qwen/qwen3.8-27b): returned confidence 0.00, no evidence (The primary visual query requires an 'epiphyte macro' (a close-up shot of plants growing on other plants). The provided ) | Visual failover recovery wait budget exhausted; next provider reset is in 51325.0s.
 
 The above exception was the direct cause of the following exception:
 
@@ -276,5 +546,5 @@ Traceback (most recent call last):
     fetch_footage(plan)
   File "/home/runner/work/auto-documentary-video/auto-documentary-video/main.py", line 7000, in fetch_footage
     raise RuntimeError(
-RuntimeError: Visual verification cannot continue after automatic provider failover. All visual verification routes failed for this candidate. Groq key 1 (qwen/qwen3.8-27b): returned confidence 0.00, no evidence (The frames show a close-up of a textured, grey surface (likely concrete or stone) with no visible ants or ant trail. The) | Visual failover recovery wait budget exhausted; next provider reset is in 51982.2s.
+RuntimeError: Visual verification cannot continue after automatic provider failover. All visual verification routes failed for this candidate. Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): returned confidence 0.00, no evidence (brief visible evidence and metadata basis) | Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): returned confidence 0.00, no evidence (brief visible evidence and metadata basis) | Groq visual verification HTTP 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 5075, Requested 3012. Please try again in 9.317142857s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing","type":"tokens","code":"rate_limit_exceeded"}}  | Groq key 1 (qwen/qwen3.8-27b): returned confidence 0.00, no evidence (The primary visual query requires an 'epiphyte macro' (a close-up shot of plants growing on other plants). The provided ) | Visual failover recovery wait budget exhausted; next provider reset is in 51325.0s.
 Markdown cleanup: no generated upgrade/validation files found.
