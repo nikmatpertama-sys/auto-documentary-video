@@ -5,55 +5,55 @@
     {
       "name": "research",
       "status": "completed",
-      "started_at_epoch": 1795881592.279568,
-      "finished_at_epoch": 1795881594.8160791,
-      "duration_seconds": 2.54
+      "started_at_epoch": 1795883505.5389822,
+      "finished_at_epoch": 1795883508.3005483,
+      "duration_seconds": 2.76
     },
     {
       "name": "documentary_plan_generation",
       "status": "completed",
-      "started_at_epoch": 1795881594.81626,
-      "finished_at_epoch": 1795881628.7060459,
-      "duration_seconds": 33.89
+      "started_at_epoch": 1795883508.3007383,
+      "finished_at_epoch": 1795883518.3417752,
+      "duration_seconds": 10.04
     },
     {
       "name": "fact_checking",
       "status": "completed",
-      "started_at_epoch": 1795881628.7063026,
-      "finished_at_epoch": 1795882416.5836656,
-      "duration_seconds": 787.88
+      "started_at_epoch": 1795883518.3420439,
+      "finished_at_epoch": 1795883894.0071275,
+      "duration_seconds": 375.67
     },
     {
       "name": "voiceover_and_subtitle_generation",
       "status": "completed",
-      "started_at_epoch": 1795882416.583933,
-      "finished_at_epoch": 1795882440.7694783,
-      "duration_seconds": 24.19
+      "started_at_epoch": 1795883894.007406,
+      "finished_at_epoch": 1795883908.7979653,
+      "duration_seconds": 14.79
     },
     {
       "name": "footage_search_download_and_visual_verification",
       "status": "failed",
-      "started_at_epoch": 1795882440.7698452,
-      "finished_at_epoch": 1795883000.1929896,
+      "started_at_epoch": 1795883908.7982972,
+      "finished_at_epoch": 1795884085.7850187,
       "failure_type": "RuntimeError",
-      "failure_message": "Visual verification cannot continue after automatic provider failover. All visual verification routes failed for this candidate. Groq visual verification HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 6741, Requested 3042. Please try again in 23.854285714s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}  | Visual failover recovery wait budget exhausted; next provider reset is in 259.2s."
+      "failure_message": "Scene 1 could not obtain verified relevant footage. None of the 23 candidates checked from 16 metadata-ranked candidates passed visual verification or downloaded successfully. Details: Internet Archive miteiya-kya-kalyug-ka-ant-hone-wala-hai_202007: Candidate file is 191.1 MB, above its relevance-based 180 MB download budget. | Wikimedia Commons 64302110: Clip is 200.3 MB, above the 180 MB relevance-based limit. Queries tried: ['ant mound aerial view', 'ant mound view', 'ant aerial', 'ant nest mound view', 'ant hill close', 'ant hill', 'ant macro closeup on natural leaf detailed footage', 'wild ant crawling on plant macro documentary video', 'ant mound aerial view drone overhead perspective high altitude wide shot']. No unrelated footage or diagram will be substituted."
     }
   ],
-  "voice_narration_duration": 118.882,
+  "voice_narration_duration": 71.229,
   "voice_provider": "Speechify",
   "voice": "geffen_32",
   "voice_model": "simba-3.5",
   "language": "en",
   "voiceover_manifest": "output/voiceover_manifest.json",
-  "cta": "If this story stayed with you, follow the channel for the next documentary, and tell me in the comments what you would want to know about Taal.",
+  "cta": "Follow us for the next hidden-world documentary and share your thoughts in the comments.",
   "cta_verification": {
-    "text": "If this story stayed with you, follow the channel for the next documentary, and tell me in the comments what you would want to know about Taal.",
-    "end": 118.882,
+    "text": "Follow us for the next hidden-world documentary and share your thoughts in the comments.",
+    "end": 71.229,
     "source": "script"
   },
   "failure": {
     "error_type": "RuntimeError",
-    "error_message": "Visual verification cannot continue after automatic provider failover. All visual verification routes failed for this candidate. Groq visual verification HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 6741, Requested 3042. Please try again in 23.854285714s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}  | Visual failover recovery wait budget exhausted; next provider reset is in 259.2s.",
-    "finished_at_epoch": 1795883000.195346
+    "error_message": "Scene 1 could not obtain verified relevant footage. None of the 23 candidates checked from 16 metadata-ranked candidates passed visual verification or downloaded successfully. Details: Internet Archive miteiya-kya-kalyug-ka-ant-hone-wala-hai_202007: Candidate file is 191.1 MB, above its relevance-based 180 MB download budget. | Wikimedia Commons 64302110: Clip is 200.3 MB, above the 180 MB relevance-based limit. Queries tried: ['ant mound aerial view', 'ant mound view', 'ant aerial', 'ant nest mound view', 'ant hill close', 'ant hill', 'ant macro closeup on natural leaf detailed footage', 'wild ant crawling on plant macro documentary video', 'ant mound aerial view drone overhead perspective high altitude wide shot']. No unrelated footage or diagram will be substituted.",
+    "finished_at_epoch": 1795884085.7869458
   }
 }

@@ -1,6 +1,6 @@
 Markdown cleanup: no generated upgrade/validation files found.
 Pipeline stage started: research
-1/8 Researching credible sources for: Volcano eruption
+1/8 Researching credible sources for: Ant colony life cycle
 Research complete: 4 source article(s) stored in research.json.
 Pipeline stage started: documentary_plan_generation
 2/8 Generating documentary plan from the research material...
@@ -13,466 +13,423 @@ Quota-aware routing snapshot:
   - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
   Selected next: OpenRouter key 1
 Quota-aware selection: OpenRouter key 1 (best currently known capacity).
-Documentary plan generated successfully by OpenRouter key 1.
+OpenRouter key 1: OpenRouter HTTP 429: {"error":{"message":"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit","code":429,"metadata":{"headers":{"X-RateLimit-Limit":"50","X-RateLimit-Remaining":"0","X-RateLimit-Reset":"1795910400000"},"limit_source":"openrouter_free_tier_daily","remedy_hint":"Wait for the daily reset (see X-RateLimit-Reset), or purchase credits to raise your free-model daily limit.","provider_name":null,"previous_errors":[{"code":429,"message":"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credit
+Rechecking provider availability and ranking the remaining routes...
+Quota-aware routing snapshot:
+  - Groq key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Gemini key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - DeepSeek key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Groq key 1
+Quota-aware selection: Groq key 1 (best currently known capacity).
+Documentary plan generated successfully by Groq key 1.
 Narration length is decided by the measured voice-over, not by a word count; the script is measured and extended after speech.
-Script ready: 428 words, 10 scenes.
+Script ready: 244 words, 8 scenes.
 Pipeline stage started: fact_checking
 3/8 Fact-checking claims against the research material...
 Quota-aware routing snapshot:
-  - Groq key 1: UNKNOWN (neutral scheduling; not yet observed)
-  - OpenRouter key 1: 100.0% measured ($100 of $100 remaining)
-  - Gemini key 1: UNKNOWN (neutral scheduling; not yet observed)
-  - DeepSeek key 1: UNKNOWN (neutral scheduling; not yet observed)
-  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
-  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
-  Selected next: OpenRouter key 1
-claim extraction: OpenRouter key 1: OpenRouter returned an unreadable response: Provider response did not contain a complete JSON object.; body={'id': 'gen-1795881628-hbnPhxF6LRHVpY1ZhwuI', 'object': 'chat.completion', 'created': 1795881628, 'model': 'baidu/ernie-5.5-flash-preview:free', 'provider': 'Baidu', 'system_fingerprint': None, 'service_tier': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': 'We need answer user\'s request. Need produce JSON only. Need classify every sentence exactly once. Need be careful sentence segmentation. Need copy verbatim. Need decide claims vs non_factual. Need include all sentences. Let\'s parse narration into sentences. Need exact punctuation. Let\'s list:\n\
-Quota-aware routing snapshot:
-  - Groq key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Groq key 1: 54.7% measured (RPD 999/1000, TPM 4378/8000)
   - Gemini key 1: UNKNOWN (neutral scheduling; not yet observed)
   - DeepSeek key 1: UNKNOWN (neutral scheduling; not yet observed)
   - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
   - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
   Selected next: Groq key 1
 Quota-aware routing snapshot:
-  - Groq key 1: 86.7% measured (RPD 996/1000, TPM 6937/8000)
-  - OpenRouter key 1: 100.0% measured ($100 of $100 remaining)
+  - Groq key 1: 6.1% measured (RPD 998/1000, TPM 490/8000)
   - Gemini key 1: UNKNOWN (neutral scheduling; not yet observed)
   - DeepSeek key 1: UNKNOWN (neutral scheduling; not yet observed)
   - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
   - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
-  Selected next: OpenRouter key 1
-fact check: OpenRouter key 1: OpenRouter returned an unreadable response: Provider response did not contain a complete JSON object.; body={'id': 'gen-1795881664-w89WaMgDHYvd233XMw4v', 'object': 'chat.completion', 'created': 1795881664, 'model': 'recursive/flint-v1.0:free', 'provider': 'Recursive', 'system_fingerprint': None, 'service_tier': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': 'We need answer only JSON object. Need process claims. Must follow schema exactly. Need be strict fact-checker using source material/source list plus universal knowledge. Need one entry per claim same order. Need verdict supported/unsupported/contradicted, evidence short reason, quote verbatim words from
+  Selected next: Gemini key 1
+AI connection issue; retrying once in 5s...
+Retrieved 5 additional source(s) for 5 rejected claim(s); re-verifying against the enriched brief.
 Quota-aware routing snapshot:
-  - Groq key 1: 86.7% measured (RPD 996/1000, TPM 6937/8000)
-  - Gemini key 1: UNKNOWN (neutral scheduling; not yet observed)
-  - DeepSeek key 1: UNKNOWN (neutral scheduling; not yet observed)
-  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
-  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
-  Selected next: Groq key 1
-fact check: Groq key 1: Groq returned an unreadable response: Provider response did not contain a complete JSON object.; body={'id': 'chatcmpl-9890e78d-e875-41a7-b038-3f6ce55743fe', 'object': 'chat.completion', 'created': 1795881766, 'model': 'openai/gpt-oss-120b', 'choices': [{'index': 0, 'message': {'role': 'assistant', 'content': '{"claims": [{"claim": "Forty-three years of silence ended in a single afternoon.", "verdict": "supported", "evidence": "The eruption occurred 43 years after the previous one, ending a long period of inactivity.", "quote": "43 years after its previous eruption in 1977", "source_id": "S1"}, {"claim": "On the twelfth of January, 2020, Taal Volcano — in Batangas, in the Philippines — woke up.", "verdict": "supported", "evidence": "The volcano began erupting on that date in Batangas.", "quo
-Quota-aware routing snapshot:
+  - Groq key 1: 6.1% measured (RPD 998/1000, TPM 490/8000)
   - Gemini key 1: UNKNOWN (neutral scheduling; not yet observed)
   - DeepSeek key 1: UNKNOWN (neutral scheduling; not yet observed)
   - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
   - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
   Selected next: Gemini key 1
 Temporary AI service issue; retrying once in 5s...
-fact check: Gemini key 1: Gemini HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
+fact check with retrieved evidence: Gemini key 1: Gemini HTTP 429: {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 15h23m1.593222701s.",     "status": "RESOURCE_EXHAUSTED",     "details": [       {         "@type": "type.googleapis.com/google.rpc.Help
 Quota-aware routing snapshot:
+  - Groq key 1: 6.1% measured (RPD 998/1000, TPM 490/8000)
   - DeepSeek key 1: UNKNOWN (neutral scheduling; not yet observed)
   - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
   - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
   Selected next: DeepSeek key 1
-fact check: DeepSeek key 1: DeepSeek HTTP 402: {"error":{"message":"Insufficient Balance (request_id: c8de1d1a-ef29-4423-91d6-d2fa889db89e)","type":"insufficient_balance_error","param":null,"code":"invalid_request_error"}}
+fact check with retrieved evidence: DeepSeek key 1: DeepSeek HTTP 402: {"error":{"message":"Insufficient Balance (request_id: 4c226810-b53a-4a5c-ae3e-1745086794fb)","type":"insufficient_balance_error","param":null,"code":"invalid_request_error"}}
 Quota-aware routing snapshot:
+  - Groq key 1: 6.1% measured (RPD 998/1000, TPM 490/8000)
   - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
   - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
   Selected next: Cloudflare AI key pair 1
-Retrieved 5 additional source(s) for 7 rejected claim(s); re-verifying against the enriched brief.
+Fact check: 6 supported (6 with a cited source), 2 unsupported, 0 contradicted (overall revise); sentence coverage 100%.
 Quota-aware routing snapshot:
-  - Groq key 1: 59.5% measured (RPD 996/1000, TPM 4760/8000)
-  - OpenRouter key 1: 100.0% measured ($100 of $100 remaining)
-  - Gemini key 1: UNKNOWN (neutral scheduling; temporary provider error HTTP 503)
-  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
-  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
-  Selected next: OpenRouter key 1
-fact check with retrieved evidence: OpenRouter key 1: OpenRouter returned an unreadable response: Provider response did not contain a complete JSON object.; body={'id': 'gen-1795881818-QnEBdS2QE8CzLU5xILOa', 'object': 'chat.completion', 'created': 1795881818, 'model': 'particle-ai/particle-1:free', 'provider': 'Particle AI', 'system_fingerprint': None, 'service_tier': 'free', 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': 'We need answer only JSON object. Need verify claims against source material and general knowledge. Need one entry per claim in order. Need strict. Need quote verbatim at least 4 words for supported. Need source_id. Need overall pass/revise/fail. Need assess each.\n\nWe have source material excerpt
-Quota-aware routing snapshot:
-  - Groq key 1: 59.5% measured (RPD 996/1000, TPM 4760/8000)
-  - Gemini key 1: UNKNOWN (neutral scheduling; temporary provider error HTTP 503)
-  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
-  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
-  Selected next: Groq key 1
-Fact check: 22 supported (21 with a cited source), 1 unsupported, 0 contradicted (overall revise); sentence coverage 97%.
-Quota-aware routing snapshot:
-  - Groq key 1: 46.0% measured (RPD 996/1000, TPM 3677/8000)
-  - OpenRouter key 1: 100.0% measured ($100 of $100 remaining)
-  - Gemini key 1: UNKNOWN (neutral scheduling; temporary provider error HTTP 503)
-  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
-  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
-  Selected next: OpenRouter key 1
-Quota-aware routing snapshot:
-  - Groq key 1: 46.0% measured (RPD 996/1000, TPM 3677/8000)
-  - OpenRouter key 1: 100.0% measured ($100 of $100 remaining)
-  - Gemini key 1: UNKNOWN (neutral scheduling; temporary provider error HTTP 503)
-  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
-  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
-  Selected next: OpenRouter key 1
-claim extraction: OpenRouter key 1: OpenRouter returned an unreadable response: Provider response did not contain a complete JSON object.; body={'id': 'gen-1795881950-wwBpNtwRrtnV3wDUGhGX', 'object': 'chat.completion', 'created': 1795881950, 'model': 'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free', 'provider': 'Nvidia', 'system_fingerprint': None, 'service_tier': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': 'We need to parse the narration sentence by sentence. The narration text is given as a block. Need to split into sentences. Must copy each sentence exactly as written, including punctuation. Then classify each sentence into either "claims" (if it asserts a verifiable fact about the 
-Quota-aware routing snapshot:
-  - Groq key 1: 46.0% measured (RPD 996/1000, TPM 3677/8000)
-  - Gemini key 1: UNKNOWN (neutral scheduling; temporary provider error HTTP 503)
-  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
-  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
-  Selected next: Cloudflare AI key pair 2
-Claim extraction skipped 2 sentence(s); 1 were recovered as claims for verification.
-Quota-aware routing snapshot:
-  - Groq key 1: 46.0% measured (RPD 996/1000, TPM 3677/8000)
-  - OpenRouter key 1: 100.0% measured ($100 of $100 remaining)
-  - Gemini key 1: UNKNOWN (neutral scheduling; temporary provider error HTTP 503)
-  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
-  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
-  Selected next: OpenRouter key 1
-fact-check re-verification: OpenRouter key 1: OpenRouter returned an unreadable response: Provider response did not contain a complete JSON object.; body={'id': 'gen-1795882026-FZEe32HoNYBOCPouuFqv', 'object': 'chat.completion', 'created': 1795882026, 'model': 'baidu/ernie-5.5-flash-preview:free', 'provider': 'Baidu', 'system_fingerprint': None, 'service_tier': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': 'We need answer user\'s request: produce only valid JSON object with claims array and overall. Need fact-check each claim using source material and source list. Need be strict. Need analyze in English (same language as user). Need ensure final only JSON no markdown.\n\nWe need verify 24 claims. Need
-Quota-aware routing snapshot:
-  - Groq key 1: 46.0% measured (RPD 996/1000, TPM 3677/8000)
-  - Gemini key 1: UNKNOWN (neutral scheduling; temporary provider error HTTP 503)
-  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
-  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
-  Selected next: Gemini key 1
-Temporary AI service issue; retrying once in 5s...
-fact-check re-verification: Gemini key 1: Gemini HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
-Quota-aware routing snapshot:
-  - Groq key 1: 46.0% measured (RPD 996/1000, TPM 3677/8000)
-  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
-  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
-  Selected next: Cloudflare AI key pair 1
-Fact check after repair 1: 17 supported, 7 unsupported, 0 contradicted.
-Quota-aware routing snapshot:
-  - Groq key 1: 46.0% measured (RPD 996/1000, TPM 3677/8000)
-  - OpenRouter key 1: 100.0% measured ($100 of $100 remaining)
-  - Gemini key 1: UNKNOWN (neutral scheduling; temporary provider error HTTP 503)
-  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
-  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
-  Selected next: OpenRouter key 1
-fact-check repair: OpenRouter key 1: OpenRouter returned an unreadable response: Provider response did not contain a complete JSON object.; body={'id': 'gen-1795882098-KTR8cUnaTDdvqtfjxxQL', 'object': 'chat.completion', 'created': 1795882098, 'model': 'particle-ai/particle-1:free', 'provider': 'Particle AI', 'system_fingerprint': None, 'service_tier': 'free', 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': 'We need answer only JSON object same schema. Need correct script removing/softening problem claims. Need keep same story and visual queries. Exactly 10 scenes each narration etc. Need ensure factual claims supported by source. Need not add new numbers/dates/quotations unless source. Need at least 
-Quota-aware routing snapshot:
-  - Groq key 1: 46.0% measured (RPD 996/1000, TPM 3677/8000)
-  - Gemini key 1: UNKNOWN (neutral scheduling; temporary provider error HTTP 503)
+  - Groq key 1: 6.1% measured (RPD 998/1000, TPM 490/8000)
   - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
   - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
   Selected next: Cloudflare AI key pair 2
 Quota-aware routing snapshot:
-  - Groq key 1: 46.0% measured (RPD 996/1000, TPM 3677/8000)
-  - OpenRouter key 1: 100.0% measured ($100 of $100 remaining)
-  - Gemini key 1: UNKNOWN (neutral scheduling; temporary provider error HTTP 503)
-  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
-  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
-  Selected next: OpenRouter key 1
-Quota-aware routing snapshot:
-  - Groq key 1: 46.0% measured (RPD 996/1000, TPM 3677/8000)
-  - OpenRouter key 1: 100.0% measured ($100 of $100 remaining)
-  - Gemini key 1: UNKNOWN (neutral scheduling; temporary provider error HTTP 503)
-  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
-  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
-  Selected next: OpenRouter key 1
-fact-check re-verification: OpenRouter key 1: OpenRouter returned an unreadable response: Provider response did not contain a complete JSON object.; body={'id': 'gen-1795882167-j6F9yeipHJefMEKGQXLs', 'object': 'chat.completion', 'created': 1795882167, 'model': 'baidu/ernie-5.5-flash-preview:free', 'provider': 'Baidu', 'system_fingerprint': None, 'service_tier': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': 'Let me work through each claim carefully against the source material.\n\nThe source material is primarily S1 (2020–2022 Taal Volcano eruptions), S2 (Volcano), S3 (Letusan Gunung Taal 2020), S4 (Gunung berapi), S5 (Volcanic eruption), S6 (2019 Whakaari), S7 (Taal Volcano), S8 (David A. Johnston), S9
-Quota-aware routing snapshot:
-  - Groq key 1: 46.0% measured (RPD 996/1000, TPM 3677/8000)
-  - Gemini key 1: UNKNOWN (neutral scheduling; temporary provider error HTTP 503)
-  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
-  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
-  Selected next: Gemini key 1
-Temporary AI service issue; retrying once in 5s...
-fact-check re-verification: Gemini key 1: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=180)
-Quota-aware routing snapshot:
-  - Groq key 1: 46.0% measured (RPD 996/1000, TPM 3677/8000)
+  - Groq key 1: 6.1% measured (RPD 998/1000, TPM 490/8000)
   - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
   - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
   Selected next: Cloudflare AI key pair 1
-Fact check after repair 2: 15 supported, 0 unsupported, 0 contradicted.
-Fact check stored in fact_check.json (overall pass, 15 claim(s) checked).
+Quota-aware routing snapshot:
+  - Groq key 1: 6.1% measured (RPD 998/1000, TPM 490/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 2
+Fact check after repair 1: 6 supported, 3 unsupported, 0 contradicted.
+Quota-aware routing snapshot:
+  - Groq key 1: 6.1% measured (RPD 998/1000, TPM 490/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 1
+Quota-aware routing snapshot:
+  - Groq key 1: 6.1% measured (RPD 998/1000, TPM 490/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 2
+Quota-aware routing snapshot:
+  - Groq key 1: 6.1% measured (RPD 998/1000, TPM 490/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 1
+Fact check after repair 2: 8 supported, 0 unsupported, 0 contradicted.
+Fact check stored in fact_check.json (overall pass, 8 claim(s) checked).
 Pipeline stage started: voiceover_and_subtitle_generation
 4/8 Generating the verified voice-over and subtitles...
-Speechify voice catalog key slot 1 unavailable; trying the next configured key: Speechify voice catalog HTTP 403: {"error":{"code":"insufficient_scope","message":"You do not have permission to perform this operation."},"request_id":"021d5be5e45d539627830fc1"}
+Speechify voice catalog key slot 1 unavailable; trying the next configured key: Speechify voice catalog HTTP 403: {"error":{"code":"insufficient_scope","message":"You do not have permission to perform this operation."},"request_id":"509173975e32155e88e4aa78"}
 
 Speechify voice catalog is not readable with the configured credential (403 insufficient_scope is a token scope limit, not a bad key). Falling back to the documented shared voice id.
-Speechify VO sentence 1/17 rendered (3.84s).
-Speechify VO sentence 2/17 rendered (6.35s).
-Speechify VO sentence 3/17 rendered (3.81s).
-Speechify VO sentence 4/17 rendered (6.53s).
-Speechify VO sentence 5/17 rendered (1.78s).
-Speechify VO sentence 6/17 rendered (3.06s).
-Speechify VO sentence 7/17 rendered (7.05s).
-Speechify VO sentence 8/17 rendered (2.15s).
-Speechify VO sentence 9/17 rendered (4.33s).
-Speechify VO sentence 10/17 rendered (13.25s).
-Speechify VO sentence 11/17 rendered (10.70s).
-Speechify VO sentence 12/17 rendered (6.89s).
-Speechify VO sentence 13/17 rendered (8.13s).
-Speechify VO sentence 14/17 rendered (6.32s).
-Speechify VO sentence 15/17 rendered (10.35s).
-Speechify VO sentence 16/17 rendered (11.07s).
-Speechify VO sentence 17/17 rendered (7.32s).
+Speechify VO sentence 1/10 rendered (4.01s).
+Speechify VO sentence 2/10 rendered (7.23s).
+Speechify VO sentence 3/10 rendered (4.51s).
+Speechify VO sentence 4/10 rendered (7.98s).
+Speechify VO sentence 5/10 rendered (3.96s).
+Speechify VO sentence 6/10 rendered (8.50s).
+Speechify VO sentence 7/10 rendered (6.51s).
+Speechify VO sentence 8/10 rendered (8.87s).
+Speechify VO sentence 9/10 rendered (11.07s).
+Speechify VO sentence 10/10 rendered (4.73s).
 Voice-over provider: Speechify (model simba-3.5, voice geffen_32, locale en-US).
-VO audio check: 119.18s, mean -23.3 dBFS, peak -3.0 dBFS
-VO timeline ready: 119.18s (minimum 70s; no maximum duration).
-CTA verified in the audio: final spoken sentence ends at 118.88s (follow + comment).
-Voice-over verified: 118.88s of narration (minimum 70s), ending with the spoken CTA: If this story stayed with you, follow the channel for the next documentary, and tell me in the comments what you would want to know about Taal.
+VO audio check: 71.53s, mean -23.7 dBFS, peak -6.5 dBFS
+VO timeline ready: 71.53s (minimum 70s; no maximum duration).
+CTA verified in the audio: final spoken sentence ends at 71.23s (Follow + comment).
+Voice-over verified: 71.23s of narration (minimum 70s), ending with the spoken CTA: Follow us for the next hidden-world documentary and share your thoughts in the comments.
 Pipeline stage started: footage_search_download_and_visual_verification
 5/8 Searching, downloading and visually verifying footage...
-Footage request budget for 10 scene(s): Coverr=30, Internet Archive=240, Wikimedia Commons=200, NASA=240, Web Search=120, Google Search=70. Cached searches do not consume it.
+Footage request budget for 8 scene(s): Coverr=30, Internet Archive=240, Wikimedia Commons=200, NASA=240, Web Search=104, Google Search=64. Cached searches do not consume it.
 Footage discovery priority: Coverr native-vertical API -> Internet Archive -> Wikimedia Commons -> NASA -> Google Search direct reusable-video files. Coverr vertical/free/non-AI search is enabled via COVERR_API_KEY. Pexels/Pixabay remain disabled unless explicitly enabled.
 Visual verification enabled with automatic failover: Groq (1 key(s), qwen/qwen3.8-27b) -> OpenRouter (1 key(s), nvidia/nemotron-3.5-super-vl:free) -> OpenRouter backup model (inclusionai/ling-3.2-flash:free) -> Gemini (1 key(s), gemini-3.8-flash) -> Cloudflare Workers AI (2 key pair(s), @cf/meta/llama-3.2-11b-vision-instruct). Minimum confidence=0.72.
 Scene 1: applying metadata anchors independently to each of 6 search variants.
   Coverr: 0 candidate(s); source result cached.
-  Internet Archive: 30 item(s) matched 'volcano erupting dusk wide shot' but none had a reusable licence and a usable video file (16 rejected for licence).
-  Internet Archive: relaxed query 'volcano erupting dusk' produced 1 candidate(s).
+  Internet Archive: 30 item(s) matched 'ant mound aerial view' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'ant mound aerial' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: relaxed query 'ant mound' produced 1 candidate(s).
   Internet Archive: 1 candidate(s); source result cached.
-  Wikimedia Commons: relaxed query 'volcano erupting' produced 18 candidate(s).
-  Wikimedia Commons: 18 candidate(s); source result cached.
-  NASA: 0 candidate(s); source result cached.
-  DuckDuckGo web discovery: 0 result page(s).
-  Google web discovery: 0 result page(s).
-  Web Search: 0 candidate(s); source result cached.
-  DuckDuckGo web discovery: 0 result page(s).
-  Google web discovery: 0 result page(s).
-  Google Search: 0 candidate(s); source result cached.
-  Pixabay: 25 candidate(s); source result cached.
-  Internet Archive: 1 candidate(s); source result cached.
-  Wikimedia Commons: relaxed query 'volcano erupting' produced 18 candidate(s).
-  Wikimedia Commons: 18 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'ant mound' produced 15 candidate(s).
+  Wikimedia Commons: 15 candidate(s); source result cached.
   NASA: 0 candidate(s); source result cached.
   DuckDuckGo web discovery: 0 result page(s).
   Google web discovery: 0 result page(s).
   Web Search: 0 candidate(s); source result cached.
   DuckDuckGo web discovery: 0 result page(s).
 Web Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
-  Google web discovery unavailable: 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Dvolcano%2Berupting%2Bdusk%2Bvideo%2B%2528%2522creative%
+  Google web discovery unavailable: 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Dant%2Bmound%2Baerial%2Bview%2Bvideo%2B%2528%2522creativ
   Google Search: 0 candidate(s); source result cached.
   Pixabay: 25 candidate(s); source result cached.
-  Internet Archive: 30 item(s) matched 'volcano wide' but none had a reusable licence and a usable video file (16 rejected for licence).
-  Internet Archive: 30 item(s) matched 'volcano' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'ant mound view' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: relaxed query 'ant mound' produced 1 candidate(s).
+  Internet Archive: 1 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'ant mound' produced 15 candidate(s).
+  Wikimedia Commons: 15 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Web Search: skipped during persisted cooldown (86s remaining); no stale cache available.
+Google Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+Google Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+  Google Search search unavailable for 'ant mound view': 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Dant%2Bmound%2Bview%2Bfiletype%253Amp4%2B%2528%2522public%2Bdomain%2522%2BOR%2B%2522Creative%2BCommons%2522%2BOR%2BCC0%2BOR%2B%2522CC%2BBY%2522%2529%26num%3D30%26filter%3D0&q=EgQoQTjkGJqHrNgGIjCXHdyL2SASXBRkguZbAWuajoOBzYk8ScAk4dA6LD-YLh_8t4ucxJqIW2DpYtM8q7oyAnJSWgFDYKjlwZrnyLmyMg
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 1 candidate(s); source result cached.
+  Wikimedia Commons: 20 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Web Search: skipped during persisted cooldown (83s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (87s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'ant nest mound view' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: relaxed query 'ant nest mound' produced 1 candidate(s).
+  Internet Archive: 1 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'ant nest mound' produced 15 candidate(s).
+  Wikimedia Commons: 15 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Web Search: skipped during persisted cooldown (77s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (82s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'ant hill close' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'ant hill' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'ant' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: 5 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Web Search: skipped during persisted cooldown (74s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (78s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'ant hill' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'ant' but none had a reusable licence and a usable video file (16 rejected for licence).
   Internet Archive: 0 candidate(s); source result cached.
   Wikimedia Commons: 12 candidate(s); source result cached.
-  NASA: 2 candidate(s); source result cached.
-  Web Search: skipped during persisted cooldown (85s remaining); no stale cache available.
-  Web page discovery stopped: Web Search is in cooldown for about 85s; request skipped.
-  Google Search: 0 candidate(s); source result cached.
-  Pixabay: 25 candidate(s); source result cached.
-  Internet Archive: 30 item(s) matched 'lava erupting dusk' but none had a reusable licence and a usable video file (16 rejected for licence).
-  Internet Archive: 30 item(s) matched 'lava erupting' but none had a reusable licence and a usable video file (16 rejected for licence).
-  Internet Archive: 30 item(s) matched 'lava' but none had a reusable licence and a usable video file (16 rejected for licence).
-  Internet Archive: 0 candidate(s); source result cached.
-  Wikimedia Commons: relaxed query 'lava erupting' produced 20 candidate(s).
-  Wikimedia Commons: 20 candidate(s); source result cached.
-  NASA: 0 candidate(s); source result cached.
-  Web Search: skipped during persisted cooldown (79s remaining); no stale cache available.
-  Web page discovery stopped: Web Search is in cooldown for about 79s; request skipped.
-  Google Search: 0 candidate(s); source result cached.
-  Pixabay: 25 candidate(s); source result cached.
-  Internet Archive: 30 item(s) matched 'ash plume rising island volcano' but none had a reusable licence and a usable video file (16 rejected for licence).
-  Internet Archive: 30 item(s) matched 'ash plume rising' but none had a reusable licence and a usable video file (16 rejected for licence).
-  Internet Archive: relaxed query 'ash plume' produced 1 candidate(s).
-  Internet Archive: 1 candidate(s); source result cached.
-  Wikimedia Commons: relaxed query 'ash plume' produced 19 candidate(s).
-  Wikimedia Commons: 19 candidate(s); source result cached.
   NASA: 0 candidate(s); source result cached.
   Web Search: skipped during persisted cooldown (71s remaining); no stale cache available.
-  Web page discovery stopped: Web Search is in cooldown for about 71s; request skipped.
-  Google Search: 0 candidate(s); source result cached.
+  Google Search: skipped during persisted cooldown (76s remaining); no stale cache available.
   Pixabay: 25 candidate(s); source result cached.
-  Internet Archive: 1 candidate(s); source result cached.
-  Wikimedia Commons: 20 candidate(s); source result cached.
-  NASA: 2 candidate(s); source result cached.
-  Web Search: skipped during persisted cooldown (68s remaining); no stale cache available.
-  Web page discovery stopped: Web Search is in cooldown for about 66s; request skipped.
-  Google Search: 0 candidate(s); source result cached.
-  Pixabay: 25 candidate(s); source result cached.
-Scene 1: footage discovery summary — strict=265, relaxed=0, ranked=21, partial-metadata-for-visual-review=0, visual-check-limit=26; filtered=resolution:5, duration:25, relevance:46, context:3
-Scene 1: portrait metadata hints=3; orientation deferred to downloaded-file ffprobe=17.
-Scene 1: 88 metadata-qualified candidate(s) across 6 search variants; checking up to 21 candidates.
-  Candidate rank 1: Wikimedia Commons ID=164268244 score=0.92 match=3/3 query='volcano ash plume' metadata=File:Ash Plume Emitting From White Island Volcano (CIRA 2024-08-22 - nolabels portrait).webm The White Island volcano located just north of New Zealand has been
-  Candidate rank 2: Wikimedia Commons ID=164268283 score=0.92 match=3/3 query='volcano ash plume' metadata=File:Ash Plume Emitting From White Island Volcano (CIRA 2024-08-22 - labels).webm The White Island volcano located just north of New Zealand has been continuall
-  Candidate rank 3: Wikimedia Commons ID=164355387 score=0.92 match=3/3 query='volcano ash plume' metadata=File:Ash Plume Emitting From White Island Volcano (CIRA 2024-08-22 - nolabels).webm The White Island volcano located just north of New Zealand has been continua
-  Candidate rank 4: NASA ID=GSFC_20160512_Volcanic_m12221_Ash score=0.72 match=3/3 query='volcano ash plume' metadata=Tracking Volcanic Ash With Satellites Volcano eruptions can wreak havoc on airplanes that fly through the clouds of ash and sulfur dioxide. The ash, in particul
-  Candidate rank 5: Pixabay ID=37079 score=0.79 match=1/1 query='volcano wide' metadata=ijen, crater, indonesia, mine, volcano, fog, java, miners, dangerous, landscape, nature, volcanic, sulfur, mountains, smoke https://pixabay.com/videos/id-37079/
-Scene 1: candidate download budget=900 MB (metadata relevance 0.92).
+Scene 1: footage discovery summary — strict=103, relaxed=0, ranked=12, partial-metadata-for-visual-review=25, visual-check-limit=26; filtered=metadata:133, relevance:4, context:6
+Scene 1: portrait metadata hints=2; orientation deferred to downloaded-file ffprobe=10.
+Scene 1: 36 metadata-qualified candidate(s) across 6 search variants; checking up to 12 candidates.
+  Candidate rank 1: Wikimedia Commons ID=100632019 score=1.00 match=2/2 query='ant hill' metadata=File:Activity on ant hill.webm Activity on an ant hill 
+  Candidate rank 2: Pixabay ID=15649 score=0.90 match=2/2 query='ant hill close' metadata=ants, anthill, ants nest, ant hill, wood ant hill, ant people, thread, mixed up, crawl https://pixabay.com/videos/id-15649/
+  Candidate rank 3: Pixabay ID=25739 score=0.90 match=2/2 query='ant hill close' metadata=ants, plants, nature, summer, garden, insects, leaf, green, ant hill, landscape, hill https://pixabay.com/videos/id-25739/
+  Candidate rank 4: Pixabay ID=23251 score=0.90 match=2/2 query='ant hill' metadata=ants, anthill, ant hill, insect, crawl, glade, wood ant hill, wildlife, wood ant, colony https://pixabay.com/videos/id-23251/
+  Candidate rank 5: Pixabay ID=9142 score=0.90 match=2/2 query='ant hill' metadata=ants, ant hill, bugs, insects, swarm, forest https://pixabay.com/videos/id-9142/
+Scene 1: candidate download budget=900 MB (metadata relevance 1.00).
 Quota-aware routing snapshot:
-  - Groq key 1 (qwen/qwen3.8-27b): 46.0% measured (RPD 996/1000, TPM 3677/8000)
-  - OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free): 100.0% measured ($100 of $100 remaining)
-  - OpenRouter key 1 (inclusionai/ling-3.2-flash:free): 100.0% measured ($100 of $100 remaining)
-  - Gemini key 1 (gemini-3.8-flash): UNKNOWN (neutral scheduling; temporary provider error HTTP 503)
-  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
-  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
-  Selected next: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free)
-Visual verifier: quota-aware selection -> OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) (attempt 1/3)...
-Visual verifier: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) returned REJECT (0.00).
-Scene 1: visual check 1/21 via OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) — REJECT (0.00): Satellite imagery shows an ash plume over White Island, New Zealand, not a wide shot of Taal Volcano erupting at dusk in the Philippines; metadata and visuals conflict with the primary query.
-Scene 1: candidate download budget=900 MB (metadata relevance 0.92).
-Quota-aware routing snapshot:
-  - Groq key 1 (qwen/qwen3.8-27b): 46.0% measured (RPD 996/1000, TPM 3677/8000)
-  - OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free): 100.0% measured ($100 of $100 remaining)
-  - OpenRouter key 1 (inclusionai/ling-3.2-flash:free): 100.0% measured ($100 of $100 remaining)
-  - Gemini key 1 (gemini-3.8-flash): UNKNOWN (neutral scheduling; temporary provider error HTTP 503)
-  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
-  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
-  Selected next: OpenRouter key 1 (inclusionai/ling-3.2-flash:free)
-Visual verifier: quota-aware selection -> OpenRouter key 1 (inclusionai/ling-3.2-flash:free) (attempt 1/3)...
-Visual verifier OpenRouter key 1 (inclusionai/ling-3.2-flash:free) has a non-retryable configuration/auth error (HTTP 404); disabling this route. Detail: OpenRouter visual verification HTTP 404: {"error":{"message":"This model is unavailable for free. The paid version is available now - use this slug instead: inclusionai/ling-3.2-flash","code":404},"user_id":"user_3MTit2u509g6tN6XA61JvYMNVrh"}
-Quota-aware routing snapshot:
-  - Groq key 1 (qwen/qwen3.8-27b): 46.0% measured (RPD 996/1000, TPM 3677/8000)
-  - OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free): 100.0% measured ($100 of $100 remaining)
-  - Gemini key 1 (gemini-3.8-flash): UNKNOWN (neutral scheduling; temporary provider error HTTP 503)
-  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
-  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
-  Selected next: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free)
-Visual verifier: quota-aware selection -> OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) (attempt 1/3)...
-Visual verifier: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) returned REJECT (0.00).
-Scene 1: visual check 2/21 via OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) — REJECT (0.00): Frames show satellite ash data over New Zealand's North Island, not a wide shot of a volcano erupting at dusk; metadata identifies White Island, conflicting with narration's Taal Volcano.
-Scene 1: candidate download budget=900 MB (metadata relevance 0.92).
-Quota-aware routing snapshot:
-  - Groq key 1 (qwen/qwen3.8-27b): 46.0% measured (RPD 996/1000, TPM 3677/8000)
-  - OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free): 100.0% measured ($100 of $100 remaining)
-  - Gemini key 1 (gemini-3.8-flash): UNKNOWN (neutral scheduling; temporary provider error HTTP 503)
-  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
-  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
-  Selected next: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free)
-Visual verifier: quota-aware selection -> OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) (attempt 1/3)...
-Visual verifier: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) returned REJECT (0.00).
-Scene 1: visual check 3/21 via OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) — REJECT (0.00): The frames show a satellite map of New Zealand with an ash plume, not a wide shot of a volcano erupting at dusk; the main subject and requested shot type are absent.
-Scene 1: candidate download budget=650 MB (metadata relevance 0.72).
-Scene 1: candidate rejected/skipped (NASA): Downloaded source is neither native 9:16 nor a supported landscape source for content-aware reframing: 640x360 (aspect 1.7778).
-Scene 1: candidate download budget=650 MB (metadata relevance 0.79).
-Quota-aware routing snapshot:
-  - Groq key 1 (qwen/qwen3.8-27b): 46.0% measured (RPD 996/1000, TPM 3677/8000)
-  - OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free): 100.0% measured ($100 of $100 remaining)
-  - Gemini key 1 (gemini-3.8-flash): UNKNOWN (neutral scheduling; temporary provider error HTTP 503)
-  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
-  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
-  Selected next: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free)
-Visual verifier: quota-aware selection -> OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) (attempt 1/3)...
-Visual verifier: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) returned PASS (0.82).
-Scene 1: visual check 5/21 via OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) — PASS (0.82): The frames show a wide shot of a volcanic crater with a lake and rising steam/smoke at dusk-like lighting, matching the volcano eruption scene query. Metadata identifies Ijen crater in Indonesia, supporting the volcanic 
-Quota-aware routing snapshot:
-  - Groq crop tracker key 1 (qwen/qwen3.8-27b): 46.0% measured (RPD 996/1000, TPM 3677/8000)
-  - OpenRouter crop tracker key 1 (nvidia/nemotron-3.5-super-vl:free): 100.0% measured ($100 of $100 remaining)
-  - OpenRouter crop tracker key 1 (inclusionai/ling-3.2-flash:free): 100.0% measured ($100 of $100 remaining)
-  - Gemini crop tracker key 1 (gemini-3.8-flash): UNKNOWN (neutral scheduling; temporary provider error HTTP 503)
-  Selected next: OpenRouter crop tracker key 1 (nvidia/nemotron-3.5-super-vl:free)
-Smart crop planner: OpenRouter crop tracker key 1 (nvidia/nemotron-3.5-super-vl:free) tracked 6 frames for 'volcanic crater with steaming lake and surrounding mountain slopes'; all boxes fit inside 9:16.
-Quota-aware routing snapshot:
-  - Groq key 1 (qwen/qwen3.8-27b): 46.0% measured (RPD 996/1000, TPM 3677/8000)
-  - OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free): 100.0% measured ($100 of $100 remaining)
-  - Gemini key 1 (gemini-3.8-flash): UNKNOWN (neutral scheduling; temporary provider error HTTP 503)
-  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
-  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
-  Selected next: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free)
-Visual verifier: quota-aware selection -> OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) (attempt 1/3)...
-Visual verifier OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) will not be retried (HTTP 429; OpenRouter account-wide free-model daily quota is exhausted). Detail: OpenRouter visual verification HTTP 429: {"error":{"message":"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit","code":429,"metadata":{"headers":{"X-RateLimit-Limit":"50","X-RateLimit-Remaining":"0","X-RateLimit-Reset":"1795910400000"},"limit_source":"openrouter_free_tier_daily","remedy_hint":"Wait for the daily reset (see X-RateLimit-Reset), or purchase credits
-Quota-aware routing snapshot:
-  - Groq key 1 (qwen/qwen3.8-27b): 46.0% measured (RPD 996/1000, TPM 3677/8000)
-  - Gemini key 1 (gemini-3.8-flash): UNKNOWN (neutral scheduling; temporary provider error HTTP 503)
-  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
-  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
-  Selected next: Gemini key 1 (gemini-3.8-flash)
-Visual verifier: quota-aware selection -> Gemini key 1 (gemini-3.8-flash) (attempt 1/3)...
-AI connection issue; retrying once in 5s...
-Visual verifier Gemini key 1 (gemini-3.8-flash) timed out; temporary provider HTTP 408; wait 25s before retry.
-Quota-aware routing snapshot:
-  - Groq key 1 (qwen/qwen3.8-27b): 46.0% measured (RPD 996/1000, TPM 3677/8000)
+  - Groq key 1 (qwen/qwen3.8-27b): 6.1% measured (RPD 998/1000, TPM 490/8000)
   - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
   - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
   Selected next: Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)
 Visual verifier: quota-aware selection -> Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
-Visual verifier Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) returned unusable output; disabling this route. Detail: Cloudflare Vision did not return valid JSON: Provider response did not contain a complete JSON object.; response preview='{"relevant": false, "confidence": 0.0, "reason": "no visible volcano, no dusk, no wide shot, no Taal Volcano, no Batangas, no Philippines, no 2020 eruption, no steaming lake, no surrounding mountain slopes, no volcanic crater, no mine, no sulfur, no dangerous miners, no landscape, no nature, no volcanic, no mountains, no smoke, no ijen, no crater, '
+Visual verifier: Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) returned REJECT (0.00).
+Scene 1: visual check 1/12 via Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) — REJECT (0.00): brief visible evidence and metadata basis
+Scene 1: candidate download budget=900 MB (metadata relevance 0.90).
 Quota-aware routing snapshot:
-  - Groq key 1 (qwen/qwen3.8-27b): 46.0% measured (RPD 996/1000, TPM 3677/8000)
+  - Groq key 1 (qwen/qwen3.8-27b): 6.1% measured (RPD 998/1000, TPM 490/8000)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
   - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
   Selected next: Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)
 Visual verifier: quota-aware selection -> Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
-Visual verifier Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) returned unusable output; disabling this route. Detail: Cloudflare Vision did not return valid JSON: Provider response did not contain a complete JSON object.; response preview='{"relevant": false, "confidence": 0.0, "reason": "no visible volcano, no dusk, no wide shot, no Taal Volcano, no Batangas, no Philippines, no January 12, 2020, no eruption, no steaming lake, no surrounding mountain slopes, no volcanic crater, no mine, no sulfur, no dangerous miners, no landscape, no nature, no volcanic, no mountains, no smoke, no f'
+Visual verifier: Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) returned REJECT (0.00).
+Scene 1: visual check 2/12 via Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) — REJECT (0.00): brief visible evidence and metadata basis
+Scene 1: candidate download budget=900 MB (metadata relevance 0.90).
 Quota-aware routing snapshot:
-  - Groq key 1 (qwen/qwen3.8-27b): 46.0% measured (RPD 996/1000, TPM 3677/8000)
-  - Gemini key 1 (gemini-3.8-flash): UNKNOWN (neutral scheduling; temporary provider error HTTP 503)
-  Selected next: Gemini key 1 (gemini-3.8-flash)
-Visual verifier: quota-aware selection -> Gemini key 1 (gemini-3.8-flash) (attempt 2/3)...
-Temporary AI service issue; retrying once in 5s...
-Visual verifier Gemini key 1 (gemini-3.8-flash) returned HTTP 503; temporary provider HTTP 503. It will be reconsidered after 20s. Detail: Gemini visual verification HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
+  - Groq key 1 (qwen/qwen3.8-27b): 6.1% measured (RPD 998/1000, TPM 490/8000)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)
+Visual verifier: quota-aware selection -> Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
+Visual verifier: Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) returned REJECT (0.00).
+Scene 1: visual check 3/12 via Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) — REJECT (0.00): the main subject is not visible, and the frames contradict the requested shot type
+Scene 1: candidate download budget=900 MB (metadata relevance 0.90).
 Quota-aware routing snapshot:
-  - Groq key 1 (qwen/qwen3.8-27b): 46.0% measured (RPD 996/1000, TPM 3677/8000)
-  Selected next: Groq key 1 (qwen/qwen3.8-27b)
-Visual verifier: quota-aware selection -> Groq key 1 (qwen/qwen3.8-27b) (attempt 1/3)...
-Visual verifier: Groq key 1 (qwen/qwen3.8-27b) returned REJECT (0.95).
-Scene 1: post-crop verification via Groq key 1 (qwen/qwen3.8-27b) — REJECT (0.95): The frames show a dormant volcanic crater with a turquoise lake and steam vents (Ijen, Indonesia), not an active eruption. The primary query requires a volcano erupting, which is not visible.
-Scene 1: candidate download budget=650 MB (metadata relevance 0.79).
+  - Groq key 1 (qwen/qwen3.8-27b): 6.1% measured (RPD 998/1000, TPM 490/8000)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)
+Visual verifier: quota-aware selection -> Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
+Visual verifier: Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) returned REJECT (0.00).
+Scene 1: visual check 4/12 via Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) — REJECT (0.00): brief visible evidence and metadata basis
+Scene 1: candidate download budget=900 MB (metadata relevance 0.90).
 Quota-aware routing snapshot:
-  - Groq key 1 (qwen/qwen3.8-27b): 62.5% measured (RPD 999/1000, TPM 5000/8000)
-  Selected next: Groq key 1 (qwen/qwen3.8-27b)
-Visual verifier: quota-aware selection -> Groq key 1 (qwen/qwen3.8-27b) (attempt 1/3)...
-Visual verifier: Groq key 1 (qwen/qwen3.8-27b) returned REJECT (0.95).
-Scene 1: visual check 6/21 via Groq key 1 (qwen/qwen3.8-27b) — REJECT (0.95): The frames show a wide aerial shot of green, grassy hills and forested ridges during the day. There is no visible volcanic eruption, smoke, ash, or lava, and the lighting is bright daylight rather than dusk. The visual c
-Scene 1: candidate download budget=650 MB (metadata relevance 0.79).
+  - Groq key 1 (qwen/qwen3.8-27b): 6.1% measured (RPD 998/1000, TPM 490/8000)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)
+Visual verifier: quota-aware selection -> Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
+Visual verifier: Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) returned REJECT (0.00).
+Scene 1: visual check 5/12 via Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) — REJECT (0.00): no visible evidence of ant mound aerial view, and metadata does not support a specific geographic claim.
+Scene 1: candidate download budget=180 MB (metadata relevance 0.69).
 Quota-aware routing snapshot:
-  - Groq key 1 (qwen/qwen3.8-27b): 15.9% measured (RPD 998/1000, TPM 1269/8000)
-  Selected next: Groq key 1 (qwen/qwen3.8-27b)
-Visual verifier: quota-aware selection -> Groq key 1 (qwen/qwen3.8-27b) (attempt 1/3)...
-Visual verifier Groq key 1 (qwen/qwen3.8-27b) returned HTTP 429; temporary rate limit; retry after provider reset. It will be reconsidered after 30s. Detail: Groq visual verification HTTP 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 6867, Requested 2922. Please try again in 23.905714285s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing","type":"tokens","code":"rate_limit_exceeded"}} 
-All remaining visual routes are temporarily cooling down; waiting 16.4s for quota/service recovery (budget remaining 180.0s).
+  - Groq key 1 (qwen/qwen3.8-27b): 6.1% measured (RPD 998/1000, TPM 490/8000)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)
+Visual verifier: quota-aware selection -> Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
+Visual verifier: Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) returned REJECT (0.00).
+Scene 1: visual check 6/12 via Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) — REJECT (0.00): the primary visual query asks for an aerial view of an ant mound, but the frames show a close-up of an ant nest in a swimming pool rod, which does not match the requested shot type.
+Scene 1: candidate download budget=180 MB (metadata relevance 0.69).
 Quota-aware routing snapshot:
-  - Gemini key 1 (gemini-3.8-flash): UNKNOWN (neutral scheduling; temporary provider error HTTP 503)
-  Selected next: Gemini key 1 (gemini-3.8-flash)
-Visual verifier: quota-aware selection -> Gemini key 1 (gemini-3.8-flash) (attempt 1/3)...
-Temporary AI service issue; retrying once in 5s...
-Visual verifier Gemini key 1 (gemini-3.8-flash) timed out; temporary provider HTTP 408; wait 25s before retry.
-All remaining visual routes are temporarily cooling down; waiting 25.2s for quota/service recovery (budget remaining 163.6s).
+  - Groq key 1 (qwen/qwen3.8-27b): 6.1% measured (RPD 998/1000, TPM 490/8000)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)
+Visual verifier: quota-aware selection -> Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
+Visual verifier: Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) returned REJECT (0.00).
+Scene 1: visual check 7/12 via Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) — REJECT (0.00): no visible evidence of ant mound aerial view, and metadata does not support a tropical rainforest setting.
+Scene 1: candidate download budget=180 MB (metadata relevance 0.69).
 Quota-aware routing snapshot:
-  - Gemini key 1 (gemini-3.8-flash): UNKNOWN (neutral scheduling; temporary provider error HTTP 503)
-  Selected next: Gemini key 1 (gemini-3.8-flash)
-Visual verifier: quota-aware selection -> Gemini key 1 (gemini-3.8-flash) (attempt 2/3)...
-AI connection issue; retrying once in 5s...
-Visual verifier: Gemini key 1 (gemini-3.8-flash) returned REJECT (0.05).
-Scene 1: visual check 7/21 via Gemini key 1 (gemini-3.8-flash) — REJECT (0.05): The footage shows a peaceful, extinct or dormant volcanic crater covered in green vegetation in France, with no eruption occurring and not at dusk.
-Scene 1: candidate download budget=650 MB (metadata relevance 0.78).
+  - Groq key 1 (qwen/qwen3.8-27b): 6.1% measured (RPD 998/1000, TPM 490/8000)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)
+Visual verifier: quota-aware selection -> Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
+Visual verifier: Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) returned REJECT (0.00).
+Scene 1: visual check 8/12 via Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) — REJECT (0.00): no visible evidence of ant mound aerial view, and metadata does not support a specific geographic claim.
+Scene 1: candidate download budget=180 MB (metadata relevance 0.69).
 Quota-aware routing snapshot:
-  - Groq key 1 (qwen/qwen3.8-27b): 11.6% measured (Groq rate limit reached; retry after about 173s)
-  - Gemini key 1 (gemini-3.8-flash): UNKNOWN (neutral scheduling; temporary provider error HTTP 503)
-  Selected next: Gemini key 1 (gemini-3.8-flash)
-Visual verifier: quota-aware selection -> Gemini key 1 (gemini-3.8-flash) (attempt 1/3)...
-Visual verifier Gemini key 1 (gemini-3.8-flash) returned unusable output; disabling this route. Detail: Gemini did not return valid JSON: Provider response did not contain a complete JSON object.; response preview='{ "relevant": true, "confidence": 0.95,'
+  - Groq key 1 (qwen/qwen3.8-27b): 6.1% measured (RPD 998/1000, TPM 490/8000)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)
+Visual verifier: quota-aware selection -> Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
+Visual verifier: Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) returned REJECT (0.00).
+Scene 1: visual check 9/12 via Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) — REJECT (0.00): brief visible evidence and metadata basis
+Scene 1: candidate rejected/skipped (Internet Archive): Candidate file is 191.1 MB, above its relevance-based 180 MB download budget.
+Scene 1: candidate download budget=180 MB (metadata relevance 0.45).
+Scene 1: candidate rejected/skipped (Wikimedia Commons): Clip is 200.3 MB, above the 180 MB relevance-based limit.
+Scene 1: candidate download budget=180 MB (metadata relevance 0.23).
 Quota-aware routing snapshot:
-  - Groq key 1 (qwen/qwen3.8-27b): 11.6% measured (Groq rate limit reached; retry after about 173s)
-  Selected next: Groq key 1 (qwen/qwen3.8-27b)
-Visual verifier: quota-aware selection -> Groq key 1 (qwen/qwen3.8-27b) (attempt 1/3)...
-Visual verifier: Groq key 1 (qwen/qwen3.8-27b) returned PASS (0.92).
-Scene 1: visual check 8/21 via Groq key 1 (qwen/qwen3.8-27b) — PASS (0.92): The frames clearly show a wide, aerial shot of a volcano erupting with lava flows and smoke, matching the primary visual query. The lighting suggests dusk. The source metadata confirms the subject is a volcanic eruption.
+  - Groq key 1 (qwen/qwen3.8-27b): 6.1% measured (RPD 998/1000, TPM 490/8000)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)
+Visual verifier: quota-aware selection -> Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
+Visual verifier: Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) returned REJECT (0.00).
+Scene 1: visual check 12/12 via Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) — REJECT (0.00): brief visible evidence and metadata basis
+Scene 1: candidate download budget=180 MB (metadata relevance 0.34).
 Quota-aware routing snapshot:
-  - Groq crop tracker key 1 (qwen/qwen3.8-27b): 62.2% measured (RPD 999/1000, TPM 4974/8000)
-  - Gemini crop tracker key 1 (gemini-3.8-flash): UNKNOWN (neutral scheduling; temporary provider error HTTP 503)
-  Selected next: Groq crop tracker key 1 (qwen/qwen3.8-27b)
+  - Groq key 1 (qwen/qwen3.8-27b): 6.1% measured (RPD 998/1000, TPM 490/8000)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)
+Visual verifier: quota-aware selection -> Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
+Visual verifier: Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) returned REJECT (0.00).
+Scene 1: visual check 13/12 via Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) — REJECT (0.00): brief visible evidence and metadata basis
+Scene 1: candidate download budget=180 MB (metadata relevance 0.26).
 Quota-aware routing snapshot:
-  - Gemini crop tracker key 1 (gemini-3.8-flash): UNKNOWN (neutral scheduling; temporary provider error HTTP 503)
-  Selected next: Gemini crop tracker key 1 (gemini-3.8-flash)
-AI connection issue; retrying once in 5s...
-Scene 1: candidate rejected/skipped (Pixabay): No vision provider produced a safe dynamic crop plan. Groq visual verification HTTP 400: {"error":{"message":"Too many images provided.  This model supports up to 3 images","type":"invalid_request_error"}}  | Gemini visual verification HTTP 429: {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan 
-Scene 1: candidate download budget=180 MB (metadata relevance 0.62).
+  - Groq key 1 (qwen/qwen3.8-27b): 6.1% measured (RPD 998/1000, TPM 490/8000)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)
+Visual verifier: quota-aware selection -> Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
+Visual verifier: Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) returned REJECT (0.00).
+Scene 1: visual check 14/12 via Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) — REJECT (0.00): no visible evidence of ant mound aerial view, and metadata does not support a tropical rainforest setting
+Scene 1: candidate download budget=180 MB (metadata relevance 0.23).
 Quota-aware routing snapshot:
-  - Groq key 1 (qwen/qwen3.8-27b): 62.2% measured (RPD 999/1000, TPM 4974/8000)
-  Selected next: Groq key 1 (qwen/qwen3.8-27b)
-Visual verifier: quota-aware selection -> Groq key 1 (qwen/qwen3.8-27b) (attempt 1/3)...
-Visual verifier: Groq key 1 (qwen/qwen3.8-27b) returned REJECT (0.15).
-Scene 1: visual check 9/21 via Groq key 1 (qwen/qwen3.8-27b) — REJECT (0.15): The frames show a close-up or medium shot of a lava flow and a small vent, not a wide shot of a volcano erupting. Additionally, the source metadata identifies the location as Fagradalsfjall in Iceland, which conflicts wi
-Scene 1: candidate download budget=180 MB (metadata relevance 0.60).
+  - Groq key 1 (qwen/qwen3.8-27b): 6.1% measured (RPD 998/1000, TPM 490/8000)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)
+Visual verifier: quota-aware selection -> Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
+Visual verifier: Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) returned REJECT (0.00).
+Scene 1: visual check 15/12 via Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) — REJECT (0.00): no visible ant mound or aerial view of ant mound, and metadata does not support a beach or coastal setting.
+Scene 1: candidate download budget=180 MB (metadata relevance 0.21).
 Quota-aware routing snapshot:
-  - Groq key 1 (qwen/qwen3.8-27b): 61.2% measured (RPD 998/1000, TPM 4892/8000)
-  Selected next: Groq key 1 (qwen/qwen3.8-27b)
-Visual verifier: quota-aware selection -> Groq key 1 (qwen/qwen3.8-27b) (attempt 1/3)...
-Visual verifier: Groq key 1 (qwen/qwen3.8-27b) returned REJECT (0.00).
-Scene 1: visual check 10/21 via Groq key 1 (qwen/qwen3.8-27b) — REJECT (0.00): The frames show a satellite infrared ash product visualization (color-coded data map), not a wide shot of a volcano erupting at dusk. The visual format is a scientific data overlay, not a photographic scene.
-Scene 1: candidate download budget=180 MB (metadata relevance 0.60).
+  - Groq key 1 (qwen/qwen3.8-27b): 6.1% measured (RPD 998/1000, TPM 490/8000)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)
+Visual verifier: quota-aware selection -> Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
+Visual verifier: Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) returned REJECT (0.00).
+Scene 1: visual check 16/12 via Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) — REJECT (0.00): no visible evidence of ant mound aerial view, and metadata does not support Amazon rainforest setting
+Scene 1: candidate download budget=180 MB (metadata relevance 0.21).
 Quota-aware routing snapshot:
-  - Groq key 1 (qwen/qwen3.8-27b): 18.7% measured (RPD 997/1000, TPM 1499/8000)
-  Selected next: Groq key 1 (qwen/qwen3.8-27b)
-Visual verifier: quota-aware selection -> Groq key 1 (qwen/qwen3.8-27b) (attempt 1/3)...
-Visual verifier Groq key 1 (qwen/qwen3.8-27b) returned HTTP 429; temporary rate limit; retry after provider reset. It will be reconsidered after 30s. Detail: Groq visual verification HTTP 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 6741, Requested 3042. Please try again in 23.854285714s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing","type":"tokens","code":"rate_limit_exceeded"}} 
-Scene 1: candidate rejected/skipped (Wikimedia Commons): All visual verification routes failed for this candidate. Groq visual verification HTTP 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 6741, Requested 3042. Please try again in 23.854285714s. Need 
+  - Groq key 1 (qwen/qwen3.8-27b): 6.1% measured (RPD 998/1000, TPM 490/8000)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)
+Visual verifier: quota-aware selection -> Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
+Visual verifier: Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) returned REJECT (0.00).
+Scene 1: visual check 17/12 via Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) — REJECT (0.00): no visible ant mound or colony, and metadata does not support a tropical rainforest setting.
+Scene 1: candidate download budget=180 MB (metadata relevance 0.21).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 6.1% measured (RPD 998/1000, TPM 490/8000)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)
+Visual verifier: quota-aware selection -> Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
+Visual verifier: Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) returned REJECT (0.00).
+Scene 1: visual check 18/12 via Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) — REJECT (0.00): no visible ant mound or aerial view of ant colony lifecycle
+Scene 1: candidate download budget=180 MB (metadata relevance 0.21).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 6.1% measured (RPD 998/1000, TPM 490/8000)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)
+Visual verifier: quota-aware selection -> Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
+Visual verifier: Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) returned REJECT (0.00).
+Scene 1: visual check 19/12 via Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) — REJECT (0.00): no visible evidence of ant mound aerial view, and metadata does not support the claim of an ant mound aerial view.
+Scene 1: candidate download budget=180 MB (metadata relevance 0.21).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 6.1% measured (RPD 998/1000, TPM 490/8000)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)
+Visual verifier: quota-aware selection -> Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
+Visual verifier: Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) returned REJECT (0.00).
+Scene 1: visual check 20/12 via Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) — REJECT (0.00): no visible evidence of ant mound aerial view, and metadata does not support a tropical rainforest setting.
+Scene 1: initial candidates exhausted; starting one rejection-guided search retry with 3 targeted query variant(s).
+  Coverr: 0 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'ant macro closeup natural leaf detailed footage' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'ant macro closeup' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'ant macro' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'ant macro' produced 20 candidate(s).
+  Wikimedia Commons: 20 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  DuckDuckGo web discovery: 0 result page(s).
+  Google web discovery: 0 result page(s).
+  Web Search: 0 candidate(s); source result cached.
+  DuckDuckGo web discovery: 0 result page(s).
+Web Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+  Google web discovery unavailable: 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Dant%2Bmacro%2Bcloseup%2Bon%2Bnatural%2Bleaf%2Bdetailed%
+  Google Search: 0 candidate(s); source result cached.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'wild ant crawling plant macro documentary video' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'wild ant crawling' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'wild ant' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'wild ant' produced 2 candidate(s).
+  Wikimedia Commons: 2 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Web Search: skipped during persisted cooldown (82s remaining); no stale cache available.
+Google Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+Google Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+  Google Search search unavailable for 'wild ant crawling on plant macro documentary video': 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Dwild%2Bant%2Bcrawling%2Bon%2Bplant%2Bmacro%2Bdocumentary%2Bvideo%2Bfiletype%253Amp4%2B%2528%2522public%2Bdomain%2522%2BOR%2B%2522Creative%2BCommons%2522%2BOR%2BCC0%2BOR%2B%2522CC%2BBY%2522%2529%26num%3D30%26filter%3D0&q=EgQoQTjkGJ6IrNgGIjD4dRRM3KrpsWdIGIBG6ZcQw3JgGP4WKdGIofFhdlfdlJljeaNrnqFTvhIFBEpfjLcyAnJSWgFDYOyJhuTMlZKeMQ
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'ant mound aerial view drone overhead perspective high altitude wide shot' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'ant mound aerial' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: relaxed query 'ant mound' produced 1 candidate(s).
+  Internet Archive: 1 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'ant mound' produced 15 candidate(s).
+  Wikimedia Commons: 15 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Web Search: skipped during persisted cooldown (76s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (84s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+Scene 1: adaptive retry found 3 untried candidate(s); checking up to 3 of them.
+Scene 1: candidate download budget=180 MB (metadata relevance 0.40).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 6.1% measured (RPD 998/1000, TPM 490/8000)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)
+Visual verifier: quota-aware selection -> Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
+Visual verifier: Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) returned REJECT (0.00).
+Scene 1: visual check 21/16 via Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) — REJECT (0.00): the main subject is not visible, and the frames contradict the requested shot type
+Scene 1: candidate download budget=180 MB (metadata relevance 0.35).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 6.1% measured (RPD 998/1000, TPM 490/8000)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)
+Visual verifier: quota-aware selection -> Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
+Visual verifier: Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) returned REJECT (0.00).
+Scene 1: visual check 22/16 via Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) — REJECT (0.00): the primary visual query asks for an aerial view of an ant mound, but the sampled frames show a close-up of an ant on a leaf, which does not match the requested shot type.
+Scene 1: candidate download budget=180 MB (metadata relevance 0.30).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 6.1% measured (RPD 998/1000, TPM 490/8000)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)
+Visual verifier: quota-aware selection -> Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
+Visual verifier: Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) returned REJECT (0.00).
+Scene 1: visual check 23/16 via Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) — REJECT (0.00): no visible evidence of ant mound aerial view, and metadata does not support the claim of an ant mound aerial view.
 Traceback (most recent call last):
-  File "/home/runner/work/auto-documentary-video/auto-documentary-video/main.py", line 6487, in fetch_footage
-    ) = verify_footage_visually(
-        ^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/auto-documentary-video/auto-documentary-video/main.py", line 5825, in verify_footage_visually
-    raise VisionVerificationError(
-VisionVerificationError: All visual verification routes failed for this candidate. Groq visual verification HTTP 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 6741, Requested 3042. Please try again in 23.854285714s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing","type":"tokens","code":"rate_limit_exceeded"}}  | Visual failover recovery wait budget exhausted; next provider reset is in 259.2s.
-
-The above exception was the direct cause of the following exception:
-
-Traceback (most recent call last):
-  File "/home/runner/work/auto-documentary-video/auto-documentary-video/main.py", line 8429, in run_with_diagnostics
+  File "/home/runner/work/auto-documentary-video/auto-documentary-video/main.py", line 8668, in run_with_diagnostics
     main()
-  File "/home/runner/work/auto-documentary-video/auto-documentary-video/main.py", line 8382, in main
+  File "/home/runner/work/auto-documentary-video/auto-documentary-video/main.py", line 8621, in main
     fetch_footage(plan)
-  File "/home/runner/work/auto-documentary-video/auto-documentary-video/main.py", line 6629, in fetch_footage
+  File "/home/runner/work/auto-documentary-video/auto-documentary-video/main.py", line 6966, in fetch_footage
     raise RuntimeError(
-RuntimeError: Visual verification cannot continue after automatic provider failover. All visual verification routes failed for this candidate. Groq visual verification HTTP 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 6741, Requested 3042. Please try again in 23.854285714s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing","type":"tokens","code":"rate_limit_exceeded"}}  | Visual failover recovery wait budget exhausted; next provider reset is in 259.2s.
+RuntimeError: Scene 1 could not obtain verified relevant footage. None of the 23 candidates checked from 16 metadata-ranked candidates passed visual verification or downloaded successfully. Details: Internet Archive miteiya-kya-kalyug-ka-ant-hone-wala-hai_202007: Candidate file is 191.1 MB, above its relevance-based 180 MB download budget. | Wikimedia Commons 64302110: Clip is 200.3 MB, above the 180 MB relevance-based limit. Queries tried: ['ant mound aerial view', 'ant mound view', 'ant aerial', 'ant nest mound view', 'ant hill close', 'ant hill', 'ant macro closeup on natural leaf detailed footage', 'wild ant crawling on plant macro documentary video', 'ant mound aerial view drone overhead perspective high altitude wide shot']. No unrelated footage or diagram will be substituted.
 Markdown cleanup: no generated upgrade/validation files found.

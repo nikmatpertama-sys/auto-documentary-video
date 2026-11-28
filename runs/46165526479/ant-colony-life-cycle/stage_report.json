@@ -1,0 +1,59 @@
+{
+  "status": "failed",
+  "current_stage": "footage_search_download_and_visual_verification",
+  "stages": [
+    {
+      "name": "research",
+      "status": "completed",
+      "started_at_epoch": 1795883505.5389822,
+      "finished_at_epoch": 1795883508.3005483,
+      "duration_seconds": 2.76
+    },
+    {
+      "name": "documentary_plan_generation",
+      "status": "completed",
+      "started_at_epoch": 1795883508.3007383,
+      "finished_at_epoch": 1795883518.3417752,
+      "duration_seconds": 10.04
+    },
+    {
+      "name": "fact_checking",
+      "status": "completed",
+      "started_at_epoch": 1795883518.3420439,
+      "finished_at_epoch": 1795883894.0071275,
+      "duration_seconds": 375.67
+    },
+    {
+      "name": "voiceover_and_subtitle_generation",
+      "status": "completed",
+      "started_at_epoch": 1795883894.007406,
+      "finished_at_epoch": 1795883908.7979653,
+      "duration_seconds": 14.79
+    },
+    {
+      "name": "footage_search_download_and_visual_verification",
+      "status": "failed",
+      "started_at_epoch": 1795883908.7982972,
+      "finished_at_epoch": 1795884085.7850187,
+      "failure_type": "RuntimeError",
+      "failure_message": "Scene 1 could not obtain verified relevant footage. None of the 23 candidates checked from 16 metadata-ranked candidates passed visual verification or downloaded successfully. Details: Internet Archive miteiya-kya-kalyug-ka-ant-hone-wala-hai_202007: Candidate file is 191.1 MB, above its relevance-based 180 MB download budget. | Wikimedia Commons 64302110: Clip is 200.3 MB, above the 180 MB relevance-based limit. Queries tried: ['ant mound aerial view', 'ant mound view', 'ant aerial', 'ant nest mound view', 'ant hill close', 'ant hill', 'ant macro closeup on natural leaf detailed footage', 'wild ant crawling on plant macro documentary video', 'ant mound aerial view drone overhead perspective high altitude wide shot']. No unrelated footage or diagram will be substituted."
+    }
+  ],
+  "voice_narration_duration": 71.229,
+  "voice_provider": "Speechify",
+  "voice": "geffen_32",
+  "voice_model": "simba-3.5",
+  "language": "en",
+  "voiceover_manifest": "output/voiceover_manifest.json",
+  "cta": "Follow us for the next hidden-world documentary and share your thoughts in the comments.",
+  "cta_verification": {
+    "text": "Follow us for the next hidden-world documentary and share your thoughts in the comments.",
+    "end": 71.229,
+    "source": "script"
+  },
+  "failure": {
+    "error_type": "RuntimeError",
+    "error_message": "Scene 1 could not obtain verified relevant footage. None of the 23 candidates checked from 16 metadata-ranked candidates passed visual verification or downloaded successfully. Details: Internet Archive miteiya-kya-kalyug-ka-ant-hone-wala-hai_202007: Candidate file is 191.1 MB, above its relevance-based 180 MB download budget. | Wikimedia Commons 64302110: Clip is 200.3 MB, above the 180 MB relevance-based limit. Queries tried: ['ant mound aerial view', 'ant mound view', 'ant aerial', 'ant nest mound view', 'ant hill close', 'ant hill', 'ant macro closeup on natural leaf detailed footage', 'wild ant crawling on plant macro documentary video', 'ant mound aerial view drone overhead perspective high altitude wide shot']. No unrelated footage or diagram will be substituted.",
+    "finished_at_epoch": 1795884085.7869458
+  }
+}

@@ -2,9 +2,9 @@
   "status": "failed",
   "current_stage": "footage_search_download_and_visual_verification",
   "error_type": "RuntimeError",
-  "error_message": "Visual verification cannot continue after automatic provider failover. All visual verification routes failed for this candidate. Groq visual verification HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 6741, Requested 3042. Please try again in 23.854285714s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}  | Visual failover recovery wait budget exhausted; next provider reset is in 259.2s.",
-  "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/main.py\", line 6487, in fetch_footage\n    ) = verify_footage_visually(\n        ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/main.py\", line 5825, in verify_footage_visually\n    raise VisionVerificationError(\nVisionVerificationError: All visual verification routes failed for this candidate. Groq visual verification HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 6741, Requested 3042. Please try again in 23.854285714s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}  | Visual failover recovery wait budget exhausted; next provider reset is in 259.2s.\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/main.py\", line 8429, in run_with_diagnostics\n    main()\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/main.py\", line 8382, in main\n    fetch_footage(plan)\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/main.py\", line 6629, in fetch_footage\n    raise RuntimeError(\nRuntimeError: Visual verification cannot continue after automatic provider failover. All visual verification routes failed for this candidate. Groq visual verification HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 6741, Requested 3042. Please try again in 23.854285714s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}  | Visual failover recovery wait budget exhausted; next provider reset is in 259.2s.\n",
-  "finished_at_epoch": 1795883000.195346,
+  "error_message": "Scene 1 could not obtain verified relevant footage. None of the 23 candidates checked from 16 metadata-ranked candidates passed visual verification or downloaded successfully. Details: Internet Archive miteiya-kya-kalyug-ka-ant-hone-wala-hai_202007: Candidate file is 191.1 MB, above its relevance-based 180 MB download budget. | Wikimedia Commons 64302110: Clip is 200.3 MB, above the 180 MB relevance-based limit. Queries tried: ['ant mound aerial view', 'ant mound view', 'ant aerial', 'ant nest mound view', 'ant hill close', 'ant hill', 'ant macro closeup on natural leaf detailed footage', 'wild ant crawling on plant macro documentary video', 'ant mound aerial view drone overhead perspective high altitude wide shot']. No unrelated footage or diagram will be substituted.",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/main.py\", line 8668, in run_with_diagnostics\n    main()\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/main.py\", line 8621, in main\n    fetch_footage(plan)\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/main.py\", line 6966, in fetch_footage\n    raise RuntimeError(\nRuntimeError: Scene 1 could not obtain verified relevant footage. None of the 23 candidates checked from 16 metadata-ranked candidates passed visual verification or downloaded successfully. Details: Internet Archive miteiya-kya-kalyug-ka-ant-hone-wala-hai_202007: Candidate file is 191.1 MB, above its relevance-based 180 MB download budget. | Wikimedia Commons 64302110: Clip is 200.3 MB, above the 180 MB relevance-based limit. Queries tried: ['ant mound aerial view', 'ant mound view', 'ant aerial', 'ant nest mound view', 'ant hill close', 'ant hill', 'ant macro closeup on natural leaf detailed footage', 'wild ant crawling on plant macro documentary video', 'ant mound aerial view drone overhead perspective high altitude wide shot']. No unrelated footage or diagram will be substituted.\n",
+  "finished_at_epoch": 1795884085.7869458,
   "configuration": {
     "project_release": "MM6",
     "visual_verification_required": true,
@@ -27,14 +27,17 @@
       "Pixabay"
     ],
     "footage_source_requests": {
-      "Coverr": 1,
-      "Internet Archive": 14,
-      "Wikimedia Commons": 18,
-      "NASA": 10,
+      "Coverr": 2,
+      "Internet Archive": 23,
+      "Wikimedia Commons": 30,
+      "NASA": 9,
       "Web Search": 8,
-      "Google Search": 6,
-      "Pixabay": 10
+      "Google Search": 4,
+      "Pixabay": 20
     },
-    "footage_source_cooldowns_seconds": {}
+    "footage_source_cooldowns_seconds": {
+      "Web Search": 59,
+      "Google Search": 67
+    }
   }
 }
