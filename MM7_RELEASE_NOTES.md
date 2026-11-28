@@ -509,7 +509,9 @@ Added to the existing suites (no new modules):
   representative frame; the payload guard refuses six images without a request;
   a crop API failure keeps the visual PASS and renders `whole_frame_fit_9x16`;
   an invalid trajectory falls back the same way; a planner composition rejection
-  stays a visual rejection; Gemini still receives all six frames.
+  stays a visual rejection; Gemini still receives all six frames; a payload 400
+  from one provider moves to the next without retiring it; and the log's seven
+  verified candidates each plan in two compliant requests.
 - `test_quota_router.py`: Gemini daily quota is parked with its reset, the
   per-minute quota still waits, Cloudflare 4006 opens the circuit, a payload
   400 keeps the provider available, a declared reset releases the route, the
@@ -517,10 +519,10 @@ Added to the existing suites (no new modules):
   maps to its own category.
 - `test_mm7_provider_capacity.py`: jobs are separated by capability, each job has
   its own budget, crop planning refuses a provider that cannot plan a crop, crop
-  errors are redacted, and the readiness preflight stops a run with no usable
-  route.
+  errors are redacted, the readiness preflight stops a run with no usable route,
+  and a route that is only cooling down does not block the footage stage.
 
-`python -m unittest discover` → **257 tests, OK**.
+`python -m unittest discover` → **260 tests, OK**.
 
 ### Not verified here
 

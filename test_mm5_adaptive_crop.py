@@ -529,6 +529,16 @@ class MM7CropBatchingTests(unittest.TestCase):
         self.assertEqual(len(plan["points"]), 2)
         self.assertIn("Representative-frame tracking", plan["reason"])
 
+    def test_seven_verified_candidates_each_plan_without_an_oversized_request(self):
+        # The production log had seven candidates pass visual verification and
+        # then fail on the crop request. Each of them must now plan in two
+        # compliant requests, and every plan must be usable.
+        for _candidate in range(7):
+            plan, calls = self._analyze()
+            self.assertEqual(calls, [3, 3])
+            self.assertEqual(plan["mode"], main.DYNAMIC_CROP_MODE)
+            self.assertEqual(len(plan["points"]), 6)
+
     def test_payload_guard_refuses_six_images_for_groq(self):
         with patch.object(main, "post_with_transient_retry") as post:
             with self.assertRaises(main.VisionPayloadError):

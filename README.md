@@ -75,8 +75,9 @@ Cloudflare were out of quota.
   `SCRIPT_GENERATION_ROUTE_ATTEMPTS`, `FACT_CHECKING_ROUTE_ATTEMPTS`,
   `VISION_MAX_ROUTE_ATTEMPTS`, `CROP_MAX_ROUTE_ATTEMPTS`) and
   `visual_readiness_preflight()` runs at production start and again at the
-  footage stage. If every visual route is genuinely unavailable the stage stops
-  with a resumable status instead of skipping visual verification.
+  footage stage. A route that is only cooling down is waited for inside the
+  existing failover budget; the stage stops with a resumable status only when no
+  route can recover within it, instead of skipping visual verification.
 
 ## MM6 — reference-style production stages
 

@@ -532,7 +532,9 @@ class QuotaAwareRouter:
             else:
                 # Generic 429s are conservatively scoped to the provider's real
                 # quota pool (organization, project, or account where known).
-                outcome = classify_failure(provider, status, body, delay)
+                outcome = classify_failure(
+                    provider, status, body, explicit_retry_delay
+                )
                 pool["last_failure"] = outcome
                 if outcome["category"] == FAILURE_QUOTA_EXHAUSTED:
                     # Gemini's free-tier daily cap and similar period quotas are
@@ -602,8 +604,11 @@ class QuotaAwareRouter:
         pool["last_observed"] = time.monotonic()
         pool["failures"] += 1
         if status == 429:
-            delay = self._duration_seconds(detail) or 60.0
-            outcome = classify_failure(provider, status, detail, delay)
+            # Only a reset the message actually declares may be used to schedule
+            # the next attempt; the generic 60s fallback is not a daily reset.
+            declared_reset = self._duration_seconds(detail)
+            delay = declared_reset or 60.0
+            outcome = classify_failure(provider, status, detail, declared_reset)
             pool["last_failure"] = outcome
             if outcome["category"] == FAILURE_QUOTA_EXHAUSTED:
                 self._park_quota(scope, outcome["reason"], outcome["reset_after_seconds"])

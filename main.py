@@ -6758,6 +6758,8 @@ def visual_readiness_preflight(stage="footage stage", fail_closed=True):
             blocked.append({
                 "provider": provider, "route": label,
                 "reason": "disabled during this run",
+                "category": FAILURE_CREDENTIAL,
+                "retry_after_seconds": None,
             })
             continue
         remaining = max(
@@ -6767,25 +6769,38 @@ def visual_readiness_preflight(stage="footage stage", fail_closed=True):
             blocked.append({
                 "provider": provider, "route": label,
                 "reason": f"cooling down for {remaining:.0f}s",
+                "category": FAILURE_RATE_LIMIT,
+                "retry_after_seconds": round(remaining, 1),
             })
             continue
         if not QUOTA_ROUTER.route_available(route):
             circuit = QUOTA_ROUTER.circuit_status(route["scope"])
+            retry_after = round(circuit.get("retry_after_seconds", 0.0), 1)
             blocked.append({
                 "provider": provider, "route": label,
                 "reason": circuit.get("reason") or "quota unavailable",
+                "category": circuit.get("category"),
                 "circuit": circuit.get("state"),
-                "retry_after_seconds": round(circuit.get("retry_after_seconds", 0.0), 1),
+                "retry_after_seconds": retry_after if retry_after > 0 else None,
             })
             continue
         usable.append({"provider": provider, "route": label})
 
+    # A route that is only cooling down is not a reason to abort: the footage
+    # stage already waits for a provider reset inside its bounded budget. It is
+    # only blocked when nothing can serve within that budget.
+    recoverable = [
+        item for item in blocked
+        if item.get("retry_after_seconds") is not None
+        and 0 < float(item["retry_after_seconds"]) <= VISION_FAILOVER_TOTAL_WAIT_SECONDS
+    ]
     readiness = {
         "stage": stage,
         "checked_at": datetime.now(timezone.utc).isoformat(),
         "usable_routes": len(usable),
         "usable": usable,
         "blocked": blocked,
+        "recoverable_routes": len(recoverable),
         "capacity": QUOTA_ROUTER.capacity_report(),
         "job_budgets": {job: job_route_budget(job) for job in PRODUCTION_JOB_BUDGETS},
     }
@@ -6803,7 +6818,13 @@ def visual_readiness_preflight(stage="footage stage", fail_closed=True):
             "OPENROUTER_API_KEY, or a Cloudflare token/account pair under "
             "GitHub Settings > Secrets and variables > Actions."
         )
-    if not usable and fail_closed and entries:
+    if not usable and recoverable:
+        print(
+            "Every visual route is cooling down; the earliest reset is within "
+            f"{VISION_FAILOVER_TOTAL_WAIT_SECONDS:.0f}s, so the stage waits for it "
+            "instead of stopping."
+        )
+    if not usable and fail_closed and entries and not recoverable:
         PIPELINE_STATE["status"] = "blocked"
         PIPELINE_STATE["blocked_reason"] = (
             "visual providers unavailable at " + stage

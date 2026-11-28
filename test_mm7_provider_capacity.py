@@ -227,6 +227,31 @@ class ProviderCapabilityTests(unittest.TestCase):
         self.assertNotIn(secret, str(caught.exception))
         self.assertIn("[REDACTED]", str(caught.exception))
 
+    def test_a_short_cooldown_does_not_block_the_footage_stage(self):
+        from quota_router import QuotaAwareRouter
+
+        class CoolingResponse:
+            status_code = 429
+            text = "Rate limit reached for tokens per minute"
+            headers = {"Retry-After": "20"}
+
+            def json(self):
+                return {}
+
+        router = QuotaAwareRouter()
+        with mock.patch.object(main, "GROQ_KEYS", ["cooling-key"]), \
+             mock.patch.object(main, "OPENROUTER_KEYS", []), \
+             mock.patch.object(main, "GEMINI_KEYS", []), \
+             mock.patch.object(main, "CLOUDFLARE_CREDENTIALS", []), \
+             mock.patch.object(main, "QUOTA_ROUTER", router), \
+             mock.patch.object(main, "VISION_DISABLED_PROVIDERS", set()), \
+             mock.patch.object(main, "VISION_PROVIDER_COOLDOWN_UNTIL", {}):
+            scope = main._quota_scope("Groq", api_key="cooling-key")
+            router.observe_response("Groq", scope, CoolingResponse(), "groq::cooling")
+            readiness = main.visual_readiness_preflight("unit test")
+        self.assertEqual(readiness["usable_routes"], 0)
+        self.assertEqual(readiness["recoverable_routes"], 1)
+
     def test_readiness_preflight_stops_a_run_with_no_usable_route(self):
         from quota_router import QuotaAwareRouter
 
