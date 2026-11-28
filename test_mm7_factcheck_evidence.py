@@ -215,6 +215,30 @@ class UnsupportedSentencePruningTests(unittest.TestCase):
             plan["scenes"][1]["narration"],
         )
 
+    def test_a_condensed_claim_removes_the_sentence_it_came_from(self):
+        # The verifier paraphrases the sentence it read, so an exact substring
+        # test misses it and the unsupported claim stays in the narration.
+        plan = {
+            "script": "",
+            "scenes": [{
+                "narration": (
+                    "On January 12, 2020, Taal erupted and ash fell over "
+                    "Calabarzon and Metro Manila. Farms were buried under ash."
+                )
+            }],
+        }
+        removed = main.prune_unsupported_sentences(plan, [{
+            "claim": (
+                "On January 12, 2020, the volcano erupted, spewing ashes over "
+                "Calabarzon, Metro Manila"
+            ),
+            "verdict": "unsupported",
+        }])
+        self.assertEqual(len(removed), 1)
+        self.assertIn("January", removed[0])
+        self.assertNotIn("January", plan["scenes"][0]["narration"])
+        self.assertIn("Farms were buried", plan["scenes"][0]["narration"])
+
     def test_nothing_is_removed_when_the_claim_is_not_in_the_narration(self):
         plan = json.loads(json.dumps(self.PLAN))
         removed = main.prune_unsupported_sentences(

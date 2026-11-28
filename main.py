@@ -272,6 +272,9 @@ SMART_CROP_MAX_PAN_RATE_PER_SECOND = 0.55
 DYNAMIC_CROP_MODE = "ai_content_aware_dynamic_crop"
 WHOLE_FRAME_FIT_MODE = "whole_frame_fit_9x16"
 WHOLE_FRAME_FIT_BLUR_SIGMA = 40
+# Share of a rejected claim's significant words that must appear in a narration
+# sentence before that sentence is treated as the one carrying the claim.
+UNSUPPORTED_SENTENCE_MATCH_RATIO = 0.6
 # Total time one render may spend waiting for vision quota to reset. The per-call
 # budget keeps a single verification patient; this keeps the whole footage stage
 # bounded, so a stuck provider cannot idle a job until its timeout.
@@ -1920,11 +1923,19 @@ def prune_unsupported_sentences(plan, unsupported):
     def normalise(text):
         return re.sub(r"[^a-z0-9 ]+", " ", str(text or "").lower()).strip()
 
+    def significant(text):
+        return {word for word in normalise(text).split() if len(word) > 3}
+
     targets = [
-        normalise(item.get("claim")) for item in unsupported
-        if isinstance(item, dict)
+        item.get("claim") for item in unsupported if isinstance(item, dict)
     ]
-    targets = [target for target in targets if len(target.split()) >= 3]
+    # A claim often comes back as a condensed version of the sentence it was read
+    # from, so an exact substring test misses it and the sentence stays in the
+    # script. Compare significant words instead.
+    targets = [
+        (normalise(claim), significant(claim)) for claim in targets
+        if len(significant(claim)) >= 3
+    ]
     if not targets:
         return []
 
@@ -1937,10 +1948,19 @@ def prune_unsupported_sentences(plan, unsupported):
         dropped = []
         for sentence in sentences:
             candidate = normalise(sentence)
-            if any(
-                candidate and (target in candidate or candidate in target)
-                for target in targets
-            ):
+            sentence_words = significant(sentence)
+            matches = False
+            for target_text, target_words in targets:
+                if not candidate or not target_words:
+                    continue
+                if target_text in candidate or candidate in target_text:
+                    matches = True
+                    break
+                overlap = len(target_words & sentence_words) / len(target_words)
+                if overlap >= UNSUPPORTED_SENTENCE_MATCH_RATIO:
+                    matches = True
+                    break
+            if matches:
                 dropped.append(sentence)
             else:
                 kept.append(sentence)
