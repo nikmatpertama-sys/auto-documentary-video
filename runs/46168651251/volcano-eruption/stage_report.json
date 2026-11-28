@@ -1,0 +1,33 @@
+{
+  "status": "failed",
+  "current_stage": "fact_checking",
+  "stages": [
+    {
+      "name": "research",
+      "status": "completed",
+      "started_at_epoch": 1795886811.5754287,
+      "finished_at_epoch": 1795886814.2875319,
+      "duration_seconds": 2.71
+    },
+    {
+      "name": "documentary_plan_generation",
+      "status": "completed",
+      "started_at_epoch": 1795886814.2877314,
+      "finished_at_epoch": 1795886821.736487,
+      "duration_seconds": 7.45
+    },
+    {
+      "name": "fact_checking",
+      "status": "failed",
+      "started_at_epoch": 1795886821.7367435,
+      "finished_at_epoch": 1795886921.1349247,
+      "failure_type": "RuntimeError",
+      "failure_message": "Fact check could not support 3 claim(s) after 2 repair attempt(s) and could not remove them from the narration, so the script is not safe to narrate: The ash cloud drifted over Calabarzon and Metro Manila, forcing school closures, disrupting flights. | Taal remained unsettled, with smaller eruptions in July 2021 and a short‑lived blast on 26 March 2022 that lifted the alert to level 3. | Volcanoes like Taal are formed when magma from the Earth's interior rises through a vent or fissure in the crust, releasing hot lava, volcanic ash, and gases.. Set ALLOW_UNSUPPORTED_CLAIMS=1 only to keep such wording with an explicit flag in fact_check.json."
+    }
+  ],
+  "failure": {
+    "error_type": "RuntimeError",
+    "error_message": "Fact check could not support 3 claim(s) after 2 repair attempt(s) and could not remove them from the narration, so the script is not safe to narrate: The ash cloud drifted over Calabarzon and Metro Manila, forcing school closures, disrupting flights. | Taal remained unsettled, with smaller eruptions in July 2021 and a short‑lived blast on 26 March 2022 that lifted the alert to level 3. | Volcanoes like Taal are formed when magma from the Earth's interior rises through a vent or fissure in the crust, releasing hot lava, volcanic ash, and gases.. Set ALLOW_UNSUPPORTED_CLAIMS=1 only to keep such wording with an explicit flag in fact_check.json.",
+    "finished_at_epoch": 1795886921.1362944
+  }
+}

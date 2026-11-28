@@ -1,6 +1,6 @@
 Markdown cleanup: no generated upgrade/validation files found.
 Pipeline stage started: research
-1/8 Researching credible sources for: Amazon rainforest canopy aerial
+1/8 Researching credible sources for: Volcano eruption
 Research complete: 4 source article(s) stored in research.json.
 Pipeline stage started: documentary_plan_generation
 2/8 Generating documentary plan from the research material...
@@ -23,86 +23,81 @@ Quota-aware routing snapshot:
   - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
   Selected next: Groq key 1
 Quota-aware selection: Groq key 1 (best currently known capacity).
+Closing CTA added to the final scene: Follow for more stories from this world, and tell us in the comments what we should cover next.
 Documentary plan generated successfully by Groq key 1.
 Narration length is decided by the measured voice-over, not by a word count; the script is measured and extended after speech.
-Script ready: 265 words, 9 scenes.
+Script ready: 175 words, 6 scenes.
 Pipeline stage started: fact_checking
 3/8 Fact-checking claims against the research material...
 Quota-aware routing snapshot:
-  - Groq key 1: 55.6% measured (RPD 999/1000, TPM 4449/8000)
+  - Groq key 1: 50.8% measured (RPD 998/1000, TPM 4066/8000)
   - Gemini key 1: UNKNOWN (neutral scheduling; not yet observed)
   - DeepSeek key 1: UNKNOWN (neutral scheduling; not yet observed)
   - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
   - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
   Selected next: Groq key 1
+Claim extraction skipped 5 sentence(s); 2 were recovered as claims for verification.
 Quota-aware routing snapshot:
-  - Groq key 1: 13.5% measured (RPD 998/1000, TPM 1083/8000)
+  - Groq key 1: 3.5% measured (RPD 997/1000, TPM 283/8000)
   - Gemini key 1: UNKNOWN (neutral scheduling; not yet observed)
   - DeepSeek key 1: UNKNOWN (neutral scheduling; not yet observed)
   - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
   - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
   Selected next: Gemini key 1
-AI connection issue; retrying once in 5s...
-fact check: Gemini key 1: Gemini HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
+fact check: Gemini key 1: Gemini HTTP 429: {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 14h32m53.851971145s.",     "status": "RESOURCE_EXHAUSTED",     "details": [       {         "@type": "type.googleapis.com/google.rpc.Hel
 Quota-aware routing snapshot:
-  - Groq key 1: 13.5% measured (RPD 998/1000, TPM 1083/8000)
+  - Groq key 1: 3.5% measured (RPD 997/1000, TPM 283/8000)
   - DeepSeek key 1: UNKNOWN (neutral scheduling; not yet observed)
   - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
   - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
   Selected next: DeepSeek key 1
-fact check: DeepSeek key 1: DeepSeek HTTP 402: {"error":{"message":"Insufficient Balance (request_id: 500a6d95-38df-4e5a-beea-3b0980a6d896)","type":"insufficient_balance_error","param":null,"code":"invalid_request_error"}}
+fact check: DeepSeek key 1: DeepSeek HTTP 402: {"error":{"message":"Insufficient Balance (request_id: 2f3be90f-5191-40f8-beed-507244452830)","type":"insufficient_balance_error","param":null,"code":"invalid_request_error"}}
 Quota-aware routing snapshot:
-  - Groq key 1: 13.5% measured (RPD 998/1000, TPM 1083/8000)
+  - Groq key 1: 3.5% measured (RPD 997/1000, TPM 283/8000)
   - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
   - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
   Selected next: Cloudflare AI key pair 1
-Retrieved 5 additional source(s) for 7 rejected claim(s); re-verifying against the enriched brief.
+Retrieved 3 additional source(s) for 3 rejected claim(s); re-verifying against the enriched brief.
 Quota-aware routing snapshot:
-  - Groq key 1: 13.5% measured (RPD 998/1000, TPM 1083/8000)
+  - Groq key 1: 3.5% measured (RPD 997/1000, TPM 283/8000)
   - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
   - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
   Selected next: Cloudflare AI key pair 2
-Fact check: 7 supported (7 with a cited source), 3 unsupported, 0 contradicted (overall revise); sentence coverage 100%.
+Fact check: 5 supported (5 with a cited source), 2 unsupported, 0 contradicted (overall revise); sentence coverage 77%.
 Quota-aware routing snapshot:
-  - Groq key 1: 13.5% measured (RPD 998/1000, TPM 1083/8000)
-  - Gemini key 1: UNKNOWN (neutral scheduling; temporary provider error HTTP 503)
-  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
-  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
-  Selected next: Gemini key 1
-Temporary AI service issue; retrying once in 5s...
-fact-check repair: Gemini key 1: Gemini HTTP 429: {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 14h35m31.23866933s.",     "status": "RESOURCE_EXHAUSTED",     "details": [       {         "@type": "type.googleapis.com/google.rpc.Help
-Quota-aware routing snapshot:
-  - Groq key 1: 13.5% measured (RPD 998/1000, TPM 1083/8000)
+  - Groq key 1: 3.5% measured (RPD 997/1000, TPM 283/8000)
   - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
   - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
   Selected next: Cloudflare AI key pair 1
+Closing CTA added to the final scene: Follow for more stories from this world, and tell us in the comments what we should cover next.
 Quota-aware routing snapshot:
-  - Groq key 1: 13.5% measured (RPD 998/1000, TPM 1083/8000)
+  - Groq key 1: 3.5% measured (RPD 997/1000, TPM 283/8000)
   - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
   - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
   Selected next: Cloudflare AI key pair 2
+Claim extraction skipped 2 sentence(s); 2 were recovered as claims for verification.
 Quota-aware routing snapshot:
-  - Groq key 1: 13.5% measured (RPD 998/1000, TPM 1083/8000)
+  - Groq key 1: 3.5% measured (RPD 997/1000, TPM 283/8000)
   - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
   - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
   Selected next: Cloudflare AI key pair 1
-Fact check after repair 1: 7 supported, 1 unsupported, 0 contradicted.
+Fact check after repair 1: 8 supported, 2 unsupported, 0 contradicted.
 Quota-aware routing snapshot:
-  - Groq key 1: 13.5% measured (RPD 998/1000, TPM 1083/8000)
+  - Groq key 1: 3.5% measured (RPD 997/1000, TPM 283/8000)
   - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
   - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
   Selected next: Cloudflare AI key pair 2
 Quota-aware routing snapshot:
-  - Groq key 1: 13.5% measured (RPD 998/1000, TPM 1083/8000)
+  - Groq key 1: 3.5% measured (RPD 997/1000, TPM 283/8000)
   - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
   - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
   Selected next: Cloudflare AI key pair 1
 Quota-aware routing snapshot:
-  - Groq key 1: 13.5% measured (RPD 998/1000, TPM 1083/8000)
+  - Groq key 1: 3.5% measured (RPD 997/1000, TPM 283/8000)
   - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
   - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
   Selected next: Cloudflare AI key pair 2
-Fact check after repair 2: 2 supported, 6 unsupported, 0 contradicted.
+Fact check after repair 2: 3 supported, 3 unsupported, 0 contradicted.
 Traceback (most recent call last):
   File "/home/runner/work/auto-documentary-video/auto-documentary-video/main.py", line 8797, in run_with_diagnostics
     main()
@@ -113,5 +108,5 @@ Traceback (most recent call last):
     _fail_fact_check(
   File "/home/runner/work/auto-documentary-video/auto-documentary-video/main.py", line 1851, in _fail_fact_check
     raise RuntimeError(message)
-RuntimeError: Fact check could not support 6 claim(s) after 2 repair attempt(s) and could not remove them from the narration, so the script is not safe to narrate: Rainforests are forests that have a closed and continuous tree canopy, moisture-dependent vegetation, the presence of epiphytes and lianas. | The Amazon rainforest is a significant part of the Amazon basin. | These forests cover a large area and are home to many plant, mammal, bird, reptile, amphibian, fish, and insect species. | The Amazon basin is the most biodiverse region in the world. | The Amazon rainforest plays a crucial role in mitigating global warming, and its preservation is essential for climate stability and biodiversity. | Protecting this aerial world is vital for the health of our planet and for the discovery of new medicines.. Set ALLOW_UNSUPPORTED_CLAIMS=1 only to keep such wording with an explicit flag in fact_check.json.
+RuntimeError: Fact check could not support 3 claim(s) after 2 repair attempt(s) and could not remove them from the narration, so the script is not safe to narrate: The ash cloud drifted over Calabarzon and Metro Manila, forcing school closures, disrupting flights. | Taal remained unsettled, with smaller eruptions in July 2021 and a short‑lived blast on 26 March 2022 that lifted the alert to level 3. | Volcanoes like Taal are formed when magma from the Earth's interior rises through a vent or fissure in the crust, releasing hot lava, volcanic ash, and gases.. Set ALLOW_UNSUPPORTED_CLAIMS=1 only to keep such wording with an explicit flag in fact_check.json.
 Markdown cleanup: no generated upgrade/validation files found.

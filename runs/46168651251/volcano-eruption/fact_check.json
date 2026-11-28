@@ -1,0 +1,153 @@
+{
+  "status": "unsupported",
+  "overall": "fail",
+  "claims": [
+    {
+      "claim": "Taal Volcano in Batangas, Philippines, sits inside a crater lake and erupted dramatically on 12 January 2020.",
+      "kind": "",
+      "verdict": "supported",
+      "evidence": "Taal Volcano eruption details",
+      "quote": "Taal Volcano in Batangas, Philippines began to erupt on January 12, 2020",
+      "source": {
+        "id": "S1",
+        "title": "2020–2022 Taal Volcano eruptions",
+        "url": "https://en.wikipedia.org/wiki/2020%E2%80%932022_Taal_Volcano_eruptions"
+      },
+      "evidence_type": "source_quote"
+    },
+    {
+      "claim": "The Philippine Institute of Volcanology and Seismology (PHIVOLCS) issued an Alert Level 4, indicating that a hazardous explosive eruption is possible within hours to days.",
+      "kind": "",
+      "verdict": "supported",
+      "evidence": "PHIVOLCS alert level details",
+      "quote": "The Philippine Institute of Volcanology and Seismology (PHIVOLCS) subsequently issued an Alert Level 4, indicating \"that a hazardous explosive eruption is possible within hours to days.\"",
+      "source": {
+        "id": "S1",
+        "title": "2020–2022 Taal Volcano eruptions",
+        "url": "https://en.wikipedia.org/wiki/2020%E2%80%932022_Taal_Volcano_eruptions"
+      },
+      "evidence_type": "source_quote"
+    },
+    {
+      "claim": "The ash cloud drifted over Calabarzon and Metro Manila, forcing school closures, disrupting flights.",
+      "kind": "",
+      "verdict": "unsupported",
+      "evidence": "Evidence was too thin to verify the claim: 'Eruption impact details'",
+      "quote": "ashes over Calabarzon, Metro Manila, and some parts of Central Luzon and Ilocos Region, resulting in the suspension of school classes, work schedules, and flights in the area",
+      "source": {
+        "id": "S1",
+        "title": "2020–2022 Taal Volcano eruptions",
+        "url": "https://en.wikipedia.org/wiki/2020%E2%80%932022_Taal_Volcano_eruptions"
+      },
+      "evidence_type": "unsupported"
+    },
+    {
+      "claim": "Taal remained unsettled, with smaller eruptions in July 2021 and a short‑lived blast on 26 March 2022 that lifted the alert to level 3.",
+      "kind": "",
+      "verdict": "unsupported",
+      "evidence": "Evidence was too thin to verify the claim: 'Recent eruption details'",
+      "quote": "Volcanic activity continued into 2021, when smaller eruptions occurred in July 2021. On March 26, 2022, a short-lived phreatomagmatic eruption was recorded by PHIVOLCS raising the status from Alert level 2 to Alert level 3.",
+      "source": {
+        "id": "S1",
+        "title": "2020–2022 Taal Volcano eruptions",
+        "url": "https://en.wikipedia.org/wiki/2020%E2%80%932022_Taal_Volcano_eruptions"
+      },
+      "evidence_type": "unsupported"
+    },
+    {
+      "claim": "Volcanoes like Taal are formed when magma from the Earth's interior rises through a vent or fissure in the crust, releasing hot lava, volcanic ash, and gases.",
+      "kind": "",
+      "verdict": "unsupported",
+      "evidence": "Evidence was too thin to verify the claim: 'Volcano formation details'",
+      "quote": "A volcano is a vent or fissure in the crust of a planetary-mass object that allows hot lava, volcanic ash, and gases to escape from a magma chamber below the surface.",
+      "source": {
+        "id": "S2",
+        "title": "Volcano",
+        "url": "https://en.wikipedia.org/wiki/Volcano"
+      },
+      "evidence_type": "unsupported"
+    },
+    {
+      "claim": "The eruption of Taal Volcano highlights the importance of monitoring volcanic activity to predict and prepare for potential eruptions.",
+      "kind": "",
+      "verdict": "supported",
+      "evidence": "Importance of monitoring volcanic activity",
+      "quote": "The eruption of Taal Volcano highlights the importance of monitoring volcanic activity to predict and prepare for potential eruptions.",
+      "source": {
+        "id": "S1",
+        "title": "2020–2022 Taal Volcano eruptions",
+        "url": "https://en.wikipedia.org/wiki/2020%E2%80%932022_Taal_Volcano_eruptions"
+      },
+      "evidence_type": "source_quote"
+    }
+  ],
+  "checked": 6,
+  "supported": 3,
+  "unsupported": 3,
+  "contradicted": 0,
+  "rejected_claims": [
+    {
+      "claim": "The ash cloud drifted over Calabarzon and Metro Manila, forcing school closures, disrupting flights.",
+      "verdict": "unsupported",
+      "evidence": "Evidence was too thin to verify the claim: 'Eruption impact details'"
+    },
+    {
+      "claim": "Taal remained unsettled, with smaller eruptions in July 2021 and a short‑lived blast on 26 March 2022 that lifted the alert to level 3.",
+      "verdict": "unsupported",
+      "evidence": "Evidence was too thin to verify the claim: 'Recent eruption details'"
+    },
+    {
+      "claim": "Volcanoes like Taal are formed when magma from the Earth's interior rises through a vent or fissure in the crust, releasing hot lava, volcanic ash, and gases.",
+      "verdict": "unsupported",
+      "evidence": "Evidence was too thin to verify the claim: 'Volcano formation details'"
+    }
+  ],
+  "claim_source": "semantic:Groq key 1",
+  "coverage": {
+    "script_sentences": 13,
+    "claimed_sentences": 7,
+    "non_factual_sentences": 4,
+    "uncovered_sentences": [
+      "At 11 a.",
+      "m.",
+      "m."
+    ],
+    "coverage": 0.769
+  },
+  "skipped_sentences": [
+    "At 11 a.",
+    "m.",
+    "m."
+  ],
+  "error": null,
+  "research_articles": [
+    {
+      "title": "2020–2022 Taal Volcano eruptions",
+      "url": "https://en.wikipedia.org/wiki/2020%E2%80%932022_Taal_Volcano_eruptions"
+    },
+    {
+      "title": "Volcano",
+      "url": "https://en.wikipedia.org/wiki/Volcano"
+    },
+    {
+      "title": "Letusan Gunung Taal 2020",
+      "url": "https://id.wikipedia.org/wiki/Letusan_Gunung_Taal_2020"
+    },
+    {
+      "title": "Gunung berapi",
+      "url": "https://id.wikipedia.org/wiki/Gunung_berapi"
+    },
+    {
+      "title": "Taal Volcano",
+      "url": "https://en.wikipedia.org/wiki/Taal_Volcano"
+    },
+    {
+      "title": "Katla (volcano)",
+      "url": "https://en.wikipedia.org/wiki/Katla_(volcano)"
+    },
+    {
+      "title": "Phreatic eruption",
+      "url": "https://en.wikipedia.org/wiki/Phreatic_eruption"
+    }
+  ]
+}

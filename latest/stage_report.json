@@ -5,29 +5,29 @@
     {
       "name": "research",
       "status": "completed",
-      "started_at_epoch": 1795886288.0852194,
-      "finished_at_epoch": 1795886290.4678702,
-      "duration_seconds": 2.38
+      "started_at_epoch": 1795886811.5754287,
+      "finished_at_epoch": 1795886814.2875319,
+      "duration_seconds": 2.71
     },
     {
       "name": "documentary_plan_generation",
       "status": "completed",
-      "started_at_epoch": 1795886290.468108,
-      "finished_at_epoch": 1795886299.3026407,
-      "duration_seconds": 8.83
+      "started_at_epoch": 1795886814.2877314,
+      "finished_at_epoch": 1795886821.736487,
+      "duration_seconds": 7.45
     },
     {
       "name": "fact_checking",
       "status": "failed",
-      "started_at_epoch": 1795886299.3064446,
-      "finished_at_epoch": 1795886737.1050165,
+      "started_at_epoch": 1795886821.7367435,
+      "finished_at_epoch": 1795886921.1349247,
       "failure_type": "RuntimeError",
-      "failure_message": "Fact check could not support 6 claim(s) after 2 repair attempt(s) and could not remove them from the narration, so the script is not safe to narrate: Rainforests are forests that have a closed and continuous tree canopy, moisture-dependent vegetation, the presence of epiphytes and lianas. | The Amazon rainforest is a significant part of the Amazon basin. | These forests cover a large area and are home to many plant, mammal, bird, reptile, amphibian, fish, and insect species. | The Amazon basin is the most biodiverse region in the world. | The Amazon rainforest plays a crucial role in mitigating global warming, and its preservation is essential for climate stability and biodiversity. | Protecting this aerial world is vital for the health of our planet and for the discovery of new medicines.. Set ALLOW_UNSUPPORTED_CLAIMS=1 only to keep such wording with an explicit flag in fact_check.json."
+      "failure_message": "Fact check could not support 3 claim(s) after 2 repair attempt(s) and could not remove them from the narration, so the script is not safe to narrate: The ash cloud drifted over Calabarzon and Metro Manila, forcing school closures, disrupting flights. | Taal remained unsettled, with smaller eruptions in July 2021 and a short‑lived blast on 26 March 2022 that lifted the alert to level 3. | Volcanoes like Taal are formed when magma from the Earth's interior rises through a vent or fissure in the crust, releasing hot lava, volcanic ash, and gases.. Set ALLOW_UNSUPPORTED_CLAIMS=1 only to keep such wording with an explicit flag in fact_check.json."
     }
   ],
   "failure": {
     "error_type": "RuntimeError",
-    "error_message": "Fact check could not support 6 claim(s) after 2 repair attempt(s) and could not remove them from the narration, so the script is not safe to narrate: Rainforests are forests that have a closed and continuous tree canopy, moisture-dependent vegetation, the presence of epiphytes and lianas. | The Amazon rainforest is a significant part of the Amazon basin. | These forests cover a large area and are home to many plant, mammal, bird, reptile, amphibian, fish, and insect species. | The Amazon basin is the most biodiverse region in the world. | The Amazon rainforest plays a crucial role in mitigating global warming, and its preservation is essential for climate stability and biodiversity. | Protecting this aerial world is vital for the health of our planet and for the discovery of new medicines.. Set ALLOW_UNSUPPORTED_CLAIMS=1 only to keep such wording with an explicit flag in fact_check.json.",
-    "finished_at_epoch": 1795886737.106293
+    "error_message": "Fact check could not support 3 claim(s) after 2 repair attempt(s) and could not remove them from the narration, so the script is not safe to narrate: The ash cloud drifted over Calabarzon and Metro Manila, forcing school closures, disrupting flights. | Taal remained unsettled, with smaller eruptions in July 2021 and a short‑lived blast on 26 March 2022 that lifted the alert to level 3. | Volcanoes like Taal are formed when magma from the Earth's interior rises through a vent or fissure in the crust, releasing hot lava, volcanic ash, and gases.. Set ALLOW_UNSUPPORTED_CLAIMS=1 only to keep such wording with an explicit flag in fact_check.json.",
+    "finished_at_epoch": 1795886921.1362944
   }
 }
