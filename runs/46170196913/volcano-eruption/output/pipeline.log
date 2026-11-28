@@ -1,0 +1,265 @@
+Markdown cleanup: no generated upgrade/validation files found.
+Pipeline stage started: research
+1/8 Researching credible sources for: Volcano eruption
+Research complete: 4 source article(s) stored in research.json.
+Pipeline stage started: documentary_plan_generation
+2/8 Generating documentary plan from the research material...
+Quota-aware routing snapshot:
+  - Groq key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - OpenRouter key 1: 100.0% measured ($100 of $100 remaining)
+  - Gemini key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - DeepSeek key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1
+Quota-aware selection: OpenRouter key 1 (best currently known capacity).
+OpenRouter key 1: OpenRouter HTTP 429: {"error":{"message":"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit","code":429,"metadata":{"headers":{"X-RateLimit-Limit":"50","X-RateLimit-Remaining":"0","X-RateLimit-Reset":"1795910400000"},"limit_source":"openrouter_free_tier_daily","remedy_hint":"Wait for the daily reset (see X-RateLimit-Reset), or purchase credits to raise your free-model daily limit.","provider_name":null,"previous_errors":[{"code":429,"message":"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credit
+Rechecking provider availability and ranking the remaining routes...
+Quota-aware routing snapshot:
+  - Groq key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Gemini key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - DeepSeek key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Groq key 1
+Quota-aware selection: Groq key 1 (best currently known capacity).
+Closing CTA added to the final scene: Follow for more stories from this world, and tell us in the comments what we should cover next.
+Documentary plan generated successfully by Groq key 1.
+Narration length is decided by the measured voice-over, not by a word count; the script is measured and extended after speech.
+Script ready: 243 words, 8 scenes.
+Pipeline stage started: fact_checking
+3/8 Fact-checking claims against the research material...
+Quota-aware routing snapshot:
+  - Groq key 1: 54.3% measured (RPD 999/1000, TPM 4344/8000)
+  - Gemini key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - DeepSeek key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Groq key 1
+Claim extraction skipped 3 sentence(s); 2 were recovered as claims for verification.
+Quota-aware routing snapshot:
+  - Groq key 1: 16.8% measured (RPD 998/1000, TPM 1346/8000)
+  - Gemini key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - DeepSeek key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Gemini key 1
+fact check: Gemini key 1: Gemini HTTP 429: {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 14h14m13.163828498s.",     "status": "RESOURCE_EXHAUSTED",     "details": [       {         "@type": "type.googleapis.com/google.rpc.Hel
+Quota-aware routing snapshot:
+  - Groq key 1: 16.8% measured (RPD 998/1000, TPM 1346/8000)
+  - DeepSeek key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: DeepSeek key 1
+fact check: DeepSeek key 1: DeepSeek HTTP 402: {"error":{"message":"Insufficient Balance (request_id: 3fc4fbcd-f755-411c-92ac-9108d73091ee)","type":"insufficient_balance_error","param":null,"code":"invalid_request_error"}}
+Quota-aware routing snapshot:
+  - Groq key 1: 16.8% measured (RPD 998/1000, TPM 1346/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 1
+fact check: Cloudflare AI key pair 1: Cloudflare AI HTTP 429: {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage. (ca82a2c5-0473-4b27-b6c0-14d862d62aa4)","code":4006}],"success":false,"result":{},"messages":[]}
+Quota-aware routing snapshot:
+  - Groq key 1: 16.8% measured (RPD 998/1000, TPM 1346/8000)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 2
+Retrieved 3 additional source(s) for 3 rejected claim(s); re-verifying against the enriched brief.
+Quota-aware routing snapshot:
+  - Groq key 1: 16.8% measured (RPD 998/1000, TPM 1346/8000)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 2
+Fact check: 4 supported (4 with a cited source), 5 unsupported, 0 contradicted (overall revise); sentence coverage 92%.
+Quota-aware routing snapshot:
+  - Groq key 1: 16.8% measured (RPD 998/1000, TPM 1346/8000)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 2
+Quota-aware routing snapshot:
+  - Groq key 1: 16.8% measured (RPD 998/1000, TPM 1346/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; HTTP 429; retry after about 60s)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 1
+claim extraction: Cloudflare AI key pair 1: Cloudflare AI HTTP 429: {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage. (54fd471b-b7ea-43d6-b397-7b5df0038df9)","code":4006}],"success":false,"result":{},"messages":[]}
+Quota-aware routing snapshot:
+  - Groq key 1: 16.8% measured (RPD 998/1000, TPM 1346/8000)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 2
+Quota-aware routing snapshot:
+  - Groq key 1: 16.8% measured (RPD 998/1000, TPM 1346/8000)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 2
+Fact check after repair 1: 6 supported, 0 unsupported, 0 contradicted.
+Fact check stored in fact_check.json (overall pass, 6 claim(s) checked).
+Pipeline stage started: voiceover_and_subtitle_generation
+4/8 Generating the verified voice-over and subtitles...
+Speechify voice catalog key slot 1 unavailable; trying the next configured key: Speechify voice catalog HTTP 403: {"error":{"code":"insufficient_scope","message":"You do not have permission to perform this operation."},"request_id":"e84cff08863f0487fee0d7ce"}
+
+Speechify voice catalog is not readable with the configured credential (403 insufficient_scope is a token scope limit, not a bad key). Falling back to the documented shared voice id.
+Speechify VO sentence 1/9 rendered (9.14s).
+Speechify VO sentence 2/9 rendered (12.14s).
+Speechify VO sentence 3/9 rendered (12.86s).
+Speechify VO sentence 4/9 rendered (10.69s).
+Speechify VO sentence 5/9 rendered (6.50s).
+Speechify VO sentence 6/9 rendered (7.08s).
+Speechify VO sentence 7/9 rendered (6.68s).
+Speechify VO sentence 8/9 rendered (4.00s).
+Speechify VO sentence 9/9 rendered (4.73s).
+Voice-over provider: Speechify (model simba-3.5, voice geffen_32, locale en-US).
+VO audio check: 77.67s, mean -23.7 dBFS, peak -5.9 dBFS
+VO timeline ready: 77.67s (minimum 70s; no maximum duration).
+CTA verified in the audio: final spoken sentence ends at 77.37s (Follow + comment).
+Voice-over verified: 77.37s of narration (minimum 70s), ending with the spoken CTA: Follow for more stories from this world, and tell us in the comments what we should cover next.
+Pipeline stage started: footage_search_download_and_visual_verification
+5/8 Searching, downloading and visually verifying footage...
+Footage request budget for 8 scene(s): Coverr=30, Internet Archive=240, Wikimedia Commons=200, NASA=240, Web Search=104, Google Search=64. Cached searches do not consume it.
+Footage discovery priority: Coverr native-vertical API -> Internet Archive -> Wikimedia Commons -> NASA -> Google Search direct reusable-video files. Coverr vertical/free/non-AI search is enabled via COVERR_API_KEY. Pexels/Pixabay remain disabled unless explicitly enabled.
+Visual verification enabled with automatic failover: Groq (1 key(s), qwen/qwen3.8-27b) -> OpenRouter (1 key(s), nvidia/nemotron-3.5-super-vl:free) -> OpenRouter backup model (inclusionai/ling-3.2-flash:free) -> Gemini (1 key(s), gemini-3.8-flash) -> Cloudflare Workers AI (2 key pair(s), @cf/meta/llama-3.2-11b-vision-instruct). Minimum confidence=0.72.
+Scene 1: applying metadata anchors independently to each of 6 search variants.
+  Coverr: 0 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'aerial view taal volcano crater lake' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'aerial view taal' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'aerial view' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'aerial view' produced 20 candidate(s).
+  Wikimedia Commons: 20 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  DuckDuckGo web discovery: 0 result page(s).
+  Google web discovery: 0 result page(s).
+  Web Search: 0 candidate(s); source result cached.
+  DuckDuckGo web discovery: 0 result page(s).
+Web Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+  Google web discovery unavailable: 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Daerial%2Bview%2Btaal%2Bvolcano%2Bcrater%2Blake%2Bvideo%
+  Google Search: 0 candidate(s); source result cached.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'volcano view taal' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'volcano view' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: relaxed query 'volcano' produced 1 candidate(s).
+  Internet Archive: 1 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'volcano view' produced 17 candidate(s).
+  Wikimedia Commons: 17 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Web Search: skipped during persisted cooldown (83s remaining); no stale cache available.
+  Web page discovery stopped: Web Search is in cooldown for about 83s; request skipped.
+  Google Search: 0 candidate(s); source result cached.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'volcano aerial' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: relaxed query 'volcano' produced 1 candidate(s).
+  Internet Archive: 1 candidate(s); source result cached.
+  Wikimedia Commons: 19 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Web Search: skipped during persisted cooldown (81s remaining); no stale cache available.
+  Web page discovery stopped: Web Search is in cooldown for about 78s; request skipped.
+  Google Search: 0 candidate(s); source result cached.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'lava view taal' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'lava view' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'lava' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'lava view' produced 19 candidate(s).
+  Wikimedia Commons: 19 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Web Search: skipped during persisted cooldown (72s remaining); no stale cache available.
+  Web page discovery stopped: Web Search is in cooldown for about 72s; request skipped.
+  Google Search: 0 candidate(s); source result cached.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'drone shot volcanic island lake' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'drone shot volcanic' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'drone shot' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'drone shot volcanic' produced 1 candidate(s).
+  Wikimedia Commons: 1 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Web Search: skipped during persisted cooldown (66s remaining); no stale cache available.
+  Web page discovery stopped: Web Search is in cooldown for about 66s; request skipped.
+  Google Search: 0 candidate(s); source result cached.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'volcanic island lake' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'volcanic island' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: relaxed query 'volcanic' produced 2 candidate(s).
+  Internet Archive: 2 candidate(s); source result cached.
+  Wikimedia Commons: 5 candidate(s); source result cached.
+  NASA: 1 candidate(s); source result cached.
+  Web Search: skipped during persisted cooldown (60s remaining); no stale cache available.
+  Web page discovery stopped: Web Search is in cooldown for about 60s; request skipped.
+  Google Search: 0 candidate(s); source result cached.
+  Pixabay: 25 candidate(s); source result cached.
+Scene 1: footage discovery summary — strict=118, relaxed=0, ranked=20, partial-metadata-for-visual-review=26, visual-check-limit=26; filtered=metadata:118, resolution:4, relevance:15, context:6
+Scene 1: portrait metadata hints=0; orientation deferred to downloaded-file ffprobe=20.
+Scene 1: 67 metadata-qualified candidate(s) across 6 search variants; checking up to 20 candidates.
+  Candidate rank 1: Pixabay ID=288666 score=0.92 match=2/2 query='volcano aerial' metadata=philippines, taal volcano, taal lake, taal, batangas, volcano, nature, landscape, drone, aerial, lake https://pixabay.com/videos/id-288666/
+  Candidate rank 2: Pixabay ID=219833 score=0.89 match=2/2 query='volcano aerial' metadata=lava, volcano, lava flow, fire, crater, smoke, flow, eruption eruption, magma, aerial, active volcano, glow, geldingadalir, nature, hot, glowing, drone, ash, vo
+  Candidate rank 3: Pixabay ID=231170 score=0.89 match=2/2 query='volcano aerial' metadata=volcano, crater, lake, volcanic, panorama, travel, tourism, scenery, mountain, java, indonesia, aerial view, water, trekking, mountains, island, hiking, scenic,
+  Candidate rank 4: Pixabay ID=151218 score=0.89 match=4/4 query='drone shot volcanic island lake' metadata=lagoon, lake, trees, woods, portugal, azores, são miguel, sao miguel, green, island, volcano, volcanic, activity, crater, sky, clouds, nature, drone, travel htt
+  Candidate rank 5: Wikimedia Commons ID=69370514 score=0.63 match=1/2 query='volcano aerial' metadata=File:Aerial view (from a helicopter) of spattering between fissures 16 and 20, Kīl....webm Aerial view (from a helicopter) of spattering between fissures 16 and
+Scene 1: candidate download budget=900 MB (metadata relevance 0.92).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 16.8% measured (RPD 998/1000, TPM 1346/8000)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; HTTP 429; retry after about 60s)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)
+Visual verifier: quota-aware selection -> Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
+Visual verifier Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) returned HTTP 429; temporary rate limit; retry after provider reset. It will be reconsidered after 45s. Detail: Cloudflare Vision visual verification HTTP 429: {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage. (614066c5-3b2d-4304-9043-91124247857d)","code":4006}],"success":false,"result":{},"messages":[]}
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 16.8% measured (RPD 998/1000, TPM 1346/8000)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)
+Visual verifier: quota-aware selection -> Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
+Visual verifier Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) reported no evidence (confidence 0.00, 1/3); asking the next verifier.
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 16.8% measured (RPD 998/1000, TPM 1346/8000)
+  Selected next: Groq key 1 (qwen/qwen3.8-27b)
+Visual verifier: quota-aware selection -> Groq key 1 (qwen/qwen3.8-27b) (attempt 1/3)...
+Visual verifier: Groq key 1 (qwen/qwen3.8-27b) returned PASS (0.95).
+Scene 1: visual check 1/20 via Groq key 1 (qwen/qwen3.8-27b) — PASS (0.95): The frames show an aerial view of a large body of water with a distinct island in the center, which is the characteristic geography of Taal Volcano's crater lake. The source metadata explicitly identifies the location as
+Quota-aware routing snapshot:
+  - Groq crop tracker key 1 (qwen/qwen3.8-27b): 59.8% measured (RPD 999/1000, TPM 4781/8000)
+  Selected next: Groq crop tracker key 1 (qwen/qwen3.8-27b)
+Scene 1: candidate rejected/skipped (Pixabay): No vision provider produced a safe dynamic crop plan. Groq visual verification HTTP 400: {"error":{"message":"Too many images provided.  This model supports up to 3 images","type":"invalid_request_error"}} 
+Scene 1: candidate download budget=900 MB (metadata relevance 0.89).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 59.8% measured (RPD 999/1000, TPM 4781/8000)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Groq key 1 (qwen/qwen3.8-27b)
+Visual verifier: quota-aware selection -> Groq key 1 (qwen/qwen3.8-27b) (attempt 1/3)...
+Visual verifier Groq key 1 (qwen/qwen3.8-27b) reported no evidence (confidence 0.00, 1/3); asking the next verifier.
+Quota-aware routing snapshot:
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)
+Visual verifier: quota-aware selection -> Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
+Visual verifier Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) reported no evidence (confidence 0.00, 2/3); asking the next verifier.
+All remaining visual routes are temporarily cooling down; waiting 35.5s for quota/service recovery (budget remaining 600.0s).
+Quota-aware routing snapshot:
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; HTTP 429; retry after about 60s)
+  Selected next: Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)
+Visual verifier: quota-aware selection -> Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
+Visual verifier Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) returned HTTP 429; temporary rate limit; retry after provider reset. It will be reconsidered after 45s. Detail: Cloudflare Vision visual verification HTTP 429: {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage. (509cfb22-a900-481d-ab34-5848da391dde)","code":4006}],"success":false,"result":{},"messages":[]}
+All remaining visual routes are temporarily cooling down; waiting 60.2s for quota/service recovery (budget remaining 564.5s).
+Quota-aware routing snapshot:
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; HTTP 429; retry after about 60s)
+  Selected next: Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)
+Visual verifier: quota-aware selection -> Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 2/3)...
+Visual verifier Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) returned HTTP 429; temporary rate limit; retry after provider reset. It will be reconsidered after 45s. Detail: Cloudflare Vision visual verification HTTP 429: {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage. (0f251d4c-fa08-45f2-910d-1462c1315c8a)","code":4006}],"success":false,"result":{},"messages":[]}
+All remaining visual routes are temporarily cooling down; waiting 60.2s for quota/service recovery (budget remaining 504.3s).
+Quota-aware routing snapshot:
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; HTTP 429; retry after about 60s)
+  Selected next: Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)
+Visual verifier: quota-aware selection -> Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 3/3)...
+Visual verifier Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) will not be retried (HTTP 429; provider retry budget exhausted (3/3 attempts)). Detail: Cloudflare Vision visual verification HTTP 429: {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage. (0f8b7b90-3838-43ee-88b1-64a9f0b2bc85)","code":4006}],"success":false,"result":{},"messages":[]}
+Scene 1: candidate rejected/skipped (Pixabay): All visual verification routes failed for this candidate. Groq key 1 (qwen/qwen3.8-27b): returned confidence 0.00, no evidence (The frames show a close-up of a lava flow and eruption, not an aerial view of a crater lake. The source metadata explici) | Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): returned confidence 0.00, n
+Traceback (most recent call last):
+  File "/home/runner/work/auto-documentary-video/auto-documentary-video/main.py", line 6840, in fetch_footage
+    ) = verify_footage_visually(
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/auto-documentary-video/auto-documentary-video/main.py", line 6086, in verify_footage_visually
+    raise VisionVerificationError(
+VisionVerificationError: All visual verification routes failed for this candidate. Groq key 1 (qwen/qwen3.8-27b): returned confidence 0.00, no evidence (The frames show a close-up of a lava flow and eruption, not an aerial view of a crater lake. The source metadata explici) | Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): returned confidence 0.00, no evidence (no visible evidence of Taal Volcano crater lake, and metadata does not support aerial view of volcano) | Cloudflare Vision visual verification HTTP 429: {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage. (509cfb22-a900-481d-ab34-5848da391dde)","code":4006}],"success":false,"result":{},"messages":[]} | Cloudflare Vision visual verification HTTP 429: {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage. (0f251d4c-fa08-45f2-910d-1462c1315c8a)","code":4006}],"success":false,"result":{},"messages":[]} | Cloudflare Vision visual verification HTTP 429: {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage. (0f8b7b90-3838-43ee-88b1-64a9f0b2bc85)","code":4006}],"success":false,"result":{},"messages":[]} | Visual failover recovery wait budget exhausted; next provider reset is in 50923.6s.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/runner/work/auto-documentary-video/auto-documentary-video/main.py", line 8826, in run_with_diagnostics
+    main()
+  File "/home/runner/work/auto-documentary-video/auto-documentary-video/main.py", line 8779, in main
+    fetch_footage(plan)
+  File "/home/runner/work/auto-documentary-video/auto-documentary-video/main.py", line 7000, in fetch_footage
+    raise RuntimeError(
+RuntimeError: Visual verification cannot continue after automatic provider failover. All visual verification routes failed for this candidate. Groq key 1 (qwen/qwen3.8-27b): returned confidence 0.00, no evidence (The frames show a close-up of a lava flow and eruption, not an aerial view of a crater lake. The source metadata explici) | Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): returned confidence 0.00, no evidence (no visible evidence of Taal Volcano crater lake, and metadata does not support aerial view of volcano) | Cloudflare Vision visual verification HTTP 429: {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage. (509cfb22-a900-481d-ab34-5848da391dde)","code":4006}],"success":false,"result":{},"messages":[]} | Cloudflare Vision visual verification HTTP 429: {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage. (0f251d4c-fa08-45f2-910d-1462c1315c8a)","code":4006}],"success":false,"result":{},"messages":[]} | Cloudflare Vision visual verification HTTP 429: {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage. (0f8b7b90-3838-43ee-88b1-64a9f0b2bc85)","code":4006}],"success":false,"result":{},"messages":[]} | Visual failover recovery wait budget exhausted; next provider reset is in 50923.6s.
+Markdown cleanup: no generated upgrade/validation files found.
