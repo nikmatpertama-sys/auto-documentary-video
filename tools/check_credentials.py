@@ -313,3 +313,5 @@ if __name__ == "__main__":
     raise SystemExit(main())
 
 # probe trigger
+
+# probe trigger 2026-11-28T15:35Z (pre-suite quota check)
