@@ -21,10 +21,12 @@ class ZeroEvidenceVerdictTests(unittest.TestCase):
     def setUp(self):
         main.VISION_DISABLED_PROVIDERS.clear()
         main.VISION_PROVIDER_COOLDOWN_UNTIL.clear()
+        main.VISION_EMPTY_ANSWERS.clear()
 
     def tearDown(self):
         main.VISION_DISABLED_PROVIDERS.clear()
         main.VISION_PROVIDER_COOLDOWN_UNTIL.clear()
+        main.VISION_EMPTY_ANSWERS.clear()
 
     def _verify(self, cloudflare_reply, groq_reply):
         calls = []

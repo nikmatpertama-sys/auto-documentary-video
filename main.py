@@ -266,6 +266,12 @@ SMART_CROP_FRAME_COUNT = 6
 SMART_CROP_MIN_BOX_CONFIDENCE = 0.55
 SMART_CROP_BOX_MARGIN_FRACTION = 0.045
 SMART_CROP_MAX_PAN_RATE_PER_SECOND = 0.55
+# A vision model that answers "no evidence" (confidence 0.00) this many times in
+# a row is not judging footage, so that route is retired for the run.
+VISION_EMPTY_ANSWER_LIMIT = 3
+# Counted across the footage stage, so a route that keeps answering "no evidence"
+# for candidate after candidate is retired instead of wasting a call on each.
+VISION_EMPTY_ANSWERS = {}
 # Two ways a landscape shot can become 9:16 without losing picture content:
 # a tracked crop through the frame, or - when the subject is genuinely wider
 # than a 9:16 window - the whole frame over a blurred copy of itself.
@@ -5925,20 +5931,29 @@ Set relevant=true only when the visual composition genuinely matches the SCENE P
             if confidence <= 0.0:
                 # Confidence 0.00 is not a mild rejection: it means the model
                 # found no evidence at all. Cloudflare's 11B vision model answers
-                # every frame that way (28 candidates, all 0.00, with the prompt
-                # echoed back as the reason), so treating it as a footage verdict
-                # threw away usable clips. The route is retired for the run and
-                # the next verifier judges the same candidate.
-                VISION_DISABLED_PROVIDERS.add(provider_id)
+                # every frame that way (28 candidates in one scene, the prompt
+                # echoed back as the reason). Such an answer is asked again of the
+                # next verifier instead of discarding the clip, and a route is
+                # only retired after repeated empty answers, so one confused
+                # answer cannot remove the only working verifier.
+                empty_answers = VISION_EMPTY_ANSWERS.get(provider_id, 0) + 1
+                VISION_EMPTY_ANSWERS[provider_id] = empty_answers
                 errors.append(
                     f"{provider_name}: returned confidence 0.00, no evidence "
                     f"({reason[:120]})"
                 )
-                print(
-                    f"Visual verifier {provider_name} reported no evidence "
-                    "(confidence 0.00); retiring this route and asking the next "
-                    "verifier."
-                )
+                if empty_answers >= VISION_EMPTY_ANSWER_LIMIT:
+                    VISION_DISABLED_PROVIDERS.add(provider_id)
+                    print(
+                        f"Visual verifier {provider_name} gave no evidence for "
+                        f"{empty_answers} candidate(s); retiring this route."
+                    )
+                else:
+                    print(
+                        f"Visual verifier {provider_name} reported no evidence "
+                        f"(confidence 0.00, {empty_answers}/"
+                        f"{VISION_EMPTY_ANSWER_LIMIT}); asking the next verifier."
+                    )
                 continue
 
             accepted = (
@@ -6266,6 +6281,7 @@ def visual_query_rescue(scene, rejection_feedback, tried_queries):
 
 def fetch_footage(plan):
     VISUAL_FAILOVER_WAIT["used"] = 0.0
+    VISION_EMPTY_ANSWERS.clear()
     credits = []
     used_ids = set()
     selected_tag_sets = []
@@ -6883,23 +6899,36 @@ def fetch_footage(plan):
                         candidate_metadata,
                         source_video_info,
                     )
-                    cropped_frames = extract_smart_crop_verification_frames(
-                        destination,
-                        source_video_info,
-                        crop_plan,
-                    )
-                    (
-                        crop_relevant,
-                        crop_confidence,
-                        crop_reason,
-                        crop_provider,
-                    ) = verify_footage_visually(
-                        destination,
-                        scene,
-                        query,
-                        candidate_metadata + " | Proposed dynamic crop: " + crop_plan.get("subject", ""),
-                        frames_override=cropped_frames,
-                    )
+                    if crop_plan.get("mode") == WHOLE_FRAME_FIT_MODE:
+                        # Nothing is cropped in this layout: the frames the
+                        # verifier just accepted are exactly what gets rendered.
+                        # Asking again would spend vision quota on the same pixels
+                        # for the same question.
+                        crop_relevant = True
+                        crop_confidence = confidence
+                        crop_provider = "whole-frame fit (no crop)"
+                        crop_reason = (
+                            "The complete frame is rendered, so no verified "
+                            "content is cut away."
+                        )
+                    else:
+                        cropped_frames = extract_smart_crop_verification_frames(
+                            destination,
+                            source_video_info,
+                            crop_plan,
+                        )
+                        (
+                            crop_relevant,
+                            crop_confidence,
+                            crop_reason,
+                            crop_provider,
+                        ) = verify_footage_visually(
+                            destination,
+                            scene,
+                            query,
+                            candidate_metadata + " | Proposed dynamic crop: " + crop_plan.get("subject", ""),
+                            frames_override=cropped_frames,
+                        )
                     print(
                         f"Scene {i}: post-crop verification via {crop_provider} — "
                         f"{'PASS' if crop_relevant else 'REJECT'} "
