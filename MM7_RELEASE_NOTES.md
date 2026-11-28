@@ -399,3 +399,68 @@ Required secrets for that run: at least one of `GROQ_API_KEY`,
 `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID`, plus `SPVO_API` /
 `SPEECHIFY_API_KEY` for Speechify narration. Mock results were not treated as
 proof of these integrations.
+
+### MM7.6 — spoken-duration rule, closing CTA, and what live runs actually found
+
+**Script length.** Every word-count rule is gone: the scriptwriter prompt,
+`validate_plan_candidate()`, the fact-check repair prompt, the duration-recovery
+prompt and `qc.py` no longer mention a minimum or maximum number of words. The
+only length rule is the measured Speechify audio: `MIN_VIDEO_DURATION` (70 s) is
+checked against `_spoken_duration()`, the end of the last spoken sentence, and
+`needs_duration_extension()` extends the script with source-supported detail and
+speaks it again (max four extensions, then one `TTS_RATE_RECOVERY=-12%` pass).
+No draft is ever rejected for being short or long.
+
+**Closing CTA.** `script_cta.py` owns the single rule: the narration must end
+with one sentence that asks for a follow *and* a comment, in the narration's
+language. A model-written closing sentence is kept verbatim; otherwise stray CTA
+sentences are removed and a per-topic template is appended. `qc.py` checks
+`script_ends_with_cta`, and `verify_cta_in_voiceover()` refuses to call the
+voice-over finished unless the CTA is the last spoken sentence of the audio.
+
+**Real runs, real evidence.** Suite `46160701556` and the follow-up runs proved
+the two rules on live providers:
+
+| topic | script | fact check | Speechify VO | CTA in audio |
+|---|---|---|---|---|
+| Ant colony life cycle | 7 scenes, 199 words | 9/9 supported | 81.8 s | ends at 81.814 s |
+| Amazon rainforest canopy | 6 scenes (after pruning) | 6 supported, 1 pruned | 96.3 s | ends at 96.3 s |
+| Volcano eruption | 10 scenes, 305 words | 15/15 supported | 118.9 s | ends at 118.882 s |
+
+All three passed the 70-second gate from the real audio, not from an estimate,
+and the CTA was the final spoken sentence in each.
+
+**Four footage-stage defects the runs exposed, and their fixes**
+
+1. `Required visual content is too wide for 9:16` discarded every queen-ant
+   macro clip, because a 16:9 source leaves a 31.6 %-wide window. A subject wider
+   than the window is now composed as the *whole frame* over a blurred copy of
+   itself (`whole_frame_fit_9x16`): nothing is cropped away and the frames the
+   verifier accepted are exactly what is rendered.
+2. A shot that stock libraries do not hold (an aerial view of an ant mound)
+   could never be filled. One bounded rescue pass re-reads the narration,
+   proposes filmable queries, and the same visual gate re-checks the footage.
+3. Cloudflare's 11B vision model answered every candidate with confidence 0.00
+   and the prompt echoed back as the reason, and those non-answers were treated
+   as rejections (28 clips in one scene). A 0.00 answer now asks the next
+   verifier; a route is retired only after three empty answers.
+4. The vision failover wait budget (180 s) was shorter than an advertised reset
+   (259 s), so a finished volcano run died in the footage stage. The wait is now
+   bounded per candidate (600 s) and per footage stage (1800 s).
+
+**Blocker that remains (not simulated, not worked around)**
+`46170196913` reached the footage stage for the ant topic with an 81.5 s
+voice-over and a verified CTA, then stopped because every text/vision provider
+was out for the day: OpenRouter `free-models-per-day` 50/50, Gemini
+`generate_content_free_tier_requests` 20/day (retry in 14 h 35 m), Groq vision
+daily cap (retry in ~14 h), Cloudflare vision returning no evidence, DeepSeek
+`402 Insufficient Balance`. A full render needs roughly 30-80 vision calls, so
+the free tiers cannot complete three videos on the same day. No quality gate was
+lowered to get past it; the suite is re-triggered by appending a line to
+`.ci/production-suite-trigger` once the quotas reset (00:00 UTC for OpenRouter,
+~08:00 UTC for Gemini/Groq).
+
+**Tests:** `python -m unittest discover` → **235 tests, OK**, including the new
+`test_mm7_script_cta_and_duration.py`, `test_mm7_vision_evidence.py`,
+whole-frame-fit geometry/render tests in `test_mm5_adaptive_crop.py`, and
+unsupported-sentence pruning tests in `test_mm7_factcheck_evidence.py`.
