@@ -5902,6 +5902,25 @@ Set relevant=true only when the visual composition genuinely matches the SCENE P
         try:
             relevant, confidence, reason = verify()
 
+            if confidence <= 0.0:
+                # Confidence 0.00 is not a mild rejection: it means the model
+                # found no evidence at all. Cloudflare's 11B vision model answers
+                # every frame that way (28 candidates, all 0.00, with the prompt
+                # echoed back as the reason), so treating it as a footage verdict
+                # threw away usable clips. The route is retired for the run and
+                # the next verifier judges the same candidate.
+                VISION_DISABLED_PROVIDERS.add(provider_id)
+                errors.append(
+                    f"{provider_name}: returned confidence 0.00, no evidence "
+                    f"({reason[:120]})"
+                )
+                print(
+                    f"Visual verifier {provider_name} reported no evidence "
+                    "(confidence 0.00); retiring this route and asking the next "
+                    "verifier."
+                )
+                continue
+
             accepted = (
                 relevant
                 and confidence >= VISION_MIN_CONFIDENCE
