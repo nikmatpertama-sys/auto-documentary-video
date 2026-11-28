@@ -6177,6 +6177,54 @@ def footage_identity_signature(hit):
     return " ".join(sorted(set(tokens)))
 
 
+def visual_query_rescue(scene, rejection_feedback, tried_queries):
+    """Re-describe a scene's shot when stock libraries simply do not hold it.
+
+    A writer can ask for a camera setup no stock library has (an aerial view of
+    an ant mound), and then every correctly rejected candidate fails the scene.
+    The model re-reads the narration and proposes shots that do exist; the same
+    visual gate then checks the footage against the narration.
+    """
+    feedback = "\n".join(
+        f"- {str(item.get('reason', ''))[:220]}"
+        for item in (rejection_feedback or [])[-4:]
+    ) or "- (none recorded)"
+    known = {str(value).strip().lower() for value in (tried_queries or [])}
+    prompt = (
+        "The footage search for one documentary scene kept failing because the "
+        "written shot does not exist in stock footage libraries. Suggest "
+        "replacement visual queries that illustrate the SAME narration with "
+        "footage that stock libraries actually hold. Describe the subject and the "
+        "action plainly (macro wildlife, a landscape, people working, weather). "
+        "Avoid setups libraries rarely have: aerials of tiny subjects, "
+        "cross-sections, cutaways, diagrams, animation, staged reconstructions.\n\n"
+        f"NARRATION: {scene.get('narration', '')}\n"
+        f"WRITTEN VISUAL QUERY: {scene.get('visual_query', '')}\n"
+        f"ALREADY TRIED: {', '.join(list(tried_queries or [])[-10:])}\n"
+        f"WHY CANDIDATES WERE REJECTED:\n{feedback}\n\n"
+        'Return ONLY JSON: {"queries": ["...", "...", "..."]} with three '
+        "distinct literal search phrases of two to six words. No explanation."
+    )
+    try:
+        payload, _provider = call_json_with_providers(prompt, "visual query rescue")
+    except Exception as exc:
+        print(f"Visual query rescue unavailable: {str(exc)[:200]}")
+        return []
+    raw = payload.get("queries") if isinstance(payload, dict) else None
+    if not isinstance(raw, list):
+        return []
+    cleaned = []
+    for value in raw:
+        text = re.sub(r"\s+", " ", str(value or "")).strip()
+        if not text or text.lower() in known:
+            continue
+        if not 1 <= len(text.split()) <= 8 or len(text) > 60:
+            continue
+        known.add(text.lower())
+        cleaned.append(text)
+    return cleaned[:3]
+
+
 def fetch_footage(plan):
     VISUAL_FAILOVER_WAIT["used"] = 0.0
     credits = []
@@ -6562,6 +6610,7 @@ def fetch_footage(plan):
         attempted_candidate_ids = set()
         attempt_cursor = 0
         adaptive_search_done = False
+        rescue_search_done = False
         adaptive_retry_queries_used = []
 
         while True:
@@ -6609,6 +6658,47 @@ def fetch_footage(plan):
                             candidate_attempts.extend(retry_batch)
                             continue
                         print(f"Scene {i}: adaptive retry added no new eligible candidates.")
+                if not rescue_search_done and selected is None:
+                    rescue_search_done = True
+                    rescue_queries = visual_query_rescue(
+                        scene, visual_rejection_feedback, queries
+                    )
+                    if rescue_queries:
+                        # The written shot does not exist in stock libraries, so the
+                        # scene's visual description becomes the filmable one. The
+                        # narration is untouched and the visual gate still has to
+                        # accept the footage against it.
+                        scene["visual_query"] = rescue_queries[0]
+                        if len(rescue_queries) > 1:
+                            scene["visual_queries"] = rescue_queries[:2]
+                        scene["visual_query_rescue"] = list(rescue_queries)
+                        print(
+                            f"Scene {i}: no stock footage matches the written shot; "
+                            f"re-described the scene visual as {rescue_queries}."
+                        )
+                        for rescue_index, rescue_query in enumerate(rescue_queries):
+                            queries.append(rescue_query)
+                            adaptive_retry_queries_used.append(rescue_query)
+                            collect_query_candidates(
+                                rescue_query,
+                                allow_relaxed=True,
+                                include_coverr=(rescue_index == 0),
+                            )
+                        ranked = rank_footage_candidates_by_source(candidates.values())
+                        untried = [
+                            item for item in ranked
+                            if f"{item[1].get('source')}:{item[1].get('id')}"
+                            not in attempted_candidate_ids
+                        ]
+                        rescue_batch = untried[:MAX_ADAPTIVE_FOOTAGE_CANDIDATES]
+                        if rescue_batch:
+                            print(
+                                f"Scene {i}: rescued query found {len(untried)} "
+                                f"candidate(s); checking up to {len(rescue_batch)}."
+                            )
+                            candidate_attempts.extend(rescue_batch)
+                            continue
+                        print(f"Scene {i}: the rescued queries returned no candidate.")
                 break
 
             score, hit, query, matched, total = candidate_attempts[attempt_cursor]

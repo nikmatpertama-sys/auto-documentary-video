@@ -7,6 +7,7 @@ fallback is meant to broaden the shot, not drop the animal.
 """
 
 import unittest
+from unittest.mock import patch
 
 import main
 
@@ -36,6 +37,44 @@ class FootageQueryAnchorTests(unittest.TestCase):
 
     def test_subject_is_not_required_when_the_scene_has_none(self):
         self.assertEqual(main.scene_subject_phrase(""), "")
+
+
+class VisualQueryRescueTests(unittest.TestCase):
+    """A shot stock libraries do not have must not fail the scene forever.
+
+    The ant run failed because the writer asked for an aerial view of an ant
+    mound: nothing in the libraries matches it, so every candidate was rejected
+    correctly. One bounded rescue pass re-describes the same narration as shots
+    that do exist, and the visual gate still checks the result.
+    """
+
+    SCENE = {
+        "visual_query": "ant mound aerial view",
+        "narration": "Beneath this quiet mound, a colony of workers is already at work.",
+    }
+
+    def test_rescue_returns_new_queries_and_drops_the_written_one(self):
+        payload = {
+            "queries": [
+                "ants carrying leaves",
+                "ant colony macro",
+                "ant colony macro",
+                "x" * 200,
+            ]
+        }
+        with patch.object(main, "call_json_with_providers", return_value=(payload, "Groq")):
+            queries = main.visual_query_rescue(
+                self.SCENE, [{"reason": "no aerial view of a mound"}], ["ant mound aerial view"]
+            )
+        self.assertEqual(queries, ["ants carrying leaves", "ant colony macro"])
+
+    def test_rescue_is_empty_when_no_provider_answers(self):
+        with patch.object(main, "call_json_with_providers", side_effect=RuntimeError("boom")):
+            self.assertEqual(main.visual_query_rescue(self.SCENE, [], []), [])
+
+    def test_rescue_ignores_a_malformed_payload(self):
+        with patch.object(main, "call_json_with_providers", return_value=({"queries": "ants"}, "Groq")):
+            self.assertEqual(main.visual_query_rescue(self.SCENE, [], []), [])
 
 
 if __name__ == "__main__":
