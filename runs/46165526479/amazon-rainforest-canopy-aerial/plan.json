@@ -1,0 +1,104 @@
+{
+  "title": "Above the Emerald Sea: Secrets of the Amazon Canopy",
+  "hook": "What secrets hide beneath the emerald sea of the Amazon canopy?",
+  "script": "What secrets hide beneath the emerald sea of the Amazon canopy? From high above, the rainforest appears as a continuous green roof, a living ceiling that shelters countless species. This roof is formed by towering trees whose interlocking crowns create a closed, moisture‑rich environment where epiphytes and lianas cling like vines on a skyscraper. Within that humid layer, scientists estimate that between forty and seventy‑five percent of the planet’s terrestrial species live, many still unknown to science. The canopy acts as the world’s largest pharmacy; over a quarter of natural medicines have been discovered from plants that thrive in this upper world. Beyond its chemistry, the Amazon canopy stores a massive amount of carbon, acting as the planet’s biggest terrestrial carbon sink and helping to slow global warming. During the 2019 dry season, slash‑and‑burn clearing sparked a surge of fires, with satellite data showing more than eighty thousand hotspots across Brazil, a seventy‑seven percent rise from the previous year. Those fires pierced the green ceiling, releasing stored carbon and darkening skies as far away as São Paulo, while ongoing deforestation for agriculture, logging and mining continues to carve gaps in the canopy, disrupting the moisture‑dependent vegetation that defines rainforests. Preserving this aerial layer protects the species, climate regulation, and medicinal potential that benefit the whole planet. Follow us for the next deep‑dive into nature and share your thoughts in the comments.",
+  "scenes": [
+    {
+      "narration": "What secrets hide beneath the emerald sea of the Amazon canopy? From high above, the rainforest appears as a continuous green roof, a living ceiling that shelters countless species.",
+      "visual_query": "aerial wide view of Amazon canopy",
+      "visual_queries": [
+        "drone sweeping over rainforest treetops",
+        "satellite image of continuous rainforest canopy"
+      ],
+      "source_label": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Rainforest",
+      "visual_type": "footage",
+      "sentence_start": 0,
+      "sentence_end": 1
+    },
+    {
+      "narration": "This roof is formed by towering trees whose interlocking crowns create a closed, moisture‑rich environment where epiphytes and lianas cling like vines on a skyscraper.",
+      "visual_query": "close-up of vines on tree trunk",
+      "visual_queries": [
+        "macro shot of orchids clinging to branch",
+        "detail of epiphyte hanging from canopy branch"
+      ],
+      "source_label": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Rainforest",
+      "sentence_start": 2,
+      "sentence_end": 2
+    },
+    {
+      "narration": "Within that humid layer, scientists estimate that between forty and seventy‑five percent of the planet’s terrestrial species live, many still unknown to science.",
+      "visual_query": "bird's eye view dense green mosaic",
+      "visual_queries": [
+        "satellite view of continuous rainforest canopy",
+        "aerial shot of endless treetops"
+      ],
+      "source_label": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Rainforest",
+      "sentence_start": 3,
+      "sentence_end": 3
+    },
+    {
+      "narration": "The canopy acts as the world’s largest pharmacy; over a quarter of natural medicines have been discovered from plants that thrive in this upper world.",
+      "visual_query": "researcher collecting medicinal bark",
+      "visual_queries": [
+        "hand holding rainforest plant leaf",
+        "scientist examining orchid in canopy"
+      ],
+      "source_label": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Rainforest",
+      "sentence_start": 4,
+      "sentence_end": 4
+    },
+    {
+      "narration": "Beyond its chemistry, the Amazon canopy stores a massive amount of carbon, acting as the planet’s biggest terrestrial carbon sink and helping to slow global warming.",
+      "visual_query": "aerial view of vast uninterrupted canopy",
+      "visual_queries": [
+        "wide shot of thick rainforest canopy from above",
+        "sunlit canopy over river in Amazon"
+      ],
+      "source_label": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/2019_Amazon_rainforest_wildfires",
+      "sentence_start": 5,
+      "sentence_end": 5
+    },
+    {
+      "narration": "During the 2019 dry season, slash‑and‑burn clearing sparked a surge of fires, with satellite data showing more than eighty thousand hotspots across Brazil, a seventy‑seven percent rise from the previous year.",
+      "visual_query": "smoke plume rising above forest",
+      "visual_queries": [
+        "satellite view of fire hotspots in Amazon",
+        "aerial footage of burning canopy"
+      ],
+      "source_label": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/2019_Amazon_rainforest_wildfires",
+      "sentence_start": 6,
+      "sentence_end": 6
+    },
+    {
+      "narration": "Those fires pierced the green ceiling, releasing stored carbon and darkening skies as far away as São Paulo, while ongoing deforestation for agriculture, logging and mining continues to carve gaps in the canopy, disrupting the moisture‑dependent vegetation that defines rainforests. Preserving this aerial layer protects the species, climate regulation, and medicinal potential that benefit the whole planet. Follow us for the next deep‑dive into nature and share your thoughts in the comments.",
+      "visual_query": "deforested edge beside intact canopy",
+      "visual_queries": [
+        "aerial view of clear‑cut patch within rainforest",
+        "drone shot of forest edge with missing trees"
+      ],
+      "source_label": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/2019_Amazon_rainforest_wildfires",
+      "sentence_start": 7,
+      "sentence_end": 9
+    }
+  ],
+  "cta": {
+    "text": "Follow us for the next deep‑dive into nature and share your thoughts in the comments.",
+    "source": "script"
+  },
+  "fact_check": {
+    "overall": "pass",
+    "checked": 8,
+    "supported": 8,
+    "unsupported": 0,
+    "contradicted": 0,
+    "claim_source": "semantic:Groq key 1"
+  }
+}

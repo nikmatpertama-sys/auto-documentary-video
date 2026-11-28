@@ -1,0 +1,42 @@
+{
+  "status": "failed",
+  "current_stage": "footage_search_download_and_visual_verification",
+  "error_type": "RuntimeError",
+  "error_message": "Scene 1 could not obtain verified relevant footage. None of the 28 candidates checked from 20 metadata-ranked candidates passed visual verification or downloaded successfully. Details: Wikimedia Commons 152519556: Clip is 266.1 MB, above the 180 MB relevance-based limit. | Wikimedia Commons 164452112: Downloaded source is neither native 9:16 nor a supported landscape source for content-aware reframing: 1080x1440 (aspect 0.7500). | Wikimedia Commons 179448481: Clip is 247.3 MB, above the 180 MB relevance-based limit. Queries tried: ['aerial wide view amazon canopy', 'amazon view canopy', 'amazon aerial', 'rainforest view canopy', 'drone sweeping rainforest treetops', 'rainforest sweeping treetops', 'tropical rainforest canopy aerial', 'rainforest treetops drone', 'jungle canopy overhead', 'tropical forest canopy aerial', 'jungle treetops aerial', 'Amazon basin forest canopy', 'amazon tropical rainforest continuous canopy drone aerial overhead perspective wide', 'brazil rainforest treetops high altitude drone panorama natural forest canopy']. No unrelated footage or diagram will be substituted.",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/main.py\", line 8668, in run_with_diagnostics\n    main()\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/main.py\", line 8621, in main\n    fetch_footage(plan)\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/main.py\", line 6966, in fetch_footage\n    raise RuntimeError(\nRuntimeError: Scene 1 could not obtain verified relevant footage. None of the 28 candidates checked from 20 metadata-ranked candidates passed visual verification or downloaded successfully. Details: Wikimedia Commons 152519556: Clip is 266.1 MB, above the 180 MB relevance-based limit. | Wikimedia Commons 164452112: Downloaded source is neither native 9:16 nor a supported landscape source for content-aware reframing: 1080x1440 (aspect 0.7500). | Wikimedia Commons 179448481: Clip is 247.3 MB, above the 180 MB relevance-based limit. Queries tried: ['aerial wide view amazon canopy', 'amazon view canopy', 'amazon aerial', 'rainforest view canopy', 'drone sweeping rainforest treetops', 'rainforest sweeping treetops', 'tropical rainforest canopy aerial', 'rainforest treetops drone', 'jungle canopy overhead', 'tropical forest canopy aerial', 'jungle treetops aerial', 'Amazon basin forest canopy', 'amazon tropical rainforest continuous canopy drone aerial overhead perspective wide', 'brazil rainforest treetops high altitude drone panorama natural forest canopy']. No unrelated footage or diagram will be substituted.\n",
+  "finished_at_epoch": 1795884611.9607325,
+  "configuration": {
+    "project_release": "MM6",
+    "visual_verification_required": true,
+    "groq_keys_configured": 1,
+    "openrouter_keys_configured": 1,
+    "gemini_keys_configured": 1,
+    "cloudflare_key_pairs_configured": 2,
+    "speechify_keys_configured": 1,
+    "pixabay_key_configured": true,
+    "pexels_key_configured": false,
+    "release": "MM6",
+    "source_priority": [
+      "Coverr",
+      "Internet Archive",
+      "Wikimedia Commons",
+      "NASA",
+      "Web Search",
+      "Google Search",
+      "Pexels",
+      "Pixabay"
+    ],
+    "footage_source_requests": {
+      "Coverr": 2,
+      "Internet Archive": 43,
+      "Wikimedia Commons": 48,
+      "NASA": 15,
+      "Web Search": 16,
+      "Google Search": 5,
+      "Pixabay": 25
+    },
+    "footage_source_cooldowns_seconds": {
+      "Web Search": 89
+    }
+  }
+}

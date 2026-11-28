@@ -1,0 +1,59 @@
+{
+  "status": "failed",
+  "current_stage": "footage_search_download_and_visual_verification",
+  "stages": [
+    {
+      "name": "research",
+      "status": "completed",
+      "started_at_epoch": 1795884154.4914775,
+      "finished_at_epoch": 1795884157.0442996,
+      "duration_seconds": 2.55
+    },
+    {
+      "name": "documentary_plan_generation",
+      "status": "completed",
+      "started_at_epoch": 1795884157.0445063,
+      "finished_at_epoch": 1795884164.3438115,
+      "duration_seconds": 7.3
+    },
+    {
+      "name": "fact_checking",
+      "status": "completed",
+      "started_at_epoch": 1795884164.34414,
+      "finished_at_epoch": 1795884325.583283,
+      "duration_seconds": 161.24
+    },
+    {
+      "name": "voiceover_and_subtitle_generation",
+      "status": "completed",
+      "started_at_epoch": 1795884325.5835176,
+      "finished_at_epoch": 1795884342.0420966,
+      "duration_seconds": 16.46
+    },
+    {
+      "name": "footage_search_download_and_visual_verification",
+      "status": "failed",
+      "started_at_epoch": 1795884342.042473,
+      "finished_at_epoch": 1795884611.9589455,
+      "failure_type": "RuntimeError",
+      "failure_message": "Scene 1 could not obtain verified relevant footage. None of the 28 candidates checked from 20 metadata-ranked candidates passed visual verification or downloaded successfully. Details: Wikimedia Commons 152519556: Clip is 266.1 MB, above the 180 MB relevance-based limit. | Wikimedia Commons 164452112: Downloaded source is neither native 9:16 nor a supported landscape source for content-aware reframing: 1080x1440 (aspect 0.7500). | Wikimedia Commons 179448481: Clip is 247.3 MB, above the 180 MB relevance-based limit. Queries tried: ['aerial wide view amazon canopy', 'amazon view canopy', 'amazon aerial', 'rainforest view canopy', 'drone sweeping rainforest treetops', 'rainforest sweeping treetops', 'tropical rainforest canopy aerial', 'rainforest treetops drone', 'jungle canopy overhead', 'tropical forest canopy aerial', 'jungle treetops aerial', 'Amazon basin forest canopy', 'amazon tropical rainforest continuous canopy drone aerial overhead perspective wide', 'brazil rainforest treetops high altitude drone panorama natural forest canopy']. No unrelated footage or diagram will be substituted."
+    }
+  ],
+  "voice_narration_duration": 96.3,
+  "voice_provider": "Speechify",
+  "voice": "geffen_32",
+  "voice_model": "simba-3.5",
+  "language": "en",
+  "voiceover_manifest": "output/voiceover_manifest.json",
+  "cta": "Follow us for the next deep‑dive into nature and share your thoughts in the comments.",
+  "cta_verification": {
+    "text": "Follow us for the next deep‑dive into nature and share your thoughts in the comments.",
+    "end": 96.3,
+    "source": "script"
+  },
+  "failure": {
+    "error_type": "RuntimeError",
+    "error_message": "Scene 1 could not obtain verified relevant footage. None of the 28 candidates checked from 20 metadata-ranked candidates passed visual verification or downloaded successfully. Details: Wikimedia Commons 152519556: Clip is 266.1 MB, above the 180 MB relevance-based limit. | Wikimedia Commons 164452112: Downloaded source is neither native 9:16 nor a supported landscape source for content-aware reframing: 1080x1440 (aspect 0.7500). | Wikimedia Commons 179448481: Clip is 247.3 MB, above the 180 MB relevance-based limit. Queries tried: ['aerial wide view amazon canopy', 'amazon view canopy', 'amazon aerial', 'rainforest view canopy', 'drone sweeping rainforest treetops', 'rainforest sweeping treetops', 'tropical rainforest canopy aerial', 'rainforest treetops drone', 'jungle canopy overhead', 'tropical forest canopy aerial', 'jungle treetops aerial', 'Amazon basin forest canopy', 'amazon tropical rainforest continuous canopy drone aerial overhead perspective wide', 'brazil rainforest treetops high altitude drone panorama natural forest canopy']. No unrelated footage or diagram will be substituted.",
+    "finished_at_epoch": 1795884611.9607325
+  }
+}
