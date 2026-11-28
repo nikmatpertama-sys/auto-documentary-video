@@ -1,0 +1,46 @@
+{
+  "status": "failed",
+  "current_stage": "voiceover_and_subtitle_generation",
+  "stages": [
+    {
+      "name": "research",
+      "status": "completed",
+      "started_at_epoch": 1795884667.6356852,
+      "finished_at_epoch": 1795884670.0253317,
+      "duration_seconds": 2.39
+    },
+    {
+      "name": "documentary_plan_generation",
+      "status": "completed",
+      "started_at_epoch": 1795884670.025466,
+      "finished_at_epoch": 1795884678.404242,
+      "duration_seconds": 8.38
+    },
+    {
+      "name": "fact_checking",
+      "status": "completed",
+      "started_at_epoch": 1795884678.4045486,
+      "finished_at_epoch": 1795885004.0762568,
+      "duration_seconds": 325.67
+    },
+    {
+      "name": "voiceover_and_subtitle_generation",
+      "status": "failed",
+      "started_at_epoch": 1795885004.0765393,
+      "finished_at_epoch": 1795885176.2603621,
+      "failure_type": "RuntimeError",
+      "failure_message": "Fact check could not support 1 claim(s) after 2 repair attempt(s) and could not remove them from the narration, so the script is not safe to narrate: On January 12, 2020, the volcano erupted, spewing ashes over Calabarzon, Metro Manila, and some parts of Central Luzon and Ilocos Region, resulting in the suspension of school classes, work schedules, and flights in the area.. Set ALLOW_UNSUPPORTED_CLAIMS=1 only to keep such wording with an explicit flag in fact_check.json."
+    }
+  ],
+  "voice_narration_duration": 61.586,
+  "voice_provider": "Speechify",
+  "voice": "geffen_32",
+  "voice_model": "simba-3.5",
+  "language": "en",
+  "voiceover_manifest": "output/voiceover_manifest.json",
+  "failure": {
+    "error_type": "RuntimeError",
+    "error_message": "Fact check could not support 1 claim(s) after 2 repair attempt(s) and could not remove them from the narration, so the script is not safe to narrate: On January 12, 2020, the volcano erupted, spewing ashes over Calabarzon, Metro Manila, and some parts of Central Luzon and Ilocos Region, resulting in the suspension of school classes, work schedules, and flights in the area.. Set ALLOW_UNSUPPORTED_CLAIMS=1 only to keep such wording with an explicit flag in fact_check.json.",
+    "finished_at_epoch": 1795885176.261603
+  }
+}
