@@ -39,8 +39,9 @@ jobs:
   build:
     runs-on: ubuntu-latest
     # A full nine-scene render with per-candidate AI vision review takes well
-    # over an hour; the old limit cancelled valid runs mid-render.
-    timeout-minutes: 100
+    # over an hour; the old limit cancelled valid runs mid-render. Raised again
+    # because a scene may now wait out a vision quota reset instead of failing.
+    timeout-minutes: 150
 
     env:
       OMP_NUM_THREADS: "2"
@@ -404,6 +405,11 @@ jobs:
           ALLOW_VOICE_FALLBACK: "false"
           FOOTAGE_VISION_MIN_CONFIDENCE: "0.72"
           FOOTAGE_VISION_CANDIDATE_LIMIT: "26"
+          # A vision route that hit its per-minute token limit advertises a reset a
+          # few minutes out. Wait for it (bounded per candidate and per stage)
+          # instead of failing a scene whose voice-over is already finished.
+          VISION_FAILOVER_WAIT_BUDGET_SECONDS: "600"
+          VISION_FAILOVER_TOTAL_WAIT_SECONDS: "1800"
 
           # Edge TTS is the free narration fallback (local, no key, no billing).
           # Leave TTS_VOICE unset so the voice follows SCRIPT_LANGUAGE

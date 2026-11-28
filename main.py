@@ -272,6 +272,13 @@ SMART_CROP_MAX_PAN_RATE_PER_SECOND = 0.55
 DYNAMIC_CROP_MODE = "ai_content_aware_dynamic_crop"
 WHOLE_FRAME_FIT_MODE = "whole_frame_fit_9x16"
 WHOLE_FRAME_FIT_BLUR_SIGMA = 40
+# Total time one render may spend waiting for vision quota to reset. The per-call
+# budget keeps a single verification patient; this keeps the whole footage stage
+# bounded, so a stuck provider cannot idle a job until its timeout.
+VISION_FAILOVER_TOTAL_WAIT_SECONDS = max(
+    0.0, float(os.getenv("VISION_FAILOVER_TOTAL_WAIT_SECONDS", "1800"))
+)
+VISUAL_FAILOVER_WAIT = {"used": 0.0}
 CAPTION_MAX_WORDS = CAPTION_STYLE["max_words"]
 CAPTION_MAX_CHARS = CAPTION_STYLE["max_chars"]
 X264_PRESET = os.getenv("X264_PRESET", "veryfast").strip() or "veryfast"
@@ -5793,6 +5800,15 @@ Set relevant=true only when the visual composition genuinely matches the SCENE P
         min(600.0, float(os.getenv("VISION_FAILOVER_WAIT_BUDGET_SECONDS", "180"))),
     )
     recovery_wait_used = 0.0
+    # A vision route that hit its per-minute token limit advertises a reset a few
+    # minutes away. Failing the scene instead of waiting for it threw away an
+    # otherwise finished volcano run (the reset was 259s away, the budget 180s).
+    # The wait is bounded twice: per call, and across the whole footage stage, so
+    # a long render cannot idle forever.
+    global_wait_left = max(
+        0.0,
+        VISION_FAILOVER_TOTAL_WAIT_SECONDS - VISUAL_FAILOVER_WAIT["used"],
+    )
 
     def route_cooldown_remaining(candidate_route):
         """Include both local verifier and quota-router cooldown clocks."""
@@ -5847,7 +5863,10 @@ Set relevant=true only when the visual composition genuinely matches the SCENE P
             ]
             if waiting_routes:
                 wait_seconds = min(route_cooldown_remaining(item) for item in waiting_routes)
-                budget_left = recovery_wait_budget - recovery_wait_used
+                budget_left = min(
+                    recovery_wait_budget - recovery_wait_used,
+                    global_wait_left,
+                )
                 if wait_seconds <= budget_left:
                     actual_wait = wait_seconds + 0.25
                     print(
@@ -5857,6 +5876,8 @@ Set relevant=true only when the visual composition genuinely matches the SCENE P
                     )
                     time.sleep(actual_wait)
                     recovery_wait_used += actual_wait
+                    global_wait_left -= actual_wait
+                    VISUAL_FAILOVER_WAIT["used"] += actual_wait
                     continue
                 errors.append(
                     f"Visual failover recovery wait budget exhausted; "
@@ -6157,6 +6178,7 @@ def footage_identity_signature(hit):
 
 
 def fetch_footage(plan):
+    VISUAL_FAILOVER_WAIT["used"] = 0.0
     credits = []
     used_ids = set()
     selected_tag_sets = []
