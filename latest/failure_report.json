@@ -1,10 +1,10 @@
 {
   "status": "failed",
-  "current_stage": "footage_search_download_and_visual_verification",
+  "current_stage": "fact_checking",
   "error_type": "RuntimeError",
-  "error_message": "Scene 1 could not obtain verified relevant footage. None of the 16 candidates checked from 8 metadata-ranked candidates passed visual verification or downloaded successfully. Details: Pixabay 100569: Required visual content is too wide for 9:16 at sample 1; the generator will not cut off scene-critical subjects. | Internet Archive miteiya-kya-kalyug-ka-ant-hone-wala-hai_202007: Candidate file is 191.1 MB, above its relevance-based 180 MB download budget. | Pixabay 146883: Required visual content is too wide for 9:16 at sample 1; the generator will not cut off scene-critical subjects. Queries tried: ['ant queen close', 'queen ant close', 'queen close', 'queen ant', 'ant nest entrance', 'ant entrance', 'queen ant macro nature', 'queen ant on leaf closeup', 'queen ant crawling plant', 'queen ant macro closeup on natural leaf detailed footage', 'wild queen ant crawling on plant macro documentary video']. No unrelated footage or diagram will be substituted.",
-  "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/main.py\", line 8429, in run_with_diagnostics\n    main()\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/main.py\", line 8382, in main\n    fetch_footage(plan)\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/main.py\", line 6753, in fetch_footage\n    raise RuntimeError(\nRuntimeError: Scene 1 could not obtain verified relevant footage. None of the 16 candidates checked from 8 metadata-ranked candidates passed visual verification or downloaded successfully. Details: Pixabay 100569: Required visual content is too wide for 9:16 at sample 1; the generator will not cut off scene-critical subjects. | Internet Archive miteiya-kya-kalyug-ka-ant-hone-wala-hai_202007: Candidate file is 191.1 MB, above its relevance-based 180 MB download budget. | Pixabay 146883: Required visual content is too wide for 9:16 at sample 1; the generator will not cut off scene-critical subjects. Queries tried: ['ant queen close', 'queen ant close', 'queen close', 'queen ant', 'ant nest entrance', 'ant entrance', 'queen ant macro nature', 'queen ant on leaf closeup', 'queen ant crawling plant', 'queen ant macro closeup on natural leaf detailed footage', 'wild queen ant crawling on plant macro documentary video']. No unrelated footage or diagram will be substituted.\n",
-  "finished_at_epoch": 1795880986.0416665,
+  "error_message": "Fact check could not support 1 claim(s) after 2 repair attempt(s), so the script is not safe to narrate: Scientists estimate that between forty and seventy‑five percent of all terrestrial species call rainforests home, many still undiscovered.. Set ALLOW_UNSUPPORTED_CLAIMS=1 only to keep such wording with an explicit flag in fact_check.json.",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/main.py\", line 8429, in run_with_diagnostics\n    main()\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/main.py\", line 8270, in main\n    verification = fact_check_plan(plan, research_data)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/main.py\", line 2091, in fact_check_plan\n    _fail_fact_check(\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/main.py\", line 1835, in _fail_fact_check\n    raise RuntimeError(message)\nRuntimeError: Fact check could not support 1 claim(s) after 2 repair attempt(s), so the script is not safe to narrate: Scientists estimate that between forty and seventy‑five percent of all terrestrial species call rainforests home, many still undiscovered.. Set ALLOW_UNSUPPORTED_CLAIMS=1 only to keep such wording with an explicit flag in fact_check.json.\n",
+  "finished_at_epoch": 1795881534.1944954,
   "configuration": {
     "project_release": "MM6",
     "visual_verification_required": true,
@@ -26,18 +26,7 @@
       "Pexels",
       "Pixabay"
     ],
-    "footage_source_requests": {
-      "Coverr": 2,
-      "Internet Archive": 31,
-      "Wikimedia Commons": 23,
-      "NASA": 11,
-      "Web Search": 8,
-      "Google Search": 4,
-      "Pixabay": 23
-    },
-    "footage_source_cooldowns_seconds": {
-      "Web Search": 84,
-      "Google Search": 89
-    }
+    "footage_source_requests": {},
+    "footage_source_cooldowns_seconds": {}
   }
 }

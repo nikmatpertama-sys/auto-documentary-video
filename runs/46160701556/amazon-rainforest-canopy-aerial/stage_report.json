@@ -1,0 +1,33 @@
+{
+  "status": "failed",
+  "current_stage": "fact_checking",
+  "stages": [
+    {
+      "name": "research",
+      "status": "completed",
+      "started_at_epoch": 1795881053.5808604,
+      "finished_at_epoch": 1795881056.071476,
+      "duration_seconds": 2.49
+    },
+    {
+      "name": "documentary_plan_generation",
+      "status": "completed",
+      "started_at_epoch": 1795881056.0716612,
+      "finished_at_epoch": 1795881111.3257308,
+      "duration_seconds": 55.25
+    },
+    {
+      "name": "fact_checking",
+      "status": "failed",
+      "started_at_epoch": 1795881111.3259702,
+      "finished_at_epoch": 1795881534.1933253,
+      "failure_type": "RuntimeError",
+      "failure_message": "Fact check could not support 1 claim(s) after 2 repair attempt(s), so the script is not safe to narrate: Scientists estimate that between forty and seventy‑five percent of all terrestrial species call rainforests home, many still undiscovered.. Set ALLOW_UNSUPPORTED_CLAIMS=1 only to keep such wording with an explicit flag in fact_check.json."
+    }
+  ],
+  "failure": {
+    "error_type": "RuntimeError",
+    "error_message": "Fact check could not support 1 claim(s) after 2 repair attempt(s), so the script is not safe to narrate: Scientists estimate that between forty and seventy‑five percent of all terrestrial species call rainforests home, many still undiscovered.. Set ALLOW_UNSUPPORTED_CLAIMS=1 only to keep such wording with an explicit flag in fact_check.json.",
+    "finished_at_epoch": 1795881534.1944954
+  }
+}

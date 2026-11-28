@@ -1,0 +1,140 @@
+{
+  "status": "unsupported",
+  "overall": "fail",
+  "claims": [
+    {
+      "claim": "From high above, the forest forms a continuous roof of leaves, a closed canopy that shelters a world of moisture‑dependent life.",
+      "kind": "",
+      "verdict": "supported",
+      "evidence": "Source defines rainforests as having a closed and continuous canopy with moisture‑dependent vegetation.",
+      "quote": "closed and continuous tree canopy, moisture-dependent vegetation",
+      "source": {
+        "id": "S1",
+        "title": "Rainforest",
+        "url": "https://en.wikipedia.org/wiki/Rainforest"
+      },
+      "evidence_type": "source_quote"
+    },
+    {
+      "claim": "Within that roof, epiphytes cling to branches and lianas snake between trunks.",
+      "kind": "",
+      "verdict": "supported",
+      "evidence": "Source lists epiphytes and lianas as characteristic components of rainforests.",
+      "quote": "presence of epiphytes and lianas",
+      "source": {
+        "id": "S1",
+        "title": "Rainforest",
+        "url": "https://en.wikipedia.org/wiki/Rainforest"
+      },
+      "evidence_type": "source_quote"
+    },
+    {
+      "claim": "Scientists estimate that between forty and seventy‑five percent of all terrestrial species call rainforests home, many still undiscovered.",
+      "kind": "",
+      "verdict": "unsupported",
+      "evidence": "Source gives 40‑75% of all biotic species, not specifically terrestrial species.",
+      "quote": "Estimates vary from 40% to 75% of all biotic species",
+      "source": {
+        "id": "S1",
+        "title": "Rainforest",
+        "url": "https://en.wikipedia.org/wiki/Rainforest"
+      },
+      "evidence_type": "unsupported"
+    },
+    {
+      "claim": "These green towers are called the jewels of the Earth and the world’s largest pharmacy, because over a quarter of natural medicines have been discovered among their leaves.",
+      "kind": "",
+      "verdict": "supported",
+      "evidence": "Source explicitly uses those nicknames and cites the >1/4 figure for natural medicines.",
+      "quote": "called the \"jewels of the Earth\" and the \"world's largest pharmacy\", because over one quarter of natural medicines have been discovered",
+      "source": {
+        "id": "S1",
+        "title": "Rainforest",
+        "url": "https://en.wikipedia.org/wiki/Rainforest"
+      },
+      "evidence_type": "source_quote"
+    },
+    {
+      "claim": "The Amazon rainforest is a major terrestrial carbon sink, pulling carbon dioxide from the atmosphere and helping to regulate climate.",
+      "kind": "",
+      "verdict": "supported",
+      "evidence": "Source states the Amazon canopy is the planet’s biggest carbon sink that pulls CO2 and helps regulate climate.",
+      "quote": "biggest carbon sink, pulling carbon dioxide from the atmosphere and helping to regulate global climate",
+      "source": {
+        "id": "S5",
+        "title": "Amazon basin",
+        "url": "https://en.wikipedia.org/wiki/Amazon_basin"
+      },
+      "evidence_type": "source_quote"
+    },
+    {
+      "claim": "In 2019, satellite monitors recorded more than eighty thousand fires across Brazil, a seventy‑seven percent rise from the previous year, with smoke so dense it darkened distant cities.",
+      "kind": "",
+      "verdict": "supported",
+      "evidence": "Source reports >80,000 fires, a 77% increase, and smoke darkening São Paulo.",
+      "quote": "more than 80,000 fires across all of Brazil, a 77% year-to-year increase... smoke from the fires... darkened the city of São Paulo",
+      "source": {
+        "id": "S2",
+        "title": "2019 Amazon rainforest wildfires",
+        "url": "https://en.wikipedia.org/wiki/2019_Amazon_rainforest_wildfires"
+      },
+      "evidence_type": "source_quote"
+    },
+    {
+      "claim": "Each blaze strips away habitat, releasing stored carbon, threatening the oxygen that rainforests contribute—about forty percent of the world’s supply.",
+      "kind": "",
+      "verdict": "supported",
+      "evidence": "Source (S3) notes rainforests provide ~40% of Earth's oxygen; it is universally known that fires release stored carbon.",
+      "quote": "hutan hujan menyediakan 40% oksigen",
+      "source": {
+        "id": "S3",
+        "title": "Hutan hujan",
+        "url": "https://id.wikipedia.org/wiki/Hutan_hujan"
+      },
+      "evidence_type": "source_quote"
+    }
+  ],
+  "checked": 7,
+  "supported": 6,
+  "unsupported": 1,
+  "contradicted": 0,
+  "rejected_claims": [
+    {
+      "claim": "Scientists estimate that between forty and seventy‑five percent of all terrestrial species call rainforests home, many still undiscovered.",
+      "verdict": "unsupported",
+      "evidence": "Source gives 40‑75% of all biotic species, not specifically terrestrial species."
+    }
+  ],
+  "claim_source": "semantic:Groq key 1",
+  "coverage": {
+    "script_sentences": 11,
+    "claimed_sentences": 7,
+    "non_factual_sentences": 4,
+    "uncovered_sentences": [],
+    "coverage": 1.0
+  },
+  "skipped_sentences": [],
+  "error": null,
+  "research_articles": [
+    {
+      "title": "Rainforest",
+      "url": "https://en.wikipedia.org/wiki/Rainforest"
+    },
+    {
+      "title": "2019 Amazon rainforest wildfires",
+      "url": "https://en.wikipedia.org/wiki/2019_Amazon_rainforest_wildfires"
+    },
+    {
+      "title": "Hutan hujan",
+      "url": "https://id.wikipedia.org/wiki/Hutan_hujan"
+    },
+    {
+      "title": "Kebakaran hutan Brasil 2019",
+      "url": "https://id.wikipedia.org/wiki/Kebakaran_hutan_Brasil_2019"
+    },
+    {
+      "title": "Amazon basin",
+      "url": "https://en.wikipedia.org/wiki/Amazon_basin"
+    }
+  ]
+}
