@@ -9,6 +9,7 @@ the rejected claim, re-verify against it, and never invent evidence when
 nothing is found.
 """
 
+import json
 import unittest
 from unittest.mock import patch
 
@@ -158,6 +159,82 @@ class FactCheckRetrievalWiringTests(unittest.TestCase):
         self.assertEqual(captured["unsupported"], 1)
         self.assertEqual(captured["rejected_claims"][0]["claim"], "Eggs hatch into larvae.")
         self.assertEqual(len(captured["claims"]), 3)
+
+
+class UnsupportedSentencePruningTests(unittest.TestCase):
+    """A repair model can keep an unsupported sentence; it must not be narrated.
+
+    The Amazon canopy run stopped after two repair attempts because one popular
+    "40-75% of species" figure was not in the research material. Deleting that
+    sentence is stricter than narrating it, so the pipeline prunes and re-checks
+    instead of aborting the whole render.
+    """
+
+    PLAN = {
+        "title": "Above the Emerald Sea",
+        "hook": "What secrets hide in the canopy?",
+        "script": "",
+        "scenes": [
+            {
+                "narration": (
+                    "From above, the forest forms a continuous roof of leaves. "
+                    "Scientists estimate that between forty and seventy-five percent "
+                    "of all terrestrial species call rainforests home. Moisture "
+                    "collects under that roof."
+                )
+            },
+            {
+                "narration": (
+                    "Epiphytes grow on the branches of the tallest trees. "
+                    "Follow for more documentaries like this, and tell us in the "
+                    "comments what you would explore next."
+                )
+            },
+        ],
+    }
+    UNSUPPORTED = [{
+        "claim": (
+            "Scientists estimate that between forty and seventy-five percent of "
+            "all terrestrial species call rainforests home."
+        ),
+        "verdict": "unsupported",
+        "evidence": "The supplied source material does not contain this figure.",
+    }]
+
+    def test_only_the_unsupported_sentence_is_removed(self):
+        plan = json.loads(json.dumps(self.PLAN))
+        removed = main.prune_unsupported_sentences(plan, self.UNSUPPORTED)
+        self.assertEqual(len(removed), 1)
+        self.assertIn("forty and seventy-five", removed[0])
+        first = plan["scenes"][0]["narration"]
+        self.assertIn("the forest forms a continuous roof of leaves", first)
+        self.assertIn("Moisture collects under that roof", first)
+        self.assertNotIn("forty", first)
+        self.assertIn(
+            "Follow for more documentaries like this",
+            plan["scenes"][1]["narration"],
+        )
+
+    def test_nothing_is_removed_when_the_claim_is_not_in_the_narration(self):
+        plan = json.loads(json.dumps(self.PLAN))
+        removed = main.prune_unsupported_sentences(
+            plan, [{"claim": "Volcanoes erupt diamonds every Tuesday.", "verdict": "unsupported"}]
+        )
+        self.assertEqual(removed, [])
+        self.assertEqual(
+            plan["scenes"][0]["narration"], self.PLAN["scenes"][0]["narration"]
+        )
+
+    def test_a_scene_is_never_left_with_empty_narration(self):
+        plan = {
+            "script": "",
+            "scenes": [{"narration": "Only one claim here about ants."}],
+        }
+        removed = main.prune_unsupported_sentences(
+            plan, [{"claim": "Only one claim here about ants.", "verdict": "unsupported"}]
+        )
+        self.assertEqual(removed, [])
+        self.assertEqual(plan["scenes"][0]["narration"], "Only one claim here about ants.")
 
 
 if __name__ == "__main__":

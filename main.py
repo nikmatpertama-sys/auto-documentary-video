@@ -1902,6 +1902,48 @@ def _retrieve_evidence_for_rejected_claims(plan, verification, research_data, cl
     return rechecked
 
 
+def prune_unsupported_sentences(plan, unsupported):
+    """Delete narration sentences whose claims the research could not support.
+
+    A repair model can hand back the very same unsupported sentence twice. The
+    rule this pipeline enforces is that only verified claims are spoken, so the
+    sentence is removed instead of the run being allowed to narrate it. Returns
+    the removed sentences so the report can name exactly what was dropped.
+    """
+    def normalise(text):
+        return re.sub(r"[^a-z0-9 ]+", " ", str(text or "").lower()).strip()
+
+    targets = [
+        normalise(item.get("claim")) for item in unsupported
+        if isinstance(item, dict)
+    ]
+    targets = [target for target in targets if len(target.split()) >= 3]
+    if not targets:
+        return []
+
+    removed = []
+    for scene in plan.get("scenes") or []:
+        sentences = split_sentences(scene.get("narration", ""))
+        if not sentences:
+            continue
+        kept = []
+        dropped = []
+        for sentence in sentences:
+            candidate = normalise(sentence)
+            if any(
+                candidate and (target in candidate or candidate in target)
+                for target in targets
+            ):
+                dropped.append(sentence)
+            else:
+                kept.append(sentence)
+        # Never blank a scene: a narration cannot be left with no sentence.
+        if kept and dropped:
+            scene["narration"] = " ".join(kept).strip()
+            removed.extend(dropped)
+    return removed
+
+
 def fact_check_plan(plan, research_data, max_repairs=2):
     """Verify every factual claim and repair contradicted/unsupported wording.
 
@@ -2088,29 +2130,109 @@ def fact_check_plan(plan, research_data, max_repairs=2):
         allow = os.getenv("ALLOW_UNSUPPORTED_CLAIMS", "").strip().lower() in (
             "1", "true", "yes", "on"
         )
+        if not allow:
+            # A repair pass can keep an unsupported sentence alive. Delete it and
+            # verify the shortened script, so the narration never speaks a claim
+            # the research could not support.
+            for prune_round in range(1, 3):
+                removed = prune_unsupported_sentences(plan, unsupported)
+                if not removed:
+                    break
+                print(
+                    "Fact check: removed "
+                    f"{len(removed)} unsupported sentence(s) from the narration "
+                    "instead of speaking an unverified claim: "
+                    + " | ".join(sentence[:160] for sentence in removed[:3])
+                )
+                narrations, cta_info = script_cta.enforce_cta(
+                    [scene.get("narration", "") for scene in plan.get("scenes") or []],
+                    SCRIPT_LANGUAGE,
+                    topic=plan.get("title") or plan.get("topic"),
+                    seed=plan.get("hook"),
+                )
+                for scene, narration in zip(plan.get("scenes") or [], narrations):
+                    scene["narration"] = narration
+                plan["script"] = " ".join(narrations).strip()
+                plan["cta"] = cta_info
+                # The scene-to-sentence map has to follow the shortened script,
+                # otherwise subtitles and voice-over timing would use stale text.
+                assign_scene_sentence_ranges(plan)
+
+                pruned_analysis = analyse_script_claims(plan["script"])
+                if len(pruned_analysis["claims"]) < MIN_FACT_CHECK_CLAIMS:
+                    _fail_fact_check(
+                        research_data,
+                        "insufficient_claims_after_pruning",
+                        "Removing the unsupported sentence left fewer than "
+                        f"{MIN_FACT_CHECK_CLAIMS} verifiable claims, so the "
+                        "narration cannot be verified.",
+                        pruned_analysis,
+                    )
+                verification = _verify_claims(
+                    plan["script"],
+                    pruned_analysis["claims"],
+                    research_data,
+                    label="fact-check after removing unsupported sentences",
+                )
+                verification["claim_source"] = pruned_analysis["source"]
+                verification["coverage"] = pruned_analysis.get("coverage")
+                verification["skipped_sentences"] = pruned_analysis.get("skipped_sentences") or []
+                verification["pruned_sentences"] = removed
+                verification["prune_round"] = prune_round
+                verification["status"] = "checked"
+
+                pruned_contradicted = [
+                    item for item in verification["claims"]
+                    if item["verdict"] == "contradicted"
+                ]
+                if pruned_contradicted:
+                    _fail_fact_check(
+                        research_data,
+                        "contradicted",
+                        "Fact check found claims contradicted by the source material "
+                        "after removing the unsupported sentences: "
+                        + " | ".join(
+                            f"{item['claim']} ({item['evidence']})"
+                            for item in pruned_contradicted
+                        ),
+                        analysis,
+                        verification,
+                    )
+                unsupported = [
+                    item for item in verification["claims"]
+                    if item["verdict"] == "unsupported"
+                ]
+                print(
+                    f"Fact check after removing {len(removed)} sentence(s): "
+                    f"{verification['supported']} supported, "
+                    f"{verification['unsupported']} unsupported, "
+                    f"{verification['contradicted']} contradicted."
+                )
+            if unsupported:
+                _fail_fact_check(
+                    research_data,
+                    "unsupported",
+                    "Fact check could not support "
+                    f"{len(unsupported)} claim(s) after {max_repairs} repair "
+                    "attempt(s) and could not remove them from the narration, "
+                    "so the script is not safe to narrate: "
+                    + " | ".join(item["claim"] for item in unsupported[:6])
+                    + ". Set ALLOW_UNSUPPORTED_CLAIMS=1 only to keep such wording "
+                    "with an explicit flag in fact_check.json.",
+                    analysis,
+                    verification,
+                )
         flagged = [
             {"claim": item["claim"], "evidence": item["evidence"]}
             for item in unsupported
         ]
         verification["flagged_claims"] = flagged
-        if not allow:
-            _fail_fact_check(
-                research_data,
-                "unsupported",
-                "Fact check could not support "
-                f"{len(unsupported)} claim(s) after {max_repairs} repair attempt(s), "
-                "so the script is not safe to narrate: "
-                + " | ".join(item["claim"] for item in unsupported[:6])
-                + ". Set ALLOW_UNSUPPORTED_CLAIMS=1 only to keep such wording with an "
-                "explicit flag in fact_check.json.",
-                analysis,
-                verification,
+        if allow and unsupported:
+            print(
+                "Fact-check warning: ALLOW_UNSUPPORTED_CLAIMS is set; "
+                f"{len(unsupported)} unsupported claim(s) stay in the script and are "
+                "flagged in fact_check.json."
             )
-        print(
-            "Fact-check warning: ALLOW_UNSUPPORTED_CLAIMS is set; "
-            f"{len(unsupported)} unsupported claim(s) stay in the script and are "
-            "flagged in fact_check.json."
-        )
 
     return verification
 
