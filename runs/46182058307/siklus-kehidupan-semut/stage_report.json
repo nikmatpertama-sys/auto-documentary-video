@@ -1,0 +1,59 @@
+{
+  "status": "failed",
+  "current_stage": "footage_search_download_and_visual_verification",
+  "stages": [
+    {
+      "name": "research",
+      "status": "completed",
+      "started_at_epoch": 1795894639.6078389,
+      "finished_at_epoch": 1795894642.108674,
+      "duration_seconds": 2.5
+    },
+    {
+      "name": "documentary_plan_generation",
+      "status": "completed",
+      "started_at_epoch": 1795894642.1088076,
+      "finished_at_epoch": 1795894649.1886353,
+      "duration_seconds": 7.08
+    },
+    {
+      "name": "fact_checking",
+      "status": "completed",
+      "started_at_epoch": 1795894649.1889534,
+      "finished_at_epoch": 1795894707.0801578,
+      "duration_seconds": 57.89
+    },
+    {
+      "name": "voiceover_and_subtitle_generation",
+      "status": "completed",
+      "started_at_epoch": 1795894707.0804114,
+      "finished_at_epoch": 1795894770.400057,
+      "duration_seconds": 63.32
+    },
+    {
+      "name": "footage_search_download_and_visual_verification",
+      "status": "failed",
+      "started_at_epoch": 1795894770.4003663,
+      "finished_at_epoch": 1795895741.0759804,
+      "failure_type": "RuntimeError",
+      "failure_message": "Visual verification cannot continue after automatic provider failover. All visual verification routes failed for this candidate. Groq key 1 (qwen/qwen3.8-27b): returned confidence 0.00, no evidence (The frames show a close-up of a hole in the ground with a ruler for scale, but no ants are visible in the sampled frames) | Cloudflare Vision visual verification HTTP 429: {\"errors\":[{\"message\":\"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage. (7e769e55-4b9e-4a79-998e-fe22df39cb75)\",\"code\":4006}],\"success\":false,\"result\":{},\"messages\":[]} | Cloudflare Vision visual verification HTTP 429: {\"errors\":[{\"message\":\"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage. (721853c8-3dbc-445d-9a35-8e316fb40232)\",\"code\":4006}],\"success\":false,\"result\":{},\"messages\":[]} | Cloudflare Vision visual verification HTTP 429: {\"errors\":[{\"message\":\"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage. (341da7f7-4705-46e3-9341-c5ac82adafc7)\",\"code\":4006}],\"success\":false,\"result\":{},\"messages\":[]} | Cloudflare Vision visual verification HTTP 429: {\"errors\":[{\"message\":\"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage. (29f5df44-3fbe-4cff-9d4a-29f4f4a16e95)\",\"code\":4006}],\"success\":false,\"result\":{},\"messages\":[]} | Cloudflare Vision visual verification HTTP 429: {\"errors\":[{\"message\":\"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage. (2a96c7e9-202f-4aa2-9656-f63f7d227bd6)\",\"code\":4006}],\"success\":false,\"result\":{},\"messages\":[]} | Cloudflare Vision visual verification HTTP 429: {\"errors\":[{\"message\":\"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage. (8e2bf002-e0c0-4bdc-b11d-8515132f2d27)\",\"code\":4006}],\"success\":false,\"result\":{},\"messages\":[]} | Visual failover recovery wait budget exhausted; next provider reset is in 43458.1s."
+    }
+  ],
+  "voice_narration_duration": 92.827,
+  "voice_provider": "Speechify",
+  "voice": "geffen_32",
+  "voice_model": "simba-3.5",
+  "language": "en",
+  "voiceover_manifest": "output/voiceover_manifest.json",
+  "cta": "If you enjoyed uncovering the hidden life of ants, follow us for the next documentary and share your thoughts in the comments, and learn more about the fascinating world of ants and their complex social structures.",
+  "cta_verification": {
+    "text": "If you enjoyed uncovering the hidden life of ants, follow us for the next documentary and share your thoughts in the comments, and learn more about the fascinating world of ants and their complex social structures.",
+    "end": 92.827,
+    "source": "script"
+  },
+  "failure": {
+    "error_type": "RuntimeError",
+    "error_message": "Visual verification cannot continue after automatic provider failover. All visual verification routes failed for this candidate. Groq key 1 (qwen/qwen3.8-27b): returned confidence 0.00, no evidence (The frames show a close-up of a hole in the ground with a ruler for scale, but no ants are visible in the sampled frames) | Cloudflare Vision visual verification HTTP 429: {\"errors\":[{\"message\":\"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage. (7e769e55-4b9e-4a79-998e-fe22df39cb75)\",\"code\":4006}],\"success\":false,\"result\":{},\"messages\":[]} | Cloudflare Vision visual verification HTTP 429: {\"errors\":[{\"message\":\"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage. (721853c8-3dbc-445d-9a35-8e316fb40232)\",\"code\":4006}],\"success\":false,\"result\":{},\"messages\":[]} | Cloudflare Vision visual verification HTTP 429: {\"errors\":[{\"message\":\"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage. (341da7f7-4705-46e3-9341-c5ac82adafc7)\",\"code\":4006}],\"success\":false,\"result\":{},\"messages\":[]} | Cloudflare Vision visual verification HTTP 429: {\"errors\":[{\"message\":\"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage. (29f5df44-3fbe-4cff-9d4a-29f4f4a16e95)\",\"code\":4006}],\"success\":false,\"result\":{},\"messages\":[]} | Cloudflare Vision visual verification HTTP 429: {\"errors\":[{\"message\":\"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage. (2a96c7e9-202f-4aa2-9656-f63f7d227bd6)\",\"code\":4006}],\"success\":false,\"result\":{},\"messages\":[]} | Cloudflare Vision visual verification HTTP 429: {\"errors\":[{\"message\":\"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage. (8e2bf002-e0c0-4bdc-b11d-8515132f2d27)\",\"code\":4006}],\"success\":false,\"result\":{},\"messages\":[]} | Visual failover recovery wait budget exhausted; next provider reset is in 43458.1s.",
+    "finished_at_epoch": 1795895741.078169
+  }
+}

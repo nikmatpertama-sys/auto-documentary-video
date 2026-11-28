@@ -1,0 +1,128 @@
+{
+  "claims": [
+    {
+      "claim": "Ants are eusocial insects of the family Formicidae, sharing ancestry with wasps and bees, and they have colonised almost every land on Earth except Antarctica, with over 13,800 described species.",
+      "kind": "",
+      "verdict": "supported",
+      "evidence": "Description of ants and their colonization",
+      "quote": "Ants are eusocial insects of the family Formicidae and, along with the related wasps and bees, belong to the order Hymenoptera. Ants evolved from vespoid wasp ancestors in the Cretaceous period. More than 13,800 of an estimated total of 22,000 species have been described. Ants have colonised almost every landmass on Earth. The only places lacking indigenous ants are Antarctica and a few remote or ",
+      "source": {
+        "id": "S3",
+        "title": "Ant",
+        "url": "https://en.wikipedia.org/wiki/Ant"
+      },
+      "evidence_type": "source_quote"
+    },
+    {
+      "claim": "Ants form colonies that range in size from a few dozen individuals often living in small natural cavities to highly organised colonies that may occupy large territories with a sizeable nest, consisting of millions of individuals, and are known for their distinctive node-like structure that forms their slender waists.",
+      "kind": "",
+      "verdict": "supported",
+      "evidence": "Description of ant colonies and their characteristics",
+      "quote": "Ants form colonies that range in size from a few dozen individuals often living in small natural cavities to highly organised colonies that may occupy large territories with a sizeable nest (or nests) that consist of millions of individuals. They are easily identified by their geniculate (elbowed) antennae and the distinctive node-like structure that forms their slender waists.",
+      "source": {
+        "id": "S3",
+        "title": "Ant",
+        "url": "https://en.wikipedia.org/wiki/Ant"
+      },
+      "evidence_type": "source_quote"
+    },
+    {
+      "claim": "The colonies are described as superorganisms because the ants appear to operate as a unified entity, collectively working together to support the colony, with different castes performing different roles, such as workers, soldiers, and queens.",
+      "kind": "",
+      "verdict": "supported",
+      "evidence": "Description of ant colonies as superorganisms",
+      "quote": "The colonies are described as superorganisms because the ants appear to operate as a unified entity, collectively working together to support the colony.",
+      "source": {
+        "id": "S3",
+        "title": "Ant",
+        "url": "https://en.wikipedia.org/wiki/Ant"
+      },
+      "evidence_type": "source_quote"
+    },
+    {
+      "claim": "Ant colonies typically consist of various castes of sterile, wingless females, most of which are workers, as well as soldiers and other specialised groups, such as the army ant species, which are known for their aggressive predatory foraging groups, and have evolved the same basic behavioural and ecological syndrome, often referred to as legionary behaviour.",
+      "kind": "",
+      "verdict": "supported",
+      "evidence": "Description of ant colonies and their composition",
+      "quote": "Typical colonies consist of various castes of sterile, wingless females, most of which are workers (ergates), as well as soldiers (dinergates) and other specialised groups. The name army ant (or legionary ant or marabunta) is applied to over 200 ant species in different lineages. Because of their aggressive predatory foraging groups, known as 'raids', a huge number of ants forage simultaneously ov",
+      "source": {
+        "id": "S3",
+        "title": "Ant",
+        "url": "https://en.wikipedia.org/wiki/Ant"
+      },
+      "evidence_type": "source_quote"
+    },
+    {
+      "claim": "Nearly all ant colonies also have some fertile males called drones and one or more fertile females called queens, which are responsible for the reproduction of the colony, and are a crucial part of the colony's social structure.",
+      "kind": "",
+      "verdict": "supported",
+      "evidence": "Description of ant colonies and their reproductive structure",
+      "quote": "Nearly all ant colonies also have some fertile males called 'drones' and one or more fertile females called 'queens' (gynes).",
+      "source": {
+        "id": "S3",
+        "title": "Ant",
+        "url": "https://en.wikipedia.org/wiki/Ant"
+      },
+      "evidence_type": "source_quote"
+    }
+  ],
+  "checked": 5,
+  "supported": 5,
+  "unsupported": 0,
+  "contradicted": 0,
+  "sourced_supports": 5,
+  "general_knowledge_supports": 0,
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Semut",
+      "url": "https://id.wikipedia.org/wiki/Semut"
+    },
+    {
+      "id": "S2",
+      "title": "Semut tentara",
+      "url": "https://id.wikipedia.org/wiki/Semut_tentara"
+    },
+    {
+      "id": "S3",
+      "title": "Ant",
+      "url": "https://en.wikipedia.org/wiki/Ant"
+    },
+    {
+      "id": "S4",
+      "title": "Army ant",
+      "url": "https://en.wikipedia.org/wiki/Army_ant"
+    }
+  ],
+  "overall": "pass",
+  "checked_at": "2026-11-28T19:39:17+00:00",
+  "provider": "Cloudflare AI key pair 2",
+  "research_articles": [
+    {
+      "title": "Semut",
+      "url": "https://id.wikipedia.org/wiki/Semut"
+    },
+    {
+      "title": "Semut tentara",
+      "url": "https://id.wikipedia.org/wiki/Semut_tentara"
+    },
+    {
+      "title": "Ant",
+      "url": "https://en.wikipedia.org/wiki/Ant"
+    },
+    {
+      "title": "Army ant",
+      "url": "https://en.wikipedia.org/wiki/Army_ant"
+    }
+  ],
+  "claim_source": "semantic:Cloudflare AI key pair 2",
+  "coverage": {
+    "script_sentences": 6,
+    "claimed_sentences": 5,
+    "non_factual_sentences": 1,
+    "uncovered_sentences": [],
+    "coverage": 1.0
+  },
+  "skipped_sentences": [],
+  "status": "checked"
+}
