@@ -16,6 +16,159 @@ from typing import Any, Dict, Iterable, List, Optional
 import requests
 
 
+# Failure categories. Each one has a different consequence: a per-minute limit
+# is worth waiting for, a spent daily quota is not, and a rejected payload must
+# never be retried unchanged or blamed on the provider's availability.
+FAILURE_RATE_LIMIT = "rate_limit_temporary"
+FAILURE_QUOTA_EXHAUSTED = "quota_exhausted"
+FAILURE_CREDENTIAL = "credential_invalid"
+FAILURE_PAYLOAD = "payload_invalid"
+FAILURE_PROVIDER = "provider_unavailable"
+
+# Markers that identify a spent daily/monthly allowance rather than a short
+# per-minute window. "per minute" is checked first, so Gemini's per-minute
+# "Quota exceeded for quota metric ... requests per minute" stays a wait.
+_DAILY_QUOTA_MARKERS = (
+    "per day",
+    "per-day",
+    "daily limit",
+    "daily quota",
+    "free-models-per-day",
+    "free model requests per day",
+    "requests per day",
+    "rpd",
+    "free_tier_requests",
+    "free tier requests",
+    "quota exceeded for quota metric",
+    "insufficient balance",
+    "insufficient_quota",
+    "exceeded your current quota",
+)
+_PER_MINUTE_MARKERS = (
+    "per minute",
+    "per-minute",
+    "/minute",
+    "per min ",
+    "tokens per minute",
+    "requests per minute",
+    "itpm",
+    "rpm",
+)
+# A payload error means the request itself was unacceptable (for example more
+# images than the model accepts). Retrying the same body only burns quota.
+_PAYLOAD_MARKERS = (
+    "too many images",
+    "images per request",
+    "maximum of 3 images",
+    "max 3 images",
+    "maximum number of images",
+    "image is not supported",
+    "invalid image",
+    "unsupported image",
+    "context length",
+    "context_length_exceeded",
+    "string too long",
+)
+
+
+def classify_failure(
+    provider: str,
+    status_code: int,
+    detail: str = "",
+    retry_after_seconds: Optional[float] = None,
+) -> Dict[str, Any]:
+    """Classify one provider failure into a documented routing consequence."""
+    provider_name = str(provider or "").strip().lower()
+    text = str(detail or "").lower()
+    status = int(status_code or 0)
+    reset = None
+    if retry_after_seconds is not None:
+        try:
+            reset = max(0.0, float(retry_after_seconds))
+        except (TypeError, ValueError):
+            reset = None
+
+    # Cloudflare Workers AI answers HTTP 400 with code 4006 when the account's
+    # daily neuron allocation is spent. That is a quota, not a bad request.
+    if provider_name.startswith("cloudflare") and ("4006" in text or "neurons" in text):
+        return {
+            "category": FAILURE_QUOTA_EXHAUSTED,
+            "retryable": False,
+            "reset_after_seconds": reset,
+            "reason": "Cloudflare Workers AI daily neuron allocation is exhausted",
+        }
+
+    if status in (401, 403):
+        return {
+            "category": FAILURE_CREDENTIAL,
+            "retryable": False,
+            "reset_after_seconds": None,
+            "reason": f"HTTP {status}; credential is rejected or lacks permission",
+        }
+
+    if status == 402:
+        return {
+            "category": FAILURE_QUOTA_EXHAUSTED,
+            "retryable": False,
+            "reset_after_seconds": None,
+            "reason": "payment/credit quota exhausted (HTTP 402)",
+        }
+
+    if status == 429:
+        per_minute = any(marker in text for marker in _PER_MINUTE_MARKERS)
+        if not per_minute and any(marker in text for marker in _DAILY_QUOTA_MARKERS):
+            return {
+                "category": FAILURE_QUOTA_EXHAUSTED,
+                "retryable": False,
+                "reset_after_seconds": reset,
+                "reason": "daily/period quota exhausted; the route stays unavailable until its reset",
+            }
+        return {
+            "category": FAILURE_RATE_LIMIT,
+            "retryable": True,
+            "reset_after_seconds": reset,
+            "reason": "temporary rate limit; retry after the provider reset window",
+        }
+
+    if status in (408, 425) or 500 <= status <= 599:
+        return {
+            "category": FAILURE_PROVIDER,
+            "retryable": True,
+            "reset_after_seconds": reset,
+            "reason": f"temporary provider failure HTTP {status}",
+        }
+
+    if status == 400 or status in (404, 413, 415, 422):
+        if status == 400 and any(marker in text for marker in _PAYLOAD_MARKERS):
+            return {
+                "category": FAILURE_PAYLOAD,
+                "retryable": False,
+                "reset_after_seconds": None,
+                "reason": "request payload was rejected by the provider's input limits",
+            }
+        return {
+            "category": FAILURE_PAYLOAD,
+            "retryable": False,
+            "reset_after_seconds": None,
+            "reason": f"HTTP {status}; the identical request will not be retried",
+        }
+
+    if status >= 400:
+        return {
+            "category": FAILURE_PROVIDER,
+            "retryable": False,
+            "reset_after_seconds": None,
+            "reason": f"non-retryable provider HTTP {status}",
+        }
+
+    return {
+        "category": "ok",
+        "retryable": False,
+        "reset_after_seconds": None,
+        "reason": "",
+    }
+
+
 class QuotaAwareRouter:
     """Rank provider routes using live quota telemetry and observed failures."""
 
@@ -69,6 +222,15 @@ class QuotaAwareRouter:
             "applies_to_all_routes": True,
             "successes": 0,
             "failures": 0,
+            "reset_at": None,
+            "last_failure": None,
+            "circuit": {
+                "state": "closed",
+                "category": None,
+                "reason": "",
+                "open_until": 0.0,
+                "opened_at": 0.0,
+            },
         })
 
     def _credential(self, credential_id: str) -> Dict[str, Any]:
@@ -92,6 +254,121 @@ class QuotaAwareRouter:
         pool["quota_detail"] = reason
         pool["exhausted"] = False
         pool["applies_to_all_routes"] = bool(applies_to_all_routes)
+        self._open_circuit(pool, FAILURE_RATE_LIMIT, reason, pool["cooldown_until"])
+
+    def _open_circuit(
+        self,
+        pool: Dict[str, Any],
+        category: str,
+        reason: str,
+        open_until: float,
+    ) -> None:
+        circuit = pool.setdefault("circuit", {})
+        circuit["state"] = "open"
+        circuit["category"] = category
+        circuit["reason"] = str(reason or "")[:240]
+        circuit["opened_at"] = time.monotonic()
+        circuit["open_until"] = float(open_until or 0.0)
+
+    def _close_circuit(self, pool: Dict[str, Any]) -> None:
+        circuit = pool.setdefault("circuit", {})
+        circuit["state"] = "closed"
+        circuit["category"] = None
+        circuit["reason"] = ""
+        circuit["open_until"] = 0.0
+
+    def _circuit_view(self, scope: str, pool: Dict[str, Any], now: float) -> Dict[str, Any]:
+        """Report the breaker state, including the half-open probe window."""
+        circuit = pool.get("circuit") or {}
+        state = str(circuit.get("state") or "closed")
+        open_until = float(circuit.get("open_until", 0.0) or 0.0)
+        retry_after = max(0.0, open_until - now)
+        if state == "open" and retry_after <= 0:
+            state = "half_open"
+        return {
+            "scope": scope,
+            "state": state,
+            "category": circuit.get("category"),
+            "reason": circuit.get("reason") or pool.get("quota_detail") or "",
+            "retry_after_seconds": retry_after,
+        }
+
+    def circuit_status(self, scope: Optional[str] = None) -> Any:
+        """Expose breaker state so a run can report why a route is unavailable."""
+        now = time.monotonic()
+        if scope is not None:
+            return self._circuit_view(str(scope), self._pool(str(scope)), now)
+        return [
+            self._circuit_view(name, pool, now)
+            for name, pool in sorted(self.pools.items())
+        ]
+
+    def capacity_report(self) -> List[Dict[str, Any]]:
+        """Summarise every known quota pool without exposing credentials."""
+        now = time.monotonic()
+        report = []
+        for scope, pool in sorted(self.pools.items()):
+            circuit = self._circuit_view(scope, pool, now)
+            report.append({
+                "scope": scope,
+                "circuit": circuit["state"],
+                "category": circuit["category"],
+                "retry_after_seconds": round(circuit["retry_after_seconds"], 1),
+                "reason": circuit["reason"],
+                "exhausted": bool(pool.get("exhausted")) and not self._reset_elapsed(pool, now),
+                "remaining_ratio": pool.get("remaining_ratio"),
+                "last_status": pool.get("last_status"),
+            })
+        return report
+
+    @staticmethod
+    def _reset_elapsed(pool: Dict[str, Any], now: float) -> bool:
+        """A provider-declared reset makes a daily quota usable again."""
+        if pool.get("reset_at") is None:
+            return False
+        return float(pool.get("cooldown_until", 0.0) or 0.0) <= now
+
+    def _park_quota(
+        self,
+        scope: str,
+        reason: str,
+        reset_after_seconds: Optional[float] = None,
+        applies_to_all_routes: bool = True,
+    ) -> None:
+        """Mark a spent daily/period quota unavailable until its known reset.
+
+        Without a provider-declared reset the pool stays unavailable for the
+        whole run: a spent daily allowance cannot come back in seconds.
+        """
+        pool = self._pool(scope)
+        self._mark_exhausted(pool, reason, applies_to_all_routes)
+        if reset_after_seconds is not None and reset_after_seconds > 0:
+            pool["reset_at"] = time.time() + float(reset_after_seconds)
+            pool["cooldown_until"] = max(
+                pool["cooldown_until"],
+                time.monotonic() + min(86400.0, float(reset_after_seconds)),
+            )
+        else:
+            pool["reset_at"] = None
+        self._open_circuit(pool, FAILURE_QUOTA_EXHAUSTED, reason, pool["cooldown_until"])
+        self._close_lapsed_reset(pool)
+
+    @staticmethod
+    def _close_lapsed_reset(pool: Dict[str, Any]) -> None:
+        """Keep exhausted and circuit state consistent when a reset is known.
+
+        The pool remains marked exhausted with an explicit reset_at; route
+        availability clears it once that reset has elapsed.
+        """
+        if pool.get("reset_at") is None:
+            return
+        detail = str(pool.get("quota_detail") or "")
+        if "(reset in" in detail:
+            return
+        pool["quota_detail"] = (
+            detail
+            + f" (reset in {max(0.0, float(pool['reset_at']) - time.time()):.0f}s)"
+        ).strip()
 
     @staticmethod
     def _response_json(response: Any) -> Dict[str, Any]:
@@ -138,6 +415,9 @@ class QuotaAwareRouter:
             pool["successes"] += 1
             pool["exhausted"] = False
             pool["cooldown_until"] = 0.0
+            pool["reset_at"] = None
+            pool["last_failure"] = None
+            self._close_circuit(pool)
             if credential_id:
                 pool["preferred_credential_id"] = credential_id
 
@@ -192,7 +472,17 @@ class QuotaAwareRouter:
                 ]
                 useful_delays = [value for value in reset_delays if value is not None and value > 0]
                 groq_delay = max(useful_delays) if useful_delays else (explicit_retry_delay or 60.0)
-                self._set_cooldown(scope, groq_delay, f"Groq rate limit reached; retry after about {groq_delay:.0f}s")
+                outcome = classify_failure(provider, status, body, groq_delay)
+                pool["last_failure"] = outcome
+                if outcome["category"] == FAILURE_QUOTA_EXHAUSTED:
+                    # Groq reports a spent daily request allowance (RPD) with the
+                    # same 429 status as a minute-window limit. Only the daily
+                    # case must park the organisation until its reset.
+                    self._park_quota(
+                        scope, outcome["reason"], outcome["reset_after_seconds"]
+                    )
+                else:
+                    self._set_cooldown(scope, groq_delay, f"Groq rate limit reached; retry after about {groq_delay:.0f}s")
             elif provider_name == "openrouter" and limit_source in {
                 "openrouter_free_tier_per_minute",
                 "openrouter_free_tier_daily",
@@ -207,6 +497,12 @@ class QuotaAwareRouter:
                         shared_pool,
                         "OpenRouter free-model daily account quota exhausted for this run",
                         applies_to_all_routes=False,
+                    )
+                    self._open_circuit(
+                        shared_pool,
+                        FAILURE_QUOTA_EXHAUSTED,
+                        "OpenRouter free-model daily account quota exhausted",
+                        0.0,
                     )
                 else:
                     self._set_cooldown(
@@ -236,20 +532,35 @@ class QuotaAwareRouter:
             else:
                 # Generic 429s are conservatively scoped to the provider's real
                 # quota pool (organization, project, or account where known).
-                self._set_cooldown(scope, delay, f"HTTP 429; retry after about {delay:.0f}s")
+                outcome = classify_failure(provider, status, body, delay)
+                pool["last_failure"] = outcome
+                if outcome["category"] == FAILURE_QUOTA_EXHAUSTED:
+                    # Gemini's free-tier daily cap and similar period quotas are
+                    # spent for far longer than a retry window, so the pool is
+                    # parked until the provider's own reset (or for the run when
+                    # no reset is published).
+                    self._park_quota(
+                        scope, outcome["reason"], outcome["reset_after_seconds"]
+                    )
+                else:
+                    self._set_cooldown(scope, delay, f"HTTP 429; retry after about {delay:.0f}s")
             pool["failures"] += 1
         elif status == 402:
             if provider_name == "openrouter" and limit_source == "openrouter_credits":
                 target = shared_scope or scope
-                self._mark_exhausted(self._pool(target), "OpenRouter account credits exhausted", applies_to_all_routes=True)
+                credits_pool = self._pool(target)
+                self._mark_exhausted(credits_pool, "OpenRouter account credits exhausted", applies_to_all_routes=True)
+                self._open_circuit(credits_pool, FAILURE_QUOTA_EXHAUSTED, "OpenRouter account credits exhausted", 0.0)
             elif provider_name == "openrouter" and limit_source == "openrouter_key_limit":
                 self._mark_exhausted(pool, "OpenRouter API-key spending limit exhausted")
+                self._open_circuit(pool, FAILURE_QUOTA_EXHAUSTED, "OpenRouter API-key spending limit exhausted", 0.0)
             elif provider_name == "openrouter" and limit_source == "openrouter_in_flight_budget":
                 target = shared_scope or scope
                 self._set_cooldown(target, self._duration_seconds(headers.get("retry-after")) or 10.0,
                                    "OpenRouter account in-flight budget reached", applies_to_all_routes=True)
             else:
                 self._mark_exhausted(pool, "payment/credit/quota exhausted (HTTP 402)")
+                self._open_circuit(pool, FAILURE_QUOTA_EXHAUSTED, pool["quota_detail"], 0.0)
             pool["failures"] += 1
         elif status in (401, 403) and credential_id:
             credential = self._credential(credential_id)
@@ -260,7 +571,20 @@ class QuotaAwareRouter:
             delay = self._duration_seconds(headers.get("retry-after")) or 20.0
             self._set_cooldown(scope, delay, f"temporary provider error HTTP {status}")
             pool["failures"] += 1
+        elif status == 400:
+            # An unacceptable request body is not an availability problem. The
+            # provider stays usable; the caller must correct the payload first.
+            outcome = classify_failure(
+                provider, status, str(getattr(response, "text", "") or "")
+            )
+            pool["last_failure"] = outcome
+            pool["failures"] += 1
+            if outcome["category"] == FAILURE_QUOTA_EXHAUSTED:
+                self._park_quota(scope, outcome["reason"], outcome["reset_after_seconds"])
         elif status >= 400:
+            pool["last_failure"] = classify_failure(
+                provider, status, str(getattr(response, "text", "") or "")
+            )
             pool["failures"] += 1
 
     def mark_error(
@@ -279,11 +603,21 @@ class QuotaAwareRouter:
         pool["failures"] += 1
         if status == 429:
             delay = self._duration_seconds(detail) or 60.0
-            self._set_cooldown(scope, delay, f"HTTP 429; retry after about {delay:.0f}s")
+            outcome = classify_failure(provider, status, detail, delay)
+            pool["last_failure"] = outcome
+            if outcome["category"] == FAILURE_QUOTA_EXHAUSTED:
+                self._park_quota(scope, outcome["reason"], outcome["reset_after_seconds"])
+            else:
+                self._set_cooldown(scope, delay, f"HTTP 429; retry after about {delay:.0f}s")
         elif status == 402:
             pool["exhausted"] = True
             pool["remaining_ratio"] = 0.0
             pool["quota_detail"] = "payment/credit/quota exhausted (HTTP 402)"
+            self._open_circuit(
+                pool, FAILURE_QUOTA_EXHAUSTED, pool["quota_detail"], 0.0
+            )
+        elif status == 400:
+            pool["last_failure"] = classify_failure(provider, status, detail)
         elif status in (401, 403) and credential_id:
             credential = self._credential(credential_id)
             credential["disabled"] = True
@@ -364,9 +698,17 @@ class QuotaAwareRouter:
         credential_id = str(route.get("credential_id") or "")
         pool = self._pool(scope)
         credential = self._credential(credential_id) if credential_id else {"disabled": False}
-        if credential.get("disabled") or pool.get("exhausted"):
-            return False
         now = time.monotonic()
+        if pool.get("exhausted"):
+            if self._reset_elapsed(pool, now):
+                # The provider published a reset and it has passed: allow a probe.
+                pool["exhausted"] = False
+                pool["reset_at"] = None
+                self._close_circuit(pool)
+            else:
+                return False
+        if credential.get("disabled"):
+            return False
         if float(pool.get("cooldown_until", 0.0)) > now:
             return False
 

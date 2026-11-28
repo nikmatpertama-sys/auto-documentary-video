@@ -1,7 +1,9 @@
+import json
+import time
 import unittest
 from unittest.mock import patch
 
-from quota_router import QuotaAwareRouter
+from quota_router import QuotaAwareRouter, classify_failure
 from visual_retry import visual_retry_policy, redact_provider_error
 
 
@@ -229,6 +231,151 @@ class QuotaRouterTests(unittest.TestCase):
         self.assertFalse(router.route_available(second))
 
 
+class DailyQuotaAndCircuitTests(unittest.TestCase):
+    """A spent daily allowance is parked; a rejected payload is not blamed."""
+
+    def test_gemini_daily_quota_is_parked_not_treated_as_rate_limit(self):
+        router = QuotaAwareRouter()
+        response = FakeResponse(
+            status_code=429,
+            headers={"Retry-After": "52500"},
+            text=(
+                "Quota exceeded for quota metric 'Generate Content API requests per "
+                "day' and limit 'GenerateContentRequestsPerDayPerProjectPerModel'"
+            ),
+        )
+        router.observe_response("Gemini", "Gemini::project", response, "gemini::key1")
+        pool = router.pools["Gemini::project"]
+        self.assertTrue(pool["exhausted"])
+        self.assertIsNotNone(pool["reset_at"])
+        self.assertEqual(
+            pool["last_failure"]["category"], "quota_exhausted"
+        )
+        route = make_route(
+            "Gemini", "Gemini key 1", "Gemini::key1", "Gemini::project", "gemini::key1"
+        )
+        self.assertFalse(router.route_available(route))
+        self.assertEqual(router.circuit_status("Gemini::project")["state"], "open")
+
+    def test_gemini_per_minute_quota_is_still_a_short_wait(self):
+        router = QuotaAwareRouter()
+        response = FakeResponse(
+            status_code=429,
+            headers={"Retry-After": "42"},
+            text=(
+                "Quota exceeded for quota metric 'Generate Content API requests per "
+                "minute' and limit 'GenerateContentRequestsPerMinute'"
+            ),
+        )
+        router.observe_response("Gemini", "Gemini::project", response, "gemini::key1")
+        pool = router.pools["Gemini::project"]
+        self.assertFalse(pool["exhausted"])
+        self.assertIsNone(pool["reset_at"])
+        self.assertEqual(pool["last_failure"]["category"], "rate_limit_temporary")
+        remaining = pool["cooldown_until"] - time.monotonic()
+        self.assertGreaterEqual(remaining, 39.0)
+        self.assertLess(remaining, 45.0)
+
+    def test_cloudflare_neuron_allocation_4006_opens_the_circuit(self):
+        router = QuotaAwareRouter()
+        response = FakeResponse(
+            status_code=400,
+            text=json.dumps({"errors": [{
+                "code": 4006,
+                "message": "Account limited: daily allocation of 10,000 neurons exhausted",
+            }]}),
+            payload={"errors": [{"code": 4006}]},
+        )
+        router.observe_response("Cloudflare", "Cloudflare::acct", response, "cf::token")
+        pool = router.pools["Cloudflare::acct"]
+        self.assertTrue(pool["exhausted"])
+        self.assertEqual(pool["last_failure"]["category"], "quota_exhausted")
+        route = make_route(
+            "Cloudflare", "Cloudflare pair", "cf1", "Cloudflare::acct", "cf::token"
+        )
+        self.assertFalse(router.route_available(route))
+
+    def test_payload_rejection_keeps_the_provider_available(self):
+        router = QuotaAwareRouter()
+        response = FakeResponse(
+            status_code=400,
+            text="Request too large: maximum of 3 images per request for this model",
+        )
+        router.observe_response("Groq", "Groq::org", response, "groq::key1")
+        pool = router.pools["Groq::org"]
+        self.assertEqual(pool["last_failure"]["category"], "payload_invalid")
+        self.assertFalse(pool["exhausted"])
+        self.assertEqual(pool["cooldown_until"], 0.0)
+        self.assertEqual(router.circuit_status("Groq::org")["state"], "closed")
+        route = make_route("Groq", "Groq key 1", "g1", "Groq::org", "groq::key1")
+        self.assertTrue(router.route_available(route))
+
+    def test_declared_daily_reset_releases_the_route_again(self):
+        router = QuotaAwareRouter()
+        router.observe_response(
+            "Gemini", "Gemini::project",
+            FakeResponse(status_code=429, headers={"Retry-After": "120"},
+                         text="daily quota reached for requests per day"),
+            "gemini::key1",
+        )
+        pool = router.pools["Gemini::project"]
+        self.assertTrue(pool["exhausted"])
+        route = make_route(
+            "Gemini", "Gemini key 1", "g1", "Gemini::project", "gemini::key1"
+        )
+        self.assertFalse(router.route_available(route))
+        # Simulate the provider-declared reset window passing.
+        pool["cooldown_until"] = time.monotonic() - 1.0
+        self.assertTrue(router.route_available(route))
+        self.assertIsNone(pool["reset_at"])
+
+    def test_capacity_report_exposes_state_without_credentials(self):
+        router = QuotaAwareRouter()
+        secret = "sk-live-super-secret-value"
+        route = make_route(
+            "Groq", "Groq key 1", "g1", "Groq::org", QuotaAwareRouter.fingerprint(secret)
+        )
+        router.observe_response(
+            "Groq", "Groq::org",
+            FakeResponse(status_code=429, headers={"x-ratelimit-reset-requests": "4s"}),
+            route["credential_id"],
+        )
+        report = router.capacity_report()
+        self.assertEqual(report[0]["scope"], "Groq::org")
+        self.assertEqual(report[0]["circuit"], "open")
+        self.assertEqual(report[0]["category"], "rate_limit_temporary")
+        self.assertNotIn(secret, json.dumps(report))
+
+    def test_classifier_separates_the_documented_failure_modes(self):
+        self.assertEqual(
+            classify_failure("Groq", 429, "tokens per minute (TPM): Limit 7000")["category"],
+            "rate_limit_temporary",
+        )
+        self.assertEqual(
+            classify_failure("OpenRouter", 429, "free-models-per-day")["category"],
+            "quota_exhausted",
+        )
+        self.assertEqual(
+            classify_failure("Cloudflare", 400, "daily allocation of neurons exhausted")["category"],
+            "quota_exhausted",
+        )
+        self.assertEqual(
+            classify_failure("Groq", 400, "maximum of 3 images per request")["category"],
+            "payload_invalid",
+        )
+        self.assertEqual(
+            classify_failure("Gemini", 403, "permission denied")["category"],
+            "credential_invalid",
+        )
+        self.assertEqual(
+            classify_failure("Gemini", 503, "high demand")["category"],
+            "provider_unavailable",
+        )
+        self.assertFalse(
+            classify_failure("Groq", 400, "maximum of 3 images")["retryable"]
+        )
+
+
 class VisualRetryPolicyTests(unittest.TestCase):
     def test_groq_token_minute_limit_retries_after_provider_hint(self):
         retry, delay, reason = visual_retry_policy(
@@ -251,6 +398,26 @@ class VisualRetryPolicyTests(unittest.TestCase):
         self.assertFalse(retry)
         self.assertEqual(delay, 0.0)
         self.assertIn("daily", reason)
+
+    def test_gemini_daily_quota_is_not_retried(self):
+        retry, delay, reason = visual_retry_policy(
+            "Gemini key 1", 429,
+            "Quota exceeded for quota metric 'Generate Content API requests per day'",
+            attempt_number=1,
+            max_attempts=3,
+        )
+        self.assertFalse(retry)
+        self.assertEqual(delay, 0.0)
+        self.assertIn("daily", reason)
+
+    def test_gemini_per_minute_quota_is_still_retried(self):
+        retry, _delay, _reason = visual_retry_policy(
+            "Gemini key 1", 429,
+            "Quota exceeded for quota metric 'Generate Content API requests per minute'; retry in 22s",
+            attempt_number=1,
+            max_attempts=3,
+        )
+        self.assertTrue(retry)
 
     def test_gemini_503_is_retried(self):
         retry, delay, reason = visual_retry_policy(

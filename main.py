@@ -30,7 +30,15 @@ import qc as qc_module
 import reference_style
 import research as research_module
 import script_cta
-from quota_router import QuotaAwareRouter
+from quota_router import (
+    FAILURE_CREDENTIAL,
+    FAILURE_PAYLOAD,
+    FAILURE_PROVIDER,
+    FAILURE_QUOTA_EXHAUSTED,
+    FAILURE_RATE_LIMIT,
+    QuotaAwareRouter,
+    classify_failure,
+)
 from visual_retry import visual_retry_policy, redact_provider_error
 
 # ============================================================
@@ -162,7 +170,9 @@ def _observe_provider_response(provider, response, api_key=None, account_id=None
     return scope, credential_id
 
 
-def _quota_route(provider, name, api_key, callback, account_id=None, route_id=None, model=None):
+def _quota_route(
+    provider, name, api_key, callback, account_id=None, route_id=None, model=None, jobs=None
+):
     scope = _quota_scope(provider, api_key=api_key, account_id=account_id)
     credential_id = _quota_credential_id(provider, api_key or account_id or name)
     route = {
@@ -171,6 +181,7 @@ def _quota_route(provider, name, api_key, callback, account_id=None, route_id=No
         "provider": provider,
         "scope": scope,
         "credential_id": credential_id,
+        "jobs": set(jobs or ()),
         "run": callback,
     }
     if str(provider).lower() == "openrouter":
@@ -266,6 +277,87 @@ SMART_CROP_FRAME_COUNT = 6
 SMART_CROP_MIN_BOX_CONFIDENCE = 0.55
 SMART_CROP_BOX_MARGIN_FRACTION = 0.045
 SMART_CROP_MAX_PAN_RATE_PER_SECOND = 0.55
+
+# Vision models accept different numbers of images in one request. Groq rejected
+# a six-frame crop request with HTTP 400 ("maximum of 3 images per request"),
+# which is a request-shape problem, not a rejection of the footage. A crop plan
+# is now requested in batches that each respect the route's own limit, keeping
+# the original frame indices, timestamps and normalised boxes for the merge.
+VISION_IMAGES_PER_REQUEST = {
+    "groq": max(1, int(os.getenv("GROQ_VISION_MAX_IMAGES", "3"))),
+    "openrouter": max(1, int(os.getenv("OPENROUTER_VISION_MAX_IMAGES", "4"))),
+    "gemini": max(1, int(os.getenv("GEMINI_VISION_MAX_IMAGES", "6"))),
+    "cloudflare": max(1, int(os.getenv("CLOUDFLARE_VISION_MAX_IMAGES", "1"))),
+}
+# Continuity limits used before a multi-request tracking path is accepted.
+CROP_TRACK_MAX_CENTER_JUMP = 0.30
+CROP_TRACK_MAX_WIDTH_CHANGE = 0.45
+# A technical framing failure must not throw away footage that already passed
+# visual verification: the whole frame can still be rendered without cutting
+# anything. Disable only if a project deliberately prefers another candidate.
+WHOLE_FRAME_FIT_ON_CROP_FAILURE = os.getenv(
+    "WHOLE_FRAME_FIT_ON_CROP_FAILURE", "true"
+).strip().lower() not in ("0", "false", "no", "off")
+
+# Asset status vocabulary. Visual relevance and framing are separate stages, and
+# a framing API failure never rewrites a visual verdict.
+ASSET_VISUAL_REJECTED = "visual_rejected"
+ASSET_VISUAL_VERIFIED = "visual_verified"
+ASSET_UNVERIFIED = "unverified"
+ASSET_CROP_FAILED_API = "crop_failed_api"
+ASSET_CROP_INVALID = "crop_invalid"
+ASSET_REFRAME_READY = "reframe_ready"
+ASSET_APPROVED = "asset_approved"
+CROP_NOT_REQUIRED = "not_required"
+
+# Providers are selected by the kind of work they can actually do.
+JOB_TEXT_GENERATION = "text_generation"
+JOB_VISUAL_VERIFICATION = "visual_verification"
+JOB_CROP_PLANNING = "crop_planning"
+PROVIDER_JOB_CAPABILITIES = {
+    # Groq and Gemini accept several images and answer JSON reliably.
+    "groq": {JOB_TEXT_GENERATION, JOB_VISUAL_VERIFICATION, JOB_CROP_PLANNING},
+    "openrouter": {JOB_TEXT_GENERATION, JOB_VISUAL_VERIFICATION, JOB_CROP_PLANNING},
+    "gemini": {JOB_TEXT_GENERATION, JOB_VISUAL_VERIFICATION, JOB_CROP_PLANNING},
+    # The Cloudflare vision model accepts one image and has been answering every
+    # frame with confidence 0.00, so it is a last-resort verifier only. It is not
+    # used to plan a crop trajectory.
+    "cloudflare": {JOB_VISUAL_VERIFICATION},
+    "deepseek": {JOB_TEXT_GENERATION},
+    "speechify": set(),
+}
+
+
+def provider_supports_job(provider, job):
+    """Return whether a provider can serve this kind of production work."""
+    name = str(provider or "").strip().lower()
+    return job in PROVIDER_JOB_CAPABILITIES.get(name, set())
+
+
+# Separate attempt budgets per production job so a late stage (for example crop
+# planning) cannot be starved of the retries it needs by an earlier one.
+PRODUCTION_JOB_BUDGETS = {
+    "research": max(1, min(6, int(os.getenv("RESEARCH_ROUTE_ATTEMPTS", "1")))),
+    "script_generation": max(
+        1, min(6, int(os.getenv("SCRIPT_GENERATION_ROUTE_ATTEMPTS", "1")))
+    ),
+    "fact_checking": max(
+        1, min(6, int(os.getenv("FACT_CHECKING_ROUTE_ATTEMPTS", "1")))
+    ),
+    JOB_VISUAL_VERIFICATION: max(
+        1, min(6, int(os.getenv("VISION_MAX_ROUTE_ATTEMPTS", "3")))
+    ),
+    JOB_CROP_PLANNING: max(
+        1, min(4, int(os.getenv("CROP_MAX_ROUTE_ATTEMPTS", "2")))
+    ),
+}
+
+
+def job_route_budget(job):
+    """Attempt budget for one production job; safe default when unknown."""
+    return int(PRODUCTION_JOB_BUDGETS.get(str(job), 1))
+
+
 # A vision model that answers "no evidence" (confidence 0.00) this many times in
 # a row is not judging footage, so that route is retired for the run.
 VISION_EMPTY_ANSWER_LIMIT = 3
@@ -536,6 +628,32 @@ class VisionResponseError(RuntimeError):
     """A provider answered, but its response could not be used safely."""
 
     pass
+
+
+class VisionPayloadError(VisionProviderError):
+    """The request body exceeds what the model accepts in one request.
+
+    This is deliberately separate from availability: the provider is healthy,
+    so it must not be disabled or cooled down, and the same body is never resent.
+    """
+
+    payload_invalid = True
+
+
+class CropReframeError(RuntimeError):
+    """Framing failed; this is never evidence that the footage is irrelevant."""
+
+
+class CropCompositionRejected(CropReframeError):
+    """The planner judged that the required content cannot be framed safely."""
+
+
+class CropPlanInvalid(CropReframeError):
+    """The planner answered, but the trajectory is unusable or unsafe."""
+
+
+class CropProviderUnavailable(CropReframeError):
+    """Every compatible crop provider failed for a technical reason."""
 
 
 def response_retry_after_seconds(response, default_seconds=120):
@@ -4950,10 +5068,29 @@ def _parse_visual_verdict(provider, raw_text):
     return relevant_value, confidence, reason
 
 
+def vision_image_limit(provider):
+    """Maximum images one request may attach for this provider/model."""
+    return VISION_IMAGES_PER_REQUEST.get(str(provider or "").strip().lower(), 3)
+
+
+def _enforce_vision_image_limit(provider, frames):
+    """Refuse to send a request the model is documented to reject."""
+    limit = vision_image_limit(provider)
+    if len(frames) > limit:
+        raise VisionPayloadError(
+            provider,
+            400,
+            f"request contains {len(frames)} images but this provider accepts at "
+            f"most {limit} per request",
+        )
+
+
 def _verify_with_gemini(frames, prompt, api_key=None, return_json=False):
+    effective_frames = list(frames) if return_json else list(frames[:2])
+    _enforce_vision_image_limit("Gemini", effective_frames)
     parts = [{"text": prompt}]
 
-    for frame in (frames if return_json else frames[:2]):
+    for frame in effective_frames:
         parts.append({
             "inline_data": {
                 "mime_type": "image/jpeg",
@@ -5091,6 +5228,7 @@ def _verify_with_openai_compatible_vision(
     prompt,
     return_json=False,
 ):
+    _enforce_vision_image_limit(provider, frames)
     if provider == "Groq":
         url = (
             "https://api.groq.com/openai/v1/chat/completions"
@@ -5368,15 +5506,19 @@ def whole_frame_fit_plan(source_info, subject, reason):
 def validate_smart_crop_plan(payload, source_info, frame_times):
     """Validate AI boxes and derive a smooth, safe 9:16 tracking path."""
     if not isinstance(payload, dict):
-        raise RuntimeError("Crop planner returned a non-object response.")
+        raise CropPlanInvalid("Crop planner returned a non-object response.")
     if payload.get("subject_visible") is not True or payload.get("composition_fits") is not True:
-        raise RuntimeError(
+        # This is the planner's own visual judgement: the requested content is
+        # not visible, or cannot be framed. It is not a technical failure.
+        raise CropCompositionRejected(
             "Required scene content cannot be kept inside one vertical crop: "
             + str(payload.get("reason", "AI crop-fit check rejected the composition"))[:240]
         )
     raw_frames = payload.get("frames")
     if not isinstance(raw_frames, list) or len(raw_frames) != len(frame_times):
-        raise RuntimeError("Crop planner did not return one bounding box for every sampled frame.")
+        raise CropPlanInvalid(
+            "Crop planner did not return one bounding box for every sampled frame."
+        )
     subject_kind = str(payload.get("subject_kind") or "").strip().lower()
     if subject_kind not in ("discrete", "extended"):
         subject_kind = ""
@@ -5385,11 +5527,13 @@ def validate_smart_crop_plan(payload, source_info, frame_times):
     height = int(source_info.get("height") or 0)
     aspect = float(source_info.get("aspect_ratio") or (width / max(1, height)))
     if not is_smart_reframe_eligible(width, height, aspect):
-        raise RuntimeError("Downloaded source is outside the supported landscape reframing dimensions.")
+        raise CropPlanInvalid(
+            "Downloaded source is outside the supported landscape reframing dimensions."
+        )
 
     crop_fraction = TARGET_SOURCE_ASPECT / aspect
     if crop_fraction <= 0 or crop_fraction >= 1:
-        raise RuntimeError("Invalid 9:16 crop window for this source aspect ratio.")
+        raise CropPlanInvalid("Invalid 9:16 crop window for this source aspect ratio.")
     margin = crop_fraction * SMART_CROP_BOX_MARGIN_FRACTION
     extended_frames_used = 0
     points = []
@@ -5398,19 +5542,25 @@ def validate_smart_crop_plan(payload, source_info, frame_times):
 
     for index, (frame, timestamp) in enumerate(zip(raw_frames, frame_times)):
         if not isinstance(frame, dict):
-            raise RuntimeError(f"Crop planner frame {index + 1} is malformed.")
+            raise CropPlanInvalid(f"Crop planner frame {index + 1} is malformed.")
         bbox = frame.get("bbox")
         if not isinstance(bbox, list) or len(bbox) != 4:
-            raise RuntimeError(f"Crop planner frame {index + 1} has no four-value bbox.")
+            raise CropPlanInvalid(f"Crop planner frame {index + 1} has no four-value bbox.")
         try:
             x1, y1, x2, y2 = [float(value) for value in bbox]
             confidence = float(frame.get("confidence", 0.0))
         except (TypeError, ValueError):
-            raise RuntimeError(f"Crop planner frame {index + 1} contains non-numeric coordinates.")
+            raise CropPlanInvalid(
+                f"Crop planner frame {index + 1} contains non-numeric coordinates."
+            )
         if not (0 <= x1 < x2 <= 1 and 0 <= y1 < y2 <= 1):
-            raise RuntimeError(f"Crop planner frame {index + 1} has out-of-range bounding coordinates.")
+            raise CropPlanInvalid(
+                f"Crop planner frame {index + 1} has out-of-range bounding coordinates."
+            )
         if not SMART_CROP_MIN_BOX_CONFIDENCE <= confidence <= 1:
-            raise RuntimeError(f"Crop planner frame {index + 1} confidence is too low ({confidence:.2f}).")
+            raise CropPlanInvalid(
+                f"Crop planner frame {index + 1} confidence is too low ({confidence:.2f})."
+            )
         box_width = x2 - x1
         box_height = y2 - y1
         # An extended scene (aerial canopy, horizon, trail, crowd) cannot fit a
@@ -5449,7 +5599,7 @@ def validate_smart_crop_plan(payload, source_info, frame_times):
             low = max(0.0, min(1.0 - crop_fraction, x1))
             high = min(1.0 - crop_fraction, x2 - crop_fraction)
             if low > high:
-                raise RuntimeError(
+                raise CropPlanInvalid(
                     f"Required visual content touches an unsafe edge at sample {index + 1}."
                 )
             extended_frames_used += 1
@@ -5491,7 +5641,7 @@ def validate_smart_crop_plan(payload, source_info, frame_times):
             dt = max(0.001, points[index]["t"] - points[index - 1]["t"])
             pan_rate = abs(value - smoothed[index - 1]) / dt
             if pan_rate > SMART_CROP_MAX_PAN_RATE_PER_SECOND:
-                raise RuntimeError(
+                raise CropPlanInvalid(
                     "The required subject moves too abruptly for a safe, smooth vertical crop."
                 )
 
@@ -5612,26 +5762,158 @@ def extract_smart_crop_verification_frames(video_path, source_info, crop_plan):
     return frames
 
 
+def crop_frame_batches(frame_count, limit):
+    """Group original frame indices into requests a model will accept."""
+    limit = max(1, int(limit))
+    frame_count = max(0, int(frame_count))
+    return [
+        list(range(start, min(frame_count, start + limit)))
+        for start in range(0, frame_count, limit)
+    ]
+
+
+def _crop_batch_payload(
+    run, scene, query, candidate_metadata, source_info, frame_times, frames, indices
+):
+    """Ask for boxes for one batch, keeping each frame's original timestamp."""
+    batch_times = [float(frame_times[index]) for index in indices]
+    prompt = _crop_vision_prompt(
+        scene, query, candidate_metadata, batch_times, source_info
+    )
+    payload = run([frames[index] for index in indices], prompt)
+    if not isinstance(payload, dict):
+        raise VisionResponseError("Crop planner returned a non-object response.")
+    return payload
+
+
+def merge_crop_batch_results(batch_results, frame_times):
+    """Rebuild one payload in original frame order from per-batch answers."""
+    merged_frames = [None] * len(frame_times)
+    subject = ""
+    subject_kind = ""
+    reasons = []
+    for indices, payload in batch_results:
+        raw_frames = payload.get("frames")
+        if not isinstance(raw_frames, list) or len(raw_frames) != len(indices):
+            raise VisionResponseError(
+                "Crop planner batch did not return one bounding box per sampled frame."
+            )
+        subject = subject or str(payload.get("subject") or "")
+        if not subject_kind:
+            subject_kind = str(payload.get("subject_kind") or "").strip().lower()
+        if payload.get("reason"):
+            reasons.append(str(payload.get("reason")))
+        for position, index in enumerate(indices):
+            merged_frames[index] = raw_frames[position]
+    missing = [index for index, frame in enumerate(merged_frames) if frame is None]
+    if missing:
+        raise VisionResponseError(
+            f"Crop planner left frame(s) {missing} without a bounding box."
+        )
+    return {
+        "subject": subject or "scene subject",
+        "subject_kind": subject_kind,
+        "subject_visible": True,
+        "composition_fits": True,
+        "reason": " | ".join(reasons)[:600],
+        "frames": merged_frames,
+    }
+
+
+def merged_crop_tracking_consistent(frames, frame_times):
+    """Check a merged path for object jumps and box-size jumps."""
+    previous = None
+    for index, frame in enumerate(frames):
+        if not isinstance(frame, dict):
+            return False, f"frame {index + 1} is malformed"
+        bbox = frame.get("bbox")
+        if not isinstance(bbox, list) or len(bbox) != 4:
+            return False, f"frame {index + 1} has no four-value bbox"
+        try:
+            x1, _y1, x2, _y2 = [float(value) for value in bbox]
+        except (TypeError, ValueError):
+            return False, f"frame {index + 1} has non-numeric coordinates"
+        center = (x1 + x2) / 2.0
+        width = x2 - x1
+        if previous is not None:
+            if abs(center - previous["center"]) > CROP_TRACK_MAX_CENTER_JUMP:
+                return False, (
+                    "subject centre jumped "
+                    f"{abs(center - previous['center']):.2f} of the frame width between "
+                    f"samples {index} and {index + 1}"
+                )
+            if abs(width - previous["width"]) > CROP_TRACK_MAX_WIDTH_CHANGE:
+                return False, (
+                    "subject width changed "
+                    f"{abs(width - previous['width']):.2f} of the frame between "
+                    f"samples {index} and {index + 1}"
+                )
+        previous = {"center": center, "width": width}
+    return True, ""
+
+
+def representative_crop_payload(batch_results, frame_times):
+    """Hold one confident frame's position when a merged track is inconsistent."""
+    best = None
+    for _indices, payload in batch_results:
+        raw_frames = payload.get("frames") or []
+        for frame in raw_frames:
+            if not isinstance(frame, dict) or not isinstance(frame.get("bbox"), list):
+                continue
+            try:
+                confidence = float(frame.get("confidence") or 0.0)
+            except (TypeError, ValueError):
+                continue
+            if best is None or confidence > best["confidence"]:
+                best = {
+                    "confidence": confidence,
+                    "bbox": list(frame["bbox"]),
+                    "subject": payload.get("subject"),
+                    "subject_kind": str(payload.get("subject_kind") or "").strip().lower(),
+                    "reason": payload.get("reason"),
+                }
+    if best is None or len(frame_times) < 2:
+        return None
+    repeated = [
+        {"bbox": list(best["bbox"]), "confidence": best["confidence"]}
+        for _ in range(2)
+    ]
+    return {
+        "subject": best["subject"] or "scene subject",
+        "subject_kind": best["subject_kind"],
+        "subject_visible": True,
+        "composition_fits": True,
+        "reason": (
+            "Representative-frame tracking: the merged multi-request path was "
+            "inconsistent, so the most confident verified frame position is held "
+            "for the shot. " + str(best["reason"] or "")
+        )[:600],
+        "frames": repeated,
+        "_frame_times": [float(frame_times[0]), float(frame_times[-1])],
+    }
+
+
 def analyze_smart_crop(video_path, scene, query, candidate_metadata, source_info):
-    """Ask available quota-aware vision models for conservative subject boxes."""
+    """Ask quota-aware vision models for boxes within their image limits."""
     sampled = extract_crop_analysis_frames(video_path)
     frame_times = [item["t"] for item in sampled]
     frames = [item["image"] for item in sampled]
-    prompt = _crop_vision_prompt(scene, query, candidate_metadata, frame_times, source_info)
     routes = []
 
-    if GROQ_KEYS:
+    if GROQ_KEYS and provider_supports_job("Groq", JOB_CROP_PLANNING):
         for key_index, api_key in enumerate(GROQ_KEYS, 1):
             key_hash = hashlib.sha256(api_key.encode()).hexdigest()[:10]
             routes.append(_quota_route(
                 "Groq", f"Groq crop tracker key {key_index} ({GROQ_VISION_MODEL})", api_key,
-                lambda api_key=api_key: _verify_with_openai_compatible_vision(
-                    "Groq", api_key, GROQ_VISION_MODEL, frames, prompt, return_json=True
+                lambda batch_frames, batch_prompt, api_key=api_key: _verify_with_openai_compatible_vision(
+                    "Groq", api_key, GROQ_VISION_MODEL, batch_frames, batch_prompt,
+                    return_json=True
                 ),
                 route_id=f"GroqCrop::{key_hash}",
+                jobs={JOB_CROP_PLANNING},
             ))
 
-    if OPENROUTER_KEYS:
+    if OPENROUTER_KEYS and provider_supports_job("OpenRouter", JOB_CROP_PLANNING):
         models = []
         for model_name in (OPENROUTER_VISION_MODEL, OPENROUTER_VISION_FALLBACK_MODEL):
             if model_name and model_name not in models:
@@ -5641,40 +5923,117 @@ def analyze_smart_crop(video_path, scene, query, candidate_metadata, source_info
             for model_name in models:
                 routes.append(_quota_route(
                     "OpenRouter", f"OpenRouter crop tracker key {key_index} ({model_name})", api_key,
-                    lambda api_key=api_key, model_name=model_name: _verify_with_openai_compatible_vision(
-                        "OpenRouter", api_key, model_name, frames, prompt, return_json=True
+                    lambda batch_frames, batch_prompt, api_key=api_key, model_name=model_name: _verify_with_openai_compatible_vision(
+                        "OpenRouter", api_key, model_name, batch_frames, batch_prompt,
+                        return_json=True
                     ),
                     route_id=f"OpenRouterCrop::{key_hash}::{model_name}",
                     model=model_name,
+                    jobs={JOB_CROP_PLANNING},
                 ))
 
-    for key_index, api_key in enumerate(GEMINI_KEYS, 1):
-        key_hash = hashlib.sha256(api_key.encode()).hexdigest()[:10]
-        routes.append(_quota_route(
-            "Gemini", f"Gemini crop tracker key {key_index} ({VISION_MODEL})", api_key,
-            lambda api_key=api_key: _verify_with_gemini(
-                frames, prompt, api_key=api_key, return_json=True
-            ),
-            route_id=f"GeminiCrop::{key_hash}",
-        ))
+    if provider_supports_job("Gemini", JOB_CROP_PLANNING):
+        for key_index, api_key in enumerate(GEMINI_KEYS, 1):
+            key_hash = hashlib.sha256(api_key.encode()).hexdigest()[:10]
+            routes.append(_quota_route(
+                "Gemini", f"Gemini crop tracker key {key_index} ({VISION_MODEL})", api_key,
+                lambda batch_frames, batch_prompt, api_key=api_key: _verify_with_gemini(
+                    batch_frames, batch_prompt, api_key=api_key, return_json=True
+                ),
+                route_id=f"GeminiCrop::{key_hash}",
+                jobs={JOB_CROP_PLANNING},
+            ))
 
     if not routes:
-        raise RuntimeError("No multi-frame vision provider is available for safe landscape reframing.")
+        raise CropProviderUnavailable(
+            "No vision provider that can plan a crop is available for safe "
+            "landscape reframing."
+        )
 
     errors = []
     pending = list(routes)
+    max_route_attempts = job_route_budget(JOB_CROP_PLANNING)
+    route_attempts = {}
     while pending:
+        for stale_route in list(pending):
+            if route_attempts.get(stale_route["id"], 0) >= max_route_attempts:
+                pending.remove(stale_route)
         ranked = QUOTA_ROUTER.rank_routes(pending)
         if not ranked:
             break
         route = ranked[0]
         pending.remove(route)
+        route_attempts[route["id"]] = route_attempts.get(route["id"], 0) + 1
         QUOTA_ROUTER.mark_selected(route)
+        provider_key = str(route.get("provider") or "").strip().lower()
+        limit = vision_image_limit(provider_key)
+        batches = crop_frame_batches(len(frames), limit)
+        print(
+            f"Crop planner: {route['name']} receives {len(frames)} sampled frame(s) in "
+            f"{len(batches)} request(s) of at most {limit} image(s)."
+        )
         try:
-            payload = route["run"]()
-            plan = validate_smart_crop_plan(payload, source_info, frame_times)
+            results = []
+            for indices in batches:
+                payload = _crop_batch_payload(
+                    route["run"], scene, query, candidate_metadata,
+                    source_info, frame_times, frames, indices,
+                )
+                if (
+                    payload.get("subject_visible") is not True
+                    or payload.get("composition_fits") is not True
+                ):
+                    raise CropCompositionRejected(
+                        "Required scene content cannot be kept inside one vertical "
+                        "crop: " + str(
+                            payload.get("reason", "AI crop-fit check rejected the composition")
+                        )[:240]
+                    )
+                results.append((indices, payload))
+
+            merged = merge_crop_batch_results(results, frame_times)
+            selection = "batched_multi_request"
+            plan_times = frame_times
+            consistent, inconsistency = merged_crop_tracking_consistent(
+                merged["frames"], frame_times
+            )
+            if not consistent:
+                selection = "representative_frame"
+                print(
+                    f"Crop planner: merged tracking from {route['name']} was "
+                    f"inconsistent ({inconsistency}); using a representative frame."
+                )
+                representative = representative_crop_payload(results, frame_times)
+                if representative is None:
+                    raise CropPlanInvalid(
+                        "Crop planner returned no usable representative frame."
+                    )
+                merged = representative
+                plan_times = representative["_frame_times"]
+            try:
+                plan = validate_smart_crop_plan(merged, source_info, plan_times)
+            except CropPlanInvalid as exc:
+                if not WHOLE_FRAME_FIT_ON_CROP_FAILURE:
+                    raise
+                print(
+                    f"Crop planner: {route['name']} trajectory is unusable "
+                    f"({str(exc)[:180]}); showing the whole frame instead."
+                )
+                plan = whole_frame_fit_plan(
+                    source_info,
+                    merged.get("subject"),
+                    "The planned crop trajectory was unusable "
+                    f"({str(exc)[:160]}), so the complete frame is shown instead.",
+                )
+                plan["framing_fallback_from"] = ASSET_CROP_INVALID
             plan["source_duration"] = round(ffprobe_duration(video_path), 4)
             plan["vision_provider"] = route["name"]
+            plan["frame_selection"] = selection
+            plan["frame_batching"] = {
+                "sampled_frames": len(frames),
+                "requests": len(batches),
+                "images_per_request_limit": limit,
+            }
             if plan["mode"] == WHOLE_FRAME_FIT_MODE:
                 print(
                     f"Vertical framing: {route['name']} kept the whole frame for "
@@ -5683,27 +6042,50 @@ def analyze_smart_crop(video_path, scene, query, candidate_metadata, source_info
                 )
             else:
                 print(
-                    f"Smart crop planner: {route['name']} tracked {len(plan['points'])} frames "
-                    f"for {plan['subject']!r}; all boxes fit inside 9:16."
+                    f"Smart crop planner: {route['name']} tracked {len(plan['points'])} "
+                    f"frame(s) for {plan['subject']!r} via {selection}; all boxes fit "
+                    "inside 9:16."
                 )
             return plan
-        except VisionProviderError as exc:
-            detail = redact_provider_error(str(exc), GROQ_KEYS + OPENROUTER_KEYS + GEMINI_KEYS, max_chars=500)
+        except CropCompositionRejected:
+            # A visual judgement from the planner: never bypass it with another
+            # model, and never relabel it as a provider outage.
+            raise
+        except VisionPayloadError as exc:
+            detail = redact_provider_error(
+                str(exc), GROQ_KEYS + OPENROUTER_KEYS + GEMINI_KEYS, max_chars=400
+            )
             errors.append(detail)
-            if exc.status_code in (408, 425, 429, 500, 502, 503, 504):
-                VISION_PROVIDER_COOLDOWN_UNTIL[route["id"]] = time.monotonic() + _provider_retry_delay(detail)
-            else:
+            print(
+                f"Crop planner {route['name']} rejected the request shape; the "
+                f"provider stays available. Detail: {detail[:400]}"
+            )
+        except VisionProviderError as exc:
+            detail = redact_provider_error(
+                str(exc), GROQ_KEYS + OPENROUTER_KEYS + GEMINI_KEYS, max_chars=500
+            )
+            errors.append(detail)
+            outcome = classify_failure(
+                str(route.get("provider") or ""), exc.status_code, str(exc)
+            )
+            if outcome["category"] in (FAILURE_QUOTA_EXHAUSTED, FAILURE_CREDENTIAL):
                 VISION_DISABLED_PROVIDERS.add(route["id"])
+            elif outcome["category"] in (FAILURE_RATE_LIMIT, FAILURE_PROVIDER):
+                VISION_PROVIDER_COOLDOWN_UNTIL[route["id"]] = (
+                    time.monotonic() + _provider_retry_delay(detail)
+                )
+            print(
+                f"Crop planner {route['name']} failed ({outcome['category']}): "
+                f"{detail[:400]}"
+            )
         except VisionResponseError as exc:
             errors.append(str(exc)[:350])
-        except RuntimeError:
-            # A valid AI decision that the subject does not fit is a candidate rejection,
-            # not a provider failure and must not be bypassed with a different model.
-            raise
+            print(f"Crop planner {route['name']} returned unusable output: {str(exc)[:350]}")
         except Exception as exc:
             errors.append(str(exc)[:350])
+            print(f"Crop planner {route['name']} failed: {str(exc)[:350]}")
 
-    raise RuntimeError(
+    raise CropProviderUnavailable(
         "No vision provider produced a safe dynamic crop plan. "
         + " | ".join(errors[:3])
     )
@@ -5765,7 +6147,7 @@ Set relevant=true only when the visual composition genuinely matches the SCENE P
 
     providers = []
 
-    if GROQ_KEYS:
+    if GROQ_KEYS and provider_supports_job("Groq", JOB_VISUAL_VERIFICATION):
         groq_frames = [frames[len(frames) // 2]]
         for key_index, api_key in enumerate(GROQ_KEYS, 1):
             key_hash = hashlib.sha256(api_key.encode()).hexdigest()[:10]
@@ -5775,9 +6157,10 @@ Set relevant=true only when the visual composition genuinely matches the SCENE P
                     "Groq", api_key, GROQ_VISION_MODEL, groq_frames, prompt
                 ),
                 route_id=f"Groq::{key_hash}",
+                jobs={JOB_VISUAL_VERIFICATION},
             ))
 
-    if OPENROUTER_KEYS:
+    if OPENROUTER_KEYS and provider_supports_job("OpenRouter", JOB_VISUAL_VERIFICATION):
         models = []
         for model_name in (OPENROUTER_VISION_MODEL, OPENROUTER_VISION_FALLBACK_MODEL):
             if model_name and model_name not in models:
@@ -5793,18 +6176,23 @@ Set relevant=true only when the visual composition genuinely matches the SCENE P
                     ),
                     route_id=f"OpenRouter::{key_hash}::{model_name}",
                     model=model_name,
+                    jobs={JOB_VISUAL_VERIFICATION},
                 ))
 
     gemini_frames = [frames[0], frames[-1]] if len(frames) > 1 else frames
-    for key_index, api_key in enumerate(GEMINI_KEYS, 1):
-        key_hash = hashlib.sha256(api_key.encode()).hexdigest()[:10]
-        providers.append(_quota_route(
-            "Gemini", f"Gemini key {key_index} ({VISION_MODEL})", api_key,
-            lambda api_key=api_key: _verify_with_gemini(gemini_frames, prompt, api_key=api_key),
-            route_id=f"Gemini::{key_hash}",
-        ))
+    if provider_supports_job("Gemini", JOB_VISUAL_VERIFICATION):
+        for key_index, api_key in enumerate(GEMINI_KEYS, 1):
+            key_hash = hashlib.sha256(api_key.encode()).hexdigest()[:10]
+            providers.append(_quota_route(
+                "Gemini", f"Gemini key {key_index} ({VISION_MODEL})", api_key,
+                lambda api_key=api_key: _verify_with_gemini(gemini_frames, prompt, api_key=api_key),
+                route_id=f"Gemini::{key_hash}",
+                jobs={JOB_VISUAL_VERIFICATION},
+            ))
 
     for key_index, credentials in enumerate(CLOUDFLARE_CREDENTIALS, 1):
+        if not provider_supports_job("Cloudflare", JOB_VISUAL_VERIFICATION):
+            break
         pair_hash = hashlib.sha256(
             (credentials["token"] + ":" + credentials["account_id"]).encode()
         ).hexdigest()[:10]
@@ -5814,13 +6202,14 @@ Set relevant=true only when the visual composition genuinely matches the SCENE P
             lambda credentials=credentials: _verify_with_cloudflare_vision(credentials, frames, prompt),
             account_id=credentials["account_id"],
             route_id=f"Cloudflare::{pair_hash}",
+            jobs={JOB_VISUAL_VERIFICATION},
         ))
 
     errors = []
     attempted = 0
     pending = list(providers)
     route_attempts = {}
-    max_route_attempts = max(1, min(4, int(os.getenv("VISION_MAX_ROUTE_ATTEMPTS", "3"))))
+    max_route_attempts = job_route_budget(JOB_VISUAL_VERIFICATION)
     recovery_wait_budget = max(
         0.0,
         min(600.0, float(os.getenv("VISION_FAILOVER_WAIT_BUDGET_SECONDS", "180"))),
@@ -6004,7 +6393,23 @@ Set relevant=true only when the visual composition genuinely matches the SCENE P
                     f"Detail: {detail[:500]}"
                 )
             else:
-                if exc.status_code in (400, 401, 402, 403, 404, 413, 415, 422):
+                outcome = classify_failure(provider_name, exc.status_code, detail)
+                if outcome["category"] == FAILURE_PAYLOAD:
+                    # The request body was unacceptable (for example too many
+                    # images). The provider is healthy: keep it for a corrected
+                    # request instead of retiring the only working verifier.
+                    print(
+                        f"Visual verifier {provider_name} rejected the request shape "
+                        f"(HTTP {exc.status_code}); the provider stays available and "
+                        f"the identical request is not resent. Detail: {detail[:500]}"
+                    )
+                elif outcome["category"] == FAILURE_QUOTA_EXHAUSTED:
+                    VISION_DISABLED_PROVIDERS.add(provider_id)
+                    print(
+                        f"Visual verifier {provider_name} has no quota left "
+                        f"({outcome['reason']}); parking this route. Detail: {detail[:500]}"
+                    )
+                elif exc.status_code in (401, 402, 403, 404, 413, 415, 422):
                     VISION_DISABLED_PROVIDERS.add(provider_id)
                     print(
                         f"Visual verifier {provider_name} has a non-retryable "
@@ -6279,6 +6684,142 @@ def visual_query_rescue(scene, rejection_feedback, tried_queries):
     return cleaned[:3]
 
 
+def _visual_readiness_entries():
+    """Build one representative route per configured visual credential."""
+    entries = []
+    if GROQ_KEYS and provider_supports_job("Groq", JOB_VISUAL_VERIFICATION):
+        for index, api_key in enumerate(GROQ_KEYS, 1):
+            key_hash = hashlib.sha256(api_key.encode()).hexdigest()[:10]
+            entries.append((
+                "Groq",
+                f"Groq key {index} ({GROQ_VISION_MODEL})",
+                _quota_route(
+                    "Groq", f"Groq key {index}", api_key, lambda: None,
+                    route_id=f"Groq::{key_hash}", jobs={JOB_VISUAL_VERIFICATION},
+                ),
+            ))
+    if OPENROUTER_KEYS and provider_supports_job("OpenRouter", JOB_VISUAL_VERIFICATION):
+        for index, api_key in enumerate(OPENROUTER_KEYS, 1):
+            key_hash = hashlib.sha256(api_key.encode()).hexdigest()[:10]
+            entries.append((
+                "OpenRouter",
+                f"OpenRouter key {index} ({OPENROUTER_VISION_MODEL})",
+                _quota_route(
+                    "OpenRouter", f"OpenRouter key {index}", api_key, lambda: None,
+                    route_id=f"OpenRouter::{key_hash}::{OPENROUTER_VISION_MODEL}",
+                    model=OPENROUTER_VISION_MODEL,
+                    jobs={JOB_VISUAL_VERIFICATION},
+                ),
+            ))
+    if GEMINI_KEYS and provider_supports_job("Gemini", JOB_VISUAL_VERIFICATION):
+        for index, api_key in enumerate(GEMINI_KEYS, 1):
+            key_hash = hashlib.sha256(api_key.encode()).hexdigest()[:10]
+            entries.append((
+                "Gemini",
+                f"Gemini key {index} ({VISION_MODEL})",
+                _quota_route(
+                    "Gemini", f"Gemini key {index}", api_key, lambda: None,
+                    route_id=f"Gemini::{key_hash}", jobs={JOB_VISUAL_VERIFICATION},
+                ),
+            ))
+    if provider_supports_job("Cloudflare", JOB_VISUAL_VERIFICATION):
+        for index, credentials in enumerate(CLOUDFLARE_CREDENTIALS, 1):
+            pair_hash = hashlib.sha256(
+                (credentials["token"] + ":" + credentials["account_id"]).encode()
+            ).hexdigest()[:10]
+            entries.append((
+                "Cloudflare",
+                f"Cloudflare Vision key pair {index} ({CLOUDFLARE_VISION_MODEL})",
+                _quota_route(
+                    "Cloudflare", f"Cloudflare Vision key pair {index}",
+                    credentials["token"], lambda: None,
+                    account_id=credentials["account_id"],
+                    route_id=f"Cloudflare::{pair_hash}",
+                    jobs={JOB_VISUAL_VERIFICATION},
+                ),
+            ))
+    return entries
+
+
+def visual_readiness_preflight(stage="footage stage", fail_closed=True):
+    """Report whether any visual route can serve this run before work is spent.
+
+    Called at production start as well as at the footage stage, so a run does not
+    write a script and a voice-over only to discover that visual verification has
+    no usable route. When every route is genuinely unavailable the stage stops
+    with a resumable status instead of silently skipping verification.
+    """
+    entries = _visual_readiness_entries()
+    usable = []
+    blocked = []
+    now = time.monotonic()
+    for provider, label, route in entries:
+        if route["id"] in VISION_DISABLED_PROVIDERS:
+            blocked.append({
+                "provider": provider, "route": label,
+                "reason": "disabled during this run",
+            })
+            continue
+        remaining = max(
+            0.0, VISION_PROVIDER_COOLDOWN_UNTIL.get(route["id"], 0.0) - now
+        )
+        if remaining > 0:
+            blocked.append({
+                "provider": provider, "route": label,
+                "reason": f"cooling down for {remaining:.0f}s",
+            })
+            continue
+        if not QUOTA_ROUTER.route_available(route):
+            circuit = QUOTA_ROUTER.circuit_status(route["scope"])
+            blocked.append({
+                "provider": provider, "route": label,
+                "reason": circuit.get("reason") or "quota unavailable",
+                "circuit": circuit.get("state"),
+                "retry_after_seconds": round(circuit.get("retry_after_seconds", 0.0), 1),
+            })
+            continue
+        usable.append({"provider": provider, "route": label})
+
+    readiness = {
+        "stage": stage,
+        "checked_at": datetime.now(timezone.utc).isoformat(),
+        "usable_routes": len(usable),
+        "usable": usable,
+        "blocked": blocked,
+        "capacity": QUOTA_ROUTER.capacity_report(),
+        "job_budgets": {job: job_route_budget(job) for job in PRODUCTION_JOB_BUDGETS},
+    }
+    PIPELINE_STATE["visual_readiness"] = readiness
+    print(
+        f"Visual readiness ({stage}): {len(usable)} usable route(s)"
+        + (f", {len(blocked)} unavailable." if blocked else ".")
+    )
+    for item in blocked[:6]:
+        print(f"  - {item['route']}: {item['reason']}")
+    if not entries and fail_closed and VISION_REQUIRED:
+        raise RuntimeError(
+            "Stage 1 requires visual verification, but no visual provider is "
+            "configured. Add at least one of GEMINI_API_KEY, GROQ_API_KEY, "
+            "OPENROUTER_API_KEY, or a Cloudflare token/account pair under "
+            "GitHub Settings > Secrets and variables > Actions."
+        )
+    if not usable and fail_closed and entries:
+        PIPELINE_STATE["status"] = "blocked"
+        PIPELINE_STATE["blocked_reason"] = (
+            "visual providers unavailable at " + stage
+        )
+        raise RuntimeError(
+            "Visual services are unavailable for the " + stage + ": every "
+            "configured visual route is disabled, cooling down, or out of quota. "
+            "The run stops with a resumable status instead of skipping visual "
+            "verification. Blocked routes: "
+            + "; ".join(
+                f"{item['route']} ({item['reason']})" for item in blocked[:6]
+            )
+        )
+    return readiness
+
+
 def fetch_footage(plan):
     VISUAL_FAILOVER_WAIT["used"] = 0.0
     VISION_EMPTY_ANSWERS.clear()
@@ -6355,6 +6896,7 @@ def fetch_footage(plan):
             + " -> ".join(visual_provider_names)
             + f". Minimum confidence={VISION_MIN_CONFIDENCE:.2f}."
         )
+        visual_readiness_preflight("footage stage")
 
     for i, scene in enumerate(plan["scenes"], 1):
         scene["visual_type"] = "footage"
@@ -6792,6 +7334,9 @@ def fetch_footage(plan):
             hit["_license_info"] = license_info
 
             checked += 1
+            visual_status = ASSET_UNVERIFIED
+            crop_status = CROP_NOT_REQUIRED
+            crop_failure = None
 
             try:
                 download_limit = candidate_download_limit(score, hit)
@@ -6886,19 +7431,85 @@ def fetch_footage(plan):
                         "Metadata-only fallback explicitly enabled."
                     )
 
+                # The visual verdict is recorded before any framing work, so a
+                # later technical framing failure cannot rewrite it.
+                visual_status = (
+                    ASSET_VISUAL_VERIFIED if confidence is not None else ASSET_UNVERIFIED
+                )
+
                 if requires_smart_crop:
                     if not visual_provider_names:
                         raise RuntimeError(
                             "Landscape footage cannot be reframed without AI crop tracking; "
                             "native 9:16 footage is still required in metadata-only mode."
                         )
-                    crop_plan = analyze_smart_crop(
-                        destination,
-                        scene,
-                        query,
-                        candidate_metadata,
-                        source_video_info,
-                    )
+                    try:
+                        crop_plan = analyze_smart_crop(
+                            destination,
+                            scene,
+                            query,
+                            candidate_metadata,
+                            source_video_info,
+                        )
+                        crop_status = ASSET_REFRAME_READY
+                    except CropCompositionRejected as exc:
+                        # The planner's own visual judgement: the requested content
+                        # cannot be framed in 9:16. That is a visual rejection of
+                        # this shot, not a technical crop outage.
+                        visual_status = ASSET_VISUAL_REJECTED
+                        message = str(exc)
+                        scene_vision_rejections.append({
+                            "source": hit.get("source"),
+                            "id": hit.get("id"),
+                            "title": hit.get("title"),
+                            "query": query,
+                            "status": ASSET_VISUAL_REJECTED,
+                            "provider": "crop planner",
+                            "confidence": None,
+                            "reason": message[:500],
+                        })
+                        visual_rejection_feedback.append({
+                            "reason": "Crop composition: " + message,
+                            "query": query,
+                            "metadata": candidate_metadata[:900],
+                        })
+                        print(
+                            f"Scene {i}: the crop planner judged this composition "
+                            f"unframable; rejecting the shot ({message[:220]})."
+                        )
+                        destination.unlink(missing_ok=True)
+                        continue
+                    except CropReframeError as exc:
+                        crop_status = (
+                            ASSET_CROP_FAILED_API
+                            if isinstance(exc, CropProviderUnavailable)
+                            else ASSET_CROP_INVALID
+                        )
+                        if not WHOLE_FRAME_FIT_ON_CROP_FAILURE:
+                            raise
+                        # Verified footage is not thrown away because a framing
+                        # request failed. The whole frame still shows every
+                        # pixel the verifier accepted, so nothing is cut off.
+                        print(
+                            f"Scene {i}: framing failed ({crop_status}) after the clip "
+                            "had already passed visual verification; keeping the "
+                            "verified clip and rendering the whole frame. Detail: "
+                            f"{str(exc)[:300]}"
+                        )
+                        crop_plan = whole_frame_fit_plan(
+                            source_video_info,
+                            scene.get("visual_query") or query,
+                            f"Framing failed ({crop_status}): {str(exc)[:200]}. The "
+                            "complete frame is shown, so the verified content stays "
+                            "visible.",
+                        )
+                        crop_plan["framing_fallback_from"] = crop_status
+                        crop_failure = {
+                            "status": crop_status,
+                            "detail": str(exc)[:400],
+                            "fallback": WHOLE_FRAME_FIT_MODE,
+                        }
+                        crop_status = ASSET_REFRAME_READY
                     if crop_plan.get("mode") == WHOLE_FRAME_FIT_MODE:
                         # Nothing is cropped in this layout: the frames the
                         # verifier just accepted are exactly what gets rendered.
@@ -7184,6 +7795,13 @@ def fetch_footage(plan):
         scene["coverr_attribution"] = str(hit.get("source") or "") == "Coverr"
         scene["source_video_dimensions"] = hit.get("_source_video_info", {})
         scene["output_aspect_ratio"] = "9:16"
+        # Stage statuses are recorded separately so a framing problem can never
+        # read as a visual rejection (or the other way round).
+        scene["visual_status"] = visual_status
+        scene["crop_status"] = crop_status
+        scene["asset_status"] = ASSET_APPROVED
+        if crop_failure:
+            scene["crop_failure"] = crop_failure
         smart_crop_plan = hit.get("_smart_crop_plan")
         if smart_crop_plan:
             scene["smart_vertical_reframe"] = smart_crop_plan
@@ -7210,6 +7828,10 @@ def fetch_footage(plan):
 
         scene["visual_verification"] = {
             "status": "approved" if vision_confidence is not None else "unverified",
+            "visual_status": visual_status,
+            "crop_status": crop_status,
+            "asset_status": ASSET_APPROVED,
+            "crop_failure": crop_failure,
             "method": (
                 f"{vision_provider} Vision"
                 if vision_confidence is not None
@@ -8567,6 +9189,14 @@ def write_failure_diagnostics(exc):
                 for source in FOOTAGE_SOURCE_PRIORITY
                 if footage_source_cooldown_remaining(source) > 0
             },
+            # Why a visual/crop route was unavailable, without any credential.
+            "quota_capacity": QUOTA_ROUTER.capacity_report(),
+            "quota_circuits": QUOTA_ROUTER.circuit_status(),
+            "visual_readiness": PIPELINE_STATE.get("visual_readiness"),
+            "frame_image_limits": dict(VISION_IMAGES_PER_REQUEST),
+            "job_route_budgets": {
+                job: job_route_budget(job) for job in PRODUCTION_JOB_BUDGETS
+            },
         },
     }
     PIPELINE_STATE["failure"] = {
@@ -8644,6 +9274,15 @@ def main():
     global VO_RATE_OVERRIDE
     cleanup_generated_markdown()
     validate_runtime_config()
+    # Check visual service readiness before spending text quota on research,
+    # script and fact-checking. A route that is already known to be unavailable
+    # is reported here, not after the whole script has been written.
+    if not visual_readiness_preflight("production start", fail_closed=False)["usable_routes"]:
+        print(
+            "WARNING: no visual route is usable at production start; the footage "
+            "stage will stop with a resumable status instead of skipping visual "
+            "verification unless quota recovers during this run."
+        )
 
     start_pipeline_stage("research")
     print(f"1/8 Researching credible sources for: {TOPIC}")

@@ -157,5 +157,100 @@ class RepairLengthGraceTests(unittest.TestCase):
         self.assertTrue(main.script_cta.ends_with_cta(accepted["script"]))
 
 
+
+class ProviderCapabilityTests(unittest.TestCase):
+    def test_jobs_are_separated_by_provider_capability(self):
+        self.assertTrue(main.provider_supports_job("Groq", main.JOB_CROP_PLANNING))
+        self.assertTrue(main.provider_supports_job("Gemini", main.JOB_CROP_PLANNING))
+        self.assertTrue(
+            main.provider_supports_job("OpenRouter", main.JOB_VISUAL_VERIFICATION)
+        )
+        self.assertFalse(main.provider_supports_job("Cloudflare", main.JOB_CROP_PLANNING))
+        self.assertFalse(
+            main.provider_supports_job("DeepSeek", main.JOB_VISUAL_VERIFICATION)
+        )
+        self.assertTrue(main.provider_supports_job("DeepSeek", main.JOB_TEXT_GENERATION))
+
+    def test_each_production_job_has_its_own_attempt_budget(self):
+        for job in (
+            "research",
+            "script_generation",
+            "fact_checking",
+            main.JOB_VISUAL_VERIFICATION,
+            main.JOB_CROP_PLANNING,
+        ):
+            self.assertGreaterEqual(main.job_route_budget(job), 1)
+        self.assertEqual(main.job_route_budget("unknown-job"), 1)
+
+    def test_crop_planning_requires_a_provider_that_can_see_frames(self):
+        cloudflare_only = [{"token": "t", "account_id": "a", "label": "cf"}]
+        frames = [{"t": 1.0 + index, "image": b"frame"} for index in range(6)]
+        with mock.patch.object(main, "GROQ_KEYS", []), \
+             mock.patch.object(main, "OPENROUTER_KEYS", []), \
+             mock.patch.object(main, "GEMINI_KEYS", []), \
+             mock.patch.object(main, "CLOUDFLARE_CREDENTIALS", cloudflare_only), \
+             mock.patch.object(
+                 main, "extract_crop_analysis_frames", return_value=frames
+             ):
+            with self.assertRaises(main.CropProviderUnavailable) as caught:
+                main.analyze_smart_crop(
+                    "clip.mp4", {"visual_query": "a"}, "a", "",
+                    {"width": 1920, "height": 1080, "aspect_ratio": 16 / 9},
+                )
+        self.assertIn("No vision provider that can plan a crop", str(caught.exception))
+
+    def test_crop_error_message_never_reveals_the_key(self):
+        from quota_router import QuotaAwareRouter
+
+        secret = "gsk_very-secret-token-value"
+        frames = [{"t": 1.0 + index, "image": b"frame"} for index in range(6)]
+        with mock.patch.object(main, "GROQ_KEYS", [secret]), \
+             mock.patch.object(main, "OPENROUTER_KEYS", []), \
+             mock.patch.object(main, "GEMINI_KEYS", []), \
+             mock.patch.object(main, "CLOUDFLARE_CREDENTIALS", []), \
+             mock.patch.object(main, "QUOTA_ROUTER", QuotaAwareRouter()), \
+             mock.patch.object(main, "VISION_PROVIDER_COOLDOWN_UNTIL", {}), \
+             mock.patch.object(
+                 main, "extract_crop_analysis_frames", return_value=frames
+             ), \
+             mock.patch.object(
+                 main, "_verify_with_openai_compatible_vision",
+                 side_effect=main.VisionProviderError(
+                     "Groq", 429, f"rate limit reached for key {secret}"
+                 ),
+             ):
+            with self.assertRaises(main.CropProviderUnavailable) as caught:
+                main.analyze_smart_crop(
+                    "clip.mp4", {"visual_query": "a"}, "a", "",
+                    {"width": 1920, "height": 1080, "aspect_ratio": 16 / 9},
+                )
+        self.assertNotIn(secret, str(caught.exception))
+        self.assertIn("[REDACTED]", str(caught.exception))
+
+    def test_readiness_preflight_stops_a_run_with_no_usable_route(self):
+        from quota_router import QuotaAwareRouter
+
+        router = QuotaAwareRouter()
+        with mock.patch.object(main, "GROQ_KEYS", ["preflight-key"]), \
+             mock.patch.object(main, "OPENROUTER_KEYS", []), \
+             mock.patch.object(main, "GEMINI_KEYS", []), \
+             mock.patch.object(main, "CLOUDFLARE_CREDENTIALS", []), \
+             mock.patch.object(main, "QUOTA_ROUTER", router), \
+             mock.patch.object(main, "VISION_DISABLED_PROVIDERS", set()), \
+             mock.patch.object(main, "VISION_PROVIDER_COOLDOWN_UNTIL", {}):
+            scope = main._quota_scope("Groq", api_key="preflight-key")
+            router.mark_error(
+                "Groq", scope, main._quota_credential_id("Groq", "preflight-key"),
+                429, "daily quota exhausted for requests per day",
+            )
+            with self.assertRaisesRegex(RuntimeError, "resumable status"):
+                main.visual_readiness_preflight("unit test")
+            readiness = main.visual_readiness_preflight(
+                "unit test", fail_closed=False
+            )
+        self.assertEqual(readiness["usable_routes"], 0)
+        self.assertEqual(readiness["blocked"][0]["provider"], "Groq")
+
+
 if __name__ == "__main__":
     unittest.main()

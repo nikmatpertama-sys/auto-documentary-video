@@ -464,3 +464,70 @@ lowered to get past it; the suite is re-triggered by appending a line to
 `test_mm7_script_cta_and_duration.py`, `test_mm7_vision_evidence.py`,
 whole-frame-fit geometry/render tests in `test_mm5_adaptive_crop.py`, and
 unsupported-sentence pruning tests in `test_mm7_factcheck_evidence.py`.
+
+## MM8 Tahap 1 — production reliability & API resilience
+
+Source of the regression: `logs_124930757418`. Seven candidates passed visual
+verification at 0.95, then the dynamic crop planner attached six frames to one
+Groq request and the provider answered HTTP 400 ("this model supports a maximum
+of 3 images per request"). `verify_footage_visually()` treated that 400 as a
+configuration error and retired the route, so the remaining vision routes
+(OpenRouter `free-models-per-day`, Cloudflare `4006` neurons) were already
+unavailable and the run ended in `VisionVerificationError`. A crop-planner
+request error is a framing problem, not a rejection of the footage.
+
+### What changed
+
+| area | change | why |
+|---|---|---|
+| crop planning | `crop_frame_batches()`, `_crop_batch_payload()`, `merge_crop_batch_results()` send at most `GROQ_VISION_MAX_IMAGES`/`OPENROUTER_VISION_MAX_IMAGES`/`GEMINI_VISION_MAX_IMAGES` images per request and merge boxes on their original frame index and timestamp | six temporal samples are kept without sending a payload the model rejects |
+| crop plan validity | `merged_crop_tracking_consistent()` checks subject-centre jump, box-width jump and pan rate; an inconsistent merge uses `representative_crop_payload()` | a bad batch cannot silently produce a moving crop that loses the subject |
+| payload guard | `_enforce_vision_image_limit()` raises `VisionPayloadError` before any HTTP call | a known-invalid payload is never sent, and the provider is never blamed for it |
+| statuses | `visual_rejected`, `visual_verified`, `crop_failed_api`, `crop_invalid`, `reframe_ready`, `asset_approved` recorded per scene | framing failures no longer rewrite a visual verdict |
+| framing fallback | a `CropProviderUnavailable`/`CropPlanInvalid` keeps the visually verified clip and frames the whole shot (`WHOLE_FRAME_FIT_ON_CROP_FAILURE`) | no verified candidate is thrown away for a technical framing error |
+| quota router | `classify_failure()` (rate limit, daily/period quota, credential, payload, provider outage), `_park_quota()` with a provider-declared reset, `circuit_status()`, `capacity_report()` | a spent daily quota is not retried every few seconds, and a 400 is not a cooldown |
+| orchestration | `PROVIDER_JOB_CAPABILITIES`, `provider_supports_job()`, `PRODUCTION_JOB_BUDGETS`, `visual_readiness_preflight()` at production start and at the footage stage | only capable providers serve a job, and a missing visual service is reported before the script and voice-over are produced |
+
+New environment variables (all with safe defaults): `GROQ_VISION_MAX_IMAGES=3`,
+`OPENROUTER_VISION_MAX_IMAGES=4`, `GEMINI_VISION_MAX_IMAGES=6`,
+`CLOUDFLARE_VISION_MAX_IMAGES=1`, `CROP_MAX_ROUTE_ATTEMPTS=2`,
+`WHOLE_FRAME_FIT_ON_CROP_FAILURE=true`, plus the per-job budgets
+`RESEARCH_ROUTE_ATTEMPTS`, `SCRIPT_GENERATION_ROUTE_ATTEMPTS` and
+`FACT_CHECKING_ROUTE_ATTEMPTS` (default 1 attempt per route).
+`VISION_MAX_ROUTE_ATTEMPTS` keeps its old name and default (3).
+
+`failure_report.json` now also carries `quota_capacity`, `quota_circuits`,
+`visual_readiness`, `frame_image_limits` and `job_route_budgets`, so the next
+failure can be diagnosed without the Actions log.
+
+### Tests
+
+Added to the existing suites (no new modules):
+
+- `test_mm5_adaptive_crop.py`: six frames reach Groq as `[3, 3]`; the two
+  batches merge into six ordered points; an inconsistent merge uses a
+  representative frame; the payload guard refuses six images without a request;
+  a crop API failure keeps the visual PASS and renders `whole_frame_fit_9x16`;
+  an invalid trajectory falls back the same way; a planner composition rejection
+  stays a visual rejection; Gemini still receives all six frames.
+- `test_quota_router.py`: Gemini daily quota is parked with its reset, the
+  per-minute quota still waits, Cloudflare 4006 opens the circuit, a payload
+  400 keeps the provider available, a declared reset releases the route, the
+  capacity report never contains a credential, and each documented failure mode
+  maps to its own category.
+- `test_mm7_provider_capacity.py`: jobs are separated by capability, each job has
+  its own budget, crop planning refuses a provider that cannot plan a crop, crop
+  errors are redacted, and the readiness preflight stops a run with no usable
+  route.
+
+`python -m unittest discover` → **257 tests, OK**.
+
+### Not verified here
+
+No live provider call was made in this environment: the credentials live only in
+GitHub Actions and the last suite run had every text/vision quota exhausted, so
+re-running the three topics now would spend nothing but return HTTP 429. The
+seven-candidate scenario is reproduced with mocked provider replies, not with a
+real Groq request, and no final video was produced by this stage. The next suite
+run (appending to `.ci/production-suite-trigger` after the quota reset) is what
+will prove the fix on the live services.

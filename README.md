@@ -41,6 +41,43 @@ the MM7 production-failure fixes are in
 - **Ranking:** naming the exact subject outranks naming its broad category, so an
   ant colony clip wins over a generic "insect on a leaf" clip.
 
+## MM8 Tahap 1 — production reliability & API resilience
+
+Built from the `logs_124930757418` failure: seven candidates passed visual
+verification at 0.95, then the crop planner sent six images to Groq and got HTTP
+400 ("maximum of 3 images per request"). That request-shape error disabled the
+provider and the run ended in `VisionVerificationError` while OpenRouter and
+Cloudflare were out of quota.
+
+- **Crop planning respects each provider's image limit.** The six sampled frames
+  are split into batches sized per provider (Groq 3, OpenRouter 4, Gemini 6) and
+  merged back using the original frame index, timestamp and normalised box. The
+  merged path must pass a continuity check (subject centre jump, box-width jump,
+  pan rate); if it does not, one representative frame's position is held instead.
+  A request that is known to exceed the model's limit is never sent.
+- **Visual relevance and framing are separate states.** `visual_verified`,
+  `crop_failed_api`, `crop_invalid`, `reframe_ready`, `asset_approved` and
+  `visual_rejected` are recorded per scene (`visual_status`, `crop_status`,
+  `asset_status`, `crop_failure`). A technical crop failure no longer erases a
+  visual PASS: the verified clip is kept and rendered as the whole frame
+  (`WHOLE_FRAME_FIT_ON_CROP_FAILURE=true`). Only the planner's own judgement that
+  the content cannot be framed is treated as a visual rejection.
+- **Quota router distinguishes failure kinds.** `classify_failure()` separates a
+  per-minute rate limit (wait for the advertised reset), a spent daily/period
+  quota (park the pool until its reset, or for the run when none is published),
+  an invalid credential, an unacceptable payload (never retried), and a provider
+  outage. Each pool reports `circuit_status()` (`closed`/`open`/`half_open`) and
+  `capacity_report()` without exposing any credential.
+- **Provider orchestration is capability based.** `text_generation`,
+  `visual_verification` and `crop_planning` are declared per provider
+  (`PROVIDER_JOB_CAPABILITIES`); the Cloudflare 11B vision model is a verifier
+  only. Each job has its own attempt budget (`RESEARCH_ROUTE_ATTEMPTS`,
+  `SCRIPT_GENERATION_ROUTE_ATTEMPTS`, `FACT_CHECKING_ROUTE_ATTEMPTS`,
+  `VISION_MAX_ROUTE_ATTEMPTS`, `CROP_MAX_ROUTE_ATTEMPTS`) and
+  `visual_readiness_preflight()` runs at production start and again at the
+  footage stage. If every visual route is genuinely unavailable the stage stops
+  with a resumable status instead of skipping visual verification.
+
 ## MM6 — reference-style production stages
 
 - **Language:** English (`SCRIPT_LANGUAGE=en`) is the project default, narrated
@@ -92,7 +129,7 @@ MM5 is built directly from MM4, so the Coverr source, its API filters, shared co
 - **Streaming and resume:** footage downloads are streamed in 1 MiB chunks; interrupted transfers make a bounded HTTP Range resume attempt when supported. A 15-minute time budget and 1.5 GB free-disk reserve protect the runner. Servers that do not support Range are safely restarted rather than having duplicate bytes appended.
 - **Native portrait remains preferred:** Coverr is still searched with its native vertical/free/non-AI filters and its downloaded files must pass the actual FFprobe check. Any suitable native 9:16 candidate remains preferred over a crop-dependent landscape candidate.
 - **Landscape eligibility:** only high-relevance downloaded landscape sources with a display aspect between 1.18 and 2.40 and at least 640 px on the short side may enter the reframing path. Square, non-9:16 portrait, low-resolution and unsupported sources are rejected.
-- **AI crop planning:** Gemini, Groq or OpenRouter vision reviews six timestamped frames and returns subject/composition boxes. Every required box must fit within a 9:16 crop with safety margins and confidence of at least 0.55. Excessive pan speed, missing boxes or uncertain composition rejects the candidate.
+- **AI crop planning:** Gemini, Groq or OpenRouter vision reviews six timestamped frames and returns subject/composition boxes. Every required box must fit within a 9:16 crop with safety margins and confidence of at least 0.55. Excessive pan speed, missing boxes or uncertain composition rejects the candidate. Each provider/model receives at most the number of images it accepts in one request (`GROQ_VISION_MAX_IMAGES`=3, `OPENROUTER_VISION_MAX_IMAGES`=4, `GEMINI_VISION_MAX_IMAGES`=6), so six samples are sent as batches and merged back onto their original frame indices and timestamps before the trajectory is accepted.
 - **Dynamic subject tracking:** a smoothed FFmpeg crop follows the AI-provided horizontal tracking path. The path loops safely if a short source clip is repeated to fill a longer scene.
 - **Post-crop verification:** three frames from the proposed reframed view are sent through the normal visual verifier. A landscape candidate is selected only if the cropped result remains relevant; otherwise it is rejected and discovery continues.
 - **Fail-closed behavior:** if multi-frame crop vision is unavailable, landscape candidates are not reframed. Native 9:16 candidates can still proceed through the regular visual-verification path.

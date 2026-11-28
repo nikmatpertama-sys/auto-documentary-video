@@ -29,6 +29,33 @@ def _retry_hint_seconds(detail: str, default: float) -> float:
     return float(default)
 
 
+# A spent daily/period allowance is not a retry: waiting a few seconds cannot
+# restore it, so the route is parked until its provider-declared reset.
+_DAILY_QUOTA_MARKERS = (
+    "free-models-per-day",
+    "openrouter_free_tier_daily",
+    "free model requests per day",
+    "per day",
+    "requests per day",
+    "daily limit",
+    "daily quota",
+    "free_tier_requests",
+    "neurons",
+    "4006",
+    "insufficient balance",
+    "insufficient_quota",
+)
+_PER_MINUTE_MARKERS = (
+    "per minute",
+    "per-minute",
+    "tokens per minute",
+    "requests per minute",
+    "per min ",
+    "rpm",
+    "itpm",
+)
+
+
 def visual_retry_policy(
     provider: str,
     status_code: int,
@@ -61,6 +88,13 @@ def visual_retry_policy(
             )
         ):
             return False, 0.0, "OpenRouter account-wide free-model daily quota is exhausted"
+        per_minute = any(marker in message for marker in _PER_MINUTE_MARKERS)
+        if not per_minute and any(marker in message for marker in _DAILY_QUOTA_MARKERS):
+            return (
+                False,
+                0.0,
+                "daily/period quota is exhausted; not retried in this run",
+            )
         delay = _retry_hint_seconds(detail, 45.0)
         # A small floor avoids repeatedly hitting token-per-minute limits before
         # provider counters have had time to roll over.

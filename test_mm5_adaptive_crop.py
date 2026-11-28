@@ -372,13 +372,16 @@ class MM5SelectionIntegrationTests(unittest.TestCase):
                     Path(dest).parent.mkdir(parents=True, exist_ok=True)
                     Path(dest).write_bytes(b"x" * 60000)
 
-                with patch.object(main, "OUT", root / "output"), \
-                     patch.object(main, "FOOT", root / "output" / "footage"), \
-                     patch.object(main, "CACHE", root / ".api-cache"), \
-                     patch.object(main, "GROQ_KEYS", ["unit-test-key"]), \
-                     patch.object(main, "OPENROUTER_KEYS", []), \
-                     patch.object(main, "GEMINI_KEYS", []), \
-                     patch.object(main, "CLOUDFLARE_CREDENTIALS", []), \
+                with patch.multiple(
+                    main,
+                    OUT=root / "output",
+                    FOOT=root / "output" / "footage",
+                    CACHE=root / ".api-cache",
+                    GROQ_KEYS=["unit-test-key"],
+                    OPENROUTER_KEYS=[],
+                    GEMINI_KEYS=[],
+                    CLOUDFLARE_CREDENTIALS=[],
+                ), \
                      patch.object(main, "search_all_footage_sources", return_value=[dict(hit)]), \
                      patch.object(main, "expand_visual_queries", return_value=["tiger walking rainforest"]), \
                      patch.object(main, "candidate_matches_visual_anchors", return_value=True), \
@@ -391,7 +394,8 @@ class MM5SelectionIntegrationTests(unittest.TestCase):
                      }), \
                      patch.object(main, "verify_footage_visually", side_effect=verification_results), \
                      patch.object(main, "analyze_smart_crop", return_value=dict(crop_plan)), \
-                     patch.object(main, "extract_smart_crop_verification_frames", return_value=[b"a", b"b", b"c"]):
+                     patch.object(main, "extract_smart_crop_verification_frames", return_value=[b"a", b"b", b"c"]), \
+                     patch.object(main, "visual_query_rescue", return_value=[]):
                     result_plan = {"scenes": [scene]}
                     if crop_verdict:
                         main.fetch_footage(result_plan)
@@ -435,6 +439,291 @@ class MM5VisionPayloadTests(unittest.TestCase):
         parts = captured["json"]["contents"][0]["parts"]
         self.assertEqual(len(parts), 7)  # one instruction + six sampled frames
 
+
+
+SOURCE_16_9 = {
+    "width": 1920,
+    "height": 1080,
+    "aspect_ratio": 16 / 9,
+    "sample_aspect_ratio": "1:1",
+    "rotation_degrees": 0,
+}
+CROP_FRAME_TIMES = [1.2, 2.7, 4.2, 5.7, 7.2, 8.7]
+
+
+def _sampled_frames(times=CROP_FRAME_TIMES):
+    return [{"t": timestamp, "image": b"frame"} for timestamp in times]
+
+
+class MM7CropBatchingTests(unittest.TestCase):
+    """Six sampled frames must never be sent as one oversized request."""
+
+    def _analyze(self, shift_second_batch=False):
+        calls = []
+
+        def fake_vision(provider, api_key, model, frames, prompt, return_json=False):
+            calls.append(len(frames))
+            offset = sum(calls[:-1])
+            shift = 0.35 if (shift_second_batch and offset >= 3) else 0.0
+            boxes = [
+                {
+                    "bbox": [
+                        0.40 + shift + 0.006 * (offset + index),
+                        0.15,
+                        0.52 + shift + 0.006 * (offset + index),
+                        0.85,
+                    ],
+                    "confidence": 0.92,
+                }
+                for index in range(len(frames))
+            ]
+            return {
+                "subject": "tiger",
+                "subject_kind": "discrete",
+                "subject_visible": True,
+                "composition_fits": True,
+                "reason": "The tiger is visible in every sampled frame.",
+                "frames": boxes,
+            }
+
+        with patch.object(main, "GROQ_KEYS", ["groq-test-key"]), \
+             patch.object(main, "OPENROUTER_KEYS", []), \
+             patch.object(main, "GEMINI_KEYS", []), \
+             patch.object(main, "CLOUDFLARE_CREDENTIALS", []), \
+             patch.object(main, "QUOTA_ROUTER", __import__("quota_router").QuotaAwareRouter()), \
+             patch.object(main, "extract_crop_analysis_frames", return_value=_sampled_frames()), \
+             patch.object(main, "ffprobe_duration", return_value=12.0), \
+             patch.object(main, "_verify_with_openai_compatible_vision", side_effect=fake_vision):
+            plan = main.analyze_smart_crop(
+                "clip.mp4",
+                {"visual_query": "tiger walking", "narration": "A tiger walks."},
+                "tiger walking",
+                "TITLE: tiger",
+                dict(SOURCE_16_9),
+            )
+        return plan, calls
+
+    def test_groq_crop_requests_never_exceed_three_images(self):
+        plan, calls = self._analyze()
+        self.assertEqual(calls, [3, 3])
+        self.assertEqual(plan["frame_batching"]["requests"], 2)
+        self.assertEqual(plan["frame_batching"]["sampled_frames"], 6)
+        self.assertLessEqual(max(calls), main.vision_image_limit("Groq"))
+
+    def test_batched_answers_merge_in_original_frame_order(self):
+        plan, _calls = self._analyze()
+        self.assertEqual(plan["mode"], main.DYNAMIC_CROP_MODE)
+        self.assertEqual(plan["frame_selection"], "batched_multi_request")
+        self.assertEqual(len(plan["points"]), 6)
+        self.assertEqual(
+            [round(point["t"], 3) for point in plan["points"]], CROP_FRAME_TIMES
+        )
+        boxes = [point["bbox"] for point in plan["points"]]
+        self.assertEqual(boxes[0], [0.4, 0.15, 0.52, 0.85])
+        self.assertAlmostEqual(boxes[-1][0], 0.4 + 0.006 * 5, places=5)
+
+    def test_inconsistent_merged_track_uses_a_representative_frame(self):
+        plan, calls = self._analyze(shift_second_batch=True)
+        self.assertEqual(calls, [3, 3])
+        self.assertEqual(plan["frame_selection"], "representative_frame")
+        self.assertEqual(len(plan["points"]), 2)
+        self.assertIn("Representative-frame tracking", plan["reason"])
+
+    def test_payload_guard_refuses_six_images_for_groq(self):
+        with patch.object(main, "post_with_transient_retry") as post:
+            with self.assertRaises(main.VisionPayloadError):
+                main._verify_with_openai_compatible_vision(
+                    "Groq", "key", "model", [b"f"] * 6, "prompt", return_json=True
+                )
+            post.assert_not_called()
+
+    def test_crop_payload_error_moves_to_the_next_provider_without_retiring_it(self):
+        from quota_router import QuotaAwareRouter
+
+        groq_calls = []
+
+        def dispatch(provider, api_key, model, frames, prompt, return_json=False):
+            if provider == "Groq":
+                groq_calls.append(len(frames))
+                raise main.VisionProviderError(
+                    "Groq", 400, "maximum of 3 images per request"
+                )
+            offset = sum(calls_seen)
+            calls_seen.append(len(frames))
+            return {
+                "subject": "tiger",
+                "subject_kind": "discrete",
+                "subject_visible": True,
+                "composition_fits": True,
+                "reason": "tiger visible",
+                "frames": [
+                    {
+                        "bbox": [0.40 + 0.006 * (offset + index), 0.15,
+                                 0.52 + 0.006 * (offset + index), 0.85],
+                        "confidence": 0.9,
+                    }
+                    for index in range(len(frames))
+                ],
+            }
+
+        calls_seen = []
+        disabled = set()
+        router = QuotaAwareRouter()
+        # The OpenRouter preflight talks to the real key endpoint; this unit test
+        # must not depend on the network.
+        router._probe_openrouter = lambda route: None
+        with patch.object(main, "GROQ_KEYS", ["groq-key"]), \
+             patch.object(main, "OPENROUTER_KEYS", ["openrouter-key"]), \
+             patch.object(main, "GEMINI_KEYS", []), \
+             patch.object(main, "CLOUDFLARE_CREDENTIALS", []), \
+             patch.object(main, "QUOTA_ROUTER", router), \
+             patch.object(main, "VISION_DISABLED_PROVIDERS", disabled), \
+             patch.object(main, "VISION_PROVIDER_COOLDOWN_UNTIL", {}), \
+             patch.object(main, "extract_crop_analysis_frames", return_value=_sampled_frames()), \
+             patch.object(main, "ffprobe_duration", return_value=12.0), \
+             patch.object(main, "_verify_with_openai_compatible_vision", side_effect=dispatch):
+            plan = main.analyze_smart_crop(
+                "clip.mp4",
+                {"visual_query": "tiger walking", "narration": "A tiger walks."},
+                "tiger walking",
+                "TITLE: tiger",
+                dict(SOURCE_16_9),
+            )
+        self.assertEqual(groq_calls, [3])
+        self.assertEqual(plan["mode"], main.DYNAMIC_CROP_MODE)
+        self.assertIn("OpenRouter", plan["vision_provider"])
+        self.assertEqual(len(calls_seen), 2)
+        self.assertFalse(any(route.startswith("GroqCrop") for route in disabled))
+
+    def test_gemini_still_receives_all_six_frames(self):
+        class FakeResponse:
+            status_code = 200
+            text = ""
+
+            def json(self):
+                return {
+                    "candidates": [
+                        {"content": {"parts": [{"text": json.dumps({"ok": True})}]}}
+                    ]
+                }
+
+        captured = {}
+
+        def fake_post(url, **kwargs):
+            captured.update(kwargs)
+            return FakeResponse()
+
+        with patch.object(main, "post_with_transient_retry", side_effect=fake_post), \
+             patch.object(main, "_observe_provider_response", return_value=None):
+            main._verify_with_gemini(
+                [b"f1", b"f2", b"f3", b"f4", b"f5", b"f6"],
+                "prompt",
+                api_key="key",
+                return_json=True,
+            )
+        parts = captured["json"]["contents"][0]["parts"]
+        self.assertEqual(len(parts), 7)
+
+
+class MM7FramingStatusTests(unittest.TestCase):
+    """A crop failure must never erase an existing visual PASS."""
+
+    def _run(self, crop_effect, verification_results):
+        from quota_router import QuotaAwareRouter
+
+        scene = {
+            "visual_query": "tiger walking in rainforest",
+            "visual_queries": [],
+            "narration": "A tiger moves quietly through its forest habitat.",
+        }
+        hit = {
+            "source": "Internet Archive",
+            "id": "landscape-tiger-status",
+            "url": "https://example.test/tiger.mp4",
+            "page_url": "https://archive.org/details/landscape-tiger-status",
+            "title": "Tiger walking in rainforest documentary footage",
+            "tags": "tiger walking rainforest wildlife forest habitat",
+            "metadata": "Tiger walking in a natural rainforest habitat",
+            "creator": "Test Creator",
+            "license": "CC0",
+            "width": 1920,
+            "height": 1080,
+            "duration": 12,
+        }
+
+        def fake_download(_url, dest, source=None, max_bytes=None):
+            Path(dest).parent.mkdir(parents=True, exist_ok=True)
+            Path(dest).write_bytes(b"x" * 60000)
+
+        original_cwd = os.getcwd()
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            try:
+                os.chdir(root)
+                with patch.multiple(
+                    main,
+                    OUT=root / "output",
+                    FOOT=root / "output" / "footage",
+                    CACHE=root / ".api-cache",
+                    QUOTA_ROUTER=QuotaAwareRouter(),
+                    VISION_DISABLED_PROVIDERS=set(),
+                    VISION_PROVIDER_COOLDOWN_UNTIL={},
+                    GROQ_KEYS=["unit-test-key"],
+                    OPENROUTER_KEYS=[],
+                    GEMINI_KEYS=[],
+                    CLOUDFLARE_CREDENTIALS=[],
+                ), \
+                     patch.object(main, "search_all_footage_sources", return_value=[dict(hit)]), \
+                     patch.object(main, "expand_visual_queries", return_value=["tiger walking rainforest"]), \
+                     patch.object(main, "candidate_matches_visual_anchors", return_value=True), \
+                     patch.object(main, "unrequested_context_conflicts", return_value=()), \
+                     patch.object(main, "relevance_score", return_value=(0.80, 3, 3)), \
+                     patch.object(main, "download_stream", side_effect=fake_download), \
+                     patch.object(main, "ffprobe_video_info", return_value=dict(SOURCE_16_9)), \
+                     patch.object(main, "verify_footage_visually", side_effect=verification_results), \
+                     patch.object(main, "analyze_smart_crop", side_effect=crop_effect), \
+                     patch.object(main, "extract_smart_crop_verification_frames", return_value=[b"a", b"b", b"c"]), \
+                     patch.object(main, "visual_query_rescue", return_value=[]):
+                    main.fetch_footage({"scenes": [scene]})
+                return scene
+            finally:
+                os.chdir(original_cwd)
+
+    def test_crop_api_failure_keeps_the_visual_pass_and_frames_the_whole_shot(self):
+        scene = self._run(
+            main.CropProviderUnavailable("Groq crop tracker HTTP 400: bad request"),
+            [(True, 0.95, "Original frames show the requested tiger.", "TestVision")],
+        )
+        self.assertEqual(scene["visual_verification"]["status"], "approved")
+        self.assertEqual(scene["visual_status"], main.ASSET_VISUAL_VERIFIED)
+        self.assertEqual(scene["crop_status"], main.ASSET_REFRAME_READY)
+        self.assertEqual(scene["crop_failure"]["status"], main.ASSET_CROP_FAILED_API)
+        self.assertEqual(scene["asset_status"], main.ASSET_APPROVED)
+        self.assertEqual(
+            scene["smart_vertical_reframe"]["mode"], main.WHOLE_FRAME_FIT_MODE
+        )
+
+    def test_invalid_crop_trajectory_falls_back_to_the_whole_frame(self):
+        scene = self._run(
+            main.CropPlanInvalid("subject moves too abruptly for a smooth crop"),
+            [(True, 0.93, "Original frames show the requested tiger.", "TestVision")],
+        )
+        self.assertEqual(scene["crop_failure"]["status"], main.ASSET_CROP_INVALID)
+        self.assertEqual(scene["visual_status"], main.ASSET_VISUAL_VERIFIED)
+        self.assertEqual(
+            scene["smart_vertical_reframe"]["mode"], main.WHOLE_FRAME_FIT_MODE
+        )
+        self.assertEqual(scene["smart_vertical_reframe"]["framing_fallback_from"],
+                         main.ASSET_CROP_INVALID)
+
+    def test_planner_composition_rejection_is_a_visual_rejection(self):
+        with self.assertRaisesRegex(RuntimeError, "could not obtain verified relevant footage"):
+            self._run(
+                main.CropCompositionRejected(
+                    "Required scene content cannot be kept inside one vertical crop"
+                ),
+                [(True, 0.94, "Original frames show the requested tiger.", "TestVision")],
+            )
 
 
 if __name__ == "__main__":
