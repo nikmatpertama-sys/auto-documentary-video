@@ -45,14 +45,21 @@ class ExtendedSceneCropTests(unittest.TestCase):
             self.assertGreaterEqual(point["x"], 0.05 - 1e-6)
             self.assertLessEqual(point["x"] + CROP_FRACTION, 0.95 + 1e-6)
 
-    def test_wide_discrete_subject_is_still_rejected(self):
-        with self.assertRaises(RuntimeError) as caught:
-            main.validate_smart_crop_plan(
-                _payload([[0.00, 0.20, 0.80, 0.90]] * 4, kind="discrete"),
-                SOURCE,
-                [0.0, 0.5, 1.0, 1.5],
-            )
-        self.assertIn("too wide for 9:16", str(caught.exception))
+    def test_wide_discrete_subject_is_framed_whole_instead_of_cut(self):
+        plan = main.validate_smart_crop_plan(
+            _payload([[0.00, 0.20, 0.80, 0.90]] * 4, kind="discrete"),
+            SOURCE,
+            [0.0, 0.5, 1.0, 1.5],
+        )
+        self.assertEqual(plan["mode"], main.WHOLE_FRAME_FIT_MODE)
+        self.assertIn("whole frame is shown", plan["reason"])
+        self.assertEqual(plan["source_width"], SOURCE["width"])
+
+    def test_whole_frame_fit_plan_documents_that_nothing_is_cropped(self):
+        plan = main.whole_frame_fit_plan(SOURCE, "queen ant", "too wide for one window")
+        self.assertEqual(plan["mode"], main.WHOLE_FRAME_FIT_MODE)
+        self.assertEqual(plan["target_aspect"], "9:16")
+        self.assertIn("No content is cropped away", plan["layout"])
 
     def test_unclassified_full_frame_scene_is_treated_as_extended(self):
         plan = main.validate_smart_crop_plan(

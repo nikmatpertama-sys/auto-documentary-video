@@ -169,11 +169,16 @@ class MM5SmartCropGeometryTests(unittest.TestCase):
         self.assertTrue(all(0 <= point["x"] <= 1 - plan["crop_width_fraction"] for point in plan["points"]))
         self.assertGreater(plan["points"][-1]["x"], plan["points"][0]["x"])
 
-    def test_content_too_wide_to_fit_9_16_is_rejected(self):
+    def test_content_too_wide_for_9_16_keeps_the_whole_frame(self):
+        # A subject wider than a 9:16 window must never be cut off. The framing
+        # keeps every pixel instead: full frame over a blurred copy of itself.
         payload = json.loads(json.dumps(self.payload))
         payload["frames"][2]["bbox"] = [0.15, 0.1, 0.75, 0.9]
-        with self.assertRaisesRegex(RuntimeError, "too wide"):
-            main.validate_smart_crop_plan(payload, self.source_info, self.frame_times)
+        plan = main.validate_smart_crop_plan(payload, self.source_info, self.frame_times)
+        self.assertEqual(plan["mode"], main.WHOLE_FRAME_FIT_MODE)
+        self.assertIn("whole frame is shown", plan["reason"])
+        self.assertEqual(plan["source_width"], 1920)
+        self.assertEqual(plan["source_height"], 1080)
 
     def test_ai_must_explicitly_confirm_subject_and_composition(self):
         payload = json.loads(json.dumps(self.payload))
@@ -274,6 +279,27 @@ class MM5FFmpegReframeTests(unittest.TestCase):
                 output_info["width"], output_info["height"],
                 aspect_ratio=output_info["aspect_ratio"],
             ))
+
+    def test_whole_frame_fit_renders_native_9_16_without_cropping(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            source = root / "source.mp4"
+            output = root / "vertical.mp4"
+            create = __import__("subprocess").run(
+                [
+                    "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
+                    "-f", "lavfi", "-i", "testsrc=size=1280x720:rate=12",
+                    "-t", "2", "-pix_fmt", "yuv420p", str(source),
+                ],
+                capture_output=True, text=True,
+            )
+            self.assertEqual(create.returncode, 0, create.stderr)
+            info = main.ffprobe_video_info(source)
+            plan = main.whole_frame_fit_plan(info, "wide test chart", "subject is too wide")
+            main.render_footage_scene(source, 1.5, output, smart_crop_plan=plan)
+            output_info = main.ffprobe_video_info(output)
+            self.assertEqual((output_info["width"], output_info["height"]), (main.W, main.H))
+            self.assertAlmostEqual(main.ffprobe_duration(output), 1.5, delta=0.2)
 
     def test_landscape_render_without_crop_plan_fails_closed(self):
         with tempfile.TemporaryDirectory() as temp_dir:

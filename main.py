@@ -266,6 +266,12 @@ SMART_CROP_FRAME_COUNT = 6
 SMART_CROP_MIN_BOX_CONFIDENCE = 0.55
 SMART_CROP_BOX_MARGIN_FRACTION = 0.045
 SMART_CROP_MAX_PAN_RATE_PER_SECOND = 0.55
+# Two ways a landscape shot can become 9:16 without losing picture content:
+# a tracked crop through the frame, or - when the subject is genuinely wider
+# than a 9:16 window - the whole frame over a blurred copy of itself.
+DYNAMIC_CROP_MODE = "ai_content_aware_dynamic_crop"
+WHOLE_FRAME_FIT_MODE = "whole_frame_fit_9x16"
+WHOLE_FRAME_FIT_BLUR_SIGMA = 40
 CAPTION_MAX_WORDS = CAPTION_STYLE["max_words"]
 CAPTION_MAX_CHARS = CAPTION_STYLE["max_chars"]
 X264_PRESET = os.getenv("X264_PRESET", "veryfast").strip() or "veryfast"
@@ -5175,6 +5181,35 @@ Return ONLY JSON with exactly this structure:
 The frames array MUST contain exactly {len(frame_times)} boxes, in the same order as the attached images. Every bbox coordinate must be numeric from 0 to 1 and satisfy x1<x2 and y1<y2. Confidence must be 0 to 1. Do not include markdown."""
 
 
+def whole_frame_fit_plan(source_info, subject, reason):
+    """Describe a 9:16 composition that keeps every pixel of a landscape frame.
+
+    Used when the scene-critical subject is wider than the vertical window: the
+    whole frame is scaled to the portrait width and centred on a blurred copy of
+    itself. It is not a loosened quality gate - the footage still has to pass the
+    identification check for the scene and the post-framing vision review - it is
+    the framing that stops a wide subject from being cut off.
+    """
+    width = int(source_info.get("width") or 0)
+    height = int(source_info.get("height") or 0)
+    return {
+        "mode": WHOLE_FRAME_FIT_MODE,
+        "target_aspect": "9:16",
+        "subject_kind": "whole_frame",
+        "source_width": width,
+        "source_height": height,
+        "source_aspect_ratio": round(width / max(1, height), 6),
+        "subject": re.sub(r"\s+", " ", str(subject or "scene subject")).strip()[:120],
+        "reason": re.sub(r"\s+", " ", str(reason or "")).strip()[:300],
+        "layout": (
+            "The complete source frame is shown: scaled to the 1080px portrait "
+            "width and centred over a blurred copy of itself. No content is cropped "
+            "away, so no scene-critical subject is cut off."
+        ),
+        "points": [],
+    }
+
+
 def validate_smart_crop_plan(payload, source_info, frame_times):
     """Validate AI boxes and derive a smooth, safe 9:16 tracking path."""
     if not isinstance(payload, dict):
@@ -5241,9 +5276,16 @@ def validate_smart_crop_plan(payload, source_info, frame_times):
             )
         extended_frame = frame_kind == "extended"
         if not extended_frame and box_width + 2 * margin > crop_fraction:
-            raise RuntimeError(
-                f"Required visual content is too wide for 9:16 at sample {index + 1}; "
-                "the generator will not cut off scene-critical subjects."
+            # The subject is wider than the vertical window. Cutting it is not an
+            # option, so the shot keeps the whole frame: full width scaled to the
+            # portrait width, centred on a blurred copy of the same frame. Nothing
+            # is cropped away, and the post-framing vision check still has to pass.
+            return whole_frame_fit_plan(
+                source_info,
+                payload.get("subject"),
+                f"Sample {index + 1}: the subject spans {box_width:.0%} of the frame "
+                f"width, wider than the {crop_fraction:.0%} a 9:16 crop keeps, so the "
+                "whole frame is shown instead of cutting the subject.",
             )
 
         if extended_frame:
@@ -5261,8 +5303,12 @@ def validate_smart_crop_plan(payload, source_info, frame_times):
             low = max(0.0, x2 + margin - crop_fraction)
             high = min(1.0 - crop_fraction, x1 - margin)
             if low > high:
-                raise RuntimeError(
-                    f"Required visual content touches an unsafe edge at sample {index + 1}."
+                return whole_frame_fit_plan(
+                    source_info,
+                    payload.get("subject"),
+                    f"Sample {index + 1}: the subject cannot stay inside one 9:16 "
+                    "window without touching an unsafe edge, so the whole frame is "
+                    "shown instead of cutting it.",
                 )
         center = (x1 + x2) / 2.0
         preferred = center - crop_fraction / 2.0
@@ -5295,7 +5341,7 @@ def validate_smart_crop_plan(payload, source_info, frame_times):
                 )
 
     return {
-        "mode": "ai_content_aware_dynamic_crop",
+        "mode": DYNAMIC_CROP_MODE,
         "target_aspect": "9:16",
         "subject_kind": "extended" if extended_frames_used else "discrete",
         "extended_scene_frames": extended_frames_used,
@@ -5366,20 +5412,31 @@ def smart_crop_filter(source_info, crop_plan, output_width=768):
 
 
 def extract_smart_crop_verification_frames(video_path, source_info, crop_plan):
-    """Extract three frames through the proposed moving crop for post-crop AI review."""
+    """Extract three frames through the proposed framing for post-crop AI review."""
     duration = ffprobe_duration(video_path)
     fractions = (0.20, 0.50, 0.80)
-    crop_width, crop_height, _expression = smart_crop_geometry(source_info, crop_plan)
+    whole_frame = (
+        isinstance(crop_plan, dict) and crop_plan.get("mode") == WHOLE_FRAME_FIT_MODE
+    )
+    if whole_frame:
+        # The whole frame is what the viewer sees, so the review frames are the
+        # untouched source frames; nothing is cropped out of them.
+        crop_width, crop_height = 0, 0
+    else:
+        crop_width, crop_height, _expression = smart_crop_geometry(source_info, crop_plan)
     frames = []
     for fraction in fractions:
         timestamp = min(max(0.1, duration * fraction), max(0.1, duration - 0.1))
-        x_fraction = crop_x_at_time(crop_plan, timestamp)
-        x_pixels = int(round(x_fraction * int(source_info["width"])))
-        x_pixels = max(0, min(int(source_info["width"]) - crop_width, x_pixels))
-        crop_filter = (
-            f"crop={crop_width}:{crop_height}:{x_pixels}:0:exact=1,"
-            "scale=768:-2:flags=lanczos,setsar=1"
-        )
+        if whole_frame:
+            crop_filter = "scale=768:-2:flags=lanczos,setsar=1"
+        else:
+            x_fraction = crop_x_at_time(crop_plan, timestamp)
+            x_pixels = int(round(x_fraction * int(source_info["width"])))
+            x_pixels = max(0, min(int(source_info["width"]) - crop_width, x_pixels))
+            crop_filter = (
+                f"crop={crop_width}:{crop_height}:{x_pixels}:0:exact=1,"
+                "scale=768:-2:flags=lanczos,setsar=1"
+            )
         with tempfile.TemporaryDirectory(prefix="smart_crop_verify_") as temp_dir:
             frame_path = Path(temp_dir) / "crop.jpg"
             result = subprocess.run(
@@ -5463,10 +5520,17 @@ def analyze_smart_crop(video_path, scene, query, candidate_metadata, source_info
             plan = validate_smart_crop_plan(payload, source_info, frame_times)
             plan["source_duration"] = round(ffprobe_duration(video_path), 4)
             plan["vision_provider"] = route["name"]
-            print(
-                f"Smart crop planner: {route['name']} tracked {len(plan['points'])} frames "
-                f"for {plan['subject']!r}; all boxes fit inside 9:16."
-            )
+            if plan["mode"] == WHOLE_FRAME_FIT_MODE:
+                print(
+                    f"Vertical framing: {route['name']} kept the whole frame for "
+                    f"{plan['subject']!r}; a 9:16 crop would have cut the subject "
+                    f"({plan['reason']})."
+                )
+            else:
+                print(
+                    f"Smart crop planner: {route['name']} tracked {len(plan['points'])} frames "
+                    f"for {plan['subject']!r}; all boxes fit inside 9:16."
+                )
             return plan
         except VisionProviderError as exc:
             detail = redact_provider_error(str(exc), GROQ_KEYS + OPENROUTER_KEYS + GEMINI_KEYS, max_chars=500)
@@ -6577,8 +6641,13 @@ def fetch_footage(plan):
                         destination.unlink(missing_ok=True)
                         continue
                     hit["_smart_crop_plan"] = crop_plan
+                    framing_label = (
+                        "Whole-frame 9:16 fit (nothing cropped)"
+                        if crop_plan.get("mode") == WHOLE_FRAME_FIT_MODE
+                        else "Smart 9:16 crop"
+                    )
                     visual_reason += (
-                        f" | Smart 9:16 crop verified via {crop_provider} "
+                        f" | {framing_label} verified via {crop_provider} "
                         f"({crop_confidence:.2f}): {crop_reason[:180]}"
                     )
                     vision_provider = f"{vision_provider} + crop tracker {crop_plan.get('vision_provider', '')}"
@@ -7828,6 +7897,7 @@ def render_footage_scene(
         aspect_ratio=source_info["aspect_ratio"],
     )
 
+    filter_complex = None
     if native_portrait:
         vf = (
             f"scale={W}:{H}:force_original_aspect_ratio=decrease:flags=lanczos,"
@@ -7839,18 +7909,42 @@ def render_footage_scene(
             raise RuntimeError(
                 "Render refused non-native-9:16 footage without a verified AI smart-crop plan."
             )
-        crop_width, crop_height, x_expression = smart_crop_geometry(source_info, smart_crop_plan)
-        vf = (
-            f"crop={crop_width}:{crop_height}:x='{x_expression}':y=0:exact=1,"
-            f"scale={W}:{H}:flags=lanczos,fps={FPS},setsar=1,format=yuv420p"
-        )
+        plan_mode = smart_crop_plan.get("mode")
+        if plan_mode == WHOLE_FRAME_FIT_MODE:
+            # The subject was wider than a 9:16 window, so the whole frame is kept:
+            # full width scaled to the portrait width, centred over a blurred copy
+            # of the same frame. Not one pixel of the original is cropped away.
+            filter_complex = (
+                "[0:v]split=2[bgsrc][fgsrc];"
+                f"[bgsrc]scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,"
+                f"crop={W}:{H},gblur=sigma={WHOLE_FRAME_FIT_BLUR_SIGMA}[bg];"
+                f"[fgsrc]scale={W}:-2:flags=lanczos[fg];"
+                f"[bg][fg]overlay=(W-w)/2:(H-h)/2,fps={FPS},setsar=1,format=yuv420p[v]"
+            )
+        elif plan_mode == DYNAMIC_CROP_MODE:
+            crop_width, crop_height, x_expression = smart_crop_geometry(source_info, smart_crop_plan)
+            vf = (
+                f"crop={crop_width}:{crop_height}:x='{x_expression}':y=0:exact=1,"
+                f"scale={W}:{H}:flags=lanczos,fps={FPS},setsar=1,format=yuv420p"
+            )
+        else:
+            raise RuntimeError(
+                "Render refused a vertical reframing plan it does not understand: "
+                f"{plan_mode!r}."
+            )
 
     source_duration = ffprobe_duration(source)
     loop_args = ["-stream_loop", "-1"] if source_duration < duration + 0.1 else []
 
+    video_args = (
+        ["-filter_complex", filter_complex, "-map", "[v]"]
+        if filter_complex
+        else ["-vf", vf]
+    )
+
     cmd = [
         "ffmpeg", "-y", *loop_args, "-i", str(source),
-        "-t", f"{duration:.3f}", "-vf", vf, "-an",
+        "-t", f"{duration:.3f}", *video_args, "-an",
         "-c:v", "libx264", "-preset", X264_PRESET, "-crf", "20",
         "-r", str(FPS), "-pix_fmt", "yuv420p", "-movflags", "+faststart",
         str(output),
@@ -7939,7 +8033,8 @@ def render(plan, sentence_events, total_duration):
                 output,
                 smart_crop_plan=scene.get("smart_vertical_reframe")
                 if isinstance(scene.get("smart_vertical_reframe"), dict)
-                and scene.get("smart_vertical_reframe", {}).get("mode") == "ai_content_aware_dynamic_crop"
+                and scene.get("smart_vertical_reframe", {}).get("mode")
+                in (DYNAMIC_CROP_MODE, WHOLE_FRAME_FIT_MODE)
                 else None,
             )
 
