@@ -1,33 +1,59 @@
 {
   "status": "failed",
-  "current_stage": "fact_checking",
+  "current_stage": "footage_search_download_and_visual_verification",
   "stages": [
     {
       "name": "research",
       "status": "completed",
-      "started_at_epoch": 1795881053.5808604,
-      "finished_at_epoch": 1795881056.071476,
-      "duration_seconds": 2.49
+      "started_at_epoch": 1795881592.279568,
+      "finished_at_epoch": 1795881594.8160791,
+      "duration_seconds": 2.54
     },
     {
       "name": "documentary_plan_generation",
       "status": "completed",
-      "started_at_epoch": 1795881056.0716612,
-      "finished_at_epoch": 1795881111.3257308,
-      "duration_seconds": 55.25
+      "started_at_epoch": 1795881594.81626,
+      "finished_at_epoch": 1795881628.7060459,
+      "duration_seconds": 33.89
     },
     {
       "name": "fact_checking",
+      "status": "completed",
+      "started_at_epoch": 1795881628.7063026,
+      "finished_at_epoch": 1795882416.5836656,
+      "duration_seconds": 787.88
+    },
+    {
+      "name": "voiceover_and_subtitle_generation",
+      "status": "completed",
+      "started_at_epoch": 1795882416.583933,
+      "finished_at_epoch": 1795882440.7694783,
+      "duration_seconds": 24.19
+    },
+    {
+      "name": "footage_search_download_and_visual_verification",
       "status": "failed",
-      "started_at_epoch": 1795881111.3259702,
-      "finished_at_epoch": 1795881534.1933253,
+      "started_at_epoch": 1795882440.7698452,
+      "finished_at_epoch": 1795883000.1929896,
       "failure_type": "RuntimeError",
-      "failure_message": "Fact check could not support 1 claim(s) after 2 repair attempt(s), so the script is not safe to narrate: Scientists estimate that between forty and seventy‑five percent of all terrestrial species call rainforests home, many still undiscovered.. Set ALLOW_UNSUPPORTED_CLAIMS=1 only to keep such wording with an explicit flag in fact_check.json."
+      "failure_message": "Visual verification cannot continue after automatic provider failover. All visual verification routes failed for this candidate. Groq visual verification HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 6741, Requested 3042. Please try again in 23.854285714s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}  | Visual failover recovery wait budget exhausted; next provider reset is in 259.2s."
     }
   ],
+  "voice_narration_duration": 118.882,
+  "voice_provider": "Speechify",
+  "voice": "geffen_32",
+  "voice_model": "simba-3.5",
+  "language": "en",
+  "voiceover_manifest": "output/voiceover_manifest.json",
+  "cta": "If this story stayed with you, follow the channel for the next documentary, and tell me in the comments what you would want to know about Taal.",
+  "cta_verification": {
+    "text": "If this story stayed with you, follow the channel for the next documentary, and tell me in the comments what you would want to know about Taal.",
+    "end": 118.882,
+    "source": "script"
+  },
   "failure": {
     "error_type": "RuntimeError",
-    "error_message": "Fact check could not support 1 claim(s) after 2 repair attempt(s), so the script is not safe to narrate: Scientists estimate that between forty and seventy‑five percent of all terrestrial species call rainforests home, many still undiscovered.. Set ALLOW_UNSUPPORTED_CLAIMS=1 only to keep such wording with an explicit flag in fact_check.json.",
-    "finished_at_epoch": 1795881534.1944954
+    "error_message": "Visual verification cannot continue after automatic provider failover. All visual verification routes failed for this candidate. Groq visual verification HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 6741, Requested 3042. Please try again in 23.854285714s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}  | Visual failover recovery wait budget exhausted; next provider reset is in 259.2s.",
+    "finished_at_epoch": 1795883000.195346
   }
 }

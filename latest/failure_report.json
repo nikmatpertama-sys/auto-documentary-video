@@ -1,10 +1,10 @@
 {
   "status": "failed",
-  "current_stage": "fact_checking",
+  "current_stage": "footage_search_download_and_visual_verification",
   "error_type": "RuntimeError",
-  "error_message": "Fact check could not support 1 claim(s) after 2 repair attempt(s), so the script is not safe to narrate: Scientists estimate that between forty and seventy‑five percent of all terrestrial species call rainforests home, many still undiscovered.. Set ALLOW_UNSUPPORTED_CLAIMS=1 only to keep such wording with an explicit flag in fact_check.json.",
-  "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/main.py\", line 8429, in run_with_diagnostics\n    main()\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/main.py\", line 8270, in main\n    verification = fact_check_plan(plan, research_data)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/main.py\", line 2091, in fact_check_plan\n    _fail_fact_check(\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/main.py\", line 1835, in _fail_fact_check\n    raise RuntimeError(message)\nRuntimeError: Fact check could not support 1 claim(s) after 2 repair attempt(s), so the script is not safe to narrate: Scientists estimate that between forty and seventy‑five percent of all terrestrial species call rainforests home, many still undiscovered.. Set ALLOW_UNSUPPORTED_CLAIMS=1 only to keep such wording with an explicit flag in fact_check.json.\n",
-  "finished_at_epoch": 1795881534.1944954,
+  "error_message": "Visual verification cannot continue after automatic provider failover. All visual verification routes failed for this candidate. Groq visual verification HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 6741, Requested 3042. Please try again in 23.854285714s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}  | Visual failover recovery wait budget exhausted; next provider reset is in 259.2s.",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/main.py\", line 6487, in fetch_footage\n    ) = verify_footage_visually(\n        ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/main.py\", line 5825, in verify_footage_visually\n    raise VisionVerificationError(\nVisionVerificationError: All visual verification routes failed for this candidate. Groq visual verification HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 6741, Requested 3042. Please try again in 23.854285714s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}  | Visual failover recovery wait budget exhausted; next provider reset is in 259.2s.\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/main.py\", line 8429, in run_with_diagnostics\n    main()\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/main.py\", line 8382, in main\n    fetch_footage(plan)\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/main.py\", line 6629, in fetch_footage\n    raise RuntimeError(\nRuntimeError: Visual verification cannot continue after automatic provider failover. All visual verification routes failed for this candidate. Groq visual verification HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 6741, Requested 3042. Please try again in 23.854285714s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}  | Visual failover recovery wait budget exhausted; next provider reset is in 259.2s.\n",
+  "finished_at_epoch": 1795883000.195346,
   "configuration": {
     "project_release": "MM6",
     "visual_verification_required": true,
@@ -26,7 +26,15 @@
       "Pexels",
       "Pixabay"
     ],
-    "footage_source_requests": {},
+    "footage_source_requests": {
+      "Coverr": 1,
+      "Internet Archive": 14,
+      "Wikimedia Commons": 18,
+      "NASA": 10,
+      "Web Search": 8,
+      "Google Search": 6,
+      "Pixabay": 10
+    },
     "footage_source_cooldowns_seconds": {}
   }
 }
