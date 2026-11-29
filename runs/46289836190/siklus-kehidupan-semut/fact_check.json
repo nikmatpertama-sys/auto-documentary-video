@@ -1,0 +1,169 @@
+{
+  "claims": [
+    {
+      "claim": "Ants are eusocial insects that belong to the family Formicidae.",
+      "kind": "",
+      "verdict": "supported",
+      "evidence": "The source directly states ants are eusocial insects of the family Formicidae.",
+      "quote": "Ants are eusocial insects of the family Formicidae",
+      "source": {
+        "id": "S3",
+        "title": "Ant",
+        "url": "https://en.wikipedia.org/wiki/Ant"
+      },
+      "evidence_type": "source_quote"
+    },
+    {
+      "claim": "Their colonies function as superorganisms, with sterile female workers, soldiers, and specialized castes cooperating under one or more fertile queens and males.",
+      "kind": "",
+      "verdict": "supported",
+      "evidence": "The source describes sterile female castes including workers and soldiers, fertile males and queens, and colonies as superorganisms.",
+      "quote": "Typical colonies consist of various castes of sterile, wingless females, most of which are workers (ergates), as well as soldiers (dinergates) and other specialised groups. Nearly all ant colonies also have some fertile males called \"drones\" and one or more fertile females called \"queens\" (gynes). The colonies are described as superorganisms because the ants appear to operate as a unified entity, ",
+      "source": {
+        "id": "S3",
+        "title": "Ant",
+        "url": "https://en.wikipedia.org/wiki/Ant"
+      },
+      "evidence_type": "source_quote"
+    },
+    {
+      "claim": "Ants are easily identified by their geniculate antennae and the distinctive node-like structure that forms their slender waists.",
+      "kind": "",
+      "verdict": "supported",
+      "evidence": "The source gives this exact identification feature.",
+      "quote": "They are easily identified by their geniculate (elbowed) antennae and the distinctive node-like structure that forms their slender waists.",
+      "source": {
+        "id": "S3",
+        "title": "Ant",
+        "url": "https://en.wikipedia.org/wiki/Ant"
+      },
+      "evidence_type": "source_quote"
+    },
+    {
+      "claim": "More than 13,800 of an estimated total of 22,000 species have been described.",
+      "kind": "",
+      "verdict": "supported",
+      "evidence": "The source states this exact species count.",
+      "quote": "More than 13,800 of an estimated total of 22,000 species have been described.",
+      "source": {
+        "id": "S3",
+        "title": "Ant",
+        "url": "https://en.wikipedia.org/wiki/Ant"
+      },
+      "evidence_type": "source_quote"
+    },
+    {
+      "claim": "The name army ant is applied to over 200 species in different lineages.",
+      "kind": "",
+      "verdict": "supported",
+      "evidence": "The source states the name applies to over 200 ant species in different lineages.",
+      "quote": "The name army ant (or legionary ant or marabunta) is applied to over 200 ant species in different lineages.",
+      "source": {
+        "id": "S4",
+        "title": "Army ant",
+        "url": "https://en.wikipedia.org/wiki/Army_ant"
+      },
+      "evidence_type": "source_quote"
+    },
+    {
+      "claim": "These predatory foragers conduct coordinated raids, do not construct permanent nests, and move almost incessantly; some species have polymorphic workers, and soldiers are larger with larger jaws and help carry heavy prey.",
+      "kind": "",
+      "verdict": "supported",
+      "evidence": "S4 supports raids, no permanent nests, and incessant movement; S2 supports worker polymorphism and larger soldiers with larger jaws that help carry heavy prey.",
+      "quote": "Because of their aggressive predatory foraging groups, known as \"raids\", a huge number of ants forage simultaneously over a limited area. Another shared feature is that, unlike most ant species, army ants do not construct permanent nests; an army ant colony moves almost incessantly over the time it exists.",
+      "source": {
+        "id": "S4",
+        "title": "Army ant",
+        "url": "https://en.wikipedia.org/wiki/Army_ant"
+      },
+      "evidence_type": "source_quote"
+    },
+    {
+      "claim": "Ants have colonized almost every landmass on Earth, absent only from Antarctica and a few remote islands.",
+      "kind": "",
+      "verdict": "supported",
+      "evidence": "The source states ants colonised almost every landmass and are absent from Antarctica and a few remote or inhospitable islands.",
+      "quote": "Ants have colonised almost every landmass on Earth. The only places lacking indigenous ants are Antarctica and a few remote or inhospitable islands.",
+      "source": {
+        "id": "S3",
+        "title": "Ant",
+        "url": "https://en.wikipedia.org/wiki/Ant"
+      },
+      "evidence_type": "source_quote"
+    },
+    {
+      "claim": "They thrive in moist tropical ecosystems and may exceed the combined biomass of wild birds and mammals.",
+      "kind": "",
+      "verdict": "supported",
+      "evidence": "The source states this exact biomass comparison.",
+      "quote": "Ants thrive in moist tropical ecosystems and may exceed the combined biomass of wild birds and mammals.",
+      "source": {
+        "id": "S3",
+        "title": "Ant",
+        "url": "https://en.wikipedia.org/wiki/Ant"
+      },
+      "evidence_type": "source_quote"
+    }
+  ],
+  "checked": 8,
+  "supported": 8,
+  "unsupported": 0,
+  "contradicted": 0,
+  "sourced_supports": 8,
+  "general_knowledge_supports": 0,
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Semut",
+      "url": "https://id.wikipedia.org/wiki/Semut"
+    },
+    {
+      "id": "S2",
+      "title": "Semut tentara",
+      "url": "https://id.wikipedia.org/wiki/Semut_tentara"
+    },
+    {
+      "id": "S3",
+      "title": "Ant",
+      "url": "https://en.wikipedia.org/wiki/Ant"
+    },
+    {
+      "id": "S4",
+      "title": "Army ant",
+      "url": "https://en.wikipedia.org/wiki/Army_ant"
+    }
+  ],
+  "overall": "pass",
+  "checked_at": "2026-11-29T18:12:38+00:00",
+  "provider": "OpenRouter key 1",
+  "research_articles": [
+    {
+      "title": "Semut",
+      "url": "https://id.wikipedia.org/wiki/Semut"
+    },
+    {
+      "title": "Semut tentara",
+      "url": "https://id.wikipedia.org/wiki/Semut_tentara"
+    },
+    {
+      "title": "Ant",
+      "url": "https://en.wikipedia.org/wiki/Ant"
+    },
+    {
+      "title": "Army ant",
+      "url": "https://en.wikipedia.org/wiki/Army_ant"
+    }
+  ],
+  "claim_source": "semantic:OpenRouter key 1",
+  "coverage": {
+    "script_sentences": 9,
+    "claimed_sentences": 8,
+    "non_factual_sentences": 1,
+    "uncovered_sentences": [],
+    "coverage": 1.0
+  },
+  "skipped_sentences": [],
+  "repair_provider": "OpenRouter key 1",
+  "repair_attempt": 1,
+  "status": "checked"
+}

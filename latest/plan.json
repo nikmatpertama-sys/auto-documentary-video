@@ -1,239 +1,1088 @@
 {
-  "title": "The Hidden Life Cycle of Ants",
-  "hook": "Discover how tiny ant colonies build vast hidden empires.",
+  "title": "The Hidden Cycle of Ant Life",
+  "hook": "Ants: Superorganism Colonies",
+  "script": "Ants are eusocial insects that belong to the family Formicidae. Their colonies function as superorganisms, with sterile female workers, soldiers, and specialized castes cooperating under one or more fertile queens and males. Ants are easily identified by their geniculate antennae and the distinctive node-like structure that forms their slender waists. More than 13,800 of an estimated total of 22,000 species have been described. The name army ant is applied to over 200 species in different lineages. These predatory foragers conduct coordinated raids, do not construct permanent nests, and move almost incessantly; some species have polymorphic workers, and soldiers are larger with larger jaws and help carry heavy prey. Ants have colonized almost every landmass on Earth, absent only from Antarctica and a few remote islands. They thrive in moist tropical ecosystems and may exceed the combined biomass of wild birds and mammals. If you enjoyed learning about the fascinating world of ants, follow us for the next documentary and share your thoughts in the comments.",
   "scenes": [
     {
-      "narration": "Inside every thriving colony, a specialized queen ant begins her complex reproductive journey by laying tiny oval eggs.",
-      "visual_focus": "queen ant laying eggs",
-      "visual_query": "queen ant laying eggs",
+      "narration": "Ants are eusocial insects that belong to the family Formicidae. Their colonies function as superorganisms, with sterile female workers, soldiers, and specialized castes cooperating under one or more fertile queens and males.",
+      "visual_query": "leafcutter ants carrying leaves macro",
       "visual_queries": [
-        "macro shot queen ant",
-        "queen ant surrounded workers"
+        "leafcutter ants carrying leaves macro",
+        "anthill mound in grassy field"
       ],
-      "visual_mode": "footage",
-      "reference_required": false,
-      "reference_query": "queen ant laying eggs",
+      "source_label": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Ant",
+      "visual_type": "unavailable",
+      "sentence_start": 0,
+      "sentence_end": 1,
+      "visual_research": {
+        "scene": null,
+        "subject": "ant colony aerial view",
+        "entities": [
+          {
+            "name": "ant",
+            "canonical": "ant",
+            "type": "organism",
+            "matched": "ants",
+            "position": 30,
+            "aliases": [
+              "ant",
+              "ant",
+              "ants"
+            ],
+            "historic_names": [],
+            "scientific_names": [
+              "Formicidae",
+              "Camponotus",
+              "Formica"
+            ],
+            "modern_terms": [],
+            "local_names": {
+              "id": "semut"
+            },
+            "disambiguation": [
+              "eusocial insect"
+            ],
+            "archive_terms": [
+              "ant colony macro"
+            ]
+          },
+          {
+            "name": "Antarctica",
+            "canonical": "antarctica",
+            "type": "place",
+            "matched": "antarctica",
+            "position": 825,
+            "aliases": [
+              "antarctica",
+              "Antarctica",
+              "Antarctic"
+            ],
+            "historic_names": [
+              "Antarctic expedition 1910s"
+            ],
+            "scientific_names": [],
+            "modern_terms": [
+              "Antarctic ice sheet"
+            ],
+            "local_names": {
+              "id": "Antartika"
+            },
+            "disambiguation": [
+              "southern polar continent"
+            ],
+            "archive_terms": [
+              "Antarctica historical expedition film"
+            ]
+          }
+        ],
+        "action": "build discover hunt",
+        "environment": "",
+        "period": "",
+        "period_terms": [],
+        "shot_types": [
+          "close_up",
+          "aerial"
+        ],
+        "needs": [
+          {
+            "id": "organism:ant",
+            "label": "Close view of ant",
+            "relation": "the organism itself",
+            "queries": [
+              "ant close up",
+              "ant colony macro",
+              "Formicidae footage",
+              "Camponotus footage",
+              "ant in natural habitat"
+            ]
+          },
+          {
+            "id": "habitat:ant",
+            "label": "Habitat around ant",
+            "relation": "the environment the organism lives in",
+            "queries": [
+              "ant habitat wide shot",
+              "ant colony in nature"
+            ]
+          },
+          {
+            "id": "place:antarctica",
+            "label": "Location: Antarctica",
+            "relation": "the place the narration names",
+            "queries": [
+              "Antarctic expedition 1910s",
+              "Antarctica aerial view",
+              "Antarctic ice sheet",
+              "Antarctica landscape"
+            ]
+          },
+          {
+            "id": "action:build",
+            "label": "Visible action: build",
+            "relation": "what is happening in the scene, shown as an action",
+            "queries": [
+              "construction site workers",
+              "machine assembly line close up",
+              "ant colony aerial view build"
+            ]
+          }
+        ],
+        "keywords": [
+          "ant",
+          "Antarctica",
+          "colony",
+          "aerial",
+          "view"
+        ],
+        "disambiguation": [
+          "eusocial insect",
+          "southern polar continent"
+        ],
+        "negative_terms": [
+          "cartoon",
+          "animation",
+          "cgi",
+          "illustration",
+          "slideshow",
+          "logo",
+          "meme",
+          "video game",
+          "green screen",
+          "template",
+          "map",
+          "cartoon map",
+          "zoo enclosure",
+          "toy"
+        ],
+        "alternatives": [
+          "ant colony aerial view",
+          "close-up ant trail"
+        ],
+        "source_preference": [
+          "Wikimedia Commons",
+          "Internet Archive",
+          "Openverse",
+          "Library of Congress"
+        ],
+        "language": "en"
+      },
+      "visual_query_rescue": [
+        "leafcutter ants carrying leaves macro",
+        "anthill mound in grassy field",
+        "macro ants working together on log"
+      ],
+      "visual_status": "unavailable",
+      "visual_failure_reason": "None of the 21 candidates checked from 20 metadata-ranked candidates passed visual verification or downloaded successfully."
+    },
+    {
+      "narration": "Ants are easily identified by their geniculate antennae and the distinctive node-like structure that forms their slender waists.",
+      "visual_query": "ant close-up",
+      "visual_queries": [
+        "ant close-up",
+        "ant antennae"
+      ],
       "source_label": "Wikipedia",
       "source_url": "https://en.wikipedia.org/wiki/Ant",
       "visual_type": "footage",
-      "sentence_start": 0,
-      "sentence_end": 0
-    },
-    {
-      "narration": "After hatching from the protective shells, vulnerable larvae emerge and immediately depend completely on adult workers for nourishment.",
-      "visual_focus": "ant larvae being fed",
-      "visual_query": "ant larvae being fed",
-      "visual_queries": [
-        "worker ants feeding larvae",
-        "macro view ant larvae"
-      ],
-      "visual_mode": "footage",
-      "reference_required": false,
-      "reference_query": "ant larvae being fed",
-      "source_label": "Wikipedia",
-      "source_url": "https://en.wikipedia.org/wiki/Ant_colony",
-      "visual_type": "footage",
-      "sentence_start": 1,
-      "sentence_end": 1
-    },
-    {
-      "narration": "Worker ants carefully tend to the developing brood, providing essential food resources and maintaining optimal nest humidity levels.",
-      "visual_focus": "worker ants tending brood",
-      "visual_query": "worker ants tending brood",
-      "visual_queries": [
-        "ants moving white pupae",
-        "workers tending ant eggs"
-      ],
-      "visual_mode": "footage",
-      "reference_required": false,
-      "reference_query": "worker ants tending brood",
-      "source_label": "PubMed Central",
-      "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7762752",
-      "visual_type": "footage",
       "sentence_start": 2,
-      "sentence_end": 2
+      "sentence_end": 2,
+      "visual_research": {
+        "scene": null,
+        "subject": "ant close-up",
+        "entities": [
+          {
+            "name": "ant",
+            "canonical": "ant",
+            "type": "organism",
+            "matched": "ants",
+            "position": 30,
+            "aliases": [
+              "ant",
+              "ant",
+              "ants"
+            ],
+            "historic_names": [],
+            "scientific_names": [
+              "Formicidae",
+              "Camponotus",
+              "Formica"
+            ],
+            "modern_terms": [],
+            "local_names": {
+              "id": "semut"
+            },
+            "disambiguation": [
+              "eusocial insect"
+            ],
+            "archive_terms": [
+              "ant colony macro"
+            ]
+          },
+          {
+            "name": "Antarctica",
+            "canonical": "antarctica",
+            "type": "place",
+            "matched": "antarctica",
+            "position": 825,
+            "aliases": [
+              "antarctica",
+              "Antarctica",
+              "Antarctic"
+            ],
+            "historic_names": [
+              "Antarctic expedition 1910s"
+            ],
+            "scientific_names": [],
+            "modern_terms": [
+              "Antarctic ice sheet"
+            ],
+            "local_names": {
+              "id": "Antartika"
+            },
+            "disambiguation": [
+              "southern polar continent"
+            ],
+            "archive_terms": [
+              "Antarctica historical expedition film"
+            ]
+          }
+        ],
+        "action": "build discover hunt",
+        "environment": "",
+        "period": "",
+        "period_terms": [],
+        "shot_types": [
+          "close_up"
+        ],
+        "needs": [
+          {
+            "id": "organism:ant",
+            "label": "Close view of ant",
+            "relation": "the organism itself",
+            "queries": [
+              "ant close up",
+              "ant colony macro",
+              "Formicidae footage",
+              "Camponotus footage",
+              "ant in natural habitat"
+            ]
+          },
+          {
+            "id": "habitat:ant",
+            "label": "Habitat around ant",
+            "relation": "the environment the organism lives in",
+            "queries": [
+              "ant habitat wide shot",
+              "ant colony in nature"
+            ]
+          },
+          {
+            "id": "place:antarctica",
+            "label": "Location: Antarctica",
+            "relation": "the place the narration names",
+            "queries": [
+              "Antarctic expedition 1910s",
+              "Antarctica aerial view",
+              "Antarctic ice sheet",
+              "Antarctica landscape"
+            ]
+          },
+          {
+            "id": "action:build",
+            "label": "Visible action: build",
+            "relation": "what is happening in the scene, shown as an action",
+            "queries": [
+              "construction site workers",
+              "machine assembly line close up",
+              "ant close-up build"
+            ]
+          }
+        ],
+        "keywords": [
+          "ant",
+          "Antarctica",
+          "close"
+        ],
+        "disambiguation": [
+          "eusocial insect",
+          "southern polar continent"
+        ],
+        "negative_terms": [
+          "cartoon",
+          "animation",
+          "cgi",
+          "illustration",
+          "slideshow",
+          "logo",
+          "meme",
+          "video game",
+          "green screen",
+          "template",
+          "map",
+          "cartoon map",
+          "zoo enclosure",
+          "toy"
+        ],
+        "alternatives": [
+          "ant close-up",
+          "ant antennae"
+        ],
+        "source_preference": [
+          "Wikimedia Commons",
+          "Internet Archive",
+          "Openverse",
+          "Library of Congress"
+        ],
+        "language": "en"
+      },
+      "media_file": "output/footage/scene_02.mp4",
+      "selected_footage_source": "Internet Archive",
+      "selected_footage_tags": "🐜 ant ants formicidae hymenopterans living feeding",
+      "selected_footage_url": "https://archive.org/details/ants-feeding",
+      "source": "Internet Archive",
+      "creator": "Unknown",
+      "page_url": "https://archive.org/details/ants-feeding",
+      "license": "CC0",
+      "license_info": {
+        "status": "confirmed",
+        "name": "CC0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source_url": "https://archive.org/details/ants-feeding",
+        "provider": "Internet Archive",
+        "provider_host": "archive.org",
+        "evidence": "CC0",
+        "attribution_required": false,
+        "attribution_text": "🐜, Unknown, Internet Archive, CC0",
+        "reuse_allowed": true,
+        "commercial_use": true,
+        "modifications_allowed": true,
+        "family": "public_domain",
+        "verification_status": "license_verified",
+        "credit": {
+          "source": "Internet Archive",
+          "creator": "Unknown",
+          "title": "🐜",
+          "page_url": "https://archive.org/details/ants-feeding",
+          "direct_url": "https://archive.org/download/ants-feeding/spider%20and%20ants.ia.mp4",
+          "license_name": "CC0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "attribution": "🐜, Unknown, Internet Archive, CC0",
+          "requires_attribution": false,
+          "verification_status": "license_verified",
+          "commercial_use": true,
+          "modifications_allowed": true
+        },
+        "checked": true,
+        "notes": "Explicit reusable licence named by the source."
+      },
+      "license_reuse_confirmed": true,
+      "coverr_attribution": false,
+      "source_video_dimensions": {
+        "width": 1920,
+        "height": 1080,
+        "sample_aspect_ratio": "1:1",
+        "aspect_ratio": 1.777778,
+        "rotation_degrees": 0.0
+      },
+      "output_aspect_ratio": "9:16",
+      "visual_status": "visual_verified",
+      "crop_status": "reframe_ready",
+      "asset_status": "asset_approved",
+      "crop_failure": {
+        "status": "crop_failed_api",
+        "detail": "No vision provider produced a safe dynamic crop plan. Groq visual verification HTTP 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1200. The request's expected output tokens exceed the enforced limit; reduce max_tokens (or the request's expec",
+        "fallback": "whole_frame_fit_9x16"
+      },
+      "smart_vertical_reframe": {
+        "mode": "whole_frame_fit_9x16",
+        "target_aspect": "9:16",
+        "subject_kind": "whole_frame",
+        "source_width": 1920,
+        "source_height": 1080,
+        "source_aspect_ratio": 1.777778,
+        "subject": "ant close-up",
+        "reason": "Framing failed (crop_failed_api): No vision provider produced a safe dynamic crop plan. Groq visual verification HTTP 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4cy. The complete frame is shown, so the verified content stays visib",
+        "layout": "The complete source frame is shown: scaled to the 1080px portrait width and centred over a blurred copy of itself. No content is cropped away, so no scene-critical subject is cut off.",
+        "points": [],
+        "framing_fallback_from": "crop_failed_api"
+      },
+      "footage_search_retry_count": 0,
+      "footage_search_retry_queries": [],
+      "footage_visual_rejection_count": 1,
+      "vision_rejections": [],
+      "license_rejections": [],
+      "visual_verification": {
+        "status": "approved",
+        "visual_status": "visual_verified",
+        "crop_status": "reframe_ready",
+        "asset_status": "asset_approved",
+        "crop_failure": {
+          "status": "crop_failed_api",
+          "detail": "No vision provider produced a safe dynamic crop plan. Groq visual verification HTTP 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1200. The request's expected output tokens exceed the enforced limit; reduce max_tokens (or the request's expec",
+          "fallback": "whole_frame_fit_9x16"
+        },
+        "method": "Groq key 1 (qwen/qwen3.8-27b) + crop tracker  Vision",
+        "provider": "Groq key 1 (qwen/qwen3.8-27b) + crop tracker ",
+        "confidence": 0.95,
+        "reason": "The frames clearly show a macro close-up of ants (Formicidae) feeding on a liquid source, with visible body segments and legs. This matches the primary visual query for an ant close-up and is supported by the source metadata tags for 'ant' and 'formicidae'. | Whole-frame 9:16 fit (nothing cropped) verified via whole-frame fit (no crop) (0.95): The complete frame is rendered, so no verified content is cut away.",
+        "query": "formicidae close",
+        "frames": [
+          "output/vision/scene_02/frame_01_115.58s.jpg",
+          "output/vision/scene_02/frame_02_288.94s.jpg",
+          "output/vision/scene_02/frame_03_462.30s.jpg"
+        ],
+        "frame_count": 3,
+        "rejected_candidates": 0
+      }
     },
     {
-      "narration": "During the subsequent pupal stage, the motionless insect undergoes remarkable internal transformation inside a delicate silken cocoon.",
-      "visual_focus": "ant pupae in cocoon",
-      "visual_query": "ant pupae in cocoon",
+      "narration": "More than 13,800 of an estimated total of 22,000 species have been described.",
+      "visual_query": "ant species diversity",
       "visual_queries": [
-        "close up ant pupa",
-        "worker carrying ant cocoon"
+        "ant species diversity",
+        "ant classification chart"
       ],
-      "visual_mode": "footage",
-      "reference_required": false,
-      "reference_query": "ant pupae in cocoon",
-      "source_label": "PubMed",
-      "source_url": "https://pubmed.ncbi.nlm.nih.gov/33390754",
+      "source_label": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Ant",
       "visual_type": "footage",
       "sentence_start": 3,
-      "sentence_end": 3
+      "sentence_end": 3,
+      "visual_research": {
+        "scene": null,
+        "subject": "ant species diversity",
+        "entities": [
+          {
+            "name": "ant",
+            "canonical": "ant",
+            "type": "organism",
+            "matched": "ants",
+            "position": 30,
+            "aliases": [
+              "ant",
+              "ant",
+              "ants"
+            ],
+            "historic_names": [],
+            "scientific_names": [
+              "Formicidae",
+              "Camponotus",
+              "Formica"
+            ],
+            "modern_terms": [],
+            "local_names": {
+              "id": "semut"
+            },
+            "disambiguation": [
+              "eusocial insect"
+            ],
+            "archive_terms": [
+              "ant colony macro"
+            ]
+          },
+          {
+            "name": "Antarctica",
+            "canonical": "antarctica",
+            "type": "place",
+            "matched": "antarctica",
+            "position": 825,
+            "aliases": [
+              "antarctica",
+              "Antarctica",
+              "Antarctic"
+            ],
+            "historic_names": [
+              "Antarctic expedition 1910s"
+            ],
+            "scientific_names": [],
+            "modern_terms": [
+              "Antarctic ice sheet"
+            ],
+            "local_names": {
+              "id": "Antartika"
+            },
+            "disambiguation": [
+              "southern polar continent"
+            ],
+            "archive_terms": [
+              "Antarctica historical expedition film"
+            ]
+          }
+        ],
+        "action": "build discover hunt",
+        "environment": "",
+        "period": "",
+        "period_terms": [],
+        "shot_types": [
+          "wide"
+        ],
+        "needs": [
+          {
+            "id": "organism:ant",
+            "label": "Close view of ant",
+            "relation": "the organism itself",
+            "queries": [
+              "ant close up",
+              "ant colony macro",
+              "Formicidae footage",
+              "Camponotus footage",
+              "ant in natural habitat"
+            ]
+          },
+          {
+            "id": "habitat:ant",
+            "label": "Habitat around ant",
+            "relation": "the environment the organism lives in",
+            "queries": [
+              "ant habitat wide shot",
+              "ant colony in nature"
+            ]
+          },
+          {
+            "id": "place:antarctica",
+            "label": "Location: Antarctica",
+            "relation": "the place the narration names",
+            "queries": [
+              "Antarctic expedition 1910s",
+              "Antarctica aerial view",
+              "Antarctic ice sheet",
+              "Antarctica landscape"
+            ]
+          },
+          {
+            "id": "action:build",
+            "label": "Visible action: build",
+            "relation": "what is happening in the scene, shown as an action",
+            "queries": [
+              "construction site workers",
+              "machine assembly line close up",
+              "ant species diversity build"
+            ]
+          }
+        ],
+        "keywords": [
+          "ant",
+          "Antarctica",
+          "species",
+          "diversity"
+        ],
+        "disambiguation": [
+          "eusocial insect",
+          "southern polar continent"
+        ],
+        "negative_terms": [
+          "cartoon",
+          "animation",
+          "cgi",
+          "illustration",
+          "slideshow",
+          "logo",
+          "meme",
+          "video game",
+          "green screen",
+          "template",
+          "map",
+          "cartoon map",
+          "zoo enclosure",
+          "toy"
+        ],
+        "alternatives": [
+          "ant species diversity",
+          "ant classification chart"
+        ],
+        "source_preference": [
+          "Wikimedia Commons",
+          "Internet Archive",
+          "Openverse",
+          "Library of Congress"
+        ],
+        "language": "en"
+      },
+      "media_file": "output/footage/scene_03.mp4",
+      "selected_footage_source": "Pixabay",
+      "selected_footage_tags": "ant, insects, queen ant, macro, species, habitat, garden, animals, wildlife",
+      "selected_footage_url": "https://pixabay.com/videos/id-100569/",
+      "source": "Pixabay",
+      "creator": "SlimeyFox",
+      "page_url": "https://pixabay.com/videos/id-100569/",
+      "license": "Pixabay Content License",
+      "license_info": {
+        "status": "confirmed",
+        "name": "Pixabay Content License",
+        "url": "https://pixabay.com/service/license-summary/",
+        "source_url": "https://pixabay.com/videos/id-100569/",
+        "provider": "Pixabay",
+        "provider_host": "pixabay.com",
+        "evidence": "Pixabay Content License",
+        "attribution_required": false,
+        "attribution_text": "SlimeyFox, Pixabay, Pixabay Content License",
+        "reuse_allowed": true,
+        "commercial_use": true,
+        "modifications_allowed": true,
+        "family": "stock_license",
+        "verification_status": "license_verified",
+        "credit": {
+          "source": "Pixabay",
+          "creator": "SlimeyFox",
+          "title": "",
+          "page_url": "https://pixabay.com/videos/id-100569/",
+          "direct_url": "https://cdn.pixabay.com/video/2021/12/14/100569-657153151_large.mp4",
+          "license_name": "Pixabay Content License",
+          "license_url": "https://pixabay.com/service/license-summary/",
+          "attribution": "SlimeyFox, Pixabay, Pixabay Content License",
+          "requires_attribution": false,
+          "verification_status": "license_verified",
+          "commercial_use": true,
+          "modifications_allowed": true
+        },
+        "checked": true,
+        "notes": "Explicit reusable licence named by the source."
+      },
+      "license_reuse_confirmed": true,
+      "coverr_attribution": false,
+      "source_video_dimensions": {
+        "width": 1920,
+        "height": 1080,
+        "sample_aspect_ratio": "1:1",
+        "aspect_ratio": 1.777778,
+        "rotation_degrees": 0.0
+      },
+      "output_aspect_ratio": "9:16",
+      "visual_status": "visual_verified",
+      "crop_status": "reframe_ready",
+      "asset_status": "asset_approved",
+      "crop_failure": {
+        "status": "crop_failed_api",
+        "detail": "No vision provider produced a safe dynamic crop plan. Groq visual verification HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 6856, Requested 6930. Please try again in 58.165714285s. Need more tokens? Upgrade to Dev Tier today at https://cons",
+        "fallback": "whole_frame_fit_9x16"
+      },
+      "smart_vertical_reframe": {
+        "mode": "whole_frame_fit_9x16",
+        "target_aspect": "9:16",
+        "subject_kind": "whole_frame",
+        "source_width": 1920,
+        "source_height": 1080,
+        "source_aspect_ratio": 1.777778,
+        "subject": "ant species diversity",
+        "reason": "Framing failed (crop_failed_api): No vision provider produced a safe dynamic crop plan. Groq visual verification HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4c. The complete frame is shown, so the verified content stays visib",
+        "layout": "The complete source frame is shown: scaled to the 1080px portrait width and centred over a blurred copy of itself. No content is cropped away, so no scene-critical subject is cut off.",
+        "points": [],
+        "framing_fallback_from": "crop_failed_api"
+      },
+      "footage_search_retry_count": 0,
+      "footage_search_retry_queries": [],
+      "footage_visual_rejection_count": 1,
+      "vision_rejections": [
+        {
+          "source": "Wikimedia Commons",
+          "id": "73108379",
+          "title": "File:Ant in Slow Motion.webm",
+          "query": "ant",
+          "status": "rejected",
+          "provider": "Groq key 1 (qwen/qwen3.8-27b)",
+          "confidence": 0.0,
+          "reason": "The frames show a close-up of a textured gray surface (likely asphalt or concrete) and do not contain any visible ants or biological subjects, failing to match the primary visual query for ant species diversity."
+        }
+      ],
+      "license_rejections": [],
+      "visual_verification": {
+        "status": "approved",
+        "visual_status": "visual_verified",
+        "crop_status": "reframe_ready",
+        "asset_status": "asset_approved",
+        "crop_failure": {
+          "status": "crop_failed_api",
+          "detail": "No vision provider produced a safe dynamic crop plan. Groq visual verification HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 6856, Requested 6930. Please try again in 58.165714285s. Need more tokens? Upgrade to Dev Tier today at https://cons",
+          "fallback": "whole_frame_fit_9x16"
+        },
+        "method": "Groq key 1 (qwen/qwen3.8-27b) + crop tracker  Vision",
+        "provider": "Groq key 1 (qwen/qwen3.8-27b) + crop tracker ",
+        "confidence": 0.9,
+        "reason": "The frames show a clear macro shot of a group of ants on a wooden surface, which directly matches the primary visual query for 'ant species diversity' and the narration regarding ant species. The source metadata explicitly tags the footage with 'ant', 'species', and 'macro', providing strong provenance support for the visual content. | Whole-frame 9:16 fit (nothing cropped) verified via whole-frame fit (no crop) (0.90): The complete frame is rendered, so no verified content is cut away.",
+        "query": "ant species",
+        "frames": [
+          "output/vision/scene_03/frame_01_7.32s.jpg",
+          "output/vision/scene_03/frame_02_18.30s.jpg",
+          "output/vision/scene_03/frame_03_29.29s.jpg"
+        ],
+        "frame_count": 3,
+        "rejected_candidates": 1
+      }
     },
     {
-      "narration": "When maturity is finally reached, newly emerged adult workers break free and immediately begin performing essential colony tasks.",
-      "visual_focus": "new adult worker ant",
-      "visual_query": "new adult worker ant",
+      "narration": "The name army ant is applied to over 200 species in different lineages. These predatory foragers conduct coordinated raids, do not construct permanent nests, and move almost incessantly; some species have polymorphic workers, and soldiers are larger with larger jaws and help carry heavy prey.",
+      "visual_query": "ants marching in line",
       "visual_queries": [
-        "young ant emerging",
-        "worker ant walking"
+        "ants marching in line",
+        "insect swarm on forest floor"
       ],
-      "visual_mode": "footage",
-      "reference_required": false,
-      "reference_query": "new adult worker ant",
-      "source_label": "PubMed",
-      "source_url": "https://pubmed.ncbi.nlm.nih.gov/24094856",
-      "visual_type": "footage",
+      "source_label": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Army_ant",
+      "visual_type": "unavailable",
       "sentence_start": 4,
-      "sentence_end": 4
+      "sentence_end": 5,
+      "visual_research": {
+        "scene": null,
+        "subject": "army ant raid",
+        "entities": [
+          {
+            "name": "ant",
+            "canonical": "ant",
+            "type": "organism",
+            "matched": "ants",
+            "position": 30,
+            "aliases": [
+              "ant",
+              "ant",
+              "ants"
+            ],
+            "historic_names": [],
+            "scientific_names": [
+              "Formicidae",
+              "Camponotus",
+              "Formica"
+            ],
+            "modern_terms": [],
+            "local_names": {
+              "id": "semut"
+            },
+            "disambiguation": [
+              "eusocial insect"
+            ],
+            "archive_terms": [
+              "ant colony macro"
+            ]
+          },
+          {
+            "name": "Antarctica",
+            "canonical": "antarctica",
+            "type": "place",
+            "matched": "antarctica",
+            "position": 825,
+            "aliases": [
+              "antarctica",
+              "Antarctica",
+              "Antarctic"
+            ],
+            "historic_names": [
+              "Antarctic expedition 1910s"
+            ],
+            "scientific_names": [],
+            "modern_terms": [
+              "Antarctic ice sheet"
+            ],
+            "local_names": {
+              "id": "Antartika"
+            },
+            "disambiguation": [
+              "southern polar continent"
+            ],
+            "archive_terms": [
+              "Antarctica historical expedition film"
+            ]
+          }
+        ],
+        "action": "build discover hunt",
+        "environment": "",
+        "period": "",
+        "period_terms": [],
+        "shot_types": [
+          "wide"
+        ],
+        "needs": [
+          {
+            "id": "organism:ant",
+            "label": "Close view of ant",
+            "relation": "the organism itself",
+            "queries": [
+              "ant close up",
+              "ant colony macro",
+              "Formicidae footage",
+              "Camponotus footage",
+              "ant in natural habitat"
+            ]
+          },
+          {
+            "id": "habitat:ant",
+            "label": "Habitat around ant",
+            "relation": "the environment the organism lives in",
+            "queries": [
+              "ant habitat wide shot",
+              "ant colony in nature"
+            ]
+          },
+          {
+            "id": "place:antarctica",
+            "label": "Location: Antarctica",
+            "relation": "the place the narration names",
+            "queries": [
+              "Antarctic expedition 1910s",
+              "Antarctica aerial view",
+              "Antarctic ice sheet",
+              "Antarctica landscape"
+            ]
+          },
+          {
+            "id": "action:build",
+            "label": "Visible action: build",
+            "relation": "what is happening in the scene, shown as an action",
+            "queries": [
+              "construction site workers",
+              "machine assembly line close up",
+              "army ant raid build"
+            ]
+          }
+        ],
+        "keywords": [
+          "ant",
+          "Antarctica",
+          "army",
+          "raid"
+        ],
+        "disambiguation": [
+          "eusocial insect",
+          "southern polar continent"
+        ],
+        "negative_terms": [
+          "cartoon",
+          "animation",
+          "cgi",
+          "illustration",
+          "slideshow",
+          "logo",
+          "meme",
+          "video game",
+          "green screen",
+          "template",
+          "map",
+          "cartoon map",
+          "zoo enclosure",
+          "toy"
+        ],
+        "alternatives": [
+          "army ant raid",
+          "ant foraging behavior"
+        ],
+        "source_preference": [
+          "Wikimedia Commons",
+          "Internet Archive",
+          "Openverse",
+          "Library of Congress"
+        ],
+        "language": "en"
+      },
+      "visual_query_rescue": [
+        "ants marching in line",
+        "insect swarm on forest floor",
+        "foraging ants on tree trunk"
+      ],
+      "visual_verification_outage": {
+        "policy": "isolate_scene",
+        "detail": "All visual verification routes failed for this candidate. Groq visual verification HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 4437, Requested 2929. Please try again in 3.137142857s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}  | Visual failover recovery wait budget exhausted; next provider reset is in 259.2s.",
+        "candidate": "Wikimedia Commons:89549119"
+      },
+      "visual_status": "unavailable",
+      "visual_failure_reason": "Visual verification was unavailable for this scene: All visual verification routes failed for this candidate. Groq visual verification HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 4437, Requested 2929. Please try again in 3.137142857s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}  | Visual failover ",
+      "verification_unavailable": true
     },
     {
-      "narration": "Younger adult workers typically remain deep inside the dark chambers, focusing entirely on brood care and nest maintenance.",
-      "visual_focus": "worker ants inside nest",
-      "visual_query": "worker ants inside nest",
+      "narration": "Ants have colonized almost every landmass on Earth, absent only from Antarctica and a few remote islands. They thrive in moist tropical ecosystems and may exceed the combined biomass of wild birds and mammals.",
+      "visual_query": "ant geographical distribution",
       "visual_queries": [
-        "ants inside dirt chamber",
-        "worker ants underground"
+        "ant geographical distribution",
+        "ant habitat diversity"
       ],
-      "visual_mode": "footage",
-      "reference_required": false,
-      "reference_query": "worker ants inside nest",
-      "source_label": "PubMed Central",
-      "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2567467",
-      "visual_type": "footage",
-      "sentence_start": 5,
-      "sentence_end": 5
-    },
-    {
-      "narration": "As individuals grow older, their responsibilities shift outward toward dangerous foraging missions and defending the vulnerable colony perimeter.",
-      "visual_focus": "forager ant searching food",
-      "visual_query": "forager ant searching food",
-      "visual_queries": [
-        "ant foraging on leaf",
-        "scout ant walking"
-      ],
-      "visual_mode": "footage",
-      "reference_required": false,
-      "reference_query": "forager ant searching food",
-      "source_label": "PubMed",
-      "source_url": "https://pubmed.ncbi.nlm.nih.gov/18794530",
-      "visual_type": "footage",
+      "source_label": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Ant",
+      "visual_type": "unavailable",
       "sentence_start": 6,
-      "sentence_end": 6
+      "sentence_end": 7,
+      "visual_research": {
+        "scene": null,
+        "subject": "ant geographical distribution",
+        "entities": [
+          {
+            "name": "ant",
+            "canonical": "ant",
+            "type": "organism",
+            "matched": "ants",
+            "position": 30,
+            "aliases": [
+              "ant",
+              "ant",
+              "ants"
+            ],
+            "historic_names": [],
+            "scientific_names": [
+              "Formicidae",
+              "Camponotus",
+              "Formica"
+            ],
+            "modern_terms": [],
+            "local_names": {
+              "id": "semut"
+            },
+            "disambiguation": [
+              "eusocial insect"
+            ],
+            "archive_terms": [
+              "ant colony macro"
+            ]
+          },
+          {
+            "name": "Antarctica",
+            "canonical": "antarctica",
+            "type": "place",
+            "matched": "antarctica",
+            "position": 825,
+            "aliases": [
+              "antarctica",
+              "Antarctica",
+              "Antarctic"
+            ],
+            "historic_names": [
+              "Antarctic expedition 1910s"
+            ],
+            "scientific_names": [],
+            "modern_terms": [
+              "Antarctic ice sheet"
+            ],
+            "local_names": {
+              "id": "Antartika"
+            },
+            "disambiguation": [
+              "southern polar continent"
+            ],
+            "archive_terms": [
+              "Antarctica historical expedition film"
+            ]
+          }
+        ],
+        "action": "build discover hunt",
+        "environment": "",
+        "period": "",
+        "period_terms": [],
+        "shot_types": [
+          "wide"
+        ],
+        "needs": [
+          {
+            "id": "organism:ant",
+            "label": "Close view of ant",
+            "relation": "the organism itself",
+            "queries": [
+              "ant close up",
+              "ant colony macro",
+              "Formicidae footage",
+              "Camponotus footage",
+              "ant in natural habitat"
+            ]
+          },
+          {
+            "id": "habitat:ant",
+            "label": "Habitat around ant",
+            "relation": "the environment the organism lives in",
+            "queries": [
+              "ant habitat wide shot",
+              "ant colony in nature"
+            ]
+          },
+          {
+            "id": "place:antarctica",
+            "label": "Location: Antarctica",
+            "relation": "the place the narration names",
+            "queries": [
+              "Antarctic expedition 1910s",
+              "Antarctica aerial view",
+              "Antarctic ice sheet",
+              "Antarctica landscape"
+            ]
+          },
+          {
+            "id": "action:build",
+            "label": "Visible action: build",
+            "relation": "what is happening in the scene, shown as an action",
+            "queries": [
+              "construction site workers",
+              "machine assembly line close up",
+              "ant geographical distribution build"
+            ]
+          }
+        ],
+        "keywords": [
+          "ant",
+          "Antarctica",
+          "geographical",
+          "distribution"
+        ],
+        "disambiguation": [
+          "eusocial insect",
+          "southern polar continent"
+        ],
+        "negative_terms": [
+          "cartoon",
+          "animation",
+          "cgi",
+          "illustration",
+          "slideshow",
+          "logo",
+          "meme",
+          "video game",
+          "green screen",
+          "template",
+          "map",
+          "cartoon map",
+          "zoo enclosure",
+          "toy"
+        ],
+        "alternatives": [
+          "ant geographical distribution",
+          "ant habitat diversity"
+        ],
+        "source_preference": [
+          "Wikimedia Commons",
+          "Internet Archive",
+          "Openverse",
+          "Library of Congress"
+        ],
+        "language": "en"
+      },
+      "visual_verification_outage": {
+        "policy": "isolate_scene",
+        "detail": "All visual verification routes failed for this candidate. All visual AI routes are disabled or cooling down.",
+        "candidate": "Wikimedia Commons:73108379"
+      },
+      "visual_status": "unavailable",
+      "visual_failure_reason": "Visual verification was unavailable for this scene: All visual verification routes failed for this candidate. All visual AI routes are disabled or cooling down.",
+      "verification_unavailable": true
     },
     {
-      "narration": "Through this highly coordinated developmental cycle, millions of cooperating individuals ensure long term survival across diverse global ecosystems.",
-      "visual_focus": "colony of ants moving",
-      "visual_query": "colony of ants moving",
+      "narration": "If you enjoyed learning about the fascinating world of ants, follow us for the next documentary and share your thoughts in the comments.",
+      "visual_query": "call to action",
       "visual_queries": [
-        "many ants walking together",
-        "busy ant trail"
+        "call to action",
+        "comment section"
       ],
-      "visual_mode": "footage",
-      "reference_required": false,
-      "reference_query": "colony of ants moving",
-      "source_label": "PubMed Central",
-      "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4021219",
-      "visual_type": "footage",
-      "sentence_start": 7,
-      "sentence_end": 7
+      "source_label": "script",
+      "source_url": "",
+      "visual_type": "unavailable",
+      "sentence_start": 8,
+      "sentence_end": 8,
+      "visual_status": "unavailable",
+      "verification_unavailable": true,
+      "visual_failure_reason": "Visual verification was unavailable for this scene after All visual verification routes failed for this candidate. All visual AI routes are disabled or cooling down."
     }
   ],
-  "fact_claims": [
-    {
-      "scene": 1,
-      "sentence": "Inside every thriving colony, a specialized queen ant begins her complex reproductive journey by laying tiny oval eggs.",
-      "source_urls": [
-        "https://en.wikipedia.org/wiki/Ant",
-        "https://en.wikipedia.org/wiki/Ant_colony"
-      ]
-    },
-    {
-      "scene": 2,
-      "sentence": "After hatching from the protective shells, vulnerable larvae emerge and immediately depend completely on adult workers for nourishment.",
-      "source_urls": [
-        "https://en.wikipedia.org/wiki/Ant",
-        "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7762752"
-      ]
-    },
-    {
-      "scene": 3,
-      "sentence": "Worker ants carefully tend to the developing brood, providing essential food resources and maintaining optimal nest humidity levels.",
-      "source_urls": [
-        "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7762752",
-        "https://pubmed.ncbi.nlm.nih.gov/33390754"
-      ]
-    },
-    {
-      "scene": 4,
-      "sentence": "During the subsequent pupal stage, the motionless insect undergoes remarkable internal transformation inside a delicate silken cocoon.",
-      "source_urls": [
-        "https://pubmed.ncbi.nlm.nih.gov/33390754",
-        "https://pubmed.ncbi.nlm.nih.gov/24094856"
-      ]
-    },
-    {
-      "scene": 5,
-      "sentence": "When maturity is finally reached, newly emerged adult workers break free and immediately begin performing essential colony tasks.",
-      "source_urls": [
-        "https://pubmed.ncbi.nlm.nih.gov/24094856",
-        "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2567467"
-      ]
-    },
-    {
-      "scene": 6,
-      "sentence": "Younger adult workers typically remain deep inside the dark chambers, focusing entirely on brood care and nest maintenance.",
-      "source_urls": [
-        "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2567467",
-        "https://pubmed.ncbi.nlm.nih.gov/18794530"
-      ]
-    },
-    {
-      "scene": 7,
-      "sentence": "As individuals grow older, their responsibilities shift outward toward dangerous foraging missions and defending the vulnerable colony perimeter.",
-      "source_urls": [
-        "https://pubmed.ncbi.nlm.nih.gov/18794530",
-        "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4021219"
-      ]
-    },
-    {
-      "scene": 8,
-      "sentence": "Through this highly coordinated developmental cycle, millions of cooperating individuals ensure long term survival across diverse global ecosystems.",
-      "source_urls": [
-        "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4021219",
-        "https://en.wikipedia.org/wiki/Ant"
-      ]
-    }
-  ],
-  "script": "Inside every thriving colony, a specialized queen ant begins her complex reproductive journey by laying tiny oval eggs. After hatching from the protective shells, vulnerable larvae emerge and immediately depend completely on adult workers for nourishment. Worker ants carefully tend to the developing brood, providing essential food resources and maintaining optimal nest humidity levels. During the subsequent pupal stage, the motionless insect undergoes remarkable internal transformation inside a delicate silken cocoon. When maturity is finally reached, newly emerged adult workers break free and immediately begin performing essential colony tasks. Younger adult workers typically remain deep inside the dark chambers, focusing entirely on brood care and nest maintenance. As individuals grow older, their responsibilities shift outward toward dangerous foraging missions and defending the vulnerable colony perimeter. Through this highly coordinated developmental cycle, millions of cooperating individuals ensure long term survival across diverse global ecosystems.",
-  "ai_provider": {
-    "provider": "gemini",
-    "model": "gemini-3.5-flash-lite"
+  "cta": {
+    "text": "If you enjoyed learning about the fascinating world of ants, follow us for the next documentary and share your thoughts in the comments.",
+    "source": "script"
   },
-  "opening_overlay": {
-    "path": "output/opening_overlay.png",
-    "adjustments": [],
-    "layout": {
-      "path": "output/opening_overlay.png",
-      "title_lines": [
-        "THE HIDDEN LIFE CYCLE OF ANTS"
-      ],
-      "hook_lines": [
-        "Discover how tiny ant",
-        "colonies build vast",
-        "hidden empires."
-      ],
-      "title_text": "The Hidden Life Cycle of Ants",
-      "hook_text": "Discover how tiny ant colonies build vast hidden empires.",
-      "title_font_size": 27,
-      "hook_font_size": 62,
-      "max_text_width": 880,
-      "card_bounds": [
-        48,
-        150,
-        1032,
-        470
-      ]
-    }
+  "fact_check": {
+    "overall": "pass",
+    "checked": 8,
+    "supported": 8,
+    "unsupported": 0,
+    "contradicted": 0,
+    "claim_source": "semantic:OpenRouter key 1"
   }
 }
