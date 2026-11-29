@@ -26,6 +26,7 @@ import edge_tts
 
 import footage_discovery
 import footage_license
+import scene_manifest
 import footage_queries
 import qc as qc_module
 import reference_style
@@ -9673,6 +9674,15 @@ def main():
     )
     finish_pipeline_stage()
 
+    # Tahap 3: centralized scene manifest (single source of truth).
+    try:
+        _scene_manifest = scene_manifest.create_scene_manifest(plan, project_id=TOPIC, output_dir=str(OUT))
+        for _manifest_name in ("scene_manifest.json", "production_manifest.json", "manifest.json"):
+            scene_manifest.save_scene_manifest(_scene_manifest, OUT / _manifest_name)
+        PIPELINE_STATE["scene_manifest"] = str(OUT / "scene_manifest.json")
+    except Exception as _manifest_exc:
+        print(f"Scene manifest initialization warning: {str(_manifest_exc)[:300]}")
+
     # MM7 pipeline order: the voice-over is produced from the verified script
     # *before* footage discovery, so visual search follows the narration that
     # will actually be spoken, and rendering only starts once both exist.
@@ -9768,10 +9778,47 @@ def main():
     fetch_footage(plan)
     finish_pipeline_stage()
 
+    # Tahap 3: sync footage results into the centralized manifest.
+    try:
+        for _manifest_name in ("scene_manifest.json", "production_manifest.json", "manifest.json"):
+            _manifest_path = OUT / _manifest_name
+            if _manifest_path.exists():
+                _sm = scene_manifest.load_scene_manifest(_manifest_path)
+            else:
+                _sm = scene_manifest.create_scene_manifest(plan, project_id=TOPIC, output_dir=str(OUT))
+            _sm.sync_from_plan(plan, stage="footage_search_download_and_visual_verification")
+            for _i, _scene in enumerate(plan.get("scenes") or [], 1):
+                _record = _sm.scene(_i)
+                if _record is None:
+                    continue
+                if _scene.get("media_file"):
+                    _sm.set_status(_record["scene_id"], scene_manifest.STATUS_APPROVED)
+                elif _scene.get("visual_status") in ("failed", "rejected"):
+                    _sm.set_status(_record["scene_id"], "needs_replacement", last_error=str(_scene.get("visual_status")))
+            scene_manifest.save_scene_manifest(_sm, _manifest_path)
+    except Exception as _manifest_exc:
+        print(f"Scene manifest footage sync warning: {str(_manifest_exc)[:300]}")
+
     start_pipeline_stage("video_rendering")
     print("6/8 Editing scenes, mixing audio and rendering...")
     render(plan, sentence_events, total_duration)
     finish_pipeline_stage()
+
+    # Tahap 3: mark rendered scenes in the centralized manifest.
+    try:
+        for _manifest_name in ("scene_manifest.json", "production_manifest.json", "manifest.json"):
+            _manifest_path = OUT / _manifest_name
+            if not _manifest_path.exists():
+                continue
+            _sm = scene_manifest.load_scene_manifest(_manifest_path)
+            _sm.sync_from_plan(plan, stage="video_rendering")
+            for _i, _scene in enumerate(plan.get("scenes") or [], 1):
+                _record = _sm.scene(_i)
+                if _record is not None and _scene.get("media_file"):
+                    _sm.set_status(_record["scene_id"], scene_manifest.STATUS_RENDERED)
+            scene_manifest.save_scene_manifest(_sm, _manifest_path)
+    except Exception as _manifest_exc:
+        print(f"Scene manifest render sync warning: {str(_manifest_exc)[:300]}")
 
     start_pipeline_stage("quality_control")
     print("7/8 Running final quality control...")
