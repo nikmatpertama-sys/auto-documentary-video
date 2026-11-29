@@ -85,6 +85,8 @@ class MM3RateLimitProtectionTests(unittest.TestCase):
         with patch.object(main, "internet_archive_search", return_value=[{"source": "Internet Archive", "id": "ia-1", "url": "https://archive.org/ia-1.mp4"}]) as ia, \
              patch.object(main, "commons_search", side_effect=rate_error) as commons, \
              patch.object(main, "nasa_search", return_value=[{"source": "NASA", "id": "nasa-1", "url": "https://images.nasa.gov/nasa-1.mp4"}]) as nasa, \
+             patch.object(main, "library_of_congress_search", return_value=[]) as loc, \
+             patch.object(main, "openverse_search", return_value=[]) as openverse, \
              patch.object(main, "google_open_web_video_search", return_value=[]) as google:
             first = main.search_all_footage_sources("Amazon rainforest canopy aerial")
             second = main.search_all_footage_sources("Amazon rainforest canopy aerial")
@@ -142,6 +144,8 @@ class MM3RateLimitProtectionTests(unittest.TestCase):
              patch.object(main, "commons_search", return_value=[]), \
              patch.object(main, "nasa_search", return_value=[]), \
              patch.object(main, "web_page_video_search", return_value=[]), \
+             patch.object(main, "library_of_congress_search", return_value=[]), \
+             patch.object(main, "openverse_search", return_value=[]), \
              patch.object(main, "google_open_web_video_search", return_value=[]):
             main.search_all_footage_sources("rare rainforest query")
         cache_path = main._footage_source_cache_path("Internet Archive", "rare rainforest query")

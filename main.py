@@ -24,6 +24,7 @@ from email.utils import parsedate_to_datetime
 import requests
 import edge_tts
 
+import footage_discovery
 import footage_license
 import footage_queries
 import qc as qc_module
@@ -430,11 +431,48 @@ VISION_CANDIDATE_LIMIT = max(
 # remain opt-in because their catalogs repeatedly produced poor scene matches.
 ENABLE_PEXELS_FALLBACK = os.getenv("ENABLE_PEXELS_FALLBACK", "false").strip().lower() in ("1", "true", "yes", "on")
 ENABLE_PIXABAY_FALLBACK = os.getenv("ENABLE_PIXABAY_FALLBACK", "false").strip().lower() in ("1", "true", "yes", "on")
+# MM8 Stage 2: open-internet discovery. The Library of Congress and Openverse
+# adapters use documented, key-free JSON APIs and are on by default because they
+# are archives, not stock catalogues. Pexels/Pixabay stay opt-in.
+ENABLE_LOC_SOURCE = os.getenv("ENABLE_LIBRARY_OF_CONGRESS_SOURCE", "true").strip().lower() in ("1", "true", "yes", "on")
+ENABLE_OPENVERSE_SOURCE = os.getenv("ENABLE_OPENVERSE_SOURCE", "true").strip().lower() in ("1", "true", "yes", "on")
+# Google's supported search path. No key is invented: without both values the
+# pipeline keeps using its other engines and never scrapes Google directly.
+GOOGLE_CSE_API_KEY = os.getenv("GOOGLE_CSE_API_KEY", "").strip()
+GOOGLE_CSE_ENGINE_ID = (
+    os.getenv("GOOGLE_SEARCH_ENGINE_ID", "").strip()
+    or os.getenv("GOOGLE_CSE_ID", "").strip()
+)
+ENABLE_GOOGLE_CSE = bool(GOOGLE_CSE_API_KEY and GOOGLE_CSE_ENGINE_ID)
+# One extra request per media URL is a real cost; probe only when enabled.
+DISCOVERY_PROBE_MEDIA_DOWNLOAD = os.getenv(
+    "DISCOVERY_PROBE_MEDIA_DOWNLOAD", "false"
+).strip().lower() in ("1", "true", "yes", "on")
+try:
+    VISUAL_RESEARCH_QUERY_LIMIT = max(
+        0, min(6, int(os.getenv("VISUAL_RESEARCH_QUERY_LIMIT", "3")))
+    )
+except ValueError:
+    VISUAL_RESEARCH_QUERY_LIMIT = 3
+try:
+    DISCOVERY_MAX_QUERIES_PER_SCENE = max(
+        1, min(20, int(os.getenv("DISCOVERY_MAX_QUERIES_PER_SCENE", "8")))
+    )
+except ValueError:
+    DISCOVERY_MAX_QUERIES_PER_SCENE = 8
+try:
+    DISCOVERY_BALANCE_PER_SOURCE = max(
+        1, min(12, int(os.getenv("DISCOVERY_BALANCE_PER_SOURCE", "3")))
+    )
+except ValueError:
+    DISCOVERY_BALANCE_PER_SOURCE = 3
 FOOTAGE_SOURCE_PRIORITY = (
     "Coverr",
     "Internet Archive",
+    "Library of Congress",
     "Wikimedia Commons",
     "NASA",
+    "Openverse",
     "Web Search",
     "Google Search",
     "Pexels",
@@ -443,8 +481,10 @@ FOOTAGE_SOURCE_PRIORITY = (
 FOOTAGE_SOURCE_CANDIDATE_LIMITS = {
     "Coverr": 12,
     "Internet Archive": 20,
+    "Library of Congress": 16,
     "Wikimedia Commons": 16,
     "NASA": 12,
+    "Openverse": 16,
     "Web Search": 10,
     "Google Search": 12,
     "Pexels": 4,
@@ -505,8 +545,10 @@ FOOTAGE_SOURCE_COOLDOWN_UNTIL = {}
 FOOTAGE_SOURCE_MIN_INTERVAL = {
     "Coverr": 1.5,
     "Internet Archive": 1.0,
+    "Library of Congress": 1.5,
     "Wikimedia Commons": 2.0,
     "NASA": 1.0,
+    "Openverse": 1.5,
     "Web Search": 2.5,
     "Google Search": 5.0,
     "Pexels": 1.0,
@@ -517,6 +559,8 @@ FOOTAGE_SOURCE_MAX_REQUESTS_PER_RUN = {
     # makes at most two targeted Coverr searches per scene, capped conservatively.
     "Coverr": 18,
     "Internet Archive": 240,
+    "Library of Congress": 120,
+    "Openverse": 120,
     # Commons is the workhorse for nature footage and allows paced bulk search.
     # 48 was exhausted before the last scenes of a run, which left them with no
     # discovery at all ("no candidate passed the metadata filter").
@@ -579,8 +623,10 @@ FOOTAGE_SOURCE_REQUEST_LOCK = threading.Lock()
 FOOTAGE_SOURCE_CACHE_TTL = {
     "Coverr": 6 * 3600,
     "Internet Archive": 6 * 3600,
+    "Library of Congress": 12 * 3600,
     "Wikimedia Commons": 6 * 3600,
     "NASA": 12 * 3600,
+    "Openverse": 6 * 3600,
     "Web Search": 3 * 3600,
     "Google Search": 3 * 3600,
     "Pexels": 6 * 3600,
@@ -588,6 +634,14 @@ FOOTAGE_SOURCE_CACHE_TTL = {
 }
 FOOTAGE_SOURCE_STALE_CACHE_TTL = 7 * 86400
 FOOTAGE_SOURCE_CACHE_SCHEMA = 3
+
+# The scene being searched right now. Web-page discovery records its six stages
+# here so a thin scene has one explanation, not one per helper function.
+ACTIVE_DISCOVERY_ANALYTICS = None
+
+
+def _active_discovery_analytics():
+    return ACTIVE_DISCOVERY_ANALYTICS
 FOOTAGE_SOURCE_STATE_SCHEMA = 1
 FOOTAGE_SOURCE_STATE_FILE = "footage_source_state.json"
 ROOT_FOOTAGE_SOURCE_STATE_FILE = Path(
@@ -1805,6 +1859,17 @@ def validate_plan_candidate(candidate):
         candidate["hook"] = " ".join(hook_words[:12]).rstrip(",;:-") + "..."
 
     candidate["scenes"][0]["visual_type"] = "footage"
+    # An AI-written visual research block is used only after validation; a
+    # malformed block is dropped and rebuilt deterministically at search time.
+    for scene in candidate["scenes"]:
+        block = scene.get("visual_research")
+        if not block:
+            continue
+        normalized = footage_queries.normalize_visual_research(block)
+        if normalized:
+            scene["visual_research"] = normalized
+        else:
+            scene.pop("visual_research", None)
     assign_scene_sentence_ranges(candidate)
     return candidate
 
@@ -2838,6 +2903,33 @@ def _web_result_pages(search_text, source="Web Search", limit=40):
     no-key fallback that still exposes indexed pages. Only result *pages* are
     returned here; media URLs are resolved and licence-checked separately.
     """
+    # The supported Google path first: its JSON API, never scraped HTML. It is
+    # only attempted when the operator configured both a key and an engine id.
+    if ENABLE_GOOGLE_CSE:
+        try:
+            cse_pages = footage_discovery.google_cse_pages(
+                search_text,
+                _footage_source_get,
+                GOOGLE_CSE_API_KEY,
+                GOOGLE_CSE_ENGINE_ID,
+                limit=min(10, limit),
+            )
+            if cse_pages:
+                active = _active_discovery_analytics()
+                if active is not None:
+                    active.record_query("Google Search", search_text, status="ok", results=len(cse_pages))
+                print(f"  Google CSE web discovery: {len(cse_pages)} result page(s).")
+                return cse_pages
+            print("  Google CSE returned no result pages.")
+        except (FootageSourceBudgetExceeded, FootageSourceCooldownActive) as exc:
+            print(f"  Google CSE skipped: {str(exc)[:160]}")
+        except Exception as exc:
+            failure = footage_discovery.classify_exception(exc)
+            active = _active_discovery_analytics()
+            if active is not None:
+                active.record_query("Google Search", search_text, status="failed", failure=failure)
+            print(f"  Google CSE unavailable ({failure}): {str(exc)[:160]}")
+
     engines = (
         ("DuckDuckGo", "https://html.duckduckgo.com/html/", {"q": search_text}),
         ("Google", "https://www.google.com/search", {"q": search_text, "num": 30, "filter": "0"}),
@@ -2858,7 +2950,13 @@ def _web_result_pages(search_text, source="Web Search", limit=40):
         except (FootageSourceBudgetExceeded, FootageSourceCooldownActive):
             raise
         except Exception as exc:
-            print(f"  {engine} web discovery unavailable: {str(exc)[:180]}")
+            # Name the real cause (rate limit, consent page, empty result) instead
+            # of printing one generic "unavailable" line for all of them.
+            failure = footage_discovery.classify_exception(exc)
+            active = _active_discovery_analytics()
+            if active is not None:
+                active.record_query("Web Search", search_text, status="failed", failure=failure, detail=engine)
+            print(f"  {engine} web discovery unavailable ({failure}): {str(exc)[:180]}")
             continue
 
         parser = _GoogleResultParser()
@@ -2881,9 +2979,17 @@ def _web_result_pages(search_text, source="Web Search", limit=40):
             pages.append((engine, resolved, title))
             if len(pages) >= limit:
                 break
+        if not pages:
+            reason = footage_discovery.classify_search_response(
+                getattr(response, "status_code", 200), getattr(response, "text", "")
+            )
+            active = _active_discovery_analytics()
+            if active is not None:
+                active.record_query("Web Search", search_text, status="empty", failure=reason, detail=engine)
+            print(f"  {engine} web discovery returned no usable result page ({reason}).")
+            continue
         print(f"  {engine} web discovery: {len(pages)} result page(s).")
-        if pages:
-            return pages
+        return pages
     return []
 
 
@@ -2957,8 +3063,14 @@ def web_page_video_search(query):
     return _web_page_video_candidates(clean_query(query), [])
 
 
-def _web_page_video_candidates(query, results):
-    """Append page-embedded video candidates discovered through web search."""
+def _web_page_video_candidates(query, results, analytics=None):
+    """Append page-embedded video candidates discovered through web search.
+
+    The six discovery stages (search -> page -> metadata -> media URL ->
+    download eligibility -> licence) live in ``footage_discovery``; this wrapper
+    binds them to the project's rate-governed fetch and licence detection so the
+    legacy call sites keep working.
+    """
     if not query:
         return results
     seen_urls = {item["url"] for item in results}
@@ -2966,70 +3078,28 @@ def _web_page_video_candidates(query, results):
         f'{query} video ("creative commons" OR "public domain" OR CC0 OR "CC BY" '
         'OR "free stock footage")'
     )
+    active_analytics = analytics or _active_discovery_analytics()
     try:
-        pages = _web_result_pages(search_text, source="Web Search", limit=30)
+        page_candidates = footage_discovery.web_page_video_candidates(
+            search_text,
+            lambda value: _web_result_pages(value, source="Web Search", limit=30),
+            _footage_source_get,
+            _page_license_note,
+            analytics=active_analytics,
+            limit=max(0, 12 - len(results)),
+            probe_media=DISCOVERY_PROBE_MEDIA_DOWNLOAD,
+        )
     except (FootageSourceBudgetExceeded, FootageSourceCooldownActive) as exc:
         print(f"  Web page discovery stopped: {str(exc)[:160]}")
         return results
 
-    for engine, page_url, title in pages:
-        if len(results) >= 12:
-            break
-        try:
-            page = _footage_source_get(
-                "Web Search",
-                page_url,
-                headers={
-                    "User-Agent": "AutoDocumentaryVideo/7.0 (+https://github.com/nikmatpertama-sys/auto-documentary-video)",
-                    "Accept": "text/html,application/xhtml+xml",
-                },
-                timeout=25,
-            )
-            page.raise_for_status()
-        except (FootageSourceBudgetExceeded, FootageSourceCooldownActive) as exc:
-            print(f"  Web page discovery stopped: {str(exc)[:160]}")
-            break
-        except Exception as exc:
-            print(f"  Web page skipped ({page_url[:80]}): {str(exc)[:120]}")
+    for candidate in page_candidates:
+        video_url = candidate.get("url")
+        if not video_url or video_url in seen_urls:
             continue
-
-        content_type = str(page.headers.get("Content-Type") or "").lower()
-        if "html" not in content_type and "xml" not in content_type:
-            continue
-        page_html = page.text[:500000]
-        video_urls = _page_video_urls(page_url, page_html)
-        if not video_urls:
-            continue
-        page_text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", page_html)))[:60000]
-        license_note = _page_license_note(page_url, page_text)
-        if not license_note:
-            print(f"  Web page has video but no reuse licence stated: {page_url[:100]}")
-            continue
-
-        page_title = title
-        if not page_title and "<title>" in page_html:
-            page_title = page_html.split("<title>", 1)[1].split("</title>", 1)[0].strip()
-        for video_url in video_urls[:2]:
-            if video_url in seen_urls:
-                continue
-            seen_urls.add(video_url)
-            results.append({
-                "source": "Web Search",
-                "id": hashlib.sha256(video_url.encode()).hexdigest()[:20],
-                "url": video_url,
-                "width": 0,
-                "height": 0,
-                "duration": 0,
-                "title": page_title or page_url,
-                "metadata": f"{page_title or ''} {title} {page_text[:900]}",
-                "tags": f"{page_title or ''} {title}",
-                "creator": "See source page",
-                "page_url": page_url,
-                "license": license_note,
-                "engine": engine,
-            })
-        print(f"  Web page video source accepted: {page_url[:100]} ({len(video_urls)} file(s))")
-
+        seen_urls.add(video_url)
+        results.append(candidate)
+        print(f"  Web page video source accepted: {candidate.get('page_url', '')[:100]}")
     return results[:12]
 
 
@@ -3302,6 +3372,22 @@ def nasa_search(query):
         })
 
     return results
+
+
+def library_of_congress_search(query):
+    """Library of Congress video search through its documented JSON API."""
+    found = footage_discovery.loc_search(query, _footage_source_get)
+    if found:
+        print(f"  Library of Congress: {len(found)} video candidate(s).")
+    return found
+
+
+def openverse_search(query):
+    """Openverse openly licensed video search (commercial + modification only)."""
+    found = footage_discovery.openverse_search(query, _footage_source_get)
+    if found:
+        print(f"  Openverse: {len(found)} openly licensed video candidate(s).")
+    return found
 
 
 def commons_search(query):
@@ -4006,15 +4092,27 @@ def coverr_search(query):
     return results
 
 
-def search_all_footage_sources(query, include_coverr=False):
-    """Search sources independently so one 429 cannot discard successful providers."""
+def search_all_footage_sources(query, include_coverr=False, analytics=None):
+    analytics = analytics or _active_discovery_analytics()
+    """Search sources independently so one 429 cannot discard successful providers.
+
+    Open archives are queried before stock catalogues, and every failure is
+    classified for the discovery report instead of being flattened into one
+    "search failed" line. A provider that fails never stops the others.
+    """
     searches = [
         ("Internet Archive", internet_archive_search),
         ("Wikimedia Commons", commons_search),
         ("NASA", nasa_search),
+    ]
+    if ENABLE_LOC_SOURCE:
+        searches.append(("Library of Congress", library_of_congress_search))
+    if ENABLE_OPENVERSE_SOURCE:
+        searches.append(("Openverse", openverse_search))
+    searches.extend([
         ("Web Search", web_page_video_search),
         ("Google Search", google_open_web_video_search),
-    ]
+    ])
     # Coverr is queried only for the primary scene query and one targeted retry.
     # Its Demo API has a finite request/hour allowance; this avoids spending
     # requests on every synonym generated by the general search expansion.
@@ -4034,6 +4132,8 @@ def search_all_footage_sources(query, include_coverr=False):
                 f"(independent source cache, age {cached['age'] / 60:.0f}m)."
             )
             combined.extend(cached["results"])
+            if analytics is not None:
+                analytics.record_query(source, query, status="ok", results=len(cached["results"]), detail="cache")
             continue
 
         stale_cache = _read_footage_source_cache(source, query, allow_stale=True)
@@ -4050,6 +4150,11 @@ def search_all_footage_sources(query, include_coverr=False):
                     f"  {source}: skipped during persisted cooldown "
                     f"({cooldown:.0f}s remaining); no stale cache available."
                 )
+            if analytics is not None:
+                analytics.record_query(
+                    source, query, status="failed", failure="unavailable",
+                    detail=f"cooldown {cooldown:.0f}s",
+                )
             continue
 
         FOOTAGE_SOURCE_DISABLED.discard(source)
@@ -4058,6 +4163,8 @@ def search_all_footage_sources(query, include_coverr=False):
             if not isinstance(found, list):
                 found = []
             combined.extend(found)
+            if analytics is not None:
+                analytics.record_query(source, query, status="ok", results=len(found))
             if footage_source_cooldown_remaining(source) > 0:
                 # A nested metadata/manifest request failed. Keep the partial
                 # candidates for this run, but never cache them as a complete search.
@@ -4081,6 +4188,11 @@ def search_all_footage_sources(query, include_coverr=False):
                 combined.extend(stale_cache["results"])
             else:
                 print(f"  {source}: {exc}")
+            if analytics is not None:
+                analytics.record_query(
+                    source, query, status="failed", failure="unavailable",
+                    detail=str(exc)[:160],
+                )
         except Exception as exc:
             partial = getattr(exc, "partial_results", [])
             if isinstance(partial, list):
@@ -4098,6 +4210,12 @@ def search_all_footage_sources(query, include_coverr=False):
             elif isinstance(exc, requests.RequestException):
                 mark_footage_source_temporarily_unavailable(source, 60.0)
             print(f"  {source} search unavailable for '{query}': {exc}")
+            if analytics is not None:
+                analytics.record_query(
+                    source, query, status="failed",
+                    failure=footage_discovery.classify_exception(exc),
+                    detail=str(exc)[:160],
+                )
             if stale_cache is not None:
                 print(
                     f"  {source}: using stale cache after failed refresh "
@@ -4105,7 +4223,9 @@ def search_all_footage_sources(query, include_coverr=False):
                 )
                 combined.extend(stale_cache["results"])
 
-    deduplicated = _deduplicate_footage_results(combined)
+    # URL first, then provider identifier, then title/page hash: the same clip
+    # listed by two catalogues (or twice by one) is downloaded once.
+    deduplicated = footage_discovery.deduplicate_candidates(combined, analytics=analytics)
     if len(deduplicated) != len(combined):
         print(f"  Source deduplication: {len(combined) - len(deduplicated)} duplicate candidate(s) removed.")
     return deduplicated
@@ -6527,6 +6647,102 @@ def rank_footage_candidates_by_source(candidates):
     return sorted(capped, key=sort_key, reverse=True)
 
 
+def write_discovery_report(reports):
+    """Write the per-scene discovery diagnostics and their aggregate.
+
+    The report answers the questions a thin footage run raises: what was asked,
+    which providers answered or failed and how, how many candidates were unique,
+    where they were filtered out, and whether the search was too narrow.
+    """
+    scene_payloads = [
+        report.to_dict() for report in reports if hasattr(report, "to_dict")
+    ]
+    license_totals = {"checked": 0, "confirmed": 0, "unknown": 0, "restricted": 0}
+    visual_totals = {"checked": 0, "approved": 0, "rejected": 0}
+    download_totals = {"attempted": 0, "succeeded": 0}
+    providers = {}
+    flags = set()
+    for report in reports:
+        if not hasattr(report, "to_dict"):
+            continue
+        for key in license_totals:
+            license_totals[key] += int(report.license.get(key, 0) or 0)
+        for key in visual_totals:
+            visual_totals[key] += int(report.visual.get(key, 0) or 0)
+        for key in download_totals:
+            download_totals[key] += int(report.downloads.get(key, 0) or 0)
+        for name, entry in report.providers.items():
+            aggregate = providers.setdefault(
+                name, {"queries": 0, "results": 0, "failures": 0}
+            )
+            for key in aggregate:
+                aggregate[key] += int(entry.get(key, 0) or 0)
+        flags.update(report.diagnose().get("flags") or [])
+
+    overall = {
+        "raw_candidates": sum(int(report.candidates_raw) for report in reports if hasattr(report, "candidates_raw")),
+        "unique_candidates": sum(int(report.candidates_unique) for report in reports if hasattr(report, "candidates_unique")),
+        "downloads": download_totals,
+        "license": license_totals,
+        "visual": visual_totals,
+        "providers": providers,
+        "flags": sorted(flags),
+        "enabled_sources": list(FOOTAGE_SOURCE_PRIORITY),
+        "google_cse_configured": ENABLE_GOOGLE_CSE,
+        "library_of_congress_enabled": ENABLE_LOC_SOURCE,
+        "openverse_enabled": ENABLE_OPENVERSE_SOURCE,
+    }
+    payload = {
+        "schema": "mm8-footage-discovery",
+        "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "stages": list(footage_discovery.DISCOVERY_STAGES),
+        "overall": overall,
+        "scenes": scene_payloads,
+    }
+    Path("footage_discovery.json").write_text(
+        json.dumps(payload, indent=2, ensure_ascii=False),
+        encoding="utf-8",
+    )
+    return payload
+
+
+def balance_ranked_footage(ranked, per_source=None, limit=None):
+    """Round-robin the ranked pool across providers, preserving score order.
+
+    A catalogue that returns forty near-identical clips must not fill the whole
+    download queue: each provider contributes at most ``per_source`` candidates
+    before another source's best candidate is tried.
+    """
+    per_source = max(1, int(per_source or DISCOVERY_BALANCE_PER_SOURCE))
+    buckets = {}
+    order = []
+    for item in ranked:
+        try:
+            source = str(item[1].get("source") or "").strip() or "Unknown"
+        except (IndexError, TypeError, AttributeError):
+            continue
+        if source not in buckets:
+            buckets[source] = []
+            order.append(source)
+        buckets[source].append(item)
+    target = max(1, int(limit or len(ranked)))
+    balanced = []
+    index = 0
+    while len(balanced) < target:
+        added = False
+        for source in order:
+            bucket = buckets[source]
+            if index < per_source and index < len(bucket):
+                balanced.append(bucket[index])
+                added = True
+                if len(balanced) >= target:
+                    break
+        if not added:
+            break
+        index += 1
+    return balanced
+
+
 def visual_rejection_context_groups(feedback, query, narration=""):
     """Identify metadata contexts the visual verifier rejected for this scene."""
     feedback_text = " ".join(
@@ -6842,6 +7058,7 @@ def visual_readiness_preflight(stage="footage stage", fail_closed=True):
 
 
 def fetch_footage(plan):
+    global ACTIVE_DISCOVERY_ANALYTICS
     VISUAL_FAILOVER_WAIT["used"] = 0.0
     VISION_EMPTY_ANSWERS.clear()
     credits = []
@@ -6855,6 +7072,8 @@ def fetch_footage(plan):
         "0", "false", "no", "off"
     )
     configure_footage_budget(len(plan.get("scenes") or []))
+    discovery_scene_reports = []
+    ACTIVE_DISCOVERY_ANALYTICS = None
 
     visual_provider_names = []
 
@@ -6935,6 +7154,49 @@ def fetch_footage(plan):
             scene.get("narration", ""),
         )
 
+        # MM8 Stage 2: understand the scene before searching it. The plan keeps
+        # genuinely different visual needs apart (a portrait, a historical
+        # apparatus, a place, modern infrastructure) instead of treating them as
+        # synonyms, and contributes one query per need the generic expansion did
+        # not already cover.
+        documentary_context = " ".join(
+            str(item.get("narration", "")) for item in plan.get("scenes") or []
+        )
+        visual_research = footage_queries.build_visual_research_plan(
+            scene,
+            topic=str(plan.get("title") or plan.get("topic") or TOPIC or ""),
+            documentary_context=documentary_context,
+            language=SCRIPT_LANGUAGE,
+        )
+        scene["visual_research"] = visual_research
+        research_queries = footage_queries.queries_from_visual_plan(
+            visual_research, limit=VISUAL_RESEARCH_QUERY_LIMIT
+        )
+        if str(SCRIPT_LANGUAGE).lower() != "en":
+            research_queries.extend(
+                footage_queries.localized_plan_queries(visual_research, SCRIPT_LANGUAGE, limit=2)
+            )
+        existing_query_keys = {
+            " ".join(footage_queries.content_terms(value)) for value in queries
+        }
+        added_research_queries = 0
+        for research_entry in research_queries:
+            cleaned_query = str(research_entry.get("query") or "")
+            key = " ".join(footage_queries.content_terms(cleaned_query))
+            if not key or key in existing_query_keys:
+                continue
+            existing_query_keys.add(key)
+            queries.append(cleaned_query)
+            added_research_queries += 1
+        if added_research_queries:
+            print(
+                f"Scene {i}: semantic research plan ({len(visual_research['needs'])} "
+                f"visual need(s)) added {added_research_queries} need-specific query "
+                "variant(s)."
+            )
+        if len(queries) > DISCOVERY_MAX_QUERIES_PER_SCENE:
+            queries = queries[:DISCOVERY_MAX_QUERIES_PER_SCENE]
+
         # MM7: if a provider's remaining allowance is nearly spent, search fewer
         # variants for this scene so the last scenes still have discovery budget.
         tight_sources = [
@@ -6965,6 +7227,18 @@ def fetch_footage(plan):
             "duration": 0, "relevance": 0, "context": 0,
             "visual_context": 0, "duplicate": 0, "license": 0,
         }
+        # MM8 Stage 2: one diagnostic record per scene. The object is appended
+        # now and filled in as the scene is searched and downloaded, so the
+        # final report explains a thin or failed scene instead of just listing it.
+        scene_analytics = footage_discovery.DiscoveryAnalytics(
+            scene=i, label=str(scene.get("visual_query") or "")
+        )
+        for research_entry in research_queries:
+            scene_analytics.note_query(
+                research_entry.get("query", ""), research_entry.get("need", "")
+            )
+        ACTIVE_DISCOVERY_ANALYTICS = scene_analytics
+        discovery_scene_reports.append(scene_analytics)
         visual_rejection_feedback = []
         scene_vision_rejections = []
         scene_license_rejections = []
@@ -6984,7 +7258,9 @@ def fetch_footage(plan):
             else:
                 # Keep compatibility with the pre-MM4 search function signature
                 # used by downstream test harnesses and local extensions.
-                source_hits = search_all_footage_sources(query)
+                source_hits = search_all_footage_sources(
+                    query
+                )
             for hit in source_hits:
                 identity = f"{hit.get('source')}:{hit.get('id')}"
 
@@ -7073,6 +7349,7 @@ def fetch_footage(plan):
                 # An unconfirmed licence ("see file page", "verify terms", empty)
                 # is never treated as reuse permission.
                 license_info = footage_license.resolve_license(hit)
+                scene_analytics.record_license(license_info["status"])
                 if license_required and license_info["status"] != "confirmed":
                     rejection_counts["license"] += 1
                     license_rejections.append({
@@ -7166,10 +7443,29 @@ def fetch_footage(plan):
                 f"{key}:{value}" for key, value in rejection_counts.items() if value
             )
         )
+        rejection_stage_map = {
+            "metadata": "web_search",
+            "relevance": "metadata_extract",
+            "resolution": "download_check",
+            "duration": "download_check",
+            "context": "metadata_extract",
+            "visual_context": "metadata_extract",
+            "duplicate": "web_search",
+            "license": "license_check",
+        }
+        for reason_name, rejected_count in rejection_counts.items():
+            if rejected_count:
+                scene_analytics.record_stage(
+                    rejection_stage_map.get(reason_name, "metadata_extract"),
+                    rejected=rejected_count,
+                    reason=reason_name,
+                )
 
         # Semantic relevance is the primary sort signal. Trusted open archives
         # only break close-score ties; a much stronger match can rank first.
-        ranked = rank_footage_candidates_by_source(candidates.values())
+        ranked = balance_ranked_footage(
+            rank_footage_candidates_by_source(candidates.values())
+        )
         portrait_hints = sum(
             1 for item in ranked if has_native_portrait_metadata_hint(item[1])
         )
@@ -7266,7 +7562,9 @@ def fetch_footage(plan):
                             if f"{item[1].get('source')}:{item[1].get('id')}"
                             not in attempted_candidate_ids
                         ]
-                        retry_batch = new_candidates[:MAX_ADAPTIVE_FOOTAGE_CANDIDATES]
+                        retry_batch = balance_ranked_footage(
+                            new_candidates, limit=MAX_ADAPTIVE_FOOTAGE_CANDIDATES
+                        )
                         if retry_batch:
                             print(
                                 f"Scene {i}: adaptive retry found "
@@ -7308,7 +7606,9 @@ def fetch_footage(plan):
                             if f"{item[1].get('source')}:{item[1].get('id')}"
                             not in attempted_candidate_ids
                         ]
-                        rescue_batch = untried[:MAX_ADAPTIVE_FOOTAGE_CANDIDATES]
+                        rescue_batch = balance_ranked_footage(
+                            untried, limit=MAX_ADAPTIVE_FOOTAGE_CANDIDATES
+                        )
                         if rescue_batch:
                             print(
                                 f"Scene {i}: rescued query found {len(untried)} "
@@ -7337,6 +7637,7 @@ def fetch_footage(plan):
                 continue
 
             license_info = hit.get("_license_info") or footage_license.resolve_license(hit)
+            scene_analytics.record_license(license_info["status"])
             if license_required and license_info["status"] != "confirmed":
                 print(
                     f"Scene {i}: candidate skipped — reuse licence is "
@@ -7390,6 +7691,7 @@ def fetch_footage(plan):
                         f"(aspect {source_video_info['aspect_ratio']:.4f})."
                     )
                 hit["_source_video_info"] = source_video_info
+                scene_analytics.record_download(True)
 
                 if visual_provider_names:
                     candidate_metadata = " | ".join([
@@ -7409,6 +7711,7 @@ def fetch_footage(plan):
                         query,
                         candidate_metadata
                     )
+                    scene_analytics.record_visual(bool(visually_relevant))
 
                     print(
                         f"Scene {i}: visual check {checked}/"
@@ -7604,6 +7907,7 @@ def fetch_footage(plan):
 
             except Exception as exc:
                 message = str(exc)
+                scene_analytics.record_download(False)
 
                 download_errors.append(
                     f"{hit.get('source')} "
@@ -7885,6 +8189,8 @@ def fetch_footage(plan):
                 "media_file": str(destination),
                 "license": license_info,
             },
+            "visual_research": scene.get("visual_research", {}),
+            "credit": footage_license.credit_record({**scene, "scene": i}),
             "verification": scene["visual_verification"],
             "rejected_candidates": list(scene_vision_rejections),
             "license_rejections": list(scene_license_rejections),
@@ -7946,6 +8252,27 @@ def fetch_footage(plan):
         encoding="utf-8"
     )
 
+    # MM8 Stage 2: credit data for rendering/output, and the discovery report.
+    credit_manifest = footage_license.credits_from_scenes(plan.get("scenes") or [])
+    Path("credits.json").write_text(
+        json.dumps(credit_manifest, indent=2, ensure_ascii=False),
+        encoding="utf-8",
+    )
+    discovery_payload = write_discovery_report(discovery_scene_reports)
+    PIPELINE_STATE["footage_discovery"] = "footage_discovery.json"
+    print(
+        "Footage discovery report: "
+        f"{discovery_payload['overall']['raw_candidates']} raw candidate(s), "
+        f"{discovery_payload['overall']['unique_candidates']} unique, "
+        f"{discovery_payload['overall']['downloads']['succeeded']} downloaded, "
+        f"{discovery_payload['overall']['visual']['approved']} passed visual review."
+        + (
+            " Flags: " + ", ".join(discovery_payload["overall"]["flags"]) + "."
+            if discovery_payload["overall"]["flags"]
+            else ""
+        )
+    )
+
     unverified_scenes = [
         entry["scene"] for entry in footage_audit
         if entry["verification"].get("status") != "approved"
@@ -7961,6 +8288,8 @@ def fetch_footage(plan):
         "unverified_scenes": unverified_scenes,
         "scenes": footage_audit,
         "license_rejections": license_rejections[:80],
+        "discovery_report": "footage_discovery.json",
+        "credits_manifest": "credits.json",
     }
     Path("footage_verification.json").write_text(
         json.dumps(verification_payload, indent=2, ensure_ascii=False),

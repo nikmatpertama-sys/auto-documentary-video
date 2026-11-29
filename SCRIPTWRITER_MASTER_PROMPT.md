@@ -76,6 +76,22 @@ Every scene must be practical to illustrate with real, searchable footage.
 7. Do not ask for charts, diagrams, infographics, title cards, abstract motion graphics, or generated illustrations. Request real-world footage only.
 8. Do not suggest an animal, plant, object, or action that does not actually support the scene's narration.
 
+## SEMANTIC VISUAL RESEARCH (REQUIRED PER SCENE)
+
+Beyond the search queries, describe what the scene actually needs to show. Search engines cannot tell a portrait of a person from the machine he built, so each distinct visual need must be named separately:
+
+1. `subject` — the one visible subject that best carries the scene.
+2. `entities` — the specific people, places, objects, technologies, organisms, organisations or events the narration names. Give each a `name` and a `type` (`person`, `place`, `object`, `technology`, `organism`, `organization`, `event`).
+3. `action` — what is visibly happening.
+4. `environment` — the setting or context.
+5. `period` — the era, only when the narration is genuinely historical.
+6. `alternatives` — up to three different shots that each still support the same narration. They are alternatives, not a checklist for one clip.
+7. `keywords` — the essential nouns, no filler.
+8. `disambiguation` — words that prevent the wrong subject (for example “inventor, not the car brand”; “volcanic island, not the film”).
+9. `negative_terms` — what the footage must not show (for example “cartoon”, “diagram”, “statue”).
+
+Do **not** list synonyms of one subject as separate needs, and do not invent an entity the narration does not support. A portrait, a historical machine, a laboratory and a modern power grid are four different needs; “Tesla”, “Tesla inventor” and “Nikola Tesla photo” are one.
+
 ## REQUIRED OUTPUT
 
 Return **only one valid JSON object**. No Markdown fences, commentary, prefatory text, or explanations. Use this exact structure:
@@ -93,7 +109,20 @@ Return **only one valid JSON object**. No Markdown fences, commentary, prefatory
         "Independent alternative shot two"
       ],
       "source_label": "A genuinely known trustworthy source name, or an empty string",
-      "source_url": "A genuinely known trustworthy URL, or an empty string"
+      "source_url": "A genuinely known trustworthy URL, or an empty string",
+      "visual_research": {
+        "subject": "One visible subject that carries the scene",
+        "entities": [
+          {"name": "Entity named by the narration", "type": "person"}
+        ],
+        "action": "What is visibly happening",
+        "environment": "The setting",
+        "period": "The era, or an empty string",
+        "alternatives": ["A different shot that still supports the narration"],
+        "keywords": ["essential noun"],
+        "disambiguation": ["what the subject is not"],
+        "negative_terms": ["cartoon", "diagram"]
+      }
     }
   ]
 }
@@ -111,7 +140,8 @@ Before returning the JSON, verify all of the following:
 - Every scene has one concrete, searchable visual subject.
 - Each scene has two distinct alternatives that independently support its narration.
 - The visual queries contain no repeated filler or duplicated words.
-- The JSON is syntactically valid and contains no additional keys or prose.
+- The JSON is syntactically valid and contains no keys beyond the required structure or prose.
+- `visual_research` names each genuinely different visual need separately, without inventing an entity the narration does not support.
 - Every spoken sentence is in [[LANGUAGE]], not another language.
 - No claim, number, date or quotation lacks support from the supplied material or from widely established knowledge.
 
