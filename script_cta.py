@@ -12,10 +12,13 @@ import hashlib
 import re
 
 FOLLOW_PATTERN = re.compile(
-    r"\b(follow|follows|following|subscribe|subscribed|subscribing)\b", re.IGNORECASE
+    r"\b(follow|follows|following|subscribe|subscribed|subscribing|"
+    r"ikuti|ikut|langganan)\b",
+    re.IGNORECASE,
 )
 COMMENT_PATTERN = re.compile(
-    r"\b(comment|comments|commented|reply|replies|let us know|tell us)\b",
+    r"\b(comment|comments|commented|reply|replies|let us know|tell us|"
+    r"komentar|pendapatmu|pendapat)\b",
     re.IGNORECASE,
 )
 

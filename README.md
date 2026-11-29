@@ -79,6 +79,60 @@ Cloudflare were out of quota.
   existing failover budget; the stage stops with a resumable status only when no
   route can recover within it, instead of skipping visual verification.
 
+## MM8 Tahap 4 — code visuals, centralized timeline & final QC
+
+A scene that finishes footage discovery without an approved clip is now covered
+by a documented, deterministic code-generated visual instead of stopping the run
+(or substituting an unrelated clip). Real footage always wins: the planning
+layer only runs for scenes with no usable, licensed, visually verified media.
+
+Priority order (`visual_fallback.PRIORITY_TIERS`, also written to
+`visual_plan.json`): real footage -> archive/documentation -> data visualisation
+-> explainer animation -> clearly labelled reconstruction illustration.
+
+- **Components** (`code_visuals.py`): animated timeline, location map, mechanism
+diagram, scientific/biological explainer, statistics chart, before/after
+comparison, infographic, conceptual simulation and process/structure diagram.
+Each takes a structured spec, visual parameters and a duration, and animates
+only content that exists in the narration. Numbers and years are read from the
+narration; nothing is invented.
+- **Determinism:** every frame is a pure function of the spec, the frame index
+and the fixed seed (`DEFAULT_SEED`), so identical input renders identical frames
+and a single frame can be rendered on its own. Rendering writes raw RGB frames
+into FFmpeg/libx264 at the project's 1080x1920/30 fps, so a code visual is a
+normal scene segment in the same edit and mix. Pillow is the only added
+dependency (declared in `requirements.txt`).
+- **Disclosure:** a generated visual is never presented as archive footage. The
+frame carries an on-screen label ("Illustrative visual - not archive footage",
+and map/simulation variants), and the scene's `code_visual_documentation`
+records type, purpose, data source, rendering parameters, generator module and
+component version, timing, and the illustrative/reconstruction flag. Rendering
+refuses an undocumented or undisclosed visual.
+- **Timeline** (`timeline.py`, `timeline.json`): one record of footage scenes,
+code visuals, voice-over sentences, subtitle events, music bed, sound effects,
+transitions and scene durations. `retime_scene` moves every later element with
+the changed scene so subtitles and voice-over stay in sync; `validate_timeline`
+reports gaps, missing sources, out-of-order scenes and duration drift.
+- **Final QC** (`qc.py`): samples one frame every 1.5 s
+(`QC_SAMPLE_INTERVAL_SECONDS`, 0.5-3.0) plus frames at scene starts/ends, writes
+`output/qc_contact_sheet.jpg` and `output/qc_key_frames.jpg`, and adds checks for
+black/empty frames, repeated frames, pixel aspect ratio, codec/pixel format,
+full-file decode errors, audio track length, unplanned silence, timeline
+consistency, render-vs-timeline duration, and code-visual documentation and
+disclosure. `qc_report.json` stores the sample review, container details,
+decoded errors, silence windows and the timeline verdict.
+
+Switches: `ENABLE_CODE_VISUALS` (default `true`) and
+`ALLOW_RECONSTRUCTION_VISUALS` (default `true`; set `false` to forbid the
+labelled-reconstruction tier). Scene failures are isolated: when every candidate
+for a scene is rejected (licence or visual verification) the scene is marked
+`unavailable` and the fallback stage may cover it with a labelled code visual;
+with `ENABLE_CODE_VISUALS=false` the original hard failure is restored. A scene
+left with no footage and no permitted visual stops the run before rendering
+instead of shipping a blank or unrelated cut. See
+[`TAHAP4_FINAL_REPORT.md`](TAHAP4_FINAL_REPORT.md) for the audit, test counts
+and the failure/recovery simulations.
+
 ## MM6 — reference-style production stages
 
 - **Language:** English (`SCRIPT_LANGUAGE=en`) is the project default, narrated

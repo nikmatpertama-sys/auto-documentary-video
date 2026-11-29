@@ -218,6 +218,8 @@ class LicenceGateTests(unittest.TestCase):
             "visual_queries": ["ant colony underground"],
         }
 
+    # Pins the strict contract: with generated visuals switched off, a scene
+    # without a legally reusable clip still ends the run.
     def test_unconfirmed_licence_candidate_is_never_downloaded(self):
         hit = {
             "source": "Wikimedia Commons",
@@ -237,6 +239,7 @@ class LicenceGateTests(unittest.TestCase):
                 patch.object(main, "OUT", Path(temp_dir)), \
                 patch.object(main, "FOOT", Path(temp_dir) / "footage"), \
                 patch.object(main, "VISION_REQUIRED", False), \
+                patch.object(main, "ENABLE_CODE_VISUALS", False), \
                 patch.object(main, "GROQ_KEYS", []), \
                 patch.object(main, "OPENROUTER_KEYS", []), \
                 patch.object(main, "GEMINI_KEYS", []), \
@@ -247,6 +250,41 @@ class LicenceGateTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, "could not obtain verified"):
                 main.fetch_footage({"scenes": [self._scene()]})
             download.assert_not_called()
+
+    def test_unconfirmed_licence_scene_is_isolated_not_substituted(self):
+        hit = {
+            "source": "Wikimedia Commons",
+            "id": "2",
+            "title": "Ant colony underground",
+            "url": "https://upload.wikimedia.org/ant.webm",
+            "page_url": "https://commons.wikimedia.org/wiki/File:Ant.webm",
+            "width": 1080,
+            "height": 1920,
+            "duration": 20,
+            "metadata": "Ant colony underground tunnels",
+            "tags": "Ant colony underground tunnels",
+            "creator": "Someone",
+            "license": "See file page",
+        }
+        scene = self._scene()
+        with tempfile.TemporaryDirectory() as temp_dir, \
+                patch.object(main, "OUT", Path(temp_dir)), \
+                patch.object(main, "FOOT", Path(temp_dir) / "footage"), \
+                patch.object(main, "VISION_REQUIRED", False), \
+                patch.object(main, "ENABLE_CODE_VISUALS", True), \
+                patch.object(main, "GROQ_KEYS", []), \
+                patch.object(main, "OPENROUTER_KEYS", []), \
+                patch.object(main, "GEMINI_KEYS", []), \
+                patch.object(main, "CLOUDFLARE_CREDENTIALS", []), \
+                patch.object(main, "search_all_footage_sources", return_value=[hit]), \
+                patch.object(main, "download_stream") as download:
+            (Path(temp_dir) / "footage").mkdir(parents=True, exist_ok=True)
+            main.fetch_footage({"scenes": [scene]})
+            download.assert_not_called()
+        self.assertFalse(scene.get("media_file"))
+        self.assertEqual(scene["visual_status"], "unavailable")
+        self.assertRegex(scene["visual_failure_reason"].lower(), "licen")
+        self.assertNotIn("code_visual", scene)
 
 
 class VoiceProviderTests(unittest.TestCase):

@@ -50,11 +50,12 @@ SCRIPT = (
     "Setiap penemuan baru dari kedalaman mengingatkan kita bahwa laut masih "
     "menyimpan banyak rahasia yang belum terbaca. "
     "Setiap ekspedisi membawa pulang data yang belum pernah ada sebelumnya, dan "
-    "sebagian besar dasar laut masih menunggu untuk dijelajahi."
+    "sebagian besar dasar laut masih menunggu untuk dijelajahi. "
+    "Ikuti channel ini untuk dokumenter berikutnya, dan tulis pendapatmu di komentar."
 )
 
 _SENTENCES = [sentence.strip() + "." for sentence in SCRIPT.split(".") if sentence.strip()]
-_GROUP_SIZES = [2, 2, 2, 2, 1, 1, 1, 1]  # 12 sentences -> exactly 8 scenes
+_GROUP_SIZES = [2, 2, 2, 2, 1, 1, 1, 2]  # 13 sentences -> exactly 8 scenes
 _QUERIES = [
     ("ocean surface from above", ["aerial blue ocean water", "sea horizon wide shot"]),
     ("deep sea sunlight fading", ["underwater light rays", "dark ocean water column"]),
@@ -122,6 +123,8 @@ def main():
 
     import main as pipeline
     import qc as qc_module
+    import timeline as timeline_module
+    import visual_fallback
 
     print(f"Workdir: {workdir}")
     clips = build_clips(Path("output") / "footage")
@@ -140,6 +143,16 @@ def main():
         scene["license"] = "Generated locally; no third-party rights"
         scene["visual_type"] = "footage"
 
+    # Simulate scenes whose discovery found no usable clip: they must be covered
+    # by a documented code visual instead of silently rendering nothing.
+    code_scene_numbers = [
+        int(item) for item in (os.getenv("E2E_CODE_VISUAL_SCENES", "").split(",")) if item.strip()
+    ]
+    for number in code_scene_numbers:
+        if 1 <= number <= len(plan["scenes"]):
+            plan["scenes"][number - 1].pop("media_file", None)
+            plan["scenes"][number - 1]["visual_status"] = "failed"
+
     Path("plan.json").write_text(
         json.dumps(plan, indent=2, ensure_ascii=False), encoding="utf-8"
     )
@@ -156,8 +169,44 @@ def main():
             "harness if the fixture is short."
         )
 
+    spans = pipeline.scene_durations(plan, sentence_events, total_duration)
+    if code_scene_numbers:
+        visual_fallback.apply_fallbacks(plan, [span[2] for span in spans], enabled=True)
+        visual_fallback.write_visual_plan(visual_fallback.plan_fallbacks(
+            plan, [span[2] for span in spans], enabled=True
+        ), "visual_plan.json")
+    Path("plan.json").write_text(
+        json.dumps(plan, indent=2, ensure_ascii=False), encoding="utf-8"
+    )
+
     pipeline.render(plan, sentence_events, total_duration)
-    report = qc_module.run_qc("documentary.mp4", plan, total_duration)
+
+    timeline = timeline_module.build_timeline(
+        plan,
+        spans,
+        sentence_events,
+        total_duration,
+        fps=pipeline.FPS,
+        width=pipeline.W,
+        height=pipeline.H,
+        captions_path=Path("output") / "captions.ass",
+        music={"path": Path("output") / "music_bed.wav"}
+        if pipeline.PIPELINE_STATE.get("music_bed")
+        else None,
+        sfx={"path": Path("output") / "sfx_track.wav",
+             "events": [{"kind": "whoosh", "at": span[0]} for span in spans[1:]]}
+        if pipeline.PIPELINE_STATE.get("sound_design")
+        else None,
+        output_dir="output",
+    )
+    timeline_module.save_timeline(timeline, "timeline.json")
+    for problem in timeline_module.timeline_summary(timeline)["problems"]:
+        print("Timeline warning:", problem)
+
+    report = qc_module.run_qc(
+        "documentary.mp4", plan, total_duration,
+        timeline=timeline, fps=pipeline.FPS, output_dir="output",
+    )
     qc_module.write_qc_report(report)
     Path("timing.json").write_text(
         json.dumps(

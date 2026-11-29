@@ -8,8 +8,11 @@ recorded in ``qc_report.json``.
 from __future__ import annotations
 
 import json
+import math
 import re
+import shutil
 import subprocess
+import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -20,6 +23,16 @@ EXPECTED_WIDTH = 1080
 EXPECTED_HEIGHT = 1920
 MIN_AUDIO_MEAN_DB = -38.0  # catches a silent / near-silent mix
 MAX_AUDIO_PEAK_DB = -0.1   # catches clipping
+
+# Tahap 4 frame review: a contact sheet is sampled every 1-2 seconds, plus
+# explicit frames at scene boundaries and planned action points.
+SAMPLE_INTERVAL_SECONDS = 1.5
+MIN_FRAME_LUMA = 8.0          # mean Y below this is a candidate black frame
+MIN_FRAME_SPREAD = 2.5        # ...unless the frame still carries detail
+MIN_VISIBLE_LUMA = 12.0       # dim frames are reported, not failed
+DUPLICATE_FRAME_DISTANCE = 2.5  # 8x8 signature distance treated as a repeat
+MAX_DUPLICATE_RATIO = 0.35      # above this the cut is repeating itself
+UNPLANNED_SILENCE_SECONDS = 2.0
 
 
 def _ffprobe_json(path, args):
@@ -106,6 +119,230 @@ def detect_black_frames(path, min_duration=0.5, pixel_threshold=0.10):
     ]
 
 
+def _safe_float(value):
+    try:
+        return round(float(value), 3)
+    except (TypeError, ValueError):
+        return None
+
+
+def probe_container(path):
+    data = _ffprobe_json(path, ["-show_streams", "-show_format"])
+    streams = data.get("streams") or []
+    video = next((s for s in streams if s.get("codec_type") == "video"), {})
+    audio = next((s for s in streams if s.get("codec_type") == "audio"), {})
+    container = data.get("format") or {}
+
+    def parse_rate(raw):
+        try:
+            numerator, denominator = str(raw or "0/1").split("/", 1)
+            return round(float(numerator) / float(denominator or 1), 3)
+        except (ValueError, ZeroDivisionError):
+            return 0.0
+
+    return {
+        "video_codec": video.get("codec_name"),
+        "audio_codec": audio.get("codec_name"),
+        "pix_fmt": video.get("pix_fmt"),
+        "sample_aspect_ratio": video.get("sample_aspect_ratio") or "1:1",
+        "fps": parse_rate(video.get("avg_frame_rate") or video.get("r_frame_rate")),
+        "video_duration": _safe_float(video.get("duration")),
+        "audio_duration": _safe_float(audio.get("duration")),
+        "container": container.get("format_name"),
+        "bit_rate": _safe_float(container.get("bit_rate")),
+    }
+
+
+def sample_frame_signatures(path, interval=SAMPLE_INTERVAL_SECONDS):
+    """Periodic 8x8 grey signatures: one decode pass, no extra dependency."""
+    binary = shutil.which("ffmpeg")
+    if not binary or not Path(path).is_file():
+        return []
+    interval = max(0.2, float(interval))
+    result = subprocess.run(
+        [binary, "-v", "error", "-i", str(path),
+         "-vf", "fps=1/{:.4f},scale=8:8,format=gray".format(interval),
+         "-f", "rawvideo", "-"],
+        capture_output=True,
+    )
+    data = result.stdout or b""
+    samples = []
+    for index in range(len(data) // 64):
+        block = data[index * 64:(index + 1) * 64]
+        samples.append({
+            "time": round(index * interval, 3),
+            "mean": round(sum(block) / 64.0, 2),
+            "signature": block,
+        })
+    return samples
+
+
+def _signature_distance(first, second):
+    return sum(abs(a - b) for a, b in zip(first, second)) / float(len(first) or 1)
+
+
+def _signature_spread(signature):
+    """Contrast inside the sampled frame: 0 for a flat (empty) picture."""
+    values = list(signature or b"")
+    if len(values) < 2:
+        return 0.0
+    average = sum(values) / float(len(values))
+    variance = sum((value - average) ** 2 for value in values) / float(len(values))
+    return variance ** 0.5
+
+
+def analyze_frame_samples(samples):
+    """Classify sampled frames: empty/black, and how much the picture repeats."""
+    samples = list(samples or [])
+    # A dark frame is only "empty" when it has no detail at all; a deliberately
+    # dark infographic still carries text and panels.
+    dark = [
+        item["time"] for item in samples
+        if item["mean"] < MIN_FRAME_LUMA
+        and _signature_spread(item["signature"]) < MIN_FRAME_SPREAD
+    ]
+    low_light = [item["time"] for item in samples if item["mean"] < MIN_VISIBLE_LUMA]
+    distances = []
+    duplicates = []
+    for previous, current in zip(samples, samples[1:]):
+        distance = _signature_distance(previous["signature"], current["signature"])
+        distances.append(round(distance, 3))
+        if distance < DUPLICATE_FRAME_DISTANCE:
+            duplicates.append([previous["time"], current["time"]])
+    ratio = (len(duplicates) / float(len(distances))) if distances else 0.0
+    return {
+        "samples": len(samples),
+        "dark_frames": dark,
+        "low_light_frames": low_light,
+        "duplicate_pairs": duplicates[:40],
+        "duplicate_ratio": round(ratio, 3),
+        "min_mean_luma": min([item["mean"] for item in samples], default=None),
+        "mean_luma": round(sum(item["mean"] for item in samples) / len(samples), 2) if samples else None,
+        "mean_spread": round(
+            sum(_signature_spread(item["signature"]) for item in samples) / len(samples), 2
+        ) if samples else None,
+    }
+
+
+def build_contact_sheet(video, path, duration, interval=SAMPLE_INTERVAL_SECONDS, columns=6):
+    """Tile one frame every 1-2 seconds into a single review image."""
+    binary = shutil.which("ffmpeg")
+    if not binary or not Path(video).is_file() or not duration:
+        return None
+    interval = max(0.2, float(interval))
+    expected = max(1, int(math.floor(float(duration) / interval)) + 1)
+    rows = max(1, int(math.ceil(expected / float(columns))))
+    destination = Path(path)
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    command = [
+        binary, "-y", "-v", "error", "-i", str(video),
+        "-vf", "fps=1/{:.4f},scale=216:384,tile={}x{}:padding=4:margin=4".format(
+            interval, columns, rows),
+        "-frames:v", "1", "-q:v", "3", str(destination),
+    ]
+    result = subprocess.run(command, capture_output=True, text=True)
+    if result.returncode != 0 or not destination.is_file():
+        return None
+    return destination
+
+
+def _default_key_timestamps(timeline, duration):
+    timestamps = []
+    for item in (((timeline or {}).get("tracks") or {}).get("video") or {}).get("items") or []:
+        start = float(item.get("start") or 0)
+        end = float(item.get("end") or 0)
+        timestamps.append(round(start + 0.2, 3))
+        timestamps.append(round(max(start, end - 0.3), 3))
+    if not timestamps and duration:
+        timestamps = [round(float(duration) * fraction, 3) for fraction in (0.05, 0.25, 0.5, 0.75, 0.95)]
+    unique = []
+    for value in timestamps:
+        if duration and 0 <= value < float(duration) and value not in unique:
+            unique.append(value)
+    return unique[:12]
+
+
+def build_key_frame_sheet(video, path, timestamps, columns=4):
+    """Contact sheet of the decisive moments (scene starts and ends)."""
+    binary = shutil.which("ffmpeg")
+    if not binary or not Path(video).is_file() or not timestamps:
+        return None
+    destination = Path(path)
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="qc_keyframes_") as tmp:
+        frames = []
+        for index, timestamp in enumerate(timestamps):
+            frame_path = Path(tmp) / "key_{:02d}.jpg".format(index)
+            result = subprocess.run(
+                [binary, "-y", "-v", "error", "-ss", "{:.3f}".format(float(timestamp)),
+                 "-i", str(video), "-frames:v", "1",
+                 "-vf", "scale=216:384", "-q:v", "3", str(frame_path)],
+                capture_output=True, text=True,
+            )
+            if result.returncode == 0 and frame_path.is_file():
+                frames.append(frame_path)
+        if not frames:
+            return None
+        rows = max(1, int(math.ceil(len(frames) / float(columns))))
+        tile = subprocess.run(
+            [binary, "-y", "-v", "error", "-framerate", "1",
+             "-i", str(Path(tmp) / "key_%02d.jpg"),
+             "-vf", "tile={}x{}:padding=4:margin=4".format(columns, rows),
+             "-frames:v", "1", "-q:v", "3", str(destination)],
+            capture_output=True, text=True,
+        )
+    if tile.returncode != 0 or not destination.is_file():
+        return None
+    return destination
+
+
+def detect_decode_errors(path):
+    """Decode the whole file; any error line means the file is not clean."""
+    binary = shutil.which("ffmpeg")
+    if not binary:
+        return ["ffmpeg is not available"]
+    result = subprocess.run(
+        [binary, "-v", "error", "-i", str(path), "-f", "null", "-"],
+        capture_output=True, text=True,
+    )
+    text = (result.stderr or "").strip()
+    if not text:
+        return []
+    return [line.strip() for line in text.splitlines() if line.strip()][:20]
+
+
+def detect_silence_windows(path, min_duration=1.2, noise_db=-45):
+    binary = shutil.which("ffmpeg")
+    if not binary:
+        return []
+    result = subprocess.run(
+        [binary, "-hide_banner", "-nostats", "-i", str(path), "-vn",
+         "-af", "silencedetect=noise={}dB:d={}".format(noise_db, min_duration),
+         "-f", "null", "-"],
+        capture_output=True, text=True,
+    )
+    text = (result.stderr or "") + (result.stdout or "")
+    windows = []
+    start = None
+    for line in text.splitlines():
+        start_match = re.search(r"silence_start:\s*(-?\d+(?:\.\d+)?)", line)
+        if start_match:
+            start = float(start_match.group(1))
+            continue
+        end_match = re.search(r"silence_end:\s*(-?\d+(?:\.\d+)?)", line)
+        if end_match and start is not None:
+            end = float(end_match.group(1))
+            windows.append({"start": round(start, 3), "end": round(end, 3),
+                            "duration": round(end - start, 3)})
+            start = None
+    return windows
+
+
+def track_events(timeline, track):
+    entry = ((timeline or {}).get("tracks") or {}).get(track) or {}
+    return list(entry.get("items") or [])
+
+
 def count_caption_events(captions_path):
     path = Path(captions_path)
     if not path.is_file():
@@ -116,13 +353,31 @@ def count_caption_events(captions_path):
     )
 
 
-def run_qc(final_path, plan, voice_duration, captions_path="output/captions.ass"):
+def run_qc(
+    final_path,
+    plan,
+    voice_duration,
+    captions_path="output/captions.ass",
+    *,
+    timeline=None,
+    fps=None,
+    output_dir=".",
+    build_sheets=True,
+    sample_interval=SAMPLE_INTERVAL_SECONDS,
+    key_timestamps=None,
+):
     """Evaluate the finished file. Critical problems raise RuntimeError."""
     media = probe_media(final_path)
+    container = probe_container(final_path)
     loudness = probe_loudness(final_path)
     blacks = detect_black_frames(final_path)
+    decode_errors = detect_decode_errors(final_path)
+    silence_windows = detect_silence_windows(final_path)
+    samples = sample_frame_signatures(final_path, sample_interval)
+    frame_review = analyze_frame_samples(samples)
     caption_events = count_caption_events(captions_path)
     script = str((plan or {}).get("script") or "")
+    words = len(script.split())
     scenes = len((plan or {}).get("scenes") or [])
 
     checks = []
@@ -191,12 +446,17 @@ def run_qc(final_path, plan, voice_duration, captions_path="output/captions.ass"
     plan_scenes = list((plan or {}).get("scenes") or [])
     missing_media = [
         index for index, scene in enumerate(plan_scenes, 1)
-        if not scene.get("media_file") or not Path(str(scene.get("media_file"))).is_file()
+        if not scene.get("code_visual")
+        and (
+            not scene.get("media_file")
+            or not Path(str(scene.get("media_file"))).is_file()
+        )
     ]
     add(
-        "every_scene_has_footage",
+        "every_scene_has_a_visual_source",
         bool(plan_scenes) and not missing_media,
-        "all scenes have a media file" if not missing_media else f"missing for scenes {missing_media}",
+        "every scene has footage or a documented code visual" if not missing_media
+        else f"missing for scenes {missing_media}",
     )
 
     unverified = [
@@ -237,6 +497,160 @@ def run_qc(final_path, plan, voice_duration, captions_path="output/captions.ass"
         critical=False,
     )
 
+    # ---- Tahap 4: periodic frame review, container integrity, disclosure ----
+    add(
+        "no_black_or_empty_frames",
+        not frame_review["dark_frames"],
+        "every sampled frame has picture content" if not frame_review["dark_frames"]
+        else "empty/black frames at {}".format(frame_review["dark_frames"][:6]),
+    )
+    add(
+        "picture_changes_across_the_cut",
+        frame_review["duplicate_ratio"] <= MAX_DUPLICATE_RATIO,
+        "{:.0f}% of sampled frames repeat the previous one".format(
+            frame_review["duplicate_ratio"] * 100.0),
+        critical=False,
+    )
+    low_light_ratio = len(frame_review["low_light_frames"]) / float(
+        max(1, frame_review["samples"])
+    )
+    add(
+        "frames_readable_on_phones",
+        low_light_ratio <= 0.25,
+        "{:.0f}% of sampled frames are dim (mean Y < {:.0f})".format(
+            low_light_ratio * 100.0, MIN_VISIBLE_LUMA),
+        critical=False,
+    )
+    aspect = str(container.get("sample_aspect_ratio") or "1:1")
+    add(
+        "pixel_aspect_ratio_square",
+        aspect in ("1:1", "1/1", "0:1", "0/1", "N/A", "unknown"),
+        "sample aspect ratio {}".format(aspect),
+    )
+    add(
+        "codec_and_pixel_format_valid",
+        container.get("video_codec") == "h264"
+        and container.get("audio_codec") == "aac"
+        and container.get("pix_fmt") == "yuv420p",
+        "video {}, audio {}, pix_fmt {}".format(
+            container.get("video_codec"), container.get("audio_codec"), container.get("pix_fmt")),
+    )
+    add(
+        "video_decodes_without_errors",
+        not decode_errors,
+        "clean decode" if not decode_errors else "; ".join(decode_errors[:3])[:400],
+    )
+    if fps:
+        add(
+            "frame_rate_matches_configuration",
+            abs(float(container.get("fps") or 0) - float(fps)) <= 0.5,
+            "{} fps (configured {})".format(container.get("fps"), fps),
+            critical=False,
+        )
+    audio_duration = container.get("audio_duration")
+    video_duration = container.get("video_duration") or media["duration"]
+    add(
+        "audio_track_matches_video_length",
+        audio_duration is not None and abs(float(audio_duration) - float(video_duration)) <= 0.6,
+        "audio {}s vs video {}s".format(audio_duration, video_duration),
+    )
+
+    planned_gaps = []
+    voice_events = [
+        event for event in track_events(timeline, "voiceover")
+        if event.get("end") is not None
+    ]
+    for previous, current in zip(voice_events, voice_events[1:]):
+        gap_start = float(previous.get("end") or 0)
+        gap_end = float(current.get("start") or 0)
+        if gap_end - gap_start >= 0.4:
+            planned_gaps.append((gap_start, gap_end))
+    unplanned = []
+    for window in silence_windows:
+        if float(window.get("duration") or 0) < UNPLANNED_SILENCE_SECONDS:
+            continue
+        covered = any(
+            min(float(window["end"]), gap_end) - max(float(window["start"]), gap_start) >= 0.5 * float(window["duration"])
+            for gap_start, gap_end in planned_gaps
+        )
+        tail = float(window["start"]) >= float(media["duration"]) - 1.5
+        if not covered and not tail:
+            unplanned.append(window)
+    add(
+        "no_unplanned_audio_silence",
+        not unplanned,
+        "none" if not unplanned else "silent stretch(es) at {}".format(
+            [item["start"] for item in unplanned][:6]),
+        critical=False,
+    )
+
+    undocumented_visuals = []
+    for index, scene in enumerate(plan_scenes, 1):
+        if not scene.get("code_visual"):
+            continue
+        record = scene.get("code_visual_documentation") or {}
+        missing = [
+            key for key in (
+                "visual_type", "purpose", "data_source", "rendering_params", "generator",
+                "timing", "component_version", "illustrative",
+            )
+            if key not in record
+        ]
+        if missing or not record.get("disclosure"):
+            undocumented_visuals.append({"scene": index, "missing": missing or ["disclosure"]})
+        if scene.get("media_file"):
+            undocumented_visuals.append({"scene": index, "missing": ["footage replaced by a code visual"]})
+    add(
+        "code_visuals_documented_and_disclosed",
+        not undocumented_visuals,
+        "no code visuals in this cut" if not undocumented_visuals and not any(
+            scene.get("code_visual") for scene in plan_scenes
+        ) else ("every generated visual is documented and labelled" if not undocumented_visuals
+                else "undocumented: {}".format(undocumented_visuals[:4])),
+    )
+
+    timeline_problems = []
+    if timeline:
+        import timeline as timeline_module
+
+        timeline_problems = timeline_module.validate_timeline(timeline)
+        add(
+            "timeline_is_consistent",
+            not timeline_problems,
+            "all tracks line up" if not timeline_problems else "; ".join(timeline_problems[:4]),
+            critical=False,
+        )
+        add(
+            "render_matches_timeline_duration",
+            abs(float(media["duration"]) - float(timeline.get("duration") or 0)) <= 1.0,
+            "render {:.2f}s vs timeline {:.2f}s".format(
+                float(media["duration"]), float(timeline.get("duration") or 0)),
+        )
+
+    contact_sheet_path = None
+    key_frame_sheet_path = None
+    key_frame_times = []
+    if build_sheets:
+        contact_sheet_path = build_contact_sheet(
+            final_path, Path(output_dir) / "qc_contact_sheet.jpg", media["duration"], sample_interval
+        )
+        key_frame_times = list(key_timestamps or []) or _default_key_timestamps(timeline, media["duration"])
+        key_frame_sheet_path = build_key_frame_sheet(
+            final_path, Path(output_dir) / "qc_key_frames.jpg", key_frame_times
+        )
+    add(
+        "contact_sheet_review_available",
+        bool(contact_sheet_path),
+        "one frame every {:.1f}s".format(float(sample_interval))
+        if contact_sheet_path else "contact sheet could not be built",
+        critical=False,
+    )
+
+    frame_review["contact_sheet"] = str(contact_sheet_path) if contact_sheet_path else None
+    frame_review["key_frame_sheet"] = str(key_frame_sheet_path) if key_frame_sheet_path else None
+    frame_review["key_timestamps"] = key_frame_times
+    frame_review["sample_interval"] = float(sample_interval)
+
     report = {
         "video": media,
         "voice_duration": round(float(voice_duration), 3),
@@ -246,6 +660,16 @@ def run_qc(final_path, plan, voice_duration, captions_path="output/captions.ass"
         "script_words": words,
         "scenes": scenes,
         "checks": checks,
+        "container": container,
+        "decode_errors": decode_errors,
+        "silence_windows": silence_windows,
+        "frame_review": frame_review,
+        "timeline": {
+            "duration": (timeline or {}).get("duration"),
+            "scenes": len(((timeline or {}).get("tracks") or {}).get("video", {}).get("items") or []),
+            "problems": timeline_problems,
+        } if timeline else None,
+        "qc_version": "tahap4",
         "status": "fail" if any(c["status"] == "fail" for c in checks) else "pass",
         "checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
     }

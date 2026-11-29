@@ -377,6 +377,9 @@ class MM5SelectionIntegrationTests(unittest.TestCase):
                     OUT=root / "output",
                     FOOT=root / "output" / "footage",
                     CACHE=root / ".api-cache",
+                    # This test pins the pre-Tahap 4 fail-closed contract: without
+                    # generated visuals a rejected candidate ends the run.
+                    ENABLE_CODE_VISUALS=False,
                     GROQ_KEYS=["unit-test-key"],
                     OPENROUTER_KEYS=[],
                     GEMINI_KEYS=[],
@@ -727,13 +730,14 @@ class MM7FramingStatusTests(unittest.TestCase):
                          main.ASSET_CROP_INVALID)
 
     def test_planner_composition_rejection_is_a_visual_rejection(self):
-        with self.assertRaisesRegex(RuntimeError, "could not obtain verified relevant footage"):
-            self._run(
-                main.CropCompositionRejected(
-                    "Required scene content cannot be kept inside one vertical crop"
-                ),
-                [(True, 0.94, "Original frames show the requested tiger.", "TestVision")],
-            )
+        with patch.object(main, "ENABLE_CODE_VISUALS", False):
+            with self.assertRaisesRegex(RuntimeError, "could not obtain verified relevant footage"):
+                self._run(
+                    main.CropCompositionRejected(
+                        "Required scene content cannot be kept inside one vertical crop"
+                    ),
+                    [(True, 0.94, "Original frames show the requested tiger.", "TestVision")],
+                )
 
 
 if __name__ == "__main__":

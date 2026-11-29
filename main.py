@@ -24,9 +24,12 @@ from email.utils import parsedate_to_datetime
 import requests
 import edge_tts
 
+import code_visuals
 import footage_discovery
 import footage_license
 import scene_manifest
+import timeline as timeline_module
+import visual_fallback
 import footage_queries
 import qc as qc_module
 import reference_style
@@ -412,6 +415,20 @@ VISION_REQUIRED = os.getenv("FOOTAGE_VISION_REQUIRED", "true").strip().lower() n
 # Search more of the metadata-ranked pool before declaring a scene impossible.
 VISION_CANDIDATE_LIMIT = max(
     1, min(50, int(os.getenv("FOOTAGE_VISION_CANDIDATE_LIMIT", "36")))
+)
+
+# Tahap 4: when real footage is unavailable, a documented code-generated visual
+# may explain the scene. It never replaces footage that exists, and a labelled
+# reconstruction can be refused explicitly.
+ENABLE_CODE_VISUALS = os.getenv("ENABLE_CODE_VISUALS", "true").strip().lower() not in (
+    "0", "false", "no", "off"
+)
+ALLOW_RECONSTRUCTION_VISUALS = os.getenv(
+    "ALLOW_RECONSTRUCTION_VISUALS", "true"
+).strip().lower() not in ("0", "false", "no", "off")
+# Final QC samples one frame every 1-2 seconds for the contact-sheet review.
+QC_SAMPLE_INTERVAL_SECONDS = max(
+    0.5, min(3.0, float(os.getenv("QC_SAMPLE_INTERVAL_SECONDS", "1.5")))
 )
 
 # MM4: official Coverr API search for free, authentic native 9:16 vertical stock footage.
@@ -8052,11 +8069,31 @@ def fetch_footage(plan):
                     "No candidate could be downloaded and visually verified."
                 )
 
+            if scene_license_rejections:
+                reason += (
+                    f" {len(scene_license_rejections)} candidate(s) rejected "
+                    "because their reuse licence could not be confirmed."
+                )
+
             if download_errors:
                 reason += (
                     " Details: "
                     + " | ".join(download_errors[:4])
                 )
+
+            if ENABLE_CODE_VISUALS:
+                # Tahap 4: this scene is isolated instead of ending the run. No
+                # footage and no diagram is substituted here; the fallback stage
+                # may attach a documented, labelled visual for it.
+                scene["visual_status"] = "unavailable"
+                scene["visual_failure_reason"] = str(reason)[:600]
+                scene["visual_type"] = "unavailable"
+                print(
+                    f"Scene {i}: no verified relevant footage ({str(reason)[:200]}). "
+                    "The scene is left for the documented code-visual fallback; "
+                    "available real footage is never replaced."
+                )
+                continue
 
             raise RuntimeError(
                 f"Scene {i} could not obtain verified relevant footage. "
@@ -9227,6 +9264,54 @@ def render_footage_scene(
     run(cmd)
 
 
+def ensure_every_scene_has_a_visual_source(plan):
+    """Tahap 4: every scene must have footage or a documented code visual."""
+    uncovered = [
+        index for index, scene in enumerate((plan or {}).get("scenes") or [], 1)
+        if not scene.get("media_file") and not scene.get("code_visual")
+    ]
+    if uncovered:
+        raise RuntimeError(
+            "Scenes {} have neither approved footage nor a permitted code visual. "
+            "The run stops before rendering instead of shipping a blank or "
+            "unrelated scene.".format(uncovered)
+        )
+    return True
+
+
+def render_code_visual_scene(scene, duration, output):
+    """Render a documented, deterministic code visual for a scene without footage."""
+    spec = scene.get("code_visual")
+    if not isinstance(spec, dict):
+        raise RuntimeError(
+            "Scene has no code visual specification; rendering stopped instead of "
+            "substituting an unrelated visual."
+        )
+    record = scene.get("code_visual_documentation") or {}
+    missing = code_visuals.documentation_errors(record)
+    if missing:
+        raise RuntimeError(
+            "Refusing to render an undocumented code visual; missing documentation: "
+            + ", ".join(missing)
+        )
+    if record.get("illustrative") and not record.get("disclosure"):
+        raise RuntimeError(
+            "Refusing to render an illustrative visual without an on-screen disclosure."
+        )
+    code_visuals.render_scene_video(
+        spec,
+        output,
+        duration,
+        fps=FPS,
+        width=W,
+        height=H,
+        preset=X264_PRESET,
+        crf="20",
+        log=lambda message: print(message),
+    )
+    return output
+
+
 def build_sfx_track(total_duration, scene_starts):
     """Mix locally synthesised whooshes at cuts plus one hook impact.
 
@@ -9311,6 +9396,22 @@ def render(plan, sentence_events, total_duration):
                 and scene.get("smart_vertical_reframe", {}).get("mode")
                 in (DYNAMIC_CROP_MODE, WHOLE_FRAME_FIT_MODE)
                 else None,
+            )
+
+        elif isinstance(scene.get("code_visual"), dict):
+            # Tahap 4: only a scene that finished footage discovery without an
+            # approved clip may be explained by a documented code visual.
+            code_visual_type = str((scene.get("code_visual") or {}).get("visual_type") or "visual")
+            print(
+                f"Scene {i}: no approved footage; rendering documented code visual "
+                f"({code_visual_type})."
+            )
+            render_code_visual_scene(scene, duration, output)
+
+        elif source and not Path(source).exists():
+            raise RuntimeError(
+                f"Scene {i} points at footage that is missing on disk ({source}). "
+                "Rendering stopped instead of silently replacing a verified clip."
             )
 
         else:
@@ -9778,6 +9879,35 @@ def main():
     fetch_footage(plan)
     finish_pipeline_stage()
 
+    # Tahap 4: a scene that finished footage discovery without an approved clip
+    # may be explained by a documented code-generated visual. Available real
+    # footage is never replaced, and every generated visual is labelled.
+    _fallback_summary = {"scenes": 0, "tiers": {}, "code_visuals": 0, "footage_scenes": 0}
+    try:
+        _visual_spans = scene_durations(plan, sentence_events, total_duration)
+        _fallback_plans = visual_fallback.apply_fallbacks(
+            plan,
+            [span[2] for span in _visual_spans],
+            enabled=ENABLE_CODE_VISUALS,
+            allow_reconstruction=ALLOW_RECONSTRUCTION_VISUALS,
+            fps=FPS,
+            width=W,
+            height=H,
+        )
+        visual_fallback.write_visual_plan(_fallback_plans, "visual_plan.json")
+        _fallback_summary = visual_fallback.visual_plan_summary(_fallback_plans)
+        PIPELINE_STATE["visual_plan"] = _fallback_summary
+        print(
+            "Visual plan: {} scene(s) covered by footage, {} documented code "
+            "visual(s).".format(
+                _fallback_summary["footage_scenes"], _fallback_summary["code_visuals"]
+            )
+        )
+    except Exception as _visual_exc:
+        print(f"Code visual planning warning: {str(_visual_exc)[:300]}")
+
+    ensure_every_scene_has_a_visual_source(plan)
+
     # Tahap 3: sync footage results into the centralized manifest.
     try:
         for _manifest_name in ("scene_manifest.json", "production_manifest.json", "manifest.json"):
@@ -9791,7 +9921,7 @@ def main():
                 _record = _sm.scene(_i)
                 if _record is None:
                     continue
-                if _scene.get("media_file"):
+                if _scene.get("media_file") or _scene.get("code_visual"):
                     _sm.set_status(_record["scene_id"], scene_manifest.STATUS_APPROVED)
                 elif _scene.get("visual_status") in ("failed", "rejected"):
                     _sm.set_status(_record["scene_id"], "needs_replacement", last_error=str(_scene.get("visual_status")))
@@ -9814,17 +9944,64 @@ def main():
             _sm.sync_from_plan(plan, stage="video_rendering")
             for _i, _scene in enumerate(plan.get("scenes") or [], 1):
                 _record = _sm.scene(_i)
-                if _record is not None and _scene.get("media_file"):
+                if _record is not None and (_scene.get("media_file") or _scene.get("code_visual")):
                     _sm.set_status(_record["scene_id"], scene_manifest.STATUS_RENDERED)
             scene_manifest.save_scene_manifest(_sm, _manifest_path)
     except Exception as _manifest_exc:
         print(f"Scene manifest render sync warning: {str(_manifest_exc)[:300]}")
+
+    # Tahap 4: one centralized timeline for footage, code visuals, voice-over,
+    # subtitles, music, sound effects, transitions and scene durations.
+    _timeline = None
+    try:
+        _timeline_spans = scene_durations(plan, sentence_events, total_duration)
+        _sfx_events = []
+        if SFX_ENABLED and PIPELINE_STATE.get("sound_design"):
+            _sfx_events = [{"kind": "impact", "at": 0.55}] + [
+                {"kind": "whoosh", "at": span[0]} for span in _timeline_spans[1:]
+            ]
+        _timeline = timeline_module.build_timeline(
+            plan,
+            _timeline_spans,
+            sentence_events,
+            total_duration,
+            fps=FPS,
+            width=W,
+            height=H,
+            captions_path=OUT / "captions.ass",
+            music={"path": OUT / "music_bed.wav", "gain_db": MUSIC_GAIN_DB}
+            if PIPELINE_STATE.get("music_bed")
+            else None,
+            sfx={"path": OUT / "sfx_track.wav", "events": _sfx_events},
+            transition="cut",
+            output_dir=str(OUT),
+        )
+        timeline_module.save_timeline(_timeline, "timeline.json")
+        _timeline_summary = timeline_module.timeline_summary(_timeline)
+        PIPELINE_STATE["timeline"] = _timeline_summary
+        for _problem in _timeline_summary.get("problems") or []:
+            print(f"Timeline warning: {_problem}")
+        print(
+            "Timeline: {duration:.2f}s, {scenes} scene(s) ({code} code visual(s)), "
+            "{subs} subtitle event(s).".format(
+                duration=float(_timeline_summary.get("duration") or 0),
+                scenes=_timeline_summary.get("scenes", 0),
+                code=_timeline_summary.get("code_visual_scenes", 0),
+                subs=_timeline_summary.get("subtitle_events", 0),
+            )
+        )
+    except Exception as _timeline_exc:
+        print(f"Timeline build warning: {str(_timeline_exc)[:300]}")
 
     start_pipeline_stage("quality_control")
     print("7/8 Running final quality control...")
     qc_report = qc_module.run_qc(
         "documentary.mp4", plan, total_duration,
         captions_path=str(OUT / "captions.ass"),
+        timeline=_timeline,
+        fps=FPS,
+        output_dir=str(OUT),
+        sample_interval=QC_SAMPLE_INTERVAL_SECONDS,
     )
     qc_module.write_qc_report(qc_report)
     copyright_report = reference_style.build_copyright_report(
@@ -9846,7 +10023,8 @@ def main():
     print(
         "8/8 Production complete: documentary.mp4, plan.json, credits.txt, "
         "timing.json, research.json, fact_check.json, copyright_report.json, "
-        "qc_report.json"
+        "qc_report.json, scene manifest, timeline.json, visual_plan.json and the "
+        "QC contact sheets"
     )
 
 
