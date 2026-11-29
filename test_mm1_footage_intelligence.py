@@ -259,12 +259,19 @@ class MM1AdaptiveRetryIntegrationTests(unittest.TestCase):
             }
             searched_queries = []
             visual_calls = []
+            retry_state = {"started": False}
 
             def fake_search(query):
                 searched_queries.append(query)
-                if "altitude" in query.lower():
+                # The first wave only holds the clip that visual verification
+                # rejects; the rejection-guided second wave finds the real one.
+                if retry_state["started"]:
                     return [dict(good)]
                 return [dict(bad)]
+
+            def fake_retry(scene_arg, rejection_feedback=None):
+                retry_state["started"] = True
+                return ["Amazon rainforest canopy wide view"]
 
             def fake_download(url, dest, source=None, max_bytes=None):
                 Path(dest).parent.mkdir(parents=True, exist_ok=True)
@@ -302,6 +309,7 @@ class MM1AdaptiveRetryIntegrationTests(unittest.TestCase):
                      patch.object(main, "ffprobe_video_info", return_value={
                          "width": 720, "height": 1280, "aspect_ratio": 9 / 16,
                      }), \
+                     patch.object(main, "adaptive_visual_retry_queries", side_effect=fake_retry), \
                      patch.object(main, "verify_footage_visually", side_effect=fake_verify):
                     plan = {"scenes": [scene]}
                     main.fetch_footage(plan)
@@ -311,12 +319,11 @@ class MM1AdaptiveRetryIntegrationTests(unittest.TestCase):
 
             self.assertEqual(scene["selected_footage_source"], "Internet Archive")
             self.assertIn("good-overhead", scene["selected_footage_url"])
-            self.assertGreaterEqual(scene["footage_search_retry_count"], 2)
+            self.assertGreaterEqual(scene["footage_search_retry_count"], 1)
             self.assertGreaterEqual(len(visual_calls), 2)
-            self.assertTrue(
-                any("altitude" in query.lower()
-                    for query in searched_queries)
-            )
+            self.assertGreaterEqual(len(searched_queries), 2)
+            # The retry query is searched after the rejection, not before it.
+            self.assertIn("Amazon rainforest canopy wide view", searched_queries)
 
 
 if __name__ == "__main__":

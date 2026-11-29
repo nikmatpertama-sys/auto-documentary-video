@@ -67,7 +67,9 @@ Return the scenes the story actually needs, in story order: normally 6 to 10, an
 
 Every scene must be practical to illustrate with real, searchable footage.
 
-1. `visual_query` must describe **one dominant visible subject and one shot type**, ideally 3–6 simple words.
+1. `visual_query` must name **one dominant visible subject** in 3–6 plain words, optionally with one common, filmable action. Describe what is inside the frame, **never how it is filmed**: no “aerial”, “drone”, “overhead”, “cinematic”, “extreme close-up”, “slow motion” or “timelapse”. The editor chooses the framing, and a query that demands a shot type cannot be matched by any free archive.
+   - If the narration names a behaviour or event that free archives rarely hold (a coordinated raid, a hatching, a discovery moment), query the closest **common** visible subject or behaviour of the same thing instead. A clip that clearly shows the subject beats a query no library can match.
+   - `visual_query` must never be a non-visual phrase such as “call to action”, “conclusion” or “summary”. For the closing scene, name the film's subject or a related natural shot.
 2. `visual_queries` must contain exactly two independent alternatives. Each alternative must illustrate the same narration on its own; they are alternatives, not a checklist to combine into one clip.
 3. Prefer common, filmable visuals: a wide habitat view, a close-up of a single organism, a recognisable action, a landscape, or a clear process.
 4. Avoid asking one clip to show several rare subjects or multiple unrelated events at once.
@@ -80,7 +82,7 @@ Every scene must be practical to illustrate with real, searchable footage.
 
 Beyond the search queries, describe what the scene actually needs to show. Search engines cannot tell a portrait of a person from the machine he built, so each distinct visual need must be named separately:
 
-1. `subject` — the one visible subject that best carries the scene.
+1. `subject` — the one visible subject that best carries the scene, in plain words with no camera or shot-type wording.
 2. `entities` — the specific people, places, objects, technologies, organisms, organisations or events the narration names. Give each a `name` and a `type` (`person`, `place`, `object`, `technology`, `organism`, `organization`, `event`).
 3. `action` — what is visibly happening.
 4. `environment` — the setting or context.

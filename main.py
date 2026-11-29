@@ -5195,6 +5195,40 @@ def extract_vision_frames(video_path, frame_count=3, save_dir=None):
     return frame_paths
 
 
+# Words that describe the camera instead of what is in the frame. A query that
+# demands one of them is met by almost no archive clip, and the reframing stage
+# decides the final framing, so they are removed before searching and judging.
+CAMERA_DIRECTIVE_PATTERN = re.compile(
+    r"\b(aerial(?: view| shot)?|drone(?: shot| footage| view)?|overhead(?: view| shot)?|"
+    r"top[- ]down(?: view)?|bird[- ]?s?[- ]?eye(?: view)?|from above|satellite view|"
+    r"cinematic|4k|uhd|slow[- ]motion|time[- ]?lapse|hyperlapse)\b",
+    re.IGNORECASE,
+)
+
+
+def strip_camera_directives(text):
+    """Drop shot-type words while keeping the visible subject intact."""
+    cleaned = re.sub(r"\s+", " ", str(text or "")).strip()
+    if not cleaned:
+        return ""
+    stripped = CAMERA_DIRECTIVE_PATTERN.sub(" ", cleaned)
+    stripped = re.sub(r"\s+", " ", stripped).strip(" ,-|;")
+    # Removing "drone shot" leaves a dangling preposition ("of a rainforest
+    # canopy"); drop the connectors so the search keeps a usable phrase.
+    while True:
+        trimmed = re.sub(
+            r"^(?:of|the|a|an|in|on|with|from|at)\s+", "", stripped, flags=re.IGNORECASE
+        )
+        if trimmed == stripped:
+            break
+        stripped = trimmed.strip(" ,-|;")
+    # A query that was nothing but a camera instruction would lose its subject,
+    # so the original wording is kept instead of returning an empty search.
+    if len(stripped.split()) < 2:
+        return cleaned
+    return stripped
+
+
 def _parse_visual_json(provider, raw_text):
     """Parse one strict JSON object from a vision provider."""
     try:
@@ -5517,7 +5551,10 @@ def _verify_with_openai_compatible_vision(
     }
 
     if provider == "Groq":
-        payload["max_completion_tokens"] = 1200 if return_json else 384
+        # Groq's free tier caps output at 1000 tokens per minute; asking for 1200
+        # for a crop plan was rejected outright (HTTP 429, "Requested 1200") and
+        # cost a framing attempt. A crop plan needs a few hundred tokens.
+        payload["max_completion_tokens"] = 640 if return_json else 384
 
     else:
         payload["max_tokens"] = 1400 if return_json else 768
@@ -6342,18 +6379,20 @@ SCENE NARRATION: {scene.get('narration', '')}
 SOURCE CATALOG METADATA: {metadata_context or 'Not supplied'}
 
 IMPORTANT DISTINCTION:
-- Judge visible subject, composition, environment and camera viewpoint from the images.
+- Judge the visible subject, the action and the environment from the images. The camera framing is chosen later by the reframing stage and is never the reason to reject.
 - Use explicit source catalog metadata as supporting provenance for geographic identity.
 - Do NOT demand that an image visually proves an exact country, river basin, or rainforest name. A genuine Amazon rainforest clip cannot always be distinguished geographically from another tropical rainforest by pixels alone.
 - However, metadata alone cannot turn an unrelated image into a match. The visible footage must still show the requested type of scene.
 
 VISUAL MATCH RULES:
 - The SCENE PRIMARY VISUAL QUERY is authoritative. A fallback search phrase may change wording, but it may not replace the main subject, requested shot type, or defining visual condition.
-- The main concrete subject named in the primary query must be visible. For example, a jaguar primary query must show a jaguar; a rainforest-canopy-aerial primary query must show a broad overhead rainforest canopy; a raindrop-on-window primary query must show rain/water drops on glass.
+- The main concrete subject named in the primary query must be visible. For example, a jaguar primary query must show a jaguar, an ant query must show ants, and a raindrop-on-window primary query must show rain/water drops on glass.
 - A generic forest, green foliage, wildlife, or atmospheric shot is NOT a match for a more specific primary query.
 - Alternative shot details may support the narration, but they cannot be used to bypass the primary visual intent.
 - Weather and mood words such as rain, mist, wet, or sunrise are supporting context. Do not reject a clearly matching subject only because a brief weather condition is not obvious in two or three sampled frames.
-- If the primary query asks for an aerial/drone canopy view, the frames must show a broad overhead view of forest treetops. A ground-level path, close-up leaves, isolated branches, hills, or a stylized animation is not a match.
+- Camera framing and shot scale (aerial, drone, overhead, wide, close-up, macro) are preferences, not requirements: the reframing stage chooses the final crop. Never reject a clip only because the shot angle or shot scale differs from what the query asked for.
+- A requested action or behaviour is a bonus, not a gate. Footage of the same subject doing a related, non-contradictory behaviour qualifies when the exact behaviour is not visible; reject only when what the frames show contradicts the narration.
+- Reject cartoons, animations, CGI, video-game footage, illustrations, slideshows, maps, screenshots, on-screen text or interface overlays: those are not real footage of the subject.
 - If the primary query asks for a specific phenomenon (for example deforestation, rainfall, or a moisture plume), unrelated phenomena with similar shapes (such as volcanic ash clouds) must be rejected.
 - Judge the requested shot type and visible subject before guessing a region or tree species. Do not label a canopy as temperate/European merely because the exact location is not visually identifiable.
 - Use source catalog metadata for geographic provenance. If metadata supports a tropical/rainforest setting and the frames show compatible dense green forest canopy, accept the visual match without demanding that the exact country be visible.
@@ -6364,7 +6403,7 @@ VISUAL MATCH RULES:
 Return ONLY JSON:
 {{"relevant": true, "confidence": 0.0, "reason": "brief visible evidence and metadata basis"}}
 
-Set relevant=true only when the visual composition genuinely matches the SCENE PRIMARY VISUAL QUERY and source metadata supports any specific geographic claim. If only a broad setting matches, or the main requested subject/condition is absent, set false. If uncertain about the actual shot, set false. Confidence must be a number from 0 to 1."""
+Set relevant=true only when the frames clearly show the named main subject and the clip does not contradict the scene narration; source metadata must support any specific geographic or species claim. If the main subject is absent, if only a broad setting matches, or if the shot is animated or generated, set false. Confidence must be a number from 0 to 1: use 0.90-1.00 when the subject and the requested action are both clearly visible, 0.75-0.89 when the subject is clear and the action is approximate, and below 0.60 when unsure."""
 
     providers = []
 
@@ -6411,6 +6450,20 @@ Set relevant=true only when the visual composition genuinely matches the SCENE P
                 jobs={JOB_VISUAL_VERIFICATION},
             ))
 
+    # Cloudflare's 11B vision model ignores a long rule list and answers
+    # "no evidence", which used to retire the only route left after the daily
+    # free allowances were gone. A short binary question gets a real verdict.
+    subject_text = str(scene.get("visual_query") or query or "the requested subject")
+    compact_prompt = (
+        "You are checking one stock-video candidate for a documentary.\n"
+        f"QUESTION: do these frames show {subject_text.strip()}?\n"
+        "Judge the visible subject and action only; the camera framing does not "
+        "matter. Reject animations, games, CGI, text, interfaces and unrelated "
+        "subjects.\n"
+        "Answer with one JSON object only: "
+        '{"relevant": true, "confidence": 0.0, "reason": "what you actually see"}'
+    )
+
     for key_index, credentials in enumerate(CLOUDFLARE_CREDENTIALS, 1):
         if not provider_supports_job("Cloudflare", JOB_VISUAL_VERIFICATION):
             break
@@ -6420,7 +6473,9 @@ Set relevant=true only when the visual composition genuinely matches the SCENE P
         providers.append(_quota_route(
             "Cloudflare", f"Cloudflare Vision key pair {key_index} ({CLOUDFLARE_VISION_MODEL})",
             credentials["token"],
-            lambda credentials=credentials: _verify_with_cloudflare_vision(credentials, frames, prompt),
+            lambda credentials=credentials: _verify_with_cloudflare_vision(
+                credentials, frames, compact_prompt
+            ),
             account_id=credentials["account_id"],
             route_id=f"Cloudflare::{pair_hash}",
             jobs={JOB_VISUAL_VERIFICATION},
@@ -7578,13 +7633,21 @@ def fetch_footage(plan):
             )
             continue
 
+        # A camera instruction inside the written query ("ant colony aerial
+        # view") cannot be satisfied by most archive clips, and the reframing
+        # stage chooses the final framing anyway. Strip it before searching and
+        # before the frames are judged, so a genuinely matching clip is not
+        # rejected for a shot type nobody could supply.
+        scene["visual_query"] = strip_camera_directives(scene.get("visual_query"))
         raw_queries = [
             scene.get("visual_query", "")
         ]
 
         raw_queries.extend(
-            list(scene.get("visual_queries", [])[:2])
+            strip_camera_directives(item)
+            for item in list(scene.get("visual_queries", [])[:2])
         )
+        raw_queries = [item for item in raw_queries if str(item).strip()]
 
         queries = expand_visual_queries(
             raw_queries,

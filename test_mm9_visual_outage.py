@@ -5,10 +5,12 @@ failed at once, one model answered "confidence 0.00, no evidence" for a clip it
 had actually judged, and the footage stage turned that into a fatal error.
 """
 
+import inspect
 import os
 import subprocess
 import sys
 import unittest
+from pathlib import Path
 from unittest import mock
 
 import main
@@ -169,6 +171,51 @@ class ReadinessStageTests(unittest.TestCase):
         probe.assert_not_called()
         self.assertEqual(readiness["usable_routes"], 1)
         self.assertEqual(readiness["usable"][0]["probe"], "not_checked")
+
+
+class FramingAndQueryTests(unittest.TestCase):
+    """Run 46289836190: a camera demand nobody could satisfy rejected real ants."""
+
+    def test_a_camera_instruction_is_removed_from_the_search_query(self):
+        self.assertEqual(
+            main.strip_camera_directives("ant colony aerial view"), "ant colony"
+        )
+        self.assertEqual(
+            main.strip_camera_directives("drone shot of a rainforest canopy"),
+            "rainforest canopy",
+        )
+
+    def test_a_subject_query_is_left_exactly_as_written(self):
+        for query in (
+            "ant close-up",
+            "leafcutter ants carrying leaves macro",
+            "ant species diversity",
+            "ants marching in line",
+        ):
+            self.assertEqual(main.strip_camera_directives(query), query)
+
+    def test_a_query_that_is_only_a_camera_instruction_keeps_its_words(self):
+        self.assertEqual(main.strip_camera_directives("aerial view"), "aerial view")
+        self.assertEqual(main.strip_camera_directives(""), "")
+
+    def test_the_verifier_no_longer_rejects_a_clip_for_its_camera_angle(self):
+        source = inspect.getsource(main.verify_footage_visually)
+        self.assertNotIn("must show a broad overhead view", source)
+        self.assertIn("Never reject a clip only because the shot angle", source)
+        self.assertIn("A requested action or behaviour is a bonus", source)
+        self.assertIn("video-game footage", source)
+
+    def test_the_scriptwriter_prompt_forbids_camera_words_in_queries(self):
+        prompt = Path(__file__).with_name("SCRIPTWRITER_MASTER_PROMPT.md").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn("never how it is filmed", prompt)
+        self.assertIn("call to action", prompt)
+        self.assertIn("no camera or shot-type wording", prompt)
+
+    def test_groq_json_requests_stay_under_the_free_tier_output_cap(self):
+        source = inspect.getsource(main._verify_with_openai_compatible_vision)
+        self.assertIn("640 if return_json", source)
 
 
 class VisualMixTests(unittest.TestCase):
