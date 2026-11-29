@@ -1,454 +1,239 @@
 {
   "title": "The Hidden Life Cycle of Ants",
-  "hook": "What hidden world unfolds inside a single ant colony?",
-  "script": "What hidden world unfolds inside a single ant colony? Ants are eusocial insects that have colonised almost every corner of the Earth, forming colonies that range from a few dozen individuals to supercolonies of millions. At the heart of every colony is the queen, a fertile female who mates during a brief nuptial flight and then settles to lay many eggs. The eggs hatch into tiny, immobile larvae that are tended by the worker ants, who feed them with protein‑rich secretions. As the larvae grow, they are repeatedly groomed and fed until they spin a silky cocoon and enter the pupal stage. Inside the cocoon, the ant undergoes metamorphosis, emerging as a fully formed adult ready for its assigned role. Depending on nutrition and pheromones, the emerging adult may become a worker, a soldier with powerful jaws, a male drone, or a future queen. Some species, like the legionary army ants, never build permanent nests; their colonies constantly move, sending massive raiding swarms that showcase the same life‑cycle rhythm on a grand scale. This perpetual cycle of birth, growth, and role‑specialisation makes the ant colony function as a single, resilient superorganism. Follow us for the next ant documentary and share your thoughts in the comments.",
+  "hook": "Discover how tiny ant colonies build vast hidden empires.",
   "scenes": [
     {
-      "narration": "What hidden world unfolds inside a single ant colony? Ants are eusocial insects that have colonised almost every corner of the Earth, forming colonies that range from a few dozen individuals to supercolonies of millions.",
-      "visual_query": "ant colony entrance wide",
+      "narration": "Inside every thriving colony, a specialized queen ant begins her complex reproductive journey by laying tiny oval eggs.",
+      "visual_focus": "queen ant laying eggs",
+      "visual_query": "queen ant laying eggs",
       "visual_queries": [
-        "ant mound aerial view",
-        "ant trail ground level"
+        "macro shot queen ant",
+        "queen ant surrounded workers"
       ],
+      "visual_mode": "footage",
+      "reference_required": false,
+      "reference_query": "queen ant laying eggs",
       "source_label": "Wikipedia",
       "source_url": "https://en.wikipedia.org/wiki/Ant",
-      "visual_research": {
-        "subject": "ant colony entrance",
-        "action": "ants moving in and out of the nest",
-        "environment": "forest floor or soil surface",
-        "alternatives": [
-          "aerial view of an ant mound showing the entrance"
-        ],
-        "keywords": [
-          "ants",
-          "colony",
-          "entrance"
-        ],
-        "disambiguation": [
-          "not a termite mound"
-        ],
-        "negative_terms": [
-          "cartoon",
-          "diagram"
-        ]
-      },
       "visual_type": "footage",
       "sentence_start": 0,
+      "sentence_end": 0
+    },
+    {
+      "narration": "After hatching from the protective shells, vulnerable larvae emerge and immediately depend completely on adult workers for nourishment.",
+      "visual_focus": "ant larvae being fed",
+      "visual_query": "ant larvae being fed",
+      "visual_queries": [
+        "worker ants feeding larvae",
+        "macro view ant larvae"
+      ],
+      "visual_mode": "footage",
+      "reference_required": false,
+      "reference_query": "ant larvae being fed",
+      "source_label": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Ant_colony",
+      "visual_type": "footage",
+      "sentence_start": 1,
       "sentence_end": 1
     },
     {
-      "narration": "At the heart of every colony is the queen, a fertile female who mates during a brief nuptial flight and then settles to lay many eggs.",
-      "visual_query": "queen ant close-up",
+      "narration": "Worker ants carefully tend to the developing brood, providing essential food resources and maintaining optimal nest humidity levels.",
+      "visual_focus": "worker ants tending brood",
+      "visual_query": "worker ants tending brood",
       "visual_queries": [
-        "queen ant on ground",
-        "queen ant with wings"
+        "ants moving white pupae",
+        "workers tending ant eggs"
       ],
-      "source_label": "Wikipedia",
-      "source_url": "https://en.wikipedia.org/wiki/Ant",
-      "visual_research": {
-        "subject": "queen ant",
-        "action": "queen positioned after mating flight",
-        "environment": "nest entrance or ground surface",
-        "alternatives": [
-          "queen ant standing on soil after landing"
-        ],
-        "keywords": [
-          "queen",
-          "ant"
-        ],
-        "disambiguation": [
-          "not a wasp queen"
-        ],
-        "negative_terms": [
-          "cartoon",
-          "diagram"
-        ],
-        "entities": [
-          {
-            "name": "queen",
-            "canonical": "queen",
-            "type": "organism",
-            "matched": "queen",
-            "aliases": [
-              "queen"
-            ],
-            "historic_names": [],
-            "scientific_names": [],
-            "modern_terms": [],
-            "local_names": {},
-            "disambiguation": [],
-            "archive_terms": []
-          }
-        ]
-      },
+      "visual_mode": "footage",
+      "reference_required": false,
+      "reference_query": "worker ants tending brood",
+      "source_label": "PubMed Central",
+      "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7762752",
+      "visual_type": "footage",
       "sentence_start": 2,
       "sentence_end": 2
     },
     {
-      "narration": "The eggs hatch into tiny, immobile larvae that are tended by the worker ants, who feed them with protein‑rich secretions.",
-      "visual_query": "ant eggs brood chamber",
+      "narration": "During the subsequent pupal stage, the motionless insect undergoes remarkable internal transformation inside a delicate silken cocoon.",
+      "visual_focus": "ant pupae in cocoon",
+      "visual_query": "ant pupae in cocoon",
       "visual_queries": [
-        "ant nest interior eggs",
-        "close-up ant larvae"
+        "close up ant pupa",
+        "worker carrying ant cocoon"
       ],
-      "source_label": "Wikipedia",
-      "source_url": "https://en.wikipedia.org/wiki/Ant",
-      "visual_research": {
-        "subject": "ant brood chamber",
-        "action": "workers feeding larvae",
-        "environment": "dark interior of an underground nest",
-        "alternatives": [
-          "workers carrying food to larvae in a chamber"
-        ],
-        "keywords": [
-          "eggs",
-          "larvae",
-          "workers"
-        ],
-        "disambiguation": [
-          "not honeybee brood"
-        ],
-        "negative_terms": [
-          "cartoon",
-          "diagram"
-        ],
-        "entities": [
-          {
-            "name": "larvae",
-            "canonical": "larvae",
-            "type": "organism",
-            "matched": "larvae",
-            "aliases": [
-              "larvae"
-            ],
-            "historic_names": [],
-            "scientific_names": [],
-            "modern_terms": [],
-            "local_names": {},
-            "disambiguation": [],
-            "archive_terms": []
-          },
-          {
-            "name": "worker ants",
-            "canonical": "worker ants",
-            "type": "organism",
-            "matched": "worker ants",
-            "aliases": [
-              "worker ants"
-            ],
-            "historic_names": [],
-            "scientific_names": [],
-            "modern_terms": [],
-            "local_names": {},
-            "disambiguation": [],
-            "archive_terms": []
-          }
-        ]
-      },
+      "visual_mode": "footage",
+      "reference_required": false,
+      "reference_query": "ant pupae in cocoon",
+      "source_label": "PubMed",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/33390754",
+      "visual_type": "footage",
       "sentence_start": 3,
       "sentence_end": 3
     },
     {
-      "narration": "As the larvae grow, they are repeatedly groomed and fed until they spin a silky cocoon and enter the pupal stage.",
-      "visual_query": "ant pupae in cocoon",
+      "narration": "When maturity is finally reached, newly emerged adult workers break free and immediately begin performing essential colony tasks.",
+      "visual_focus": "new adult worker ant",
+      "visual_query": "new adult worker ant",
       "visual_queries": [
-        "ant pupal stage close-up",
-        "silky ant cocoon interior"
+        "young ant emerging",
+        "worker ant walking"
       ],
-      "source_label": "Wikipedia",
-      "source_url": "https://en.wikipedia.org/wiki/Ant",
-      "visual_research": {
-        "subject": "ant pupae",
-        "action": "pupae enclosed in silk cocoons",
-        "environment": "nest chamber",
-        "alternatives": [
-          "close view of a silk cocoon containing a pupa"
-        ],
-        "keywords": [
-          "pupae",
-          "cocoon"
-        ],
-        "disambiguation": [
-          "not butterfly chrysalis"
-        ],
-        "negative_terms": [
-          "cartoon",
-          "diagram"
-        ],
-        "entities": [
-          {
-            "name": "pupae",
-            "canonical": "pupae",
-            "type": "organism",
-            "matched": "pupae",
-            "aliases": [
-              "pupae"
-            ],
-            "historic_names": [],
-            "scientific_names": [],
-            "modern_terms": [],
-            "local_names": {},
-            "disambiguation": [],
-            "archive_terms": []
-          }
-        ]
-      },
+      "visual_mode": "footage",
+      "reference_required": false,
+      "reference_query": "new adult worker ant",
+      "source_label": "PubMed",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/24094856",
+      "visual_type": "footage",
       "sentence_start": 4,
       "sentence_end": 4
     },
     {
-      "narration": "Inside the cocoon, the ant undergoes metamorphosis, emerging as a fully formed adult ready for its assigned role.",
-      "visual_query": "emerging adult ant",
+      "narration": "Younger adult workers typically remain deep inside the dark chambers, focusing entirely on brood care and nest maintenance.",
+      "visual_focus": "worker ants inside nest",
+      "visual_query": "worker ants inside nest",
       "visual_queries": [
-        "new ant caste differentiation",
-        "adult ant exiting cocoon"
+        "ants inside dirt chamber",
+        "worker ants underground"
       ],
-      "source_label": "Wikipedia",
-      "source_url": "https://en.wikipedia.org/wiki/Ant",
-      "visual_research": {
-        "subject": "emerging adult ant",
-        "action": "adult breaking out of cocoon",
-        "environment": "nest interior",
-        "alternatives": [
-          "close-up of an ant emerging from a pupal case"
-        ],
-        "keywords": [
-          "adult",
-          "ant",
-          "emergence"
-        ],
-        "disambiguation": [
-          "not a beetle emerging"
-        ],
-        "negative_terms": [
-          "cartoon",
-          "diagram"
-        ],
-        "entities": [
-          {
-            "name": "adult ant",
-            "canonical": "adult ant",
-            "type": "organism",
-            "matched": "adult ant",
-            "aliases": [
-              "adult ant"
-            ],
-            "historic_names": [],
-            "scientific_names": [],
-            "modern_terms": [],
-            "local_names": {},
-            "disambiguation": [],
-            "archive_terms": []
-          }
-        ]
-      },
+      "visual_mode": "footage",
+      "reference_required": false,
+      "reference_query": "worker ants inside nest",
+      "source_label": "PubMed Central",
+      "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2567467",
+      "visual_type": "footage",
       "sentence_start": 5,
       "sentence_end": 5
     },
     {
-      "narration": "Depending on nutrition and pheromones, the emerging adult may become a worker, a soldier with powerful jaws, a male drone, or a future queen.",
-      "visual_query": "ant caste differentiation",
+      "narration": "As individuals grow older, their responsibilities shift outward toward dangerous foraging missions and defending the vulnerable colony perimeter.",
+      "visual_focus": "forager ant searching food",
+      "visual_query": "forager ant searching food",
       "visual_queries": [
-        "soldier ant with large jaws",
-        "drone ant in colony"
+        "ant foraging on leaf",
+        "scout ant walking"
       ],
-      "source_label": "Wikipedia",
-      "source_url": "https://en.wikipedia.org/wiki/Ant",
-      "visual_research": {
-        "subject": "different ant castes",
-        "action": "showing distinct physical forms",
-        "environment": "nest or foraging area",
-        "alternatives": [
-          "close-up of a soldier ant displaying its large mandibles"
-        ],
-        "keywords": [
-          "worker",
-          "soldier",
-          "drone",
-          "queen"
-        ],
-        "disambiguation": [
-          "not a termite"
-        ],
-        "negative_terms": [
-          "cartoon",
-          "diagram"
-        ],
-        "entities": [
-          {
-            "name": "worker ant",
-            "canonical": "worker ant",
-            "type": "organism",
-            "matched": "worker ant",
-            "aliases": [
-              "worker ant"
-            ],
-            "historic_names": [],
-            "scientific_names": [],
-            "modern_terms": [],
-            "local_names": {},
-            "disambiguation": [],
-            "archive_terms": []
-          },
-          {
-            "name": "soldier ant",
-            "canonical": "soldier ant",
-            "type": "organism",
-            "matched": "soldier ant",
-            "aliases": [
-              "soldier ant"
-            ],
-            "historic_names": [],
-            "scientific_names": [],
-            "modern_terms": [],
-            "local_names": {},
-            "disambiguation": [],
-            "archive_terms": []
-          },
-          {
-            "name": "drone ant",
-            "canonical": "drone ant",
-            "type": "organism",
-            "matched": "drone ant",
-            "aliases": [
-              "drone ant"
-            ],
-            "historic_names": [],
-            "scientific_names": [],
-            "modern_terms": [],
-            "local_names": {},
-            "disambiguation": [],
-            "archive_terms": []
-          },
-          {
-            "name": "queen ant",
-            "canonical": "queen ant",
-            "type": "organism",
-            "matched": "queen ant",
-            "aliases": [
-              "queen ant"
-            ],
-            "historic_names": [],
-            "scientific_names": [],
-            "modern_terms": [],
-            "local_names": {},
-            "disambiguation": [],
-            "archive_terms": []
-          }
-        ]
-      },
+      "visual_mode": "footage",
+      "reference_required": false,
+      "reference_query": "forager ant searching food",
+      "source_label": "PubMed",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/18794530",
+      "visual_type": "footage",
       "sentence_start": 6,
       "sentence_end": 6
     },
     {
-      "narration": "Some species, like the legionary army ants, never build permanent nests; their colonies constantly move, sending massive raiding swarms that showcase the same life‑cycle rhythm on a grand scale.",
-      "visual_query": "army ant raid",
+      "narration": "Through this highly coordinated developmental cycle, millions of cooperating individuals ensure long term survival across diverse global ecosystems.",
+      "visual_focus": "colony of ants moving",
+      "visual_query": "colony of ants moving",
       "visual_queries": [
-        "legionary ant swarm",
-        "driver ant column moving"
+        "many ants walking together",
+        "busy ant trail"
       ],
-      "source_label": "Wikipedia",
-      "source_url": "https://en.wikipedia.org/wiki/Army_ant",
-      "visual_research": {
-        "subject": "army ant raid",
-        "action": "massive swarm of ants moving together",
-        "environment": "forest floor or leaf litter",
-        "alternatives": [
-          "large column of driver ants advancing across ground"
-        ],
-        "keywords": [
-          "army",
-          "ant",
-          "raid"
-        ],
-        "disambiguation": [
-          "not a human army"
-        ],
-        "negative_terms": [
-          "cartoon",
-          "diagram"
-        ],
-        "entities": [
-          {
-            "name": "army ants",
-            "canonical": "army ants",
-            "type": "organism",
-            "matched": "army ants",
-            "aliases": [
-              "army ants"
-            ],
-            "historic_names": [],
-            "scientific_names": [],
-            "modern_terms": [],
-            "local_names": {},
-            "disambiguation": [],
-            "archive_terms": []
-          }
-        ]
-      },
+      "visual_mode": "footage",
+      "reference_required": false,
+      "reference_query": "colony of ants moving",
+      "source_label": "PubMed Central",
+      "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4021219",
+      "visual_type": "footage",
       "sentence_start": 7,
       "sentence_end": 7
-    },
-    {
-      "narration": "This perpetual cycle of birth, growth, and role‑specialisation makes the ant colony function as a single, resilient superorganism. Follow us for the next ant documentary and share your thoughts in the comments.",
-      "visual_query": "ant trail moving together",
-      "visual_queries": [
-        "colony activity time-lapse",
-        "ants crossing leaf bridge"
-      ],
-      "source_label": "Wikipedia",
-      "source_url": "https://en.wikipedia.org/wiki/Ant",
-      "visual_research": {
-        "subject": "ant colony activity",
-        "action": "large number of ants moving in coordinated lines",
-        "environment": "natural habitat such as forest floor",
-        "alternatives": [
-          "time‑lapse of an ant trail forming a bridge"
-        ],
-        "keywords": [
-          "ants",
-          "colony",
-          "activity"
-        ],
-        "disambiguation": [
-          "not a human crowd"
-        ],
-        "negative_terms": [
-          "cartoon",
-          "diagram"
-        ],
-        "entities": [
-          {
-            "name": "ants",
-            "canonical": "ants",
-            "type": "organism",
-            "matched": "ants",
-            "aliases": [
-              "ants"
-            ],
-            "historic_names": [],
-            "scientific_names": [],
-            "modern_terms": [],
-            "local_names": {},
-            "disambiguation": [],
-            "archive_terms": []
-          }
-        ]
-      },
-      "sentence_start": 8,
-      "sentence_end": 9
     }
   ],
-  "cta": {
-    "text": "Follow us for the next ant documentary and share your thoughts in the comments.",
-    "source": "script"
+  "fact_claims": [
+    {
+      "scene": 1,
+      "sentence": "Inside every thriving colony, a specialized queen ant begins her complex reproductive journey by laying tiny oval eggs.",
+      "source_urls": [
+        "https://en.wikipedia.org/wiki/Ant",
+        "https://en.wikipedia.org/wiki/Ant_colony"
+      ]
+    },
+    {
+      "scene": 2,
+      "sentence": "After hatching from the protective shells, vulnerable larvae emerge and immediately depend completely on adult workers for nourishment.",
+      "source_urls": [
+        "https://en.wikipedia.org/wiki/Ant",
+        "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7762752"
+      ]
+    },
+    {
+      "scene": 3,
+      "sentence": "Worker ants carefully tend to the developing brood, providing essential food resources and maintaining optimal nest humidity levels.",
+      "source_urls": [
+        "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7762752",
+        "https://pubmed.ncbi.nlm.nih.gov/33390754"
+      ]
+    },
+    {
+      "scene": 4,
+      "sentence": "During the subsequent pupal stage, the motionless insect undergoes remarkable internal transformation inside a delicate silken cocoon.",
+      "source_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/33390754",
+        "https://pubmed.ncbi.nlm.nih.gov/24094856"
+      ]
+    },
+    {
+      "scene": 5,
+      "sentence": "When maturity is finally reached, newly emerged adult workers break free and immediately begin performing essential colony tasks.",
+      "source_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/24094856",
+        "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2567467"
+      ]
+    },
+    {
+      "scene": 6,
+      "sentence": "Younger adult workers typically remain deep inside the dark chambers, focusing entirely on brood care and nest maintenance.",
+      "source_urls": [
+        "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2567467",
+        "https://pubmed.ncbi.nlm.nih.gov/18794530"
+      ]
+    },
+    {
+      "scene": 7,
+      "sentence": "As individuals grow older, their responsibilities shift outward toward dangerous foraging missions and defending the vulnerable colony perimeter.",
+      "source_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/18794530",
+        "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4021219"
+      ]
+    },
+    {
+      "scene": 8,
+      "sentence": "Through this highly coordinated developmental cycle, millions of cooperating individuals ensure long term survival across diverse global ecosystems.",
+      "source_urls": [
+        "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4021219",
+        "https://en.wikipedia.org/wiki/Ant"
+      ]
+    }
+  ],
+  "script": "Inside every thriving colony, a specialized queen ant begins her complex reproductive journey by laying tiny oval eggs. After hatching from the protective shells, vulnerable larvae emerge and immediately depend completely on adult workers for nourishment. Worker ants carefully tend to the developing brood, providing essential food resources and maintaining optimal nest humidity levels. During the subsequent pupal stage, the motionless insect undergoes remarkable internal transformation inside a delicate silken cocoon. When maturity is finally reached, newly emerged adult workers break free and immediately begin performing essential colony tasks. Younger adult workers typically remain deep inside the dark chambers, focusing entirely on brood care and nest maintenance. As individuals grow older, their responsibilities shift outward toward dangerous foraging missions and defending the vulnerable colony perimeter. Through this highly coordinated developmental cycle, millions of cooperating individuals ensure long term survival across diverse global ecosystems.",
+  "ai_provider": {
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite"
   },
-  "fact_check": {
-    "overall": "pass",
-    "checked": 8,
-    "supported": 8,
-    "unsupported": 0,
-    "contradicted": 0,
-    "claim_source": "semantic:OpenRouter key 1"
+  "opening_overlay": {
+    "path": "output/opening_overlay.png",
+    "adjustments": [],
+    "layout": {
+      "path": "output/opening_overlay.png",
+      "title_lines": [
+        "THE HIDDEN LIFE CYCLE OF ANTS"
+      ],
+      "hook_lines": [
+        "Discover how tiny ant",
+        "colonies build vast",
+        "hidden empires."
+      ],
+      "title_text": "The Hidden Life Cycle of Ants",
+      "hook_text": "Discover how tiny ant colonies build vast hidden empires.",
+      "title_font_size": 27,
+      "hook_font_size": 62,
+      "max_text_width": 880,
+      "card_bounds": [
+        48,
+        150,
+        1032,
+        470
+      ]
+    }
   }
 }

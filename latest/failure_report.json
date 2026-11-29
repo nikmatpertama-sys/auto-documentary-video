@@ -1,388 +1,94 @@
 {
+  "generated_at": "2026-11-29T15:03:12+00:00",
   "status": "failed",
-  "current_stage": "footage_search_download_and_visual_verification",
+  "failed_stage": "fact_check",
   "error_type": "RuntimeError",
-  "error_message": "Visual verification cannot continue after automatic provider failover. All visual verification routes failed for this candidate. OpenRouter visual verification HTTP 404: {\"error\":{\"message\":\"This model is unavailable for free. The paid version is available now - use this slug instead: inclusionai/ling-3.2-flash\",\"code\":404},\"user_id\":\"user_3MTit2u509g6tN6XA61JvYMNVrh\"} | Gemini key 1 (gemini-3.8-flash): timeout: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=55) | Groq key 1 (qwen/qwen3.8-27b): returned confidence 0.00, no evidence (The frames show ants walking on a concrete surface, which matches the source metadata but completely fails to show the p) | Gemini visual verification HTTP 503: {   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",     \"status\": \"UNAVAILABLE\"   } }  | Gemini key 1 (gemini-3.8-flash): timeout: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=55)",
-  "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/main.py\", line 7726, in fetch_footage\n    ) = verify_footage_visually(\n        ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/main.py\", line 6629, in verify_footage_visually\n    raise VisionVerificationError(\nVisionVerificationError: All visual verification routes failed for this candidate. OpenRouter visual verification HTTP 404: {\"error\":{\"message\":\"This model is unavailable for free. The paid version is available now - use this slug instead: inclusionai/ling-3.2-flash\",\"code\":404},\"user_id\":\"user_3MTit2u509g6tN6XA61JvYMNVrh\"} | Gemini key 1 (gemini-3.8-flash): timeout: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=55) | Groq key 1 (qwen/qwen3.8-27b): returned confidence 0.00, no evidence (The frames show ants walking on a concrete surface, which matches the source metadata but completely fails to show the p) | Gemini visual verification HTTP 503: {   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",     \"status\": \"UNAVAILABLE\"   } }  | Gemini key 1 (gemini-3.8-flash): timeout: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=55)\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/main.py\", line 10040, in run_with_diagnostics\n    main()\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/main.py\", line 9879, in main\n    fetch_footage(plan)\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/main.py\", line 7954, in fetch_footage\n    raise RuntimeError(\nRuntimeError: Visual verification cannot continue after automatic provider failover. All visual verification routes failed for this candidate. OpenRouter visual verification HTTP 404: {\"error\":{\"message\":\"This model is unavailable for free. The paid version is available now - use this slug instead: inclusionai/ling-3.2-flash\",\"code\":404},\"user_id\":\"user_3MTit2u509g6tN6XA61JvYMNVrh\"} | Gemini key 1 (gemini-3.8-flash): timeout: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=55) | Groq key 1 (qwen/qwen3.8-27b): returned confidence 0.00, no evidence (The frames show ants walking on a concrete surface, which matches the source metadata but completely fails to show the p) | Gemini visual verification HTTP 503: {   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",     \"status\": \"UNAVAILABLE\"   } }  | Gemini key 1 (gemini-3.8-flash): timeout: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=55)\n",
-  "finished_at_epoch": 1795954693.527179,
-  "configuration": {
-    "project_release": "MM6",
-    "visual_verification_required": true,
-    "groq_keys_configured": 1,
-    "openrouter_keys_configured": 1,
-    "gemini_keys_configured": 1,
-    "cloudflare_key_pairs_configured": 2,
-    "speechify_keys_configured": 1,
-    "pixabay_key_configured": true,
-    "pexels_key_configured": false,
-    "release": "MM6",
-    "source_priority": [
-      "Coverr",
-      "Internet Archive",
-      "Library of Congress",
-      "Wikimedia Commons",
-      "NASA",
-      "Openverse",
-      "Web Search",
-      "Google Search",
-      "Pexels",
-      "Pixabay"
-    ],
-    "footage_source_requests": {
-      "Coverr": 3,
-      "Internet Archive": 47,
-      "Wikimedia Commons": 40,
-      "NASA": 28,
-      "Library of Congress": 3,
-      "Openverse": 4,
-      "Web Search": 10,
-      "Google Search": 11,
-      "Pixabay": 23
-    },
-    "footage_source_cooldowns_seconds": {
-      "Library of Congress": 630
-    },
-    "quota_capacity": [
-      {
-        "scope": "Cloudflare::8ae813dd6e84",
-        "circuit": "half_open",
-        "category": "quota_exhausted",
-        "retry_after_seconds": 0.0,
-        "reason": "Cloudflare Workers AI daily neuron allocation is exhausted",
-        "exhausted": true,
-        "remaining_ratio": 0.0,
-        "last_status": 429
+  "error_message": "The documentary script was blocked because its factual claims were not fully confirmed by fetched trusted sources. No voice-over or video was produced. Details: Narration did not pass evidence validation. C3=insufficient: The excerpt discusses the fossil record and phylogeny of mid-Cretaceous ants but does not contain information about worker ants tending to brood or nest humidity levels.; C4=insufficient: The provided source is about the history of special relativity and Lorentz/Einstein transformations, offering no evidence regarding ant pupae or silken cocoons.; C5=insufficient: The source mentions ant diversity and a discovered sister lineage, but does not provide evidence that newly emerged adult workers immediately begin performing essential colony tasks.; C6=insufficient: The source snippet only describes morphological features (prementum and mouthparts) and mentions the discovery of workers, but does not cover worker age polyethism or chamber maintenance.; C7=insufficient: The source mentions army ant colony sizes, nomadic behavior, and mass foraging, but does not establish the specific claim about workers' responsibilities shifting outward as they age.; C8=insufficient: While the sources mention ant colonies consisting of millions of individuals and thriving in ecosystems, they do not collectively or specifically validate the full phrasing of this developmental cycle ensuring long-term survival across diverse global ecosystems.",
+  "context": {
+    "topic": "siklus kehidupan semut",
+    "vision_required": "True"
+  },
+  "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/main.py\", line 4116, in _run_pipeline\n    fact_report = verify_documentary_facts(\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/fact_check.py\", line 1714, in verify_documentary_facts\n    raise FactCheckError(str(exc), report=report) from None\nfact_check.FactCheckError: Narration did not pass evidence validation. C3=insufficient: The excerpt discusses the fossil record and phylogeny of mid-Cretaceous ants but does not contain information about worker ants tending to brood or nest humidity levels.; C4=insufficient: The provided source is about the history of special relativity and Lorentz/Einstein transformations, offering no evidence regarding ant pupae or silken cocoons.; C5=insufficient: The source mentions ant diversity and a discovered sister lineage, but does not provide evidence that newly emerged adult workers immediately begin performing essential colony tasks.; C6=insufficient: The source snippet only describes morphological features (prementum and mouthparts) and mentions the discovery of workers, but does not cover worker age polyethism or chamber maintenance.; C7=insufficient: The source mentions army ant colony sizes, nomadic behavior, and mass foraging, but does not establish the specific claim about workers' responsibilities shifting outward as they age.; C8=insufficient: While the sources mention ant colonies consisting of millions of individuals and thriving in ecosystems, they do not collectively or specifically validate the full phrasing of this developmental cycle ensuring long-term survival across diverse global ecosystems.\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/main.py\", line 4359, in main\n    _run_pipeline()\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/main.py\", line 4145, in _run_pipeline\n    raise RuntimeError(\nRuntimeError: The documentary script was blocked because its factual claims were not fully confirmed by fetched trusted sources. No voice-over or video was produced. Details: Narration did not pass evidence validation. C3=insufficient: The excerpt discusses the fossil record and phylogeny of mid-Cretaceous ants but does not contain information about worker ants tending to brood or nest humidity levels.; C4=insufficient: The provided source is about the history of special relativity and Lorentz/Einstein transformations, offering no evidence regarding ant pupae or silken cocoons.; C5=insufficient: The source mentions ant diversity and a discovered sister lineage, but does not provide evidence that newly emerged adult workers immediately begin performing essential colony tasks.; C6=insufficient: The source snippet only describes morphological features (prementum and mouthparts) and mentions the discovery of workers, but does not cover worker age polyethism or chamber maintenance.; C7=insufficient: The source mentions army ant colony sizes, nomadic behavior, and mass foraging, but does not establish the specific claim about workers' responsibilities shifting outward as they age.; C8=insufficient: While the sources mention ant colonies consisting of millions of individuals and thriving in ecosystems, they do not collectively or specifically validate the full phrasing of this developmental cycle ensuring long-term survival across diverse global ecosystems.\n",
+  "environment": {
+    "python": "3.11.18",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+    "machine": "x86_64",
+    "cpu_count": 4,
+    "cwd": "/home/runner/work/auto-documentary-video/auto-documentary-video",
+    "tools": {
+      "ffmpeg": {
+        "available": true,
+        "version": "ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers"
       },
-      {
-        "scope": "Cloudflare::a86c256c3a4b",
-        "circuit": "half_open",
-        "category": "quota_exhausted",
-        "retry_after_seconds": 0.0,
-        "reason": "Cloudflare Workers AI daily neuron allocation is exhausted",
-        "exhausted": true,
-        "remaining_ratio": 0.0,
-        "last_status": 429
-      },
-      {
-        "scope": "Gemini::686c1eb68c95",
-        "circuit": "half_open",
-        "category": "rate_limit_temporary",
-        "retry_after_seconds": 0.0,
-        "reason": "temporary provider error HTTP 503",
-        "exhausted": false,
-        "remaining_ratio": null,
-        "last_status": 503
-      },
-      {
-        "scope": "Groq::d37dcb776c4a",
-        "circuit": "closed",
-        "category": null,
-        "retry_after_seconds": 0.0,
-        "reason": "RPD 998/1000, TPM 4963/8000",
-        "exhausted": false,
-        "remaining_ratio": 0.620375,
-        "last_status": 200
-      },
-      {
-        "scope": "OpenRouterAccount::0baf2d3a933f",
-        "circuit": "closed",
-        "category": null,
-        "retry_after_seconds": 0.0,
-        "reason": "not yet observed",
-        "exhausted": false,
-        "remaining_ratio": null,
-        "last_status": null
-      },
-      {
-        "scope": "OpenRouterKey::d4b3058318bf",
-        "circuit": "closed",
-        "category": null,
-        "retry_after_seconds": 0.0,
-        "reason": "$100 of $100 remaining",
-        "exhausted": false,
-        "remaining_ratio": 1.0,
-        "last_status": 404
-      },
-      {
-        "scope": "OpenRouterModel::3b9040735193",
-        "circuit": "closed",
-        "category": null,
-        "retry_after_seconds": 0.0,
-        "reason": "not yet observed",
-        "exhausted": false,
-        "remaining_ratio": null,
-        "last_status": null
-      },
-      {
-        "scope": "OpenRouterModel::f96f1282cfcb",
-        "circuit": "closed",
-        "category": null,
-        "retry_after_seconds": 0.0,
-        "reason": "not yet observed",
-        "exhausted": false,
-        "remaining_ratio": null,
-        "last_status": null
-      },
-      {
-        "scope": "OpenRouterModel::ff5587cf3020",
-        "circuit": "closed",
-        "category": null,
-        "retry_after_seconds": 0.0,
-        "reason": "not yet observed",
-        "exhausted": false,
-        "remaining_ratio": null,
-        "last_status": null
-      },
-      {
-        "scope": "Speechify::0baf2d3a933f",
-        "circuit": "closed",
-        "category": null,
-        "retry_after_seconds": 0.0,
-        "reason": "not yet observed",
-        "exhausted": false,
-        "remaining_ratio": null,
-        "last_status": 200
-      },
-      {
-        "scope": "deepseek::shared",
-        "circuit": "closed",
-        "category": null,
-        "retry_after_seconds": 0.0,
-        "reason": "not yet observed",
-        "exhausted": false,
-        "remaining_ratio": null,
-        "last_status": null
-      }
-    ],
-    "quota_circuits": [
-      {
-        "scope": "Cloudflare::8ae813dd6e84",
-        "state": "half_open",
-        "category": "quota_exhausted",
-        "reason": "Cloudflare Workers AI daily neuron allocation is exhausted",
-        "retry_after_seconds": 0.0
-      },
-      {
-        "scope": "Cloudflare::a86c256c3a4b",
-        "state": "half_open",
-        "category": "quota_exhausted",
-        "reason": "Cloudflare Workers AI daily neuron allocation is exhausted",
-        "retry_after_seconds": 0.0
-      },
-      {
-        "scope": "Gemini::686c1eb68c95",
-        "state": "half_open",
-        "category": "rate_limit_temporary",
-        "reason": "temporary provider error HTTP 503",
-        "retry_after_seconds": 0.0
-      },
-      {
-        "scope": "Groq::d37dcb776c4a",
-        "state": "closed",
-        "category": null,
-        "reason": "RPD 998/1000, TPM 4963/8000",
-        "retry_after_seconds": 0.0
-      },
-      {
-        "scope": "OpenRouterAccount::0baf2d3a933f",
-        "state": "closed",
-        "category": null,
-        "reason": "not yet observed",
-        "retry_after_seconds": 0.0
-      },
-      {
-        "scope": "OpenRouterKey::d4b3058318bf",
-        "state": "closed",
-        "category": null,
-        "reason": "$100 of $100 remaining",
-        "retry_after_seconds": 0.0
-      },
-      {
-        "scope": "OpenRouterModel::3b9040735193",
-        "state": "closed",
-        "category": null,
-        "reason": "not yet observed",
-        "retry_after_seconds": 0.0
-      },
-      {
-        "scope": "OpenRouterModel::f96f1282cfcb",
-        "state": "closed",
-        "category": null,
-        "reason": "not yet observed",
-        "retry_after_seconds": 0.0
-      },
-      {
-        "scope": "OpenRouterModel::ff5587cf3020",
-        "state": "closed",
-        "category": null,
-        "reason": "not yet observed",
-        "retry_after_seconds": 0.0
-      },
-      {
-        "scope": "Speechify::0baf2d3a933f",
-        "state": "closed",
-        "category": null,
-        "reason": "not yet observed",
-        "retry_after_seconds": 0.0
-      },
-      {
-        "scope": "deepseek::shared",
-        "state": "closed",
-        "category": null,
-        "reason": "not yet observed",
-        "retry_after_seconds": 0.0
-      }
-    ],
-    "visual_readiness": {
-      "stage": "footage stage",
-      "checked_at": "2026-11-29T12:07:19.605165+00:00",
-      "usable_routes": 5,
-      "usable": [
-        {
-          "provider": "Groq",
-          "route": "Groq key 1 (qwen/qwen3.8-27b)"
-        },
-        {
-          "provider": "OpenRouter",
-          "route": "OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free)"
-        },
-        {
-          "provider": "Gemini",
-          "route": "Gemini key 1 (gemini-3.8-flash)"
-        },
-        {
-          "provider": "Cloudflare",
-          "route": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)"
-        },
-        {
-          "provider": "Cloudflare",
-          "route": "Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)"
-        }
-      ],
-      "blocked": [],
-      "recoverable_routes": 0,
-      "capacity": [
-        {
-          "scope": "Cloudflare::8ae813dd6e84",
-          "circuit": "closed",
-          "category": null,
-          "retry_after_seconds": 0.0,
-          "reason": "not yet observed",
-          "exhausted": false,
-          "remaining_ratio": null,
-          "last_status": null
-        },
-        {
-          "scope": "Cloudflare::a86c256c3a4b",
-          "circuit": "closed",
-          "category": null,
-          "retry_after_seconds": 0.0,
-          "reason": "not yet observed",
-          "exhausted": false,
-          "remaining_ratio": null,
-          "last_status": null
-        },
-        {
-          "scope": "Gemini::686c1eb68c95",
-          "circuit": "closed",
-          "category": null,
-          "retry_after_seconds": 0.0,
-          "reason": "not yet observed",
-          "exhausted": false,
-          "remaining_ratio": null,
-          "last_status": null
-        },
-        {
-          "scope": "Groq::d37dcb776c4a",
-          "circuit": "closed",
-          "category": null,
-          "retry_after_seconds": 0.0,
-          "reason": "RPD 999/1000, TPM 3865/8000",
-          "exhausted": false,
-          "remaining_ratio": 0.483125,
-          "last_status": 200
-        },
-        {
-          "scope": "OpenRouterAccount::0baf2d3a933f",
-          "circuit": "closed",
-          "category": null,
-          "retry_after_seconds": 0.0,
-          "reason": "not yet observed",
-          "exhausted": false,
-          "remaining_ratio": null,
-          "last_status": null
-        },
-        {
-          "scope": "OpenRouterKey::d4b3058318bf",
-          "circuit": "closed",
-          "category": null,
-          "retry_after_seconds": 0.0,
-          "reason": "$100 of $100 remaining",
-          "exhausted": false,
-          "remaining_ratio": 1.0,
-          "last_status": 200
-        },
-        {
-          "scope": "OpenRouterModel::3b9040735193",
-          "circuit": "closed",
-          "category": null,
-          "retry_after_seconds": 0.0,
-          "reason": "not yet observed",
-          "exhausted": false,
-          "remaining_ratio": null,
-          "last_status": null
-        },
-        {
-          "scope": "OpenRouterModel::f96f1282cfcb",
-          "circuit": "closed",
-          "category": null,
-          "retry_after_seconds": 0.0,
-          "reason": "not yet observed",
-          "exhausted": false,
-          "remaining_ratio": null,
-          "last_status": null
-        },
-        {
-          "scope": "Speechify::0baf2d3a933f",
-          "circuit": "closed",
-          "category": null,
-          "retry_after_seconds": 0.0,
-          "reason": "not yet observed",
-          "exhausted": false,
-          "remaining_ratio": null,
-          "last_status": 200
-        },
-        {
-          "scope": "deepseek::shared",
-          "circuit": "closed",
-          "category": null,
-          "retry_after_seconds": 0.0,
-          "reason": "not yet observed",
-          "exhausted": false,
-          "remaining_ratio": null,
-          "last_status": null
-        }
-      ],
-      "job_budgets": {
-        "research": 1,
-        "script_generation": 1,
-        "fact_checking": 1,
-        "visual_verification": 3,
-        "crop_planning": 2
+      "ffprobe": {
+        "available": true,
+        "version": "ffprobe version 8.0.1-3ubuntu2 Copyright (c) 2007-2025 the FFmpeg developers"
       }
     },
-    "frame_image_limits": {
-      "groq": 3,
-      "openrouter": 4,
-      "gemini": 6,
-      "cloudflare": 1
-    },
-    "job_route_budgets": {
-      "research": 1,
-      "script_generation": 1,
-      "fact_checking": 1,
-      "visual_verification": 3,
-      "crop_planning": 2
-    }
+    "credential_names_present": [
+      "AI_TEXT_TOKEN_CEILING",
+      "COVERR_API_KEY",
+      "DEEPSEEK_API_KEY",
+      "GEMINI_API_KEY",
+      "GROQ_API_KEY",
+      "OPENROUTER_API_KEY",
+      "PIXABAY_API_KEY",
+      "TOKENIZERS_PARALLELISM"
+    ]
+  },
+  "run": {
+    "total_elapsed_seconds": 182.029,
+    "stage_count": 5,
+    "failed_stage": "fact_check",
+    "stages": [
+      {
+        "stage": "cache_prune",
+        "status": "completed",
+        "started_at": "2026-11-29T15:00:10+00:00",
+        "details": {},
+        "duration_seconds": 0.007
+      },
+      {
+        "stage": "preflight",
+        "status": "completed",
+        "started_at": "2026-11-29T15:00:10+00:00",
+        "details": {
+          "topic": "siklus kehidupan semut",
+          "provider_keys": "4"
+        },
+        "duration_seconds": 0.0
+      },
+      {
+        "stage": "source_pool",
+        "status": "completed",
+        "started_at": "2026-11-29T15:00:10+00:00",
+        "details": {
+          "topic": "siklus kehidupan semut",
+          "urls": "24",
+          "excerpts": "0"
+        },
+        "duration_seconds": 8.729
+      },
+      {
+        "stage": "script_generation",
+        "status": "completed",
+        "started_at": "2026-11-29T15:00:18+00:00",
+        "details": {
+          "topic": "siklus kehidupan semut",
+          "words": "143"
+        },
+        "duration_seconds": 4.711
+      },
+      {
+        "stage": "fact_check",
+        "status": "failed",
+        "started_at": "2026-11-29T15:00:23+00:00",
+        "details": {
+          "claims": "8"
+        },
+        "duration_seconds": 168.487,
+        "error": "RuntimeError: The documentary script was blocked because its factual claims were not fully confirmed by fetched trusted sources. No voice-over or video was produced. Details: Narration did not pass evidence validation. C3=insufficient: The excerpt discusses the fossil record and phylogeny of mid-Cretaceous ants but does not contain information about worker ants tending to brood or nest humidity levels.; C4=insufficient: The provided source is about the history of special relativity and Lorentz/Einstein transformations, offering no evidence regarding ant pupae or silken cocoons.; C5=insufficient: The source mentions ant diversity and a discovered sister lineage, but does not provide evidence that newly emerged adult workers immediately begin performing essential colony tasks.; C6=insufficient: The source snippet only describes morphological features (prementum and mouthparts) and mentions the discovery of workers, but does not cover worker age polyethism or chamber maintenance.; C7=insufficient: The source mentions army ant colony sizes, nomadic behavior, and mass foraging, but does not establish the specific claim about workers' responsibilities shifting outward as they age.; C8=insufficient: While the sources mention ant colonies consisting of millions of individuals and thriving in ecosystems, they do not collectively or specifically validate the full phrasing of this developmental cycle ensuring long-term survival across diverse global ecosystems."
+      }
+    ]
   }
 }

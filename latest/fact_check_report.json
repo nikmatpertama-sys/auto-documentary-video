@@ -1,0 +1,366 @@
+{
+  "status": "blocked",
+  "method": "trusted-source fetch + independent evidence-grounded AI audit",
+  "fact_checker": {
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "claim_count": 8,
+  "supported_claim_count": 2,
+  "failed_claims": [
+    {
+      "claim_id": "C3",
+      "status": "insufficient",
+      "evidence_urls": [
+        "https://pmc.ncbi.nlm.nih.gov:443/articles/PMC7762752/"
+      ],
+      "reason": "The excerpt discusses the fossil record and phylogeny of mid-Cretaceous ants but does not contain information about worker ants tending to brood or nest humidity levels."
+    },
+    {
+      "claim_id": "C4",
+      "status": "insufficient",
+      "evidence_urls": [
+        "https://mathshistory.st-andrews.ac.uk/HistTopics/Special_relativity/"
+      ],
+      "reason": "The provided source is about the history of special relativity and Lorentz/Einstein transformations, offering no evidence regarding ant pupae or silken cocoons."
+    },
+    {
+      "claim_id": "C5",
+      "status": "insufficient",
+      "evidence_urls": [
+        "https://pmc.ncbi.nlm.nih.gov:443/articles/PMC2567467/"
+      ],
+      "reason": "The source mentions ant diversity and a discovered sister lineage, but does not provide evidence that newly emerged adult workers immediately begin performing essential colony tasks."
+    },
+    {
+      "claim_id": "C6",
+      "status": "insufficient",
+      "evidence_urls": [
+        "https://pmc.ncbi.nlm.nih.gov:443/articles/PMC2567467/"
+      ],
+      "reason": "The source snippet only describes morphological features (prementum and mouthparts) and mentions the discovery of workers, but does not cover worker age polyethism or chamber maintenance."
+    },
+    {
+      "claim_id": "C7",
+      "status": "insufficient",
+      "evidence_urls": [
+        "https://pmc.ncbi.nlm.nih.gov:443/articles/PMC4021219/"
+      ],
+      "reason": "The source mentions army ant colony sizes, nomadic behavior, and mass foraging, but does not establish the specific claim about workers' responsibilities shifting outward as they age."
+    },
+    {
+      "claim_id": "C8",
+      "status": "insufficient",
+      "evidence_urls": [
+        "https://en.wikipedia.org/wiki/Ant",
+        "https://pmc.ncbi.nlm.nih.gov:443/articles/PMC4021219/"
+      ],
+      "reason": "While the sources mention ant colonies consisting of millions of individuals and thriving in ecosystems, they do not collectively or specifically validate the full phrasing of this developmental cycle ensuring long-term survival across diverse global ecosystems."
+    }
+  ],
+  "uncited_factual_sentences": [],
+  "coverage_note": "The audit failed because multiple claims (C3, C4, C5, C6, C7, C8) rely on insufficient evidence excerpts that do not substantiate the specific assertions made in the script sentences.",
+  "claims": [
+    {
+      "id": "C1",
+      "scene": 1,
+      "sentence": "An ant colony is established under an egg-laying queen, consisting of numerous sterile females, workers, soldiers, and seasonal winged sexual males and females.",
+      "source_urls": [
+        "https://en.wikipedia.org/wiki/Ant_colony"
+      ],
+      "status": "supported",
+      "verified_evidence_urls": [
+        "https://en.wikipedia.org/wiki/Ant_colony"
+      ],
+      "reason": "The source excerpt confirms that a typical colony consists of one or more egg-laying queens, numerous sterile females (workers, soldiers) and, seasonally, many winged sexual males and females."
+    },
+    {
+      "id": "C2",
+      "scene": 2,
+      "sentence": "Larvae may be provided solid food, such as trophic eggs, pieces of prey, and seeds brought by workers.",
+      "source_urls": [
+        "https://en.wikipedia.org/wiki/Ant"
+      ],
+      "status": "supported",
+      "verified_evidence_urls": [
+        "https://en.wikipedia.org/wiki/Ant"
+      ],
+      "reason": "The source excerpt states that larvae may be provided solid food, such as trophic eggs, pieces of prey, and seeds brought by workers."
+    },
+    {
+      "id": "C3",
+      "scene": 3,
+      "sentence": "Worker ants carefully tend to the developing brood, providing essential food resources and maintaining optimal nest humidity levels.",
+      "source_urls": [
+        "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7762752",
+        "https://pubmed.ncbi.nlm.nih.gov/33390754"
+      ],
+      "status": "insufficient",
+      "verified_evidence_urls": [
+        "https://pmc.ncbi.nlm.nih.gov:443/articles/PMC7762752/"
+      ],
+      "reason": "The excerpt discusses the fossil record and phylogeny of mid-Cretaceous ants but does not contain information about worker ants tending to brood or nest humidity levels."
+    },
+    {
+      "id": "C4",
+      "scene": 4,
+      "sentence": "During the subsequent pupal stage, the motionless insect undergoes remarkable internal transformation inside a delicate silken cocoon.",
+      "source_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/33390754",
+        "https://pubmed.ncbi.nlm.nih.gov/24094856"
+      ],
+      "status": "insufficient",
+      "verified_evidence_urls": [
+        "https://mathshistory.st-andrews.ac.uk/HistTopics/Special_relativity/"
+      ],
+      "reason": "The provided source is about the history of special relativity and Lorentz/Einstein transformations, offering no evidence regarding ant pupae or silken cocoons."
+    },
+    {
+      "id": "C5",
+      "scene": 5,
+      "sentence": "When maturity is finally reached, newly emerged adult workers break free and immediately begin performing essential colony tasks.",
+      "source_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/24094856",
+        "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2567467"
+      ],
+      "status": "insufficient",
+      "verified_evidence_urls": [
+        "https://pmc.ncbi.nlm.nih.gov:443/articles/PMC2567467/"
+      ],
+      "reason": "The source mentions ant diversity and a discovered sister lineage, but does not provide evidence that newly emerged adult workers immediately begin performing essential colony tasks."
+    },
+    {
+      "id": "C6",
+      "scene": 6,
+      "sentence": "Younger adult workers typically remain deep inside the dark chambers, focusing entirely on brood care and nest maintenance.",
+      "source_urls": [
+        "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2567467",
+        "https://pubmed.ncbi.nlm.nih.gov/18794530"
+      ],
+      "status": "insufficient",
+      "verified_evidence_urls": [
+        "https://pmc.ncbi.nlm.nih.gov:443/articles/PMC2567467/"
+      ],
+      "reason": "The source snippet only describes morphological features (prementum and mouthparts) and mentions the discovery of workers, but does not cover worker age polyethism or chamber maintenance."
+    },
+    {
+      "id": "C7",
+      "scene": 7,
+      "sentence": "As individuals grow older, their responsibilities shift outward toward dangerous foraging missions and defending the vulnerable colony perimeter.",
+      "source_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/18794530",
+        "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4021219"
+      ],
+      "status": "insufficient",
+      "verified_evidence_urls": [
+        "https://pmc.ncbi.nlm.nih.gov:443/articles/PMC4021219/"
+      ],
+      "reason": "The source mentions army ant colony sizes, nomadic behavior, and mass foraging, but does not establish the specific claim about workers' responsibilities shifting outward as they age."
+    },
+    {
+      "id": "C8",
+      "scene": 8,
+      "sentence": "Through this highly coordinated developmental cycle, millions of cooperating individuals ensure long term survival across diverse global ecosystems.",
+      "source_urls": [
+        "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4021219",
+        "https://en.wikipedia.org/wiki/Ant"
+      ],
+      "status": "insufficient",
+      "verified_evidence_urls": [
+        "https://en.wikipedia.org/wiki/Ant",
+        "https://pmc.ncbi.nlm.nih.gov:443/articles/PMC4021219/"
+      ],
+      "reason": "While the sources mention ant colonies consisting of millions of individuals and thriving in ecosystems, they do not collectively or specifically validate the full phrasing of this developmental cycle ensuring long-term survival across diverse global ecosystems."
+    }
+  ],
+  "sources": [
+    {
+      "claim_id": "C1",
+      "requested_url": "https://en.wikipedia.org/wiki/Ant_colony",
+      "resolved_url": "https://en.wikipedia.org/wiki/Ant_colony",
+      "host": "en.wikipedia.org",
+      "http_status": 200,
+      "page_title": "Ant colony",
+      "excerpt": "The typical colony consists of one or more egg-laying queens, numerous sterile females (workers, soldiers) and, seasonally, many winged sexual males and females. For example, in the ant Dolichoderus mariae, one colony can shift from around 300 workers in the summer to over 2,000 workers per queen in the winter. == Organizational terminology ==\nThe following terminology is commonly used among myrmecologists to describe the behaviors demonstrated by ants when founding and organizing colonies:\n\nMonogyny\nEstablishment of an ant colony under a single egg-laying queen. Sometimes, a queen is not present and is replaced by egg-laying workers. These wingless males are born with stronger mandibles than other winged males in order to give them a fighting chance at being the last remaining male in the colony so that they may be able to mate and reproduce. == Mutualistic relationships ==\nCollecting f",
+      "source_kind": "planned",
+      "status": "usable"
+    },
+    {
+      "claim_id": "C2",
+      "requested_url": "https://en.wikipedia.org/wiki/Ant",
+      "resolved_url": "https://en.wikipedia.org/wiki/Ant",
+      "host": "en.wikipedia.org",
+      "http_status": 200,
+      "page_title": "Ant",
+      "excerpt": "Larvae, especially in the later stages, may also be provided solid food, such as trophic eggs, pieces of prey, and seeds brought by workers. Some arthropod species spend part of their lives within ant nests, either preying on ants, their larvae, and eggs, consuming the food stores of the ants, or avoiding predators. In some species, a small pocket (infrabuccal chamber) inside the mouth stores food, so it may be passed to other ants or their larvae. Workers of many species have their egg-laying structures modified into stings that are used for subduing prey and defending their nests. however, because of the haplodiploid sex-determination system in ants, workers of a number of species can lay unfertilised eggs that become fully fertile, haploid males. The role of workers may change with their age and in some species, such as honeypot ants, young workers are fed until their gasters are dist",
+      "source_kind": "planned",
+      "status": "usable"
+    },
+    {
+      "claim_id": "C3",
+      "requested_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7762752",
+      "resolved_url": "https://pmc.ncbi.nlm.nih.gov:443/articles/PMC7762752/",
+      "host": "pmc.ncbi.nlm.nih.gov",
+      "http_status": 200,
+      "page_title": "† Camelosphecia gen. nov., lost ant-wasp intermediates from the mid-Cretaceous (Hymenoptera, Formicoidea) - PMC † Camelosphecia gen. nov., lost ant-wasp intermediates from the mid-Cretaceous (Hymenoptera, Formicoidea) Lock",
+      "excerpt": "The newly discovered “beast ants” from mid-Cretaceous Burmite, †Camelospheciagen. The newly discovered “beast ants” from mid-Cretaceous Burmite, †Camelospheciagen. The newly discovered “beast ants” from mid-Cretaceous Burmite, † Camelosphecia gen. Keywords: classification, identification key, Mesozoic revision, morphology, paleontology, phylogeny, taxonomic synopsis Introduction Ants are the dominant lineage of surface-dwelling eusocial insects, filling tropical canopies, permeating leaf litter, and shaping ecosystems through predation, granivory, herbivory, and a plethora of other means ( Hölldobler and Wilson 1990 ). The fossil record of ants spans more than 100 million years of geological time, with hundreds of species attributed to modern taxa in the Cenozoic (e.g., Mayr 1868 ; 1967a , b ), to the first Cretaceous crown ants ( Grimaldi and Agosti 2000 , McKellar et al. Some of the mo",
+      "source_kind": "planned",
+      "status": "usable"
+    },
+    {
+      "claim_id": "C3",
+      "requested_url": "https://pubmed.ncbi.nlm.nih.gov/33390754",
+      "status": "not_usable",
+      "source_kind": "planned",
+      "reason": "Evidence page contains too little readable text for verification."
+    },
+    {
+      "claim_id": "C4",
+      "requested_url": "https://pubmed.ncbi.nlm.nih.gov/33390754",
+      "status": "not_usable",
+      "source_kind": "planned",
+      "reason": "Evidence page contains too little readable text for verification."
+    },
+    {
+      "claim_id": "C4",
+      "requested_url": "https://pubmed.ncbi.nlm.nih.gov/24094856",
+      "status": "not_usable",
+      "source_kind": "planned",
+      "reason": "Evidence page contains too little readable text for verification."
+    },
+    {
+      "claim_id": "C4",
+      "requested_url": "https://en.wikipedia.org/wiki/Transformation",
+      "status": "not_usable",
+      "source_kind": "discovered",
+      "reason": "Fetched page is about a different subject: it shares 1 of the claim's 13 content terms (needs 2)."
+    },
+    {
+      "claim_id": "C4",
+      "requested_url": "https://en.wikipedia.org/wiki/Lorentz_transformation",
+      "status": "not_usable",
+      "source_kind": "discovered",
+      "reason": "Fetched page is about a different subject: it shares 1 of the claim's 13 content terms (needs 2)."
+    },
+    {
+      "claim_id": "C4",
+      "requested_url": "https://en.wikipedia.org/wiki/Whitening_transformation",
+      "status": "not_usable",
+      "source_kind": "discovered",
+      "reason": "Fetched page is about a different subject: it shares 1 of the claim's 13 content terms (needs 2)."
+    },
+    {
+      "claim_id": "C4",
+      "requested_url": "https://mathshistory.st-andrews.ac.uk/HistTopics/Special_relativity/",
+      "resolved_url": "https://mathshistory.st-andrews.ac.uk/HistTopics/Special_relativity/",
+      "host": "mathshistory.st-andrews.ac.uk",
+      "http_status": 200,
+      "page_title": "Special relativity - MacTutor History of Mathematics",
+      "excerpt": "Voigt corresponded with Lorentz about the Michelson-Morley experiment in 1887 and 1888 but Lorentz does not seem to have learnt of the transformations at that stage. Einstein 's paper is remarkable for the different approach it takes.",
+      "source_kind": "discovered",
+      "status": "usable"
+    },
+    {
+      "claim_id": "C5",
+      "requested_url": "https://pubmed.ncbi.nlm.nih.gov/24094856",
+      "status": "not_usable",
+      "source_kind": "planned",
+      "reason": "Evidence page contains too little readable text for verification."
+    },
+    {
+      "claim_id": "C5",
+      "requested_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2567467",
+      "resolved_url": "https://pmc.ncbi.nlm.nih.gov:443/articles/PMC2567467/",
+      "host": "pmc.ncbi.nlm.nih.gov",
+      "http_status": 200,
+      "page_title": "Newly discovered sister lineage sheds light on early ant evolution - PMC Newly discovered sister lineage sheds light on early ant evolution Lock",
+      "excerpt": "Newly discovered sister lineage sheds light on early ant evolution - PMC Newly discovered sister lineage sheds light on early ant evolution Ants are the world's most conspicuous and important eusocial insects and their diversity, abundance, and extreme behavioral specializations make them a model system for several disciplines within the biological sciences. doi: 10.1073/pnas.0806187105 Search in PMC Search in PubMed View in NLM Catalog Add to search Newly discovered sister lineage sheds light on early ant evolution Christian Rabeling Christian Rabeling † Section of Integrative Biology, and ‡ Staatliches Museum für Naturkunde Karlsruhe, Erbprinzenstr. Five years after two workers were discovered by M. [ DOI ] [ PMC free article ] [ PubMed ] [ Google Scholar ] 6. [ DOI ] [ PMC free article ] [ PubMed ] [ Google Scholar ] 21. [ DOI ] [ PMC free article ] [ PubMed ] [ Google Scholar ] 42.",
+      "source_kind": "planned",
+      "status": "usable"
+    },
+    {
+      "claim_id": "C6",
+      "requested_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2567467",
+      "resolved_url": "https://pmc.ncbi.nlm.nih.gov:443/articles/PMC2567467/",
+      "host": "pmc.ncbi.nlm.nih.gov",
+      "http_status": 200,
+      "page_title": "Newly discovered sister lineage sheds light on early ant evolution - PMC Newly discovered sister lineage sheds light on early ant evolution Lock",
+      "excerpt": "( 1 ) Prementum partly visible with closed mouthparts, not entirely concealed behind the broad labrum and stipites; Five years after two workers were discovered by M.",
+      "source_kind": "planned",
+      "status": "usable"
+    },
+    {
+      "claim_id": "C6",
+      "requested_url": "https://pubmed.ncbi.nlm.nih.gov/18794530",
+      "status": "not_usable",
+      "source_kind": "planned",
+      "reason": "Evidence page contains too little readable text for verification."
+    },
+    {
+      "claim_id": "C7",
+      "requested_url": "https://pubmed.ncbi.nlm.nih.gov/18794530",
+      "status": "not_usable",
+      "source_kind": "planned",
+      "reason": "Evidence page contains too little readable text for verification."
+    },
+    {
+      "claim_id": "C7",
+      "requested_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4021219",
+      "resolved_url": "https://pmc.ncbi.nlm.nih.gov:443/articles/PMC4021219/",
+      "host": "pmc.ncbi.nlm.nih.gov",
+      "http_status": 200,
+      "page_title": "The rise of army ants and their relatives: diversification of specialized predatory doryline ants - PMC The rise of army ants and their relatives: diversification of specialized predatory doryline ants Lock",
+      "excerpt": "The dorylomorphs include the notorious army ants, well-known for their large colony sizes, nomadic behavior, mass foraging, and strong ecological impacts on communities [ 9 - 11 ]. Notably, both of these studies contained a large amount of mitochondrial DNA data (cytochrome oxidase I) which can bias divergence dating studies toward older dates [ 39 - 41 ]. In cases in which multiple individuals were available from the same colony, entire or partial specimens were destructively extracted; Some army ant species show synchronized reproductive cycles in which all brood in a colony are at the same stage in development. Another feature that separates army ants from many other ant species is the nomadic nesting behavior observed in many aboveground species, in which colonies periodically move their habitation sites (and hence foraging ranges) to new locations. As a result of these foraging char",
+      "source_kind": "planned",
+      "status": "usable"
+    },
+    {
+      "claim_id": "C8",
+      "requested_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4021219",
+      "resolved_url": "https://pmc.ncbi.nlm.nih.gov:443/articles/PMC4021219/",
+      "host": "pmc.ncbi.nlm.nih.gov",
+      "http_status": 200,
+      "page_title": "The rise of army ants and their relatives: diversification of specialized predatory doryline ants - PMC The rise of army ants and their relatives: diversification of specialized predatory doryline ants Lock",
+      "excerpt": "Evolution of the army ant syndrome: the origin and long-term evolutionary stasis of a complex of behavioral and reproductive adaptations. The rise of army ants and their relatives: diversification of specialized predatory doryline ants - PMC The rise of army ants and their relatives: diversification of specialized predatory doryline ants Army ants are dominant invertebrate predators in tropical and subtropical terrestrial ecosystems. Their close relatives within the dorylomorph group of ants are also highly specialized predators, although much less is known about their biology. Army ants are dominant invertebrate predators in tropical and subtropical terrestrial ecosystems. Their close relatives within the dorylomorph group of ants are also highly specialized predators, although much less is known about their biology. PMC Copyright notice PMCID: PMC4021219 PMID: 24886136 Abstract Backgro",
+      "source_kind": "planned",
+      "status": "usable"
+    },
+    {
+      "claim_id": "C8",
+      "requested_url": "https://en.wikipedia.org/wiki/Ant",
+      "resolved_url": "https://en.wikipedia.org/wiki/Ant",
+      "host": "en.wikipedia.org",
+      "http_status": 200,
+      "page_title": "Ant",
+      "excerpt": "Ants form colonies that range in size from a few dozen individuals often living in small natural cavities to highly organised colonies that may occupy large territories with a sizeable nest (or nests) that consist of millions of individuals. In some cases they reach hundreds of millions of individuals in super colonies. Ants thrive in moist tropical ecosystems and may exceed the combined biomass of wild birds and mammals. Their long co-evolution with other species has led to mimetic, commensal, parasitic, and mutualistic relationships. Ant societies have division of labour, communication between individuals, and an ability to solve complex problems. These parallels with human societies have long been an inspiration and subject of study. More careful estimates made in 2022 which take into account regional variations puts the global ant contribution at 12 megatons of dry carbon, which is a",
+      "source_kind": "planned",
+      "status": "usable"
+    }
+  ],
+  "blocked_at_claim": "C3",
+  "blocked_claim_sentence": "Worker ants carefully tend to the developing brood, providing essential food resources and maintaining optimal nest humidity levels.",
+  "failure_reason": "C3=insufficient: The excerpt discusses the fossil record and phylogeny of mid-Cretaceous ants but does not contain information about worker ants tending to brood or nest humidity levels.",
+  "claim_repairs": [
+    {
+      "claim_id": "C1",
+      "scene": 1,
+      "original_sentence": "Inside every thriving colony, a specialized queen ant begins her complex reproductive journey by laying tiny oval eggs.",
+      "replacement_sentence": "An ant colony is established under an egg-laying queen, consisting of numerous sterile females, workers, soldiers, and seasonal winged sexual males and females.",
+      "replacement_source_urls": [
+        "https://en.wikipedia.org/wiki/Ant_colony"
+      ],
+      "status": "rewritten"
+    },
+    {
+      "claim_id": "C2",
+      "scene": 2,
+      "original_sentence": "After hatching from the protective shells, vulnerable larvae emerge and immediately depend completely on adult workers for nourishment.",
+      "replacement_sentence": "Larvae may be provided solid food, such as trophic eggs, pieces of prey, and seeds brought by workers.",
+      "replacement_source_urls": [
+        "https://en.wikipedia.org/wiki/Ant"
+      ],
+      "status": "rewritten"
+    }
+  ],
+  "repair_exhausted": true
+}
