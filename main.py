@@ -189,8 +189,12 @@ def _quota_route(
         "jobs": set(jobs or ()),
         "run": callback,
     }
+    # Held in memory only so readiness can make one real check per route. It is
+    # never printed, persisted, or copied into a report.
+    route["probe_key"] = api_key
+    if account_id:
+        route["probe_account_id"] = account_id
     if str(provider).lower() == "openrouter":
-        route["probe_key"] = api_key
         route["shared_scope"] = _openrouter_account_scope(api_key)
         route["model"] = str(model or OPENROUTER_MODEL)
         route["model_scope"] = _openrouter_model_scope(route["model"])
@@ -369,6 +373,18 @@ VISION_EMPTY_ANSWER_LIMIT = 3
 # Counted across the footage stage, so a route that keeps answering "no evidence"
 # for candidate after candidate is retired instead of wasting a call on each.
 VISION_EMPTY_ANSWERS = {}
+# A confidence of 0.00 with a specific, non-echoed reason is a judgement about
+# the clip ("the frames show concrete, not the requested shot"), so it rejects
+# that candidate instead of counting as a failed route. Counted per route for
+# the stage report so an always-rejecting model stays visible.
+VISION_ZERO_VERDICTS = {}
+# An outage that repeats across consecutive scenes means the verifier stack is
+# down, not that the footage is bad; later scenes are isolated without spending
+# the whole footage budget on the same failing routes.
+VISION_OUTAGE_STATE = {"streak": 0, "scenes": [], "detail": ""}
+# Two consecutive scenes whose whole verifier stack failed mean the stack is
+# down; later scenes are isolated instead of repeating the same failing calls.
+VISION_OUTAGE_STREAK_LIMIT = 2
 # Two ways a landscape shot can become 9:16 without losing picture content:
 # a tracked crop through the frame, or - when the subject is genuinely wider
 # than a 9:16 window - the whole frame over a blurred copy of itself.
@@ -426,6 +442,37 @@ ENABLE_CODE_VISUALS = os.getenv("ENABLE_CODE_VISUALS", "true").strip().lower() n
 ALLOW_RECONSTRUCTION_VISUALS = os.getenv(
     "ALLOW_RECONSTRUCTION_VISUALS", "true"
 ).strip().lower() not in ("0", "false", "no", "off")
+# What a run does when every visual verifier fails at the same time. A provider
+# outage says nothing about the candidate clip, so the default isolates the
+# scene and leaves it to the documented fallback instead of ending the run.
+# Set VISION_OUTAGE_POLICY=fail to keep the strict pre-Tahap-4 behaviour.
+VISION_OUTAGE_POLICY = os.getenv("VISION_OUTAGE_POLICY", "").strip().lower()
+if VISION_OUTAGE_POLICY not in ("isolate_scene", "fail"):
+    VISION_OUTAGE_POLICY = "isolate_scene" if ENABLE_CODE_VISUALS else "fail"
+if VISION_OUTAGE_POLICY == "isolate_scene" and not ENABLE_CODE_VISUALS:
+    # Nothing could cover an isolated scene, so refusing to continue is the only
+    # honest option left.
+    VISION_OUTAGE_POLICY = "fail"
+# A generated visual is a documented substitute, not a documentary shot. A film
+# whose scenes are mostly generated is stopped instead of shipped quietly.
+try:
+    MAX_CODE_VISUAL_SHARE = float(os.getenv("MAX_CODE_VISUAL_SHARE", "0.6"))
+except ValueError:
+    MAX_CODE_VISUAL_SHARE = 0.6
+MAX_CODE_VISUAL_SHARE = max(0.0, min(1.0, MAX_CODE_VISUAL_SHARE))
+# Readiness must rest on a real check, not only on a secret being present.
+VISUAL_READINESS_PROBE = os.getenv(
+    "VISUAL_READINESS_PROBE", "true"
+).strip().lower() not in ("0", "false", "no", "off")
+try:
+    VISUAL_READINESS_MIN_QUOTA_RATIO = float(
+        os.getenv("VISUAL_READINESS_MIN_QUOTA_RATIO", "0.02")
+    )
+except ValueError:
+    VISUAL_READINESS_MIN_QUOTA_RATIO = 0.02
+VISUAL_READINESS_MIN_QUOTA_RATIO = max(
+    0.0, min(1.0, VISUAL_READINESS_MIN_QUOTA_RATIO)
+)
 # Final QC samples one frame every 1-2 seconds for the contact-sheet review.
 QC_SAMPLE_INTERVAL_SECONDS = max(
     0.5, min(3.0, float(os.getenv("QC_SAMPLE_INTERVAL_SECONDS", "1.5")))
@@ -541,9 +588,9 @@ OPENROUTER_VISION_MODEL = (
 OPENROUTER_VISION_FALLBACK_MODEL = (
     os.getenv(
         "OPENROUTER_VISION_FALLBACK_MODEL",
-        "inclusionai/ling-3.2-flash:free"
+        "google/gemma-4-31b-it:free"
     ).strip()
-    or "inclusionai/ling-3.2-flash:free"
+    or "google/gemma-4-31b-it:free"
 )
 
 # Avoid silently using the dynamic free router for vision: it may select a
@@ -5223,6 +5270,42 @@ def _enforce_vision_image_limit(provider, frames):
         )
 
 
+# Word count used to notice a verifier that answers with the instruction text
+# instead of describing the frames it was given.
+VISION_PROMPT_SHINGLE_WORDS = 6
+
+
+def _visual_answer_shingles(text, size=VISION_PROMPT_SHINGLE_WORDS):
+    """Word shingles, so an echoed instruction can be recognised."""
+    words = re.findall(r"[a-z0-9]+", str(text or "").lower())
+    if len(words) < size:
+        return set()
+    return {tuple(words[index:index + size]) for index in range(len(words) - size + 1)}
+
+
+def is_substantive_visual_verdict(reason, prompt):
+    """True when a confidence-0.00 answer is a judgement about this clip.
+
+    A verifier that never looked at the frames still answers 0.00, but it answers
+    with an empty string or by repeating the instruction. A verifier that did
+    look at the clip names what it saw and why that misses the requested shot.
+    Only the second kind is evidence that this candidate is wrong; the first is
+    a provider outage and must not reject footage.
+    """
+    cleaned = re.sub(r"\s+", " ", str(reason or "")).strip()
+    if len(cleaned.split()) < 5:
+        return False
+    answer = _visual_answer_shingles(cleaned)
+    if not answer:
+        return False
+    instruction = _visual_answer_shingles(prompt)
+    if instruction:
+        echoed = len(answer & instruction) / len(answer)
+        if echoed >= 0.6:
+            return False
+    return True
+
+
 def _verify_with_gemini(frames, prompt, api_key=None, return_json=False):
     effective_frames = list(frames) if return_json else list(frames[:2])
     _enforce_vision_image_limit("Gemini", effective_frames)
@@ -6455,6 +6538,27 @@ Set relevant=true only when the visual composition genuinely matches the SCENE P
         try:
             relevant, confidence, reason = verify()
 
+            if confidence <= 0.0 and relevant is False and is_substantive_visual_verdict(
+                reason, prompt
+            ):
+                # The model inspected the frames and described what it saw. That
+                # is a rejection of this candidate, not an outage of the route,
+                # so the candidate is dropped and the next one is tried. Counting
+                # it as a route failure used to abort a whole run on one bad clip.
+                VISION_ZERO_VERDICTS[provider_id] = (
+                    VISION_ZERO_VERDICTS.get(provider_id, 0) + 1
+                )
+                print(
+                    f"Visual verifier: {provider_name} rejected this candidate "
+                    f"(confidence 0.00): {str(reason)[:200]}"
+                )
+                return (
+                    False,
+                    confidence,
+                    reason,
+                    provider_name
+                )
+
             if confidence <= 0.0:
                 # Confidence 0.00 is not a mild rejection: it means the model
                 # found no evidence at all. Cloudflare's 11B vision model answers
@@ -6918,6 +7022,191 @@ def visual_query_rescue(scene, rejection_feedback, tried_queries):
     return cleaned[:3]
 
 
+# The live OpenRouter catalogue is public: reading it needs no credential and
+# confirms a configured model slug still exists. A free slug that was removed
+# answers HTTP 404 for every request, which used to burn a retry per candidate.
+OPENROUTER_MODEL_CATALOG = {"models": None, "fetched_at": 0.0}
+OPENROUTER_CATALOG_TTL_SECONDS = 1800.0
+# One real readiness check per route, cached so the two preflight calls in a run
+# do not repeat it.
+VISUAL_ROUTE_PROBES = {}
+VISUAL_ROUTE_PROBE_TTL_SECONDS = 300.0
+
+
+def openrouter_catalog_models(refresh=False):
+    """Live OpenRouter model ids, or None when the catalogue cannot be read."""
+    cache = OPENROUTER_MODEL_CATALOG
+    fresh = (
+        cache.get("models") is not None
+        and (time.monotonic() - float(cache.get("fetched_at") or 0.0))
+        < OPENROUTER_CATALOG_TTL_SECONDS
+    )
+    if fresh and not refresh:
+        return cache["models"]
+    try:
+        response = requests.get(
+            "https://openrouter.ai/api/v1/models",
+            headers={"Accept": "application/json"},
+            timeout=15,
+        )
+        if response.status_code != 200:
+            return cache.get("models")
+        payload = response.json() or {}
+        models = {
+            str(item.get("id") or "")
+            for item in payload.get("data") or []
+            if isinstance(item, dict)
+        }
+        if models:
+            cache["models"] = models
+            cache["fetched_at"] = time.monotonic()
+        return cache.get("models")
+    except Exception as exc:
+        print(
+            "OpenRouter model catalogue check unavailable "
+            f"({type(exc).__name__}); configured vision slugs are used as written."
+        )
+        return cache.get("models")
+
+
+def openrouter_model_listed(model):
+    """True/False when the catalogue is readable, None when it is unknown."""
+    models = openrouter_catalog_models()
+    if not models:
+        return None
+    return str(model or "") in models
+
+
+def _probe_failure(category, detail):
+    return {"status": "failed", "category": category, "detail": str(detail)[:240]}
+
+
+def _run_visual_probe(provider, route):
+    """Make one cheap, real request so readiness is a measurement."""
+    name = str(provider or "").lower()
+    api_key = str(route.get("probe_key") or "")
+    account_id = str(route.get("probe_account_id") or "")
+    model = str(route.get("model") or "")
+    if not api_key:
+        return {"status": "skipped", "category": None, "detail": "no credential for this route"}
+    try:
+        if name == "groq":
+            # One token of text; the documented rate-limit headers on the reply are
+            # the point. Without this, a run only learns at the footage stage that
+            # its daily request allowance is already gone.
+            response = requests.post(
+                "https://api.groq.com/openai/v1/chat/completions",
+                headers={
+                    "Authorization": f"Bearer {api_key}",
+                    "Content-Type": "application/json",
+                },
+                json={
+                    "model": model or GROQ_VISION_MODEL,
+                    "messages": [{"role": "user", "content": "reply ok"}],
+                    "max_completion_tokens": 1,
+                    "temperature": 0,
+                },
+                timeout=25,
+            )
+            _observe_provider_response("Groq", response, api_key=api_key)
+            if 200 <= response.status_code < 300:
+                return {"status": "ok", "category": None, "detail": "credential and model answered"}
+            outcome = classify_failure(
+                "Groq", response.status_code, response.text[:300]
+            )
+            return _probe_failure(
+                outcome["category"], f"HTTP {response.status_code}: {outcome['reason']}"
+            )
+
+        if name == "openrouter":
+            listed = openrouter_model_listed(model)
+            if listed is False:
+                return _probe_failure(
+                    FAILURE_CREDENTIAL,
+                    f"model {model} is not in the live OpenRouter catalogue",
+                )
+            response = requests.get(
+                "https://openrouter.ai/api/v1/key",
+                headers={"Authorization": f"Bearer {api_key}"},
+                timeout=20,
+            )
+            _observe_provider_response("OpenRouter", response, api_key=api_key, model=model)
+            if 200 <= response.status_code < 300:
+                detail = "credential accepted"
+                if listed is None:
+                    detail += "; model catalogue could not be checked"
+                return {"status": "ok", "category": None, "detail": detail}
+            outcome = classify_failure(
+                "OpenRouter", response.status_code, response.text[:300]
+            )
+            return _probe_failure(
+                outcome["category"], f"HTTP {response.status_code}: {outcome['reason']}"
+            )
+
+        if name == "gemini":
+            # Model metadata costs no generation quota and still proves both the
+            # key and the configured model name.
+            response = requests.get(
+                "https://generativelanguage.googleapis.com/v1beta/models/"
+                f"{VISION_MODEL}",
+                params={"key": api_key},
+                timeout=20,
+            )
+            _observe_provider_response("Gemini", response, api_key=api_key)
+            if 200 <= response.status_code < 300:
+                return {"status": "ok", "category": None, "detail": "credential and model answered"}
+            outcome = classify_failure(
+                "Gemini", response.status_code, response.text[:300]
+            )
+            return _probe_failure(
+                outcome["category"], f"HTTP {response.status_code}: {outcome['reason']}"
+            )
+
+        if name == "cloudflare":
+            if not account_id:
+                return _probe_failure(FAILURE_CREDENTIAL, "account id is missing")
+            response = requests.get(
+                "https://api.cloudflare.com/client/v4/accounts/"
+                f"{account_id}/ai/models/search",
+                headers={"Authorization": f"Bearer {api_key}"},
+                params={"per_page": 1},
+                timeout=20,
+            )
+            _observe_provider_response(
+                "Cloudflare", response, account_id=account_id
+            )
+            if 200 <= response.status_code < 300:
+                return {"status": "ok", "category": None, "detail": "token and account answered"}
+            outcome = classify_failure(
+                "Cloudflare", response.status_code, response.text[:300]
+            )
+            return _probe_failure(
+                outcome["category"], f"HTTP {response.status_code}: {outcome['reason']}"
+            )
+    except requests.exceptions.RequestException as exc:
+        # Our own transport problem is not evidence that the provider is down.
+        return {
+            "status": "unknown",
+            "category": None,
+            "detail": f"probe could not complete: {type(exc).__name__}",
+        }
+    return {"status": "skipped", "category": None, "detail": "no probe for this provider"}
+
+
+def probe_visual_route(provider, route):
+    """Cached readiness probe for one configured visual route."""
+    if not VISUAL_READINESS_PROBE:
+        return {"status": "skipped", "category": None, "detail": "readiness probing disabled"}
+    route_id = str(route.get("id") or "")
+    now = time.monotonic()
+    cached = VISUAL_ROUTE_PROBES.get(route_id)
+    if cached and now - float(cached.get("at") or 0.0) < VISUAL_ROUTE_PROBE_TTL_SECONDS:
+        return {key: value for key, value in cached.items() if key != "at"}
+    result = _run_visual_probe(provider, route)
+    VISUAL_ROUTE_PROBES[route_id] = {**result, "at": now}
+    return result
+
+
 def _visual_readiness_entries():
     """Build one representative route per configured visual credential."""
     entries = []
@@ -6975,19 +7264,60 @@ def _visual_readiness_entries():
     return entries
 
 
-def visual_readiness_preflight(stage="footage stage", fail_closed=True):
+def visual_outage_blocks_search():
+    """True when a verifier outage means more searching cannot help.
+
+    Only the isolating policy may skip a scene, and only after the stack has
+    failed for consecutive scenes. The skip never approves footage: the scene
+    goes to the documented fallback, and the render guard still refuses a scene
+    with neither.
+    """
+    return (
+        VISION_OUTAGE_POLICY == "isolate_scene"
+        and ENABLE_CODE_VISUALS
+        and int(VISION_OUTAGE_STATE.get("streak") or 0) >= VISION_OUTAGE_STREAK_LIMIT
+    )
+
+
+def _visual_route_dead_model(provider, route):
+    """Reason a configured model slug can no longer serve, or None."""
+    if str(provider or "").lower() != "openrouter":
+        return None
+    model = str(route.get("model") or "")
+    if not model:
+        return None
+    if openrouter_model_listed(model) is False:
+        return f"model {model} is not in the live OpenRouter catalogue"
+    return None
+
+
+def visual_readiness_preflight(stage="footage stage", fail_closed=True, probe=False):
     """Report whether any visual route can serve this run before work is spent.
 
     Called at production start as well as at the footage stage, so a run does not
     write a script and a voice-over only to discover that visual verification has
     no usable route. When every route is genuinely unavailable the stage stops
     with a resumable status instead of silently skipping verification.
+
+    ``probe=True`` makes one real request per route; production start uses it so
+    a dead key, a removed model slug or a spent daily allowance is found before
+    research and fact-checking spend minutes of quota. Later calls reuse the
+    measurements it recorded instead of probing again.
     """
     entries = _visual_readiness_entries()
     usable = []
     blocked = []
     now = time.monotonic()
     for provider, label, route in entries:
+        dead_model = _visual_route_dead_model(provider, route) if probe else None
+        if dead_model:
+            blocked.append({
+                "provider": provider, "route": label,
+                "reason": dead_model,
+                "category": FAILURE_CREDENTIAL,
+                "retry_after_seconds": None,
+            })
+            continue
         if route["id"] in VISION_DISABLED_PROVIDERS:
             blocked.append({
                 "provider": provider, "route": label,
@@ -7018,7 +7348,47 @@ def visual_readiness_preflight(stage="footage stage", fail_closed=True):
                 "retry_after_seconds": retry_after if retry_after > 0 else None,
             })
             continue
-        usable.append({"provider": provider, "route": label})
+        measured_ratio = None
+        for scope_name in (
+            route.get("scope"), route.get("shared_scope"), route.get("model_scope")
+        ):
+            if not scope_name:
+                continue
+            ratio = QUOTA_ROUTER.pools.get(str(scope_name), {}).get("remaining_ratio")
+            if ratio is None:
+                continue
+            measured_ratio = float(ratio) if measured_ratio is None else min(measured_ratio, float(ratio))
+        if measured_ratio is not None and measured_ratio < VISUAL_READINESS_MIN_QUOTA_RATIO:
+            # A measured allowance below the floor cannot carry a whole footage
+            # stage; treating it as usable is what made the old preflight lie.
+            blocked.append({
+                "provider": provider, "route": label,
+                "reason": f"measured remaining allowance {measured_ratio * 100:.1f}% is below the {VISUAL_READINESS_MIN_QUOTA_RATIO * 100:.0f}% floor",
+                "category": FAILURE_QUOTA_EXHAUSTED,
+                "retry_after_seconds": None,
+            })
+            continue
+        if probe:
+            result = probe_visual_route(provider, route)
+            if result.get("status") == "failed":
+                blocked.append({
+                    "provider": provider, "route": label,
+                    "reason": "readiness probe failed: " + str(result.get("detail") or ""),
+                    "category": result.get("category"),
+                    "retry_after_seconds": None,
+                })
+                continue
+        else:
+            result = {
+                "status": "not_checked",
+                "category": None,
+                "detail": "used the measurements recorded earlier in this run",
+            }
+        usable.append({
+            "provider": provider, "route": label,
+            "probe": result.get("status"),
+            "probe_detail": result.get("detail"),
+        })
 
     # A route that is only cooling down is not a reason to abort: the footage
     # stage already waits for a provider reset inside its bounded budget. It is
@@ -7045,6 +7415,11 @@ def visual_readiness_preflight(stage="footage stage", fail_closed=True):
     )
     for item in blocked[:6]:
         print(f"  - {item['route']}: {item['reason']}")
+    for item in usable[:6]:
+        print(
+            f"  + {item['route']}: "
+            f"{item.get('probe_detail') or item.get('probe') or 'checked'}"
+        )
     if not entries and fail_closed and VISION_REQUIRED:
         raise RuntimeError(
             "Stage 1 requires visual verification, but no visual provider is "
@@ -7079,6 +7454,8 @@ def fetch_footage(plan):
     global ACTIVE_DISCOVERY_ANALYTICS
     VISUAL_FAILOVER_WAIT["used"] = 0.0
     VISION_EMPTY_ANSWERS.clear()
+    VISION_ZERO_VERDICTS.clear()
+    VISION_OUTAGE_STATE.update({"streak": 0, "scenes": [], "detail": ""})
     credits = []
     used_ids = set()
     selected_tag_sets = []
@@ -7158,6 +7535,48 @@ def fetch_footage(plan):
 
     for i, scene in enumerate(plan["scenes"], 1):
         scene["visual_type"] = "footage"
+
+        if visual_outage_blocks_search():
+            # Verification already failed for consecutive scenes, so searching and
+            # downloading more candidates would spend the footage budget on calls
+            # that cannot be answered. The scene is isolated, recorded, and left
+            # for the documented fallback; no unchecked clip is ever accepted.
+            scene["visual_status"] = "unavailable"
+            scene["visual_type"] = "unavailable"
+            scene["verification_unavailable"] = True
+            scene["visual_failure_reason"] = (
+                "Visual verification was unavailable for this scene after "
+                + str(VISION_OUTAGE_STATE["detail"])[:400]
+            )
+            VISION_OUTAGE_STATE["scenes"].append(i)
+            # The audit keeps one row per planned scene so a skipped scene can
+            # never look like a scene that was never planned (or approved).
+            footage_audit.append({
+                "scene": i,
+                "narration": scene.get("narration", ""),
+                "visual_query": scene.get("visual_query", ""),
+                "accepted": None,
+                "visual_research": scene.get("visual_research", {}),
+                "credit": None,
+                "verification": {
+                    "status": "unavailable",
+                    "provider": None,
+                    "confidence": None,
+                    "reason": scene["visual_failure_reason"],
+                    "rejected_candidates": 0,
+                },
+                "rejected_candidates": [],
+                "license_rejections": [],
+                "queries_tried": [],
+                "reused_from_scene": None,
+                "verification_unavailable": True,
+            })
+            print(
+                f"Scene {i}: footage search skipped because visual verification is "
+                "unavailable in this run; the scene is left for the documented "
+                "code-visual fallback."
+            )
+            continue
 
         raw_queries = [
             scene.get("visual_query", "")
@@ -7544,6 +7963,7 @@ def fetch_footage(plan):
         adaptive_search_done = False
         rescue_search_done = False
         adaptive_retry_queries_used = []
+        visual_outage = None
 
         while True:
             if attempt_cursor >= len(candidate_attempts):
@@ -7951,14 +8371,30 @@ def fetch_footage(plan):
                 destination.with_name(destination.name + ".part").unlink(missing_ok=True)
 
                 if isinstance(exc, VisionVerificationError):
-                    raise RuntimeError(
-                        "Visual verification cannot continue after automatic "
-                        "provider failover. " + message
-                    ) from exc
+                    visual_outage = str(message)
+                    VISION_OUTAGE_STATE["streak"] += 1
+                    VISION_OUTAGE_STATE["detail"] = visual_outage[:400]
+                    scene["visual_verification_outage"] = {
+                        "policy": VISION_OUTAGE_POLICY,
+                        "detail": visual_outage[:600],
+                        "candidate": f"{hit.get('source')}:{hit.get('id')}",
+                    }
+                    if VISION_OUTAGE_POLICY != "isolate_scene":
+                        raise RuntimeError(
+                            "Visual verification cannot continue after automatic "
+                            "provider failover. " + message
+                        ) from exc
+                    print(
+                        f"Scene {i}: every visual verifier failed for this "
+                        f"candidate (policy {VISION_OUTAGE_POLICY}); the scene is "
+                        "isolated instead of ending the run. An outage never turns "
+                        "an unchecked clip into approved footage."
+                    )
+                    break
 
         reused_from_scene = None
 
-        if selected is None and verified_assets:
+        if selected is None and verified_assets and visual_outage is None:
             print(
                 f"Scene {i}: no unique candidate passed; checking previously "
                 "verified footage as a last-resort related-scene fallback."
@@ -8019,10 +8455,15 @@ def fetch_footage(plan):
                             )
 
                     except VisionVerificationError as exc:
-                        raise RuntimeError(
-                            "Visual verification cannot continue during the "
-                            "related-scene fallback. " + str(exc)
-                        ) from exc
+                        visual_outage = str(exc)
+                        VISION_OUTAGE_STATE["streak"] += 1
+                        VISION_OUTAGE_STATE["detail"] = visual_outage[:400]
+                        print(
+                            f"Scene {i}: visual verification became unavailable "
+                            "during the related-scene fallback; stopping the reuse "
+                            "check instead of accepting an unchecked clip."
+                        )
+                        break
 
                     if not reuse_relevant:
                         continue
@@ -8045,7 +8486,7 @@ def fetch_footage(plan):
                     )
                     break
 
-                if selected is not None:
+                if selected is not None or visual_outage:
                     break
 
         if selected is None:
@@ -8081,6 +8522,12 @@ def fetch_footage(plan):
                     + " | ".join(download_errors[:4])
                 )
 
+            if visual_outage:
+                reason = (
+                    "Visual verification was unavailable for this scene: "
+                    + visual_outage[:500]
+                )
+
             if ENABLE_CODE_VISUALS:
                 # Tahap 4: this scene is isolated instead of ending the run. No
                 # footage and no diagram is substituted here; the fallback stage
@@ -8088,6 +8535,9 @@ def fetch_footage(plan):
                 scene["visual_status"] = "unavailable"
                 scene["visual_failure_reason"] = str(reason)[:600]
                 scene["visual_type"] = "unavailable"
+                if visual_outage:
+                    scene["verification_unavailable"] = True
+                    VISION_OUTAGE_STATE["scenes"].append(i)
                 print(
                     f"Scene {i}: no verified relevant footage ({str(reason)[:200]}). "
                     "The scene is left for the documented code-visual fallback; "
@@ -8115,6 +8565,9 @@ def fetch_footage(plan):
         identity = (
             f"{hit.get('source')}:{hit.get('id')}"
         )
+
+        # The verifier stack is answering again; a later scene may keep trying.
+        VISION_OUTAGE_STATE["streak"] = 0
 
         used_ids.add(identity)
 
@@ -8310,6 +8763,32 @@ def fetch_footage(plan):
             else ""
         )
     )
+
+    if VISION_ZERO_VERDICTS:
+        print(
+            "Visual verifiers that rejected candidates with confidence 0.00: "
+            + ", ".join(
+                f"{route.split('::')[0]}={count}"
+                for route, count in sorted(VISION_ZERO_VERDICTS.items())
+            )
+            + "."
+        )
+
+    if VISION_OUTAGE_STATE["scenes"]:
+        PIPELINE_STATE["visual_outage"] = {
+            "policy": VISION_OUTAGE_POLICY,
+            "scenes": list(VISION_OUTAGE_STATE["scenes"]),
+            "detail": VISION_OUTAGE_STATE["detail"],
+        }
+        print(
+            "Visual verification outage: scene(s) "
+            + ", ".join(str(index) for index in VISION_OUTAGE_STATE["scenes"])
+            + " could not be verified because no visual route answered. Those "
+            "scenes are left to the documented fallback; no clip was approved "
+            "without a verdict. Policy: "
+            + VISION_OUTAGE_POLICY
+            + "."
+        )
 
     unverified_scenes = [
         entry["scene"] for entry in footage_audit
@@ -9264,6 +9743,50 @@ def render_footage_scene(
     run(cmd)
 
 
+def code_visual_share(plan):
+    """Share of scenes covered by a generated visual instead of real footage."""
+    scenes = list((plan or {}).get("scenes") or [])
+    generated = sum(1 for scene in scenes if isinstance(scene.get("code_visual"), dict))
+    footage = sum(
+        1 for scene in scenes
+        if not isinstance(scene.get("code_visual"), dict) and scene.get("media_file")
+    )
+    return {
+        "scenes": len(scenes),
+        "generated": generated,
+        "footage": footage,
+        "share": (generated / len(scenes)) if scenes else 0.0,
+    }
+
+
+def enforce_code_visual_share(plan, max_share=None):
+    """Stop a film that has become mostly generated visuals.
+
+    The limit is a policy guard, not a quality guess: a documentary whose scenes
+    are mostly diagrams is no longer showing the subject. It does not replace
+    footage that qualified, and it never approves an unverified clip.
+    """
+    limit = MAX_CODE_VISUAL_SHARE if max_share is None else float(max_share)
+    limit = max(0.0, min(1.0, limit))
+    summary = code_visual_share(plan)
+    summary["max_share"] = limit
+    PIPELINE_STATE["code_visual_share"] = summary
+    if summary["scenes"] and summary["share"] > limit + 1e-9:
+        raise RuntimeError(
+            "{generated} of {scenes} scene(s) would be generated visuals "
+            "({share:.0%}), above MAX_CODE_VISUAL_SHARE={limit:.0%}. The run stops "
+            "instead of shipping a film that is mostly diagrams. Raise "
+            "MAX_CODE_VISUAL_SHARE deliberately, or supply topics/footage the "
+            "archives can actually match.".format(
+                generated=summary["generated"],
+                scenes=summary["scenes"],
+                share=summary["share"],
+                limit=limit,
+            )
+        )
+    return summary
+
+
 def ensure_every_scene_has_a_visual_source(plan):
     """Tahap 4: every scene must have footage or a documented code visual."""
     uncovered = [
@@ -9645,6 +10168,11 @@ def write_failure_diagnostics(exc):
             "quota_capacity": QUOTA_ROUTER.capacity_report(),
             "quota_circuits": QUOTA_ROUTER.circuit_status(),
             "visual_readiness": PIPELINE_STATE.get("visual_readiness"),
+            "visual_outage": PIPELINE_STATE.get("visual_outage"),
+            "visual_outage_policy": VISION_OUTAGE_POLICY,
+            "max_code_visual_share": MAX_CODE_VISUAL_SHARE,
+            "code_visual_share": PIPELINE_STATE.get("code_visual_share"),
+            "visual_zero_verdicts": dict(VISION_ZERO_VERDICTS),
             "frame_image_limits": dict(VISION_IMAGES_PER_REQUEST),
             "job_route_budgets": {
                 job: job_route_budget(job) for job in PRODUCTION_JOB_BUDGETS
@@ -9729,7 +10257,15 @@ def main():
     # Check visual service readiness before spending text quota on research,
     # script and fact-checking. A route that is already known to be unavailable
     # is reported here, not after the whole script has been written.
-    if not visual_readiness_preflight("production start", fail_closed=False)["usable_routes"]:
+    # Fail before research, script and fact-checking when every verifier is
+    # already known to be unusable: those stages cost minutes and text quota, and
+    # the footage stage cannot proceed without a verdict.
+    _readiness = visual_readiness_preflight(
+        "production start",
+        fail_closed=VISION_REQUIRED,
+        probe=VISUAL_READINESS_PROBE,
+    )
+    if not _readiness["usable_routes"]:
         print(
             "WARNING: no visual route is usable at production start; the footage "
             "stage will stop with a resumable status instead of skipping visual "
@@ -9907,6 +10443,15 @@ def main():
         print(f"Code visual planning warning: {str(_visual_exc)[:300]}")
 
     ensure_every_scene_has_a_visual_source(plan)
+    _share = enforce_code_visual_share(plan)
+    print(
+        "Visual mix: {footage} scene(s) with real footage, {generated} documented "
+        "code visual(s) ({share:.0%} of {scenes}; limit {limit:.0%}).".format(
+            footage=_share["footage"], generated=_share["generated"],
+            share=_share["share"], scenes=_share["scenes"],
+            limit=_share["max_share"],
+        )
+    )
 
     # Tahap 3: sync footage results into the centralized manifest.
     try:

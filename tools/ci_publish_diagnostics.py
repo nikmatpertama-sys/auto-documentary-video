@@ -36,6 +36,11 @@ REPORTS = (
     "research.json",
     "voiceover_manifest.json",
     "research_citations.json",
+    # Tahap 4 review artefacts: the central timeline, the visual plan and the
+    # final contact sheets are what a reviewer needs to judge a finished or
+    # failed run without the Actions log.
+    "timeline.json",
+    "visual_plan.json",
 )
 
 
@@ -85,6 +90,34 @@ def report_failure() -> None:
         "Pipeline stage: " + str(report.get("current_stage") or "unknown"),
         f"{report.get('error_type')}: {redacted(str(report.get('error_message') or ''))[:1800]}",
     )
+    configuration = report.get("configuration")
+    if isinstance(configuration, dict):
+        outage = configuration.get("visual_outage")
+        if isinstance(outage, dict) and outage.get("scenes"):
+            annotate(
+                "warning",
+                "Visual verification outage",
+                "policy={} scenes={} detail={}".format(
+                    outage.get("policy"),
+                    outage.get("scenes"),
+                    redacted(str(outage.get("detail") or ""))[:1200],
+                ),
+            )
+        share = configuration.get("code_visual_share")
+        if isinstance(share, dict) and share.get("scenes"):
+            annotate(
+                "notice",
+                "Visual mix",
+                "{} footage scene(s), {} generated visual(s), {:.0%} of {} "
+                "(limit {:.0%}).".format(
+                    share.get("footage", 0),
+                    share.get("generated", 0),
+                    float(share.get("share") or 0.0),
+                    share.get("scenes", 0),
+                    float(share.get("max_share") or 0.0),
+                ),
+            )
+
     stage_report = Path("stage_report.json")
     if stage_report.is_file():
         try:
@@ -112,7 +145,14 @@ def copy_artifacts(target: Path) -> list[str]:
         if source.is_file():
             shutil.copy2(source, target / name)
             copied.append(name)
-    for relative in ("output/pipeline.log", "output/captions.ass", "output/speechify_manifest.json"):
+    for relative in (
+        "output/pipeline.log",
+        "output/captions.ass",
+        "output/speechify_manifest.json",
+        "output/qc_contact_sheet.jpg",
+        "output/qc_key_frames.jpg",
+        "output/scene_manifest.json",
+    ):
         source = Path(relative)
         if not source.is_file():
             continue

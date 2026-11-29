@@ -396,7 +396,9 @@ jobs:
           GEMINI_VISION_MODEL: gemini-3.8-flash
           OPENROUTER_MODEL: openrouter/free
           OPENROUTER_VISION_MODEL: nvidia/nemotron-3.5-super-vl:free
-          OPENROUTER_VISION_FALLBACK_MODEL: inclusionai/ling-3.2-flash:free
+          # A removed free slug answers HTTP 404 for every candidate, so this
+          # model is checked against the live OpenRouter catalogue at readiness.
+          OPENROUTER_VISION_FALLBACK_MODEL: google/gemma-4-31b-it:free
           CLOUDFLARE_CHAT_MODEL: "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
           CLOUDFLARE_VISION_MODEL: "@cf/meta/llama-3.2-11b-vision-instruct"
 
@@ -413,6 +415,15 @@ jobs:
           # instead of failing a scene whose voice-over is already finished.
           VISION_FAILOVER_WAIT_BUDGET_SECONDS: "600"
           VISION_FAILOVER_TOTAL_WAIT_SECONDS: "1800"
+          # A provider outage isolates the scene (documented fallback covers it)
+          # instead of ending the run; no clip is approved without a verdict.
+          VISION_OUTAGE_POLICY: "isolate_scene"
+          # Stop rather than ship a film that is mostly generated visuals.
+          MAX_CODE_VISUAL_SHARE: "0.6"
+          # Readiness makes one real check per route, and refuses a route whose
+          # measured remaining allowance is under this share.
+          VISUAL_READINESS_PROBE: "true"
+          VISUAL_READINESS_MIN_QUOTA_RATIO: "0.02"
 
           # Edge TTS is the free narration fallback (local, no key, no billing).
           # Leave TTS_VOICE unset so the voice follows SCRIPT_LANGUAGE
@@ -442,6 +453,11 @@ jobs:
             stage_report.json
             failure_report.json
             production_report.json
+            timeline.json
+            visual_plan.json
+            output/qc_contact_sheet.jpg
+            output/qc_key_frames.jpg
+            output/scene_manifest.json
             output/voiceover.mp3
             output/voiceover.wav
             output/voiceover_manifest.json

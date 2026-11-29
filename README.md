@@ -133,6 +133,58 @@ instead of shipping a blank or unrelated cut. See
 [`TAHAP4_FINAL_REPORT.md`](TAHAP4_FINAL_REPORT.md) for the audit, test counts
 and the failure/recovery simulations.
 
+## MM8 Tahap 5 — verifier outages, real readiness and the visual-mix cap
+
+Run `46260001196` stopped with `Visual verification cannot continue after
+automatic provider failover.` Three things produced that outcome, and each is
+now handled explicitly.
+
+- **A verdict of confidence 0.00 is a rejection, not an outage.** When a model
+  answers `relevant=false` *and* describes what it saw in the frames, the clip is
+  rejected and the route stays usable; the run continues with the next candidate.
+  Only an empty answer, a refusal/echo of the instructions (six-word shingle
+  overlap with the prompt), a timeout or an HTTP failure counts as the route
+  being unavailable. Counts are kept per route in `VISION_ZERO_VERDICTS` and
+  printed with the footage summary.
+- **`VISION_OUTAGE_POLICY`** (default `isolate_scene` when `ENABLE_CODE_VISUALS`
+  is on, `fail` otherwise). With `isolate_scene`, a scene whose every verifier
+  failed is marked `unavailable`, records `visual_verification_outage` and
+  `verification_unavailable`, and is left to the documented fallback (Tahap 4
+  tiers) instead of ending the run. No clip is ever approved without a verdict:
+  the scene either gets a labelled code visual or the run stops before rendering.
+  After two consecutive outages the remaining scenes skip the search entirely
+  (`VISION_OUTAGE_STREAK_LIMIT`), so a dead stack does not burn the footage
+  budget on unanswerable calls; a successful verification resets the streak.
+  With `VISION_OUTAGE_POLICY=fail` the old fatal behaviour is restored.
+- **`MAX_CODE_VISUAL_SHARE`** (default `0.6`). After the fallback stage,
+  `enforce_code_visual_share` counts footage scenes and generated visuals. A film
+  whose scenes are more than 60% generated stops the run rather than shipping a
+  documentary that is mostly diagrams. Real footage that qualified is never
+  replaced to satisfy the ratio; the measured mix is recorded in
+  `PIPELINE_STATE["code_visual_share"]` and printed.
+- **Real readiness, twice.** `visual_readiness_preflight` no longer treats an
+  existing secret as a usable route. At production start (`probe=True`, gated by
+  `VISUAL_READINESS_PROBE`, default `true`) it makes one real request per route:
+  a one-token Groq completion, an OpenRouter `/api/v1/key` call plus a catalogue
+  lookup for the configured model, a `GET /v1beta/models/{model}` for Gemini, and
+  `/ai/models/search` for Cloudflare. A dead key, a removed model slug (the old
+  `inclusionai/ling-3.2-flash:free` answered 404 for every candidate) or a spent
+  allowance is found before research, script and fact-checking spend quota.
+  Routes whose measured remaining allowance is below
+  `VISUAL_READINESS_MIN_QUOTA_RATIO` (default `0.02`, i.e. 2%) are blocked. The
+  footage stage reuses those measurements without probing again, and every
+  blocked reason is printed and stored under `PIPELINE_STATE["visual_readiness"]`.
+- **Diagnostics.** `failure_report.json` now carries `visual_outage`,
+  `visual_outage_policy`, `code_visual_share`, `max_code_visual_share` and
+  `visual_zero_verdicts`. The CI job publishes `timeline.json`,
+  `visual_plan.json`, `output/qc_contact_sheet.jpg`, `output/qc_key_frames.jpg`
+  and `output/scene_manifest.json` alongside the existing reports, so a failed or
+  finished run can be reviewed without the Actions log.
+- **OpenRouter fallback model** is `google/gemma-4-31b-it:free`; the previous
+  `inclusionai/ling-3.2-flash:free` slug has been removed from OpenRouter and
+  answered 404. Any configured slug is checked against the live catalogue at
+  readiness rather than trusted from memory.
+
 ## MM6 — reference-style production stages
 
 - **Language:** English (`SCRIPT_LANGUAGE=en`) is the project default, narrated
