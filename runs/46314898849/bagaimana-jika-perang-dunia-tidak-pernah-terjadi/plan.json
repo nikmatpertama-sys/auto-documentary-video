@@ -1,0 +1,416 @@
+{
+  "title": "What If the Great War Never Happened?",
+  "hook": "What if the Great War never scarred the 20th century?",
+  "script": "World War I erupted on 28 July 1914 and lasted until 11 November 1918, engulfing the globe in a conflict known as the Great War. The war involved two coalitions: the Allies, which consisted of countries such as Britain, France, and Russia, and the Central Powers, which included Germany, Austria-Hungary, and Italy. The causes of World War I were complex and multifaceted, including the rise of the German Empire, which disturbed the long-standing balance of power in Europe, and the exacerbation of imperial rivalries. The war saw important developments in weaponry, including machine guns, artillery, aircraft, chemical weapons, and tanks. The conflict also contributed to the spread of the Spanish flu pandemic. World War I was a global conflict that caused widespread destruction and loss of life, resulting in the loss of over 9 million prajurit. The war had a profound impact on the world, leading to the downfall of empires and the rise of new nations. The war led to significant changes in the global political landscape. Please follow us for the next documentary and share your thoughts in the comments.",
+  "scenes": [
+    {
+      "narration": "World War I erupted on 28 July 1914 and lasted until 11 November 1918, engulfing the globe in a conflict known as the Great War.",
+      "visual_query": "troops in combat zones",
+      "visual_queries": [
+        "troops in combat zones",
+        "military parade grounds"
+      ],
+      "source_label": "Wikipedia - World War I",
+      "source_url": "https://en.wikipedia.org/wiki/World_War_I",
+      "visual_type": "unavailable",
+      "sentence_start": 0,
+      "sentence_end": 0,
+      "visual_research": {
+        "scene": null,
+        "subject": "World War I soldiers marching",
+        "entities": [
+          {
+            "name": "What If",
+            "canonical": "what if",
+            "type": "entity",
+            "matched": "what if",
+            "aliases": [
+              "What If"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          },
+          {
+            "name": "Great War Never",
+            "canonical": "great war never",
+            "type": "entity",
+            "matched": "great war never",
+            "aliases": [
+              "Great War Never"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          }
+        ],
+        "action": "generate erupt",
+        "environment": "",
+        "period": "1910s",
+        "period_terms": [
+          "1914",
+          "1910s",
+          "1910s archive footage"
+        ],
+        "shot_types": [
+          "wide",
+          "process"
+        ],
+        "needs": [
+          {
+            "id": "entity:what if",
+            "label": "Subject: What If",
+            "relation": "the named subject of the scene",
+            "queries": [
+              "What If close up",
+              "What If 1914"
+            ]
+          },
+          {
+            "id": "entity:great war never",
+            "label": "Subject: Great War Never",
+            "relation": "the named subject of the scene",
+            "queries": [
+              "Great War Never close up",
+              "Great War Never 1914"
+            ]
+          },
+          {
+            "id": "action:generate",
+            "label": "Visible action: generate",
+            "relation": "what is happening in the scene, shown as an action",
+            "queries": [
+              "turbine generator spinning",
+              "power plant machinery",
+              "World War I soldiers marching generate"
+            ]
+          },
+          {
+            "id": "period_archive",
+            "label": "Period material: 1910s",
+            "relation": "archival material from the narrated period",
+            "queries": [
+              "World War I soldiers marching 1910s archive",
+              "1910s archive footage"
+            ]
+          }
+        ],
+        "keywords": [
+          "What If",
+          "Great War Never",
+          "world",
+          "war",
+          "i",
+          "soldiers",
+          "marching"
+        ],
+        "disambiguation": [],
+        "negative_terms": [
+          "cartoon",
+          "animation",
+          "cgi",
+          "illustration",
+          "slideshow",
+          "logo",
+          "meme",
+          "video game",
+          "green screen",
+          "template"
+        ],
+        "alternatives": [
+          "World War I soldiers marching",
+          "World War I battlefield trenches"
+        ],
+        "source_preference": [
+          "Wikimedia Commons",
+          "Internet Archive",
+          "Openverse"
+        ],
+        "language": "en"
+      },
+      "visual_query_rescue": [
+        "troops in combat zones",
+        "military parade grounds",
+        "army units on march"
+      ],
+      "visual_verification_outage": {
+        "policy": "isolate_scene",
+        "detail": "All visual verification routes failed for this candidate. Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): returned confidence 0.00, no evidence (no combat zones visible) | Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): returned confidence 0.00, no evidence (no combat zones visible) | Visual failover recovery wait budget exhausted; next provider reset is in 35583.2s.",
+        "candidate": "Wikimedia Commons:195399717"
+      },
+      "visual_status": "unavailable",
+      "visual_failure_reason": "Visual verification was unavailable for this scene: All visual verification routes failed for this candidate. Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): returned confidence 0.00, no evidence (no combat zones visible) | Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): returned confidence 0.00, no evidence (no combat zones visible) | Visual failover recovery wait budget exhausted; next provider reset is in 35583.2s.",
+      "verification_unavailable": true
+    },
+    {
+      "narration": "The war involved two coalitions: the Allies, which consisted of countries such as Britain, France, and Russia, and the Central Powers, which included Germany, Austria-Hungary, and Italy.",
+      "visual_query": "Map of World War I alliances",
+      "visual_queries": [
+        "Map of World War I alliances",
+        "Photograph of Allied leaders"
+      ],
+      "source_label": "Wikipedia - World War I",
+      "source_url": "https://en.wikipedia.org/wiki/World_War_I",
+      "sentence_start": 1,
+      "sentence_end": 1,
+      "visual_type": "unavailable",
+      "visual_research": {
+        "scene": null,
+        "subject": "Map of World War I alliances",
+        "entities": [
+          {
+            "name": "What If",
+            "canonical": "what if",
+            "type": "entity",
+            "matched": "what if",
+            "aliases": [
+              "What If"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          },
+          {
+            "name": "Great War Never",
+            "canonical": "great war never",
+            "type": "entity",
+            "matched": "great war never",
+            "aliases": [
+              "Great War Never"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          }
+        ],
+        "action": "generate erupt",
+        "environment": "",
+        "period": "1910s",
+        "period_terms": [
+          "1914",
+          "1910s",
+          "1910s archive footage"
+        ],
+        "shot_types": [
+          "wide",
+          "process"
+        ],
+        "needs": [
+          {
+            "id": "entity:what if",
+            "label": "Subject: What If",
+            "relation": "the named subject of the scene",
+            "queries": [
+              "What If close up",
+              "What If 1914"
+            ]
+          },
+          {
+            "id": "entity:great war never",
+            "label": "Subject: Great War Never",
+            "relation": "the named subject of the scene",
+            "queries": [
+              "Great War Never close up",
+              "Great War Never 1914"
+            ]
+          },
+          {
+            "id": "action:generate",
+            "label": "Visible action: generate",
+            "relation": "what is happening in the scene, shown as an action",
+            "queries": [
+              "turbine generator spinning",
+              "power plant machinery",
+              "Map of World War I alliances generate"
+            ]
+          },
+          {
+            "id": "period_archive",
+            "label": "Period material: 1910s",
+            "relation": "archival material from the narrated period",
+            "queries": [
+              "Map of World War I alliances 1910s archive",
+              "1910s archive footage"
+            ]
+          }
+        ],
+        "keywords": [
+          "What If",
+          "Great War Never",
+          "map",
+          "world",
+          "war",
+          "i",
+          "alliances"
+        ],
+        "disambiguation": [],
+        "negative_terms": [
+          "cartoon",
+          "animation",
+          "cgi",
+          "illustration",
+          "slideshow",
+          "logo",
+          "meme",
+          "video game",
+          "green screen",
+          "template"
+        ],
+        "alternatives": [
+          "Map of World War I alliances",
+          "Photograph of Allied leaders"
+        ],
+        "source_preference": [
+          "Wikimedia Commons",
+          "Internet Archive",
+          "Openverse"
+        ],
+        "language": "en"
+      },
+      "visual_verification_outage": {
+        "policy": "isolate_scene",
+        "detail": "All visual verification routes failed for this candidate. Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): returned confidence 0.00, no evidence (the map shows the world with countries labeled, but no indication of alliances) | Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): returned confidence 0.00, no evidence (the map shows the world with countries labeled, but no indication of alliances) | Visual failover recovery wait budget exhausted; next provider reset is in 35509.8s.",
+        "candidate": "Pixabay:30092"
+      },
+      "visual_status": "unavailable",
+      "visual_failure_reason": "Visual verification was unavailable for this scene: All visual verification routes failed for this candidate. Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): returned confidence 0.00, no evidence (the map shows the world with countries labeled, but no indication of alliances) | Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): returned confidence 0.00, no evidence (the map shows the world with countries labeled, but no indication of alliances) | Visual failover recovery wait budget exhausted; next provi",
+      "verification_unavailable": true
+    },
+    {
+      "narration": "The causes of World War I were complex and multifaceted, including the rise of the German Empire, which disturbed the long-standing balance of power in Europe, and the exacerbation of imperial rivalries.",
+      "visual_query": "German Empire map",
+      "visual_queries": [
+        "German Empire map",
+        "Photograph of Kaiser Wilhelm II"
+      ],
+      "source_label": "Wikipedia - World War I",
+      "source_url": "https://en.wikipedia.org/wiki/World_War_I",
+      "sentence_start": 2,
+      "sentence_end": 2,
+      "visual_type": "unavailable",
+      "visual_status": "unavailable",
+      "verification_unavailable": true,
+      "visual_failure_reason": "Visual verification was unavailable for this scene after All visual verification routes failed for this candidate. Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): returned confidence 0.00, no evidence (the map shows the world with countries labeled, but no indication of alliances) | Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): returned confidence 0.00, no evidence (the map shows the world with countries l"
+    },
+    {
+      "narration": "The war saw important developments in weaponry, including machine guns, artillery, aircraft, chemical weapons, and tanks.",
+      "visual_query": "World War I tank prototype",
+      "visual_queries": [
+        "World War I tank prototype",
+        "World War I aircraft over battlefield"
+      ],
+      "source_label": "Wikipedia - World War I",
+      "source_url": "https://en.wikipedia.org/wiki/World_War_I",
+      "sentence_start": 3,
+      "sentence_end": 3,
+      "visual_type": "unavailable",
+      "visual_status": "unavailable",
+      "verification_unavailable": true,
+      "visual_failure_reason": "Visual verification was unavailable for this scene after All visual verification routes failed for this candidate. Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): returned confidence 0.00, no evidence (the map shows the world with countries labeled, but no indication of alliances) | Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): returned confidence 0.00, no evidence (the map shows the world with countries l"
+    },
+    {
+      "narration": "The conflict also contributed to the spread of the Spanish flu pandemic.",
+      "visual_query": "1918 influenza patients in hospital",
+      "visual_queries": [
+        "1918 influenza patients in hospital",
+        "World War I medical tent treating soldiers"
+      ],
+      "source_label": "Wikipedia - World War I",
+      "source_url": "https://en.wikipedia.org/wiki/World_War_I",
+      "sentence_start": 4,
+      "sentence_end": 4,
+      "visual_type": "unavailable",
+      "visual_status": "unavailable",
+      "verification_unavailable": true,
+      "visual_failure_reason": "Visual verification was unavailable for this scene after All visual verification routes failed for this candidate. Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): returned confidence 0.00, no evidence (the map shows the world with countries labeled, but no indication of alliances) | Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): returned confidence 0.00, no evidence (the map shows the world with countries l"
+    },
+    {
+      "narration": "World War I was a global conflict that caused widespread destruction and loss of life, resulting in the loss of over 9 million prajurit.",
+      "visual_query": "World War I destruction",
+      "visual_queries": [
+        "World War I destruction",
+        "Photograph of devastated city"
+      ],
+      "source_label": "Wikipedia - World War I",
+      "source_url": "https://en.wikipedia.org/wiki/World_War_I",
+      "sentence_start": 5,
+      "sentence_end": 5,
+      "visual_type": "unavailable",
+      "visual_status": "unavailable",
+      "verification_unavailable": true,
+      "visual_failure_reason": "Visual verification was unavailable for this scene after All visual verification routes failed for this candidate. Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): returned confidence 0.00, no evidence (the map shows the world with countries labeled, but no indication of alliances) | Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): returned confidence 0.00, no evidence (the map shows the world with countries l"
+    },
+    {
+      "narration": "The war had a profound impact on the world, leading to the downfall of empires and the rise of new nations.",
+      "visual_query": "World War I cemetery headstones",
+      "visual_queries": [
+        "World War I cemetery headstones",
+        "World War I memorial wall"
+      ],
+      "source_label": "Wikipedia - World War I",
+      "source_url": "https://en.wikipedia.org/wiki/World_War_I",
+      "sentence_start": 6,
+      "sentence_end": 6,
+      "visual_type": "unavailable",
+      "visual_status": "unavailable",
+      "verification_unavailable": true,
+      "visual_failure_reason": "Visual verification was unavailable for this scene after All visual verification routes failed for this candidate. Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): returned confidence 0.00, no evidence (the map shows the world with countries labeled, but no indication of alliances) | Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): returned confidence 0.00, no evidence (the map shows the world with countries l"
+    },
+    {
+      "narration": "The war led to significant changes in the global political landscape.",
+      "visual_query": "Map of Europe after World War I",
+      "visual_queries": [
+        "Map of Europe after World War I",
+        "Photograph of Paris Peace Conference"
+      ],
+      "source_label": "Wikipedia - World War I",
+      "source_url": "https://en.wikipedia.org/wiki/World_War_I",
+      "sentence_start": 7,
+      "sentence_end": 7,
+      "visual_type": "unavailable",
+      "visual_status": "unavailable",
+      "verification_unavailable": true,
+      "visual_failure_reason": "Visual verification was unavailable for this scene after All visual verification routes failed for this candidate. Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): returned confidence 0.00, no evidence (the map shows the world with countries labeled, but no indication of alliances) | Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): returned confidence 0.00, no evidence (the map shows the world with countries l"
+    },
+    {
+      "narration": "Please follow us for the next documentary and share your thoughts in the comments.",
+      "visual_query": "Subscribe button",
+      "visual_queries": [
+        "Subscribe button",
+        "Comment section"
+      ],
+      "source_label": "",
+      "source_url": "",
+      "sentence_start": 8,
+      "sentence_end": 8,
+      "visual_type": "unavailable",
+      "visual_status": "unavailable",
+      "verification_unavailable": true,
+      "visual_failure_reason": "Visual verification was unavailable for this scene after All visual verification routes failed for this candidate. Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): returned confidence 0.00, no evidence (the map shows the world with countries labeled, but no indication of alliances) | Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): returned confidence 0.00, no evidence (the map shows the world with countries l"
+    }
+  ],
+  "cta": {
+    "text": "Please follow us for the next documentary and share your thoughts in the comments.",
+    "source": "script"
+  },
+  "fact_check": {
+    "overall": "pass",
+    "checked": 8,
+    "supported": 8,
+    "unsupported": 0,
+    "contradicted": 0,
+    "claim_source": "semantic:Cloudflare AI key pair 2"
+  }
+}

@@ -1,0 +1,575 @@
+Markdown cleanup: no generated upgrade/validation files found.
+Visual readiness (production start): 5 usable route(s).
+  + Groq key 1 (qwen/qwen3.8-27b): credential and model answered
+  + OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free): credential accepted
+  + Gemini key 1 (gemini-3.8-flash): credential and model answered
+  + Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): token and account answered
+  + Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): token and account answered
+Pipeline stage started: research
+1/8 Researching credible sources for: bagaimana jika perang dunia tidak pernah terjadi
+Research complete: 4 source article(s) stored in research.json.
+Pipeline stage started: documentary_plan_generation
+2/8 Generating documentary plan from the research material...
+Quota-aware routing snapshot:
+  - Groq key 1: 99.8% measured (RPD 999/1000, TPM 7985/8000)
+  - OpenRouter key 1: 100.0% measured ($100 of $100 remaining)
+  - Gemini key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - DeepSeek key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1
+Quota-aware selection: OpenRouter key 1 (best currently known capacity).
+OpenRouter key 1: OpenRouter HTTP 429: {"error":{"message":"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit","code":429,"metadata":{"headers":{"X-RateLimit-Limit":"50","X-RateLimit-Remaining":"0","X-RateLimit-Reset":"1795996800000"},"limit_source":"openrouter_free_tier_daily","remedy_hint":"Wait for the daily reset (see X-RateLimit-Reset), or purchase credits to raise your free-model daily limit.","provider_name":null,"previous_errors":[{"code":429,"message":"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credit
+Rechecking provider availability and ranking the remaining routes...
+Quota-aware routing snapshot:
+  - Groq key 1: 99.8% measured (RPD 999/1000, TPM 7985/8000)
+  - Gemini key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - DeepSeek key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Groq key 1
+Quota-aware selection: Groq key 1 (best currently known capacity).
+Documentary plan generated successfully by Groq key 1.
+Narration length is decided by the measured voice-over, not by a word count; the script is measured and extended after speech.
+Script ready: 194 words, 9 scenes.
+Pipeline stage started: fact_checking
+3/8 Fact-checking claims against the research material...
+Quota-aware routing snapshot:
+  - Groq key 1: 46.8% measured (RPD 999/1000, TPM 3744/8000)
+  - Gemini key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - DeepSeek key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Gemini key 1
+Temporary AI service issue; retrying once in 5s...
+claim extraction: Gemini key 1: Gemini HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
+Quota-aware routing snapshot:
+  - Groq key 1: 46.8% measured (RPD 999/1000, TPM 3744/8000)
+  - DeepSeek key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: DeepSeek key 1
+claim extraction: DeepSeek key 1: DeepSeek HTTP 402: {"error":{"message":"Insufficient Balance (request_id: cc9dada9-485c-4804-a523-615ec01629c5)","type":"insufficient_balance_error","param":null,"code":"invalid_request_error"}}
+Quota-aware routing snapshot:
+  - Groq key 1: 46.8% measured (RPD 999/1000, TPM 3744/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 1
+Quota-aware routing snapshot:
+  - Groq key 1: 46.8% measured (RPD 999/1000, TPM 3744/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 2
+Retrieved 1 additional source(s) for 4 rejected claim(s); re-verifying against the enriched brief.
+Quota-aware routing snapshot:
+  - Groq key 1: 46.8% measured (RPD 999/1000, TPM 3744/8000)
+  - Gemini key 1: UNKNOWN (neutral scheduling; temporary provider error HTTP 503)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Gemini key 1
+fact check with retrieved evidence: Gemini key 1: Gemini HTTP 429: {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 10h32.130975285s.",     "status": "RESOURCE_EXHAUSTED",     "details": [       {         "@type": "type.googleapis.com/google.rpc.Help",
+Quota-aware routing snapshot:
+  - Groq key 1: 46.8% measured (RPD 999/1000, TPM 3744/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 1
+Fact check: 4 supported (4 with a cited source), 4 unsupported, 0 contradicted (overall revise); sentence coverage 100%.
+Quota-aware routing snapshot:
+  - Groq key 1: 46.8% measured (RPD 999/1000, TPM 3744/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 2
+Quota-aware routing snapshot:
+  - Groq key 1: 46.8% measured (RPD 999/1000, TPM 3744/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 1
+Quota-aware routing snapshot:
+  - Groq key 1: 46.8% measured (RPD 999/1000, TPM 3744/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 2
+Fact check after repair 1: 8 supported, 0 unsupported, 0 contradicted.
+Fact check stored in fact_check.json (overall pass, 8 claim(s) checked).
+Pipeline stage started: voiceover_and_subtitle_generation
+4/8 Generating the verified voice-over and subtitles...
+Speechify voice catalog key slot 1 unavailable; trying the next configured key: Speechify voice catalog HTTP 403: {"error":{"code":"insufficient_scope","message":"You do not have permission to perform this operation."},"request_id":"4104fd5ec399a7c7db25b518"}
+
+Speechify voice catalog is not readable with the configured credential (403 insufficient_scope is a token scope limit, not a bad key). Falling back to the documented shared voice id.
+Speechify VO sentence 1/9 rendered (9.99s).
+Speechify VO sentence 2/9 rendered (4.69s).
+Speechify VO sentence 3/9 rendered (9.62s).
+Speechify VO sentence 4/9 rendered (8.32s).
+Speechify VO sentence 5/9 rendered (4.34s).
+Speechify VO sentence 6/9 rendered (5.23s).
+Speechify VO sentence 7/9 rendered (5.42s).
+Speechify VO sentence 8/9 rendered (5.23s).
+Speechify VO sentence 9/9 rendered (4.17s).
+Voice-over provider: Speechify (model simba-3.5, voice geffen_32, locale en-US).
+VO speaks 60.58s of narration, below the 70s format minimum. No silence padding is added; the script/delivery must be adjusted and the VO regenerated.
+VO audio check: 60.88s, mean -23.4 dBFS, peak -4.5 dBFS
+VO timeline ready: 60.88s (minimum 70s; no maximum duration).
+Voice-over speaks 60.58s of narration; extending the script (attempt 1/4) instead of padding with silence.
+Duration planning: 60.58s for 153 words (2.53 words/s); about 191 words are needed at this rate (no word limit is enforced).
+Quota-aware routing snapshot:
+  - Groq key 1: 46.8% measured (RPD 999/1000, TPM 3744/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 1
+Duration recovery: script expanded to 209 words by Cloudflare AI key pair 1 (length is not judged by a word rule; the next voice-over is measured).
+Quota-aware routing snapshot:
+  - Groq key 1: 46.8% measured (RPD 999/1000, TPM 3744/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 2
+Quota-aware routing snapshot:
+  - Groq key 1: 46.8% measured (RPD 999/1000, TPM 3744/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 1
+Retrieved 1 additional source(s) for 2 rejected claim(s); re-verifying against the enriched brief.
+Quota-aware routing snapshot:
+  - Groq key 1: 46.8% measured (RPD 999/1000, TPM 3744/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 2
+Fact check: 6 supported (6 with a cited source), 2 unsupported, 0 contradicted (overall revise); sentence coverage 100%.
+Quota-aware routing snapshot:
+  - Groq key 1: 46.8% measured (RPD 999/1000, TPM 3744/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 1
+Quota-aware routing snapshot:
+  - Groq key 1: 46.8% measured (RPD 999/1000, TPM 3744/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 2
+Quota-aware routing snapshot:
+  - Groq key 1: 46.8% measured (RPD 999/1000, TPM 3744/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 1
+Fact check after repair 1: 8 supported, 0 unsupported, 0 contradicted.
+Speechify voice catalog key slot 1 unavailable; trying the next configured key: Speechify voice catalog HTTP 403: {"error":{"code":"insufficient_scope","message":"You do not have permission to perform this operation."},"request_id":"a95b245da90de5f31aac4e02"}
+
+Speechify voice catalog is not readable with the configured credential (403 insufficient_scope is a token scope limit, not a bad key). Falling back to the documented shared voice id.
+Speechify VO sentence 1/9 rendered (9.99s).
+Speechify VO sentence 2/9 rendered (11.41s).
+Speechify VO sentence 3/9 rendered (11.97s).
+Speechify VO sentence 4/9 rendered (8.32s).
+Speechify VO sentence 5/9 rendered (4.34s).
+Speechify VO sentence 6/9 rendered (8.32s).
+Speechify VO sentence 7/9 rendered (6.70s).
+Speechify VO sentence 8/9 rendered (4.16s).
+Speechify VO sentence 9/9 rendered (4.17s).
+Voice-over provider: Speechify (model simba-3.5, voice geffen_32, locale en-US).
+VO audio check: 73.24s, mean -23.5 dBFS, peak -5.7 dBFS
+VO timeline ready: 73.24s (minimum 70s; no maximum duration).
+CTA verified in the audio: final spoken sentence ends at 72.94s (follow + comment).
+Voice-over verified: 72.94s of narration (minimum 70s), ending with the spoken CTA: Please follow us for the next documentary and share your thoughts in the comments.
+Pipeline stage started: footage_search_download_and_visual_verification
+5/8 Searching, downloading and visually verifying footage...
+Footage request budget for 9 scene(s): Coverr=30, Internet Archive=240, Wikimedia Commons=200, NASA=240, Web Search=112, Google Search=67. Cached searches do not consume it.
+Footage discovery priority: Coverr native-vertical API -> Internet Archive -> Wikimedia Commons -> NASA -> Google Search direct reusable-video files. Coverr vertical/free/non-AI search is enabled via COVERR_API_KEY. Pexels/Pixabay remain disabled unless explicitly enabled.
+Visual verification enabled with automatic failover: Groq (1 key(s), qwen/qwen3.8-27b) -> OpenRouter (1 key(s), nvidia/nemotron-3.5-super-vl:free) -> OpenRouter backup model (google/gemma-4-31b-it:free) -> Gemini (1 key(s), gemini-3.8-flash) -> Cloudflare Workers AI (2 key pair(s), @cf/meta/llama-3.2-11b-vision-instruct). Minimum confidence=0.72.
+Visual readiness (footage stage): 3 usable route(s), 2 unavailable.
+  - OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free): $100 of $100 remaining
+  - Gemini key 1 (gemini-3.8-flash): daily/period quota exhausted; the route stays unavailable until its reset
+  + Groq key 1 (qwen/qwen3.8-27b): used the measurements recorded earlier in this run
+  + Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): used the measurements recorded earlier in this run
+  + Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): used the measurements recorded earlier in this run
+Scene 1: semantic research plan (4 visual need(s)) added 3 need-specific query variant(s).
+Scene 1: applying metadata anchors independently to each of 8 search variants.
+  Coverr: 0 candidate(s); source result cached.
+  Internet Archive: 1 candidate(s); source result cached.
+  Wikimedia Commons: 9 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: 8 video candidate(s).
+  Library of Congress: 8 candidate(s); source result cached.
+Openverse temporarily unavailable; persisted cooldown for 60s.
+  Openverse search unavailable for 'world war soldiers marching': 404 Client Error: Not Found for url: https://api.openverse.org/v1/videos/?q=world+war+soldiers+marching&page_size=10&license_type=commercial%2Cmodification
+  DuckDuckGo web discovery returned no usable result page (unknown).
+  Google web discovery returned no usable result page (unknown).
+  Web Search: 0 candidate(s); source result cached.
+  DuckDuckGo web discovery returned no usable result page (unknown).
+Web Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+  Google web discovery unavailable (rate_limited): 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Dworld%2Bwar%2Bsoldiers%2Bmarching%2Bvideo%2B%2528%2522c
+  Google Search: 0 candidate(s); source result cached.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'world war soldiers' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'world war' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'world' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: 17 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: 7 video candidate(s).
+  Library of Congress: 7 candidate(s); source result cached.
+  Openverse: skipped during persisted cooldown (16s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (54s remaining); no stale cache available.
+  Google Search: 0 candidate(s); source result cached.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'world' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: 16 candidate(s); source result cached.
+  NASA: 6 candidate(s); source result cached.
+Library of Congress rate-limited; persisted cooldown for 1200s (Retry-After respected when supplied).
+Library of Congress rate-limited; persisted cooldown for 1200s (Retry-After respected when supplied).
+  Library of Congress search unavailable for 'world': 429 Client Error: Too Many Requests for url: https://www.loc.gov/search/?q=world&fo=json&fa=online-format%3Avideo&c=8
+  Openverse: skipped during persisted cooldown (9s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (46s remaining); no stale cache available.
+  Google Search: 0 candidate(s); source result cached.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'world war' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'world' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: 16 candidate(s); source result cached.
+  NASA: 6 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (1192s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (0s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (38s remaining); no stale cache available.
+  Google Search: 0 candidate(s); source result cached.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'world war battlefield trenches' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'world war battlefield' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'world war' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: 1 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (1188s remaining); no stale cache available.
+Openverse temporarily unavailable; persisted cooldown for 60s.
+  Openverse search unavailable for 'world war battlefield trenches': 404 Client Error: Not Found for url: https://api.openverse.org/v1/videos/?q=world+war+battlefield+trenches&page_size=10&license_type=commercial%2Cmodification
+  Web Search: skipped during persisted cooldown (34s remaining); no stale cache available.
+  Google Search: 0 candidate(s); source result cached.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'world war battlefield' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'world war' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'world' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: 9 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (1183s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (55s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (29s remaining); no stale cache available.
+  Google Search: 0 candidate(s); source result cached.
+  Pixabay: 25 candidate(s); source result cached.
+  Source deduplication: 1 duplicate candidate(s) removed.
+  Internet Archive: 30 item(s) matched 'what if close' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: relaxed query 'what if' produced 1 candidate(s).
+  Internet Archive: 1 candidate(s); source result cached.
+  Wikimedia Commons: 18 candidate(s); source result cached.
+  NASA: 6 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (1172s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (44s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (18s remaining); no stale cache available.
+  Google Search: 0 candidate(s); source result cached.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'great war never close' but none had a reusable licence and a usable video file (14 rejected for licence).
+  Internet Archive: relaxed query 'great war never' produced 1 candidate(s).
+  Internet Archive: 1 candidate(s); source result cached.
+  Wikimedia Commons: 5 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (1165s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (37s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (11s remaining); no stale cache available.
+  Google Search: 0 candidate(s); source result cached.
+  Pixabay: 25 candidate(s); source result cached.
+Scene 1: footage discovery summary — strict=229, relaxed=0, ranked=20, partial-metadata-for-visual-review=0, visual-check-limit=26; filtered=metadata:97, resolution:15, relevance:106, context:14, license:13
+Scene 1: portrait metadata hints=0; orientation deferred to downloaded-file ffprobe=6.
+Scene 1: 50 metadata-qualified candidate(s) across 8 search variants; checking up to 6 candidates.
+  Candidate rank 1: Wikimedia Commons ID=202798965 score=0.92 match=1/1 query='world war' metadata=File:Ansel-Wallace-filming-World-War-I.webm Cameraman Ansel E. Wallace filming World War I 
+  Candidate rank 2: Pixabay ID=32844 score=0.79 match=1/1 query='world war' metadata=wall, graffiti, immigrants, doughboys, charlie chaplin, outdoor, art, painting, world war one, drone, los angeles, great wall, migrant california https://pixaba
+  Candidate rank 3: Wikimedia Commons ID=150656065 score=0.92 match=1/1 query='world war' metadata=File:At war with the world - Antisocial personality disorder.webm Antisocial personality disorder is a disorder associated with hostility, impulsivity and decei
+  Candidate rank 4: Pixabay ID=142794 score=0.78 match=1/1 query='world war' metadata=modelling, miniature, handcraft, double decker, plane, historical, plastic, world war, england, british https://pixabay.com/videos/id-142794/
+  Candidate rank 5: Wikimedia Commons ID=31078858 score=0.92 match=1/1 query='world war' metadata=File:Second World War Europe 1939-1942 de.webm Zweiter Weltkrieg (Ende Aug. 1939 bis Ende Dez. 1942) Videos of World War II Videos of maps
+Scene 1: candidate download budget=900 MB (metadata relevance 0.92).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 46.8% measured (RPD 999/1000, TPM 3744/8000)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)
+Visual verifier: quota-aware selection -> Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
+Visual verifier Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) reported no evidence (confidence 0.00, 1/3); asking the next verifier.
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 46.8% measured (RPD 999/1000, TPM 3744/8000)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)
+Visual verifier: quota-aware selection -> Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
+Visual verifier Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) reported no evidence (confidence 0.00, 1/3); asking the next verifier.
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 46.8% measured (RPD 999/1000, TPM 3744/8000)
+  Selected next: Groq key 1 (qwen/qwen3.8-27b)
+Visual verifier: quota-aware selection -> Groq key 1 (qwen/qwen3.8-27b) (attempt 1/3)...
+Visual verifier: Groq key 1 (qwen/qwen3.8-27b) returned REJECT (0.10).
+Scene 1: visual check 1/6 via Groq key 1 (qwen/qwen3.8-27b) — REJECT (0.10): The frames show a static, sepia-toned photograph of a German Red Cross scene in Poland, not live footage of soldiers marching. The primary visual query requires visible marching soldiers, which is absent.
+Scene 1: candidate download budget=650 MB (metadata relevance 0.79).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 56.9% measured (RPD 999/1000, TPM 4552/8000)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Groq key 1 (qwen/qwen3.8-27b)
+Visual verifier: quota-aware selection -> Groq key 1 (qwen/qwen3.8-27b) (attempt 1/3)...
+Visual verifier Groq key 1 (qwen/qwen3.8-27b) has no quota left (daily/period quota exhausted; the route stays unavailable until its reset); parking this route. Detail: Groq visual verification HTTP 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197491, Requested 3469. Please try again in 6m54.72s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing","type":"tokens","code":"rate_limit_exceeded"}} 
+Quota-aware routing snapshot:
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)
+Visual verifier: quota-aware selection -> Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
+Visual verifier: Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) rejected this candidate (confidence 0.00): there are no soldiers marching in the image
+Scene 1: visual check 2/6 via Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) — REJECT (0.00): there are no soldiers marching in the image
+Scene 1: candidate download budget=900 MB (metadata relevance 0.92).
+Quota-aware routing snapshot:
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)
+Visual verifier: quota-aware selection -> Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
+Visual verifier: Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) rejected this candidate (confidence 0.00): there are no soldiers marching in the image
+Scene 1: visual check 3/6 via Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) — REJECT (0.00): there are no soldiers marching in the image
+Scene 1: candidate download budget=650 MB (metadata relevance 0.78).
+Quota-aware routing snapshot:
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)
+Visual verifier: quota-aware selection -> Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
+Visual verifier: Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) rejected this candidate (confidence 0.00): there are no soldiers marching in the image
+Scene 1: visual check 4/6 via Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) — REJECT (0.00): there are no soldiers marching in the image
+Scene 1: candidate download budget=900 MB (metadata relevance 0.92).
+Scene 1: candidate rejected/skipped (Wikimedia Commons): Downloaded source is neither native 9:16 nor a supported landscape source for content-aware reframing: 1520x1340 (aspect 1.1343).
+Scene 1: candidate download budget=650 MB (metadata relevance 0.78).
+Quota-aware routing snapshot:
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)
+Visual verifier: quota-aware selection -> Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
+Visual verifier: Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) rejected this candidate (confidence 0.00): the image shows a model of a German Heinkel He 59 seaplane, not World War I soldiers marching
+Scene 1: visual check 6/6 via Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) — REJECT (0.00): the image shows a model of a German Heinkel He 59 seaplane, not World War I soldiers marching
+Scene 1: initial candidates exhausted; starting one rejection-guided search retry with 2 targeted query variant(s).
+  Coverr: 0 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'world war soldiers marching authentic real documentary video' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'world war soldiers' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'world war' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'world war soldiers' produced 17 candidate(s).
+  Wikimedia Commons: 17 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (1125s remaining); no stale cache available.
+Openverse temporarily unavailable; persisted cooldown for 60s.
+  Openverse search unavailable for 'world war i soldiers marching authentic real documentary video': 404 Client Error: Not Found for url: https://api.openverse.org/v1/videos/?q=world+war+i+soldiers+marching+authentic+real+documentary+video&page_size=10&license_type=commercial%2Cmodification
+  DuckDuckGo web discovery returned no usable result page (unknown).
+Web Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+  Google web discovery unavailable (rate_limited): 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Dworld%2Bwar%2Bi%2Bsoldiers%2Bmarching%2Bauthentic%2Brea
+  Web Search: source entered cooldown mid-search; partial results were not cached.
+Google Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+Google Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+  Google Search search unavailable for 'world war i soldiers marching authentic real documentary video': 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Dworld%2Bwar%2Bi%2Bsoldiers%2Bmarching%2Bauthentic%2Breal%2Bdocumentary%2Bvideo%2Bfiletype%253Amp4%2B%2528%2522public%2Bdomain%2522%2BOR%2B%2522Creative%2BCommons%2522%2BOR%2BCC0%2BOR%2B%2522CC%2BBY%2522%2529%26num%3D30%26filter%3D0&q=EgSH6OB1GNnDstgGIjDp8pkaa35tsiZjvKveSvLbTTgobmpgkuB_eu_vh45jLpCfCRvwSKiimHhXGNG4EQ4yAnJSWgFDYKC53-2h46OfUw
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 1 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'world war soldiers' produced 17 candidate(s).
+  Wikimedia Commons: 17 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (1117s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (53s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (86s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (87s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+Scene 1: adaptive retry found 14 untried candidate(s); checking up to 4 of them.
+Scene 1: candidate download budget=650 MB (metadata relevance 0.78).
+Quota-aware routing snapshot:
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)
+Visual verifier: quota-aware selection -> Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
+Visual verifier: Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) rejected this candidate (confidence 0.00): there are no soldiers marching in the image
+Scene 1: visual check 7/20 via Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) — REJECT (0.00): there are no soldiers marching in the image
+Scene 1: candidate download budget=180 MB (metadata relevance 0.63).
+Scene 1: candidate rejected/skipped (Wikimedia Commons): Clip is 696.2 MB, above the 180 MB relevance-based limit.
+Scene 1: candidate download budget=180 MB (metadata relevance 0.63).
+Scene 1: candidate rejected/skipped (Wikimedia Commons): Clip is 570.4 MB, above the 180 MB relevance-based limit.
+Scene 1: candidate download budget=180 MB (metadata relevance 0.63).
+Scene 1: candidate rejected/skipped (Wikimedia Commons): Clip is 547.7 MB, above the 180 MB relevance-based limit.
+Quota-aware routing snapshot:
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 2
+Scene 1: no stock footage matches the written shot; re-described the scene visual as ['troops in combat zones', 'military parade grounds', 'army units on march'].
+  Coverr: 0 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'troops combat zones' but none had a reusable licence and a usable video file (12 rejected for licence).
+  Internet Archive: relaxed query 'troops combat' produced 1 candidate(s).
+  Internet Archive: 1 candidate(s); source result cached.
+  Wikimedia Commons: 6 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (1098s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (34s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (67s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (67s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'military parade grounds' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'military parade' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'military' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: 3 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (1094s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (30s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (63s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (63s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'army units march' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'army units' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'army' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: 19 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (1087s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (23s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (56s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (57s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+Scene 1: rescued query found 10 candidate(s); checking up to 3.
+Scene 1: candidate download budget=180 MB (metadata relevance 0.61).
+Quota-aware routing snapshot:
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)
+Visual verifier: quota-aware selection -> Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
+Visual verifier Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) reported no evidence (confidence 0.00, 2/3); asking the next verifier.
+Quota-aware routing snapshot:
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)
+Visual verifier: quota-aware selection -> Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
+Visual verifier Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) reported no evidence (confidence 0.00, 2/3); asking the next verifier.
+Scene 1: candidate rejected/skipped (Wikimedia Commons): All visual verification routes failed for this candidate. Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): returned confidence 0.00, no evidence (no combat zones visible) | Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): returned confidence 0.00, no evidence (no combat zones visible) | Visual failover re
+Scene 1: every visual verifier failed for this candidate (policy isolate_scene); the scene is isolated instead of ending the run. An outage never turns an unchecked clip into approved footage.
+Scene 1: no verified relevant footage (Visual verification was unavailable for this scene: All visual verification routes failed for this candidate. Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): returned confidence). The scene is left for the documented code-visual fallback; available real footage is never replaced.
+Scene 2: semantic research plan (4 visual need(s)) added 3 need-specific query variant(s).
+Scene 2: applying metadata anchors independently to each of 8 search variants.
+  Coverr: 0 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'map world war alliances' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'map world war' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'map world' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'map world war' produced 16 candidate(s).
+  Wikimedia Commons: 16 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (1075s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (11s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (44s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (45s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'map world war' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'map world' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'map' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: 16 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (1072s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (8s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (41s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (41s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'map' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: 19 candidate(s); source result cached.
+  NASA: 6 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (1063s remaining); no stale cache available.
+Openverse temporarily unavailable; persisted cooldown for 60s.
+  Openverse search unavailable for 'map': 404 Client Error: Not Found for url: https://api.openverse.org/v1/videos/?q=map&page_size=10&license_type=commercial%2Cmodification
+  Web Search: skipped during persisted cooldown (32s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (33s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'map world' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'map' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: 16 candidate(s); source result cached.
+  NASA: 6 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (1055s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (51s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (23s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (24s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 1 candidate(s); source result cached.
+  Wikimedia Commons: 1 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (1052s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (49s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (21s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (22s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 1 candidate(s); source result cached.
+  Wikimedia Commons: 10 candidate(s); source result cached.
+  NASA: 6 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (1044s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (41s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (13s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (13s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 1 cached candidate(s) (independent source cache, age 2m).
+  Wikimedia Commons: 18 cached candidate(s) (independent source cache, age 2m).
+  NASA: 6 cached candidate(s) (independent source cache, age 2m).
+  Library of Congress: skipped during persisted cooldown (1044s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (41s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (13s remaining); no stale cache available.
+  Google Search: 0 cached candidate(s) (independent source cache, age 2m).
+  Pixabay: 25 cached candidate(s) (independent source cache, age 2m).
+  Internet Archive: 1 cached candidate(s) (independent source cache, age 2m).
+  Wikimedia Commons: 5 cached candidate(s) (independent source cache, age 2m).
+  NASA: 0 cached candidate(s) (independent source cache, age 2m).
+  Library of Congress: skipped during persisted cooldown (1044s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (41s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (13s remaining); no stale cache available.
+  Google Search: 0 cached candidate(s) (independent source cache, age 2m).
+  Pixabay: 25 cached candidate(s) (independent source cache, age 2m).
+Scene 2: footage discovery summary — strict=279, relaxed=0, ranked=16, partial-metadata-for-visual-review=0, visual-check-limit=26; filtered=metadata:50, resolution:21, duration:5, relevance:151, context:14
+Scene 2: portrait metadata hints=0; orientation deferred to downloaded-file ffprobe=6.
+Scene 2: 43 metadata-qualified candidate(s) across 8 search variants; checking up to 8 candidates.
+  Candidate rank 1: Wikimedia Commons ID=82402036 score=0.90 match=1/1 query='map' metadata=File:1880- Global surface temperature - heat map animation - NASA SVS.webm Global surface temperature  heat map  animation for 1880—___. Produced by  NASA 's Sc
+  Candidate rank 2: NASA ID=AFRC_2025_14512_NASA_USGS Map Geological Content_AVAIL score=0.90 match=1/1 query='map' metadata=NASA and USGS Map Geological Content : In its third year of data collection, the Geological Earth Mapping Experiment (GEMx) is using NASA’s high-flying ER-2 air
+  Candidate rank 3: Pixabay ID=30092 score=0.83 match=1/1 query='map world' metadata=europe, map, world, earth, globe, travel, atlas, france, england, germany, geography, cartography, continent, country, ireland, spain, italy, nations, borders, 
+  Candidate rank 4: Wikimedia Commons ID=147281078 score=0.90 match=1/1 query='map' metadata=File:2024 Occitan Whistle map.webm Screencast of interactive multimedia map of Aas area with 54 toponyms with occitan whistles. 
+  Candidate rank 5: NASA ID=GSFC_20140908_Mapping_m11633_Alaska score=0.58 match=1/1 query='map' metadata=Mapping Alaska's Forests NASA and the U.S. Forest Service are surveying the forests of Interior Alaska. The airborne study using an advanced instrument will cre
+Scene 2: candidate download budget=900 MB (metadata relevance 0.90).
+Quota-aware routing snapshot:
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)
+Visual verifier: quota-aware selection -> Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
+Visual verifier: Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) rejected this candidate (confidence 0.00): the image shows a map of the world with temperature readings, not World War I alliances
+Scene 2: visual check 1/8 via Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) — REJECT (0.00): the image shows a map of the world with temperature readings, not World War I alliances
+Scene 2: candidate download budget=900 MB (metadata relevance 0.90).
+Scene 2: candidate rejected/skipped (NASA): Downloaded source is neither native 9:16 nor a supported landscape source for content-aware reframing: 640x360 (aspect 1.7778).
+Scene 2: candidate download budget=650 MB (metadata relevance 0.83).
+Quota-aware routing snapshot:
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)
+Visual verifier: quota-aware selection -> Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
+Visual verifier Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) gave no evidence for 3 candidate(s); retiring this route.
+Quota-aware routing snapshot:
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)
+Visual verifier: quota-aware selection -> Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
+Visual verifier Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) gave no evidence for 3 candidate(s); retiring this route.
+Scene 2: candidate rejected/skipped (Pixabay): All visual verification routes failed for this candidate. Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): returned confidence 0.00, no evidence (the map shows the world with countries labeled, but no indication of alliances) | Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): returned confidence 0.00, no 
+Scene 2: every visual verifier failed for this candidate (policy isolate_scene); the scene is isolated instead of ending the run. An outage never turns an unchecked clip into approved footage.
+Scene 2: no verified relevant footage (Visual verification was unavailable for this scene: All visual verification routes failed for this candidate. Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): returned confidence). The scene is left for the documented code-visual fallback; available real footage is never replaced.
+Scene 3: footage search skipped because visual verification is unavailable in this run; the scene is left for the documented code-visual fallback.
+Scene 4: footage search skipped because visual verification is unavailable in this run; the scene is left for the documented code-visual fallback.
+Scene 5: footage search skipped because visual verification is unavailable in this run; the scene is left for the documented code-visual fallback.
+Scene 6: footage search skipped because visual verification is unavailable in this run; the scene is left for the documented code-visual fallback.
+Scene 7: footage search skipped because visual verification is unavailable in this run; the scene is left for the documented code-visual fallback.
+Scene 8: footage search skipped because visual verification is unavailable in this run; the scene is left for the documented code-visual fallback.
+Scene 9: footage search skipped because visual verification is unavailable in this run; the scene is left for the documented code-visual fallback.
+Footage discovery report: 845 raw candidate(s), 75 unique, 9 downloaded, 0 passed visual review. Flags: duplicate_heavy, provider_down:Library of Congress,Openverse,Web Search, provider_down:Openverse, visual_selection_too_strict.
+Visual verifiers that rejected candidates with confidence 0.00: Cloudflare=3, Cloudflare=3.
+Visual verification outage: scene(s) 1, 2, 3, 4, 5, 6, 7, 8, 9 could not be verified because no visual route answered. Those scenes are left to the documented fallback; no clip was approved without a verdict. Policy: isolate_scene.
+Footage verification report: 0/7 approved by AI Vision, 13 candidate(s) rejected for an unconfirmed licence.
+Visual plan: 0 scene(s) covered by footage, 9 documented code visual(s).
+Traceback (most recent call last):
+  File "/home/runner/work/auto-documentary-video/auto-documentary-video/main.py", line 10648, in run_with_diagnostics
+    main()
+  File "/home/runner/work/auto-documentary-video/auto-documentary-video/main.py", line 10509, in main
+    _share = enforce_code_visual_share(plan)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/auto-documentary-video/auto-documentary-video/main.py", line 9838, in enforce_code_visual_share
+    raise RuntimeError(
+RuntimeError: 9 of 9 scene(s) would be generated visuals (100%), above MAX_CODE_VISUAL_SHARE=60%. The run stops instead of shipping a film that is mostly diagrams. Raise MAX_CODE_VISUAL_SHARE deliberately, or supply topics/footage the archives can actually match.
+Markdown cleanup: no generated upgrade/validation files found.

@@ -1,1203 +1,43 @@
 {
-  "project_id": "siklus kehidupan semut",
-  "title": "The Hidden Life Cycle of Ants",
+  "project_id": "bagaimana jika perang dunia tidak pernah terjadi",
+  "title": "What If the Great War Never Happened?",
   "topic": "",
-  "created_at": "2026-11-29T20:37:31.350955+00:00",
-  "updated_at": "2026-11-29T21:22:52.069174+00:00",
+  "created_at": "2026-11-29T22:00:53.017629+00:00",
+  "updated_at": "2026-11-29T22:00:53.017926+00:00",
   "version": 1,
   "output_dir": "output",
   "manifest_path": "output/scene_manifest.json",
   "scenes": [
     {
-      "narration": "Ants are eusocial insects of the family Formicidae, sharing ancestry with wasps and bees, and they have colonised almost every landmass on Earth, except Antarctica.",
-      "visual_query": "ant trail on forest floor",
+      "narration": "World War I erupted on 28 July 1914 and lasted until 11 November 1918, engulfing the globe in a conflict known as the Great War.",
+      "visual_query": "World War I soldiers marching",
       "visual_queries": [
-        "ant mound entrance with workers",
-        "ants crossing a leaf litter path"
+        "World War I soldiers marching",
+        "World War I battlefield trenches"
       ],
-      "source_label": "Wikipedia",
-      "source_url": "https://en.wikipedia.org/wiki/Ant",
+      "source_label": "Wikipedia - World War I",
+      "source_url": "https://en.wikipedia.org/wiki/World_War_I",
       "visual_type": "footage",
       "sentence_start": 0,
       "sentence_end": 0,
-      "project_id": "siklus kehidupan semut",
-      "scene_id": "scene-4afd18b45e27",
+      "project_id": "bagaimana jika perang dunia tidak pernah terjadi",
+      "scene_id": "scene-e3bfec716609",
       "scene_number": 1,
       "order": 1,
       "index": 0,
       "status": "pending",
       "content": {
-        "narration": "Ants are eusocial insects of the family Formicidae, sharing ancestry with wasps and bees, and they have colonised almost every landmass on Earth, except Antarctica.",
+        "narration": "World War I erupted on 28 July 1914 and lasted until 11 November 1918, engulfing the globe in a conflict known as the Great War.",
         "voiceover_range": {
           "start": null,
           "end": null
         },
-        "visual_need": "ant trail on forest floor",
+        "visual_need": "World War I soldiers marching",
         "visual_target": null,
         "factual_context": null,
         "visual_queries": [
-          "ant mound entrance with workers",
-          "ants crossing a leaf litter path"
-        ],
-        "visual_research": {
-          "scene": null,
-          "subject": "ant trail on forest floor",
-          "entities": [
-            {
-              "name": "ant",
-              "canonical": "ant",
-              "type": "organism",
-              "matched": "ants",
-              "position": 26,
-              "aliases": [
-                "ant",
-                "ant",
-                "ants"
-              ],
-              "historic_names": [],
-              "scientific_names": [
-                "Formicidae",
-                "Camponotus",
-                "Formica"
-              ],
-              "modern_terms": [],
-              "local_names": {
-                "id": "semut"
-              },
-              "disambiguation": [
-                "eusocial insect"
-              ],
-              "archive_terms": [
-                "ant colony macro"
-              ]
-            }
-          ],
-          "action": "build hunt",
-          "environment": "forest",
-          "period": "",
-          "period_terms": [],
-          "shot_types": [
-            "process"
-          ],
-          "needs": [
-            {
-              "id": "organism:ant",
-              "label": "Close view of ant",
-              "relation": "the organism itself",
-              "queries": [
-                "ant close up",
-                "ant colony macro",
-                "Formicidae footage",
-                "Camponotus footage",
-                "ant in natural habitat"
-              ]
-            },
-            {
-              "id": "habitat:ant",
-              "label": "Habitat around ant",
-              "relation": "the environment the organism lives in",
-              "queries": [
-                "ant habitat wide shot",
-                "ant colony in nature"
-              ]
-            },
-            {
-              "id": "action:build",
-              "label": "Visible action: build",
-              "relation": "what is happening in the scene, shown as an action",
-              "queries": [
-                "construction site workers",
-                "machine assembly line close up",
-                "ant trail on forest floor build"
-              ]
-            },
-            {
-              "id": "environment",
-              "label": "Setting: forest",
-              "relation": "the environment around the scene's subject",
-              "queries": [
-                "forest wide shot",
-                "forest documentary footage"
-              ]
-            }
-          ],
-          "keywords": [
-            "ant",
-            "trail",
-            "forest",
-            "floor"
-          ],
-          "disambiguation": [
-            "eusocial insect"
-          ],
-          "negative_terms": [
-            "cartoon",
-            "animation",
-            "cgi",
-            "illustration",
-            "slideshow",
-            "logo",
-            "meme",
-            "video game",
-            "green screen",
-            "template",
-            "zoo enclosure",
-            "toy"
-          ],
-          "alternatives": [
-            "ant mound entrance with workers",
-            "ants crossing a leaf litter path"
-          ],
-          "source_preference": [
-            "Wikimedia Commons",
-            "Internet Archive",
-            "Openverse"
-          ],
-          "language": "en"
-        }
-      },
-      "discovery": {
-        "query_plan": [],
-        "providers": [],
-        "candidates": [],
-        "metadata": {},
-        "sources": []
-      },
-      "asset": {
-        "path": "output/footage/scene_01.mp4",
-        "hash": "c7ddb9e2df3073874543cb1e61345e4c9b67c0b999284dcaaf4431b130c7c1ce",
-        "duration": null,
-        "resolution": null,
-        "format": null,
-        "license": {
-          "status": "confirmed",
-          "name": "Pixabay Content License",
-          "url": "https://pixabay.com/service/license-summary/",
-          "source_url": "https://pixabay.com/videos/id-152054/",
-          "provider": "Pixabay",
-          "provider_host": "pixabay.com",
-          "evidence": "Pixabay Content License",
-          "attribution_required": false,
-          "attribution_text": "fotoblend, Pixabay, Pixabay Content License",
-          "reuse_allowed": true,
-          "commercial_use": true,
-          "modifications_allowed": true,
-          "family": "stock_license",
-          "verification_status": "license_verified",
-          "credit": {
-            "source": "Pixabay",
-            "creator": "fotoblend",
-            "title": "",
-            "page_url": "https://pixabay.com/videos/id-152054/",
-            "direct_url": "https://cdn.pixabay.com/video/2023/02/24/152054-802166731_large.mp4",
-            "license_name": "Pixabay Content License",
-            "license_url": "https://pixabay.com/service/license-summary/",
-            "attribution": "fotoblend, Pixabay, Pixabay Content License",
-            "requires_attribution": false,
-            "verification_status": "license_verified",
-            "commercial_use": true,
-            "modifications_allowed": true
-          },
-          "checked": true,
-          "notes": "Explicit reusable licence named by the source."
-        },
-        "attribution": null,
-        "source": "Pixabay",
-        "source_url": "https://en.wikipedia.org/wiki/Ant"
-      },
-      "verification": {
-        "status": "visual_verified",
-        "confidence": null,
-        "model": null,
-        "checked_at": null,
-        "evidence": null
-      },
-      "reframing": {
-        "method": null,
-        "crop_trajectory": null,
-        "bounding_boxes": null,
-        "fallback": null,
-        "validation_status": "reframe_ready"
-      },
-      "timeline": {
-        "position": null,
-        "in_point": null,
-        "out_point": null,
-        "duration": null,
-        "voiceover_alignment": null,
-        "subtitle_timing": null,
-        "audio_placement": null
-      },
-      "diagnostics": {
-        "production_status": "pending",
-        "attempts": 0,
-        "last_error": null,
-        "recovery": null,
-        "updated_at": "2026-11-29T21:22:52.069120+00:00"
-      },
-      "created_at": "2026-11-29T20:37:31.351061+00:00",
-      "updated_at": "2026-11-29T21:22:52.069119+00:00",
-      "media_file": "output/footage/scene_01.mp4",
-      "visual_status": "visual_verified",
-      "crop_status": "reframe_ready",
-      "selected_footage_source": "Pixabay",
-      "license_info": {
-        "status": "confirmed",
-        "name": "Pixabay Content License",
-        "url": "https://pixabay.com/service/license-summary/",
-        "source_url": "https://pixabay.com/videos/id-152054/",
-        "provider": "Pixabay",
-        "provider_host": "pixabay.com",
-        "evidence": "Pixabay Content License",
-        "attribution_required": false,
-        "attribution_text": "fotoblend, Pixabay, Pixabay Content License",
-        "reuse_allowed": true,
-        "commercial_use": true,
-        "modifications_allowed": true,
-        "family": "stock_license",
-        "verification_status": "license_verified",
-        "credit": {
-          "source": "Pixabay",
-          "creator": "fotoblend",
-          "title": "",
-          "page_url": "https://pixabay.com/videos/id-152054/",
-          "direct_url": "https://cdn.pixabay.com/video/2023/02/24/152054-802166731_large.mp4",
-          "license_name": "Pixabay Content License",
-          "license_url": "https://pixabay.com/service/license-summary/",
-          "attribution": "fotoblend, Pixabay, Pixabay Content License",
-          "requires_attribution": false,
-          "verification_status": "license_verified",
-          "commercial_use": true,
-          "modifications_allowed": true
-        },
-        "checked": true,
-        "notes": "Explicit reusable licence named by the source."
-      }
-    },
-    {
-      "narration": "Ants form colonies that range in size from a few dozen individuals often living in small natural cavities to highly organised colonies that may occupy large territories with a sizeable nest.",
-      "visual_query": "expansive network of ant nests in grassland",
-      "visual_queries": [
-        "ground covered with numerous ant hills",
-        "field dotted with ant mounds"
-      ],
-      "source_label": "Wikipedia",
-      "source_url": "https://en.wikipedia.org/wiki/Ant",
-      "sentence_start": 1,
-      "sentence_end": 1,
-      "project_id": "siklus kehidupan semut",
-      "scene_id": "scene-90d5b9bb1ad3",
-      "scene_number": 2,
-      "order": 2,
-      "index": 1,
-      "status": "rendered",
-      "content": {
-        "narration": "With over 13,800 described species out of an estimated total of 22,000, ants form colonies that range in size from a few dozen individuals often living in small natural cavities to highly organised colonies that may occupy large territories with a sizeable nest.",
-        "voiceover_range": {
-          "start": null,
-          "end": null
-        },
-        "visual_need": "expansive network of ant nests in grassland",
-        "visual_target": null,
-        "factual_context": null,
-        "visual_queries": [
-          "ground covered with numerous ant hills",
-          "field dotted with ant mounds"
-        ],
-        "visual_research": {
-          "scene": null,
-          "subject": "expansive network of ant nests in grassland",
-          "entities": [
-            {
-              "name": "ant",
-              "canonical": "ant",
-              "type": "organism",
-              "matched": "ants",
-              "position": 26,
-              "aliases": [
-                "ant",
-                "ant",
-                "ants"
-              ],
-              "historic_names": [],
-              "scientific_names": [
-                "Formicidae",
-                "Camponotus",
-                "Formica"
-              ],
-              "modern_terms": [],
-              "local_names": {
-                "id": "semut"
-              },
-              "disambiguation": [
-                "eusocial insect"
-              ],
-              "archive_terms": [
-                "ant colony macro"
-              ]
-            }
-          ],
-          "action": "build hunt",
-          "environment": "",
-          "period": "",
-          "period_terms": [],
-          "shot_types": [
-            "process"
-          ],
-          "needs": [
-            {
-              "id": "organism:ant",
-              "label": "Close view of ant",
-              "relation": "the organism itself",
-              "queries": [
-                "ant close up",
-                "ant colony macro",
-                "Formicidae footage",
-                "Camponotus footage",
-                "ant in natural habitat"
-              ]
-            },
-            {
-              "id": "habitat:ant",
-              "label": "Habitat around ant",
-              "relation": "the environment the organism lives in",
-              "queries": [
-                "ant habitat wide shot",
-                "ant colony in nature"
-              ]
-            },
-            {
-              "id": "action:build",
-              "label": "Visible action: build",
-              "relation": "what is happening in the scene, shown as an action",
-              "queries": [
-                "construction site workers",
-                "machine assembly line close up",
-                "expansive network of ant nests in grassland build"
-              ]
-            }
-          ],
-          "keywords": [
-            "ant",
-            "expansive",
-            "network",
-            "nests",
-            "grassland"
-          ],
-          "disambiguation": [
-            "eusocial insect"
-          ],
-          "negative_terms": [
-            "cartoon",
-            "animation",
-            "cgi",
-            "illustration",
-            "slideshow",
-            "logo",
-            "meme",
-            "video game",
-            "green screen",
-            "template",
-            "zoo enclosure",
-            "toy"
-          ],
-          "alternatives": [
-            "ground covered with numerous ant hills",
-            "field dotted with ant mounds"
-          ],
-          "source_preference": [
-            "Wikimedia Commons",
-            "Internet Archive",
-            "Openverse"
-          ],
-          "language": "en"
-        }
-      },
-      "discovery": {
-        "query_plan": [],
-        "providers": [],
-        "candidates": [],
-        "metadata": {},
-        "sources": []
-      },
-      "asset": {
-        "path": "output/footage/scene_02.mp4",
-        "hash": "5fd063d84ef942e2d2f8a3a95b3974147757604c59b74ed60b473976398ebba8",
-        "duration": null,
-        "resolution": null,
-        "format": null,
-        "license": {
-          "status": "confirmed",
-          "name": "Pixabay Content License",
-          "url": "https://pixabay.com/service/license-summary/",
-          "source_url": "https://pixabay.com/videos/id-15649/",
-          "provider": "Pixabay",
-          "provider_host": "pixabay.com",
-          "evidence": "Pixabay Content License",
-          "attribution_required": false,
-          "attribution_text": "adege, Pixabay, Pixabay Content License",
-          "reuse_allowed": true,
-          "commercial_use": true,
-          "modifications_allowed": true,
-          "family": "stock_license",
-          "verification_status": "license_verified",
-          "credit": {
-            "source": "Pixabay",
-            "creator": "adege",
-            "title": "",
-            "page_url": "https://pixabay.com/videos/id-15649/",
-            "direct_url": "https://cdn.pixabay.com/video/2018/04/16/15649-265858371_large.mp4",
-            "license_name": "Pixabay Content License",
-            "license_url": "https://pixabay.com/service/license-summary/",
-            "attribution": "adege, Pixabay, Pixabay Content License",
-            "requires_attribution": false,
-            "verification_status": "license_verified",
-            "commercial_use": true,
-            "modifications_allowed": true
-          },
-          "checked": true,
-          "notes": "Explicit reusable licence named by the source."
-        },
-        "attribution": null,
-        "source": "Pixabay",
-        "source_url": "https://en.wikipedia.org/wiki/Ant"
-      },
-      "verification": {
-        "status": "visual_verified",
-        "confidence": null,
-        "model": null,
-        "checked_at": null,
-        "evidence": null
-      },
-      "reframing": {
-        "method": null,
-        "crop_trajectory": null,
-        "bounding_boxes": null,
-        "fallback": null,
-        "validation_status": "reframe_ready"
-      },
-      "timeline": {
-        "position": null,
-        "in_point": null,
-        "out_point": null,
-        "duration": null,
-        "voiceover_alignment": null,
-        "subtitle_timing": null,
-        "audio_placement": null
-      },
-      "diagnostics": {
-        "production_status": "rendered",
-        "attempts": 0,
-        "last_error": null,
-        "recovery": null,
-        "updated_at": "2026-11-29T21:22:52.069153+00:00"
-      },
-      "created_at": "2026-11-29T20:37:31.351080+00:00",
-      "updated_at": "2026-11-29T21:22:52.069155+00:00",
-      "media_file": "output/footage/scene_02.mp4",
-      "visual_status": "visual_verified",
-      "crop_status": "reframe_ready",
-      "selected_footage_source": "Pixabay",
-      "license_info": {
-        "status": "confirmed",
-        "name": "Pixabay Content License",
-        "url": "https://pixabay.com/service/license-summary/",
-        "source_url": "https://pixabay.com/videos/id-15649/",
-        "provider": "Pixabay",
-        "provider_host": "pixabay.com",
-        "evidence": "Pixabay Content License",
-        "attribution_required": false,
-        "attribution_text": "adege, Pixabay, Pixabay Content License",
-        "reuse_allowed": true,
-        "commercial_use": true,
-        "modifications_allowed": true,
-        "family": "stock_license",
-        "verification_status": "license_verified",
-        "credit": {
-          "source": "Pixabay",
-          "creator": "adege",
-          "title": "",
-          "page_url": "https://pixabay.com/videos/id-15649/",
-          "direct_url": "https://cdn.pixabay.com/video/2018/04/16/15649-265858371_large.mp4",
-          "license_name": "Pixabay Content License",
-          "license_url": "https://pixabay.com/service/license-summary/",
-          "attribution": "adege, Pixabay, Pixabay Content License",
-          "requires_attribution": false,
-          "verification_status": "license_verified",
-          "commercial_use": true,
-          "modifications_allowed": true
-        },
-        "checked": true,
-        "notes": "Explicit reusable licence named by the source."
-      }
-    },
-    {
-      "narration": "Ant colonies consist of various castes of sterile, wingless females, most of which are workers, as well as soldiers and other specialised groups.",
-      "visual_query": "worker ant feeding larva",
-      "visual_queries": [
-        "soldier ant guarding nest entrance",
-        "worker ant carrying a leaf fragment"
-      ],
-      "source_label": "Wikipedia",
-      "source_url": "https://en.wikipedia.org/wiki/Ant",
-      "sentence_start": 2,
-      "sentence_end": 2,
-      "project_id": "siklus kehidupan semut",
-      "scene_id": "scene-c98d8c3f8159",
-      "scene_number": 3,
-      "order": 3,
-      "index": 2,
-      "status": "rendered",
-      "content": {
-        "narration": "These colonies consist of various castes of sterile, wingless females, most of which are workers, as well as soldiers and other specialised groups.",
-        "voiceover_range": {
-          "start": null,
-          "end": null
-        },
-        "visual_need": "worker ant feeding larva",
-        "visual_target": null,
-        "factual_context": null,
-        "visual_queries": [
-          "soldier ant guarding nest entrance",
-          "worker ant carrying a leaf fragment"
-        ],
-        "visual_research": {
-          "scene": null,
-          "subject": "worker ant feeding larva",
-          "entities": [
-            {
-              "name": "ant",
-              "canonical": "ant",
-              "type": "organism",
-              "matched": "ants",
-              "position": 26,
-              "aliases": [
-                "ant",
-                "ant",
-                "ants"
-              ],
-              "historic_names": [],
-              "scientific_names": [
-                "Formicidae",
-                "Camponotus",
-                "Formica"
-              ],
-              "modern_terms": [],
-              "local_names": {
-                "id": "semut"
-              },
-              "disambiguation": [
-                "eusocial insect"
-              ],
-              "archive_terms": [
-                "ant colony macro"
-              ]
-            }
-          ],
-          "action": "build hunt",
-          "environment": "",
-          "period": "",
-          "period_terms": [],
-          "shot_types": [
-            "process"
-          ],
-          "needs": [
-            {
-              "id": "organism:ant",
-              "label": "Close view of ant",
-              "relation": "the organism itself",
-              "queries": [
-                "ant close up",
-                "ant colony macro",
-                "Formicidae footage",
-                "Camponotus footage",
-                "ant in natural habitat"
-              ]
-            },
-            {
-              "id": "habitat:ant",
-              "label": "Habitat around ant",
-              "relation": "the environment the organism lives in",
-              "queries": [
-                "ant habitat wide shot",
-                "ant colony in nature"
-              ]
-            },
-            {
-              "id": "action:build",
-              "label": "Visible action: build",
-              "relation": "what is happening in the scene, shown as an action",
-              "queries": [
-                "construction site workers",
-                "machine assembly line close up",
-                "worker ant feeding larva build"
-              ]
-            }
-          ],
-          "keywords": [
-            "ant",
-            "worker",
-            "feeding",
-            "larva"
-          ],
-          "disambiguation": [
-            "eusocial insect"
-          ],
-          "negative_terms": [
-            "cartoon",
-            "animation",
-            "cgi",
-            "illustration",
-            "slideshow",
-            "logo",
-            "meme",
-            "video game",
-            "green screen",
-            "template",
-            "zoo enclosure",
-            "toy"
-          ],
-          "alternatives": [
-            "soldier ant guarding nest entrance",
-            "worker ant carrying a leaf fragment"
-          ],
-          "source_preference": [
-            "Wikimedia Commons",
-            "Internet Archive",
-            "Openverse"
-          ],
-          "language": "en"
-        }
-      },
-      "discovery": {
-        "query_plan": [],
-        "providers": [],
-        "candidates": [],
-        "metadata": {},
-        "sources": []
-      },
-      "asset": {
-        "path": "output/footage/scene_03.mp4",
-        "hash": "9927bd55b7de913dd8ea79767807b737bd5efb6d19658a0ef1ca223ae5a3508d",
-        "duration": null,
-        "resolution": null,
-        "format": null,
-        "license": {
-          "status": "confirmed",
-          "name": "Pixabay Content License",
-          "url": "https://pixabay.com/service/license-summary/",
-          "source_url": "https://pixabay.com/videos/id-111394/",
-          "provider": "Pixabay",
-          "provider_host": "pixabay.com",
-          "evidence": "Pixabay Content License",
-          "attribution_required": false,
-          "attribution_text": "adege, Pixabay, Pixabay Content License",
-          "reuse_allowed": true,
-          "commercial_use": true,
-          "modifications_allowed": true,
-          "family": "stock_license",
-          "verification_status": "license_verified",
-          "credit": {
-            "source": "Pixabay",
-            "creator": "adege",
-            "title": "",
-            "page_url": "https://pixabay.com/videos/id-111394/",
-            "direct_url": "https://cdn.pixabay.com/video/2022/03/20/111394-690743292_large.mp4",
-            "license_name": "Pixabay Content License",
-            "license_url": "https://pixabay.com/service/license-summary/",
-            "attribution": "adege, Pixabay, Pixabay Content License",
-            "requires_attribution": false,
-            "verification_status": "license_verified",
-            "commercial_use": true,
-            "modifications_allowed": true
-          },
-          "checked": true,
-          "notes": "Explicit reusable licence named by the source."
-        },
-        "attribution": null,
-        "source": "Pixabay",
-        "source_url": "https://en.wikipedia.org/wiki/Ant"
-      },
-      "verification": {
-        "status": "visual_verified",
-        "confidence": null,
-        "model": null,
-        "checked_at": null,
-        "evidence": null
-      },
-      "reframing": {
-        "method": null,
-        "crop_trajectory": null,
-        "bounding_boxes": null,
-        "fallback": null,
-        "validation_status": "reframe_ready"
-      },
-      "timeline": {
-        "position": null,
-        "in_point": null,
-        "out_point": null,
-        "duration": null,
-        "voiceover_alignment": null,
-        "subtitle_timing": null,
-        "audio_placement": null
-      },
-      "diagnostics": {
-        "production_status": "rendered",
-        "attempts": 0,
-        "last_error": null,
-        "recovery": null,
-        "updated_at": "2026-11-29T21:22:52.069159+00:00"
-      },
-      "created_at": "2026-11-29T20:37:31.351096+00:00",
-      "updated_at": "2026-11-29T21:22:52.069160+00:00",
-      "media_file": "output/footage/scene_03.mp4",
-      "visual_status": "visual_verified",
-      "crop_status": "reframe_ready",
-      "selected_footage_source": "Pixabay",
-      "license_info": {
-        "status": "confirmed",
-        "name": "Pixabay Content License",
-        "url": "https://pixabay.com/service/license-summary/",
-        "source_url": "https://pixabay.com/videos/id-111394/",
-        "provider": "Pixabay",
-        "provider_host": "pixabay.com",
-        "evidence": "Pixabay Content License",
-        "attribution_required": false,
-        "attribution_text": "adege, Pixabay, Pixabay Content License",
-        "reuse_allowed": true,
-        "commercial_use": true,
-        "modifications_allowed": true,
-        "family": "stock_license",
-        "verification_status": "license_verified",
-        "credit": {
-          "source": "Pixabay",
-          "creator": "adege",
-          "title": "",
-          "page_url": "https://pixabay.com/videos/id-111394/",
-          "direct_url": "https://cdn.pixabay.com/video/2022/03/20/111394-690743292_large.mp4",
-          "license_name": "Pixabay Content License",
-          "license_url": "https://pixabay.com/service/license-summary/",
-          "attribution": "adege, Pixabay, Pixabay Content License",
-          "requires_attribution": false,
-          "verification_status": "license_verified",
-          "commercial_use": true,
-          "modifications_allowed": true
-        },
-        "checked": true,
-        "notes": "Explicit reusable licence named by the source."
-      }
-    },
-    {
-      "narration": "Nearly all ant colonies also have some fertile males called drones and one or more fertile females called queens.",
-      "visual_query": "queen ant inside nest",
-      "visual_queries": [
-        "drone ant flying near nest",
-        "queen ant laying eggs"
-      ],
-      "source_label": "Wikipedia",
-      "source_url": "https://en.wikipedia.org/wiki/Ant",
-      "sentence_start": 3,
-      "sentence_end": 3,
-      "project_id": "siklus kehidupan semut",
-      "scene_id": "scene-9956bc8d5752",
-      "scene_number": 4,
-      "order": 4,
-      "index": 3,
-      "status": "rendered",
-      "content": {
-        "narration": "Nearly all ant colonies also have some fertile males called drones and one or more fertile females called queens.",
-        "voiceover_range": {
-          "start": null,
-          "end": null
-        },
-        "visual_need": "queen ant inside nest",
-        "visual_target": null,
-        "factual_context": null,
-        "visual_queries": [
-          "drone ant flying near nest",
-          "queen ant laying eggs"
-        ],
-        "visual_research": {
-          "scene": null,
-          "subject": "queen ant inside nest",
-          "entities": [
-            {
-              "name": "ant",
-              "canonical": "ant",
-              "type": "organism",
-              "matched": "ants",
-              "position": 26,
-              "aliases": [
-                "ant",
-                "ant",
-                "ants"
-              ],
-              "historic_names": [],
-              "scientific_names": [
-                "Formicidae",
-                "Camponotus",
-                "Formica"
-              ],
-              "modern_terms": [],
-              "local_names": {
-                "id": "semut"
-              },
-              "disambiguation": [
-                "eusocial insect"
-              ],
-              "archive_terms": [
-                "ant colony macro"
-              ]
-            }
-          ],
-          "action": "build hunt",
-          "environment": "",
-          "period": "",
-          "period_terms": [],
-          "shot_types": [
-            "aerial",
-            "process"
-          ],
-          "needs": [
-            {
-              "id": "organism:ant",
-              "label": "Close view of ant",
-              "relation": "the organism itself",
-              "queries": [
-                "ant close up",
-                "ant colony macro",
-                "Formicidae footage",
-                "Camponotus footage",
-                "ant in natural habitat"
-              ]
-            },
-            {
-              "id": "habitat:ant",
-              "label": "Habitat around ant",
-              "relation": "the environment the organism lives in",
-              "queries": [
-                "ant habitat wide shot",
-                "ant colony in nature"
-              ]
-            },
-            {
-              "id": "action:build",
-              "label": "Visible action: build",
-              "relation": "what is happening in the scene, shown as an action",
-              "queries": [
-                "construction site workers",
-                "machine assembly line close up",
-                "queen ant inside nest build"
-              ]
-            }
-          ],
-          "keywords": [
-            "ant",
-            "queen",
-            "nest"
-          ],
-          "disambiguation": [
-            "eusocial insect"
-          ],
-          "negative_terms": [
-            "cartoon",
-            "animation",
-            "cgi",
-            "illustration",
-            "slideshow",
-            "logo",
-            "meme",
-            "video game",
-            "green screen",
-            "template",
-            "zoo enclosure",
-            "toy"
-          ],
-          "alternatives": [
-            "drone ant flying near nest",
-            "queen ant laying eggs"
-          ],
-          "source_preference": [
-            "Wikimedia Commons",
-            "Internet Archive",
-            "Openverse"
-          ],
-          "language": "en"
-        }
-      },
-      "discovery": {
-        "query_plan": [],
-        "providers": [],
-        "candidates": [],
-        "metadata": {},
-        "sources": []
-      },
-      "asset": {
-        "path": null,
-        "hash": null,
-        "duration": null,
-        "resolution": null,
-        "format": null,
-        "license": null,
-        "attribution": null,
-        "source": null,
-        "source_url": "https://en.wikipedia.org/wiki/Ant"
-      },
-      "verification": {
-        "status": "unavailable",
-        "confidence": null,
-        "model": null,
-        "checked_at": null,
-        "evidence": null
-      },
-      "reframing": {
-        "method": null,
-        "crop_trajectory": null,
-        "bounding_boxes": null,
-        "fallback": null,
-        "validation_status": null
-      },
-      "timeline": {
-        "position": null,
-        "in_point": null,
-        "out_point": null,
-        "duration": null,
-        "voiceover_alignment": null,
-        "subtitle_timing": null,
-        "audio_placement": null
-      },
-      "diagnostics": {
-        "production_status": "rendered",
-        "attempts": 0,
-        "last_error": null,
-        "recovery": null,
-        "updated_at": "2026-11-29T21:22:52.069163+00:00"
-      },
-      "created_at": "2026-11-29T20:37:31.351111+00:00",
-      "updated_at": "2026-11-29T21:22:52.069164+00:00",
-      "visual_status": "unavailable"
-    },
-    {
-      "narration": "The colonies are described as superorganisms because the ants appear to operate as a unified entity, collectively working together to support the colony.",
-      "visual_query": "ants working together to carry food",
-      "visual_queries": [
-        "ants cooperating to build nest",
-        "ants communicating through chemical signals"
-      ],
-      "source_label": "Wikipedia",
-      "source_url": "https://en.wikipedia.org/wiki/Ant",
-      "sentence_start": 4,
-      "sentence_end": 4,
-      "project_id": "siklus kehidupan semut",
-      "scene_id": "scene-203ccf2ec792",
-      "scene_number": 5,
-      "order": 5,
-      "index": 4,
-      "status": "rendered",
-      "content": {
-        "narration": "The colonies are described as superorganisms because the ants appear to operate as a unified entity, collectively working together to support the colony.",
-        "voiceover_range": {
-          "start": null,
-          "end": null
-        },
-        "visual_need": "ants working together to carry food",
-        "visual_target": null,
-        "factual_context": null,
-        "visual_queries": [
-          "ants cooperating to build nest",
-          "ants communicating through chemical signals"
-        ],
-        "visual_research": {
-          "scene": null,
-          "subject": "ants working together to carry food",
-          "entities": [
-            {
-              "name": "ant",
-              "canonical": "ant",
-              "type": "organism",
-              "matched": "ants",
-              "position": 26,
-              "aliases": [
-                "ant",
-                "ant",
-                "ants"
-              ],
-              "historic_names": [],
-              "scientific_names": [
-                "Formicidae",
-                "Camponotus",
-                "Formica"
-              ],
-              "modern_terms": [],
-              "local_names": {
-                "id": "semut"
-              },
-              "disambiguation": [
-                "eusocial insect"
-              ],
-              "archive_terms": [
-                "ant colony macro"
-              ]
-            }
-          ],
-          "action": "build hunt",
-          "environment": "",
-          "period": "",
-          "period_terms": [],
-          "shot_types": [
-            "process"
-          ],
-          "needs": [
-            {
-              "id": "organism:ant",
-              "label": "Close view of ant",
-              "relation": "the organism itself",
-              "queries": [
-                "ant close up",
-                "ant colony macro",
-                "Formicidae footage",
-                "Camponotus footage",
-                "ant in natural habitat"
-              ]
-            },
-            {
-              "id": "habitat:ant",
-              "label": "Habitat around ant",
-              "relation": "the environment the organism lives in",
-              "queries": [
-                "ant habitat wide shot",
-                "ant colony in nature"
-              ]
-            },
-            {
-              "id": "action:build",
-              "label": "Visible action: build",
-              "relation": "what is happening in the scene, shown as an action",
-              "queries": [
-                "construction site workers",
-                "machine assembly line close up",
-                "ants working together to carry food build"
-              ]
-            }
-          ],
-          "keywords": [
-            "ant",
-            "ants",
-            "working",
-            "together",
-            "carry",
-            "food"
-          ],
-          "disambiguation": [
-            "eusocial insect"
-          ],
-          "negative_terms": [
-            "cartoon",
-            "animation",
-            "cgi",
-            "illustration",
-            "slideshow",
-            "logo",
-            "meme",
-            "video game",
-            "green screen",
-            "template",
-            "zoo enclosure",
-            "toy"
-          ],
-          "alternatives": [
-            "ants cooperating to build nest",
-            "ants communicating through chemical signals"
-          ],
-          "source_preference": [
-            "Wikimedia Commons",
-            "Internet Archive",
-            "Openverse"
-          ],
-          "language": "en"
-        }
-      },
-      "discovery": {
-        "query_plan": [],
-        "providers": [],
-        "candidates": [],
-        "metadata": {},
-        "sources": []
-      },
-      "asset": {
-        "path": null,
-        "hash": null,
-        "duration": null,
-        "resolution": null,
-        "format": null,
-        "license": null,
-        "attribution": null,
-        "source": null,
-        "source_url": "https://en.wikipedia.org/wiki/Ant"
-      },
-      "verification": {
-        "status": "unavailable",
-        "confidence": null,
-        "model": null,
-        "checked_at": null,
-        "evidence": null
-      },
-      "reframing": {
-        "method": null,
-        "crop_trajectory": null,
-        "bounding_boxes": null,
-        "fallback": null,
-        "validation_status": null
-      },
-      "timeline": {
-        "position": null,
-        "in_point": null,
-        "out_point": null,
-        "duration": null,
-        "voiceover_alignment": null,
-        "subtitle_timing": null,
-        "audio_placement": null
-      },
-      "diagnostics": {
-        "production_status": "rendered",
-        "attempts": 0,
-        "last_error": null,
-        "recovery": null,
-        "updated_at": "2026-11-29T21:22:52.069168+00:00"
-      },
-      "created_at": "2026-11-29T20:37:31.351125+00:00",
-      "updated_at": "2026-11-29T21:22:52.069169+00:00",
-      "visual_status": "unavailable"
-    },
-    {
-      "narration": "Army ants illustrate a nomadic twist on this social structure: their colonies never build permanent nests, instead they move constantly, launching massive raids where thousands of ants hunt together. Follow us for the next documentary and share your thoughts in the comments.",
-      "visual_query": "army ant raid across leaf litter",
-      "visual_queries": [
-        "army ant column moving through forest",
-        "mass of army ants swarming over soil"
-      ],
-      "source_label": "Wikipedia",
-      "source_url": "https://en.wikipedia.org/wiki/Army_ant",
-      "sentence_start": 5,
-      "sentence_end": 6,
-      "project_id": "siklus kehidupan semut",
-      "scene_id": "scene-8e3290fa5427",
-      "scene_number": 6,
-      "order": 6,
-      "index": 5,
-      "status": "rendered",
-      "content": {
-        "narration": "Army ants illustrate a nomadic twist on this social structure: their colonies never build permanent nests, instead they move constantly, launching massive raids where thousands of ants hunt together. This unique behaviour is an example of convergent evolution, where different species have developed similar traits in response to similar environmental pressures. With their highly organised colonies and complex social structures, ants are a fascinating example of evolutionary success. Follow us for the next documentary and share your thoughts in the comments.",
-        "voiceover_range": {
-          "start": null,
-          "end": null
-        },
-        "visual_need": "army ant raid across leaf litter",
-        "visual_target": null,
-        "factual_context": null,
-        "visual_queries": [
-          "army ant column moving through forest",
-          "mass of army ants swarming over soil"
+          "World War I soldiers marching",
+          "World War I battlefield trenches"
         ],
         "visual_research": null
       },
@@ -1217,10 +57,10 @@
         "license": null,
         "attribution": null,
         "source": null,
-        "source_url": "https://en.wikipedia.org/wiki/Army_ant"
+        "source_url": "https://en.wikipedia.org/wiki/World_War_I"
       },
       "verification": {
-        "status": "unavailable",
+        "status": null,
         "confidence": null,
         "model": null,
         "checked_at": null,
@@ -1243,19 +83,680 @@
         "audio_placement": null
       },
       "diagnostics": {
-        "production_status": "rendered",
+        "production_status": "pending",
         "attempts": 0,
         "last_error": null,
         "recovery": null,
-        "updated_at": "2026-11-29T21:22:52.069172+00:00"
+        "updated_at": "2026-11-29T22:00:53.017720+00:00"
       },
-      "created_at": "2026-11-29T20:37:31.351139+00:00",
-      "updated_at": "2026-11-29T21:22:52.069173+00:00",
-      "visual_status": "unavailable"
+      "created_at": "2026-11-29T22:00:53.017726+00:00",
+      "updated_at": "2026-11-29T22:00:53.017720+00:00"
+    },
+    {
+      "narration": "The war involved two coalitions: the Allies and the Central Powers.",
+      "visual_query": "Map of World War I alliances",
+      "visual_queries": [
+        "Map of World War I alliances",
+        "Photograph of Allied leaders"
+      ],
+      "source_label": "Wikipedia - World War I",
+      "source_url": "https://en.wikipedia.org/wiki/World_War_I",
+      "sentence_start": 1,
+      "sentence_end": 1,
+      "project_id": "bagaimana jika perang dunia tidak pernah terjadi",
+      "scene_id": "scene-a2ada1c0c621",
+      "scene_number": 2,
+      "order": 2,
+      "index": 1,
+      "status": "pending",
+      "content": {
+        "narration": "The war involved two coalitions: the Allies and the Central Powers.",
+        "voiceover_range": {
+          "start": null,
+          "end": null
+        },
+        "visual_need": "Map of World War I alliances",
+        "visual_target": null,
+        "factual_context": null,
+        "visual_queries": [
+          "Map of World War I alliances",
+          "Photograph of Allied leaders"
+        ],
+        "visual_research": null
+      },
+      "discovery": {
+        "query_plan": [],
+        "providers": [],
+        "candidates": [],
+        "metadata": {},
+        "sources": []
+      },
+      "asset": {
+        "path": null,
+        "hash": null,
+        "duration": null,
+        "resolution": null,
+        "format": null,
+        "license": null,
+        "attribution": null,
+        "source": null,
+        "source_url": "https://en.wikipedia.org/wiki/World_War_I"
+      },
+      "verification": {
+        "status": null,
+        "confidence": null,
+        "model": null,
+        "checked_at": null,
+        "evidence": null
+      },
+      "reframing": {
+        "method": null,
+        "crop_trajectory": null,
+        "bounding_boxes": null,
+        "fallback": null,
+        "validation_status": null
+      },
+      "timeline": {
+        "position": null,
+        "in_point": null,
+        "out_point": null,
+        "duration": null,
+        "voiceover_alignment": null,
+        "subtitle_timing": null,
+        "audio_placement": null
+      },
+      "diagnostics": {
+        "production_status": "pending",
+        "attempts": 0,
+        "last_error": null,
+        "recovery": null,
+        "updated_at": "2026-11-29T22:00:53.017751+00:00"
+      },
+      "created_at": "2026-11-29T22:00:53.017754+00:00",
+      "updated_at": "2026-11-29T22:00:53.017751+00:00"
+    },
+    {
+      "narration": "The causes of World War I included the rise of the German Empire, which disturbed the long-standing balance of power in Europe and the exacerbation of imperial rivalries.",
+      "visual_query": "German Empire map",
+      "visual_queries": [
+        "German Empire map",
+        "Photograph of Kaiser Wilhelm II"
+      ],
+      "source_label": "Wikipedia - World War I",
+      "source_url": "https://en.wikipedia.org/wiki/World_War_I",
+      "sentence_start": 2,
+      "sentence_end": 2,
+      "project_id": "bagaimana jika perang dunia tidak pernah terjadi",
+      "scene_id": "scene-ba11b4973b23",
+      "scene_number": 3,
+      "order": 3,
+      "index": 2,
+      "status": "pending",
+      "content": {
+        "narration": "The causes of World War I included the rise of the German Empire, which disturbed the long-standing balance of power in Europe and the exacerbation of imperial rivalries.",
+        "voiceover_range": {
+          "start": null,
+          "end": null
+        },
+        "visual_need": "German Empire map",
+        "visual_target": null,
+        "factual_context": null,
+        "visual_queries": [
+          "German Empire map",
+          "Photograph of Kaiser Wilhelm II"
+        ],
+        "visual_research": null
+      },
+      "discovery": {
+        "query_plan": [],
+        "providers": [],
+        "candidates": [],
+        "metadata": {},
+        "sources": []
+      },
+      "asset": {
+        "path": null,
+        "hash": null,
+        "duration": null,
+        "resolution": null,
+        "format": null,
+        "license": null,
+        "attribution": null,
+        "source": null,
+        "source_url": "https://en.wikipedia.org/wiki/World_War_I"
+      },
+      "verification": {
+        "status": null,
+        "confidence": null,
+        "model": null,
+        "checked_at": null,
+        "evidence": null
+      },
+      "reframing": {
+        "method": null,
+        "crop_trajectory": null,
+        "bounding_boxes": null,
+        "fallback": null,
+        "validation_status": null
+      },
+      "timeline": {
+        "position": null,
+        "in_point": null,
+        "out_point": null,
+        "duration": null,
+        "voiceover_alignment": null,
+        "subtitle_timing": null,
+        "audio_placement": null
+      },
+      "diagnostics": {
+        "production_status": "pending",
+        "attempts": 0,
+        "last_error": null,
+        "recovery": null,
+        "updated_at": "2026-11-29T22:00:53.017774+00:00"
+      },
+      "created_at": "2026-11-29T22:00:53.017777+00:00",
+      "updated_at": "2026-11-29T22:00:53.017774+00:00"
+    },
+    {
+      "narration": "The war saw important developments in weaponry, including machine guns, artillery, aircraft, chemical weapons, and tanks.",
+      "visual_query": "World War I tank prototype",
+      "visual_queries": [
+        "World War I tank prototype",
+        "World War I aircraft over battlefield"
+      ],
+      "source_label": "Wikipedia - World War I",
+      "source_url": "https://en.wikipedia.org/wiki/World_War_I",
+      "sentence_start": 3,
+      "sentence_end": 3,
+      "project_id": "bagaimana jika perang dunia tidak pernah terjadi",
+      "scene_id": "scene-ddccf2f0b263",
+      "scene_number": 4,
+      "order": 4,
+      "index": 3,
+      "status": "pending",
+      "content": {
+        "narration": "The war saw important developments in weaponry, including machine guns, artillery, aircraft, chemical weapons, and tanks.",
+        "voiceover_range": {
+          "start": null,
+          "end": null
+        },
+        "visual_need": "World War I tank prototype",
+        "visual_target": null,
+        "factual_context": null,
+        "visual_queries": [
+          "World War I tank prototype",
+          "World War I aircraft over battlefield"
+        ],
+        "visual_research": null
+      },
+      "discovery": {
+        "query_plan": [],
+        "providers": [],
+        "candidates": [],
+        "metadata": {},
+        "sources": []
+      },
+      "asset": {
+        "path": null,
+        "hash": null,
+        "duration": null,
+        "resolution": null,
+        "format": null,
+        "license": null,
+        "attribution": null,
+        "source": null,
+        "source_url": "https://en.wikipedia.org/wiki/World_War_I"
+      },
+      "verification": {
+        "status": null,
+        "confidence": null,
+        "model": null,
+        "checked_at": null,
+        "evidence": null
+      },
+      "reframing": {
+        "method": null,
+        "crop_trajectory": null,
+        "bounding_boxes": null,
+        "fallback": null,
+        "validation_status": null
+      },
+      "timeline": {
+        "position": null,
+        "in_point": null,
+        "out_point": null,
+        "duration": null,
+        "voiceover_alignment": null,
+        "subtitle_timing": null,
+        "audio_placement": null
+      },
+      "diagnostics": {
+        "production_status": "pending",
+        "attempts": 0,
+        "last_error": null,
+        "recovery": null,
+        "updated_at": "2026-11-29T22:00:53.017796+00:00"
+      },
+      "created_at": "2026-11-29T22:00:53.017800+00:00",
+      "updated_at": "2026-11-29T22:00:53.017796+00:00"
+    },
+    {
+      "narration": "The conflict also contributed to the spread of the Spanish flu pandemic.",
+      "visual_query": "1918 influenza patients in hospital",
+      "visual_queries": [
+        "1918 influenza patients in hospital",
+        "World War I medical tent treating soldiers"
+      ],
+      "source_label": "Wikipedia - World War I",
+      "source_url": "https://en.wikipedia.org/wiki/World_War_I",
+      "sentence_start": 4,
+      "sentence_end": 4,
+      "project_id": "bagaimana jika perang dunia tidak pernah terjadi",
+      "scene_id": "scene-148ca30dd17c",
+      "scene_number": 5,
+      "order": 5,
+      "index": 4,
+      "status": "pending",
+      "content": {
+        "narration": "The conflict also contributed to the spread of the Spanish flu pandemic.",
+        "voiceover_range": {
+          "start": null,
+          "end": null
+        },
+        "visual_need": "1918 influenza patients in hospital",
+        "visual_target": null,
+        "factual_context": null,
+        "visual_queries": [
+          "1918 influenza patients in hospital",
+          "World War I medical tent treating soldiers"
+        ],
+        "visual_research": null
+      },
+      "discovery": {
+        "query_plan": [],
+        "providers": [],
+        "candidates": [],
+        "metadata": {},
+        "sources": []
+      },
+      "asset": {
+        "path": null,
+        "hash": null,
+        "duration": null,
+        "resolution": null,
+        "format": null,
+        "license": null,
+        "attribution": null,
+        "source": null,
+        "source_url": "https://en.wikipedia.org/wiki/World_War_I"
+      },
+      "verification": {
+        "status": null,
+        "confidence": null,
+        "model": null,
+        "checked_at": null,
+        "evidence": null
+      },
+      "reframing": {
+        "method": null,
+        "crop_trajectory": null,
+        "bounding_boxes": null,
+        "fallback": null,
+        "validation_status": null
+      },
+      "timeline": {
+        "position": null,
+        "in_point": null,
+        "out_point": null,
+        "duration": null,
+        "voiceover_alignment": null,
+        "subtitle_timing": null,
+        "audio_placement": null
+      },
+      "diagnostics": {
+        "production_status": "pending",
+        "attempts": 0,
+        "last_error": null,
+        "recovery": null,
+        "updated_at": "2026-11-29T22:00:53.017819+00:00"
+      },
+      "created_at": "2026-11-29T22:00:53.017822+00:00",
+      "updated_at": "2026-11-29T22:00:53.017819+00:00"
+    },
+    {
+      "narration": "World War I was a global conflict that caused widespread destruction and loss of life.",
+      "visual_query": "World War I destruction",
+      "visual_queries": [
+        "World War I destruction",
+        "Photograph of devastated city"
+      ],
+      "source_label": "Wikipedia - World War I",
+      "source_url": "https://en.wikipedia.org/wiki/World_War_I",
+      "sentence_start": 5,
+      "sentence_end": 5,
+      "project_id": "bagaimana jika perang dunia tidak pernah terjadi",
+      "scene_id": "scene-f0f097a5fd5f",
+      "scene_number": 6,
+      "order": 6,
+      "index": 5,
+      "status": "pending",
+      "content": {
+        "narration": "World War I was a global conflict that caused widespread destruction and loss of life.",
+        "voiceover_range": {
+          "start": null,
+          "end": null
+        },
+        "visual_need": "World War I destruction",
+        "visual_target": null,
+        "factual_context": null,
+        "visual_queries": [
+          "World War I destruction",
+          "Photograph of devastated city"
+        ],
+        "visual_research": null
+      },
+      "discovery": {
+        "query_plan": [],
+        "providers": [],
+        "candidates": [],
+        "metadata": {},
+        "sources": []
+      },
+      "asset": {
+        "path": null,
+        "hash": null,
+        "duration": null,
+        "resolution": null,
+        "format": null,
+        "license": null,
+        "attribution": null,
+        "source": null,
+        "source_url": "https://en.wikipedia.org/wiki/World_War_I"
+      },
+      "verification": {
+        "status": null,
+        "confidence": null,
+        "model": null,
+        "checked_at": null,
+        "evidence": null
+      },
+      "reframing": {
+        "method": null,
+        "crop_trajectory": null,
+        "bounding_boxes": null,
+        "fallback": null,
+        "validation_status": null
+      },
+      "timeline": {
+        "position": null,
+        "in_point": null,
+        "out_point": null,
+        "duration": null,
+        "voiceover_alignment": null,
+        "subtitle_timing": null,
+        "audio_placement": null
+      },
+      "diagnostics": {
+        "production_status": "pending",
+        "attempts": 0,
+        "last_error": null,
+        "recovery": null,
+        "updated_at": "2026-11-29T22:00:53.017848+00:00"
+      },
+      "created_at": "2026-11-29T22:00:53.017851+00:00",
+      "updated_at": "2026-11-29T22:00:53.017848+00:00"
+    },
+    {
+      "narration": "The war resulted in the loss of millions of lives and had a profound impact on the world.",
+      "visual_query": "World War I cemetery headstones",
+      "visual_queries": [
+        "World War I cemetery headstones",
+        "World War I memorial wall"
+      ],
+      "source_label": "Wikipedia - World War I",
+      "source_url": "https://en.wikipedia.org/wiki/World_War_I",
+      "sentence_start": 6,
+      "sentence_end": 6,
+      "project_id": "bagaimana jika perang dunia tidak pernah terjadi",
+      "scene_id": "scene-6ec2d29b3c5b",
+      "scene_number": 7,
+      "order": 7,
+      "index": 6,
+      "status": "pending",
+      "content": {
+        "narration": "The war resulted in the loss of millions of lives and had a profound impact on the world.",
+        "voiceover_range": {
+          "start": null,
+          "end": null
+        },
+        "visual_need": "World War I cemetery headstones",
+        "visual_target": null,
+        "factual_context": null,
+        "visual_queries": [
+          "World War I cemetery headstones",
+          "World War I memorial wall"
+        ],
+        "visual_research": null
+      },
+      "discovery": {
+        "query_plan": [],
+        "providers": [],
+        "candidates": [],
+        "metadata": {},
+        "sources": []
+      },
+      "asset": {
+        "path": null,
+        "hash": null,
+        "duration": null,
+        "resolution": null,
+        "format": null,
+        "license": null,
+        "attribution": null,
+        "source": null,
+        "source_url": "https://en.wikipedia.org/wiki/World_War_I"
+      },
+      "verification": {
+        "status": null,
+        "confidence": null,
+        "model": null,
+        "checked_at": null,
+        "evidence": null
+      },
+      "reframing": {
+        "method": null,
+        "crop_trajectory": null,
+        "bounding_boxes": null,
+        "fallback": null,
+        "validation_status": null
+      },
+      "timeline": {
+        "position": null,
+        "in_point": null,
+        "out_point": null,
+        "duration": null,
+        "voiceover_alignment": null,
+        "subtitle_timing": null,
+        "audio_placement": null
+      },
+      "diagnostics": {
+        "production_status": "pending",
+        "attempts": 0,
+        "last_error": null,
+        "recovery": null,
+        "updated_at": "2026-11-29T22:00:53.017868+00:00"
+      },
+      "created_at": "2026-11-29T22:00:53.017871+00:00",
+      "updated_at": "2026-11-29T22:00:53.017868+00:00"
+    },
+    {
+      "narration": "The aftermath of the war led to significant changes in the global political landscape.",
+      "visual_query": "Map of Europe after World War I",
+      "visual_queries": [
+        "Map of Europe after World War I",
+        "Photograph of Paris Peace Conference"
+      ],
+      "source_label": "Wikipedia - World War I",
+      "source_url": "https://en.wikipedia.org/wiki/World_War_I",
+      "sentence_start": 7,
+      "sentence_end": 7,
+      "project_id": "bagaimana jika perang dunia tidak pernah terjadi",
+      "scene_id": "scene-205ffc24c16b",
+      "scene_number": 8,
+      "order": 8,
+      "index": 7,
+      "status": "pending",
+      "content": {
+        "narration": "The aftermath of the war led to significant changes in the global political landscape.",
+        "voiceover_range": {
+          "start": null,
+          "end": null
+        },
+        "visual_need": "Map of Europe after World War I",
+        "visual_target": null,
+        "factual_context": null,
+        "visual_queries": [
+          "Map of Europe after World War I",
+          "Photograph of Paris Peace Conference"
+        ],
+        "visual_research": null
+      },
+      "discovery": {
+        "query_plan": [],
+        "providers": [],
+        "candidates": [],
+        "metadata": {},
+        "sources": []
+      },
+      "asset": {
+        "path": null,
+        "hash": null,
+        "duration": null,
+        "resolution": null,
+        "format": null,
+        "license": null,
+        "attribution": null,
+        "source": null,
+        "source_url": "https://en.wikipedia.org/wiki/World_War_I"
+      },
+      "verification": {
+        "status": null,
+        "confidence": null,
+        "model": null,
+        "checked_at": null,
+        "evidence": null
+      },
+      "reframing": {
+        "method": null,
+        "crop_trajectory": null,
+        "bounding_boxes": null,
+        "fallback": null,
+        "validation_status": null
+      },
+      "timeline": {
+        "position": null,
+        "in_point": null,
+        "out_point": null,
+        "duration": null,
+        "voiceover_alignment": null,
+        "subtitle_timing": null,
+        "audio_placement": null
+      },
+      "diagnostics": {
+        "production_status": "pending",
+        "attempts": 0,
+        "last_error": null,
+        "recovery": null,
+        "updated_at": "2026-11-29T22:00:53.017898+00:00"
+      },
+      "created_at": "2026-11-29T22:00:53.017902+00:00",
+      "updated_at": "2026-11-29T22:00:53.017898+00:00"
+    },
+    {
+      "narration": "Please follow us for the next documentary and share your thoughts in the comments.",
+      "visual_query": "Subscribe button",
+      "visual_queries": [
+        "Subscribe button",
+        "Comment section"
+      ],
+      "source_label": "",
+      "source_url": "",
+      "sentence_start": 8,
+      "sentence_end": 8,
+      "project_id": "bagaimana jika perang dunia tidak pernah terjadi",
+      "scene_id": "scene-04e0698ac3a3",
+      "scene_number": 9,
+      "order": 9,
+      "index": 8,
+      "status": "pending",
+      "content": {
+        "narration": "Please follow us for the next documentary and share your thoughts in the comments.",
+        "voiceover_range": {
+          "start": null,
+          "end": null
+        },
+        "visual_need": "Subscribe button",
+        "visual_target": null,
+        "factual_context": null,
+        "visual_queries": [
+          "Subscribe button",
+          "Comment section"
+        ],
+        "visual_research": null
+      },
+      "discovery": {
+        "query_plan": [],
+        "providers": [],
+        "candidates": [],
+        "metadata": {},
+        "sources": []
+      },
+      "asset": {
+        "path": null,
+        "hash": null,
+        "duration": null,
+        "resolution": null,
+        "format": null,
+        "license": null,
+        "attribution": null,
+        "source": null,
+        "source_url": ""
+      },
+      "verification": {
+        "status": null,
+        "confidence": null,
+        "model": null,
+        "checked_at": null,
+        "evidence": null
+      },
+      "reframing": {
+        "method": null,
+        "crop_trajectory": null,
+        "bounding_boxes": null,
+        "fallback": null,
+        "validation_status": null
+      },
+      "timeline": {
+        "position": null,
+        "in_point": null,
+        "out_point": null,
+        "duration": null,
+        "voiceover_alignment": null,
+        "subtitle_timing": null,
+        "audio_placement": null
+      },
+      "diagnostics": {
+        "production_status": "pending",
+        "attempts": 0,
+        "last_error": null,
+        "recovery": null,
+        "updated_at": "2026-11-29T22:00:53.017920+00:00"
+      },
+      "created_at": "2026-11-29T22:00:53.017923+00:00",
+      "updated_at": "2026-11-29T22:00:53.017920+00:00"
     }
   ],
-  "diagnostics": {
-    "stage": "video_rendering"
-  },
+  "diagnostics": {},
   "metadata": {}
 }

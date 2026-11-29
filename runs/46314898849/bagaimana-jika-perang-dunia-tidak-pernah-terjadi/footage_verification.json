@@ -1,0 +1,261 @@
+{
+  "schema": "mm7-footage-verification",
+  "generated_at": "2026-11-29T22:08:10+00:00",
+  "vision_required": true,
+  "vision_providers": [
+    "Groq (1 key(s), qwen/qwen3.8-27b)",
+    "OpenRouter (1 key(s), nvidia/nemotron-3.5-super-vl:free)",
+    "OpenRouter backup model (google/gemma-4-31b-it:free)",
+    "Gemini (1 key(s), gemini-3.8-flash)",
+    "Cloudflare Workers AI (2 key pair(s), @cf/meta/llama-3.2-11b-vision-instruct)"
+  ],
+  "license_required": true,
+  "scene_count": 7,
+  "approved_scenes": 0,
+  "unverified_scenes": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "scenes": [
+    {
+      "scene": 3,
+      "narration": "The causes of World War I were complex and multifaceted, including the rise of the German Empire, which disturbed the long-standing balance of power in Europe, and the exacerbation of imperial rivalries.",
+      "visual_query": "German Empire map",
+      "accepted": null,
+      "visual_research": {},
+      "credit": null,
+      "verification": {
+        "status": "unavailable",
+        "provider": null,
+        "confidence": null,
+        "reason": "Visual verification was unavailable for this scene after All visual verification routes failed for this candidate. Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): returned confidence 0.00, no evidence (the map shows the world with countries labeled, but no indication of alliances) | Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): returned confidence 0.00, no evidence (the map shows the world with countries l",
+        "rejected_candidates": 0
+      },
+      "rejected_candidates": [],
+      "license_rejections": [],
+      "queries_tried": [],
+      "reused_from_scene": null,
+      "verification_unavailable": true
+    },
+    {
+      "scene": 4,
+      "narration": "The war saw important developments in weaponry, including machine guns, artillery, aircraft, chemical weapons, and tanks.",
+      "visual_query": "World War I tank prototype",
+      "accepted": null,
+      "visual_research": {},
+      "credit": null,
+      "verification": {
+        "status": "unavailable",
+        "provider": null,
+        "confidence": null,
+        "reason": "Visual verification was unavailable for this scene after All visual verification routes failed for this candidate. Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): returned confidence 0.00, no evidence (the map shows the world with countries labeled, but no indication of alliances) | Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): returned confidence 0.00, no evidence (the map shows the world with countries l",
+        "rejected_candidates": 0
+      },
+      "rejected_candidates": [],
+      "license_rejections": [],
+      "queries_tried": [],
+      "reused_from_scene": null,
+      "verification_unavailable": true
+    },
+    {
+      "scene": 5,
+      "narration": "The conflict also contributed to the spread of the Spanish flu pandemic.",
+      "visual_query": "1918 influenza patients in hospital",
+      "accepted": null,
+      "visual_research": {},
+      "credit": null,
+      "verification": {
+        "status": "unavailable",
+        "provider": null,
+        "confidence": null,
+        "reason": "Visual verification was unavailable for this scene after All visual verification routes failed for this candidate. Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): returned confidence 0.00, no evidence (the map shows the world with countries labeled, but no indication of alliances) | Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): returned confidence 0.00, no evidence (the map shows the world with countries l",
+        "rejected_candidates": 0
+      },
+      "rejected_candidates": [],
+      "license_rejections": [],
+      "queries_tried": [],
+      "reused_from_scene": null,
+      "verification_unavailable": true
+    },
+    {
+      "scene": 6,
+      "narration": "World War I was a global conflict that caused widespread destruction and loss of life, resulting in the loss of over 9 million prajurit.",
+      "visual_query": "World War I destruction",
+      "accepted": null,
+      "visual_research": {},
+      "credit": null,
+      "verification": {
+        "status": "unavailable",
+        "provider": null,
+        "confidence": null,
+        "reason": "Visual verification was unavailable for this scene after All visual verification routes failed for this candidate. Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): returned confidence 0.00, no evidence (the map shows the world with countries labeled, but no indication of alliances) | Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): returned confidence 0.00, no evidence (the map shows the world with countries l",
+        "rejected_candidates": 0
+      },
+      "rejected_candidates": [],
+      "license_rejections": [],
+      "queries_tried": [],
+      "reused_from_scene": null,
+      "verification_unavailable": true
+    },
+    {
+      "scene": 7,
+      "narration": "The war had a profound impact on the world, leading to the downfall of empires and the rise of new nations.",
+      "visual_query": "World War I cemetery headstones",
+      "accepted": null,
+      "visual_research": {},
+      "credit": null,
+      "verification": {
+        "status": "unavailable",
+        "provider": null,
+        "confidence": null,
+        "reason": "Visual verification was unavailable for this scene after All visual verification routes failed for this candidate. Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): returned confidence 0.00, no evidence (the map shows the world with countries labeled, but no indication of alliances) | Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): returned confidence 0.00, no evidence (the map shows the world with countries l",
+        "rejected_candidates": 0
+      },
+      "rejected_candidates": [],
+      "license_rejections": [],
+      "queries_tried": [],
+      "reused_from_scene": null,
+      "verification_unavailable": true
+    },
+    {
+      "scene": 8,
+      "narration": "The war led to significant changes in the global political landscape.",
+      "visual_query": "Map of Europe after World War I",
+      "accepted": null,
+      "visual_research": {},
+      "credit": null,
+      "verification": {
+        "status": "unavailable",
+        "provider": null,
+        "confidence": null,
+        "reason": "Visual verification was unavailable for this scene after All visual verification routes failed for this candidate. Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): returned confidence 0.00, no evidence (the map shows the world with countries labeled, but no indication of alliances) | Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): returned confidence 0.00, no evidence (the map shows the world with countries l",
+        "rejected_candidates": 0
+      },
+      "rejected_candidates": [],
+      "license_rejections": [],
+      "queries_tried": [],
+      "reused_from_scene": null,
+      "verification_unavailable": true
+    },
+    {
+      "scene": 9,
+      "narration": "Please follow us for the next documentary and share your thoughts in the comments.",
+      "visual_query": "Subscribe button",
+      "accepted": null,
+      "visual_research": {},
+      "credit": null,
+      "verification": {
+        "status": "unavailable",
+        "provider": null,
+        "confidence": null,
+        "reason": "Visual verification was unavailable for this scene after All visual verification routes failed for this candidate. Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): returned confidence 0.00, no evidence (the map shows the world with countries labeled, but no indication of alliances) | Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): returned confidence 0.00, no evidence (the map shows the world with countries l",
+        "rejected_candidates": 0
+      },
+      "rejected_candidates": [],
+      "license_rejections": [],
+      "queries_tried": [],
+      "reused_from_scene": null,
+      "verification_unavailable": true
+    }
+  ],
+  "license_rejections": [
+    {
+      "scene": 1,
+      "source": "Library of Congress",
+      "title": "African American Doctors of World War I.",
+      "status": "unconfirmed",
+      "evidence": "(no licence metadata supplied by the provider)"
+    },
+    {
+      "scene": 1,
+      "source": "Library of Congress",
+      "title": "Charles Hamilton Houston & World War I.",
+      "status": "unconfirmed",
+      "evidence": "(no licence metadata supplied by the provider)"
+    },
+    {
+      "scene": 1,
+      "source": "Library of Congress",
+      "title": "World War 1863",
+      "status": "unconfirmed",
+      "evidence": "(no licence metadata supplied by the provider)"
+    },
+    {
+      "scene": 1,
+      "source": "Library of Congress",
+      "title": "World War II: 365 Days\"",
+      "status": "unconfirmed",
+      "evidence": "(no licence metadata supplied by the provider)"
+    },
+    {
+      "scene": 1,
+      "source": "Library of Congress",
+      "title": "When Books Went to War: The Stories That Helped Us Win World War II",
+      "status": "unconfirmed",
+      "evidence": "(no licence metadata supplied by the provider)"
+    },
+    {
+      "scene": 1,
+      "source": "Library of Congress",
+      "title": "World War I Sheet Music at the Library of Congress",
+      "status": "unconfirmed",
+      "evidence": "(no licence metadata supplied by the provider)"
+    },
+    {
+      "scene": 1,
+      "source": "Library of Congress",
+      "title": "Veterans Day Family Program: Diary of a WWI Soldier",
+      "status": "unconfirmed",
+      "evidence": "(no licence metadata supplied by the provider)"
+    },
+    {
+      "scene": 1,
+      "source": "Library of Congress",
+      "title": "Ours to Fight For: American Jewish Soldiers in World War II",
+      "status": "unconfirmed",
+      "evidence": "(no licence metadata supplied by the provider)"
+    },
+    {
+      "scene": 1,
+      "source": "Library of Congress",
+      "title": "Major Exhibition on World War I: Echoes of the Great War",
+      "status": "unconfirmed",
+      "evidence": "(no licence metadata supplied by the provider)"
+    },
+    {
+      "scene": 1,
+      "source": "Library of Congress",
+      "title": "Echoes of the Great War: American Experiences of World War I.",
+      "status": "unconfirmed",
+      "evidence": "(no licence metadata supplied by the provider)"
+    },
+    {
+      "scene": 1,
+      "source": "Library of Congress",
+      "title": "[World War II color footage--Allied troops land in Normandy and move through northwest France]",
+      "status": "unconfirmed",
+      "evidence": "(no licence metadata supplied by the provider)"
+    },
+    {
+      "scene": 1,
+      "source": "Library of Congress",
+      "title": "African American Doctors of World War I.",
+      "status": "unconfirmed",
+      "evidence": "(no licence metadata supplied by the provider)"
+    },
+    {
+      "scene": 1,
+      "source": "Library of Congress",
+      "title": "Charles Hamilton Houston & World War I.",
+      "status": "unconfirmed",
+      "evidence": "(no licence metadata supplied by the provider)"
+    }
+  ],
+  "discovery_report": "footage_discovery.json",
+  "credits_manifest": "credits.json"
+}
