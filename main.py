@@ -6385,7 +6385,7 @@ IMPORTANT DISTINCTION:
 - However, metadata alone cannot turn an unrelated image into a match. The visible footage must still show the requested type of scene.
 
 VISUAL MATCH RULES:
-- The SCENE PRIMARY VISUAL QUERY is authoritative. A fallback search phrase may change wording, but it may not replace the main subject, requested shot type, or defining visual condition.
+- The SCENE PRIMARY VISUAL QUERY sets the required main subject and the defining visual condition. A fallback search phrase may change wording, but it may not replace the main subject or the subject the narration is about.
 - The main concrete subject named in the primary query must be visible. For example, a jaguar primary query must show a jaguar, an ant query must show ants, and a raindrop-on-window primary query must show rain/water drops on glass.
 - A generic forest, green foliage, wildlife, or atmospheric shot is NOT a match for a more specific primary query.
 - Alternative shot details may support the narration, but they cannot be used to bypass the primary visual intent.
@@ -6394,7 +6394,7 @@ VISUAL MATCH RULES:
 - A requested action or behaviour is a bonus, not a gate. Footage of the same subject doing a related, non-contradictory behaviour qualifies when the exact behaviour is not visible; reject only when what the frames show contradicts the narration.
 - Reject cartoons, animations, CGI, video-game footage, illustrations, slideshows, maps, screenshots, on-screen text or interface overlays: those are not real footage of the subject.
 - If the primary query asks for a specific phenomenon (for example deforestation, rainfall, or a moisture plume), unrelated phenomena with similar shapes (such as volcanic ash clouds) must be rejected.
-- Judge the requested shot type and visible subject before guessing a region or tree species. Do not label a canopy as temperate/European merely because the exact location is not visually identifiable.
+- Judge the visible subject first, and only then any region or species. Do not label a canopy as temperate/European merely because the exact location is not visually identifiable.
 - Use source catalog metadata for geographic provenance. If metadata supports a tropical/rainforest setting and the frames show compatible dense green forest canopy, accept the visual match without demanding that the exact country be visible.
 - If the catalog explicitly identifies a conflicting setting (for example, a manicured park or temperate autumn woodland), reject it. Never describe a generic canopy clip as confirmed Amazon footage unless the source metadata supports that claim.
 - The narration provides context, but do not require every fact in the narration to appear in one clip.
