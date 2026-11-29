@@ -1,45 +1,152 @@
 {
-  "project_id": "siklus kehidupan semut",
-  "title": "The Hidden Cycle of Ant Life",
+  "project_id": "This file is a trigger, not content.",
+  "title": "When TV Meets Gaming: The X‑Files and Chrono Trigger",
   "topic": "",
-  "created_at": "2026-11-29T18:00:31.707233+00:00",
-  "updated_at": "2026-11-29T18:00:31.707415+00:00",
+  "created_at": "2026-11-29T20:22:00.441266+00:00",
+  "updated_at": "2026-11-29T20:22:00.441557+00:00",
   "version": 1,
   "output_dir": "output",
   "manifest_path": "output/scene_manifest.json",
   "scenes": [
     {
-      "narration": "Ants are eusocial insects of the family Formicidae and, along with the related wasps and bees, belong to the order Hymenoptera.",
-      "visual_query": "ant colony aerial view",
+      "narration": "What if a TV show and a video game both rewrote reality? The X‑Files, created by Chris Carter, followed FBI agents Fox Mulder and Dana Scully as they chased the mysterious “X‑Files”—unsolved cases steeped in the paranormal.",
+      "visual_query": "Fox Mulder and Dana Scully",
       "visual_queries": [
-        "ant colony aerial view",
-        "close-up ant trail"
+        "FBI agents in office",
+        "Mulder and Scully reviewing case file"
       ],
       "source_label": "Wikipedia",
-      "source_url": "https://en.wikipedia.org/wiki/Ant",
+      "source_url": "https://en.wikipedia.org/wiki/The_X-Files",
+      "visual_research": {
+        "subject": "Fox Mulder and Dana Scully",
+        "action": "standing together, looking determined",
+        "environment": "FBI office interior",
+        "period": "1990s",
+        "alternatives": [
+          "agents reviewing case files"
+        ],
+        "keywords": [
+          "Mulder",
+          "Scully",
+          "FBI",
+          "agents"
+        ],
+        "disambiguation": [
+          "actors, not the actors themselves"
+        ],
+        "negative_terms": [
+          "cartoon",
+          "diagram"
+        ],
+        "entities": [
+          {
+            "name": "Fox Mulder",
+            "canonical": "fox mulder",
+            "type": "person",
+            "matched": "fox mulder",
+            "aliases": [
+              "Fox Mulder"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          },
+          {
+            "name": "Dana Scully",
+            "canonical": "dana scully",
+            "type": "person",
+            "matched": "dana scully",
+            "aliases": [
+              "Dana Scully"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          }
+        ]
+      },
       "visual_type": "footage",
       "sentence_start": 0,
-      "sentence_end": 0,
-      "project_id": "siklus kehidupan semut",
-      "scene_id": "scene-bf65948ac700",
+      "sentence_end": 1,
+      "project_id": "This file is a trigger, not content.",
+      "scene_id": "scene-9f86d3be7c87",
       "scene_number": 1,
       "order": 1,
       "index": 0,
       "status": "pending",
       "content": {
-        "narration": "Ants are eusocial insects of the family Formicidae and, along with the related wasps and bees, belong to the order Hymenoptera.",
+        "narration": "What if a TV show and a video game both rewrote reality? The X‑Files, created by Chris Carter, followed FBI agents Fox Mulder and Dana Scully as they chased the mysterious “X‑Files”—unsolved cases steeped in the paranormal.",
         "voiceover_range": {
           "start": null,
           "end": null
         },
-        "visual_need": "ant colony aerial view",
+        "visual_need": "Fox Mulder and Dana Scully",
         "visual_target": null,
         "factual_context": null,
         "visual_queries": [
-          "ant colony aerial view",
-          "close-up ant trail"
+          "FBI agents in office",
+          "Mulder and Scully reviewing case file"
         ],
-        "visual_research": null
+        "visual_research": {
+          "subject": "Fox Mulder and Dana Scully",
+          "action": "standing together, looking determined",
+          "environment": "FBI office interior",
+          "period": "1990s",
+          "alternatives": [
+            "agents reviewing case files"
+          ],
+          "keywords": [
+            "Mulder",
+            "Scully",
+            "FBI",
+            "agents"
+          ],
+          "disambiguation": [
+            "actors, not the actors themselves"
+          ],
+          "negative_terms": [
+            "cartoon",
+            "diagram"
+          ],
+          "entities": [
+            {
+              "name": "Fox Mulder",
+              "canonical": "fox mulder",
+              "type": "person",
+              "matched": "fox mulder",
+              "aliases": [
+                "Fox Mulder"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            },
+            {
+              "name": "Dana Scully",
+              "canonical": "dana scully",
+              "type": "person",
+              "matched": "dana scully",
+              "aliases": [
+                "Dana Scully"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            }
+          ]
+        }
       },
       "discovery": {
         "query_plan": [],
@@ -57,7 +164,7 @@
         "license": null,
         "attribution": null,
         "source": null,
-        "source_url": "https://en.wikipedia.org/wiki/Ant"
+        "source_url": "https://en.wikipedia.org/wiki/The_X-Files"
       },
       "verification": {
         "status": null,
@@ -87,42 +194,117 @@
         "attempts": 0,
         "last_error": null,
         "recovery": null,
-        "updated_at": "2026-11-29T18:00:31.707301+00:00"
+        "updated_at": "2026-11-29T20:22:00.441356+00:00"
       },
-      "created_at": "2026-11-29T18:00:31.707306+00:00",
-      "updated_at": "2026-11-29T18:00:31.707301+00:00"
+      "created_at": "2026-11-29T20:22:00.441370+00:00",
+      "updated_at": "2026-11-29T20:22:00.441356+00:00"
     },
     {
-      "narration": "They are easily identified by their geniculate antennae and the distinctive node-like structure that forms their slender waists.",
-      "visual_query": "ant close-up",
+      "narration": "Mulder, a believer in conspiracies, and Scully, a medical doctor and skeptic, became a partnership that defined 1990s television. The original run aired from September 1993 to May 2002, spanning nine seasons and over two hundred episodes, before returning for revived seasons in 2016 and 2018.",
+      "visual_query": "The X‑Files title screen",
       "visual_queries": [
-        "ant close-up",
-        "ant antennae"
+        "The X‑Files opening credits",
+        "The X‑Files series logo on screen"
       ],
       "source_label": "Wikipedia",
-      "source_url": "https://en.wikipedia.org/wiki/Ant",
-      "sentence_start": 1,
-      "sentence_end": 1,
-      "project_id": "siklus kehidupan semut",
-      "scene_id": "scene-a9026ff5adbf",
+      "source_url": "https://en.wikipedia.org/wiki/The_X-Files",
+      "visual_research": {
+        "subject": "The X‑Files title screen",
+        "action": "displaying animated title",
+        "environment": "television screen",
+        "period": "1990s",
+        "alternatives": [
+          "opening credits sequence"
+        ],
+        "keywords": [
+          "title",
+          "screen",
+          "X‑Files"
+        ],
+        "disambiguation": [
+          "video game title, not Chrono Trigger"
+        ],
+        "negative_terms": [
+          "cartoon",
+          "diagram"
+        ],
+        "entities": [
+          {
+            "name": "The X‑Files",
+            "canonical": "the x‑files",
+            "type": "organization",
+            "matched": "the x‑files",
+            "aliases": [
+              "The X‑Files"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          }
+        ]
+      },
+      "sentence_start": 2,
+      "sentence_end": 3,
+      "project_id": "This file is a trigger, not content.",
+      "scene_id": "scene-8a9f38a7e8e5",
       "scene_number": 2,
       "order": 2,
       "index": 1,
       "status": "pending",
       "content": {
-        "narration": "They are easily identified by their geniculate antennae and the distinctive node-like structure that forms their slender waists.",
+        "narration": "Mulder, a believer in conspiracies, and Scully, a medical doctor and skeptic, became a partnership that defined 1990s television. The original run aired from September 1993 to May 2002, spanning nine seasons and over two hundred episodes, before returning for revived seasons in 2016 and 2018.",
         "voiceover_range": {
           "start": null,
           "end": null
         },
-        "visual_need": "ant close-up",
+        "visual_need": "The X‑Files title screen",
         "visual_target": null,
         "factual_context": null,
         "visual_queries": [
-          "ant close-up",
-          "ant antennae"
+          "The X‑Files opening credits",
+          "The X‑Files series logo on screen"
         ],
-        "visual_research": null
+        "visual_research": {
+          "subject": "The X‑Files title screen",
+          "action": "displaying animated title",
+          "environment": "television screen",
+          "period": "1990s",
+          "alternatives": [
+            "opening credits sequence"
+          ],
+          "keywords": [
+            "title",
+            "screen",
+            "X‑Files"
+          ],
+          "disambiguation": [
+            "video game title, not Chrono Trigger"
+          ],
+          "negative_terms": [
+            "cartoon",
+            "diagram"
+          ],
+          "entities": [
+            {
+              "name": "The X‑Files",
+              "canonical": "the x‑files",
+              "type": "organization",
+              "matched": "the x‑files",
+              "aliases": [
+                "The X‑Files"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            }
+          ]
+        }
       },
       "discovery": {
         "query_plan": [],
@@ -140,7 +322,7 @@
         "license": null,
         "attribution": null,
         "source": null,
-        "source_url": "https://en.wikipedia.org/wiki/Ant"
+        "source_url": "https://en.wikipedia.org/wiki/The_X-Files"
       },
       "verification": {
         "status": null,
@@ -170,42 +352,117 @@
         "attempts": 0,
         "last_error": null,
         "recovery": null,
-        "updated_at": "2026-11-29T18:00:31.707324+00:00"
+        "updated_at": "2026-11-29T20:22:00.441403+00:00"
       },
-      "created_at": "2026-11-29T18:00:31.707326+00:00",
-      "updated_at": "2026-11-29T18:00:31.707324+00:00"
+      "created_at": "2026-11-29T20:22:00.441405+00:00",
+      "updated_at": "2026-11-29T20:22:00.441403+00:00"
     },
     {
-      "narration": "Ants evolved from vespoid wasp ancestors in the Cretaceous period.",
-      "visual_query": "ant evolution diagram",
+      "narration": "Two feature films—The X‑Files in 1998 and I Want to Believe in 2008—expanded the mythos beyond the small screen. Across its run, the series suggested a hidden government conspiracy to conceal extraterrestrial evidence, a theme that kept fans questioning the truth.",
+      "visual_query": "The X‑Files 1998 film poster",
       "visual_queries": [
-        "ant evolution diagram",
-        "vespoid wasp image"
+        "I Want to Believe film poster",
+        "The X‑Files movie promotional artwork"
       ],
       "source_label": "Wikipedia",
-      "source_url": "https://en.wikipedia.org/wiki/Ant",
-      "sentence_start": 2,
-      "sentence_end": 2,
-      "project_id": "siklus kehidupan semut",
-      "scene_id": "scene-2a05a79150a7",
+      "source_url": "https://en.wikipedia.org/wiki/The_X-Files",
+      "visual_research": {
+        "subject": "The X‑Files 1998 film poster",
+        "action": "showing poster artwork",
+        "environment": "movie theater lobby",
+        "period": "1998",
+        "alternatives": [
+          "I Want to Believe film poster"
+        ],
+        "keywords": [
+          "film",
+          "poster",
+          "X‑Files"
+        ],
+        "disambiguation": [
+          "TV series poster, not series"
+        ],
+        "negative_terms": [
+          "cartoon",
+          "diagram"
+        ],
+        "entities": [
+          {
+            "name": "The X‑Files (1998 film)",
+            "canonical": "the x‑files (1998 film)",
+            "type": "object",
+            "matched": "the x‑files (1998 film)",
+            "aliases": [
+              "The X‑Files (1998 film)"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          }
+        ]
+      },
+      "sentence_start": 4,
+      "sentence_end": 5,
+      "project_id": "This file is a trigger, not content.",
+      "scene_id": "scene-ab68312c991e",
       "scene_number": 3,
       "order": 3,
       "index": 2,
       "status": "pending",
       "content": {
-        "narration": "Ants evolved from vespoid wasp ancestors in the Cretaceous period.",
+        "narration": "Two feature films—The X‑Files in 1998 and I Want to Believe in 2008—expanded the mythos beyond the small screen. Across its run, the series suggested a hidden government conspiracy to conceal extraterrestrial evidence, a theme that kept fans questioning the truth.",
         "voiceover_range": {
           "start": null,
           "end": null
         },
-        "visual_need": "ant evolution diagram",
+        "visual_need": "The X‑Files 1998 film poster",
         "visual_target": null,
         "factual_context": null,
         "visual_queries": [
-          "ant evolution diagram",
-          "vespoid wasp image"
+          "I Want to Believe film poster",
+          "The X‑Files movie promotional artwork"
         ],
-        "visual_research": null
+        "visual_research": {
+          "subject": "The X‑Files 1998 film poster",
+          "action": "showing poster artwork",
+          "environment": "movie theater lobby",
+          "period": "1998",
+          "alternatives": [
+            "I Want to Believe film poster"
+          ],
+          "keywords": [
+            "film",
+            "poster",
+            "X‑Files"
+          ],
+          "disambiguation": [
+            "TV series poster, not series"
+          ],
+          "negative_terms": [
+            "cartoon",
+            "diagram"
+          ],
+          "entities": [
+            {
+              "name": "The X‑Files (1998 film)",
+              "canonical": "the x‑files (1998 film)",
+              "type": "object",
+              "matched": "the x‑files (1998 film)",
+              "aliases": [
+                "The X‑Files (1998 film)"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            }
+          ]
+        }
       },
       "discovery": {
         "query_plan": [],
@@ -223,7 +480,7 @@
         "license": null,
         "attribution": null,
         "source": null,
-        "source_url": "https://en.wikipedia.org/wiki/Ant"
+        "source_url": "https://en.wikipedia.org/wiki/The_X-Files"
       },
       "verification": {
         "status": null,
@@ -253,42 +510,117 @@
         "attempts": 0,
         "last_error": null,
         "recovery": null,
-        "updated_at": "2026-11-29T18:00:31.707341+00:00"
+        "updated_at": "2026-11-29T20:22:00.441436+00:00"
       },
-      "created_at": "2026-11-29T18:00:31.707344+00:00",
-      "updated_at": "2026-11-29T18:00:31.707341+00:00"
+      "created_at": "2026-11-29T20:22:00.441439+00:00",
+      "updated_at": "2026-11-29T20:22:00.441436+00:00"
     },
     {
-      "narration": "More than 13,800 of an estimated total of 22,000 species have been described.",
-      "visual_query": "ant species diversity",
+      "narration": "Meanwhile, in 1995 Square released Chrono Trigger for the Super Nintendo, a role‑playing game that let players travel through time to stop a global catastrophe. Its development team, dubbed the “Dream Team,” included Hironobu Sakaguchi of Final Fantasy, Yuji Horii of Dragon Quest, and Akira Toriyama, the manga artist behind Dragon Ball.",
+      "visual_query": "Chrono Trigger game cartridge",
       "visual_queries": [
-        "ant species diversity",
-        "ant classification chart"
+        "Chrono Trigger SNES box art",
+        "Chrono Trigger game case on shelf"
       ],
       "source_label": "Wikipedia",
-      "source_url": "https://en.wikipedia.org/wiki/Ant",
-      "sentence_start": 3,
-      "sentence_end": 3,
-      "project_id": "siklus kehidupan semut",
-      "scene_id": "scene-d1c4b4ba5fb7",
+      "source_url": "https://en.wikipedia.org/wiki/Chrono_Trigger",
+      "visual_research": {
+        "subject": "Chrono Trigger game cartridge",
+        "action": "lying on a table",
+        "environment": "retro gaming shelf",
+        "period": "1995",
+        "alternatives": [
+          "Chrono Trigger SNES box art"
+        ],
+        "keywords": [
+          "game",
+          "cartridge",
+          "Chrono Trigger"
+        ],
+        "disambiguation": [
+          "other game cartridges"
+        ],
+        "negative_terms": [
+          "cartoon",
+          "diagram"
+        ],
+        "entities": [
+          {
+            "name": "Chrono Trigger",
+            "canonical": "chrono trigger",
+            "type": "object",
+            "matched": "chrono trigger",
+            "aliases": [
+              "Chrono Trigger"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          }
+        ]
+      },
+      "sentence_start": 6,
+      "sentence_end": 7,
+      "project_id": "This file is a trigger, not content.",
+      "scene_id": "scene-761af6cb1618",
       "scene_number": 4,
       "order": 4,
       "index": 3,
       "status": "pending",
       "content": {
-        "narration": "More than 13,800 of an estimated total of 22,000 species have been described.",
+        "narration": "Meanwhile, in 1995 Square released Chrono Trigger for the Super Nintendo, a role‑playing game that let players travel through time to stop a global catastrophe. Its development team, dubbed the “Dream Team,” included Hironobu Sakaguchi of Final Fantasy, Yuji Horii of Dragon Quest, and Akira Toriyama, the manga artist behind Dragon Ball.",
         "voiceover_range": {
           "start": null,
           "end": null
         },
-        "visual_need": "ant species diversity",
+        "visual_need": "Chrono Trigger game cartridge",
         "visual_target": null,
         "factual_context": null,
         "visual_queries": [
-          "ant species diversity",
-          "ant classification chart"
+          "Chrono Trigger SNES box art",
+          "Chrono Trigger game case on shelf"
         ],
-        "visual_research": null
+        "visual_research": {
+          "subject": "Chrono Trigger game cartridge",
+          "action": "lying on a table",
+          "environment": "retro gaming shelf",
+          "period": "1995",
+          "alternatives": [
+            "Chrono Trigger SNES box art"
+          ],
+          "keywords": [
+            "game",
+            "cartridge",
+            "Chrono Trigger"
+          ],
+          "disambiguation": [
+            "other game cartridges"
+          ],
+          "negative_terms": [
+            "cartoon",
+            "diagram"
+          ],
+          "entities": [
+            {
+              "name": "Chrono Trigger",
+              "canonical": "chrono trigger",
+              "type": "object",
+              "matched": "chrono trigger",
+              "aliases": [
+                "Chrono Trigger"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            }
+          ]
+        }
       },
       "discovery": {
         "query_plan": [],
@@ -306,7 +638,7 @@
         "license": null,
         "attribution": null,
         "source": null,
-        "source_url": "https://en.wikipedia.org/wiki/Ant"
+        "source_url": "https://en.wikipedia.org/wiki/Chrono_Trigger"
       },
       "verification": {
         "status": null,
@@ -336,42 +668,147 @@
         "attempts": 0,
         "last_error": null,
         "recovery": null,
-        "updated_at": "2026-11-29T18:00:31.707358+00:00"
+        "updated_at": "2026-11-29T20:22:00.441469+00:00"
       },
-      "created_at": "2026-11-29T18:00:31.707360+00:00",
-      "updated_at": "2026-11-29T18:00:31.707358+00:00"
+      "created_at": "2026-11-29T20:22:00.441472+00:00",
+      "updated_at": "2026-11-29T20:22:00.441469+00:00"
     },
     {
-      "narration": "The name army ant is applied to over 200 ant species in different lineages. Because of their aggressive predatory foraging groups, known as raids, a huge number of ants forage simultaneously over a limited area.",
-      "visual_query": "army ant raid",
+      "narration": "Chrono Trigger earned critical acclaim for its multiple endings, side‑quests, and a soundtrack composed by Yasunori Mitsuda with help from Nobuo Uematsu. The game’s innovative battle system and detailed graphics set a new standard for fourth‑generation console gaming.",
+      "visual_query": "Yasunori Mitsuda composing music",
       "visual_queries": [
-        "army ant raid",
-        "ant foraging behavior"
+        "Nobuo Uematsu at piano",
+        "Composer recording video game soundtrack"
       ],
       "source_label": "Wikipedia",
-      "source_url": "https://en.wikipedia.org/wiki/Army_ant",
-      "sentence_start": 4,
-      "sentence_end": 5,
-      "project_id": "siklus kehidupan semut",
-      "scene_id": "scene-625e59b6420c",
+      "source_url": "https://en.wikipedia.org/wiki/Chrono_Trigger",
+      "visual_research": {
+        "subject": "Yasunori Mitsuda composing music",
+        "action": "playing keyboard in studio",
+        "environment": "recording studio",
+        "period": "1990s",
+        "alternatives": [
+          "Nobuo Uematsu at piano"
+        ],
+        "keywords": [
+          "composer",
+          "soundtrack",
+          "video game"
+        ],
+        "disambiguation": [
+          "film composer, not game"
+        ],
+        "negative_terms": [
+          "cartoon",
+          "diagram"
+        ],
+        "entities": [
+          {
+            "name": "Yasunori Mitsuda",
+            "canonical": "yasunori mitsuda",
+            "type": "person",
+            "matched": "yasunori mitsuda",
+            "aliases": [
+              "Yasunori Mitsuda"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          },
+          {
+            "name": "Nobuo Uematsu",
+            "canonical": "nobuo uematsu",
+            "type": "person",
+            "matched": "nobuo uematsu",
+            "aliases": [
+              "Nobuo Uematsu"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          }
+        ]
+      },
+      "sentence_start": 8,
+      "sentence_end": 9,
+      "project_id": "This file is a trigger, not content.",
+      "scene_id": "scene-e8a380471124",
       "scene_number": 5,
       "order": 5,
       "index": 4,
       "status": "pending",
       "content": {
-        "narration": "The name army ant is applied to over 200 ant species in different lineages. Because of their aggressive predatory foraging groups, known as raids, a huge number of ants forage simultaneously over a limited area.",
+        "narration": "Chrono Trigger earned critical acclaim for its multiple endings, side‑quests, and a soundtrack composed by Yasunori Mitsuda with help from Nobuo Uematsu. The game’s innovative battle system and detailed graphics set a new standard for fourth‑generation console gaming.",
         "voiceover_range": {
           "start": null,
           "end": null
         },
-        "visual_need": "army ant raid",
+        "visual_need": "Yasunori Mitsuda composing music",
         "visual_target": null,
         "factual_context": null,
         "visual_queries": [
-          "army ant raid",
-          "ant foraging behavior"
+          "Nobuo Uematsu at piano",
+          "Composer recording video game soundtrack"
         ],
-        "visual_research": null
+        "visual_research": {
+          "subject": "Yasunori Mitsuda composing music",
+          "action": "playing keyboard in studio",
+          "environment": "recording studio",
+          "period": "1990s",
+          "alternatives": [
+            "Nobuo Uematsu at piano"
+          ],
+          "keywords": [
+            "composer",
+            "soundtrack",
+            "video game"
+          ],
+          "disambiguation": [
+            "film composer, not game"
+          ],
+          "negative_terms": [
+            "cartoon",
+            "diagram"
+          ],
+          "entities": [
+            {
+              "name": "Yasunori Mitsuda",
+              "canonical": "yasunori mitsuda",
+              "type": "person",
+              "matched": "yasunori mitsuda",
+              "aliases": [
+                "Yasunori Mitsuda"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            },
+            {
+              "name": "Nobuo Uematsu",
+              "canonical": "nobuo uematsu",
+              "type": "person",
+              "matched": "nobuo uematsu",
+              "aliases": [
+                "Nobuo Uematsu"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            }
+          ]
+        }
       },
       "discovery": {
         "query_plan": [],
@@ -389,7 +826,7 @@
         "license": null,
         "attribution": null,
         "source": null,
-        "source_url": "https://en.wikipedia.org/wiki/Army_ant"
+        "source_url": "https://en.wikipedia.org/wiki/Chrono_Trigger"
       },
       "verification": {
         "status": null,
@@ -419,42 +856,177 @@
         "attempts": 0,
         "last_error": null,
         "recovery": null,
-        "updated_at": "2026-11-29T18:00:31.707392+00:00"
+        "updated_at": "2026-11-29T20:22:00.441508+00:00"
       },
-      "created_at": "2026-11-29T18:00:31.707396+00:00",
-      "updated_at": "2026-11-29T18:00:31.707392+00:00"
+      "created_at": "2026-11-29T20:22:00.441510+00:00",
+      "updated_at": "2026-11-29T20:22:00.441508+00:00"
     },
     {
-      "narration": "Ants have colonized almost every landmass on Earth, with the exception of Antarctica and a few remote or inhospitable islands. If you enjoyed learning about the fascinating world of ants, follow us for the next documentary and share your thoughts in the comments.",
-      "visual_query": "ant geographical distribution",
+      "narration": "Both The X‑Files and Chrono Trigger invited audiences to imagine worlds where hidden forces shape destiny, leaving a legacy that still inspires new creators. Follow us for the next deep dive and share your thoughts in the comments.",
+      "visual_query": "Fans cosplaying X‑Files and Chrono Trigger",
       "visual_queries": [
-        "ant geographical distribution",
-        "ant habitat diversity"
+        "Retro gaming convention crowd",
+        "Cosplayers posing with sci‑fi props"
       ],
       "source_label": "Wikipedia",
-      "source_url": "https://en.wikipedia.org/wiki/Ant",
-      "sentence_start": 6,
-      "sentence_end": 7,
-      "project_id": "siklus kehidupan semut",
-      "scene_id": "scene-5dda0f8f63fd",
+      "source_url": "https://en.wikipedia.org/wiki/The_X-Files",
+      "visual_research": {
+        "subject": "Fans cosplaying X‑Files and Chrono Trigger",
+        "action": "dressed as characters, posing for photos",
+        "environment": "convention hall",
+        "alternatives": [
+          "Retro gaming convention crowd"
+        ],
+        "keywords": [
+          "fans",
+          "cosplay",
+          "X‑Files",
+          "Chrono Trigger"
+        ],
+        "disambiguation": [
+          "actors, not characters"
+        ],
+        "negative_terms": [
+          "cartoon",
+          "diagram"
+        ],
+        "entities": [
+          {
+            "name": "Fans",
+            "canonical": "fans",
+            "type": "person",
+            "matched": "fans",
+            "aliases": [
+              "Fans"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          },
+          {
+            "name": "The X‑Files",
+            "canonical": "the x‑files",
+            "type": "organization",
+            "matched": "the x‑files",
+            "aliases": [
+              "The X‑Files"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          },
+          {
+            "name": "Chrono Trigger",
+            "canonical": "chrono trigger",
+            "type": "object",
+            "matched": "chrono trigger",
+            "aliases": [
+              "Chrono Trigger"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          }
+        ]
+      },
+      "sentence_start": 10,
+      "sentence_end": 11,
+      "project_id": "This file is a trigger, not content.",
+      "scene_id": "scene-ae390d8db1d0",
       "scene_number": 6,
       "order": 6,
       "index": 5,
       "status": "pending",
       "content": {
-        "narration": "Ants have colonized almost every landmass on Earth, with the exception of Antarctica and a few remote or inhospitable islands. If you enjoyed learning about the fascinating world of ants, follow us for the next documentary and share your thoughts in the comments.",
+        "narration": "Both The X‑Files and Chrono Trigger invited audiences to imagine worlds where hidden forces shape destiny, leaving a legacy that still inspires new creators. Follow us for the next deep dive and share your thoughts in the comments.",
         "voiceover_range": {
           "start": null,
           "end": null
         },
-        "visual_need": "ant geographical distribution",
+        "visual_need": "Fans cosplaying X‑Files and Chrono Trigger",
         "visual_target": null,
         "factual_context": null,
         "visual_queries": [
-          "ant geographical distribution",
-          "ant habitat diversity"
+          "Retro gaming convention crowd",
+          "Cosplayers posing with sci‑fi props"
         ],
-        "visual_research": null
+        "visual_research": {
+          "subject": "Fans cosplaying X‑Files and Chrono Trigger",
+          "action": "dressed as characters, posing for photos",
+          "environment": "convention hall",
+          "alternatives": [
+            "Retro gaming convention crowd"
+          ],
+          "keywords": [
+            "fans",
+            "cosplay",
+            "X‑Files",
+            "Chrono Trigger"
+          ],
+          "disambiguation": [
+            "actors, not characters"
+          ],
+          "negative_terms": [
+            "cartoon",
+            "diagram"
+          ],
+          "entities": [
+            {
+              "name": "Fans",
+              "canonical": "fans",
+              "type": "person",
+              "matched": "fans",
+              "aliases": [
+                "Fans"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            },
+            {
+              "name": "The X‑Files",
+              "canonical": "the x‑files",
+              "type": "organization",
+              "matched": "the x‑files",
+              "aliases": [
+                "The X‑Files"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            },
+            {
+              "name": "Chrono Trigger",
+              "canonical": "chrono trigger",
+              "type": "object",
+              "matched": "chrono trigger",
+              "aliases": [
+                "Chrono Trigger"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            }
+          ]
+        }
       },
       "discovery": {
         "query_plan": [],
@@ -472,7 +1044,7 @@
         "license": null,
         "attribution": null,
         "source": null,
-        "source_url": "https://en.wikipedia.org/wiki/Ant"
+        "source_url": "https://en.wikipedia.org/wiki/The_X-Files"
       },
       "verification": {
         "status": null,
@@ -502,10 +1074,10 @@
         "attempts": 0,
         "last_error": null,
         "recovery": null,
-        "updated_at": "2026-11-29T18:00:31.707411+00:00"
+        "updated_at": "2026-11-29T20:22:00.441553+00:00"
       },
-      "created_at": "2026-11-29T18:00:31.707413+00:00",
-      "updated_at": "2026-11-29T18:00:31.707411+00:00"
+      "created_at": "2026-11-29T20:22:00.441555+00:00",
+      "updated_at": "2026-11-29T20:22:00.441553+00:00"
     }
   ],
   "diagnostics": {},

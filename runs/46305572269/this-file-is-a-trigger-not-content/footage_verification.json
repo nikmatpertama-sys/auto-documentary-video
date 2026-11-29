@@ -1,0 +1,183 @@
+{
+  "schema": "mm7-footage-verification",
+  "generated_at": "2026-11-29T20:59:20+00:00",
+  "vision_required": true,
+  "vision_providers": [
+    "Groq (1 key(s), qwen/qwen3.8-27b)",
+    "OpenRouter (1 key(s), nvidia/nemotron-3.5-super-vl:free)",
+    "OpenRouter backup model (google/gemma-4-31b-it:free)",
+    "Gemini (1 key(s), gemini-3.8-flash)",
+    "Cloudflare Workers AI (2 key pair(s), @cf/meta/llama-3.2-11b-vision-instruct)"
+  ],
+  "license_required": true,
+  "scene_count": 2,
+  "approved_scenes": 0,
+  "unverified_scenes": [
+    5,
+    6
+  ],
+  "scenes": [
+    {
+      "scene": 5,
+      "narration": "Chrono Trigger earned critical acclaim for its multiple endings, side‑quests, and a soundtrack composed by Yasunori Mitsuda with help from Nobuo Uematsu. The game’s innovative battle system and detailed graphics set a new standard for fourth‑generation console gaming.",
+      "visual_query": "Yasunori Mitsuda composing music",
+      "accepted": null,
+      "visual_research": {
+        "subject": "Yasunori Mitsuda composing music",
+        "action": "playing keyboard in studio",
+        "environment": "recording studio",
+        "period": "1990s",
+        "alternatives": [
+          "Nobuo Uematsu at piano"
+        ],
+        "keywords": [
+          "composer",
+          "soundtrack",
+          "video game"
+        ],
+        "disambiguation": [
+          "film composer, not game"
+        ],
+        "negative_terms": [
+          "cartoon",
+          "diagram"
+        ],
+        "entities": [
+          {
+            "name": "Yasunori Mitsuda",
+            "canonical": "yasunori mitsuda",
+            "type": "person",
+            "matched": "yasunori mitsuda",
+            "aliases": [
+              "Yasunori Mitsuda"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          },
+          {
+            "name": "Nobuo Uematsu",
+            "canonical": "nobuo uematsu",
+            "type": "person",
+            "matched": "nobuo uematsu",
+            "aliases": [
+              "Nobuo Uematsu"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          }
+        ]
+      },
+      "credit": null,
+      "verification": {
+        "status": "unavailable",
+        "provider": null,
+        "confidence": null,
+        "reason": "Visual verification was unavailable for this scene after All visual verification routes failed for this candidate. All visual AI routes are disabled or cooling down.",
+        "rejected_candidates": 0
+      },
+      "rejected_candidates": [],
+      "license_rejections": [],
+      "queries_tried": [],
+      "reused_from_scene": null,
+      "verification_unavailable": true
+    },
+    {
+      "scene": 6,
+      "narration": "Both The X‑Files and Chrono Trigger invited audiences to imagine worlds where hidden forces shape destiny, leaving a legacy that still inspires new creators. Follow us for the next deep dive and share your thoughts in the comments.",
+      "visual_query": "Fans cosplaying X‑Files and Chrono Trigger",
+      "accepted": null,
+      "visual_research": {
+        "subject": "Fans cosplaying X‑Files and Chrono Trigger",
+        "action": "dressed as characters, posing for photos",
+        "environment": "convention hall",
+        "alternatives": [
+          "Retro gaming convention crowd"
+        ],
+        "keywords": [
+          "fans",
+          "cosplay",
+          "X‑Files",
+          "Chrono Trigger"
+        ],
+        "disambiguation": [
+          "actors, not characters"
+        ],
+        "negative_terms": [
+          "cartoon",
+          "diagram"
+        ],
+        "entities": [
+          {
+            "name": "Fans",
+            "canonical": "fans",
+            "type": "person",
+            "matched": "fans",
+            "aliases": [
+              "Fans"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          },
+          {
+            "name": "The X‑Files",
+            "canonical": "the x‑files",
+            "type": "organization",
+            "matched": "the x‑files",
+            "aliases": [
+              "The X‑Files"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          },
+          {
+            "name": "Chrono Trigger",
+            "canonical": "chrono trigger",
+            "type": "object",
+            "matched": "chrono trigger",
+            "aliases": [
+              "Chrono Trigger"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          }
+        ]
+      },
+      "credit": null,
+      "verification": {
+        "status": "unavailable",
+        "provider": null,
+        "confidence": null,
+        "reason": "Visual verification was unavailable for this scene after All visual verification routes failed for this candidate. All visual AI routes are disabled or cooling down.",
+        "rejected_candidates": 0
+      },
+      "rejected_candidates": [],
+      "license_rejections": [],
+      "queries_tried": [],
+      "reused_from_scene": null,
+      "verification_unavailable": true
+    }
+  ],
+  "license_rejections": [],
+  "discovery_report": "footage_discovery.json",
+  "credits_manifest": "credits.json"
+}

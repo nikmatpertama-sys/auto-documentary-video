@@ -5,53 +5,47 @@
     {
       "name": "research",
       "status": "completed",
-      "started_at_epoch": 1795973424.8531244,
-      "finished_at_epoch": 1795973428.0892742,
-      "duration_seconds": 3.24
+      "started_at_epoch": 1795983496.3819964,
+      "finished_at_epoch": 1795983499.4441814,
+      "duration_seconds": 3.06
     },
     {
       "name": "documentary_plan_generation",
       "status": "completed",
-      "started_at_epoch": 1795973428.0895388,
-      "finished_at_epoch": 1795973465.702532,
-      "duration_seconds": 37.61
+      "started_at_epoch": 1795983499.4444308,
+      "finished_at_epoch": 1795983510.4049075,
+      "duration_seconds": 10.96
     },
     {
       "name": "fact_checking",
       "status": "completed",
-      "started_at_epoch": 1795973465.7028992,
-      "finished_at_epoch": 1795975231.706796,
-      "duration_seconds": 1766.0
+      "started_at_epoch": 1795983510.4052677,
+      "finished_at_epoch": 1795983720.440845,
+      "duration_seconds": 210.04
     },
     {
       "name": "voiceover_and_subtitle_generation",
       "status": "completed",
-      "started_at_epoch": 1795975231.7841184,
-      "finished_at_epoch": 1795975971.5198586,
-      "duration_seconds": 739.74
+      "started_at_epoch": 1795983720.4458551,
+      "finished_at_epoch": 1795983735.7879028,
+      "duration_seconds": 15.34
     },
     {
       "name": "footage_search_download_and_visual_verification",
       "status": "completed",
-      "started_at_epoch": 1795975971.5202253,
-      "finished_at_epoch": 1795978323.6135402,
-      "duration_seconds": 2352.09
+      "started_at_epoch": 1795983735.7883458,
+      "finished_at_epoch": 1795985960.3870084,
+      "duration_seconds": 2224.6
     }
   ],
   "visual_readiness": {
     "stage": "footage stage",
-    "checked_at": "2026-11-29T18:12:51.520812+00:00",
-    "usable_routes": 4,
+    "checked_at": "2026-11-29T20:22:15.789008+00:00",
+    "usable_routes": 3,
     "usable": [
       {
         "provider": "Groq",
         "route": "Groq key 1 (qwen/qwen3.8-27b)",
-        "probe": "not_checked",
-        "probe_detail": "used the measurements recorded earlier in this run"
-      },
-      {
-        "provider": "OpenRouter",
-        "route": "OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free)",
         "probe": "not_checked",
         "probe_detail": "used the measurements recorded earlier in this run"
       },
@@ -70,12 +64,20 @@
     ],
     "blocked": [
       {
+        "provider": "OpenRouter",
+        "route": "OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free)",
+        "reason": "$100 of $100 remaining",
+        "category": null,
+        "circuit": "closed",
+        "retry_after_seconds": null
+      },
+      {
         "provider": "Gemini",
         "route": "Gemini key 1 (gemini-3.8-flash)",
         "reason": "daily/period quota exhausted; the route stays unavailable until its reset",
         "category": "quota_exhausted",
         "circuit": "open",
-        "retry_after_seconds": 49628.4
+        "retry_after_seconds": 41863.4
       }
     ],
     "recoverable_routes": 0,
@@ -104,7 +106,7 @@
         "scope": "Gemini::686c1eb68c95",
         "circuit": "open",
         "category": "quota_exhausted",
-        "retry_after_seconds": 49628.4,
+        "retry_after_seconds": 41863.4,
         "reason": "daily/period quota exhausted; the route stays unavailable until its reset",
         "exhausted": true,
         "remaining_ratio": 0.0,
@@ -115,19 +117,19 @@
         "circuit": "closed",
         "category": null,
         "retry_after_seconds": 0.0,
-        "reason": "RPD 999/1000, TPM 2827/8000",
+        "reason": "RPD 999/1000, TPM 3755/8000",
         "exhausted": false,
-        "remaining_ratio": 0.353375,
+        "remaining_ratio": 0.469375,
         "last_status": 200
       },
       {
         "scope": "OpenRouterAccount::0baf2d3a933f",
-        "circuit": "closed",
-        "category": null,
+        "circuit": "half_open",
+        "category": "quota_exhausted",
         "retry_after_seconds": 0.0,
-        "reason": "not yet observed",
-        "exhausted": false,
-        "remaining_ratio": null,
+        "reason": "OpenRouter free-model daily account quota exhausted",
+        "exhausted": true,
+        "remaining_ratio": 0.0,
         "last_status": null
       },
       {
@@ -138,7 +140,7 @@
         "reason": "$100 of $100 remaining",
         "exhausted": false,
         "remaining_ratio": 1.0,
-        "last_status": 200
+        "last_status": 429
       },
       {
         "scope": "OpenRouterModel::3b9040735193",
@@ -190,22 +192,23 @@
     }
   },
   "scene_manifest": "output/scene_manifest.json",
-  "voice_narration_duration": 71.405,
+  "voice_narration_duration": 113.024,
   "voice_provider": "Speechify",
   "voice": "geffen_32",
   "voice_model": "simba-3.5",
   "language": "en",
   "voiceover_manifest": "output/voiceover_manifest.json",
-  "cta": "If you enjoyed learning about the fascinating world of ants, follow us for the next documentary and share your thoughts in the comments.",
+  "cta": "Follow us for the next deep dive and share your thoughts in the comments.",
   "cta_verification": {
-    "text": "If you enjoyed learning about the fascinating world of ants, follow us for the next documentary and share your thoughts in the comments.",
-    "end": 71.405,
+    "text": "Follow us for the next deep dive and share your thoughts in the comments.",
+    "end": 113.024,
     "source": "script"
   },
   "footage_discovery": "footage_discovery.json",
   "visual_outage": {
     "policy": "isolate_scene",
     "scenes": [
+      3,
       4,
       5,
       6
@@ -214,27 +217,28 @@
   },
   "footage_verification": "footage_verification.json",
   "unverified_scenes": [
+    5,
     6
   ],
   "visual_plan": {
     "scenes": 6,
     "tiers": {
-      "explainer_animation": 4,
-      "real_footage": 2
+      "data_visualization": 4,
+      "explainer_animation": 2
     },
-    "code_visuals": 4,
-    "footage_scenes": 2
+    "code_visuals": 6,
+    "footage_scenes": 0
   },
   "code_visual_share": {
     "scenes": 6,
-    "generated": 4,
-    "footage": 2,
-    "share": 0.6666666666666666,
+    "generated": 6,
+    "footage": 0,
+    "share": 1.0,
     "max_share": 0.6
   },
   "failure": {
     "error_type": "RuntimeError",
-    "error_message": "4 of 6 scene(s) would be generated visuals (67%), above MAX_CODE_VISUAL_SHARE=60%. The run stops instead of shipping a film that is mostly diagrams. Raise MAX_CODE_VISUAL_SHARE deliberately, or supply topics/footage the archives can actually match.",
-    "finished_at_epoch": 1795978323.616721
+    "error_message": "6 of 6 scene(s) would be generated visuals (100%), above MAX_CODE_VISUAL_SHARE=60%. The run stops instead of shipping a film that is mostly diagrams. Raise MAX_CODE_VISUAL_SHARE deliberately, or supply topics/footage the archives can actually match.",
+    "finished_at_epoch": 1795985960.3909106
   }
 }

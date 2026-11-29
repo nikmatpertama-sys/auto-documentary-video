@@ -1,315 +1,187 @@
 {
-  "title": "The Hidden Cycle of Ant Life",
-  "hook": "Ants: Superorganism Colonies",
-  "script": "Ants are eusocial insects that belong to the family Formicidae. Their colonies function as superorganisms, with sterile female workers, soldiers, and specialized castes cooperating under one or more fertile queens and males. Ants are easily identified by their geniculate antennae and the distinctive node-like structure that forms their slender waists. More than 13,800 of an estimated total of 22,000 species have been described. The name army ant is applied to over 200 species in different lineages. These predatory foragers conduct coordinated raids, do not construct permanent nests, and move almost incessantly; some species have polymorphic workers, and soldiers are larger with larger jaws and help carry heavy prey. Ants have colonized almost every landmass on Earth, absent only from Antarctica and a few remote islands. They thrive in moist tropical ecosystems and may exceed the combined biomass of wild birds and mammals. If you enjoyed learning about the fascinating world of ants, follow us for the next documentary and share your thoughts in the comments.",
+  "title": "When TV Meets Gaming: The X‑Files and Chrono Trigger",
+  "hook": "What if a TV show and a video game both rewrote reality?",
+  "script": "What if a TV show and a video game both rewrote reality? The X‑Files, created by Chris Carter, followed FBI agents Fox Mulder and Dana Scully as they chased the mysterious “X‑Files”—unsolved cases steeped in the paranormal. Mulder, a believer in conspiracies, and Scully, a medical doctor and skeptic, became a partnership that defined 1990s television. The original run aired from September 1993 to May 2002, spanning nine seasons and over two hundred episodes, before returning for revived seasons in 2016 and 2018. Two feature films—The X‑Files in 1998 and I Want to Believe in 2008—expanded the mythos beyond the small screen. Across its run, the series suggested a hidden government conspiracy to conceal extraterrestrial evidence, a theme that kept fans questioning the truth. Meanwhile, in 1995 Square released Chrono Trigger for the Super Nintendo, a role‑playing game that let players travel through time to stop a global catastrophe. Its development team, dubbed the “Dream Team,” included Hironobu Sakaguchi of Final Fantasy, Yuji Horii of Dragon Quest, and Akira Toriyama, the manga artist behind Dragon Ball. Chrono Trigger earned critical acclaim for its multiple endings, side‑quests, and a soundtrack composed by Yasunori Mitsuda with help from Nobuo Uematsu. The game’s innovative battle system and detailed graphics set a new standard for fourth‑generation console gaming. Both The X‑Files and Chrono Trigger invited audiences to imagine worlds where hidden forces shape destiny, leaving a legacy that still inspires new creators. Follow us for the next deep dive and share your thoughts in the comments.",
   "scenes": [
     {
-      "narration": "Ants are eusocial insects that belong to the family Formicidae. Their colonies function as superorganisms, with sterile female workers, soldiers, and specialized castes cooperating under one or more fertile queens and males.",
-      "visual_query": "leafcutter ants carrying leaves macro",
+      "narration": "What if a TV show and a video game both rewrote reality? The X‑Files, created by Chris Carter, followed FBI agents Fox Mulder and Dana Scully as they chased the mysterious “X‑Files”—unsolved cases steeped in the paranormal.",
+      "visual_query": "FBI agents investigating crime",
       "visual_queries": [
-        "leafcutter ants carrying leaves macro",
-        "anthill mound in grassy field"
+        "FBI agents investigating crime",
+        "Detectives in office environment"
       ],
       "source_label": "Wikipedia",
-      "source_url": "https://en.wikipedia.org/wiki/Ant",
-      "visual_type": "unavailable",
-      "sentence_start": 0,
-      "sentence_end": 1,
+      "source_url": "https://en.wikipedia.org/wiki/The_X-Files",
       "visual_research": {
         "scene": null,
-        "subject": "ant colony aerial view",
+        "subject": "Fox Mulder and Dana Scully",
         "entities": [
           {
-            "name": "ant",
-            "canonical": "ant",
-            "type": "organism",
-            "matched": "ants",
-            "position": 30,
+            "name": "Fox Mulder",
+            "canonical": "fox mulder",
+            "type": "person",
+            "matched": "fox mulder",
             "aliases": [
-              "ant",
-              "ant",
-              "ants"
+              "Fox Mulder"
             ],
             "historic_names": [],
-            "scientific_names": [
-              "Formicidae",
-              "Camponotus",
-              "Formica"
-            ],
-            "modern_terms": [],
-            "local_names": {
-              "id": "semut"
-            },
-            "disambiguation": [
-              "eusocial insect"
-            ],
-            "archive_terms": [
-              "ant colony macro"
-            ]
-          },
-          {
-            "name": "Antarctica",
-            "canonical": "antarctica",
-            "type": "place",
-            "matched": "antarctica",
-            "position": 825,
-            "aliases": [
-              "antarctica",
-              "Antarctica",
-              "Antarctic"
-            ],
-            "historic_names": [
-              "Antarctic expedition 1910s"
-            ],
             "scientific_names": [],
-            "modern_terms": [
-              "Antarctic ice sheet"
-            ],
-            "local_names": {
-              "id": "Antartika"
-            },
-            "disambiguation": [
-              "southern polar continent"
-            ],
-            "archive_terms": [
-              "Antarctica historical expedition film"
-            ]
-          }
-        ],
-        "action": "build discover hunt",
-        "environment": "",
-        "period": "",
-        "period_terms": [],
-        "shot_types": [
-          "close_up",
-          "aerial"
-        ],
-        "needs": [
-          {
-            "id": "organism:ant",
-            "label": "Close view of ant",
-            "relation": "the organism itself",
-            "queries": [
-              "ant close up",
-              "ant colony macro",
-              "Formicidae footage",
-              "Camponotus footage",
-              "ant in natural habitat"
-            ]
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
           },
           {
-            "id": "habitat:ant",
-            "label": "Habitat around ant",
-            "relation": "the environment the organism lives in",
-            "queries": [
-              "ant habitat wide shot",
-              "ant colony in nature"
-            ]
-          },
-          {
-            "id": "place:antarctica",
-            "label": "Location: Antarctica",
-            "relation": "the place the narration names",
-            "queries": [
-              "Antarctic expedition 1910s",
-              "Antarctica aerial view",
-              "Antarctic ice sheet",
-              "Antarctica landscape"
-            ]
-          },
-          {
-            "id": "action:build",
-            "label": "Visible action: build",
-            "relation": "what is happening in the scene, shown as an action",
-            "queries": [
-              "construction site workers",
-              "machine assembly line close up",
-              "ant colony aerial view build"
-            ]
-          }
-        ],
-        "keywords": [
-          "ant",
-          "Antarctica",
-          "colony",
-          "aerial",
-          "view"
-        ],
-        "disambiguation": [
-          "eusocial insect",
-          "southern polar continent"
-        ],
-        "negative_terms": [
-          "cartoon",
-          "animation",
-          "cgi",
-          "illustration",
-          "slideshow",
-          "logo",
-          "meme",
-          "video game",
-          "green screen",
-          "template",
-          "map",
-          "cartoon map",
-          "zoo enclosure",
-          "toy"
-        ],
-        "alternatives": [
-          "ant colony aerial view",
-          "close-up ant trail"
-        ],
-        "source_preference": [
-          "Wikimedia Commons",
-          "Internet Archive",
-          "Openverse",
-          "Library of Congress"
-        ],
-        "language": "en"
-      },
-      "visual_query_rescue": [
-        "leafcutter ants carrying leaves macro",
-        "anthill mound in grassy field",
-        "macro ants working together on log"
-      ],
-      "visual_status": "unavailable",
-      "visual_failure_reason": "None of the 21 candidates checked from 20 metadata-ranked candidates passed visual verification or downloaded successfully."
-    },
-    {
-      "narration": "Ants are easily identified by their geniculate antennae and the distinctive node-like structure that forms their slender waists.",
-      "visual_query": "ant close-up",
-      "visual_queries": [
-        "ant close-up",
-        "ant antennae"
-      ],
-      "source_label": "Wikipedia",
-      "source_url": "https://en.wikipedia.org/wiki/Ant",
-      "visual_type": "footage",
-      "sentence_start": 2,
-      "sentence_end": 2,
-      "visual_research": {
-        "scene": null,
-        "subject": "ant close-up",
-        "entities": [
-          {
-            "name": "ant",
-            "canonical": "ant",
-            "type": "organism",
-            "matched": "ants",
-            "position": 30,
+            "name": "Dana Scully",
+            "canonical": "dana scully",
+            "type": "person",
+            "matched": "dana scully",
             "aliases": [
-              "ant",
-              "ant",
-              "ants"
+              "Dana Scully"
             ],
             "historic_names": [],
-            "scientific_names": [
-              "Formicidae",
-              "Camponotus",
-              "Formica"
-            ],
+            "scientific_names": [],
             "modern_terms": [],
-            "local_names": {
-              "id": "semut"
-            },
-            "disambiguation": [
-              "eusocial insect"
-            ],
-            "archive_terms": [
-              "ant colony macro"
-            ]
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
           },
           {
-            "name": "Antarctica",
-            "canonical": "antarctica",
-            "type": "place",
-            "matched": "antarctica",
-            "position": 825,
+            "name": "When TV Meets",
+            "canonical": "when tv meets",
+            "type": "entity",
+            "matched": "when tv meets",
             "aliases": [
-              "antarctica",
-              "Antarctica",
-              "Antarctic"
+              "When TV Meets"
             ],
-            "historic_names": [
-              "Antarctic expedition 1910s"
-            ],
+            "historic_names": [],
             "scientific_names": [],
-            "modern_terms": [
-              "Antarctic ice sheet"
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          },
+          {
+            "name": "Gaming",
+            "canonical": "gaming",
+            "type": "entity",
+            "matched": "gaming",
+            "aliases": [
+              "Gaming"
             ],
-            "local_names": {
-              "id": "Antartika"
-            },
-            "disambiguation": [
-              "southern polar continent"
-            ],
-            "archive_terms": [
-              "Antarctica historical expedition film"
-            ]
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
           }
         ],
-        "action": "build discover hunt",
-        "environment": "",
-        "period": "",
-        "period_terms": [],
+        "action": "standing together, looking determined",
+        "environment": "FBI office interior",
+        "period": "1990s",
+        "period_terms": [
+          "1990s",
+          "1990",
+          "1990s archive footage"
+        ],
         "shot_types": [
           "close_up"
         ],
         "needs": [
           {
-            "id": "organism:ant",
-            "label": "Close view of ant",
-            "relation": "the organism itself",
+            "id": "entity:fox mulder",
+            "label": "Portrait or appearance of Fox Mulder",
+            "relation": "the person named by the narration",
             "queries": [
-              "ant close up",
-              "ant colony macro",
-              "Formicidae footage",
-              "Camponotus footage",
-              "ant in natural habitat"
+              "Fox Mulder portrait",
+              "Fox Mulder historical photograph",
+              "Fox Mulder 1990"
             ]
           },
           {
-            "id": "habitat:ant",
-            "label": "Habitat around ant",
-            "relation": "the environment the organism lives in",
+            "id": "entity:dana scully",
+            "label": "Portrait or appearance of Dana Scully",
+            "relation": "the person named by the narration",
             "queries": [
-              "ant habitat wide shot",
-              "ant colony in nature"
+              "Dana Scully portrait",
+              "Dana Scully historical photograph",
+              "Dana Scully 1990"
             ]
           },
           {
-            "id": "place:antarctica",
-            "label": "Location: Antarctica",
-            "relation": "the place the narration names",
+            "id": "entity:when tv meets",
+            "label": "Subject: When TV Meets",
+            "relation": "the named subject of the scene",
             "queries": [
-              "Antarctic expedition 1910s",
-              "Antarctica aerial view",
-              "Antarctic ice sheet",
-              "Antarctica landscape"
+              "When TV Meets close up",
+              "When TV Meets 1990s"
             ]
           },
           {
-            "id": "action:build",
-            "label": "Visible action: build",
+            "id": "entity:gaming",
+            "label": "Subject: Gaming",
+            "relation": "the named subject of the scene",
+            "queries": [
+              "Gaming close up",
+              "Gaming 1990s"
+            ]
+          },
+          {
+            "id": "action:migrate",
+            "label": "Visible action: migrate",
             "relation": "what is happening in the scene, shown as an action",
             "queries": [
-              "construction site workers",
-              "machine assembly line close up",
-              "ant close-up build"
+              "animal migration herd",
+              "birds flying in formation",
+              "Fox Mulder and Dana Scully migrate"
+            ]
+          },
+          {
+            "id": "environment",
+            "label": "Setting: FBI office interior",
+            "relation": "the environment around the scene's subject",
+            "queries": [
+              "FBI office interior wide shot",
+              "FBI office interior documentary footage"
+            ]
+          },
+          {
+            "id": "period_archive",
+            "label": "Period material: 1990s",
+            "relation": "archival material from the narrated period",
+            "queries": [
+              "Fox Mulder and Dana Scully 1990s archive",
+              "1990s archive footage"
+            ]
+          },
+          {
+            "id": "alternatives",
+            "label": "Factually related alternatives",
+            "relation": "different shots that still illustrate the same narration",
+            "queries": [
+              "agents reviewing case files"
             ]
           }
         ],
         "keywords": [
-          "ant",
-          "Antarctica",
-          "close"
+          "Mulder",
+          "Scully",
+          "FBI",
+          "agents",
+          "Fox Mulder",
+          "Dana Scully",
+          "When TV Meets",
+          "Gaming",
+          "fox",
+          "dana"
         ],
         "disambiguation": [
-          "eusocial insect",
-          "southern polar continent"
+          "actors, not the actors themselves"
         ],
         "negative_terms": [
           "cartoon",
+          "diagram",
           "animation",
           "cgi",
           "illustration",
@@ -319,14 +191,15 @@
           "video game",
           "green screen",
           "template",
-          "map",
-          "cartoon map",
-          "zoo enclosure",
-          "toy"
+          "statue",
+          "wax figure",
+          "banknote",
+          "costume party"
         ],
         "alternatives": [
-          "ant close-up",
-          "ant antennae"
+          "FBI agents in office",
+          "Mulder and Scully reviewing case file",
+          "agents reviewing case files"
         ],
         "source_preference": [
           "Wikimedia Commons",
@@ -336,242 +209,168 @@
         ],
         "language": "en"
       },
-      "media_file": "output/footage/scene_02.mp4",
-      "selected_footage_source": "Internet Archive",
-      "selected_footage_tags": "🐜 ant ants formicidae hymenopterans living feeding",
-      "selected_footage_url": "https://archive.org/details/ants-feeding",
-      "source": "Internet Archive",
-      "creator": "Unknown",
-      "page_url": "https://archive.org/details/ants-feeding",
-      "license": "CC0",
-      "license_info": {
-        "status": "confirmed",
-        "name": "CC0",
-        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
-        "source_url": "https://archive.org/details/ants-feeding",
-        "provider": "Internet Archive",
-        "provider_host": "archive.org",
-        "evidence": "CC0",
-        "attribution_required": false,
-        "attribution_text": "🐜, Unknown, Internet Archive, CC0",
-        "reuse_allowed": true,
-        "commercial_use": true,
-        "modifications_allowed": true,
-        "family": "public_domain",
-        "verification_status": "license_verified",
-        "credit": {
-          "source": "Internet Archive",
-          "creator": "Unknown",
-          "title": "🐜",
-          "page_url": "https://archive.org/details/ants-feeding",
-          "direct_url": "https://archive.org/download/ants-feeding/spider%20and%20ants.ia.mp4",
-          "license_name": "CC0",
-          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-          "attribution": "🐜, Unknown, Internet Archive, CC0",
-          "requires_attribution": false,
-          "verification_status": "license_verified",
-          "commercial_use": true,
-          "modifications_allowed": true
-        },
-        "checked": true,
-        "notes": "Explicit reusable licence named by the source."
-      },
-      "license_reuse_confirmed": true,
-      "coverr_attribution": false,
-      "source_video_dimensions": {
-        "width": 1920,
-        "height": 1080,
-        "sample_aspect_ratio": "1:1",
-        "aspect_ratio": 1.777778,
-        "rotation_degrees": 0.0
-      },
-      "output_aspect_ratio": "9:16",
-      "visual_status": "visual_verified",
-      "crop_status": "reframe_ready",
-      "asset_status": "asset_approved",
-      "crop_failure": {
-        "status": "crop_failed_api",
-        "detail": "No vision provider produced a safe dynamic crop plan. Groq visual verification HTTP 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1200. The request's expected output tokens exceed the enforced limit; reduce max_tokens (or the request's expec",
-        "fallback": "whole_frame_fit_9x16"
-      },
-      "smart_vertical_reframe": {
-        "mode": "whole_frame_fit_9x16",
-        "target_aspect": "9:16",
-        "subject_kind": "whole_frame",
-        "source_width": 1920,
-        "source_height": 1080,
-        "source_aspect_ratio": 1.777778,
-        "subject": "ant close-up",
-        "reason": "Framing failed (crop_failed_api): No vision provider produced a safe dynamic crop plan. Groq visual verification HTTP 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4cy. The complete frame is shown, so the verified content stays visib",
-        "layout": "The complete source frame is shown: scaled to the 1080px portrait width and centred over a blurred copy of itself. No content is cropped away, so no scene-critical subject is cut off.",
-        "points": [],
-        "framing_fallback_from": "crop_failed_api"
-      },
-      "footage_search_retry_count": 0,
-      "footage_search_retry_queries": [],
-      "footage_visual_rejection_count": 1,
-      "vision_rejections": [],
-      "license_rejections": [],
-      "visual_verification": {
-        "status": "approved",
-        "visual_status": "visual_verified",
-        "crop_status": "reframe_ready",
-        "asset_status": "asset_approved",
-        "crop_failure": {
-          "status": "crop_failed_api",
-          "detail": "No vision provider produced a safe dynamic crop plan. Groq visual verification HTTP 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1200. The request's expected output tokens exceed the enforced limit; reduce max_tokens (or the request's expec",
-          "fallback": "whole_frame_fit_9x16"
-        },
-        "method": "Groq key 1 (qwen/qwen3.8-27b) + crop tracker  Vision",
-        "provider": "Groq key 1 (qwen/qwen3.8-27b) + crop tracker ",
-        "confidence": 0.95,
-        "reason": "The frames clearly show a macro close-up of ants (Formicidae) feeding on a liquid source, with visible body segments and legs. This matches the primary visual query for an ant close-up and is supported by the source metadata tags for 'ant' and 'formicidae'. | Whole-frame 9:16 fit (nothing cropped) verified via whole-frame fit (no crop) (0.95): The complete frame is rendered, so no verified content is cut away.",
-        "query": "formicidae close",
-        "frames": [
-          "output/vision/scene_02/frame_01_115.58s.jpg",
-          "output/vision/scene_02/frame_02_288.94s.jpg",
-          "output/vision/scene_02/frame_03_462.30s.jpg"
-        ],
-        "frame_count": 3,
-        "rejected_candidates": 0
-      }
+      "visual_type": "unavailable",
+      "sentence_start": 0,
+      "sentence_end": 1,
+      "visual_query_rescue": [
+        "FBI agents investigating crime",
+        "Detectives in office environment",
+        "People searching for clues"
+      ],
+      "visual_status": "unavailable",
+      "visual_failure_reason": "No candidate could be downloaded and visually verified. Details: NASA iss063m262521319_Expedition_63_In_Flight_FoxNewsRadio_Cassidy_200908: Downloaded source is neither native 9:16 nor a supported landscape source for content-aware reframing: 640x360 (aspect 1.7778)."
     },
     {
-      "narration": "More than 13,800 of an estimated total of 22,000 species have been described.",
-      "visual_query": "ant species diversity",
+      "narration": "Mulder, a believer in conspiracies, and Scully, a medical doctor and skeptic, became a partnership that defined 1990s television. The original run aired from September 1993 to May 2002, spanning nine seasons and over two hundred episodes, before returning for revived seasons in 2016 and 2018.",
+      "visual_query": "1990s television studio hallway",
       "visual_queries": [
-        "ant species diversity",
-        "ant classification chart"
+        "1990s television studio hallway",
+        "vintage living room watching TV"
       ],
       "source_label": "Wikipedia",
-      "source_url": "https://en.wikipedia.org/wiki/Ant",
-      "visual_type": "footage",
-      "sentence_start": 3,
-      "sentence_end": 3,
+      "source_url": "https://en.wikipedia.org/wiki/The_X-Files",
       "visual_research": {
         "scene": null,
-        "subject": "ant species diversity",
+        "subject": "The X‑Files title screen",
         "entities": [
           {
-            "name": "ant",
-            "canonical": "ant",
-            "type": "organism",
-            "matched": "ants",
-            "position": 30,
+            "name": "The X‑Files",
+            "canonical": "the x‑files",
+            "type": "organization",
+            "matched": "the x‑files",
             "aliases": [
-              "ant",
-              "ant",
-              "ants"
+              "The X‑Files"
             ],
             "historic_names": [],
-            "scientific_names": [
-              "Formicidae",
-              "Camponotus",
-              "Formica"
-            ],
+            "scientific_names": [],
             "modern_terms": [],
-            "local_names": {
-              "id": "semut"
-            },
-            "disambiguation": [
-              "eusocial insect"
-            ],
-            "archive_terms": [
-              "ant colony macro"
-            ]
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
           },
           {
-            "name": "Antarctica",
-            "canonical": "antarctica",
-            "type": "place",
-            "matched": "antarctica",
-            "position": 825,
+            "name": "When TV Meets",
+            "canonical": "when tv meets",
+            "type": "entity",
+            "matched": "when tv meets",
             "aliases": [
-              "antarctica",
-              "Antarctica",
-              "Antarctic"
+              "When TV Meets"
             ],
-            "historic_names": [
-              "Antarctic expedition 1910s"
-            ],
+            "historic_names": [],
             "scientific_names": [],
-            "modern_terms": [
-              "Antarctic ice sheet"
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          },
+          {
+            "name": "Gaming",
+            "canonical": "gaming",
+            "type": "entity",
+            "matched": "gaming",
+            "aliases": [
+              "Gaming"
             ],
-            "local_names": {
-              "id": "Antartika"
-            },
-            "disambiguation": [
-              "southern polar continent"
-            ],
-            "archive_terms": [
-              "Antarctica historical expedition film"
-            ]
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
           }
         ],
-        "action": "build discover hunt",
-        "environment": "",
-        "period": "",
-        "period_terms": [],
+        "action": "displaying animated title",
+        "environment": "television screen",
+        "period": "1990s",
+        "period_terms": [
+          "1990s",
+          "1990",
+          "1990s archive footage"
+        ],
         "shot_types": [
-          "wide"
+          "close_up"
         ],
         "needs": [
           {
-            "id": "organism:ant",
-            "label": "Close view of ant",
-            "relation": "the organism itself",
+            "id": "organization:the x‑files",
+            "label": "Institution or facility of The X‑Files",
+            "relation": "the organisation named by the narration",
             "queries": [
-              "ant close up",
-              "ant colony macro",
-              "Formicidae footage",
-              "Camponotus footage",
-              "ant in natural habitat"
+              "The X‑Files facility",
+              "The X‑Files historical building"
             ]
           },
           {
-            "id": "habitat:ant",
-            "label": "Habitat around ant",
-            "relation": "the environment the organism lives in",
+            "id": "entity:when tv meets",
+            "label": "Subject: When TV Meets",
+            "relation": "the named subject of the scene",
             "queries": [
-              "ant habitat wide shot",
-              "ant colony in nature"
+              "When TV Meets close up",
+              "When TV Meets 1990s"
             ]
           },
           {
-            "id": "place:antarctica",
-            "label": "Location: Antarctica",
-            "relation": "the place the narration names",
+            "id": "entity:gaming",
+            "label": "Subject: Gaming",
+            "relation": "the named subject of the scene",
             "queries": [
-              "Antarctic expedition 1910s",
-              "Antarctica aerial view",
-              "Antarctic ice sheet",
-              "Antarctica landscape"
+              "Gaming close up",
+              "Gaming 1990s"
             ]
           },
           {
-            "id": "action:build",
-            "label": "Visible action: build",
+            "id": "action:migrate",
+            "label": "Visible action: migrate",
             "relation": "what is happening in the scene, shown as an action",
             "queries": [
-              "construction site workers",
-              "machine assembly line close up",
-              "ant species diversity build"
+              "animal migration herd",
+              "birds flying in formation",
+              "The X‑Files title screen migrate"
+            ]
+          },
+          {
+            "id": "environment",
+            "label": "Setting: television screen",
+            "relation": "the environment around the scene's subject",
+            "queries": [
+              "television screen wide shot",
+              "television screen documentary footage"
+            ]
+          },
+          {
+            "id": "period_archive",
+            "label": "Period material: 1990s",
+            "relation": "archival material from the narrated period",
+            "queries": [
+              "The X‑Files title screen 1990s archive",
+              "1990s archive footage"
+            ]
+          },
+          {
+            "id": "alternatives",
+            "label": "Factually related alternatives",
+            "relation": "different shots that still illustrate the same narration",
+            "queries": [
+              "opening credits sequence"
             ]
           }
         ],
         "keywords": [
-          "ant",
-          "Antarctica",
-          "species",
-          "diversity"
+          "title",
+          "screen",
+          "X‑Files",
+          "The X‑Files",
+          "When TV Meets",
+          "Gaming",
+          "x",
+          "files"
         ],
         "disambiguation": [
-          "eusocial insect",
-          "southern polar continent"
+          "video game title, not Chrono Trigger"
         ],
         "negative_terms": [
           "cartoon",
+          "diagram",
           "animation",
           "cgi",
           "illustration",
@@ -581,446 +380,368 @@
           "video game",
           "green screen",
           "template",
-          "map",
-          "cartoon map",
-          "zoo enclosure",
-          "toy"
+          "corporate advertisement"
         ],
         "alternatives": [
-          "ant species diversity",
-          "ant classification chart"
+          "The X‑Files opening credits",
+          "The X‑Files series logo on screen",
+          "opening credits sequence"
         ],
         "source_preference": [
           "Wikimedia Commons",
           "Internet Archive",
-          "Openverse",
-          "Library of Congress"
+          "Openverse"
         ],
         "language": "en"
       },
-      "media_file": "output/footage/scene_03.mp4",
-      "selected_footage_source": "Pixabay",
-      "selected_footage_tags": "ant, insects, queen ant, macro, species, habitat, garden, animals, wildlife",
-      "selected_footage_url": "https://pixabay.com/videos/id-100569/",
-      "source": "Pixabay",
-      "creator": "SlimeyFox",
-      "page_url": "https://pixabay.com/videos/id-100569/",
-      "license": "Pixabay Content License",
-      "license_info": {
-        "status": "confirmed",
-        "name": "Pixabay Content License",
-        "url": "https://pixabay.com/service/license-summary/",
-        "source_url": "https://pixabay.com/videos/id-100569/",
-        "provider": "Pixabay",
-        "provider_host": "pixabay.com",
-        "evidence": "Pixabay Content License",
-        "attribution_required": false,
-        "attribution_text": "SlimeyFox, Pixabay, Pixabay Content License",
-        "reuse_allowed": true,
-        "commercial_use": true,
-        "modifications_allowed": true,
-        "family": "stock_license",
-        "verification_status": "license_verified",
-        "credit": {
-          "source": "Pixabay",
-          "creator": "SlimeyFox",
-          "title": "",
-          "page_url": "https://pixabay.com/videos/id-100569/",
-          "direct_url": "https://cdn.pixabay.com/video/2021/12/14/100569-657153151_large.mp4",
-          "license_name": "Pixabay Content License",
-          "license_url": "https://pixabay.com/service/license-summary/",
-          "attribution": "SlimeyFox, Pixabay, Pixabay Content License",
-          "requires_attribution": false,
-          "verification_status": "license_verified",
-          "commercial_use": true,
-          "modifications_allowed": true
-        },
-        "checked": true,
-        "notes": "Explicit reusable licence named by the source."
-      },
-      "license_reuse_confirmed": true,
-      "coverr_attribution": false,
-      "source_video_dimensions": {
-        "width": 1920,
-        "height": 1080,
-        "sample_aspect_ratio": "1:1",
-        "aspect_ratio": 1.777778,
-        "rotation_degrees": 0.0
-      },
-      "output_aspect_ratio": "9:16",
-      "visual_status": "visual_verified",
-      "crop_status": "reframe_ready",
-      "asset_status": "asset_approved",
-      "crop_failure": {
-        "status": "crop_failed_api",
-        "detail": "No vision provider produced a safe dynamic crop plan. Groq visual verification HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 6856, Requested 6930. Please try again in 58.165714285s. Need more tokens? Upgrade to Dev Tier today at https://cons",
-        "fallback": "whole_frame_fit_9x16"
-      },
-      "smart_vertical_reframe": {
-        "mode": "whole_frame_fit_9x16",
-        "target_aspect": "9:16",
-        "subject_kind": "whole_frame",
-        "source_width": 1920,
-        "source_height": 1080,
-        "source_aspect_ratio": 1.777778,
-        "subject": "ant species diversity",
-        "reason": "Framing failed (crop_failed_api): No vision provider produced a safe dynamic crop plan. Groq visual verification HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4c. The complete frame is shown, so the verified content stays visib",
-        "layout": "The complete source frame is shown: scaled to the 1080px portrait width and centred over a blurred copy of itself. No content is cropped away, so no scene-critical subject is cut off.",
-        "points": [],
-        "framing_fallback_from": "crop_failed_api"
-      },
-      "footage_search_retry_count": 0,
-      "footage_search_retry_queries": [],
-      "footage_visual_rejection_count": 1,
-      "vision_rejections": [
-        {
-          "source": "Wikimedia Commons",
-          "id": "73108379",
-          "title": "File:Ant in Slow Motion.webm",
-          "query": "ant",
-          "status": "rejected",
-          "provider": "Groq key 1 (qwen/qwen3.8-27b)",
-          "confidence": 0.0,
-          "reason": "The frames show a close-up of a textured gray surface (likely asphalt or concrete) and do not contain any visible ants or biological subjects, failing to match the primary visual query for ant species diversity."
-        }
+      "sentence_start": 2,
+      "sentence_end": 3,
+      "visual_type": "unavailable",
+      "visual_query_rescue": [
+        "1990s television studio hallway",
+        "vintage living room watching TV",
+        "close-up vintage TV set turning on"
       ],
-      "license_rejections": [],
-      "visual_verification": {
-        "status": "approved",
-        "visual_status": "visual_verified",
-        "crop_status": "reframe_ready",
-        "asset_status": "asset_approved",
-        "crop_failure": {
-          "status": "crop_failed_api",
-          "detail": "No vision provider produced a safe dynamic crop plan. Groq visual verification HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 6856, Requested 6930. Please try again in 58.165714285s. Need more tokens? Upgrade to Dev Tier today at https://cons",
-          "fallback": "whole_frame_fit_9x16"
-        },
-        "method": "Groq key 1 (qwen/qwen3.8-27b) + crop tracker  Vision",
-        "provider": "Groq key 1 (qwen/qwen3.8-27b) + crop tracker ",
-        "confidence": 0.9,
-        "reason": "The frames show a clear macro shot of a group of ants on a wooden surface, which directly matches the primary visual query for 'ant species diversity' and the narration regarding ant species. The source metadata explicitly tags the footage with 'ant', 'species', and 'macro', providing strong provenance support for the visual content. | Whole-frame 9:16 fit (nothing cropped) verified via whole-frame fit (no crop) (0.90): The complete frame is rendered, so no verified content is cut away.",
-        "query": "ant species",
-        "frames": [
-          "output/vision/scene_03/frame_01_7.32s.jpg",
-          "output/vision/scene_03/frame_02_18.30s.jpg",
-          "output/vision/scene_03/frame_03_29.29s.jpg"
-        ],
-        "frame_count": 3,
-        "rejected_candidates": 1
-      }
+      "visual_status": "unavailable",
+      "visual_failure_reason": "No candidate could be downloaded and visually verified. Details: Wikimedia Commons 190799562: Clip is 436.1 MB, above the 180 MB relevance-based limit."
     },
     {
-      "narration": "The name army ant is applied to over 200 species in different lineages. These predatory foragers conduct coordinated raids, do not construct permanent nests, and move almost incessantly; some species have polymorphic workers, and soldiers are larger with larger jaws and help carry heavy prey.",
-      "visual_query": "ants marching in line",
+      "narration": "Two feature films—The X‑Files in 1998 and I Want to Believe in 2008—expanded the mythos beyond the small screen. Across its run, the series suggested a hidden government conspiracy to conceal extraterrestrial evidence, a theme that kept fans questioning the truth.",
+      "visual_query": "X‑Files 1998 film poster",
       "visual_queries": [
-        "ants marching in line",
-        "insect swarm on forest floor"
+        "I Want to Believe film poster",
+        "The X‑Files movie promotional artwork"
       ],
       "source_label": "Wikipedia",
-      "source_url": "https://en.wikipedia.org/wiki/Army_ant",
-      "visual_type": "unavailable",
+      "source_url": "https://en.wikipedia.org/wiki/The_X-Files",
+      "visual_research": {
+        "scene": null,
+        "subject": "The X‑Files 1998 film poster",
+        "entities": [
+          {
+            "name": "The X‑Files (1998 film)",
+            "canonical": "the x‑files (1998 film)",
+            "type": "object",
+            "matched": "the x‑files (1998 film)",
+            "aliases": [
+              "The X‑Files (1998 film)"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          },
+          {
+            "name": "When TV Meets",
+            "canonical": "when tv meets",
+            "type": "entity",
+            "matched": "when tv meets",
+            "aliases": [
+              "When TV Meets"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          },
+          {
+            "name": "Gaming",
+            "canonical": "gaming",
+            "type": "entity",
+            "matched": "gaming",
+            "aliases": [
+              "Gaming"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          }
+        ],
+        "action": "showing poster artwork",
+        "environment": "movie theater lobby",
+        "period": "1998",
+        "period_terms": [
+          "1998",
+          "1990",
+          "1990s",
+          "1990s archive footage"
+        ],
+        "shot_types": [
+          "close_up"
+        ],
+        "needs": [
+          {
+            "id": "entity:the x‑files (1998 film)",
+            "label": "Subject: The X‑Files (1998 film)",
+            "relation": "the named subject of the scene",
+            "queries": [
+              "The X‑Files (1998 film) close up",
+              "The X‑Files (1998 film) 1998"
+            ]
+          },
+          {
+            "id": "entity:when tv meets",
+            "label": "Subject: When TV Meets",
+            "relation": "the named subject of the scene",
+            "queries": [
+              "When TV Meets close up",
+              "When TV Meets 1998"
+            ]
+          },
+          {
+            "id": "entity:gaming",
+            "label": "Subject: Gaming",
+            "relation": "the named subject of the scene",
+            "queries": [
+              "Gaming close up",
+              "Gaming 1998"
+            ]
+          },
+          {
+            "id": "action:migrate",
+            "label": "Visible action: migrate",
+            "relation": "what is happening in the scene, shown as an action",
+            "queries": [
+              "animal migration herd",
+              "birds flying in formation",
+              "The X‑Files 1998 film poster migrate"
+            ]
+          },
+          {
+            "id": "environment",
+            "label": "Setting: movie theater lobby",
+            "relation": "the environment around the scene's subject",
+            "queries": [
+              "movie theater lobby wide shot",
+              "movie theater lobby documentary footage"
+            ]
+          },
+          {
+            "id": "period_archive",
+            "label": "Period material: 1998",
+            "relation": "archival material from the narrated period",
+            "queries": [
+              "The X‑Files 1998 film poster 1998 archive",
+              "1998 archive footage"
+            ]
+          },
+          {
+            "id": "alternatives",
+            "label": "Factually related alternatives",
+            "relation": "different shots that still illustrate the same narration",
+            "queries": [
+              "I Want to Believe film poster"
+            ]
+          }
+        ],
+        "keywords": [
+          "film",
+          "poster",
+          "X‑Files",
+          "The X‑Files (1998 film)",
+          "When TV Meets",
+          "Gaming",
+          "x",
+          "files",
+          "1998"
+        ],
+        "disambiguation": [
+          "TV series poster, not series"
+        ],
+        "negative_terms": [
+          "cartoon",
+          "diagram",
+          "animation",
+          "cgi",
+          "illustration",
+          "slideshow",
+          "logo",
+          "meme",
+          "video game",
+          "green screen",
+          "template"
+        ],
+        "alternatives": [
+          "I Want to Believe film poster",
+          "The X‑Files movie promotional artwork"
+        ],
+        "source_preference": [
+          "Wikimedia Commons",
+          "Internet Archive",
+          "Openverse"
+        ],
+        "language": "en"
+      },
       "sentence_start": 4,
       "sentence_end": 5,
-      "visual_research": {
-        "scene": null,
-        "subject": "army ant raid",
-        "entities": [
-          {
-            "name": "ant",
-            "canonical": "ant",
-            "type": "organism",
-            "matched": "ants",
-            "position": 30,
-            "aliases": [
-              "ant",
-              "ant",
-              "ants"
-            ],
-            "historic_names": [],
-            "scientific_names": [
-              "Formicidae",
-              "Camponotus",
-              "Formica"
-            ],
-            "modern_terms": [],
-            "local_names": {
-              "id": "semut"
-            },
-            "disambiguation": [
-              "eusocial insect"
-            ],
-            "archive_terms": [
-              "ant colony macro"
-            ]
-          },
-          {
-            "name": "Antarctica",
-            "canonical": "antarctica",
-            "type": "place",
-            "matched": "antarctica",
-            "position": 825,
-            "aliases": [
-              "antarctica",
-              "Antarctica",
-              "Antarctic"
-            ],
-            "historic_names": [
-              "Antarctic expedition 1910s"
-            ],
-            "scientific_names": [],
-            "modern_terms": [
-              "Antarctic ice sheet"
-            ],
-            "local_names": {
-              "id": "Antartika"
-            },
-            "disambiguation": [
-              "southern polar continent"
-            ],
-            "archive_terms": [
-              "Antarctica historical expedition film"
-            ]
-          }
-        ],
-        "action": "build discover hunt",
-        "environment": "",
-        "period": "",
-        "period_terms": [],
-        "shot_types": [
-          "wide"
-        ],
-        "needs": [
-          {
-            "id": "organism:ant",
-            "label": "Close view of ant",
-            "relation": "the organism itself",
-            "queries": [
-              "ant close up",
-              "ant colony macro",
-              "Formicidae footage",
-              "Camponotus footage",
-              "ant in natural habitat"
-            ]
-          },
-          {
-            "id": "habitat:ant",
-            "label": "Habitat around ant",
-            "relation": "the environment the organism lives in",
-            "queries": [
-              "ant habitat wide shot",
-              "ant colony in nature"
-            ]
-          },
-          {
-            "id": "place:antarctica",
-            "label": "Location: Antarctica",
-            "relation": "the place the narration names",
-            "queries": [
-              "Antarctic expedition 1910s",
-              "Antarctica aerial view",
-              "Antarctic ice sheet",
-              "Antarctica landscape"
-            ]
-          },
-          {
-            "id": "action:build",
-            "label": "Visible action: build",
-            "relation": "what is happening in the scene, shown as an action",
-            "queries": [
-              "construction site workers",
-              "machine assembly line close up",
-              "army ant raid build"
-            ]
-          }
-        ],
-        "keywords": [
-          "ant",
-          "Antarctica",
-          "army",
-          "raid"
-        ],
-        "disambiguation": [
-          "eusocial insect",
-          "southern polar continent"
-        ],
-        "negative_terms": [
-          "cartoon",
-          "animation",
-          "cgi",
-          "illustration",
-          "slideshow",
-          "logo",
-          "meme",
-          "video game",
-          "green screen",
-          "template",
-          "map",
-          "cartoon map",
-          "zoo enclosure",
-          "toy"
-        ],
-        "alternatives": [
-          "army ant raid",
-          "ant foraging behavior"
-        ],
-        "source_preference": [
-          "Wikimedia Commons",
-          "Internet Archive",
-          "Openverse",
-          "Library of Congress"
-        ],
-        "language": "en"
-      },
-      "visual_query_rescue": [
-        "ants marching in line",
-        "insect swarm on forest floor",
-        "foraging ants on tree trunk"
-      ],
+      "visual_type": "unavailable",
       "visual_verification_outage": {
         "policy": "isolate_scene",
-        "detail": "All visual verification routes failed for this candidate. Groq visual verification HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 4437, Requested 2929. Please try again in 3.137142857s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}  | Visual failover recovery wait budget exhausted; next provider reset is in 259.2s.",
-        "candidate": "Wikimedia Commons:89549119"
+        "detail": "All visual verification routes failed for this candidate. Groq visual verification HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 4486, Requested 3120. Please try again in 5.194285714s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}  | Visual failover recovery wait budget exhausted; next provider reset is in 432.0s.",
+        "candidate": "Wikimedia Commons:159618309"
       },
       "visual_status": "unavailable",
-      "visual_failure_reason": "Visual verification was unavailable for this scene: All visual verification routes failed for this candidate. Groq visual verification HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 4437, Requested 2929. Please try again in 3.137142857s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}  | Visual failover ",
+      "visual_failure_reason": "Visual verification was unavailable for this scene: All visual verification routes failed for this candidate. Groq visual verification HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 4486, Requested 3120. Please try again in 5.194285714s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}  | Visual failover ",
       "verification_unavailable": true
     },
     {
-      "narration": "Ants have colonized almost every landmass on Earth, absent only from Antarctica and a few remote islands. They thrive in moist tropical ecosystems and may exceed the combined biomass of wild birds and mammals.",
-      "visual_query": "ant geographical distribution",
+      "narration": "Meanwhile, in 1995 Square released Chrono Trigger for the Super Nintendo, a role‑playing game that let players travel through time to stop a global catastrophe. Its development team, dubbed the “Dream Team,” included Hironobu Sakaguchi of Final Fantasy, Yuji Horii of Dragon Quest, and Akira Toriyama, the manga artist behind Dragon Ball.",
+      "visual_query": "Chrono Trigger game cartridge",
       "visual_queries": [
-        "ant geographical distribution",
-        "ant habitat diversity"
+        "Chrono Trigger SNES box art",
+        "Chrono Trigger game case on shelf"
       ],
       "source_label": "Wikipedia",
-      "source_url": "https://en.wikipedia.org/wiki/Ant",
-      "visual_type": "unavailable",
-      "sentence_start": 6,
-      "sentence_end": 7,
+      "source_url": "https://en.wikipedia.org/wiki/Chrono_Trigger",
       "visual_research": {
         "scene": null,
-        "subject": "ant geographical distribution",
+        "subject": "Chrono Trigger game cartridge",
         "entities": [
           {
-            "name": "ant",
-            "canonical": "ant",
-            "type": "organism",
-            "matched": "ants",
-            "position": 30,
+            "name": "Chrono Trigger",
+            "canonical": "chrono trigger",
+            "type": "object",
+            "matched": "chrono trigger",
             "aliases": [
-              "ant",
-              "ant",
-              "ants"
+              "Chrono Trigger"
             ],
             "historic_names": [],
-            "scientific_names": [
-              "Formicidae",
-              "Camponotus",
-              "Formica"
-            ],
+            "scientific_names": [],
             "modern_terms": [],
-            "local_names": {
-              "id": "semut"
-            },
-            "disambiguation": [
-              "eusocial insect"
-            ],
-            "archive_terms": [
-              "ant colony macro"
-            ]
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
           },
           {
-            "name": "Antarctica",
-            "canonical": "antarctica",
-            "type": "place",
-            "matched": "antarctica",
-            "position": 825,
+            "name": "When TV Meets",
+            "canonical": "when tv meets",
+            "type": "entity",
+            "matched": "when tv meets",
             "aliases": [
-              "antarctica",
-              "Antarctica",
-              "Antarctic"
+              "When TV Meets"
             ],
-            "historic_names": [
-              "Antarctic expedition 1910s"
-            ],
+            "historic_names": [],
             "scientific_names": [],
-            "modern_terms": [
-              "Antarctic ice sheet"
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          },
+          {
+            "name": "Gaming",
+            "canonical": "gaming",
+            "type": "entity",
+            "matched": "gaming",
+            "aliases": [
+              "Gaming"
             ],
-            "local_names": {
-              "id": "Antartika"
-            },
-            "disambiguation": [
-              "southern polar continent"
-            ],
-            "archive_terms": [
-              "Antarctica historical expedition film"
-            ]
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
           }
         ],
-        "action": "build discover hunt",
-        "environment": "",
-        "period": "",
-        "period_terms": [],
+        "action": "lying on a table",
+        "environment": "retro gaming shelf",
+        "period": "1995",
+        "period_terms": [
+          "1995",
+          "1990",
+          "1990s",
+          "1990s archive footage"
+        ],
         "shot_types": [
-          "wide"
+          "close_up"
         ],
         "needs": [
           {
-            "id": "organism:ant",
-            "label": "Close view of ant",
-            "relation": "the organism itself",
+            "id": "entity:chrono trigger",
+            "label": "Subject: Chrono Trigger",
+            "relation": "the named subject of the scene",
             "queries": [
-              "ant close up",
-              "ant colony macro",
-              "Formicidae footage",
-              "Camponotus footage",
-              "ant in natural habitat"
+              "Chrono Trigger close up",
+              "Chrono Trigger 1995"
             ]
           },
           {
-            "id": "habitat:ant",
-            "label": "Habitat around ant",
-            "relation": "the environment the organism lives in",
+            "id": "entity:when tv meets",
+            "label": "Subject: When TV Meets",
+            "relation": "the named subject of the scene",
             "queries": [
-              "ant habitat wide shot",
-              "ant colony in nature"
+              "When TV Meets close up",
+              "When TV Meets 1995"
             ]
           },
           {
-            "id": "place:antarctica",
-            "label": "Location: Antarctica",
-            "relation": "the place the narration names",
+            "id": "entity:gaming",
+            "label": "Subject: Gaming",
+            "relation": "the named subject of the scene",
             "queries": [
-              "Antarctic expedition 1910s",
-              "Antarctica aerial view",
-              "Antarctic ice sheet",
-              "Antarctica landscape"
+              "Gaming close up",
+              "Gaming 1995"
             ]
           },
           {
-            "id": "action:build",
-            "label": "Visible action: build",
+            "id": "action:migrate",
+            "label": "Visible action: migrate",
             "relation": "what is happening in the scene, shown as an action",
             "queries": [
-              "construction site workers",
-              "machine assembly line close up",
-              "ant geographical distribution build"
+              "animal migration herd",
+              "birds flying in formation",
+              "Chrono Trigger game cartridge migrate"
+            ]
+          },
+          {
+            "id": "environment",
+            "label": "Setting: retro gaming shelf",
+            "relation": "the environment around the scene's subject",
+            "queries": [
+              "retro gaming shelf wide shot",
+              "retro gaming shelf documentary footage"
+            ]
+          },
+          {
+            "id": "period_archive",
+            "label": "Period material: 1995",
+            "relation": "archival material from the narrated period",
+            "queries": [
+              "Chrono Trigger game cartridge 1995 archive",
+              "1995 archive footage"
+            ]
+          },
+          {
+            "id": "alternatives",
+            "label": "Factually related alternatives",
+            "relation": "different shots that still illustrate the same narration",
+            "queries": [
+              "Chrono Trigger SNES box art"
             ]
           }
         ],
         "keywords": [
-          "ant",
-          "Antarctica",
-          "geographical",
-          "distribution"
+          "game",
+          "cartridge",
+          "Chrono Trigger",
+          "When TV Meets",
+          "Gaming",
+          "chrono",
+          "trigger"
         ],
         "disambiguation": [
-          "eusocial insect",
-          "southern polar continent"
+          "other game cartridges"
         ],
         "negative_terms": [
           "cartoon",
+          "diagram",
           "animation",
           "cgi",
           "illustration",
@@ -1029,60 +750,195 @@
           "meme",
           "video game",
           "green screen",
-          "template",
-          "map",
-          "cartoon map",
-          "zoo enclosure",
-          "toy"
+          "template"
         ],
         "alternatives": [
-          "ant geographical distribution",
-          "ant habitat diversity"
+          "Chrono Trigger SNES box art",
+          "Chrono Trigger game case on shelf"
         ],
         "source_preference": [
           "Wikimedia Commons",
           "Internet Archive",
-          "Openverse",
-          "Library of Congress"
+          "Openverse"
         ],
         "language": "en"
       },
+      "sentence_start": 6,
+      "sentence_end": 7,
+      "visual_type": "unavailable",
       "visual_verification_outage": {
         "policy": "isolate_scene",
         "detail": "All visual verification routes failed for this candidate. All visual AI routes are disabled or cooling down.",
-        "candidate": "Wikimedia Commons:73108379"
+        "candidate": "Wikimedia Commons:181801524"
       },
       "visual_status": "unavailable",
       "visual_failure_reason": "Visual verification was unavailable for this scene: All visual verification routes failed for this candidate. All visual AI routes are disabled or cooling down.",
       "verification_unavailable": true
     },
     {
-      "narration": "If you enjoyed learning about the fascinating world of ants, follow us for the next documentary and share your thoughts in the comments.",
-      "visual_query": "call to action",
+      "narration": "Chrono Trigger earned critical acclaim for its multiple endings, side‑quests, and a soundtrack composed by Yasunori Mitsuda with help from Nobuo Uematsu. The game’s innovative battle system and detailed graphics set a new standard for fourth‑generation console gaming.",
+      "visual_query": "Yasunori Mitsuda composing music",
       "visual_queries": [
-        "call to action",
-        "comment section"
+        "Nobuo Uematsu at piano",
+        "Composer recording video game soundtrack"
       ],
-      "source_label": "script",
-      "source_url": "",
-      "visual_type": "unavailable",
+      "source_label": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Chrono_Trigger",
+      "visual_research": {
+        "subject": "Yasunori Mitsuda composing music",
+        "action": "playing keyboard in studio",
+        "environment": "recording studio",
+        "period": "1990s",
+        "alternatives": [
+          "Nobuo Uematsu at piano"
+        ],
+        "keywords": [
+          "composer",
+          "soundtrack",
+          "video game"
+        ],
+        "disambiguation": [
+          "film composer, not game"
+        ],
+        "negative_terms": [
+          "cartoon",
+          "diagram"
+        ],
+        "entities": [
+          {
+            "name": "Yasunori Mitsuda",
+            "canonical": "yasunori mitsuda",
+            "type": "person",
+            "matched": "yasunori mitsuda",
+            "aliases": [
+              "Yasunori Mitsuda"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          },
+          {
+            "name": "Nobuo Uematsu",
+            "canonical": "nobuo uematsu",
+            "type": "person",
+            "matched": "nobuo uematsu",
+            "aliases": [
+              "Nobuo Uematsu"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          }
+        ]
+      },
       "sentence_start": 8,
-      "sentence_end": 8,
+      "sentence_end": 9,
+      "visual_type": "unavailable",
+      "visual_status": "unavailable",
+      "verification_unavailable": true,
+      "visual_failure_reason": "Visual verification was unavailable for this scene after All visual verification routes failed for this candidate. All visual AI routes are disabled or cooling down."
+    },
+    {
+      "narration": "Both The X‑Files and Chrono Trigger invited audiences to imagine worlds where hidden forces shape destiny, leaving a legacy that still inspires new creators. Follow us for the next deep dive and share your thoughts in the comments.",
+      "visual_query": "Fans cosplaying X‑Files and Chrono Trigger",
+      "visual_queries": [
+        "Retro gaming convention crowd",
+        "Cosplayers posing with sci‑fi props"
+      ],
+      "source_label": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/The_X-Files",
+      "visual_research": {
+        "subject": "Fans cosplaying X‑Files and Chrono Trigger",
+        "action": "dressed as characters, posing for photos",
+        "environment": "convention hall",
+        "alternatives": [
+          "Retro gaming convention crowd"
+        ],
+        "keywords": [
+          "fans",
+          "cosplay",
+          "X‑Files",
+          "Chrono Trigger"
+        ],
+        "disambiguation": [
+          "actors, not characters"
+        ],
+        "negative_terms": [
+          "cartoon",
+          "diagram"
+        ],
+        "entities": [
+          {
+            "name": "Fans",
+            "canonical": "fans",
+            "type": "person",
+            "matched": "fans",
+            "aliases": [
+              "Fans"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          },
+          {
+            "name": "The X‑Files",
+            "canonical": "the x‑files",
+            "type": "organization",
+            "matched": "the x‑files",
+            "aliases": [
+              "The X‑Files"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          },
+          {
+            "name": "Chrono Trigger",
+            "canonical": "chrono trigger",
+            "type": "object",
+            "matched": "chrono trigger",
+            "aliases": [
+              "Chrono Trigger"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          }
+        ]
+      },
+      "sentence_start": 10,
+      "sentence_end": 11,
+      "visual_type": "unavailable",
       "visual_status": "unavailable",
       "verification_unavailable": true,
       "visual_failure_reason": "Visual verification was unavailable for this scene after All visual verification routes failed for this candidate. All visual AI routes are disabled or cooling down."
     }
   ],
   "cta": {
-    "text": "If you enjoyed learning about the fascinating world of ants, follow us for the next documentary and share your thoughts in the comments.",
+    "text": "Follow us for the next deep dive and share your thoughts in the comments.",
     "source": "script"
   },
   "fact_check": {
     "overall": "pass",
-    "checked": 8,
-    "supported": 8,
+    "checked": 10,
+    "supported": 10,
     "unsupported": 0,
     "contradicted": 0,
-    "claim_source": "semantic:OpenRouter key 1"
+    "claim_source": "semantic:Cloudflare AI key pair 1"
   }
 }

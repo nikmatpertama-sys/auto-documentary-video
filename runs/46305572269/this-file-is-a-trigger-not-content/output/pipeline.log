@@ -1,0 +1,1182 @@
+Markdown cleanup: no generated upgrade/validation files found.
+Visual readiness (production start): 5 usable route(s).
+  + Groq key 1 (qwen/qwen3.8-27b): credential and model answered
+  + OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free): credential accepted
+  + Gemini key 1 (gemini-3.8-flash): credential and model answered
+  + Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): token and account answered
+  + Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): token and account answered
+Pipeline stage started: research
+1/8 Researching credible sources for: This file is a trigger, not content.
+Research complete: 4 source article(s) stored in research.json.
+Pipeline stage started: documentary_plan_generation
+2/8 Generating documentary plan from the research material...
+Quota-aware routing snapshot:
+  - Groq key 1: 99.8% measured (RPD 999/1000, TPM 7985/8000)
+  - OpenRouter key 1: 100.0% measured ($100 of $100 remaining)
+  - Gemini key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - DeepSeek key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1
+Quota-aware selection: OpenRouter key 1 (best currently known capacity).
+OpenRouter key 1: OpenRouter HTTP 429: {"error":{"message":"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit","code":429,"metadata":{"headers":{"X-RateLimit-Limit":"50","X-RateLimit-Remaining":"0","X-RateLimit-Reset":"1795996800000"},"limit_source":"openrouter_free_tier_daily","remedy_hint":"Wait for the daily reset (see X-RateLimit-Reset), or purchase credits to raise your free-model daily limit.","provider_name":null,"previous_errors":[{"code":429,"message":"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credit
+Rechecking provider availability and ranking the remaining routes...
+Quota-aware routing snapshot:
+  - Groq key 1: 99.8% measured (RPD 999/1000, TPM 7985/8000)
+  - Gemini key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - DeepSeek key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Groq key 1
+Quota-aware selection: Groq key 1 (best currently known capacity).
+Documentary plan generated successfully by Groq key 1.
+Narration length is decided by the measured voice-over, not by a word count; the script is measured and extended after speech.
+Script ready: 252 words, 6 scenes.
+Pipeline stage started: fact_checking
+3/8 Fact-checking claims against the research material...
+Quota-aware routing snapshot:
+  - Groq key 1: 46.9% measured (RPD 999/1000, TPM 3755/8000)
+  - Gemini key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - DeepSeek key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Gemini key 1
+Temporary AI service issue; retrying once in 5s...
+claim extraction: Gemini key 1: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=180)
+Quota-aware routing snapshot:
+  - Groq key 1: 46.9% measured (RPD 999/1000, TPM 3755/8000)
+  - DeepSeek key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: DeepSeek key 1
+claim extraction: DeepSeek key 1: DeepSeek HTTP 402: {"error":{"message":"Insufficient Balance (request_id: 49830ee3-577e-46fb-8bd7-f18b08490785)","type":"insufficient_balance_error","param":null,"code":"invalid_request_error"}}
+Quota-aware routing snapshot:
+  - Groq key 1: 46.9% measured (RPD 999/1000, TPM 3755/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 1
+Quota-aware routing snapshot:
+  - Groq key 1: 46.9% measured (RPD 999/1000, TPM 3755/8000)
+  - Gemini key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Gemini key 1
+fact check: Gemini key 1: Gemini HTTP 429: {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 11h38m16.804543775s.",     "status": "RESOURCE_EXHAUSTED",     "details": [       {         "@type": "type.googleapis.com/google.rpc.Hel
+Quota-aware routing snapshot:
+  - Groq key 1: 46.9% measured (RPD 999/1000, TPM 3755/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 2
+Fact check: 10 supported (9 with a cited source), 0 unsupported, 0 contradicted (overall pass); sentence coverage 100%.
+Fact check stored in fact_check.json (overall pass, 10 claim(s) checked).
+Pipeline stage started: voiceover_and_subtitle_generation
+4/8 Generating the verified voice-over and subtitles...
+Speechify voice catalog key slot 1 unavailable; trying the next configured key: Speechify voice catalog HTTP 403: {"error":{"code":"insufficient_scope","message":"You do not have permission to perform this operation."},"request_id":"ee7207de299d58ed0c210527"}
+
+Speechify voice catalog is not readable with the configured credential (403 insufficient_scope is a token scope limit, not a bad key). Falling back to the documented shared voice id.
+Speechify VO sentence 1/12 rendered (4.19s).
+Speechify VO sentence 2/12 rendered (12.13s).
+Speechify VO sentence 3/12 rendered (8.33s).
+Speechify VO sentence 4/12 rendered (11.80s).
+Speechify VO sentence 5/12 rendered (8.85s).
+Speechify VO sentence 6/12 rendered (9.26s).
+Speechify VO sentence 7/12 rendered (10.13s).
+Speechify VO sentence 8/12 rendered (12.70s).
+Speechify VO sentence 9/12 rendered (9.58s).
+Speechify VO sentence 10/12 rendered (7.07s).
+Speechify VO sentence 11/12 rendered (10.14s).
+Speechify VO sentence 12/12 rendered (4.40s).
+Voice-over provider: Speechify (model simba-3.5, voice geffen_32, locale en-US).
+VO audio check: 113.32s, mean -23.8 dBFS, peak -6.4 dBFS
+VO timeline ready: 113.32s (minimum 70s; no maximum duration).
+CTA verified in the audio: final spoken sentence ends at 113.02s (Follow + comment).
+Voice-over verified: 113.02s of narration (minimum 70s), ending with the spoken CTA: Follow us for the next deep dive and share your thoughts in the comments.
+Pipeline stage started: footage_search_download_and_visual_verification
+5/8 Searching, downloading and visually verifying footage...
+Footage request budget for 6 scene(s): Coverr=30, Internet Archive=240, Wikimedia Commons=200, NASA=240, Web Search=88, Google Search=58. Cached searches do not consume it.
+Footage discovery priority: Coverr native-vertical API -> Internet Archive -> Wikimedia Commons -> NASA -> Google Search direct reusable-video files. Coverr vertical/free/non-AI search is enabled via COVERR_API_KEY. Pexels/Pixabay remain disabled unless explicitly enabled.
+Visual verification enabled with automatic failover: Groq (1 key(s), qwen/qwen3.8-27b) -> OpenRouter (1 key(s), nvidia/nemotron-3.5-super-vl:free) -> OpenRouter backup model (google/gemma-4-31b-it:free) -> Gemini (1 key(s), gemini-3.8-flash) -> Cloudflare Workers AI (2 key pair(s), @cf/meta/llama-3.2-11b-vision-instruct). Minimum confidence=0.72.
+Visual readiness (footage stage): 3 usable route(s), 2 unavailable.
+  - OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free): $100 of $100 remaining
+  - Gemini key 1 (gemini-3.8-flash): daily/period quota exhausted; the route stays unavailable until its reset
+  + Groq key 1 (qwen/qwen3.8-27b): used the measurements recorded earlier in this run
+  + Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): used the measurements recorded earlier in this run
+  + Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): used the measurements recorded earlier in this run
+Scene 1: semantic research plan (8 visual need(s)) added 3 need-specific query variant(s).
+Scene 1: applying metadata anchors independently to each of 8 search variants.
+  Coverr: 0 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'fox mulder dana scully' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'fox mulder dana' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'fox mulder' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'fox mulder' produced 13 candidate(s).
+  Wikimedia Commons: 13 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: 0 candidate(s); source result cached.
+Openverse temporarily unavailable; persisted cooldown for 60s.
+  Openverse search unavailable for 'fox mulder dana scully': 404 Client Error: Not Found for url: https://api.openverse.org/v1/videos/?q=fox+mulder+dana+scully&page_size=10&license_type=commercial%2Cmodification
+  DuckDuckGo web discovery returned no usable result page (unknown).
+  Google web discovery returned no usable result page (unknown).
+  Web Search: 0 candidate(s); source result cached.
+  DuckDuckGo web discovery returned no usable result page (unknown).
+Web Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+  Google web discovery unavailable (rate_limited): 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Dfox%2Bmulder%2Bdana%2Bscully%2Bvideo%2B%2528%2522creati
+  Google Search: 0 candidate(s); source result cached.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'fox mulder dana' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'fox mulder' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'fox' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'fox mulder' produced 13 candidate(s).
+  Wikimedia Commons: 13 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+Library of Congress rate-limited; persisted cooldown for 1200s (Retry-After respected when supplied).
+Library of Congress rate-limited; persisted cooldown for 1200s (Retry-After respected when supplied).
+  Library of Congress search unavailable for 'fox mulder dana': 429 Client Error: Too Many Requests for url: https://www.loc.gov/search/?q=fox+mulder+dana&fo=json&fa=online-format%3Avideo&c=8
+  Openverse: skipped during persisted cooldown (46s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (84s remaining); no stale cache available.
+Google Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+Google Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+  Google Search search unavailable for 'fox mulder dana': 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Dfox%2Bmulder%2Bdana%2Bfiletype%253Amp4%2B%2528%2522public%2Bdomain%2522%2BOR%2B%2522Creative%2BCommons%2522%2BOR%2BCC0%2BOR%2B%2522CC%2BBY%2522%2529%26num%3D30%26filter%3D0&q=EgQUQVakGLCTstgGIjCQsgLCaf73jfyzpGiUhnWOq3sw6BNLpi4ryrAj69tX4DT97CrVyNNkTeJgTnPbRFkyAnJSWgFDYMvTotqVgYO8fA
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'fox' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: 16 candidate(s); source result cached.
+  NASA: 6 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (1191s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (38s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (76s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (82s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'fox mulder' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'fox' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: 13 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (1190s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (36s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (74s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (80s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'fbi agents office' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'fbi agents' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'fbi' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: 9 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (1185s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (32s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (70s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (76s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'fbi' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: 20 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (1183s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (30s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (67s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (74s remaining); no stale cache available.
+  Pixabay: 1 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'fox mulder portrait' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'fox mulder' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'fox' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'fox mulder' produced 13 candidate(s).
+  Wikimedia Commons: 13 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (1179s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (25s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (63s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (69s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'dana scully portrait' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'dana scully' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'dana' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'dana scully' produced 4 candidate(s).
+  Wikimedia Commons: 4 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (1170s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (16s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (54s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (60s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+Scene 1: footage discovery summary — strict=283, relaxed=0, ranked=21, partial-metadata-for-visual-review=0, visual-check-limit=26; filtered=resolution:18, relevance:65, context:18
+Scene 1: portrait metadata hints=3; orientation deferred to downloaded-file ffprobe=3.
+Scene 1: 95 metadata-qualified candidate(s) across 8 search variants; checking up to 7 candidates.
+  Candidate rank 1: Wikimedia Commons ID=128759015 score=0.93 match=1/1 query='fbi' metadata=File:FBI agents and equipment involved in the search and arrest of 72 suspects of gun and drug trafficking crimes in Little Rock, Arkansas, USA in November 2022
+  Candidate rank 2: Pixabay ID=212540 score=0.78 match=1/1 query='fox' metadata=fox, red fox, canine, mammal, animal https://pixabay.com/videos/id-212540/
+  Candidate rank 3: NASA ID=iss063m262521319_Expedition_63_In_Flight_FoxNewsRadio_Cassidy_200908 score=0.62 match=1/1 query='fox' metadata=iss063m262521319_Expedition_63_In_Flight_FoxNewsRadio_Cassidy_200908 SPACE STATION COMMANDER DISCUSSES LIFE IN SPACE WITH FOX NEWS RADIO Aboard the Internationa
+  Candidate rank 4: Wikimedia Commons ID=131341975 score=0.93 match=1/1 query='fbi' metadata=File:Inside The FBI Podcast The China Threat.webm On this episode of Inside the FBI, we’ll discuss some recent criminal charges that demonstrate the lengths the
+  Candidate rank 5: Pixabay ID=215932 score=0.78 match=1/1 query='fox' metadata=fox, red fox, mammal, animal, cute, hokkaido https://pixabay.com/videos/id-215932/
+Scene 1: candidate download budget=900 MB (metadata relevance 0.93).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 46.9% measured (RPD 999/1000, TPM 3755/8000)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)
+Visual verifier: quota-aware selection -> Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
+Visual verifier: Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) rejected this candidate (confidence 0.00): The image shows a person in a military uniform, not Fox Mulder and Dana Scully.
+Scene 1: visual check 1/7 via Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) — REJECT (0.00): The image shows a person in a military uniform, not Fox Mulder and Dana Scully.
+Scene 1: candidate download budget=650 MB (metadata relevance 0.78).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 46.9% measured (RPD 999/1000, TPM 3755/8000)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)
+Visual verifier: quota-aware selection -> Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
+Visual verifier: Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) rejected this candidate (confidence 0.00): The image shows a fox, not Fox Mulder and Dana Scully.
+Scene 1: visual check 2/7 via Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) — REJECT (0.00): The image shows a fox, not Fox Mulder and Dana Scully.
+Scene 1: candidate download budget=180 MB (metadata relevance 0.62).
+Scene 1: candidate rejected/skipped (NASA): Downloaded source is neither native 9:16 nor a supported landscape source for content-aware reframing: 640x360 (aspect 1.7778).
+Scene 1: candidate download budget=900 MB (metadata relevance 0.93).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 46.9% measured (RPD 999/1000, TPM 3755/8000)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)
+Visual verifier: quota-aware selection -> Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
+Visual verifier: Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) rejected this candidate (confidence 0.00): The image shows a computer chip with a Chinese flag on it, not Fox Mulder and Dana Scully.
+Scene 1: visual check 4/7 via Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) — REJECT (0.00): The image shows a computer chip with a Chinese flag on it, not Fox Mulder and Dana Scully.
+Scene 1: candidate download budget=650 MB (metadata relevance 0.78).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 46.9% measured (RPD 999/1000, TPM 3755/8000)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)
+Visual verifier: quota-aware selection -> Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
+Visual verifier: Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) rejected this candidate (confidence 0.00): The image shows a fox, not Fox Mulder and Dana Scully.
+Scene 1: visual check 5/7 via Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) — REJECT (0.00): The image shows a fox, not Fox Mulder and Dana Scully.
+Scene 1: candidate download budget=900 MB (metadata relevance 0.92).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 46.9% measured (RPD 999/1000, TPM 3755/8000)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)
+Visual verifier: quota-aware selection -> Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
+Visual verifier: Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) rejected this candidate (confidence 0.00): the image shows a stage with people on it, but it is not clear who they are or what they are doing.
+Scene 1: visual check 6/7 via Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) — REJECT (0.00): the image shows a stage with people on it, but it is not clear who they are or what they are doing.
+Scene 1: candidate download budget=650 MB (metadata relevance 0.78).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 46.9% measured (RPD 999/1000, TPM 3755/8000)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)
+Visual verifier: quota-aware selection -> Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
+Visual verifier Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) reported no evidence (confidence 0.00, 1/3); asking the next verifier.
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 46.9% measured (RPD 999/1000, TPM 3755/8000)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)
+Visual verifier: quota-aware selection -> Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
+Visual verifier Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) reported no evidence (confidence 0.00, 1/3); asking the next verifier.
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 46.9% measured (RPD 999/1000, TPM 3755/8000)
+  Selected next: Groq key 1 (qwen/qwen3.8-27b)
+Visual verifier: quota-aware selection -> Groq key 1 (qwen/qwen3.8-27b) (attempt 1/3)...
+Visual verifier: Groq key 1 (qwen/qwen3.8-27b) rejected this candidate (confidence 0.00): The frames show a red fox (animal), whereas the primary visual query and narration specifically require the characters Fox Mulder and Dana Scully from the TV show The X-Files. The visible subject does
+Scene 1: visual check 7/7 via Groq key 1 (qwen/qwen3.8-27b) — REJECT (0.00): The frames show a red fox (animal), whereas the primary visual query and narration specifically require the characters Fox Mulder and Dana Scully from the TV show The X-Files. The visible subject does not match the reque
+Scene 1: initial candidates exhausted; starting one rejection-guided search retry with 2 targeted query variant(s).
+  Coverr: 0 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'fox mulder dana scully authentic real world documentary video' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'fox mulder dana' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'fox mulder' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'fox mulder' produced 13 candidate(s).
+  Wikimedia Commons: 13 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (1131s remaining); no stale cache available.
+Openverse temporarily unavailable; persisted cooldown for 60s.
+  Openverse search unavailable for 'fox mulder and dana scully authentic real world documentary video': 404 Client Error: Not Found for url: https://api.openverse.org/v1/videos/?q=fox+mulder+and+dana+scully+authentic+real+world+documentary+video&page_size=10&license_type=commercial%2Cmodification
+  Web Search: skipped during persisted cooldown (15s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (22s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'fox mulder dana scully close detailed natural environment footage' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'fox mulder dana' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'fox mulder' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'fox mulder' produced 13 candidate(s).
+  Wikimedia Commons: 13 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (1119s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (48s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (3s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (10s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+Scene 1: adaptive retry found 14 untried candidate(s); checking up to 4 of them.
+Scene 1: candidate download budget=900 MB (metadata relevance 0.92).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 56.4% measured (RPD 999/1000, TPM 4514/8000)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Groq key 1 (qwen/qwen3.8-27b)
+Visual verifier: quota-aware selection -> Groq key 1 (qwen/qwen3.8-27b) (attempt 1/3)...
+Visual verifier: Groq key 1 (qwen/qwen3.8-27b) rejected this candidate (confidence 0.00): The frames show a woman in a fashion context (identified as Megan Fox in the metadata), not the characters Fox Mulder and Dana Scully from The X-Files. The visual content does not match the primary qu
+Scene 1: visual check 8/21 via Groq key 1 (qwen/qwen3.8-27b) — REJECT (0.00): The frames show a woman in a fashion context (identified as Megan Fox in the metadata), not the characters Fox Mulder and Dana Scully from The X-Files. The visual content does not match the primary query.
+Scene 1: candidate download budget=650 MB (metadata relevance 0.78).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 41.4% measured (RPD 998/1000, TPM 3314/8000)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)
+Visual verifier: quota-aware selection -> Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
+Visual verifier Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) reported no evidence (confidence 0.00, 2/3); asking the next verifier.
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 41.4% measured (RPD 998/1000, TPM 3314/8000)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)
+Visual verifier: quota-aware selection -> Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
+Visual verifier Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) reported no evidence (confidence 0.00, 2/3); asking the next verifier.
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 41.4% measured (RPD 998/1000, TPM 3314/8000)
+  Selected next: Groq key 1 (qwen/qwen3.8-27b)
+Visual verifier: quota-aware selection -> Groq key 1 (qwen/qwen3.8-27b) (attempt 1/3)...
+Visual verifier Groq key 1 (qwen/qwen3.8-27b) returned HTTP 429; temporary rate limit; retry after provider reset. It will be reconsidered after 30s. Detail: Groq visual verification HTTP 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 4646, Requested 3094. Please try again in 6.342857142s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing","type":"tokens","code":"rate_limit_exceeded"}} 
+All remaining visual routes are temporarily cooling down; waiting 173.0s for quota/service recovery (budget remaining 600.0s).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 41.8% measured (Groq rate limit reached; retry after about 173s)
+  Selected next: Groq key 1 (qwen/qwen3.8-27b)
+Visual verifier: quota-aware selection -> Groq key 1 (qwen/qwen3.8-27b) (attempt 2/3)...
+Visual verifier: Groq key 1 (qwen/qwen3.8-27b) rejected this candidate (confidence 0.00): The frames show a wolf in a snowy environment, not the characters Fox Mulder and Dana Scully. The source metadata confirms the subject is a wolf, which contradicts the primary visual query for the TV 
+Scene 1: visual check 9/21 via Groq key 1 (qwen/qwen3.8-27b) — REJECT (0.00): The frames show a wolf in a snowy environment, not the characters Fox Mulder and Dana Scully. The source metadata confirms the subject is a wolf, which contradicts the primary visual query for the TV show characters.
+Scene 1: candidate download budget=900 MB (metadata relevance 0.92).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 56.5% measured (RPD 999/1000, TPM 4522/8000)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Groq key 1 (qwen/qwen3.8-27b)
+Visual verifier: quota-aware selection -> Groq key 1 (qwen/qwen3.8-27b) (attempt 1/3)...
+Visual verifier: Groq key 1 (qwen/qwen3.8-27b) rejected this candidate (confidence 0.00): The frames show a red fox (animal), whereas the primary visual query and narration require the characters Fox Mulder and Dana Scully from the TV show The X-Files. The visible subject does not match th
+Scene 1: visual check 10/21 via Groq key 1 (qwen/qwen3.8-27b) — REJECT (0.00): The frames show a red fox (animal), whereas the primary visual query and narration require the characters Fox Mulder and Dana Scully from the TV show The X-Files. The visible subject does not match the requested characte
+Scene 1: candidate download budget=900 MB (metadata relevance 0.92).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 21.9% measured (RPD 998/1000, TPM 1754/8000)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)
+Visual verifier: quota-aware selection -> Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
+Visual verifier: Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) rejected this candidate (confidence 0.00): a fox is shown, not Mulder and Scully
+Scene 1: visual check 11/21 via Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) — REJECT (0.00): a fox is shown, not Mulder and Scully
+Quota-aware routing snapshot:
+  - Groq key 1: 21.9% measured (RPD 998/1000, TPM 1754/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 1
+Scene 1: no stock footage matches the written shot; re-described the scene visual as ['FBI agents investigating crime', 'Detectives in office environment', 'People searching for clues'].
+  Coverr: 0 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'fbi agents investigating crime' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'fbi agents investigating' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'fbi agents' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: 4 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (925s remaining); no stale cache available.
+Openverse temporarily unavailable; persisted cooldown for 60s.
+  Openverse search unavailable for 'FBI agents investigating crime': 404 Client Error: Not Found for url: https://api.openverse.org/v1/videos/?q=FBI+agents+investigating+crime&page_size=10&license_type=commercial%2Cmodification
+  DuckDuckGo web discovery returned no usable result page (unknown).
+  Google web discovery returned no usable result page (unknown).
+  Web Search: 0 candidate(s); source result cached.
+  DuckDuckGo web discovery returned no usable result page (unknown).
+Web Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+  Google web discovery unavailable (rate_limited): 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3DFBI%2Bagents%2Binvestigating%2Bcrime%2Bvideo%2B%2528%25
+  Google Search: 0 candidate(s); source result cached.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'detectives office environment' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'detectives office' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'detectives' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'detectives office' produced 20 candidate(s).
+  Wikimedia Commons: 20 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (911s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (46s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (84s remaining); no stale cache available.
+Google Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+Google Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+  Google Search search unavailable for 'Detectives in office environment': 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3DDetectives%2Bin%2Boffice%2Benvironment%2Bfiletype%253Amp4%2B%2528%2522public%2Bdomain%2522%2BOR%2B%2522Creative%2BCommons%2522%2BOR%2BCC0%2BOR%2B%2522CC%2BBY%2522%2529%26num%3D30%26filter%3D0&q=EgQUQVakGNGVstgGIjAyDF2RnxwWleiTFOtmWLzjvTV90yt51x1semqWcncJDhViUop6kUWRf-NStsAR6WQyAnJSWgFDYLyGmYHg7pT_jgE
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'people searching clues' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'people searching' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'people' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'people searching' produced 17 candidate(s).
+  Wikimedia Commons: 17 candidate(s); source result cached.
+  NASA: 1 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (901s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (36s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (74s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (80s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+Scene 1: rescued query found 10 candidate(s); checking up to 3.
+Scene 1: candidate download budget=900 MB (metadata relevance 0.92).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 21.9% measured (RPD 998/1000, TPM 1754/8000)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)
+Visual verifier: quota-aware selection -> Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
+Visual verifier: Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) rejected this candidate (confidence 0.00): a fox sitting on a tree branch
+Scene 1: visual check 12/21 via Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) — REJECT (0.00): a fox sitting on a tree branch
+Scene 1: candidate download budget=900 MB (metadata relevance 0.92).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 21.9% measured (RPD 998/1000, TPM 1754/8000)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)
+Visual verifier: quota-aware selection -> Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
+Visual verifier Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) gave no evidence for 3 candidate(s); retiring this route.
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 21.9% measured (RPD 998/1000, TPM 1754/8000)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)
+Visual verifier: quota-aware selection -> Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
+Visual verifier Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) gave no evidence for 3 candidate(s); retiring this route.
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 21.9% measured (RPD 998/1000, TPM 1754/8000)
+  Selected next: Groq key 1 (qwen/qwen3.8-27b)
+Visual verifier: quota-aware selection -> Groq key 1 (qwen/qwen3.8-27b) (attempt 1/3)...
+Visual verifier: Groq key 1 (qwen/qwen3.8-27b) rejected this candidate (confidence 0.00): The frames show a red fox in a grassy field, which directly contradicts the primary visual query for FBI agents investigating a crime. The search variant 'fox' appears to be a misinterpretation of the
+Scene 1: visual check 13/21 via Groq key 1 (qwen/qwen3.8-27b) — REJECT (0.00): The frames show a red fox in a grassy field, which directly contradicts the primary visual query for FBI agents investigating a crime. The search variant 'fox' appears to be a misinterpretation of the character name 'Fox
+Scene 1: candidate download budget=900 MB (metadata relevance 0.92).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 29.5% measured (RPD 997/1000, TPM 2362/8000)
+  Selected next: Groq key 1 (qwen/qwen3.8-27b)
+Visual verifier: quota-aware selection -> Groq key 1 (qwen/qwen3.8-27b) (attempt 1/3)...
+Visual verifier Groq key 1 (qwen/qwen3.8-27b) returned HTTP 429; temporary rate limit; retry after provider reset. It will be reconsidered after 30s. Detail: Groq visual verification HTTP 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 5973, Requested 3082. Please try again in 17.614285714s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing","type":"tokens","code":"rate_limit_exceeded"}} 
+All remaining visual routes are temporarily cooling down; waiting 259.4s for quota/service recovery (budget remaining 600.0s).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 24.8% measured (Groq rate limit reached; retry after about 259s)
+  Selected next: Groq key 1 (qwen/qwen3.8-27b)
+Visual verifier: quota-aware selection -> Groq key 1 (qwen/qwen3.8-27b) (attempt 2/3)...
+Visual verifier: Groq key 1 (qwen/qwen3.8-27b) rejected this candidate (confidence 0.00): The frames show a red fox in a grassy field, which matches the search variant 'fox' but completely contradicts the primary visual query for 'FBI agents investigating crime' and the narration about the
+Scene 1: visual check 14/21 via Groq key 1 (qwen/qwen3.8-27b) — REJECT (0.00): The frames show a red fox in a grassy field, which matches the search variant 'fox' but completely contradicts the primary visual query for 'FBI agents investigating crime' and the narration about the TV show The X-Files
+Scene 1: no verified relevant footage (No candidate could be downloaded and visually verified. Details: NASA iss063m262521319_Expedition_63_In_Flight_FoxNewsRadio_Cassidy_200908: Downloaded source is neither native 9:16 nor a supported lan). The scene is left for the documented code-visual fallback; available real footage is never replaced.
+Scene 2: semantic research plan (7 visual need(s)) added 3 need-specific query variant(s).
+Scene 2: applying metadata anchors independently to each of 8 search variants.
+  Coverr: 0 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'files title screen' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'files title' but none had a reusable licence and a usable video file (15 rejected for licence).
+  Internet Archive: 30 item(s) matched 'files' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: 16 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (623s remaining); no stale cache available.
+Openverse temporarily unavailable; persisted cooldown for 60s.
+  Openverse search unavailable for 'files title screen': 404 Client Error: Not Found for url: https://api.openverse.org/v1/videos/?q=files+title+screen&page_size=10&license_type=commercial%2Cmodification
+  DuckDuckGo web discovery returned no usable result page (unknown).
+  Google web discovery returned no usable result page (unknown).
+  Web Search: 0 candidate(s); source result cached.
+  DuckDuckGo web discovery returned no usable result page (unknown).
+Web Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+  Google web discovery unavailable (rate_limited): 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Dfiles%2Btitle%2Bscreen%2Bvideo%2B%2528%2522creative%2Bc
+  Google Search: 0 candidate(s); source result cached.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'files' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: 17 candidate(s); source result cached.
+  NASA: 6 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (608s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (45s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (83s remaining); no stale cache available.
+Google Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+Google Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+  Google Search search unavailable for 'files': 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Dfiles%2Bfiletype%253Amp4%2B%2528%2522public%2Bdomain%2522%2BOR%2B%2522Creative%2BCommons%2522%2BOR%2BCC0%2BOR%2B%2522CC%2BBY%2522%2529%26num%3D30%26filter%3D0&q=EgQUQVakGICYstgGIjCCwgd5jF0wZmLvtQ4HX_f5mE97RoBQDWZLyLG2W9BBL9YL2cTfvQTwpn1wHtNSrbkyAnJSWgFDYJ7f89WZt_aKvgE
+  Pixabay: 22 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'files title' but none had a reusable licence and a usable video file (15 rejected for licence).
+  Internet Archive: 30 item(s) matched 'files' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: 15 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (603s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (39s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (77s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (85s remaining); no stale cache available.
+  Pixabay: 23 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'title screen files' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'title screen' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'title' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: 16 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (598s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (35s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (73s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (81s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'files opening credits' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'files opening' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'files' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: 16 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (593s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (30s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (68s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (75s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'files opening' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'files' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: 15 candidate(s); source result cached.
+  NASA: 4 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (580s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (17s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (55s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (63s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'files facility' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'files' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: 20 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (571s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (8s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (46s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (54s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'when tv meets close' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'when tv meets' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'when tv' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: 4 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (566s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (3s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (40s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (48s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+Scene 2: footage discovery summary — strict=324, relaxed=0, ranked=20, partial-metadata-for-visual-review=0, visual-check-limit=26; filtered=resolution:20, duration:3, relevance:184, context:2
+Scene 2: portrait metadata hints=0; orientation deferred to downloaded-file ffprobe=6.
+Scene 2: 71 metadata-qualified candidate(s) across 8 search variants; checking up to 6 candidates.
+  Candidate rank 1: Wikimedia Commons ID=159618309 score=0.90 match=1/1 query='files' metadata=File:Add Media files using csv file syntax in QS3.0.webm Add Media files using csv file syntax in QS3.0 
+  Candidate rank 2: Pixabay ID=164603 score=0.76 match=1/1 query='files' metadata=archive, old files, history, library https://pixabay.com/videos/id-164603/
+  Candidate rank 3: Wikimedia Commons ID=180319266 score=0.90 match=1/1 query='files' metadata=File:Congressman Thomas Massie on Epstein Files Transparency Act Release Deadline - 12-18-2025.webm Congressman Thomas Massie on Epstein Files Transparency Act 
+  Candidate rank 4: Pixabay ID=1823 score=0.52 match=2/3 query='files opening credits' metadata=movie, opening credits, curtain up, curtain closed, movie theater, canvas, video https://pixabay.com/videos/id-1823/
+  Candidate rank 5: Wikimedia Commons ID=97919044 score=0.90 match=1/1 query='files' metadata=File:How to Upload Files to the Wikimedia Commons in Assamese.webm How to Upload Files to the Wikimedia Commons in Assamese 
+Scene 2: candidate download budget=900 MB (metadata relevance 0.90).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 60.4% measured (RPD 999/1000, TPM 4835/8000)
+  Selected next: Groq key 1 (qwen/qwen3.8-27b)
+Visual verifier: quota-aware selection -> Groq key 1 (qwen/qwen3.8-27b) (attempt 1/3)...
+Visual verifier: Groq key 1 (qwen/qwen3.8-27b) rejected this candidate (confidence 0.00): The frames show a software interface (QuickStatements 3.0) on a computer screen, not the X-Files title screen. The visible subject is a web application dashboard, which contradicts the primary visual 
+Scene 2: visual check 1/6 via Groq key 1 (qwen/qwen3.8-27b) — REJECT (0.00): The frames show a software interface (QuickStatements 3.0) on a computer screen, not the X-Files title screen. The visible subject is a web application dashboard, which contradicts the primary visual query.
+Scene 2: candidate download budget=650 MB (metadata relevance 0.76).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 56.1% measured (RPD 997/1000, TPM 4485/8000)
+  Selected next: Groq key 1 (qwen/qwen3.8-27b)
+Visual verifier: quota-aware selection -> Groq key 1 (qwen/qwen3.8-27b) (attempt 1/3)...
+Visual verifier: Groq key 1 (qwen/qwen3.8-27b) rejected this candidate (confidence 0.00): The frames show a person handling physical archive files and folders in a library setting. The primary visual query requires the 'X-Files title screen,' which is a specific on-screen graphic or logo. 
+Scene 2: visual check 2/6 via Groq key 1 (qwen/qwen3.8-27b) — REJECT (0.00): The frames show a person handling physical archive files and folders in a library setting. The primary visual query requires the 'X-Files title screen,' which is a specific on-screen graphic or logo. The visible footage 
+Scene 2: candidate download budget=900 MB (metadata relevance 0.90).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 15.6% measured (RPD 996/1000, TPM 1251/8000)
+  Selected next: Groq key 1 (qwen/qwen3.8-27b)
+Visual verifier: quota-aware selection -> Groq key 1 (qwen/qwen3.8-27b) (attempt 1/3)...
+Visual verifier Groq key 1 (qwen/qwen3.8-27b) returned HTTP 429; temporary rate limit; retry after provider reset. It will be reconsidered after 30s. Detail: Groq visual verification HTTP 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 5916, Requested 3169. Please try again in 17.871428571s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing","type":"tokens","code":"rate_limit_exceeded"}} 
+All remaining visual routes are temporarily cooling down; waiting 345.8s for quota/service recovery (budget remaining 600.0s).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 22.6% measured (Groq rate limit reached; retry after about 346s)
+  Selected next: Groq key 1 (qwen/qwen3.8-27b)
+Visual verifier: quota-aware selection -> Groq key 1 (qwen/qwen3.8-27b) (attempt 2/3)...
+Visual verifier: Groq key 1 (qwen/qwen3.8-27b) rejected this candidate (confidence 0.00): The frames show a man speaking in front of the US Capitol building, which contradicts the primary visual query for an 'X-Files title screen'. The source metadata confirms the footage is about a Congre
+Scene 2: visual check 3/6 via Groq key 1 (qwen/qwen3.8-27b) — REJECT (0.00): The frames show a man speaking in front of the US Capitol building, which contradicts the primary visual query for an 'X-Files title screen'. The source metadata confirms the footage is about a Congressman and the Epstei
+Scene 2: candidate download budget=180 MB (metadata relevance 0.52).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 57.0% measured (RPD 999/1000, TPM 4563/8000)
+  Selected next: Groq key 1 (qwen/qwen3.8-27b)
+Visual verifier: quota-aware selection -> Groq key 1 (qwen/qwen3.8-27b) (attempt 1/3)...
+Visual verifier Groq key 1 (qwen/qwen3.8-27b) returned HTTP 429; temporary rate limit; retry after provider reset. It will be reconsidered after 30s. Detail: Groq visual verification HTTP 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 4810, Requested 3123. Please try again in 7.997142857s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing","type":"tokens","code":"rate_limit_exceeded"}} 
+All remaining visual routes are temporarily cooling down; waiting 86.6s for quota/service recovery (budget remaining 600.0s).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 39.2% measured (Groq rate limit reached; retry after about 86s)
+  Selected next: Groq key 1 (qwen/qwen3.8-27b)
+Visual verifier: quota-aware selection -> Groq key 1 (qwen/qwen3.8-27b) (attempt 2/3)...
+Visual verifier: Groq key 1 (qwen/qwen3.8-27b) rejected this candidate (confidence 0.00): The frames show a generic, animated movie theater screen with a blank white canvas and no visible text or logos. The primary visual query requires the specific 'X-Files title screen,' which is absent.
+Scene 2: visual check 4/6 via Groq key 1 (qwen/qwen3.8-27b) — REJECT (0.00): The frames show a generic, animated movie theater screen with a blank white canvas and no visible text or logos. The primary visual query requires the specific 'X-Files title screen,' which is absent. The source metadata
+Scene 2: candidate download budget=900 MB (metadata relevance 0.90).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 60.0% measured (RPD 999/1000, TPM 4800/8000)
+  Selected next: Groq key 1 (qwen/qwen3.8-27b)
+Visual verifier: quota-aware selection -> Groq key 1 (qwen/qwen3.8-27b) (attempt 1/3)...
+Visual verifier: Groq key 1 (qwen/qwen3.8-27b) rejected this candidate (confidence 0.00): The frames show a mobile phone screen recording of a Wikimedia Commons upload page, not the X-Files title screen. The visible content is a user interface with a keyboard and text fields, which contrad
+Scene 2: visual check 5/6 via Groq key 1 (qwen/qwen3.8-27b) — REJECT (0.00): The frames show a mobile phone screen recording of a Wikimedia Commons upload page, not the X-Files title screen. The visible content is a user interface with a keyboard and text fields, which contradicts the primary vis
+Scene 2: candidate download budget=180 MB (metadata relevance 0.52).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 13.7% measured (RPD 998/1000, TPM 1092/8000)
+  Selected next: Groq key 1 (qwen/qwen3.8-27b)
+Visual verifier: quota-aware selection -> Groq key 1 (qwen/qwen3.8-27b) (attempt 1/3)...
+Visual verifier Groq key 1 (qwen/qwen3.8-27b) returned HTTP 429; temporary rate limit; retry after provider reset. It will be reconsidered after 30s. Detail: Groq visual verification HTTP 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 6908, Requested 3122. Please try again in 25.971428571s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing","type":"tokens","code":"rate_limit_exceeded"}} 
+All remaining visual routes are temporarily cooling down; waiting 173.0s for quota/service recovery (budget remaining 600.0s).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 1.3% measured (Groq rate limit reached; retry after about 173s)
+  Selected next: Groq key 1 (qwen/qwen3.8-27b)
+Visual verifier: quota-aware selection -> Groq key 1 (qwen/qwen3.8-27b) (attempt 2/3)...
+Visual verifier: Groq key 1 (qwen/qwen3.8-27b) rejected this candidate (confidence 0.00): The frames show a wedding scene with children on a wooden dock, which completely contradicts the query for an X-Files title screen. The source metadata explicitly tags the footage as 'wedding' and 'ph
+Scene 2: visual check 6/6 via Groq key 1 (qwen/qwen3.8-27b) — REJECT (0.00): The frames show a wedding scene with children on a wooden dock, which completely contradicts the query for an X-Files title screen. The source metadata explicitly tags the footage as 'wedding' and 'photographer', confirm
+Scene 2: initial candidates exhausted; starting one rejection-guided search retry with 2 targeted query variant(s).
+  Coverr: 0 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'files title screen authentic real world documentary video' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'files title screen' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'files title' but none had a reusable licence and a usable video file (15 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'files title screen' produced 16 candidate(s).
+  Wikimedia Commons: 16 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: 8 video candidate(s).
+  Library of Congress: 8 candidate(s); source result cached.
+Openverse temporarily unavailable; persisted cooldown for 60s.
+  Openverse search unavailable for 'x files title screen authentic real world documentary video': 404 Client Error: Not Found for url: https://api.openverse.org/v1/videos/?q=x+files+title+screen+authentic+real+world+documentary+video&page_size=10&license_type=commercial%2Cmodification
+  DuckDuckGo web discovery returned no usable result page (unknown).
+  Google web discovery returned no usable result page (unknown).
+  Web Search: 0 candidate(s); source result cached.
+  DuckDuckGo web discovery returned no usable result page (unknown).
+Web Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+  Google web discovery unavailable (rate_limited): 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Dx%2Bfiles%2Btitle%2Bscreen%2Bauthentic%2Breal%2Bworld%2
+  Google Search: 0 candidate(s); source result cached.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'files title screen close detailed natural environment footage' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'files title screen' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'files title' but none had a reusable licence and a usable video file (15 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'files title screen' produced 16 candidate(s).
+  Wikimedia Commons: 16 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+Library of Congress rate-limited; persisted cooldown for 1200s (Retry-After respected when supplied).
+Library of Congress rate-limited; persisted cooldown for 1200s (Retry-After respected when supplied).
+  Library of Congress search unavailable for 'x files title screen close detailed natural environment footage': 429 Client Error: Too Many Requests for url: https://www.loc.gov/search/?q=x+files+title+screen+close+detailed+natural+environment+footage&fo=json&fa=online-format%3Avideo&c=8
+  Openverse: skipped during persisted cooldown (47s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (85s remaining); no stale cache available.
+Google Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+Google Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+  Google Search search unavailable for 'x files title screen close detailed natural environment footage': 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Dx%2Bfiles%2Btitle%2Bscreen%2Bclose%2Bdetailed%2Bnatural%2Benvironment%2Bfootage%2Bfiletype%253Amp4%2B%2528%2522public%2Bdomain%2522%2BOR%2B%2522Creative%2BCommons%2522%2BOR%2BCC0%2BOR%2B%2522CC%2BBY%2522%2529%26num%3D30%26filter%3D0&q=EgQUQVakGNCdstgGIjDsIvaeKsmS6brX6WW0Mqcb8DRa2TdfDTET3oOWPSBZQ4ntKEw16W9y0GZzpUoBK7kyAnJSWgFDYKbvjaXIpIOKUg
+  Pixabay: 25 candidate(s); source result cached.
+Scene 2: adaptive retry found 14 untried candidate(s); checking up to 4 of them.
+Scene 2: candidate download budget=900 MB (metadata relevance 0.90).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 57.6% measured (RPD 999/1000, TPM 4605/8000)
+  Selected next: Groq key 1 (qwen/qwen3.8-27b)
+Visual verifier: quota-aware selection -> Groq key 1 (qwen/qwen3.8-27b) (attempt 1/3)...
+Visual verifier: Groq key 1 (qwen/qwen3.8-27b) returned REJECT (1.00).
+Scene 2: visual check 7/20 via Groq key 1 (qwen/qwen3.8-27b) — REJECT (1.00): The frames show a computer screen recording of a Python code editor and a webcam feed of a person, which is a tutorial interface. This is not the X-Files title screen.
+Scene 2: candidate download budget=180 MB (metadata relevance 0.40).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 27.3% measured (RPD 997/1000, TPM 2184/8000)
+  Selected next: Groq key 1 (qwen/qwen3.8-27b)
+Visual verifier: quota-aware selection -> Groq key 1 (qwen/qwen3.8-27b) (attempt 1/3)...
+Visual verifier Groq key 1 (qwen/qwen3.8-27b) returned HTTP 429; temporary rate limit; retry after provider reset. It will be reconsidered after 30s. Detail: Groq visual verification HTTP 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 6028, Requested 3148. Please try again in 18.651428571s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing","type":"tokens","code":"rate_limit_exceeded"}} 
+All remaining visual routes are temporarily cooling down; waiting 259.4s for quota/service recovery (budget remaining 600.0s).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 24.2% measured (Groq rate limit reached; retry after about 259s)
+  Selected next: Groq key 1 (qwen/qwen3.8-27b)
+Visual verifier: quota-aware selection -> Groq key 1 (qwen/qwen3.8-27b) (attempt 2/3)...
+Visual verifier: Groq key 1 (qwen/qwen3.8-27b) rejected this candidate (confidence 0.00): The frames show close-up footage of snowdrop flowers blooming, which completely contradicts the primary visual query for an 'X-Files title screen' and the narration regarding the TV show's characters 
+Scene 2: visual check 8/20 via Groq key 1 (qwen/qwen3.8-27b) — REJECT (0.00): The frames show close-up footage of snowdrop flowers blooming, which completely contradicts the primary visual query for an 'X-Files title screen' and the narration regarding the TV show's characters and history. The sou
+Scene 2: candidate download budget=180 MB (metadata relevance 0.47).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 59.7% measured (RPD 996/1000, TPM 4778/8000)
+  Selected next: Groq key 1 (qwen/qwen3.8-27b)
+Visual verifier: quota-aware selection -> Groq key 1 (qwen/qwen3.8-27b) (attempt 1/3)...
+Visual verifier: Groq key 1 (qwen/qwen3.8-27b) rejected this candidate (confidence 0.00): The frames show an audience in a conference hall (Wikimania 2026) with a projection screen, not the X-Files title screen or any related visual elements.
+Scene 2: visual check 9/20 via Groq key 1 (qwen/qwen3.8-27b) — REJECT (0.00): The frames show an audience in a conference hall (Wikimania 2026) with a projection screen, not the X-Files title screen or any related visual elements.
+Scene 2: candidate download budget=180 MB (metadata relevance 0.47).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 12.6% measured (RPD 995/1000, TPM 1008/8000)
+  Selected next: Groq key 1 (qwen/qwen3.8-27b)
+Visual verifier: quota-aware selection -> Groq key 1 (qwen/qwen3.8-27b) (attempt 1/3)...
+Visual verifier Groq key 1 (qwen/qwen3.8-27b) returned HTTP 429; temporary rate limit; retry after provider reset. It will be reconsidered after 30s. Detail: Groq visual verification HTTP 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 6802, Requested 3189. Please try again in 25.637142857s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing","type":"tokens","code":"rate_limit_exceeded"}} 
+All remaining visual routes are temporarily cooling down; waiting 432.2s for quota/service recovery (budget remaining 502.5s).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 6.8% measured (Groq rate limit reached; retry after about 432s)
+  Selected next: Groq key 1 (qwen/qwen3.8-27b)
+Visual verifier: quota-aware selection -> Groq key 1 (qwen/qwen3.8-27b) (attempt 2/3)...
+Visual verifier: Groq key 1 (qwen/qwen3.8-27b) rejected this candidate (confidence 0.00): The frames show a large screen displaying the 'Wikimania Paris' logo in an auditorium, which is completely unrelated to the X-Files title screen or the narration about the TV show.
+Scene 2: visual check 10/20 via Groq key 1 (qwen/qwen3.8-27b) — REJECT (0.00): The frames show a large screen displaying the 'Wikimania Paris' logo in an auditorium, which is completely unrelated to the X-Files title screen or the narration about the TV show.
+Quota-aware routing snapshot:
+  - Groq key 1: 56.4% measured (RPD 997/1000, TPM 4514/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Groq key 1
+Scene 2: no stock footage matches the written shot; re-described the scene visual as ['1990s television studio hallway', 'vintage living room watching TV', 'close-up vintage TV set turning on'].
+  Coverr: 0 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched '1990s television studio hallway' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched '1990s television studio' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: relaxed query '1990s television' produced 2 candidate(s).
+  Internet Archive: 2 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query '1990s television' produced 13 candidate(s).
+  Wikimedia Commons: 13 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (487s remaining); no stale cache available.
+Openverse temporarily unavailable; persisted cooldown for 60s.
+  Openverse search unavailable for '1990s television studio hallway': 404 Client Error: Not Found for url: https://api.openverse.org/v1/videos/?q=1990s+television+studio+hallway&page_size=10&license_type=commercial%2Cmodification
+  DuckDuckGo web discovery returned no usable result page (unknown).
+  Google web discovery returned no usable result page (unknown).
+  Web Search: 0 candidate(s); source result cached.
+  DuckDuckGo web discovery returned no usable result page (unknown).
+Web Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+  Google web discovery unavailable (rate_limited): 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3D1990s%2Btelevision%2Bstudio%2Bhallway%2Bvideo%2B%2528%2
+  Google Search: 0 candidate(s); source result cached.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'vintage living room watching tv' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'vintage living room' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'vintage living' but none had a reusable licence and a usable video file (15 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'vintage living room' produced 17 candidate(s).
+  Wikimedia Commons: 17 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (472s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (46s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (84s remaining); no stale cache available.
+Google Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+Google Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+  Google Search search unavailable for 'vintage living room watching TV': 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Dvintage%2Bliving%2Broom%2Bwatching%2BTV%2Bfiletype%253Amp4%2B%2528%2522public%2Bdomain%2522%2BOR%2B%2522Creative%2BCommons%2522%2BOR%2BCC0%2BOR%2B%2522CC%2BBY%2522%2529%26num%3D30%26filter%3D0&q=EgQUQVakGKijstgGIjC50zoDVoe0JEF8DiWj-Qww6M0T3-0RfJ6GVY_jp4bhHDdw7b0Kuql5pAF_TgeMFQUyAnJSWgFDYOGGw8zM6YHLfA
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'close vintage tv set turning' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'close vintage tv' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'close vintage' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'close vintage' produced 4 candidate(s).
+  Wikimedia Commons: 4 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (465s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (38s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (76s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (83s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+Scene 2: rescued query found 10 candidate(s); checking up to 3.
+Scene 2: candidate download budget=180 MB (metadata relevance 0.45).
+Scene 2: candidate rejected/skipped (Wikimedia Commons): Clip is 436.1 MB, above the 180 MB relevance-based limit.
+Scene 2: candidate download budget=180 MB (metadata relevance 0.45).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 91.9% measured (RPD 999/1000, TPM 7349/8000)
+  Selected next: Groq key 1 (qwen/qwen3.8-27b)
+Visual verifier: quota-aware selection -> Groq key 1 (qwen/qwen3.8-27b) (attempt 1/3)...
+Visual verifier: Groq key 1 (qwen/qwen3.8-27b) rejected this candidate (confidence 0.00): The frames show a digital text overlay or title card ('AND NOW FOR A SPECIAL PRESENTATION') with a retro visual effect, not a physical 1990s television studio hallway. The source metadata confirms it 
+Scene 2: visual check 12/20 via Groq key 1 (qwen/qwen3.8-27b) — REJECT (0.00): The frames show a digital text overlay or title card ('AND NOW FOR A SPECIAL PRESENTATION') with a retro visual effect, not a physical 1990s television studio hallway. The source metadata confirms it is a recreated 70s T
+Scene 2: candidate download budget=180 MB (metadata relevance 0.45).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 59.3% measured (RPD 996/1000, TPM 4747/8000)
+  Selected next: Groq key 1 (qwen/qwen3.8-27b)
+Visual verifier: quota-aware selection -> Groq key 1 (qwen/qwen3.8-27b) (attempt 1/3)...
+Visual verifier: Groq key 1 (qwen/qwen3.8-27b) rejected this candidate (confidence 0.00): The frames show local musicians performing outdoors in a town setting, which completely contradicts the primary visual query for a 1990s television studio hallway and the narration regarding the TV sh
+Scene 2: visual check 13/20 via Groq key 1 (qwen/qwen3.8-27b) — REJECT (0.00): The frames show local musicians performing outdoors in a town setting, which completely contradicts the primary visual query for a 1990s television studio hallway and the narration regarding the TV show 'The X-Files'.
+Scene 2: no verified relevant footage (No candidate could be downloaded and visually verified. Details: Wikimedia Commons 190799562: Clip is 436.1 MB, above the 180 MB relevance-based limit.). The scene is left for the documented code-visual fallback; available real footage is never replaced.
+Scene 3: semantic research plan (7 visual need(s)) added 3 need-specific query variant(s).
+Scene 3: applying metadata anchors independently to each of 8 search variants.
+  Coverr: 0 candidate(s); source result cached.
+  Internet Archive: 2 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'files 1998 film' produced 9 candidate(s).
+  Wikimedia Commons: 9 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (450s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (23s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (61s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (68s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 2 candidate(s); source result cached.
+  Wikimedia Commons: 9 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (448s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (22s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (59s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (66s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 0 cached candidate(s) (independent source cache, age 25m).
+  Wikimedia Commons: 17 cached candidate(s) (independent source cache, age 25m).
+  NASA: 6 cached candidate(s) (independent source cache, age 25m).
+  Library of Congress: skipped during persisted cooldown (448s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (21s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (59s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (66s remaining); no stale cache available.
+  Pixabay: 22 cached candidate(s) (independent source cache, age 25m).
+  Internet Archive: 1 candidate(s); source result cached.
+  Wikimedia Commons: 20 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (445s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (19s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (57s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (64s remaining); no stale cache available.
+  Pixabay: 22 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'want believe film poster' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: relaxed query 'want believe film' produced 1 candidate(s).
+  Internet Archive: 1 candidate(s); source result cached.
+  Wikimedia Commons: 1 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (443s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (16s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (54s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (61s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 1 candidate(s); source result cached.
+  Wikimedia Commons: 16 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (441s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (14s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (52s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (59s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Source deduplication: 1 duplicate candidate(s) removed.
+  Internet Archive: 30 item(s) matched 'files 1998 film close' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: relaxed query 'files 1998 film' produced 2 candidate(s).
+  Internet Archive: 2 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'files 1998 film' produced 9 candidate(s).
+  Wikimedia Commons: 9 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (437s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (10s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (48s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (55s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 0 cached candidate(s) (independent source cache, age 24m).
+  Wikimedia Commons: 4 cached candidate(s) (independent source cache, age 24m).
+  NASA: 0 cached candidate(s) (independent source cache, age 24m).
+  Library of Congress: skipped during persisted cooldown (437s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (10s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (48s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (55s remaining); no stale cache available.
+  Pixabay: 25 cached candidate(s) (independent source cache, age 24m).
+Scene 3: strict metadata produced 9 candidates; running a second, AI-gated discovery pass with softer metadata matching.
+  Internet Archive: 2 cached candidate(s) (independent source cache, age 0m).
+  Wikimedia Commons: 9 cached candidate(s) (independent source cache, age 0m).
+  NASA: 0 cached candidate(s) (independent source cache, age 0m).
+  Library of Congress: skipped during persisted cooldown (437s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (10s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (48s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (55s remaining); no stale cache available.
+  Pixabay: 25 cached candidate(s) (independent source cache, age 0m).
+  Internet Archive: 2 cached candidate(s) (independent source cache, age 0m).
+  Wikimedia Commons: 9 cached candidate(s) (independent source cache, age 0m).
+  NASA: 0 cached candidate(s) (independent source cache, age 0m).
+  Library of Congress: skipped during persisted cooldown (437s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (10s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (48s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (55s remaining); no stale cache available.
+  Pixabay: 25 cached candidate(s) (independent source cache, age 0m).
+  Internet Archive: 0 cached candidate(s) (independent source cache, age 25m).
+  Wikimedia Commons: 17 cached candidate(s) (independent source cache, age 25m).
+  NASA: 6 cached candidate(s) (independent source cache, age 25m).
+  Library of Congress: skipped during persisted cooldown (437s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (10s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (48s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (55s remaining); no stale cache available.
+  Pixabay: 22 cached candidate(s) (independent source cache, age 25m).
+  Internet Archive: 1 cached candidate(s) (independent source cache, age 0m).
+  Wikimedia Commons: 20 cached candidate(s) (independent source cache, age 0m).
+  NASA: 0 cached candidate(s) (independent source cache, age 0m).
+  Library of Congress: skipped during persisted cooldown (437s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (10s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (48s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (55s remaining); no stale cache available.
+  Pixabay: 22 cached candidate(s) (independent source cache, age 0m).
+  Internet Archive: 1 cached candidate(s) (independent source cache, age 0m).
+  Wikimedia Commons: 1 cached candidate(s) (independent source cache, age 0m).
+  NASA: 0 cached candidate(s) (independent source cache, age 0m).
+  Library of Congress: skipped during persisted cooldown (437s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (10s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (48s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (55s remaining); no stale cache available.
+  Pixabay: 25 cached candidate(s) (independent source cache, age 0m).
+  Internet Archive: 1 cached candidate(s) (independent source cache, age 0m).
+  Wikimedia Commons: 16 cached candidate(s) (independent source cache, age 0m).
+  NASA: 0 cached candidate(s) (independent source cache, age 0m).
+  Library of Congress: skipped during persisted cooldown (437s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (10s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (48s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (55s remaining); no stale cache available.
+  Pixabay: 25 cached candidate(s) (independent source cache, age 0m).
+  Source deduplication: 1 duplicate candidate(s) removed.
+  Internet Archive: 2 cached candidate(s) (independent source cache, age 0m).
+  Wikimedia Commons: 9 cached candidate(s) (independent source cache, age 0m).
+  NASA: 0 cached candidate(s) (independent source cache, age 0m).
+  Library of Congress: skipped during persisted cooldown (437s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (10s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (48s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (55s remaining); no stale cache available.
+  Pixabay: 25 cached candidate(s) (independent source cache, age 0m).
+  Internet Archive: 0 cached candidate(s) (independent source cache, age 24m).
+  Wikimedia Commons: 4 cached candidate(s) (independent source cache, age 24m).
+  NASA: 0 cached candidate(s) (independent source cache, age 24m).
+  Library of Congress: skipped during persisted cooldown (437s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (10s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (48s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (55s remaining); no stale cache available.
+  Pixabay: 25 cached candidate(s) (independent source cache, age 24m).
+Scene 3: footage discovery summary — strict=586, relaxed=0, ranked=9, partial-metadata-for-visual-review=0, visual-check-limit=26; filtered=resolution:94, duration:4, relevance:382
+Scene 3: portrait metadata hints=0; orientation deferred to downloaded-file ffprobe=6.
+Scene 3: 26 metadata-qualified candidate(s) across 8 search variants; checking up to 6 candidates.
+  Candidate rank 1: Wikimedia Commons ID=159618309 score=0.92 match=1/1 query='files' metadata=File:Add Media files using csv file syntax in QS3.0.webm Add Media files using csv file syntax in QS3.0 
+  Candidate rank 2: Pixabay ID=164603 score=0.78 match=1/1 query='files' metadata=archive, old files, history, library https://pixabay.com/videos/id-164603/
+  Candidate rank 3: Wikimedia Commons ID=180319266 score=0.92 match=1/1 query='files' metadata=File:Congressman Thomas Massie on Epstein Files Transparency Act Release Deadline - 12-18-2025.webm Congressman Thomas Massie on Epstein Files Transparency Act 
+  Candidate rank 4: Pixabay ID=51843 score=0.27 match=1/3 query='files 1998 film' metadata=subscribe, youtube, button, subscribers, channel, technology, videos, green screen, diy, effect, visual effect, camera, film https://pixabay.com/videos/id-51843
+  Candidate rank 5: Wikimedia Commons ID=97919044 score=0.92 match=1/1 query='files' metadata=File:How to Upload Files to the Wikimedia Commons in Assamese.webm How to Upload Files to the Wikimedia Commons in Assamese 
+Scene 3: candidate download budget=900 MB (metadata relevance 0.92).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 13.2% measured (RPD 995/1000, TPM 1057/8000)
+  Selected next: Groq key 1 (qwen/qwen3.8-27b)
+Visual verifier: quota-aware selection -> Groq key 1 (qwen/qwen3.8-27b) (attempt 1/3)...
+Visual verifier Groq key 1 (qwen/qwen3.8-27b) returned HTTP 429; temporary rate limit; retry after provider reset. It will be reconsidered after 30s. Detail: Groq visual verification HTTP 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 4486, Requested 3120. Please try again in 5.194285714s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing","type":"tokens","code":"rate_limit_exceeded"}} 
+Scene 3: candidate rejected/skipped (Wikimedia Commons): All visual verification routes failed for this candidate. Groq visual verification HTTP 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 4486, Requested 3120. Please try again in 5.194285714s. Need m
+Scene 3: every visual verifier failed for this candidate (policy isolate_scene); the scene is isolated instead of ending the run. An outage never turns an unchecked clip into approved footage.
+Scene 3: no verified relevant footage (Visual verification was unavailable for this scene: All visual verification routes failed for this candidate. Groq visual verification HTTP 429: {"error":{"message":"Rate limit reached for model `qwen). The scene is left for the documented code-visual fallback; available real footage is never replaced.
+Scene 4: semantic research plan (7 visual need(s)) added 3 need-specific query variant(s).
+Scene 4: applying metadata anchors independently to each of 8 search variants.
+  Coverr: 0 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'chrono trigger game cartridge' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'chrono trigger game' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'chrono trigger' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'chrono trigger' produced 1 candidate(s).
+  Wikimedia Commons: 1 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (426s remaining); no stale cache available.
+Openverse temporarily unavailable; persisted cooldown for 60s.
+  Openverse search unavailable for 'chrono trigger game cartridge': 404 Client Error: Not Found for url: https://api.openverse.org/v1/videos/?q=chrono+trigger+game+cartridge&page_size=10&license_type=commercial%2Cmodification
+  Web Search: skipped during persisted cooldown (37s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (44s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'chrono trigger game' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'chrono trigger' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'chrono' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'chrono trigger' produced 1 candidate(s).
+  Wikimedia Commons: 1 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (421s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (55s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (32s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (39s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'chrono' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: 20 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (418s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (52s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (30s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (37s remaining); no stale cache available.
+  Pixabay: 1 candidate(s); source result cached.
+  Source deduplication: 1 duplicate candidate(s) removed.
+  Internet Archive: 30 item(s) matched 'chrono trigger' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'chrono' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: 1 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (417s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (51s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (28s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (35s remaining); no stale cache available.
+  Pixabay: 6 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'chrono trigger snes box art' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'chrono trigger snes' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'chrono trigger' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'chrono trigger' produced 1 candidate(s).
+  Wikimedia Commons: 1 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (410s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (44s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (21s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (28s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'chrono trigger snes' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'chrono trigger' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'chrono' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'chrono trigger' produced 1 candidate(s).
+  Wikimedia Commons: 1 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (405s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (39s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (16s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (23s remaining); no stale cache available.
+  Pixabay: 6 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'chrono trigger close' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'chrono trigger' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'chrono' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'chrono trigger' produced 1 candidate(s).
+  Wikimedia Commons: 1 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (400s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (34s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (12s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (19s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 0 cached candidate(s) (independent source cache, age 25m).
+  Wikimedia Commons: 4 cached candidate(s) (independent source cache, age 25m).
+  NASA: 0 cached candidate(s) (independent source cache, age 25m).
+  Library of Congress: skipped during persisted cooldown (400s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (34s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (12s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (19s remaining); no stale cache available.
+  Pixabay: 25 cached candidate(s) (independent source cache, age 25m).
+Scene 4: strict metadata produced 4 candidates; running a second, AI-gated discovery pass with softer metadata matching.
+  Internet Archive: 0 cached candidate(s) (independent source cache, age 1m).
+  Wikimedia Commons: 1 cached candidate(s) (independent source cache, age 0m).
+  NASA: 0 cached candidate(s) (independent source cache, age 0m).
+  Library of Congress: skipped during persisted cooldown (400s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (34s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (12s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (19s remaining); no stale cache available.
+  Pixabay: 25 cached candidate(s) (independent source cache, age 0m).
+  Internet Archive: 0 cached candidate(s) (independent source cache, age 0m).
+  Wikimedia Commons: 1 cached candidate(s) (independent source cache, age 0m).
+  NASA: 0 cached candidate(s) (independent source cache, age 0m).
+  Library of Congress: skipped during persisted cooldown (400s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (34s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (12s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (19s remaining); no stale cache available.
+  Pixabay: 25 cached candidate(s) (independent source cache, age 0m).
+  Internet Archive: 0 cached candidate(s) (independent source cache, age 0m).
+  Wikimedia Commons: 20 cached candidate(s) (independent source cache, age 0m).
+  NASA: 0 cached candidate(s) (independent source cache, age 0m).
+  Library of Congress: skipped during persisted cooldown (400s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (34s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (12s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (19s remaining); no stale cache available.
+  Pixabay: 1 cached candidate(s) (independent source cache, age 0m).
+  Source deduplication: 1 duplicate candidate(s) removed.
+  Internet Archive: 0 cached candidate(s) (independent source cache, age 0m).
+  Wikimedia Commons: 1 cached candidate(s) (independent source cache, age 0m).
+  NASA: 0 cached candidate(s) (independent source cache, age 0m).
+  Library of Congress: skipped during persisted cooldown (400s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (34s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (12s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (18s remaining); no stale cache available.
+  Pixabay: 6 cached candidate(s) (independent source cache, age 0m).
+  Internet Archive: 0 cached candidate(s) (independent source cache, age 0m).
+  Wikimedia Commons: 1 cached candidate(s) (independent source cache, age 0m).
+  NASA: 0 cached candidate(s) (independent source cache, age 0m).
+  Library of Congress: skipped during persisted cooldown (400s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (34s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (12s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (18s remaining); no stale cache available.
+  Pixabay: 25 cached candidate(s) (independent source cache, age 0m).
+  Internet Archive: 0 cached candidate(s) (independent source cache, age 0m).
+  Wikimedia Commons: 1 cached candidate(s) (independent source cache, age 0m).
+  NASA: 0 cached candidate(s) (independent source cache, age 0m).
+  Library of Congress: skipped during persisted cooldown (400s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (34s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (12s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (18s remaining); no stale cache available.
+  Pixabay: 6 cached candidate(s) (independent source cache, age 0m).
+  Internet Archive: 0 cached candidate(s) (independent source cache, age 0m).
+  Wikimedia Commons: 1 cached candidate(s) (independent source cache, age 0m).
+  NASA: 0 cached candidate(s) (independent source cache, age 0m).
+  Library of Congress: skipped during persisted cooldown (400s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (34s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (12s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (18s remaining); no stale cache available.
+  Pixabay: 25 cached candidate(s) (independent source cache, age 0m).
+  Internet Archive: 0 cached candidate(s) (independent source cache, age 25m).
+  Wikimedia Commons: 4 cached candidate(s) (independent source cache, age 25m).
+  NASA: 0 cached candidate(s) (independent source cache, age 25m).
+  Library of Congress: skipped during persisted cooldown (400s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (34s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (12s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (18s remaining); no stale cache available.
+  Pixabay: 25 cached candidate(s) (independent source cache, age 25m).
+Scene 4: trying 6 additional subject-preserving fallback searches.
+  Internet Archive: 30 item(s) matched 'scientist conducting outdoor field research' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'scientist conducting outdoor' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'scientist conducting' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'scientist conducting' produced 18 candidate(s).
+  Wikimedia Commons: 18 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (392s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (26s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (3s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (10s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 1 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'field researcher recording' produced 6 candidate(s).
+  Wikimedia Commons: 6 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (388s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (22s remaining); no stale cache available.
+  DuckDuckGo web discovery returned no usable result page (unknown).
+  Google web discovery returned no usable result page (unknown).
+  Web Search: 0 candidate(s); source result cached.
+  Google Search: skipped during persisted cooldown (3s remaining); no stale cache available.
+  Pixabay: Pixabay reached its local request ceiling (48) for this run.
+  Internet Archive: 30 item(s) matched 'research team monitoring scientific instruments outdoors' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'research team monitoring' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: relaxed query 'research team' produced 1 candidate(s).
+  Internet Archive: 1 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'research team monitoring' produced 20 candidate(s).
+  Wikimedia Commons: 20 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (374s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (8s remaining); no stale cache available.
+  DuckDuckGo web discovery returned no usable result page (unknown).
+  Google web discovery returned no usable result page (unknown).
+  Web Search: 0 candidate(s); source result cached.
+  DuckDuckGo web discovery returned no usable result page (unknown).
+Web Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+  Google web discovery unavailable (rate_limited): 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Dresearch%2Bteam%2Bmonitoring%2Bscientific%2Binstruments
+  Google Search: 0 candidate(s); source result cached.
+  Pixabay: Pixabay reached its local request ceiling (48) for this run.
+  Internet Archive: 30 item(s) matched 'weather station sensors monitoring equipment' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'weather station sensors' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'weather station' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'weather station sensors' produced 20 candidate(s).
+  Wikimedia Commons: 20 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (357s remaining); no stale cache available.
+Openverse temporarily unavailable; persisted cooldown for 60s.
+  Openverse search unavailable for 'weather station sensors and monitoring equipment': 404 Client Error: Not Found for url: https://api.openverse.org/v1/videos/?q=weather+station+sensors+and+monitoring+equipment&page_size=10&license_type=commercial%2Cmodification
+  Web Search: skipped during persisted cooldown (80s remaining); no stale cache available.
+Google Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+Google Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+  Google Search search unavailable for 'weather station sensors and monitoring equipment': 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Dweather%2Bstation%2Bsensors%2Band%2Bmonitoring%2Bequipment%2Bfiletype%253Amp4%2B%2528%2522public%2Bdomain%2522%2BOR%2B%2522Creative%2BCommons%2522%2BOR%2BCC0%2BOR%2B%2522CC%2BBY%2522%2529%26num%3D30%26filter%3D0&q=EgQUQVakGJukstgGIjCgbqEeoBwtOLcWSIQq9w4dGeOInnXWUOgkcUmLZ_sGUJh4zxFWbaYgV6ItW7MD66oyAnJSWgFDYPbLwf_e67OGtAE
+  Pixabay: Pixabay reached its local request ceiling (48) for this run.
+  Internet Archive: 1 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'temperature humidity data' produced 17 candidate(s).
+  Wikimedia Commons: 17 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (352s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (55s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (75s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (85s remaining); no stale cache available.
+  Pixabay: Pixabay reached its local request ceiling (48) for this run.
+  Internet Archive: 1 candidate(s); source result cached.
+  Wikimedia Commons: 2 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (349s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (53s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (73s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (83s remaining); no stale cache available.
+  Pixabay: Pixabay reached its local request ceiling (48) for this run.
+Scene 4: footage discovery summary — strict=409, relaxed=7, ranked=16, partial-metadata-for-visual-review=15, visual-check-limit=26; filtered=metadata:30, resolution:21, relevance:274, context:1
+Scene 4: portrait metadata hints=0; orientation deferred to downloaded-file ffprobe=7.
+Scene 4: 54 metadata-qualified candidate(s) across 14 search variants; checking up to 7 candidates.
+  Candidate rank 1: Pixabay ID=22070 score=0.48 match=2/3 query='scientist conducting outdoor field research' metadata=tornado, storm, field, twister, funnel, weather, extreme weather, storm chasing, nature, mother nature, destruction, thunderstorm, hurricane, typhoon, natural d
+  Candidate rank 2: Wikimedia Commons ID=181801524 score=0.36 match=3/3 query='temperature humidity data logger field equipment' metadata=File:GEOS-FP Relative Humidity (December 2025).webm Weather models begin their forecasts by integrating observations from ground stations, aircraft, balloons, a
+  Candidate rank 3: Internet Archive ID=pbs-kids-field-trip-radio-station score=0.29 match=2/3 query='temperature humidity data logger field equipment' metadata=PBS Kids Field Trip: Radio Station 2011 PBS Kids PBS Kids
+  Candidate rank 4: Pixabay ID=56997 score=0.48 match=2/3 query='scientist conducting outdoor field research' metadata=flowers, plant, meadow, floral, nature, garden, outdoor, grass, field, sunlight, season, park, botany, blossom https://pixabay.com/videos/id-56997/
+  Candidate rank 5: Wikimedia Commons ID=71196996 score=0.34 match=1/3 query='scientist conducting outdoor field research' metadata=File:CDC Thailand HIV STD Laboratory Research.webm A video highlighting CDC’s response to the HIV/AIDS epidemic and the benefits of developing a state-of-the-ar
+Scene 4: candidate download budget=180 MB (metadata relevance 0.48).
+Scene 4: candidate rejected/skipped (Pixabay): Pixabay reached its local request ceiling (48) for this run.
+Scene 4: candidate download budget=180 MB (metadata relevance 0.36).
+Scene 4: candidate rejected/skipped (Wikimedia Commons): All visual verification routes failed for this candidate. All visual AI routes are disabled or cooling down.
+Scene 4: every visual verifier failed for this candidate (policy isolate_scene); the scene is isolated instead of ending the run. An outage never turns an unchecked clip into approved footage.
+Scene 4: no verified relevant footage (Visual verification was unavailable for this scene: All visual verification routes failed for this candidate. All visual AI routes are disabled or cooling down.). The scene is left for the documented code-visual fallback; available real footage is never replaced.
+Scene 5: footage search skipped because visual verification is unavailable in this run; the scene is left for the documented code-visual fallback.
+Scene 6: footage search skipped because visual verification is unavailable in this run; the scene is left for the documented code-visual fallback.
+Footage discovery report: 2037 raw candidate(s), 104 unique, 27 downloaded, 0 passed visual review. Flags: duplicate_heavy, provider_down:Google Search,Library of Congress,Openverse,Web Search, provider_down:Library of Congress,Openverse, provider_down:Openverse, visual_selection_too_strict.
+Visual verifiers that rejected candidates with confidence 0.00: Cloudflare=3, Cloudflare=4, Groq=17.
+Visual verification outage: scene(s) 3, 4, 5, 6 could not be verified because no visual route answered. Those scenes are left to the documented fallback; no clip was approved without a verdict. Policy: isolate_scene.
+Footage verification report: 0/2 approved by AI Vision, 0 candidate(s) rejected for an unconfirmed licence.
+Visual plan: 0 scene(s) covered by footage, 6 documented code visual(s).
+Traceback (most recent call last):
+  File "/home/runner/work/auto-documentary-video/auto-documentary-video/main.py", line 10648, in run_with_diagnostics
+    main()
+  File "/home/runner/work/auto-documentary-video/auto-documentary-video/main.py", line 10509, in main
+    _share = enforce_code_visual_share(plan)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/auto-documentary-video/auto-documentary-video/main.py", line 9838, in enforce_code_visual_share
+    raise RuntimeError(
+RuntimeError: 6 of 6 scene(s) would be generated visuals (100%), above MAX_CODE_VISUAL_SHARE=60%. The run stops instead of shipping a film that is mostly diagrams. Raise MAX_CODE_VISUAL_SHARE deliberately, or supply topics/footage the archives can actually match.
+Markdown cleanup: no generated upgrade/validation files found.

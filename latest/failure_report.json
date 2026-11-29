@@ -2,9 +2,9 @@
   "status": "failed",
   "current_stage": "footage_search_download_and_visual_verification",
   "error_type": "RuntimeError",
-  "error_message": "4 of 6 scene(s) would be generated visuals (67%), above MAX_CODE_VISUAL_SHARE=60%. The run stops instead of shipping a film that is mostly diagrams. Raise MAX_CODE_VISUAL_SHARE deliberately, or supply topics/footage the archives can actually match.",
-  "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/main.py\", line 10585, in run_with_diagnostics\n    main()\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/main.py\", line 10446, in main\n    _share = enforce_code_visual_share(plan)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/main.py\", line 9775, in enforce_code_visual_share\n    raise RuntimeError(\nRuntimeError: 4 of 6 scene(s) would be generated visuals (67%), above MAX_CODE_VISUAL_SHARE=60%. The run stops instead of shipping a film that is mostly diagrams. Raise MAX_CODE_VISUAL_SHARE deliberately, or supply topics/footage the archives can actually match.\n",
-  "finished_at_epoch": 1795978323.616721,
+  "error_message": "6 of 6 scene(s) would be generated visuals (100%), above MAX_CODE_VISUAL_SHARE=60%. The run stops instead of shipping a film that is mostly diagrams. Raise MAX_CODE_VISUAL_SHARE deliberately, or supply topics/footage the archives can actually match.",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/main.py\", line 10648, in run_with_diagnostics\n    main()\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/main.py\", line 10509, in main\n    _share = enforce_code_visual_share(plan)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/main.py\", line 9838, in enforce_code_visual_share\n    raise RuntimeError(\nRuntimeError: 6 of 6 scene(s) would be generated visuals (100%), above MAX_CODE_VISUAL_SHARE=60%. The run stops instead of shipping a film that is mostly diagrams. Raise MAX_CODE_VISUAL_SHARE deliberately, or supply topics/footage the archives can actually match.\n",
+  "finished_at_epoch": 1795985960.3909106,
   "configuration": {
     "project_release": "MM6",
     "visual_verification_required": true,
@@ -29,21 +29,21 @@
       "Pixabay"
     ],
     "footage_source_requests": {
-      "Coverr": 9,
-      "Internet Archive": 121,
-      "Wikimedia Commons": 108,
-      "NASA": 48,
-      "Library of Congress": 7,
-      "Openverse": 9,
-      "Web Search": 24,
-      "Google Search": 10,
+      "Coverr": 8,
+      "Internet Archive": 116,
+      "Wikimedia Commons": 98,
+      "NASA": 63,
+      "Library of Congress": 4,
+      "Openverse": 8,
+      "Web Search": 26,
+      "Google Search": 12,
       "Pixabay": 48
     },
     "footage_source_cooldowns_seconds": {
-      "Library of Congress": 1142,
-      "Openverse": 52,
-      "Web Search": 24,
-      "Google Search": 24
+      "Library of Congress": 344,
+      "Openverse": 47,
+      "Web Search": 67,
+      "Google Search": 77
     },
     "quota_capacity": [
       {
@@ -70,7 +70,7 @@
         "scope": "Gemini::686c1eb68c95",
         "circuit": "open",
         "category": "quota_exhausted",
-        "retry_after_seconds": 47276.3,
+        "retry_after_seconds": 39638.8,
         "reason": "daily/period quota exhausted; the route stays unavailable until its reset",
         "exhausted": true,
         "remaining_ratio": 0.0,
@@ -80,10 +80,10 @@
         "scope": "Groq::d37dcb776c4a",
         "circuit": "open",
         "category": "rate_limit_temporary",
-        "retry_after_seconds": 232.3,
-        "reason": "Groq rate limit reached; retry after about 259s",
+        "retry_after_seconds": 341.8,
+        "reason": "Groq rate limit reached; retry after about 432s",
         "exhausted": false,
-        "remaining_ratio": 0.445375,
+        "remaining_ratio": 0.43925,
         "last_status": 429
       },
       {
@@ -112,16 +112,6 @@
         "category": null,
         "retry_after_seconds": 0.0,
         "reason": "not yet observed",
-        "exhausted": false,
-        "remaining_ratio": null,
-        "last_status": null
-      },
-      {
-        "scope": "OpenRouterModel::f8b3da0d012b",
-        "circuit": "half_open",
-        "category": "rate_limit_temporary",
-        "retry_after_seconds": 0.0,
-        "reason": "OpenRouter upstream shared pool throttled; retry after about 60s",
         "exhausted": false,
         "remaining_ratio": null,
         "last_status": null
@@ -177,14 +167,14 @@
         "state": "open",
         "category": "quota_exhausted",
         "reason": "daily/period quota exhausted; the route stays unavailable until its reset",
-        "retry_after_seconds": 47276.258633304
+        "retry_after_seconds": 39638.811349674
       },
       {
         "scope": "Groq::d37dcb776c4a",
         "state": "open",
         "category": "rate_limit_temporary",
-        "reason": "Groq rate limit reached; retry after about 259s",
-        "retry_after_seconds": 232.29050304199973
+        "reason": "Groq rate limit reached; retry after about 432s",
+        "retry_after_seconds": 341.7600933489998
       },
       {
         "scope": "OpenRouterAccount::0baf2d3a933f",
@@ -205,13 +195,6 @@
         "state": "closed",
         "category": null,
         "reason": "not yet observed",
-        "retry_after_seconds": 0.0
-      },
-      {
-        "scope": "OpenRouterModel::f8b3da0d012b",
-        "state": "half_open",
-        "category": "rate_limit_temporary",
-        "reason": "OpenRouter upstream shared pool throttled; retry after about 60s",
         "retry_after_seconds": 0.0
       },
       {
@@ -238,18 +221,12 @@
     ],
     "visual_readiness": {
       "stage": "footage stage",
-      "checked_at": "2026-11-29T18:12:51.520812+00:00",
-      "usable_routes": 4,
+      "checked_at": "2026-11-29T20:22:15.789008+00:00",
+      "usable_routes": 3,
       "usable": [
         {
           "provider": "Groq",
           "route": "Groq key 1 (qwen/qwen3.8-27b)",
-          "probe": "not_checked",
-          "probe_detail": "used the measurements recorded earlier in this run"
-        },
-        {
-          "provider": "OpenRouter",
-          "route": "OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free)",
           "probe": "not_checked",
           "probe_detail": "used the measurements recorded earlier in this run"
         },
@@ -268,12 +245,20 @@
       ],
       "blocked": [
         {
+          "provider": "OpenRouter",
+          "route": "OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free)",
+          "reason": "$100 of $100 remaining",
+          "category": null,
+          "circuit": "closed",
+          "retry_after_seconds": null
+        },
+        {
           "provider": "Gemini",
           "route": "Gemini key 1 (gemini-3.8-flash)",
           "reason": "daily/period quota exhausted; the route stays unavailable until its reset",
           "category": "quota_exhausted",
           "circuit": "open",
-          "retry_after_seconds": 49628.4
+          "retry_after_seconds": 41863.4
         }
       ],
       "recoverable_routes": 0,
@@ -302,7 +287,7 @@
           "scope": "Gemini::686c1eb68c95",
           "circuit": "open",
           "category": "quota_exhausted",
-          "retry_after_seconds": 49628.4,
+          "retry_after_seconds": 41863.4,
           "reason": "daily/period quota exhausted; the route stays unavailable until its reset",
           "exhausted": true,
           "remaining_ratio": 0.0,
@@ -313,19 +298,19 @@
           "circuit": "closed",
           "category": null,
           "retry_after_seconds": 0.0,
-          "reason": "RPD 999/1000, TPM 2827/8000",
+          "reason": "RPD 999/1000, TPM 3755/8000",
           "exhausted": false,
-          "remaining_ratio": 0.353375,
+          "remaining_ratio": 0.469375,
           "last_status": 200
         },
         {
           "scope": "OpenRouterAccount::0baf2d3a933f",
-          "circuit": "closed",
-          "category": null,
+          "circuit": "half_open",
+          "category": "quota_exhausted",
           "retry_after_seconds": 0.0,
-          "reason": "not yet observed",
-          "exhausted": false,
-          "remaining_ratio": null,
+          "reason": "OpenRouter free-model daily account quota exhausted",
+          "exhausted": true,
+          "remaining_ratio": 0.0,
           "last_status": null
         },
         {
@@ -336,7 +321,7 @@
           "reason": "$100 of $100 remaining",
           "exhausted": false,
           "remaining_ratio": 1.0,
-          "last_status": 200
+          "last_status": 429
         },
         {
           "scope": "OpenRouterModel::3b9040735193",
@@ -390,6 +375,7 @@
     "visual_outage": {
       "policy": "isolate_scene",
       "scenes": [
+        3,
         4,
         5,
         6
@@ -400,16 +386,15 @@
     "max_code_visual_share": 0.6,
     "code_visual_share": {
       "scenes": 6,
-      "generated": 4,
-      "footage": 2,
-      "share": 0.6666666666666666,
+      "generated": 6,
+      "footage": 0,
+      "share": 1.0,
       "max_share": 0.6
     },
     "visual_zero_verdicts": {
-      "OpenRouter::d4b3058318::nvidia/nemotron-3.5-super-vl:free": 9,
-      "Cloudflare::5cf9eb7118": 2,
-      "Cloudflare::071869b9af": 2,
-      "Groq::3e6ef62e97": 6
+      "Cloudflare::5cf9eb7118": 4,
+      "Cloudflare::071869b9af": 3,
+      "Groq::3e6ef62e97": 17
     },
     "frame_image_limits": {
       "groq": 3,

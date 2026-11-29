@@ -1,6 +1,6 @@
 {
   "schema": "mm7-footage-verification",
-  "generated_at": "2026-11-29T18:52:03+00:00",
+  "generated_at": "2026-11-29T20:59:20+00:00",
   "vision_required": true,
   "vision_providers": [
     "Groq (1 key(s), qwen/qwen3.8-27b)",
@@ -10,522 +10,158 @@
     "Cloudflare Workers AI (2 key pair(s), @cf/meta/llama-3.2-11b-vision-instruct)"
   ],
   "license_required": true,
-  "scene_count": 3,
-  "approved_scenes": 2,
+  "scene_count": 2,
+  "approved_scenes": 0,
   "unverified_scenes": [
+    5,
     6
   ],
   "scenes": [
     {
-      "scene": 2,
-      "narration": "Ants are easily identified by their geniculate antennae and the distinctive node-like structure that forms their slender waists.",
-      "visual_query": "ant close-up",
-      "accepted": {
-        "source": "Internet Archive",
-        "id": "ants-feeding",
-        "title": "🐜",
-        "page_url": "https://archive.org/details/ants-feeding",
-        "file_url": "https://archive.org/download/ants-feeding/spider%20and%20ants.ia.mp4",
-        "media_file": "output/footage/scene_02.mp4",
-        "license": {
-          "status": "confirmed",
-          "name": "CC0",
-          "url": "https://creativecommons.org/publicdomain/zero/1.0/",
-          "source_url": "https://archive.org/details/ants-feeding",
-          "provider": "Internet Archive",
-          "provider_host": "archive.org",
-          "evidence": "CC0",
-          "attribution_required": false,
-          "attribution_text": "🐜, Unknown, Internet Archive, CC0",
-          "reuse_allowed": true,
-          "commercial_use": true,
-          "modifications_allowed": true,
-          "family": "public_domain",
-          "verification_status": "license_verified",
-          "credit": {
-            "source": "Internet Archive",
-            "creator": "Unknown",
-            "title": "🐜",
-            "page_url": "https://archive.org/details/ants-feeding",
-            "direct_url": "https://archive.org/download/ants-feeding/spider%20and%20ants.ia.mp4",
-            "license_name": "CC0",
-            "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-            "attribution": "🐜, Unknown, Internet Archive, CC0",
-            "requires_attribution": false,
-            "verification_status": "license_verified",
-            "commercial_use": true,
-            "modifications_allowed": true
-          },
-          "checked": true,
-          "notes": "Explicit reusable licence named by the source."
-        }
-      },
+      "scene": 5,
+      "narration": "Chrono Trigger earned critical acclaim for its multiple endings, side‑quests, and a soundtrack composed by Yasunori Mitsuda with help from Nobuo Uematsu. The game’s innovative battle system and detailed graphics set a new standard for fourth‑generation console gaming.",
+      "visual_query": "Yasunori Mitsuda composing music",
+      "accepted": null,
       "visual_research": {
-        "scene": null,
-        "subject": "ant close-up",
-        "entities": [
-          {
-            "name": "ant",
-            "canonical": "ant",
-            "type": "organism",
-            "matched": "ants",
-            "position": 30,
-            "aliases": [
-              "ant",
-              "ant",
-              "ants"
-            ],
-            "historic_names": [],
-            "scientific_names": [
-              "Formicidae",
-              "Camponotus",
-              "Formica"
-            ],
-            "modern_terms": [],
-            "local_names": {
-              "id": "semut"
-            },
-            "disambiguation": [
-              "eusocial insect"
-            ],
-            "archive_terms": [
-              "ant colony macro"
-            ]
-          },
-          {
-            "name": "Antarctica",
-            "canonical": "antarctica",
-            "type": "place",
-            "matched": "antarctica",
-            "position": 825,
-            "aliases": [
-              "antarctica",
-              "Antarctica",
-              "Antarctic"
-            ],
-            "historic_names": [
-              "Antarctic expedition 1910s"
-            ],
-            "scientific_names": [],
-            "modern_terms": [
-              "Antarctic ice sheet"
-            ],
-            "local_names": {
-              "id": "Antartika"
-            },
-            "disambiguation": [
-              "southern polar continent"
-            ],
-            "archive_terms": [
-              "Antarctica historical expedition film"
-            ]
-          }
-        ],
-        "action": "build discover hunt",
-        "environment": "",
-        "period": "",
-        "period_terms": [],
-        "shot_types": [
-          "close_up"
-        ],
-        "needs": [
-          {
-            "id": "organism:ant",
-            "label": "Close view of ant",
-            "relation": "the organism itself",
-            "queries": [
-              "ant close up",
-              "ant colony macro",
-              "Formicidae footage",
-              "Camponotus footage",
-              "ant in natural habitat"
-            ]
-          },
-          {
-            "id": "habitat:ant",
-            "label": "Habitat around ant",
-            "relation": "the environment the organism lives in",
-            "queries": [
-              "ant habitat wide shot",
-              "ant colony in nature"
-            ]
-          },
-          {
-            "id": "place:antarctica",
-            "label": "Location: Antarctica",
-            "relation": "the place the narration names",
-            "queries": [
-              "Antarctic expedition 1910s",
-              "Antarctica aerial view",
-              "Antarctic ice sheet",
-              "Antarctica landscape"
-            ]
-          },
-          {
-            "id": "action:build",
-            "label": "Visible action: build",
-            "relation": "what is happening in the scene, shown as an action",
-            "queries": [
-              "construction site workers",
-              "machine assembly line close up",
-              "ant close-up build"
-            ]
-          }
+        "subject": "Yasunori Mitsuda composing music",
+        "action": "playing keyboard in studio",
+        "environment": "recording studio",
+        "period": "1990s",
+        "alternatives": [
+          "Nobuo Uematsu at piano"
         ],
         "keywords": [
-          "ant",
-          "Antarctica",
-          "close"
+          "composer",
+          "soundtrack",
+          "video game"
         ],
         "disambiguation": [
-          "eusocial insect",
-          "southern polar continent"
+          "film composer, not game"
         ],
         "negative_terms": [
           "cartoon",
-          "animation",
-          "cgi",
-          "illustration",
-          "slideshow",
-          "logo",
-          "meme",
-          "video game",
-          "green screen",
-          "template",
-          "map",
-          "cartoon map",
-          "zoo enclosure",
-          "toy"
+          "diagram"
         ],
-        "alternatives": [
-          "ant close-up",
-          "ant antennae"
-        ],
-        "source_preference": [
-          "Wikimedia Commons",
-          "Internet Archive",
-          "Openverse",
-          "Library of Congress"
-        ],
-        "language": "en"
+        "entities": [
+          {
+            "name": "Yasunori Mitsuda",
+            "canonical": "yasunori mitsuda",
+            "type": "person",
+            "matched": "yasunori mitsuda",
+            "aliases": [
+              "Yasunori Mitsuda"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          },
+          {
+            "name": "Nobuo Uematsu",
+            "canonical": "nobuo uematsu",
+            "type": "person",
+            "matched": "nobuo uematsu",
+            "aliases": [
+              "Nobuo Uematsu"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          }
+        ]
       },
-      "credit": {
-        "source": "Internet Archive",
-        "creator": "Unknown",
-        "title": "🐜",
-        "page_url": "https://archive.org/details/ants-feeding",
-        "direct_url": "https://archive.org/download/ants-feeding/spider%20and%20ants.ia.mp4",
-        "license_name": "CC0",
-        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-        "attribution": "🐜, Unknown, Internet Archive, CC0",
-        "requires_attribution": false,
-        "verification_status": "license_verified",
-        "commercial_use": true,
-        "modifications_allowed": true,
-        "scene": 2,
-        "selected_file": "output/footage/scene_02.mp4"
-      },
+      "credit": null,
       "verification": {
-        "status": "approved",
-        "visual_status": "visual_verified",
-        "crop_status": "reframe_ready",
-        "asset_status": "asset_approved",
-        "crop_failure": {
-          "status": "crop_failed_api",
-          "detail": "No vision provider produced a safe dynamic crop plan. Groq visual verification HTTP 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1200. The request's expected output tokens exceed the enforced limit; reduce max_tokens (or the request's expec",
-          "fallback": "whole_frame_fit_9x16"
-        },
-        "method": "Groq key 1 (qwen/qwen3.8-27b) + crop tracker  Vision",
-        "provider": "Groq key 1 (qwen/qwen3.8-27b) + crop tracker ",
-        "confidence": 0.95,
-        "reason": "The frames clearly show a macro close-up of ants (Formicidae) feeding on a liquid source, with visible body segments and legs. This matches the primary visual query for an ant close-up and is supported by the source metadata tags for 'ant' and 'formicidae'. | Whole-frame 9:16 fit (nothing cropped) verified via whole-frame fit (no crop) (0.95): The complete frame is rendered, so no verified content is cut away.",
-        "query": "formicidae close",
-        "frames": [
-          "output/vision/scene_02/frame_01_115.58s.jpg",
-          "output/vision/scene_02/frame_02_288.94s.jpg",
-          "output/vision/scene_02/frame_03_462.30s.jpg"
-        ],
-        "frame_count": 3,
+        "status": "unavailable",
+        "provider": null,
+        "confidence": null,
+        "reason": "Visual verification was unavailable for this scene after All visual verification routes failed for this candidate. All visual AI routes are disabled or cooling down.",
         "rejected_candidates": 0
       },
       "rejected_candidates": [],
       "license_rejections": [],
-      "queries_tried": [
-        "ant close",
-        "formicidae close",
-        "ant",
-        "ant antennae",
-        "formicidae antennae",
-        "antennae ant",
-        "ant habitat wide shot",
-        "Antarctic expedition 1910s"
-      ],
-      "reused_from_scene": null
-    },
-    {
-      "scene": 3,
-      "narration": "More than 13,800 of an estimated total of 22,000 species have been described.",
-      "visual_query": "ant species diversity",
-      "accepted": {
-        "source": "Pixabay",
-        "id": "100569",
-        "title": null,
-        "page_url": "https://pixabay.com/videos/id-100569/",
-        "file_url": "https://cdn.pixabay.com/video/2021/12/14/100569-657153151_large.mp4",
-        "media_file": "output/footage/scene_03.mp4",
-        "license": {
-          "status": "confirmed",
-          "name": "Pixabay Content License",
-          "url": "https://pixabay.com/service/license-summary/",
-          "source_url": "https://pixabay.com/videos/id-100569/",
-          "provider": "Pixabay",
-          "provider_host": "pixabay.com",
-          "evidence": "Pixabay Content License",
-          "attribution_required": false,
-          "attribution_text": "SlimeyFox, Pixabay, Pixabay Content License",
-          "reuse_allowed": true,
-          "commercial_use": true,
-          "modifications_allowed": true,
-          "family": "stock_license",
-          "verification_status": "license_verified",
-          "credit": {
-            "source": "Pixabay",
-            "creator": "SlimeyFox",
-            "title": "",
-            "page_url": "https://pixabay.com/videos/id-100569/",
-            "direct_url": "https://cdn.pixabay.com/video/2021/12/14/100569-657153151_large.mp4",
-            "license_name": "Pixabay Content License",
-            "license_url": "https://pixabay.com/service/license-summary/",
-            "attribution": "SlimeyFox, Pixabay, Pixabay Content License",
-            "requires_attribution": false,
-            "verification_status": "license_verified",
-            "commercial_use": true,
-            "modifications_allowed": true
-          },
-          "checked": true,
-          "notes": "Explicit reusable licence named by the source."
-        }
-      },
-      "visual_research": {
-        "scene": null,
-        "subject": "ant species diversity",
-        "entities": [
-          {
-            "name": "ant",
-            "canonical": "ant",
-            "type": "organism",
-            "matched": "ants",
-            "position": 30,
-            "aliases": [
-              "ant",
-              "ant",
-              "ants"
-            ],
-            "historic_names": [],
-            "scientific_names": [
-              "Formicidae",
-              "Camponotus",
-              "Formica"
-            ],
-            "modern_terms": [],
-            "local_names": {
-              "id": "semut"
-            },
-            "disambiguation": [
-              "eusocial insect"
-            ],
-            "archive_terms": [
-              "ant colony macro"
-            ]
-          },
-          {
-            "name": "Antarctica",
-            "canonical": "antarctica",
-            "type": "place",
-            "matched": "antarctica",
-            "position": 825,
-            "aliases": [
-              "antarctica",
-              "Antarctica",
-              "Antarctic"
-            ],
-            "historic_names": [
-              "Antarctic expedition 1910s"
-            ],
-            "scientific_names": [],
-            "modern_terms": [
-              "Antarctic ice sheet"
-            ],
-            "local_names": {
-              "id": "Antartika"
-            },
-            "disambiguation": [
-              "southern polar continent"
-            ],
-            "archive_terms": [
-              "Antarctica historical expedition film"
-            ]
-          }
-        ],
-        "action": "build discover hunt",
-        "environment": "",
-        "period": "",
-        "period_terms": [],
-        "shot_types": [
-          "wide"
-        ],
-        "needs": [
-          {
-            "id": "organism:ant",
-            "label": "Close view of ant",
-            "relation": "the organism itself",
-            "queries": [
-              "ant close up",
-              "ant colony macro",
-              "Formicidae footage",
-              "Camponotus footage",
-              "ant in natural habitat"
-            ]
-          },
-          {
-            "id": "habitat:ant",
-            "label": "Habitat around ant",
-            "relation": "the environment the organism lives in",
-            "queries": [
-              "ant habitat wide shot",
-              "ant colony in nature"
-            ]
-          },
-          {
-            "id": "place:antarctica",
-            "label": "Location: Antarctica",
-            "relation": "the place the narration names",
-            "queries": [
-              "Antarctic expedition 1910s",
-              "Antarctica aerial view",
-              "Antarctic ice sheet",
-              "Antarctica landscape"
-            ]
-          },
-          {
-            "id": "action:build",
-            "label": "Visible action: build",
-            "relation": "what is happening in the scene, shown as an action",
-            "queries": [
-              "construction site workers",
-              "machine assembly line close up",
-              "ant species diversity build"
-            ]
-          }
-        ],
-        "keywords": [
-          "ant",
-          "Antarctica",
-          "species",
-          "diversity"
-        ],
-        "disambiguation": [
-          "eusocial insect",
-          "southern polar continent"
-        ],
-        "negative_terms": [
-          "cartoon",
-          "animation",
-          "cgi",
-          "illustration",
-          "slideshow",
-          "logo",
-          "meme",
-          "video game",
-          "green screen",
-          "template",
-          "map",
-          "cartoon map",
-          "zoo enclosure",
-          "toy"
-        ],
-        "alternatives": [
-          "ant species diversity",
-          "ant classification chart"
-        ],
-        "source_preference": [
-          "Wikimedia Commons",
-          "Internet Archive",
-          "Openverse",
-          "Library of Congress"
-        ],
-        "language": "en"
-      },
-      "credit": {
-        "source": "Pixabay",
-        "creator": "SlimeyFox",
-        "title": "",
-        "page_url": "https://pixabay.com/videos/id-100569/",
-        "direct_url": "https://cdn.pixabay.com/video/2021/12/14/100569-657153151_large.mp4",
-        "license_name": "Pixabay Content License",
-        "license_url": "https://pixabay.com/service/license-summary/",
-        "attribution": "SlimeyFox, Pixabay, Pixabay Content License",
-        "requires_attribution": false,
-        "verification_status": "license_verified",
-        "commercial_use": true,
-        "modifications_allowed": true,
-        "scene": 3,
-        "selected_file": "output/footage/scene_03.mp4"
-      },
-      "verification": {
-        "status": "approved",
-        "visual_status": "visual_verified",
-        "crop_status": "reframe_ready",
-        "asset_status": "asset_approved",
-        "crop_failure": {
-          "status": "crop_failed_api",
-          "detail": "No vision provider produced a safe dynamic crop plan. Groq visual verification HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 6856, Requested 6930. Please try again in 58.165714285s. Need more tokens? Upgrade to Dev Tier today at https://cons",
-          "fallback": "whole_frame_fit_9x16"
-        },
-        "method": "Groq key 1 (qwen/qwen3.8-27b) + crop tracker  Vision",
-        "provider": "Groq key 1 (qwen/qwen3.8-27b) + crop tracker ",
-        "confidence": 0.9,
-        "reason": "The frames show a clear macro shot of a group of ants on a wooden surface, which directly matches the primary visual query for 'ant species diversity' and the narration regarding ant species. The source metadata explicitly tags the footage with 'ant', 'species', and 'macro', providing strong provenance support for the visual content. | Whole-frame 9:16 fit (nothing cropped) verified via whole-frame fit (no crop) (0.90): The complete frame is rendered, so no verified content is cut away.",
-        "query": "ant species",
-        "frames": [
-          "output/vision/scene_03/frame_01_7.32s.jpg",
-          "output/vision/scene_03/frame_02_18.30s.jpg",
-          "output/vision/scene_03/frame_03_29.29s.jpg"
-        ],
-        "frame_count": 3,
-        "rejected_candidates": 1
-      },
-      "rejected_candidates": [
-        {
-          "source": "Wikimedia Commons",
-          "id": "73108379",
-          "title": "File:Ant in Slow Motion.webm",
-          "query": "ant",
-          "status": "rejected",
-          "provider": "Groq key 1 (qwen/qwen3.8-27b)",
-          "confidence": 0.0,
-          "reason": "The frames show a close-up of a textured gray surface (likely asphalt or concrete) and do not contain any visible ants or biological subjects, failing to match the primary visual query for ant species diversity."
-        }
-      ],
-      "license_rejections": [],
-      "queries_tried": [
-        "ant species diversity",
-        "formicidae species diversity",
-        "ant",
-        "ant species",
-        "ant classification chart",
-        "formicidae classification chart",
-        "ant close up",
-        "ant habitat wide shot"
-      ],
-      "reused_from_scene": null
+      "queries_tried": [],
+      "reused_from_scene": null,
+      "verification_unavailable": true
     },
     {
       "scene": 6,
-      "narration": "If you enjoyed learning about the fascinating world of ants, follow us for the next documentary and share your thoughts in the comments.",
-      "visual_query": "call to action",
+      "narration": "Both The X‑Files and Chrono Trigger invited audiences to imagine worlds where hidden forces shape destiny, leaving a legacy that still inspires new creators. Follow us for the next deep dive and share your thoughts in the comments.",
+      "visual_query": "Fans cosplaying X‑Files and Chrono Trigger",
       "accepted": null,
-      "visual_research": {},
+      "visual_research": {
+        "subject": "Fans cosplaying X‑Files and Chrono Trigger",
+        "action": "dressed as characters, posing for photos",
+        "environment": "convention hall",
+        "alternatives": [
+          "Retro gaming convention crowd"
+        ],
+        "keywords": [
+          "fans",
+          "cosplay",
+          "X‑Files",
+          "Chrono Trigger"
+        ],
+        "disambiguation": [
+          "actors, not characters"
+        ],
+        "negative_terms": [
+          "cartoon",
+          "diagram"
+        ],
+        "entities": [
+          {
+            "name": "Fans",
+            "canonical": "fans",
+            "type": "person",
+            "matched": "fans",
+            "aliases": [
+              "Fans"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          },
+          {
+            "name": "The X‑Files",
+            "canonical": "the x‑files",
+            "type": "organization",
+            "matched": "the x‑files",
+            "aliases": [
+              "The X‑Files"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          },
+          {
+            "name": "Chrono Trigger",
+            "canonical": "chrono trigger",
+            "type": "object",
+            "matched": "chrono trigger",
+            "aliases": [
+              "Chrono Trigger"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          }
+        ]
+      },
       "credit": null,
       "verification": {
         "status": "unavailable",
