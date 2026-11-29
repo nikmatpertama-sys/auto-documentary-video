@@ -1,0 +1,167 @@
+{
+  "claims": [
+    {
+      "claim": "Ants are eusocial insects of the family Formicidae, sharing ancestry with wasps and bees, and they have colonised almost every landmass on Earth, except Antarctica.",
+      "kind": "",
+      "verdict": "supported",
+      "evidence": "Description of ants and their colonization",
+      "quote": "Ants are eusocial insects of the family Formicidae and, along with the related wasps and bees, belong to the order Hymenoptera. Ants have colonised almost every landmass on Earth. The only places lacking indigenous ants are Antarctica and a few remote or inhospitable islands.",
+      "source": {
+        "id": "S3",
+        "title": "Ant",
+        "url": "https://en.wikipedia.org/wiki/Ant"
+      },
+      "evidence_type": "source_quote"
+    },
+    {
+      "claim": "With over 13,800 described species out of an estimated total of 22,000, ants form colonies that range in size from a few dozen individuals often living in small natural cavities to highly organised colonies that may occupy large territories with a sizeable nest.",
+      "kind": "",
+      "verdict": "supported",
+      "evidence": "Number of ant species and colony sizes",
+      "quote": "More than 13,800 of an estimated total of 22,000 species have been described. Ants form colonies that range in size from a few dozen individuals often living in small natural cavities to highly organised colonies that may occupy large territories with a sizeable nest",
+      "source": {
+        "id": "S3",
+        "title": "Ant",
+        "url": "https://en.wikipedia.org/wiki/Ant"
+      },
+      "evidence_type": "source_quote"
+    },
+    {
+      "claim": "These colonies consist of various castes of sterile, wingless females, most of which are workers, as well as soldiers and other specialised groups.",
+      "kind": "",
+      "verdict": "supported",
+      "evidence": "Description of ant colonies",
+      "quote": "Typical colonies consist of various castes of sterile, wingless females, most of which are workers (ergates), as well as soldiers (dinergates) and other specialised groups.",
+      "source": {
+        "id": "S3",
+        "title": "Ant",
+        "url": "https://en.wikipedia.org/wiki/Ant"
+      },
+      "evidence_type": "source_quote"
+    },
+    {
+      "claim": "Nearly all ant colonies also have some fertile males called drones and one or more fertile females called queens.",
+      "kind": "",
+      "verdict": "supported",
+      "evidence": "Description of ant colonies",
+      "quote": "Nearly all ant colonies also have some fertile males called 'drones' and one or more fertile females called 'queens' (gynes).",
+      "source": {
+        "id": "S3",
+        "title": "Ant",
+        "url": "https://en.wikipedia.org/wiki/Ant"
+      },
+      "evidence_type": "source_quote"
+    },
+    {
+      "claim": "The colonies are described as superorganisms because the ants appear to operate as a unified entity, collectively working together to support the colony.",
+      "kind": "",
+      "verdict": "supported",
+      "evidence": "Description of ant colonies as superorganisms",
+      "quote": "The colonies are described as superorganisms because the ants appear to operate as a unified entity, collectively working together to support the colony.",
+      "source": {
+        "id": "S3",
+        "title": "Ant",
+        "url": "https://en.wikipedia.org/wiki/Ant"
+      },
+      "evidence_type": "source_quote"
+    },
+    {
+      "claim": "Army ants illustrate a nomadic twist on this social structure: their colonies never build permanent nests, instead they move constantly, launching massive raids where thousands of ants hunt together.",
+      "kind": "",
+      "verdict": "supported",
+      "evidence": "Description of army ant behavior",
+      "quote": "Because of their aggressive predatory foraging groups, known as 'raids', a huge number of ants forage simultaneously over a limited area. Another shared feature is that, unlike most ant species, army ants do not construct permanent nests; an army ant colony moves almost incessantly over the time it exists.",
+      "source": {
+        "id": "S4",
+        "title": "Army ant",
+        "url": "https://en.wikipedia.org/wiki/Army_ant"
+      },
+      "evidence_type": "source_quote"
+    },
+    {
+      "claim": "This unique behaviour is an example of convergent evolution, where different species have developed similar traits in response to similar environmental pressures.",
+      "kind": "",
+      "verdict": "supported",
+      "evidence": "Explanation of convergent evolution in army ants",
+      "quote": "This syndrome is often referred to as 'legionary behaviour', and may be an example of convergent evolution.",
+      "source": {
+        "id": "S4",
+        "title": "Army ant",
+        "url": "https://en.wikipedia.org/wiki/Army_ant"
+      },
+      "evidence_type": "source_quote"
+    },
+    {
+      "claim": "With their highly organised colonies and complex social structures, ants are a fascinating example of evolutionary success.",
+      "kind": "",
+      "verdict": "supported",
+      "evidence": "General description of ants",
+      "quote": "Their success in so many environments has been attributed to",
+      "source": {
+        "id": "S3",
+        "title": "Ant",
+        "url": "https://en.wikipedia.org/wiki/Ant"
+      },
+      "evidence_type": "source_quote"
+    }
+  ],
+  "checked": 8,
+  "supported": 8,
+  "unsupported": 0,
+  "contradicted": 0,
+  "sourced_supports": 8,
+  "general_knowledge_supports": 0,
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Semut",
+      "url": "https://id.wikipedia.org/wiki/Semut"
+    },
+    {
+      "id": "S2",
+      "title": "Semut tentara",
+      "url": "https://id.wikipedia.org/wiki/Semut_tentara"
+    },
+    {
+      "id": "S3",
+      "title": "Ant",
+      "url": "https://en.wikipedia.org/wiki/Ant"
+    },
+    {
+      "id": "S4",
+      "title": "Army ant",
+      "url": "https://en.wikipedia.org/wiki/Army_ant"
+    }
+  ],
+  "overall": "pass",
+  "checked_at": "2026-11-29T20:38:10+00:00",
+  "provider": "Cloudflare AI key pair 1",
+  "research_articles": [
+    {
+      "title": "Semut",
+      "url": "https://id.wikipedia.org/wiki/Semut"
+    },
+    {
+      "title": "Semut tentara",
+      "url": "https://id.wikipedia.org/wiki/Semut_tentara"
+    },
+    {
+      "title": "Ant",
+      "url": "https://en.wikipedia.org/wiki/Ant"
+    },
+    {
+      "title": "Army ant",
+      "url": "https://en.wikipedia.org/wiki/Army_ant"
+    }
+  ],
+  "claim_source": "semantic:Cloudflare AI key pair 2",
+  "coverage": {
+    "script_sentences": 9,
+    "claimed_sentences": 8,
+    "non_factual_sentences": 1,
+    "uncovered_sentences": [],
+    "coverage": 1.0
+  },
+  "skipped_sentences": [],
+  "status": "checked"
+}

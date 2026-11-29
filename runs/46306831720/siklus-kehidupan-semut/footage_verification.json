@@ -1,0 +1,926 @@
+{
+  "schema": "mm7-footage-verification",
+  "generated_at": "2026-11-29T21:21:01+00:00",
+  "vision_required": true,
+  "vision_providers": [
+    "Groq (1 key(s), qwen/qwen3.8-27b)",
+    "OpenRouter (1 key(s), nvidia/nemotron-3.5-super-vl:free)",
+    "OpenRouter backup model (google/gemma-4-31b-it:free)",
+    "Gemini (1 key(s), gemini-3.8-flash)",
+    "Cloudflare Workers AI (2 key pair(s), @cf/meta/llama-3.2-11b-vision-instruct)"
+  ],
+  "license_required": true,
+  "scene_count": 4,
+  "approved_scenes": 3,
+  "unverified_scenes": [
+    6
+  ],
+  "scenes": [
+    {
+      "scene": 1,
+      "narration": "Ants are eusocial insects of the family Formicidae, sharing ancestry with wasps and bees, and they have colonised almost every landmass on Earth, except Antarctica.",
+      "visual_query": "ant trail on forest floor",
+      "accepted": {
+        "source": "Pixabay",
+        "id": "152054",
+        "title": null,
+        "page_url": "https://pixabay.com/videos/id-152054/",
+        "file_url": "https://cdn.pixabay.com/video/2023/02/24/152054-802166731_large.mp4",
+        "media_file": "output/footage/scene_01.mp4",
+        "license": {
+          "status": "confirmed",
+          "name": "Pixabay Content License",
+          "url": "https://pixabay.com/service/license-summary/",
+          "source_url": "https://pixabay.com/videos/id-152054/",
+          "provider": "Pixabay",
+          "provider_host": "pixabay.com",
+          "evidence": "Pixabay Content License",
+          "attribution_required": false,
+          "attribution_text": "fotoblend, Pixabay, Pixabay Content License",
+          "reuse_allowed": true,
+          "commercial_use": true,
+          "modifications_allowed": true,
+          "family": "stock_license",
+          "verification_status": "license_verified",
+          "credit": {
+            "source": "Pixabay",
+            "creator": "fotoblend",
+            "title": "",
+            "page_url": "https://pixabay.com/videos/id-152054/",
+            "direct_url": "https://cdn.pixabay.com/video/2023/02/24/152054-802166731_large.mp4",
+            "license_name": "Pixabay Content License",
+            "license_url": "https://pixabay.com/service/license-summary/",
+            "attribution": "fotoblend, Pixabay, Pixabay Content License",
+            "requires_attribution": false,
+            "verification_status": "license_verified",
+            "commercial_use": true,
+            "modifications_allowed": true
+          },
+          "checked": true,
+          "notes": "Explicit reusable licence named by the source."
+        }
+      },
+      "visual_research": {
+        "scene": null,
+        "subject": "ant trail on forest floor",
+        "entities": [
+          {
+            "name": "ant",
+            "canonical": "ant",
+            "type": "organism",
+            "matched": "ants",
+            "position": 26,
+            "aliases": [
+              "ant",
+              "ant",
+              "ants"
+            ],
+            "historic_names": [],
+            "scientific_names": [
+              "Formicidae",
+              "Camponotus",
+              "Formica"
+            ],
+            "modern_terms": [],
+            "local_names": {
+              "id": "semut"
+            },
+            "disambiguation": [
+              "eusocial insect"
+            ],
+            "archive_terms": [
+              "ant colony macro"
+            ]
+          }
+        ],
+        "action": "build hunt",
+        "environment": "forest",
+        "period": "",
+        "period_terms": [],
+        "shot_types": [
+          "process"
+        ],
+        "needs": [
+          {
+            "id": "organism:ant",
+            "label": "Close view of ant",
+            "relation": "the organism itself",
+            "queries": [
+              "ant close up",
+              "ant colony macro",
+              "Formicidae footage",
+              "Camponotus footage",
+              "ant in natural habitat"
+            ]
+          },
+          {
+            "id": "habitat:ant",
+            "label": "Habitat around ant",
+            "relation": "the environment the organism lives in",
+            "queries": [
+              "ant habitat wide shot",
+              "ant colony in nature"
+            ]
+          },
+          {
+            "id": "action:build",
+            "label": "Visible action: build",
+            "relation": "what is happening in the scene, shown as an action",
+            "queries": [
+              "construction site workers",
+              "machine assembly line close up",
+              "ant trail on forest floor build"
+            ]
+          },
+          {
+            "id": "environment",
+            "label": "Setting: forest",
+            "relation": "the environment around the scene's subject",
+            "queries": [
+              "forest wide shot",
+              "forest documentary footage"
+            ]
+          }
+        ],
+        "keywords": [
+          "ant",
+          "trail",
+          "forest",
+          "floor"
+        ],
+        "disambiguation": [
+          "eusocial insect"
+        ],
+        "negative_terms": [
+          "cartoon",
+          "animation",
+          "cgi",
+          "illustration",
+          "slideshow",
+          "logo",
+          "meme",
+          "video game",
+          "green screen",
+          "template",
+          "zoo enclosure",
+          "toy"
+        ],
+        "alternatives": [
+          "ant mound entrance with workers",
+          "ants crossing a leaf litter path"
+        ],
+        "source_preference": [
+          "Wikimedia Commons",
+          "Internet Archive",
+          "Openverse"
+        ],
+        "language": "en"
+      },
+      "credit": {
+        "source": "Pixabay",
+        "creator": "fotoblend",
+        "title": "",
+        "page_url": "https://pixabay.com/videos/id-152054/",
+        "direct_url": "https://cdn.pixabay.com/video/2023/02/24/152054-802166731_large.mp4",
+        "license_name": "Pixabay Content License",
+        "license_url": "https://pixabay.com/service/license-summary/",
+        "attribution": "fotoblend, Pixabay, Pixabay Content License",
+        "requires_attribution": false,
+        "verification_status": "license_verified",
+        "commercial_use": true,
+        "modifications_allowed": true,
+        "scene": 1,
+        "selected_file": "output/footage/scene_01.mp4"
+      },
+      "verification": {
+        "status": "approved",
+        "visual_status": "visual_verified",
+        "crop_status": "reframe_ready",
+        "asset_status": "asset_approved",
+        "crop_failure": {
+          "status": "crop_failed_api",
+          "detail": "No vision provider produced a safe dynamic crop plan. Groq visual verification HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 6583, Requested 6947. Please try again in 55.971428571s. Need more tokens? Upgrade to Dev Tier today at https://cons",
+          "fallback": "whole_frame_fit_9x16"
+        },
+        "method": "Groq key 1 (qwen/qwen3.8-27b) + crop tracker  Vision",
+        "provider": "Groq key 1 (qwen/qwen3.8-27b) + crop tracker ",
+        "confidence": 0.95,
+        "reason": "The frames clearly show a dense trail of ants crawling on a small conifer sprig and the surrounding forest floor, which matches the primary visual query. The source metadata explicitly tags the footage with 'ant', 'forest floor', and 'wood ant', supporting the visual evidence. | Whole-frame 9:16 fit (nothing cropped) verified via whole-frame fit (no crop) (0.95): The complete frame is rendered, so no verified content is cut away.",
+        "query": "ant",
+        "frames": [
+          "output/vision/scene_01/frame_01_3.40s.jpg",
+          "output/vision/scene_01/frame_02_8.50s.jpg",
+          "output/vision/scene_01/frame_03_13.60s.jpg"
+        ],
+        "frame_count": 3,
+        "rejected_candidates": 2
+      },
+      "rejected_candidates": [
+        {
+          "source": "Wikimedia Commons",
+          "id": "73108379",
+          "title": "File:Ant in Slow Motion.webm",
+          "query": "ant",
+          "status": "rejected",
+          "provider": "Groq key 1 (qwen/qwen3.8-27b)",
+          "confidence": 0.0,
+          "reason": "The frames show a blurry, out-of-focus gray texture (likely a ground surface) with no visible ants, ant trail, or forest environment. The main subject required by the query is absent."
+        },
+        {
+          "source": "Internet Archive",
+          "id": "miteiya-kya-kalyug-ka-ant-hone-wala-hai_202007",
+          "title": "Miteiya Kya Kalyug Ka Ant Hone Wala Hai",
+          "query": "ant",
+          "status": "rejected",
+          "provider": "Groq key 1 (qwen/qwen3.8-27b)",
+          "confidence": 1.0,
+          "reason": "The frames show a classical oil painting of a human figure, not real footage of ants or a forest floor. The source metadata confirms this is a video about religious topics (Kalyug), which is completely unrelated to the visual query."
+        }
+      ],
+      "license_rejections": [
+        {
+          "source": "Library of Congress",
+          "id": "http://www.loc.gov/item/2021692327/",
+          "title": "Sujatha Gidla: 2018 National Book Festival",
+          "page_url": "http://www.loc.gov/item/2021692327/",
+          "status": "unconfirmed",
+          "evidence": "(no licence metadata supplied by the provider)"
+        },
+        {
+          "source": "Library of Congress",
+          "id": "http://www.loc.gov/item/afc2001001.116064/",
+          "title": "Clara Anne Nicolosi Collection",
+          "page_url": "http://www.loc.gov/item/afc2001001.116064/",
+          "status": "unconfirmed",
+          "evidence": "(no licence metadata supplied by the provider)"
+        },
+        {
+          "source": "Library of Congress",
+          "id": "http://www.loc.gov/item/2021692327/",
+          "title": "Sujatha Gidla: 2018 National Book Festival",
+          "page_url": "http://www.loc.gov/item/2021692327/",
+          "status": "unconfirmed",
+          "evidence": "(no licence metadata supplied by the provider)"
+        }
+      ],
+      "queries_tried": [
+        "ant trail forest floor",
+        "ant trail forest",
+        "ants trail forest",
+        "ant",
+        "ant mound entrance workers",
+        "ant mound entrance",
+        "ant close up",
+        "ant habitat wide shot"
+      ],
+      "reused_from_scene": null
+    },
+    {
+      "scene": 2,
+      "narration": "With over 13,800 described species out of an estimated total of 22,000, ants form colonies that range in size from a few dozen individuals often living in small natural cavities to highly organised colonies that may occupy large territories with a sizeable nest.",
+      "visual_query": "expansive network of ant nests in grassland",
+      "accepted": {
+        "source": "Pixabay",
+        "id": "15649",
+        "title": null,
+        "page_url": "https://pixabay.com/videos/id-15649/",
+        "file_url": "https://cdn.pixabay.com/video/2018/04/16/15649-265858371_large.mp4",
+        "media_file": "output/footage/scene_02.mp4",
+        "license": {
+          "status": "confirmed",
+          "name": "Pixabay Content License",
+          "url": "https://pixabay.com/service/license-summary/",
+          "source_url": "https://pixabay.com/videos/id-15649/",
+          "provider": "Pixabay",
+          "provider_host": "pixabay.com",
+          "evidence": "Pixabay Content License",
+          "attribution_required": false,
+          "attribution_text": "adege, Pixabay, Pixabay Content License",
+          "reuse_allowed": true,
+          "commercial_use": true,
+          "modifications_allowed": true,
+          "family": "stock_license",
+          "verification_status": "license_verified",
+          "credit": {
+            "source": "Pixabay",
+            "creator": "adege",
+            "title": "",
+            "page_url": "https://pixabay.com/videos/id-15649/",
+            "direct_url": "https://cdn.pixabay.com/video/2018/04/16/15649-265858371_large.mp4",
+            "license_name": "Pixabay Content License",
+            "license_url": "https://pixabay.com/service/license-summary/",
+            "attribution": "adege, Pixabay, Pixabay Content License",
+            "requires_attribution": false,
+            "verification_status": "license_verified",
+            "commercial_use": true,
+            "modifications_allowed": true
+          },
+          "checked": true,
+          "notes": "Explicit reusable licence named by the source."
+        }
+      },
+      "visual_research": {
+        "scene": null,
+        "subject": "expansive network of ant nests in grassland",
+        "entities": [
+          {
+            "name": "ant",
+            "canonical": "ant",
+            "type": "organism",
+            "matched": "ants",
+            "position": 26,
+            "aliases": [
+              "ant",
+              "ant",
+              "ants"
+            ],
+            "historic_names": [],
+            "scientific_names": [
+              "Formicidae",
+              "Camponotus",
+              "Formica"
+            ],
+            "modern_terms": [],
+            "local_names": {
+              "id": "semut"
+            },
+            "disambiguation": [
+              "eusocial insect"
+            ],
+            "archive_terms": [
+              "ant colony macro"
+            ]
+          }
+        ],
+        "action": "build hunt",
+        "environment": "",
+        "period": "",
+        "period_terms": [],
+        "shot_types": [
+          "process"
+        ],
+        "needs": [
+          {
+            "id": "organism:ant",
+            "label": "Close view of ant",
+            "relation": "the organism itself",
+            "queries": [
+              "ant close up",
+              "ant colony macro",
+              "Formicidae footage",
+              "Camponotus footage",
+              "ant in natural habitat"
+            ]
+          },
+          {
+            "id": "habitat:ant",
+            "label": "Habitat around ant",
+            "relation": "the environment the organism lives in",
+            "queries": [
+              "ant habitat wide shot",
+              "ant colony in nature"
+            ]
+          },
+          {
+            "id": "action:build",
+            "label": "Visible action: build",
+            "relation": "what is happening in the scene, shown as an action",
+            "queries": [
+              "construction site workers",
+              "machine assembly line close up",
+              "expansive network of ant nests in grassland build"
+            ]
+          }
+        ],
+        "keywords": [
+          "ant",
+          "expansive",
+          "network",
+          "nests",
+          "grassland"
+        ],
+        "disambiguation": [
+          "eusocial insect"
+        ],
+        "negative_terms": [
+          "cartoon",
+          "animation",
+          "cgi",
+          "illustration",
+          "slideshow",
+          "logo",
+          "meme",
+          "video game",
+          "green screen",
+          "template",
+          "zoo enclosure",
+          "toy"
+        ],
+        "alternatives": [
+          "ground covered with numerous ant hills",
+          "field dotted with ant mounds"
+        ],
+        "source_preference": [
+          "Wikimedia Commons",
+          "Internet Archive",
+          "Openverse"
+        ],
+        "language": "en"
+      },
+      "credit": {
+        "source": "Pixabay",
+        "creator": "adege",
+        "title": "",
+        "page_url": "https://pixabay.com/videos/id-15649/",
+        "direct_url": "https://cdn.pixabay.com/video/2018/04/16/15649-265858371_large.mp4",
+        "license_name": "Pixabay Content License",
+        "license_url": "https://pixabay.com/service/license-summary/",
+        "attribution": "adege, Pixabay, Pixabay Content License",
+        "requires_attribution": false,
+        "verification_status": "license_verified",
+        "commercial_use": true,
+        "modifications_allowed": true,
+        "scene": 2,
+        "selected_file": "output/footage/scene_02.mp4"
+      },
+      "verification": {
+        "status": "approved",
+        "visual_status": "visual_verified",
+        "crop_status": "reframe_ready",
+        "asset_status": "asset_approved",
+        "crop_failure": {
+          "status": "crop_failed_api",
+          "detail": "No vision provider produced a safe dynamic crop plan. Groq visual verification HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 3216, Requested 6977. Please try again in 27.368571428s. Need more tokens? Upgrade to Dev Tier today at https://cons",
+          "fallback": "whole_frame_fit_9x16"
+        },
+        "method": "Groq key 1 (qwen/qwen3.8-27b) + crop tracker  Vision",
+        "provider": "Groq key 1 (qwen/qwen3.8-27b) + crop tracker ",
+        "confidence": 0.85,
+        "reason": "The frames clearly show an ant nest structure (anthill) with visible ants crawling on the surface, which matches the primary visual query for ant nests and the narration describing ant colonies. The source metadata explicitly tags the footage as 'ants, anthill, ants nest', supporting the identification. | Whole-frame 9:16 fit (nothing cropped) verified via whole-frame fit (no crop) (0.85): The complete frame is rendered, so no verified content is cut away.",
+        "query": "ant",
+        "frames": [
+          "output/vision/scene_02/frame_01_3.28s.jpg",
+          "output/vision/scene_02/frame_02_8.19s.jpg",
+          "output/vision/scene_02/frame_03_13.10s.jpg"
+        ],
+        "frame_count": 3,
+        "rejected_candidates": 2
+      },
+      "rejected_candidates": [
+        {
+          "source": "Wikimedia Commons",
+          "id": "73108379",
+          "title": "File:Ant in Slow Motion.webm",
+          "query": "ant",
+          "status": "rejected",
+          "provider": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)",
+          "confidence": 0.0,
+          "reason": "the image shows a close-up of a gray surface with no visible signs of ant nests or grassland"
+        },
+        {
+          "source": "Internet Archive",
+          "id": "miteiya-kya-kalyug-ka-ant-hone-wala-hai_202007",
+          "title": "Miteiya Kya Kalyug Ka Ant Hone Wala Hai",
+          "query": "ant",
+          "status": "rejected",
+          "provider": "Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)",
+          "confidence": 0.0,
+          "reason": "the image shows a person in a white shirt, not an ant nest in a grassland."
+        }
+      ],
+      "license_rejections": [
+        {
+          "source": "Library of Congress",
+          "id": "http://www.loc.gov/item/2021692327/",
+          "title": "Sujatha Gidla: 2018 National Book Festival",
+          "page_url": "http://www.loc.gov/item/2021692327/",
+          "status": "unconfirmed",
+          "evidence": "(no licence metadata supplied by the provider)"
+        },
+        {
+          "source": "Library of Congress",
+          "id": "http://www.loc.gov/item/afc2001001.116064/",
+          "title": "Clara Anne Nicolosi Collection",
+          "page_url": "http://www.loc.gov/item/afc2001001.116064/",
+          "status": "unconfirmed",
+          "evidence": "(no licence metadata supplied by the provider)"
+        },
+        {
+          "source": "Library of Congress",
+          "id": "http://www.loc.gov/item/2021692327/",
+          "title": "Sujatha Gidla: 2018 National Book Festival",
+          "page_url": "http://www.loc.gov/item/2021692327/",
+          "status": "unconfirmed",
+          "evidence": "(no licence metadata supplied by the provider)"
+        }
+      ],
+      "queries_tried": [
+        "expansive network ant nests grassland",
+        "ant expansive network",
+        "ants expansive network",
+        "ant",
+        "ground covered numerous ant hills",
+        "ground covered numerous",
+        "ant close up",
+        "ant habitat wide shot"
+      ],
+      "reused_from_scene": null
+    },
+    {
+      "scene": 3,
+      "narration": "These colonies consist of various castes of sterile, wingless females, most of which are workers, as well as soldiers and other specialised groups.",
+      "visual_query": "worker ant feeding larva",
+      "accepted": {
+        "source": "Pixabay",
+        "id": "111394",
+        "title": null,
+        "page_url": "https://pixabay.com/videos/id-111394/",
+        "file_url": "https://cdn.pixabay.com/video/2022/03/20/111394-690743292_large.mp4",
+        "media_file": "output/footage/scene_03.mp4",
+        "license": {
+          "status": "confirmed",
+          "name": "Pixabay Content License",
+          "url": "https://pixabay.com/service/license-summary/",
+          "source_url": "https://pixabay.com/videos/id-111394/",
+          "provider": "Pixabay",
+          "provider_host": "pixabay.com",
+          "evidence": "Pixabay Content License",
+          "attribution_required": false,
+          "attribution_text": "adege, Pixabay, Pixabay Content License",
+          "reuse_allowed": true,
+          "commercial_use": true,
+          "modifications_allowed": true,
+          "family": "stock_license",
+          "verification_status": "license_verified",
+          "credit": {
+            "source": "Pixabay",
+            "creator": "adege",
+            "title": "",
+            "page_url": "https://pixabay.com/videos/id-111394/",
+            "direct_url": "https://cdn.pixabay.com/video/2022/03/20/111394-690743292_large.mp4",
+            "license_name": "Pixabay Content License",
+            "license_url": "https://pixabay.com/service/license-summary/",
+            "attribution": "adege, Pixabay, Pixabay Content License",
+            "requires_attribution": false,
+            "verification_status": "license_verified",
+            "commercial_use": true,
+            "modifications_allowed": true
+          },
+          "checked": true,
+          "notes": "Explicit reusable licence named by the source."
+        }
+      },
+      "visual_research": {
+        "scene": null,
+        "subject": "worker ant feeding larva",
+        "entities": [
+          {
+            "name": "ant",
+            "canonical": "ant",
+            "type": "organism",
+            "matched": "ants",
+            "position": 26,
+            "aliases": [
+              "ant",
+              "ant",
+              "ants"
+            ],
+            "historic_names": [],
+            "scientific_names": [
+              "Formicidae",
+              "Camponotus",
+              "Formica"
+            ],
+            "modern_terms": [],
+            "local_names": {
+              "id": "semut"
+            },
+            "disambiguation": [
+              "eusocial insect"
+            ],
+            "archive_terms": [
+              "ant colony macro"
+            ]
+          }
+        ],
+        "action": "build hunt",
+        "environment": "",
+        "period": "",
+        "period_terms": [],
+        "shot_types": [
+          "process"
+        ],
+        "needs": [
+          {
+            "id": "organism:ant",
+            "label": "Close view of ant",
+            "relation": "the organism itself",
+            "queries": [
+              "ant close up",
+              "ant colony macro",
+              "Formicidae footage",
+              "Camponotus footage",
+              "ant in natural habitat"
+            ]
+          },
+          {
+            "id": "habitat:ant",
+            "label": "Habitat around ant",
+            "relation": "the environment the organism lives in",
+            "queries": [
+              "ant habitat wide shot",
+              "ant colony in nature"
+            ]
+          },
+          {
+            "id": "action:build",
+            "label": "Visible action: build",
+            "relation": "what is happening in the scene, shown as an action",
+            "queries": [
+              "construction site workers",
+              "machine assembly line close up",
+              "worker ant feeding larva build"
+            ]
+          }
+        ],
+        "keywords": [
+          "ant",
+          "worker",
+          "feeding",
+          "larva"
+        ],
+        "disambiguation": [
+          "eusocial insect"
+        ],
+        "negative_terms": [
+          "cartoon",
+          "animation",
+          "cgi",
+          "illustration",
+          "slideshow",
+          "logo",
+          "meme",
+          "video game",
+          "green screen",
+          "template",
+          "zoo enclosure",
+          "toy"
+        ],
+        "alternatives": [
+          "soldier ant guarding nest entrance",
+          "worker ant carrying a leaf fragment"
+        ],
+        "source_preference": [
+          "Wikimedia Commons",
+          "Internet Archive",
+          "Openverse"
+        ],
+        "language": "en"
+      },
+      "credit": {
+        "source": "Pixabay",
+        "creator": "adege",
+        "title": "",
+        "page_url": "https://pixabay.com/videos/id-111394/",
+        "direct_url": "https://cdn.pixabay.com/video/2022/03/20/111394-690743292_large.mp4",
+        "license_name": "Pixabay Content License",
+        "license_url": "https://pixabay.com/service/license-summary/",
+        "attribution": "adege, Pixabay, Pixabay Content License",
+        "requires_attribution": false,
+        "verification_status": "license_verified",
+        "commercial_use": true,
+        "modifications_allowed": true,
+        "scene": 3,
+        "selected_file": "output/footage/scene_03.mp4"
+      },
+      "verification": {
+        "status": "approved",
+        "visual_status": "visual_verified",
+        "crop_status": "reframe_ready",
+        "asset_status": "asset_approved",
+        "crop_failure": {
+          "status": "crop_failed_api",
+          "detail": "No vision provider produced a safe dynamic crop plan. Groq visual verification HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 6859, Requested 6925. Please try again in 58.148571428s. Need more tokens? Upgrade to Dev Tier today at https://cons",
+          "fallback": "whole_frame_fit_9x16"
+        },
+        "method": "Groq key 1 (qwen/qwen3.8-27b) + crop tracker  Vision",
+        "provider": "Groq key 1 (qwen/qwen3.8-27b) + crop tracker ",
+        "confidence": 0.85,
+        "reason": "The frames clearly show a dense colony of ants on the ground, which matches the primary subject 'ant' and the narration describing worker castes. While the specific action of 'feeding a larva' is not explicitly visible in these static frames, the footage of a bustling ant colony is a compatible and non-contradictory visual for the scene context. | Whole-frame 9:16 fit (nothing cropped) verified via whole-frame fit (no crop) (0.85): The complete frame is rendered, so no verified content is cut away.",
+        "query": "ant",
+        "frames": [
+          "output/vision/scene_03/frame_01_10.04s.jpg",
+          "output/vision/scene_03/frame_02_25.11s.jpg",
+          "output/vision/scene_03/frame_03_40.17s.jpg"
+        ],
+        "frame_count": 3,
+        "rejected_candidates": 5
+      },
+      "rejected_candidates": [
+        {
+          "source": "Wikimedia Commons",
+          "id": "73108379",
+          "title": "File:Ant in Slow Motion.webm",
+          "query": "ant",
+          "status": "rejected",
+          "provider": "Groq key 1 (qwen/qwen3.8-27b)",
+          "confidence": 0.0,
+          "reason": "The frames show a blurry, out-of-focus gray texture (likely a ground surface or wall) and do not contain any visible ants, larvae, or biological subjects, failing to match the primary visual query."
+        },
+        {
+          "source": "Internet Archive",
+          "id": "miteiya-kya-kalyug-ka-ant-hone-wala-hai_202007",
+          "title": "Miteiya Kya Kalyug Ka Ant Hone Wala Hai",
+          "query": "ant",
+          "status": "rejected",
+          "provider": "Groq key 1 (qwen/qwen3.8-27b)",
+          "confidence": 1.0,
+          "reason": "The frames show a classical painting of a human figure, not ants. The source metadata is about a religious topic (Kalyug), which is completely unrelated to the visual query of a worker ant feeding a larva."
+        },
+        {
+          "source": "Pixabay",
+          "id": "2800",
+          "title": null,
+          "query": "ant",
+          "status": "rejected",
+          "provider": "Groq key 1 (qwen/qwen3.8-27b)",
+          "confidence": 0.1,
+          "reason": "The frames show red ants on a rocky surface, but the specific action of a worker ant feeding a larva is not visible. The primary visual query requires the feeding behavior, which is absent."
+        },
+        {
+          "source": "NASA",
+          "id": "Paul Rudd Video - Horizontal",
+          "title": "Paul Rudd Explores the Quantum Realm with NASA",
+          "query": "ant",
+          "status": "failed",
+          "provider": "n/a",
+          "confidence": null,
+          "reason": "Downloaded source is neither native 9:16 nor a supported landscape source for content-aware reframing: 640x360 (aspect 1.7778)."
+        },
+        {
+          "source": "Wikimedia Commons",
+          "id": "116234697",
+          "title": "File:Ant trail on concrete kerb.webm",
+          "query": "ant",
+          "status": "rejected",
+          "provider": "Groq key 1 (qwen/qwen3.8-27b)",
+          "confidence": 0.1,
+          "reason": "The frames show ants on a concrete surface, but the primary visual query specifically requires a worker ant feeding a larva. No larva or feeding action is visible in the footage, which contradicts the specific scene requirements."
+        }
+      ],
+      "license_rejections": [
+        {
+          "source": "Library of Congress",
+          "id": "http://www.loc.gov/item/2018600163/",
+          "title": "Albert in Blunderland",
+          "page_url": "http://www.loc.gov/item/2018600163/",
+          "status": "unconfirmed",
+          "evidence": "(no licence metadata supplied by the provider)"
+        },
+        {
+          "source": "Library of Congress",
+          "id": "http://www.loc.gov/item/2021692327/",
+          "title": "Sujatha Gidla: 2018 National Book Festival",
+          "page_url": "http://www.loc.gov/item/2021692327/",
+          "status": "unconfirmed",
+          "evidence": "(no licence metadata supplied by the provider)"
+        },
+        {
+          "source": "Library of Congress",
+          "id": "http://www.loc.gov/item/afc2001001.116064/",
+          "title": "Clara Anne Nicolosi Collection",
+          "page_url": "http://www.loc.gov/item/afc2001001.116064/",
+          "status": "unconfirmed",
+          "evidence": "(no licence metadata supplied by the provider)"
+        },
+        {
+          "source": "Library of Congress",
+          "id": "http://www.loc.gov/item/2021692327/",
+          "title": "Sujatha Gidla: 2018 National Book Festival",
+          "page_url": "http://www.loc.gov/item/2021692327/",
+          "status": "unconfirmed",
+          "evidence": "(no licence metadata supplied by the provider)"
+        }
+      ],
+      "queries_tried": [
+        "worker ant feeding larva",
+        "ant worker feeding",
+        "ants worker feeding",
+        "ant",
+        "soldier ant guarding nest entrance",
+        "ant nest soldier guarding",
+        "ant close up",
+        "ant habitat wide shot"
+      ],
+      "reused_from_scene": null
+    },
+    {
+      "scene": 6,
+      "narration": "Army ants illustrate a nomadic twist on this social structure: their colonies never build permanent nests, instead they move constantly, launching massive raids where thousands of ants hunt together. This unique behaviour is an example of convergent evolution, where different species have developed similar traits in response to similar environmental pressures. With their highly organised colonies and complex social structures, ants are a fascinating example of evolutionary success. Follow us for the next documentary and share your thoughts in the comments.",
+      "visual_query": "army ant raid across leaf litter",
+      "accepted": null,
+      "visual_research": {},
+      "credit": null,
+      "verification": {
+        "status": "unavailable",
+        "provider": null,
+        "confidence": null,
+        "reason": "Visual verification was unavailable for this scene after All visual verification routes failed for this candidate. All visual AI routes are disabled or cooling down.",
+        "rejected_candidates": 0
+      },
+      "rejected_candidates": [],
+      "license_rejections": [],
+      "queries_tried": [],
+      "reused_from_scene": null,
+      "verification_unavailable": true
+    }
+  ],
+  "license_rejections": [
+    {
+      "scene": 1,
+      "source": "Library of Congress",
+      "title": "Sujatha Gidla: 2018 National Book Festival",
+      "status": "unconfirmed",
+      "evidence": "(no licence metadata supplied by the provider)"
+    },
+    {
+      "scene": 1,
+      "source": "Library of Congress",
+      "title": "Clara Anne Nicolosi Collection",
+      "status": "unconfirmed",
+      "evidence": "(no licence metadata supplied by the provider)"
+    },
+    {
+      "scene": 1,
+      "source": "Library of Congress",
+      "title": "Sujatha Gidla: 2018 National Book Festival",
+      "status": "unconfirmed",
+      "evidence": "(no licence metadata supplied by the provider)"
+    },
+    {
+      "scene": 2,
+      "source": "Library of Congress",
+      "title": "Sujatha Gidla: 2018 National Book Festival",
+      "status": "unconfirmed",
+      "evidence": "(no licence metadata supplied by the provider)"
+    },
+    {
+      "scene": 2,
+      "source": "Library of Congress",
+      "title": "Clara Anne Nicolosi Collection",
+      "status": "unconfirmed",
+      "evidence": "(no licence metadata supplied by the provider)"
+    },
+    {
+      "scene": 2,
+      "source": "Library of Congress",
+      "title": "Sujatha Gidla: 2018 National Book Festival",
+      "status": "unconfirmed",
+      "evidence": "(no licence metadata supplied by the provider)"
+    },
+    {
+      "scene": 3,
+      "source": "Library of Congress",
+      "title": "Albert in Blunderland",
+      "status": "unconfirmed",
+      "evidence": "(no licence metadata supplied by the provider)"
+    },
+    {
+      "scene": 3,
+      "source": "Library of Congress",
+      "title": "Sujatha Gidla: 2018 National Book Festival",
+      "status": "unconfirmed",
+      "evidence": "(no licence metadata supplied by the provider)"
+    },
+    {
+      "scene": 3,
+      "source": "Library of Congress",
+      "title": "Clara Anne Nicolosi Collection",
+      "status": "unconfirmed",
+      "evidence": "(no licence metadata supplied by the provider)"
+    },
+    {
+      "scene": 3,
+      "source": "Library of Congress",
+      "title": "Sujatha Gidla: 2018 National Book Festival",
+      "status": "unconfirmed",
+      "evidence": "(no licence metadata supplied by the provider)"
+    },
+    {
+      "scene": 4,
+      "source": "Library of Congress",
+      "title": "Sujatha Gidla: 2018 National Book Festival",
+      "status": "unconfirmed",
+      "evidence": "(no licence metadata supplied by the provider)"
+    },
+    {
+      "scene": 5,
+      "source": "Library of Congress",
+      "title": "Sujatha Gidla: 2018 National Book Festival",
+      "status": "unconfirmed",
+      "evidence": "(no licence metadata supplied by the provider)"
+    }
+  ],
+  "discovery_report": "footage_discovery.json",
+  "credits_manifest": "credits.json"
+}

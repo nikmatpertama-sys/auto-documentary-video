@@ -1,151 +1,159 @@
 {
-  "project_id": "This file is a trigger, not content.",
-  "title": "When TV Meets Gaming: The X‑Files and Chrono Trigger",
+  "project_id": "siklus kehidupan semut",
+  "title": "The Hidden Life Cycle of Ants",
   "topic": "",
-  "created_at": "2026-11-29T20:22:00.441266+00:00",
-  "updated_at": "2026-11-29T20:22:00.441557+00:00",
+  "created_at": "2026-11-29T20:37:31.350955+00:00",
+  "updated_at": "2026-11-29T21:22:52.069174+00:00",
   "version": 1,
   "output_dir": "output",
   "manifest_path": "output/scene_manifest.json",
   "scenes": [
     {
-      "narration": "What if a TV show and a video game both rewrote reality? The X‑Files, created by Chris Carter, followed FBI agents Fox Mulder and Dana Scully as they chased the mysterious “X‑Files”—unsolved cases steeped in the paranormal.",
-      "visual_query": "Fox Mulder and Dana Scully",
+      "narration": "Ants are eusocial insects of the family Formicidae, sharing ancestry with wasps and bees, and they have colonised almost every landmass on Earth, except Antarctica.",
+      "visual_query": "ant trail on forest floor",
       "visual_queries": [
-        "FBI agents in office",
-        "Mulder and Scully reviewing case file"
+        "ant mound entrance with workers",
+        "ants crossing a leaf litter path"
       ],
       "source_label": "Wikipedia",
-      "source_url": "https://en.wikipedia.org/wiki/The_X-Files",
-      "visual_research": {
-        "subject": "Fox Mulder and Dana Scully",
-        "action": "standing together, looking determined",
-        "environment": "FBI office interior",
-        "period": "1990s",
-        "alternatives": [
-          "agents reviewing case files"
-        ],
-        "keywords": [
-          "Mulder",
-          "Scully",
-          "FBI",
-          "agents"
-        ],
-        "disambiguation": [
-          "actors, not the actors themselves"
-        ],
-        "negative_terms": [
-          "cartoon",
-          "diagram"
-        ],
-        "entities": [
-          {
-            "name": "Fox Mulder",
-            "canonical": "fox mulder",
-            "type": "person",
-            "matched": "fox mulder",
-            "aliases": [
-              "Fox Mulder"
-            ],
-            "historic_names": [],
-            "scientific_names": [],
-            "modern_terms": [],
-            "local_names": {},
-            "disambiguation": [],
-            "archive_terms": []
-          },
-          {
-            "name": "Dana Scully",
-            "canonical": "dana scully",
-            "type": "person",
-            "matched": "dana scully",
-            "aliases": [
-              "Dana Scully"
-            ],
-            "historic_names": [],
-            "scientific_names": [],
-            "modern_terms": [],
-            "local_names": {},
-            "disambiguation": [],
-            "archive_terms": []
-          }
-        ]
-      },
+      "source_url": "https://en.wikipedia.org/wiki/Ant",
       "visual_type": "footage",
       "sentence_start": 0,
-      "sentence_end": 1,
-      "project_id": "This file is a trigger, not content.",
-      "scene_id": "scene-9f86d3be7c87",
+      "sentence_end": 0,
+      "project_id": "siklus kehidupan semut",
+      "scene_id": "scene-4afd18b45e27",
       "scene_number": 1,
       "order": 1,
       "index": 0,
       "status": "pending",
       "content": {
-        "narration": "What if a TV show and a video game both rewrote reality? The X‑Files, created by Chris Carter, followed FBI agents Fox Mulder and Dana Scully as they chased the mysterious “X‑Files”—unsolved cases steeped in the paranormal.",
+        "narration": "Ants are eusocial insects of the family Formicidae, sharing ancestry with wasps and bees, and they have colonised almost every landmass on Earth, except Antarctica.",
         "voiceover_range": {
           "start": null,
           "end": null
         },
-        "visual_need": "Fox Mulder and Dana Scully",
+        "visual_need": "ant trail on forest floor",
         "visual_target": null,
         "factual_context": null,
         "visual_queries": [
-          "FBI agents in office",
-          "Mulder and Scully reviewing case file"
+          "ant mound entrance with workers",
+          "ants crossing a leaf litter path"
         ],
         "visual_research": {
-          "subject": "Fox Mulder and Dana Scully",
-          "action": "standing together, looking determined",
-          "environment": "FBI office interior",
-          "period": "1990s",
-          "alternatives": [
-            "agents reviewing case files"
+          "scene": null,
+          "subject": "ant trail on forest floor",
+          "entities": [
+            {
+              "name": "ant",
+              "canonical": "ant",
+              "type": "organism",
+              "matched": "ants",
+              "position": 26,
+              "aliases": [
+                "ant",
+                "ant",
+                "ants"
+              ],
+              "historic_names": [],
+              "scientific_names": [
+                "Formicidae",
+                "Camponotus",
+                "Formica"
+              ],
+              "modern_terms": [],
+              "local_names": {
+                "id": "semut"
+              },
+              "disambiguation": [
+                "eusocial insect"
+              ],
+              "archive_terms": [
+                "ant colony macro"
+              ]
+            }
+          ],
+          "action": "build hunt",
+          "environment": "forest",
+          "period": "",
+          "period_terms": [],
+          "shot_types": [
+            "process"
+          ],
+          "needs": [
+            {
+              "id": "organism:ant",
+              "label": "Close view of ant",
+              "relation": "the organism itself",
+              "queries": [
+                "ant close up",
+                "ant colony macro",
+                "Formicidae footage",
+                "Camponotus footage",
+                "ant in natural habitat"
+              ]
+            },
+            {
+              "id": "habitat:ant",
+              "label": "Habitat around ant",
+              "relation": "the environment the organism lives in",
+              "queries": [
+                "ant habitat wide shot",
+                "ant colony in nature"
+              ]
+            },
+            {
+              "id": "action:build",
+              "label": "Visible action: build",
+              "relation": "what is happening in the scene, shown as an action",
+              "queries": [
+                "construction site workers",
+                "machine assembly line close up",
+                "ant trail on forest floor build"
+              ]
+            },
+            {
+              "id": "environment",
+              "label": "Setting: forest",
+              "relation": "the environment around the scene's subject",
+              "queries": [
+                "forest wide shot",
+                "forest documentary footage"
+              ]
+            }
           ],
           "keywords": [
-            "Mulder",
-            "Scully",
-            "FBI",
-            "agents"
+            "ant",
+            "trail",
+            "forest",
+            "floor"
           ],
           "disambiguation": [
-            "actors, not the actors themselves"
+            "eusocial insect"
           ],
           "negative_terms": [
             "cartoon",
-            "diagram"
+            "animation",
+            "cgi",
+            "illustration",
+            "slideshow",
+            "logo",
+            "meme",
+            "video game",
+            "green screen",
+            "template",
+            "zoo enclosure",
+            "toy"
           ],
-          "entities": [
-            {
-              "name": "Fox Mulder",
-              "canonical": "fox mulder",
-              "type": "person",
-              "matched": "fox mulder",
-              "aliases": [
-                "Fox Mulder"
-              ],
-              "historic_names": [],
-              "scientific_names": [],
-              "modern_terms": [],
-              "local_names": {},
-              "disambiguation": [],
-              "archive_terms": []
-            },
-            {
-              "name": "Dana Scully",
-              "canonical": "dana scully",
-              "type": "person",
-              "matched": "dana scully",
-              "aliases": [
-                "Dana Scully"
-              ],
-              "historic_names": [],
-              "scientific_names": [],
-              "modern_terms": [],
-              "local_names": {},
-              "disambiguation": [],
-              "archive_terms": []
-            }
-          ]
+          "alternatives": [
+            "ant mound entrance with workers",
+            "ants crossing a leaf litter path"
+          ],
+          "source_preference": [
+            "Wikimedia Commons",
+            "Internet Archive",
+            "Openverse"
+          ],
+          "language": "en"
         }
       },
       "discovery": {
@@ -156,18 +164,49 @@
         "sources": []
       },
       "asset": {
-        "path": null,
-        "hash": null,
+        "path": "output/footage/scene_01.mp4",
+        "hash": "c7ddb9e2df3073874543cb1e61345e4c9b67c0b999284dcaaf4431b130c7c1ce",
         "duration": null,
         "resolution": null,
         "format": null,
-        "license": null,
+        "license": {
+          "status": "confirmed",
+          "name": "Pixabay Content License",
+          "url": "https://pixabay.com/service/license-summary/",
+          "source_url": "https://pixabay.com/videos/id-152054/",
+          "provider": "Pixabay",
+          "provider_host": "pixabay.com",
+          "evidence": "Pixabay Content License",
+          "attribution_required": false,
+          "attribution_text": "fotoblend, Pixabay, Pixabay Content License",
+          "reuse_allowed": true,
+          "commercial_use": true,
+          "modifications_allowed": true,
+          "family": "stock_license",
+          "verification_status": "license_verified",
+          "credit": {
+            "source": "Pixabay",
+            "creator": "fotoblend",
+            "title": "",
+            "page_url": "https://pixabay.com/videos/id-152054/",
+            "direct_url": "https://cdn.pixabay.com/video/2023/02/24/152054-802166731_large.mp4",
+            "license_name": "Pixabay Content License",
+            "license_url": "https://pixabay.com/service/license-summary/",
+            "attribution": "fotoblend, Pixabay, Pixabay Content License",
+            "requires_attribution": false,
+            "verification_status": "license_verified",
+            "commercial_use": true,
+            "modifications_allowed": true
+          },
+          "checked": true,
+          "notes": "Explicit reusable licence named by the source."
+        },
         "attribution": null,
-        "source": null,
-        "source_url": "https://en.wikipedia.org/wiki/The_X-Files"
+        "source": "Pixabay",
+        "source_url": "https://en.wikipedia.org/wiki/Ant"
       },
       "verification": {
-        "status": null,
+        "status": "visual_verified",
         "confidence": null,
         "model": null,
         "checked_at": null,
@@ -178,7 +217,7 @@
         "crop_trajectory": null,
         "bounding_boxes": null,
         "fallback": null,
-        "validation_status": null
+        "validation_status": "reframe_ready"
       },
       "timeline": {
         "position": null,
@@ -194,116 +233,184 @@
         "attempts": 0,
         "last_error": null,
         "recovery": null,
-        "updated_at": "2026-11-29T20:22:00.441356+00:00"
+        "updated_at": "2026-11-29T21:22:52.069120+00:00"
       },
-      "created_at": "2026-11-29T20:22:00.441370+00:00",
-      "updated_at": "2026-11-29T20:22:00.441356+00:00"
+      "created_at": "2026-11-29T20:37:31.351061+00:00",
+      "updated_at": "2026-11-29T21:22:52.069119+00:00",
+      "media_file": "output/footage/scene_01.mp4",
+      "visual_status": "visual_verified",
+      "crop_status": "reframe_ready",
+      "selected_footage_source": "Pixabay",
+      "license_info": {
+        "status": "confirmed",
+        "name": "Pixabay Content License",
+        "url": "https://pixabay.com/service/license-summary/",
+        "source_url": "https://pixabay.com/videos/id-152054/",
+        "provider": "Pixabay",
+        "provider_host": "pixabay.com",
+        "evidence": "Pixabay Content License",
+        "attribution_required": false,
+        "attribution_text": "fotoblend, Pixabay, Pixabay Content License",
+        "reuse_allowed": true,
+        "commercial_use": true,
+        "modifications_allowed": true,
+        "family": "stock_license",
+        "verification_status": "license_verified",
+        "credit": {
+          "source": "Pixabay",
+          "creator": "fotoblend",
+          "title": "",
+          "page_url": "https://pixabay.com/videos/id-152054/",
+          "direct_url": "https://cdn.pixabay.com/video/2023/02/24/152054-802166731_large.mp4",
+          "license_name": "Pixabay Content License",
+          "license_url": "https://pixabay.com/service/license-summary/",
+          "attribution": "fotoblend, Pixabay, Pixabay Content License",
+          "requires_attribution": false,
+          "verification_status": "license_verified",
+          "commercial_use": true,
+          "modifications_allowed": true
+        },
+        "checked": true,
+        "notes": "Explicit reusable licence named by the source."
+      }
     },
     {
-      "narration": "Mulder, a believer in conspiracies, and Scully, a medical doctor and skeptic, became a partnership that defined 1990s television. The original run aired from September 1993 to May 2002, spanning nine seasons and over two hundred episodes, before returning for revived seasons in 2016 and 2018.",
-      "visual_query": "The X‑Files title screen",
+      "narration": "Ants form colonies that range in size from a few dozen individuals often living in small natural cavities to highly organised colonies that may occupy large territories with a sizeable nest.",
+      "visual_query": "expansive network of ant nests in grassland",
       "visual_queries": [
-        "The X‑Files opening credits",
-        "The X‑Files series logo on screen"
+        "ground covered with numerous ant hills",
+        "field dotted with ant mounds"
       ],
       "source_label": "Wikipedia",
-      "source_url": "https://en.wikipedia.org/wiki/The_X-Files",
-      "visual_research": {
-        "subject": "The X‑Files title screen",
-        "action": "displaying animated title",
-        "environment": "television screen",
-        "period": "1990s",
-        "alternatives": [
-          "opening credits sequence"
-        ],
-        "keywords": [
-          "title",
-          "screen",
-          "X‑Files"
-        ],
-        "disambiguation": [
-          "video game title, not Chrono Trigger"
-        ],
-        "negative_terms": [
-          "cartoon",
-          "diagram"
-        ],
-        "entities": [
-          {
-            "name": "The X‑Files",
-            "canonical": "the x‑files",
-            "type": "organization",
-            "matched": "the x‑files",
-            "aliases": [
-              "The X‑Files"
-            ],
-            "historic_names": [],
-            "scientific_names": [],
-            "modern_terms": [],
-            "local_names": {},
-            "disambiguation": [],
-            "archive_terms": []
-          }
-        ]
-      },
-      "sentence_start": 2,
-      "sentence_end": 3,
-      "project_id": "This file is a trigger, not content.",
-      "scene_id": "scene-8a9f38a7e8e5",
+      "source_url": "https://en.wikipedia.org/wiki/Ant",
+      "sentence_start": 1,
+      "sentence_end": 1,
+      "project_id": "siklus kehidupan semut",
+      "scene_id": "scene-90d5b9bb1ad3",
       "scene_number": 2,
       "order": 2,
       "index": 1,
-      "status": "pending",
+      "status": "rendered",
       "content": {
-        "narration": "Mulder, a believer in conspiracies, and Scully, a medical doctor and skeptic, became a partnership that defined 1990s television. The original run aired from September 1993 to May 2002, spanning nine seasons and over two hundred episodes, before returning for revived seasons in 2016 and 2018.",
+        "narration": "With over 13,800 described species out of an estimated total of 22,000, ants form colonies that range in size from a few dozen individuals often living in small natural cavities to highly organised colonies that may occupy large territories with a sizeable nest.",
         "voiceover_range": {
           "start": null,
           "end": null
         },
-        "visual_need": "The X‑Files title screen",
+        "visual_need": "expansive network of ant nests in grassland",
         "visual_target": null,
         "factual_context": null,
         "visual_queries": [
-          "The X‑Files opening credits",
-          "The X‑Files series logo on screen"
+          "ground covered with numerous ant hills",
+          "field dotted with ant mounds"
         ],
         "visual_research": {
-          "subject": "The X‑Files title screen",
-          "action": "displaying animated title",
-          "environment": "television screen",
-          "period": "1990s",
-          "alternatives": [
-            "opening credits sequence"
+          "scene": null,
+          "subject": "expansive network of ant nests in grassland",
+          "entities": [
+            {
+              "name": "ant",
+              "canonical": "ant",
+              "type": "organism",
+              "matched": "ants",
+              "position": 26,
+              "aliases": [
+                "ant",
+                "ant",
+                "ants"
+              ],
+              "historic_names": [],
+              "scientific_names": [
+                "Formicidae",
+                "Camponotus",
+                "Formica"
+              ],
+              "modern_terms": [],
+              "local_names": {
+                "id": "semut"
+              },
+              "disambiguation": [
+                "eusocial insect"
+              ],
+              "archive_terms": [
+                "ant colony macro"
+              ]
+            }
+          ],
+          "action": "build hunt",
+          "environment": "",
+          "period": "",
+          "period_terms": [],
+          "shot_types": [
+            "process"
+          ],
+          "needs": [
+            {
+              "id": "organism:ant",
+              "label": "Close view of ant",
+              "relation": "the organism itself",
+              "queries": [
+                "ant close up",
+                "ant colony macro",
+                "Formicidae footage",
+                "Camponotus footage",
+                "ant in natural habitat"
+              ]
+            },
+            {
+              "id": "habitat:ant",
+              "label": "Habitat around ant",
+              "relation": "the environment the organism lives in",
+              "queries": [
+                "ant habitat wide shot",
+                "ant colony in nature"
+              ]
+            },
+            {
+              "id": "action:build",
+              "label": "Visible action: build",
+              "relation": "what is happening in the scene, shown as an action",
+              "queries": [
+                "construction site workers",
+                "machine assembly line close up",
+                "expansive network of ant nests in grassland build"
+              ]
+            }
           ],
           "keywords": [
-            "title",
-            "screen",
-            "X‑Files"
+            "ant",
+            "expansive",
+            "network",
+            "nests",
+            "grassland"
           ],
           "disambiguation": [
-            "video game title, not Chrono Trigger"
+            "eusocial insect"
           ],
           "negative_terms": [
             "cartoon",
-            "diagram"
+            "animation",
+            "cgi",
+            "illustration",
+            "slideshow",
+            "logo",
+            "meme",
+            "video game",
+            "green screen",
+            "template",
+            "zoo enclosure",
+            "toy"
           ],
-          "entities": [
-            {
-              "name": "The X‑Files",
-              "canonical": "the x‑files",
-              "type": "organization",
-              "matched": "the x‑files",
-              "aliases": [
-                "The X‑Files"
-              ],
-              "historic_names": [],
-              "scientific_names": [],
-              "modern_terms": [],
-              "local_names": {},
-              "disambiguation": [],
-              "archive_terms": []
-            }
-          ]
+          "alternatives": [
+            "ground covered with numerous ant hills",
+            "field dotted with ant mounds"
+          ],
+          "source_preference": [
+            "Wikimedia Commons",
+            "Internet Archive",
+            "Openverse"
+          ],
+          "language": "en"
         }
       },
       "discovery": {
@@ -314,18 +421,49 @@
         "sources": []
       },
       "asset": {
-        "path": null,
-        "hash": null,
+        "path": "output/footage/scene_02.mp4",
+        "hash": "5fd063d84ef942e2d2f8a3a95b3974147757604c59b74ed60b473976398ebba8",
         "duration": null,
         "resolution": null,
         "format": null,
-        "license": null,
+        "license": {
+          "status": "confirmed",
+          "name": "Pixabay Content License",
+          "url": "https://pixabay.com/service/license-summary/",
+          "source_url": "https://pixabay.com/videos/id-15649/",
+          "provider": "Pixabay",
+          "provider_host": "pixabay.com",
+          "evidence": "Pixabay Content License",
+          "attribution_required": false,
+          "attribution_text": "adege, Pixabay, Pixabay Content License",
+          "reuse_allowed": true,
+          "commercial_use": true,
+          "modifications_allowed": true,
+          "family": "stock_license",
+          "verification_status": "license_verified",
+          "credit": {
+            "source": "Pixabay",
+            "creator": "adege",
+            "title": "",
+            "page_url": "https://pixabay.com/videos/id-15649/",
+            "direct_url": "https://cdn.pixabay.com/video/2018/04/16/15649-265858371_large.mp4",
+            "license_name": "Pixabay Content License",
+            "license_url": "https://pixabay.com/service/license-summary/",
+            "attribution": "adege, Pixabay, Pixabay Content License",
+            "requires_attribution": false,
+            "verification_status": "license_verified",
+            "commercial_use": true,
+            "modifications_allowed": true
+          },
+          "checked": true,
+          "notes": "Explicit reusable licence named by the source."
+        },
         "attribution": null,
-        "source": null,
-        "source_url": "https://en.wikipedia.org/wiki/The_X-Files"
+        "source": "Pixabay",
+        "source_url": "https://en.wikipedia.org/wiki/Ant"
       },
       "verification": {
-        "status": null,
+        "status": "visual_verified",
         "confidence": null,
         "model": null,
         "checked_at": null,
@@ -336,7 +474,7 @@
         "crop_trajectory": null,
         "bounding_boxes": null,
         "fallback": null,
-        "validation_status": null
+        "validation_status": "reframe_ready"
       },
       "timeline": {
         "position": null,
@@ -348,120 +486,187 @@
         "audio_placement": null
       },
       "diagnostics": {
-        "production_status": "pending",
+        "production_status": "rendered",
         "attempts": 0,
         "last_error": null,
         "recovery": null,
-        "updated_at": "2026-11-29T20:22:00.441403+00:00"
+        "updated_at": "2026-11-29T21:22:52.069153+00:00"
       },
-      "created_at": "2026-11-29T20:22:00.441405+00:00",
-      "updated_at": "2026-11-29T20:22:00.441403+00:00"
+      "created_at": "2026-11-29T20:37:31.351080+00:00",
+      "updated_at": "2026-11-29T21:22:52.069155+00:00",
+      "media_file": "output/footage/scene_02.mp4",
+      "visual_status": "visual_verified",
+      "crop_status": "reframe_ready",
+      "selected_footage_source": "Pixabay",
+      "license_info": {
+        "status": "confirmed",
+        "name": "Pixabay Content License",
+        "url": "https://pixabay.com/service/license-summary/",
+        "source_url": "https://pixabay.com/videos/id-15649/",
+        "provider": "Pixabay",
+        "provider_host": "pixabay.com",
+        "evidence": "Pixabay Content License",
+        "attribution_required": false,
+        "attribution_text": "adege, Pixabay, Pixabay Content License",
+        "reuse_allowed": true,
+        "commercial_use": true,
+        "modifications_allowed": true,
+        "family": "stock_license",
+        "verification_status": "license_verified",
+        "credit": {
+          "source": "Pixabay",
+          "creator": "adege",
+          "title": "",
+          "page_url": "https://pixabay.com/videos/id-15649/",
+          "direct_url": "https://cdn.pixabay.com/video/2018/04/16/15649-265858371_large.mp4",
+          "license_name": "Pixabay Content License",
+          "license_url": "https://pixabay.com/service/license-summary/",
+          "attribution": "adege, Pixabay, Pixabay Content License",
+          "requires_attribution": false,
+          "verification_status": "license_verified",
+          "commercial_use": true,
+          "modifications_allowed": true
+        },
+        "checked": true,
+        "notes": "Explicit reusable licence named by the source."
+      }
     },
     {
-      "narration": "Two feature films—The X‑Files in 1998 and I Want to Believe in 2008—expanded the mythos beyond the small screen. Across its run, the series suggested a hidden government conspiracy to conceal extraterrestrial evidence, a theme that kept fans questioning the truth.",
-      "visual_query": "The X‑Files 1998 film poster",
+      "narration": "Ant colonies consist of various castes of sterile, wingless females, most of which are workers, as well as soldiers and other specialised groups.",
+      "visual_query": "worker ant feeding larva",
       "visual_queries": [
-        "I Want to Believe film poster",
-        "The X‑Files movie promotional artwork"
+        "soldier ant guarding nest entrance",
+        "worker ant carrying a leaf fragment"
       ],
       "source_label": "Wikipedia",
-      "source_url": "https://en.wikipedia.org/wiki/The_X-Files",
-      "visual_research": {
-        "subject": "The X‑Files 1998 film poster",
-        "action": "showing poster artwork",
-        "environment": "movie theater lobby",
-        "period": "1998",
-        "alternatives": [
-          "I Want to Believe film poster"
-        ],
-        "keywords": [
-          "film",
-          "poster",
-          "X‑Files"
-        ],
-        "disambiguation": [
-          "TV series poster, not series"
-        ],
-        "negative_terms": [
-          "cartoon",
-          "diagram"
-        ],
-        "entities": [
-          {
-            "name": "The X‑Files (1998 film)",
-            "canonical": "the x‑files (1998 film)",
-            "type": "object",
-            "matched": "the x‑files (1998 film)",
-            "aliases": [
-              "The X‑Files (1998 film)"
-            ],
-            "historic_names": [],
-            "scientific_names": [],
-            "modern_terms": [],
-            "local_names": {},
-            "disambiguation": [],
-            "archive_terms": []
-          }
-        ]
-      },
-      "sentence_start": 4,
-      "sentence_end": 5,
-      "project_id": "This file is a trigger, not content.",
-      "scene_id": "scene-ab68312c991e",
+      "source_url": "https://en.wikipedia.org/wiki/Ant",
+      "sentence_start": 2,
+      "sentence_end": 2,
+      "project_id": "siklus kehidupan semut",
+      "scene_id": "scene-c98d8c3f8159",
       "scene_number": 3,
       "order": 3,
       "index": 2,
-      "status": "pending",
+      "status": "rendered",
       "content": {
-        "narration": "Two feature films—The X‑Files in 1998 and I Want to Believe in 2008—expanded the mythos beyond the small screen. Across its run, the series suggested a hidden government conspiracy to conceal extraterrestrial evidence, a theme that kept fans questioning the truth.",
+        "narration": "These colonies consist of various castes of sterile, wingless females, most of which are workers, as well as soldiers and other specialised groups.",
         "voiceover_range": {
           "start": null,
           "end": null
         },
-        "visual_need": "The X‑Files 1998 film poster",
+        "visual_need": "worker ant feeding larva",
         "visual_target": null,
         "factual_context": null,
         "visual_queries": [
-          "I Want to Believe film poster",
-          "The X‑Files movie promotional artwork"
+          "soldier ant guarding nest entrance",
+          "worker ant carrying a leaf fragment"
         ],
         "visual_research": {
-          "subject": "The X‑Files 1998 film poster",
-          "action": "showing poster artwork",
-          "environment": "movie theater lobby",
-          "period": "1998",
-          "alternatives": [
-            "I Want to Believe film poster"
+          "scene": null,
+          "subject": "worker ant feeding larva",
+          "entities": [
+            {
+              "name": "ant",
+              "canonical": "ant",
+              "type": "organism",
+              "matched": "ants",
+              "position": 26,
+              "aliases": [
+                "ant",
+                "ant",
+                "ants"
+              ],
+              "historic_names": [],
+              "scientific_names": [
+                "Formicidae",
+                "Camponotus",
+                "Formica"
+              ],
+              "modern_terms": [],
+              "local_names": {
+                "id": "semut"
+              },
+              "disambiguation": [
+                "eusocial insect"
+              ],
+              "archive_terms": [
+                "ant colony macro"
+              ]
+            }
+          ],
+          "action": "build hunt",
+          "environment": "",
+          "period": "",
+          "period_terms": [],
+          "shot_types": [
+            "process"
+          ],
+          "needs": [
+            {
+              "id": "organism:ant",
+              "label": "Close view of ant",
+              "relation": "the organism itself",
+              "queries": [
+                "ant close up",
+                "ant colony macro",
+                "Formicidae footage",
+                "Camponotus footage",
+                "ant in natural habitat"
+              ]
+            },
+            {
+              "id": "habitat:ant",
+              "label": "Habitat around ant",
+              "relation": "the environment the organism lives in",
+              "queries": [
+                "ant habitat wide shot",
+                "ant colony in nature"
+              ]
+            },
+            {
+              "id": "action:build",
+              "label": "Visible action: build",
+              "relation": "what is happening in the scene, shown as an action",
+              "queries": [
+                "construction site workers",
+                "machine assembly line close up",
+                "worker ant feeding larva build"
+              ]
+            }
           ],
           "keywords": [
-            "film",
-            "poster",
-            "X‑Files"
+            "ant",
+            "worker",
+            "feeding",
+            "larva"
           ],
           "disambiguation": [
-            "TV series poster, not series"
+            "eusocial insect"
           ],
           "negative_terms": [
             "cartoon",
-            "diagram"
+            "animation",
+            "cgi",
+            "illustration",
+            "slideshow",
+            "logo",
+            "meme",
+            "video game",
+            "green screen",
+            "template",
+            "zoo enclosure",
+            "toy"
           ],
-          "entities": [
-            {
-              "name": "The X‑Files (1998 film)",
-              "canonical": "the x‑files (1998 film)",
-              "type": "object",
-              "matched": "the x‑files (1998 film)",
-              "aliases": [
-                "The X‑Files (1998 film)"
-              ],
-              "historic_names": [],
-              "scientific_names": [],
-              "modern_terms": [],
-              "local_names": {},
-              "disambiguation": [],
-              "archive_terms": []
-            }
-          ]
+          "alternatives": [
+            "soldier ant guarding nest entrance",
+            "worker ant carrying a leaf fragment"
+          ],
+          "source_preference": [
+            "Wikimedia Commons",
+            "Internet Archive",
+            "Openverse"
+          ],
+          "language": "en"
         }
       },
       "discovery": {
@@ -472,18 +677,49 @@
         "sources": []
       },
       "asset": {
-        "path": null,
-        "hash": null,
+        "path": "output/footage/scene_03.mp4",
+        "hash": "9927bd55b7de913dd8ea79767807b737bd5efb6d19658a0ef1ca223ae5a3508d",
         "duration": null,
         "resolution": null,
         "format": null,
-        "license": null,
+        "license": {
+          "status": "confirmed",
+          "name": "Pixabay Content License",
+          "url": "https://pixabay.com/service/license-summary/",
+          "source_url": "https://pixabay.com/videos/id-111394/",
+          "provider": "Pixabay",
+          "provider_host": "pixabay.com",
+          "evidence": "Pixabay Content License",
+          "attribution_required": false,
+          "attribution_text": "adege, Pixabay, Pixabay Content License",
+          "reuse_allowed": true,
+          "commercial_use": true,
+          "modifications_allowed": true,
+          "family": "stock_license",
+          "verification_status": "license_verified",
+          "credit": {
+            "source": "Pixabay",
+            "creator": "adege",
+            "title": "",
+            "page_url": "https://pixabay.com/videos/id-111394/",
+            "direct_url": "https://cdn.pixabay.com/video/2022/03/20/111394-690743292_large.mp4",
+            "license_name": "Pixabay Content License",
+            "license_url": "https://pixabay.com/service/license-summary/",
+            "attribution": "adege, Pixabay, Pixabay Content License",
+            "requires_attribution": false,
+            "verification_status": "license_verified",
+            "commercial_use": true,
+            "modifications_allowed": true
+          },
+          "checked": true,
+          "notes": "Explicit reusable licence named by the source."
+        },
         "attribution": null,
-        "source": null,
-        "source_url": "https://en.wikipedia.org/wiki/The_X-Files"
+        "source": "Pixabay",
+        "source_url": "https://en.wikipedia.org/wiki/Ant"
       },
       "verification": {
-        "status": null,
+        "status": "visual_verified",
         "confidence": null,
         "model": null,
         "checked_at": null,
@@ -494,7 +730,7 @@
         "crop_trajectory": null,
         "bounding_boxes": null,
         "fallback": null,
-        "validation_status": null
+        "validation_status": "reframe_ready"
       },
       "timeline": {
         "position": null,
@@ -506,120 +742,187 @@
         "audio_placement": null
       },
       "diagnostics": {
-        "production_status": "pending",
+        "production_status": "rendered",
         "attempts": 0,
         "last_error": null,
         "recovery": null,
-        "updated_at": "2026-11-29T20:22:00.441436+00:00"
+        "updated_at": "2026-11-29T21:22:52.069159+00:00"
       },
-      "created_at": "2026-11-29T20:22:00.441439+00:00",
-      "updated_at": "2026-11-29T20:22:00.441436+00:00"
+      "created_at": "2026-11-29T20:37:31.351096+00:00",
+      "updated_at": "2026-11-29T21:22:52.069160+00:00",
+      "media_file": "output/footage/scene_03.mp4",
+      "visual_status": "visual_verified",
+      "crop_status": "reframe_ready",
+      "selected_footage_source": "Pixabay",
+      "license_info": {
+        "status": "confirmed",
+        "name": "Pixabay Content License",
+        "url": "https://pixabay.com/service/license-summary/",
+        "source_url": "https://pixabay.com/videos/id-111394/",
+        "provider": "Pixabay",
+        "provider_host": "pixabay.com",
+        "evidence": "Pixabay Content License",
+        "attribution_required": false,
+        "attribution_text": "adege, Pixabay, Pixabay Content License",
+        "reuse_allowed": true,
+        "commercial_use": true,
+        "modifications_allowed": true,
+        "family": "stock_license",
+        "verification_status": "license_verified",
+        "credit": {
+          "source": "Pixabay",
+          "creator": "adege",
+          "title": "",
+          "page_url": "https://pixabay.com/videos/id-111394/",
+          "direct_url": "https://cdn.pixabay.com/video/2022/03/20/111394-690743292_large.mp4",
+          "license_name": "Pixabay Content License",
+          "license_url": "https://pixabay.com/service/license-summary/",
+          "attribution": "adege, Pixabay, Pixabay Content License",
+          "requires_attribution": false,
+          "verification_status": "license_verified",
+          "commercial_use": true,
+          "modifications_allowed": true
+        },
+        "checked": true,
+        "notes": "Explicit reusable licence named by the source."
+      }
     },
     {
-      "narration": "Meanwhile, in 1995 Square released Chrono Trigger for the Super Nintendo, a role‑playing game that let players travel through time to stop a global catastrophe. Its development team, dubbed the “Dream Team,” included Hironobu Sakaguchi of Final Fantasy, Yuji Horii of Dragon Quest, and Akira Toriyama, the manga artist behind Dragon Ball.",
-      "visual_query": "Chrono Trigger game cartridge",
+      "narration": "Nearly all ant colonies also have some fertile males called drones and one or more fertile females called queens.",
+      "visual_query": "queen ant inside nest",
       "visual_queries": [
-        "Chrono Trigger SNES box art",
-        "Chrono Trigger game case on shelf"
+        "drone ant flying near nest",
+        "queen ant laying eggs"
       ],
       "source_label": "Wikipedia",
-      "source_url": "https://en.wikipedia.org/wiki/Chrono_Trigger",
-      "visual_research": {
-        "subject": "Chrono Trigger game cartridge",
-        "action": "lying on a table",
-        "environment": "retro gaming shelf",
-        "period": "1995",
-        "alternatives": [
-          "Chrono Trigger SNES box art"
-        ],
-        "keywords": [
-          "game",
-          "cartridge",
-          "Chrono Trigger"
-        ],
-        "disambiguation": [
-          "other game cartridges"
-        ],
-        "negative_terms": [
-          "cartoon",
-          "diagram"
-        ],
-        "entities": [
-          {
-            "name": "Chrono Trigger",
-            "canonical": "chrono trigger",
-            "type": "object",
-            "matched": "chrono trigger",
-            "aliases": [
-              "Chrono Trigger"
-            ],
-            "historic_names": [],
-            "scientific_names": [],
-            "modern_terms": [],
-            "local_names": {},
-            "disambiguation": [],
-            "archive_terms": []
-          }
-        ]
-      },
-      "sentence_start": 6,
-      "sentence_end": 7,
-      "project_id": "This file is a trigger, not content.",
-      "scene_id": "scene-761af6cb1618",
+      "source_url": "https://en.wikipedia.org/wiki/Ant",
+      "sentence_start": 3,
+      "sentence_end": 3,
+      "project_id": "siklus kehidupan semut",
+      "scene_id": "scene-9956bc8d5752",
       "scene_number": 4,
       "order": 4,
       "index": 3,
-      "status": "pending",
+      "status": "rendered",
       "content": {
-        "narration": "Meanwhile, in 1995 Square released Chrono Trigger for the Super Nintendo, a role‑playing game that let players travel through time to stop a global catastrophe. Its development team, dubbed the “Dream Team,” included Hironobu Sakaguchi of Final Fantasy, Yuji Horii of Dragon Quest, and Akira Toriyama, the manga artist behind Dragon Ball.",
+        "narration": "Nearly all ant colonies also have some fertile males called drones and one or more fertile females called queens.",
         "voiceover_range": {
           "start": null,
           "end": null
         },
-        "visual_need": "Chrono Trigger game cartridge",
+        "visual_need": "queen ant inside nest",
         "visual_target": null,
         "factual_context": null,
         "visual_queries": [
-          "Chrono Trigger SNES box art",
-          "Chrono Trigger game case on shelf"
+          "drone ant flying near nest",
+          "queen ant laying eggs"
         ],
         "visual_research": {
-          "subject": "Chrono Trigger game cartridge",
-          "action": "lying on a table",
-          "environment": "retro gaming shelf",
-          "period": "1995",
-          "alternatives": [
-            "Chrono Trigger SNES box art"
+          "scene": null,
+          "subject": "queen ant inside nest",
+          "entities": [
+            {
+              "name": "ant",
+              "canonical": "ant",
+              "type": "organism",
+              "matched": "ants",
+              "position": 26,
+              "aliases": [
+                "ant",
+                "ant",
+                "ants"
+              ],
+              "historic_names": [],
+              "scientific_names": [
+                "Formicidae",
+                "Camponotus",
+                "Formica"
+              ],
+              "modern_terms": [],
+              "local_names": {
+                "id": "semut"
+              },
+              "disambiguation": [
+                "eusocial insect"
+              ],
+              "archive_terms": [
+                "ant colony macro"
+              ]
+            }
+          ],
+          "action": "build hunt",
+          "environment": "",
+          "period": "",
+          "period_terms": [],
+          "shot_types": [
+            "aerial",
+            "process"
+          ],
+          "needs": [
+            {
+              "id": "organism:ant",
+              "label": "Close view of ant",
+              "relation": "the organism itself",
+              "queries": [
+                "ant close up",
+                "ant colony macro",
+                "Formicidae footage",
+                "Camponotus footage",
+                "ant in natural habitat"
+              ]
+            },
+            {
+              "id": "habitat:ant",
+              "label": "Habitat around ant",
+              "relation": "the environment the organism lives in",
+              "queries": [
+                "ant habitat wide shot",
+                "ant colony in nature"
+              ]
+            },
+            {
+              "id": "action:build",
+              "label": "Visible action: build",
+              "relation": "what is happening in the scene, shown as an action",
+              "queries": [
+                "construction site workers",
+                "machine assembly line close up",
+                "queen ant inside nest build"
+              ]
+            }
           ],
           "keywords": [
-            "game",
-            "cartridge",
-            "Chrono Trigger"
+            "ant",
+            "queen",
+            "nest"
           ],
           "disambiguation": [
-            "other game cartridges"
+            "eusocial insect"
           ],
           "negative_terms": [
             "cartoon",
-            "diagram"
+            "animation",
+            "cgi",
+            "illustration",
+            "slideshow",
+            "logo",
+            "meme",
+            "video game",
+            "green screen",
+            "template",
+            "zoo enclosure",
+            "toy"
           ],
-          "entities": [
-            {
-              "name": "Chrono Trigger",
-              "canonical": "chrono trigger",
-              "type": "object",
-              "matched": "chrono trigger",
-              "aliases": [
-                "Chrono Trigger"
-              ],
-              "historic_names": [],
-              "scientific_names": [],
-              "modern_terms": [],
-              "local_names": {},
-              "disambiguation": [],
-              "archive_terms": []
-            }
-          ]
+          "alternatives": [
+            "drone ant flying near nest",
+            "queen ant laying eggs"
+          ],
+          "source_preference": [
+            "Wikimedia Commons",
+            "Internet Archive",
+            "Openverse"
+          ],
+          "language": "en"
         }
       },
       "discovery": {
@@ -638,10 +941,10 @@
         "license": null,
         "attribution": null,
         "source": null,
-        "source_url": "https://en.wikipedia.org/wiki/Chrono_Trigger"
+        "source_url": "https://en.wikipedia.org/wiki/Ant"
       },
       "verification": {
-        "status": null,
+        "status": "unavailable",
         "confidence": null,
         "model": null,
         "checked_at": null,
@@ -664,150 +967,154 @@
         "audio_placement": null
       },
       "diagnostics": {
-        "production_status": "pending",
+        "production_status": "rendered",
         "attempts": 0,
         "last_error": null,
         "recovery": null,
-        "updated_at": "2026-11-29T20:22:00.441469+00:00"
+        "updated_at": "2026-11-29T21:22:52.069163+00:00"
       },
-      "created_at": "2026-11-29T20:22:00.441472+00:00",
-      "updated_at": "2026-11-29T20:22:00.441469+00:00"
+      "created_at": "2026-11-29T20:37:31.351111+00:00",
+      "updated_at": "2026-11-29T21:22:52.069164+00:00",
+      "visual_status": "unavailable"
     },
     {
-      "narration": "Chrono Trigger earned critical acclaim for its multiple endings, side‑quests, and a soundtrack composed by Yasunori Mitsuda with help from Nobuo Uematsu. The game’s innovative battle system and detailed graphics set a new standard for fourth‑generation console gaming.",
-      "visual_query": "Yasunori Mitsuda composing music",
+      "narration": "The colonies are described as superorganisms because the ants appear to operate as a unified entity, collectively working together to support the colony.",
+      "visual_query": "ants working together to carry food",
       "visual_queries": [
-        "Nobuo Uematsu at piano",
-        "Composer recording video game soundtrack"
+        "ants cooperating to build nest",
+        "ants communicating through chemical signals"
       ],
       "source_label": "Wikipedia",
-      "source_url": "https://en.wikipedia.org/wiki/Chrono_Trigger",
-      "visual_research": {
-        "subject": "Yasunori Mitsuda composing music",
-        "action": "playing keyboard in studio",
-        "environment": "recording studio",
-        "period": "1990s",
-        "alternatives": [
-          "Nobuo Uematsu at piano"
-        ],
-        "keywords": [
-          "composer",
-          "soundtrack",
-          "video game"
-        ],
-        "disambiguation": [
-          "film composer, not game"
-        ],
-        "negative_terms": [
-          "cartoon",
-          "diagram"
-        ],
-        "entities": [
-          {
-            "name": "Yasunori Mitsuda",
-            "canonical": "yasunori mitsuda",
-            "type": "person",
-            "matched": "yasunori mitsuda",
-            "aliases": [
-              "Yasunori Mitsuda"
-            ],
-            "historic_names": [],
-            "scientific_names": [],
-            "modern_terms": [],
-            "local_names": {},
-            "disambiguation": [],
-            "archive_terms": []
-          },
-          {
-            "name": "Nobuo Uematsu",
-            "canonical": "nobuo uematsu",
-            "type": "person",
-            "matched": "nobuo uematsu",
-            "aliases": [
-              "Nobuo Uematsu"
-            ],
-            "historic_names": [],
-            "scientific_names": [],
-            "modern_terms": [],
-            "local_names": {},
-            "disambiguation": [],
-            "archive_terms": []
-          }
-        ]
-      },
-      "sentence_start": 8,
-      "sentence_end": 9,
-      "project_id": "This file is a trigger, not content.",
-      "scene_id": "scene-e8a380471124",
+      "source_url": "https://en.wikipedia.org/wiki/Ant",
+      "sentence_start": 4,
+      "sentence_end": 4,
+      "project_id": "siklus kehidupan semut",
+      "scene_id": "scene-203ccf2ec792",
       "scene_number": 5,
       "order": 5,
       "index": 4,
-      "status": "pending",
+      "status": "rendered",
       "content": {
-        "narration": "Chrono Trigger earned critical acclaim for its multiple endings, side‑quests, and a soundtrack composed by Yasunori Mitsuda with help from Nobuo Uematsu. The game’s innovative battle system and detailed graphics set a new standard for fourth‑generation console gaming.",
+        "narration": "The colonies are described as superorganisms because the ants appear to operate as a unified entity, collectively working together to support the colony.",
         "voiceover_range": {
           "start": null,
           "end": null
         },
-        "visual_need": "Yasunori Mitsuda composing music",
+        "visual_need": "ants working together to carry food",
         "visual_target": null,
         "factual_context": null,
         "visual_queries": [
-          "Nobuo Uematsu at piano",
-          "Composer recording video game soundtrack"
+          "ants cooperating to build nest",
+          "ants communicating through chemical signals"
         ],
         "visual_research": {
-          "subject": "Yasunori Mitsuda composing music",
-          "action": "playing keyboard in studio",
-          "environment": "recording studio",
-          "period": "1990s",
-          "alternatives": [
-            "Nobuo Uematsu at piano"
+          "scene": null,
+          "subject": "ants working together to carry food",
+          "entities": [
+            {
+              "name": "ant",
+              "canonical": "ant",
+              "type": "organism",
+              "matched": "ants",
+              "position": 26,
+              "aliases": [
+                "ant",
+                "ant",
+                "ants"
+              ],
+              "historic_names": [],
+              "scientific_names": [
+                "Formicidae",
+                "Camponotus",
+                "Formica"
+              ],
+              "modern_terms": [],
+              "local_names": {
+                "id": "semut"
+              },
+              "disambiguation": [
+                "eusocial insect"
+              ],
+              "archive_terms": [
+                "ant colony macro"
+              ]
+            }
+          ],
+          "action": "build hunt",
+          "environment": "",
+          "period": "",
+          "period_terms": [],
+          "shot_types": [
+            "process"
+          ],
+          "needs": [
+            {
+              "id": "organism:ant",
+              "label": "Close view of ant",
+              "relation": "the organism itself",
+              "queries": [
+                "ant close up",
+                "ant colony macro",
+                "Formicidae footage",
+                "Camponotus footage",
+                "ant in natural habitat"
+              ]
+            },
+            {
+              "id": "habitat:ant",
+              "label": "Habitat around ant",
+              "relation": "the environment the organism lives in",
+              "queries": [
+                "ant habitat wide shot",
+                "ant colony in nature"
+              ]
+            },
+            {
+              "id": "action:build",
+              "label": "Visible action: build",
+              "relation": "what is happening in the scene, shown as an action",
+              "queries": [
+                "construction site workers",
+                "machine assembly line close up",
+                "ants working together to carry food build"
+              ]
+            }
           ],
           "keywords": [
-            "composer",
-            "soundtrack",
-            "video game"
+            "ant",
+            "ants",
+            "working",
+            "together",
+            "carry",
+            "food"
           ],
           "disambiguation": [
-            "film composer, not game"
+            "eusocial insect"
           ],
           "negative_terms": [
             "cartoon",
-            "diagram"
+            "animation",
+            "cgi",
+            "illustration",
+            "slideshow",
+            "logo",
+            "meme",
+            "video game",
+            "green screen",
+            "template",
+            "zoo enclosure",
+            "toy"
           ],
-          "entities": [
-            {
-              "name": "Yasunori Mitsuda",
-              "canonical": "yasunori mitsuda",
-              "type": "person",
-              "matched": "yasunori mitsuda",
-              "aliases": [
-                "Yasunori Mitsuda"
-              ],
-              "historic_names": [],
-              "scientific_names": [],
-              "modern_terms": [],
-              "local_names": {},
-              "disambiguation": [],
-              "archive_terms": []
-            },
-            {
-              "name": "Nobuo Uematsu",
-              "canonical": "nobuo uematsu",
-              "type": "person",
-              "matched": "nobuo uematsu",
-              "aliases": [
-                "Nobuo Uematsu"
-              ],
-              "historic_names": [],
-              "scientific_names": [],
-              "modern_terms": [],
-              "local_names": {},
-              "disambiguation": [],
-              "archive_terms": []
-            }
-          ]
+          "alternatives": [
+            "ants cooperating to build nest",
+            "ants communicating through chemical signals"
+          ],
+          "source_preference": [
+            "Wikimedia Commons",
+            "Internet Archive",
+            "Openverse"
+          ],
+          "language": "en"
         }
       },
       "discovery": {
@@ -826,10 +1133,10 @@
         "license": null,
         "attribution": null,
         "source": null,
-        "source_url": "https://en.wikipedia.org/wiki/Chrono_Trigger"
+        "source_url": "https://en.wikipedia.org/wiki/Ant"
       },
       "verification": {
-        "status": null,
+        "status": "unavailable",
         "confidence": null,
         "model": null,
         "checked_at": null,
@@ -852,181 +1159,47 @@
         "audio_placement": null
       },
       "diagnostics": {
-        "production_status": "pending",
+        "production_status": "rendered",
         "attempts": 0,
         "last_error": null,
         "recovery": null,
-        "updated_at": "2026-11-29T20:22:00.441508+00:00"
+        "updated_at": "2026-11-29T21:22:52.069168+00:00"
       },
-      "created_at": "2026-11-29T20:22:00.441510+00:00",
-      "updated_at": "2026-11-29T20:22:00.441508+00:00"
+      "created_at": "2026-11-29T20:37:31.351125+00:00",
+      "updated_at": "2026-11-29T21:22:52.069169+00:00",
+      "visual_status": "unavailable"
     },
     {
-      "narration": "Both The X‑Files and Chrono Trigger invited audiences to imagine worlds where hidden forces shape destiny, leaving a legacy that still inspires new creators. Follow us for the next deep dive and share your thoughts in the comments.",
-      "visual_query": "Fans cosplaying X‑Files and Chrono Trigger",
+      "narration": "Army ants illustrate a nomadic twist on this social structure: their colonies never build permanent nests, instead they move constantly, launching massive raids where thousands of ants hunt together. Follow us for the next documentary and share your thoughts in the comments.",
+      "visual_query": "army ant raid across leaf litter",
       "visual_queries": [
-        "Retro gaming convention crowd",
-        "Cosplayers posing with sci‑fi props"
+        "army ant column moving through forest",
+        "mass of army ants swarming over soil"
       ],
       "source_label": "Wikipedia",
-      "source_url": "https://en.wikipedia.org/wiki/The_X-Files",
-      "visual_research": {
-        "subject": "Fans cosplaying X‑Files and Chrono Trigger",
-        "action": "dressed as characters, posing for photos",
-        "environment": "convention hall",
-        "alternatives": [
-          "Retro gaming convention crowd"
-        ],
-        "keywords": [
-          "fans",
-          "cosplay",
-          "X‑Files",
-          "Chrono Trigger"
-        ],
-        "disambiguation": [
-          "actors, not characters"
-        ],
-        "negative_terms": [
-          "cartoon",
-          "diagram"
-        ],
-        "entities": [
-          {
-            "name": "Fans",
-            "canonical": "fans",
-            "type": "person",
-            "matched": "fans",
-            "aliases": [
-              "Fans"
-            ],
-            "historic_names": [],
-            "scientific_names": [],
-            "modern_terms": [],
-            "local_names": {},
-            "disambiguation": [],
-            "archive_terms": []
-          },
-          {
-            "name": "The X‑Files",
-            "canonical": "the x‑files",
-            "type": "organization",
-            "matched": "the x‑files",
-            "aliases": [
-              "The X‑Files"
-            ],
-            "historic_names": [],
-            "scientific_names": [],
-            "modern_terms": [],
-            "local_names": {},
-            "disambiguation": [],
-            "archive_terms": []
-          },
-          {
-            "name": "Chrono Trigger",
-            "canonical": "chrono trigger",
-            "type": "object",
-            "matched": "chrono trigger",
-            "aliases": [
-              "Chrono Trigger"
-            ],
-            "historic_names": [],
-            "scientific_names": [],
-            "modern_terms": [],
-            "local_names": {},
-            "disambiguation": [],
-            "archive_terms": []
-          }
-        ]
-      },
-      "sentence_start": 10,
-      "sentence_end": 11,
-      "project_id": "This file is a trigger, not content.",
-      "scene_id": "scene-ae390d8db1d0",
+      "source_url": "https://en.wikipedia.org/wiki/Army_ant",
+      "sentence_start": 5,
+      "sentence_end": 6,
+      "project_id": "siklus kehidupan semut",
+      "scene_id": "scene-8e3290fa5427",
       "scene_number": 6,
       "order": 6,
       "index": 5,
-      "status": "pending",
+      "status": "rendered",
       "content": {
-        "narration": "Both The X‑Files and Chrono Trigger invited audiences to imagine worlds where hidden forces shape destiny, leaving a legacy that still inspires new creators. Follow us for the next deep dive and share your thoughts in the comments.",
+        "narration": "Army ants illustrate a nomadic twist on this social structure: their colonies never build permanent nests, instead they move constantly, launching massive raids where thousands of ants hunt together. This unique behaviour is an example of convergent evolution, where different species have developed similar traits in response to similar environmental pressures. With their highly organised colonies and complex social structures, ants are a fascinating example of evolutionary success. Follow us for the next documentary and share your thoughts in the comments.",
         "voiceover_range": {
           "start": null,
           "end": null
         },
-        "visual_need": "Fans cosplaying X‑Files and Chrono Trigger",
+        "visual_need": "army ant raid across leaf litter",
         "visual_target": null,
         "factual_context": null,
         "visual_queries": [
-          "Retro gaming convention crowd",
-          "Cosplayers posing with sci‑fi props"
+          "army ant column moving through forest",
+          "mass of army ants swarming over soil"
         ],
-        "visual_research": {
-          "subject": "Fans cosplaying X‑Files and Chrono Trigger",
-          "action": "dressed as characters, posing for photos",
-          "environment": "convention hall",
-          "alternatives": [
-            "Retro gaming convention crowd"
-          ],
-          "keywords": [
-            "fans",
-            "cosplay",
-            "X‑Files",
-            "Chrono Trigger"
-          ],
-          "disambiguation": [
-            "actors, not characters"
-          ],
-          "negative_terms": [
-            "cartoon",
-            "diagram"
-          ],
-          "entities": [
-            {
-              "name": "Fans",
-              "canonical": "fans",
-              "type": "person",
-              "matched": "fans",
-              "aliases": [
-                "Fans"
-              ],
-              "historic_names": [],
-              "scientific_names": [],
-              "modern_terms": [],
-              "local_names": {},
-              "disambiguation": [],
-              "archive_terms": []
-            },
-            {
-              "name": "The X‑Files",
-              "canonical": "the x‑files",
-              "type": "organization",
-              "matched": "the x‑files",
-              "aliases": [
-                "The X‑Files"
-              ],
-              "historic_names": [],
-              "scientific_names": [],
-              "modern_terms": [],
-              "local_names": {},
-              "disambiguation": [],
-              "archive_terms": []
-            },
-            {
-              "name": "Chrono Trigger",
-              "canonical": "chrono trigger",
-              "type": "object",
-              "matched": "chrono trigger",
-              "aliases": [
-                "Chrono Trigger"
-              ],
-              "historic_names": [],
-              "scientific_names": [],
-              "modern_terms": [],
-              "local_names": {},
-              "disambiguation": [],
-              "archive_terms": []
-            }
-          ]
-        }
+        "visual_research": null
       },
       "discovery": {
         "query_plan": [],
@@ -1044,10 +1217,10 @@
         "license": null,
         "attribution": null,
         "source": null,
-        "source_url": "https://en.wikipedia.org/wiki/The_X-Files"
+        "source_url": "https://en.wikipedia.org/wiki/Army_ant"
       },
       "verification": {
-        "status": null,
+        "status": "unavailable",
         "confidence": null,
         "model": null,
         "checked_at": null,
@@ -1070,16 +1243,19 @@
         "audio_placement": null
       },
       "diagnostics": {
-        "production_status": "pending",
+        "production_status": "rendered",
         "attempts": 0,
         "last_error": null,
         "recovery": null,
-        "updated_at": "2026-11-29T20:22:00.441553+00:00"
+        "updated_at": "2026-11-29T21:22:52.069172+00:00"
       },
-      "created_at": "2026-11-29T20:22:00.441555+00:00",
-      "updated_at": "2026-11-29T20:22:00.441553+00:00"
+      "created_at": "2026-11-29T20:37:31.351139+00:00",
+      "updated_at": "2026-11-29T21:22:52.069173+00:00",
+      "visual_status": "unavailable"
     }
   ],
-  "diagnostics": {},
+  "diagnostics": {
+    "stage": "video_rendering"
+  },
   "metadata": {}
 }

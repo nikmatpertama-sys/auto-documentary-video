@@ -1,0 +1,267 @@
+{
+  "status": "completed",
+  "current_stage": "complete",
+  "stages": [
+    {
+      "name": "research",
+      "status": "completed",
+      "started_at_epoch": 1795984376.3546555,
+      "finished_at_epoch": 1795984378.4980721,
+      "duration_seconds": 2.14
+    },
+    {
+      "name": "documentary_plan_generation",
+      "status": "completed",
+      "started_at_epoch": 1795984378.4983003,
+      "finished_at_epoch": 1795984387.6390514,
+      "duration_seconds": 9.14
+    },
+    {
+      "name": "fact_checking",
+      "status": "completed",
+      "started_at_epoch": 1795984387.6392355,
+      "finished_at_epoch": 1795984651.350714,
+      "duration_seconds": 263.71
+    },
+    {
+      "name": "voiceover_and_subtitle_generation",
+      "status": "completed",
+      "started_at_epoch": 1795984651.353243,
+      "finished_at_epoch": 1795984701.4671752,
+      "duration_seconds": 50.11
+    },
+    {
+      "name": "footage_search_download_and_visual_verification",
+      "status": "completed",
+      "started_at_epoch": 1795984701.467363,
+      "finished_at_epoch": 1795987261.8608088,
+      "duration_seconds": 2560.39
+    },
+    {
+      "name": "video_rendering",
+      "status": "completed",
+      "started_at_epoch": 1795987261.867079,
+      "finished_at_epoch": 1795987371.9803307,
+      "duration_seconds": 110.11
+    },
+    {
+      "name": "quality_control",
+      "status": "completed",
+      "started_at_epoch": 1795987372.2495935,
+      "finished_at_epoch": 1795987385.626229,
+      "duration_seconds": 13.38
+    }
+  ],
+  "visual_readiness": {
+    "stage": "footage stage",
+    "checked_at": "2026-11-29T20:38:21.467832+00:00",
+    "usable_routes": 3,
+    "usable": [
+      {
+        "provider": "Groq",
+        "route": "Groq key 1 (qwen/qwen3.8-27b)",
+        "probe": "not_checked",
+        "probe_detail": "used the measurements recorded earlier in this run"
+      },
+      {
+        "provider": "Cloudflare",
+        "route": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)",
+        "probe": "not_checked",
+        "probe_detail": "used the measurements recorded earlier in this run"
+      },
+      {
+        "provider": "Cloudflare",
+        "route": "Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)",
+        "probe": "not_checked",
+        "probe_detail": "used the measurements recorded earlier in this run"
+      }
+    ],
+    "blocked": [
+      {
+        "provider": "OpenRouter",
+        "route": "OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free)",
+        "reason": "$100 of $100 remaining",
+        "category": null,
+        "circuit": "closed",
+        "retry_after_seconds": null
+      },
+      {
+        "provider": "Gemini",
+        "route": "Gemini key 1 (gemini-3.8-flash)",
+        "reason": "daily/period quota exhausted; the route stays unavailable until its reset",
+        "category": "quota_exhausted",
+        "circuit": "open",
+        "retry_after_seconds": 40898.2
+      }
+    ],
+    "recoverable_routes": 0,
+    "capacity": [
+      {
+        "scope": "Cloudflare::8ae813dd6e84",
+        "circuit": "closed",
+        "category": null,
+        "retry_after_seconds": 0.0,
+        "reason": "not yet observed",
+        "exhausted": false,
+        "remaining_ratio": null,
+        "last_status": 200
+      },
+      {
+        "scope": "Cloudflare::a86c256c3a4b",
+        "circuit": "closed",
+        "category": null,
+        "retry_after_seconds": 0.0,
+        "reason": "not yet observed",
+        "exhausted": false,
+        "remaining_ratio": null,
+        "last_status": 200
+      },
+      {
+        "scope": "Gemini::686c1eb68c95",
+        "circuit": "open",
+        "category": "quota_exhausted",
+        "retry_after_seconds": 40898.2,
+        "reason": "daily/period quota exhausted; the route stays unavailable until its reset",
+        "exhausted": true,
+        "remaining_ratio": 0.0,
+        "last_status": 429
+      },
+      {
+        "scope": "Groq::d37dcb776c4a",
+        "circuit": "closed",
+        "category": null,
+        "retry_after_seconds": 0.0,
+        "reason": "RPD 999/1000, TPM 3705/8000",
+        "exhausted": false,
+        "remaining_ratio": 0.463125,
+        "last_status": 200
+      },
+      {
+        "scope": "OpenRouterAccount::0baf2d3a933f",
+        "circuit": "half_open",
+        "category": "quota_exhausted",
+        "retry_after_seconds": 0.0,
+        "reason": "OpenRouter free-model daily account quota exhausted",
+        "exhausted": true,
+        "remaining_ratio": 0.0,
+        "last_status": null
+      },
+      {
+        "scope": "OpenRouterKey::d4b3058318bf",
+        "circuit": "closed",
+        "category": null,
+        "retry_after_seconds": 0.0,
+        "reason": "$100 of $100 remaining",
+        "exhausted": false,
+        "remaining_ratio": 1.0,
+        "last_status": 429
+      },
+      {
+        "scope": "OpenRouterModel::3b9040735193",
+        "circuit": "closed",
+        "category": null,
+        "retry_after_seconds": 0.0,
+        "reason": "not yet observed",
+        "exhausted": false,
+        "remaining_ratio": null,
+        "last_status": null
+      },
+      {
+        "scope": "OpenRouterModel::f96f1282cfcb",
+        "circuit": "closed",
+        "category": null,
+        "retry_after_seconds": 0.0,
+        "reason": "not yet observed",
+        "exhausted": false,
+        "remaining_ratio": null,
+        "last_status": null
+      },
+      {
+        "scope": "Speechify::0baf2d3a933f",
+        "circuit": "closed",
+        "category": null,
+        "retry_after_seconds": 0.0,
+        "reason": "not yet observed",
+        "exhausted": false,
+        "remaining_ratio": null,
+        "last_status": 200
+      },
+      {
+        "scope": "deepseek::shared",
+        "circuit": "half_open",
+        "category": "quota_exhausted",
+        "retry_after_seconds": 0.0,
+        "reason": "payment/credit/quota exhausted (HTTP 402)",
+        "exhausted": true,
+        "remaining_ratio": 0.0,
+        "last_status": 402
+      }
+    ],
+    "job_budgets": {
+      "research": 1,
+      "script_generation": 1,
+      "fact_checking": 1,
+      "visual_verification": 3,
+      "crop_planning": 2
+    }
+  },
+  "scene_manifest": "output/scene_manifest.json",
+  "voice_narration_duration": 88.197,
+  "voice_provider": "Speechify",
+  "voice": "geffen_32",
+  "voice_model": "simba-3.5",
+  "language": "en",
+  "voiceover_manifest": "output/voiceover_manifest.json",
+  "cta": "Follow us for the next documentary and share your thoughts in the comments.",
+  "cta_verification": {
+    "text": "Follow us for the next documentary and share your thoughts in the comments.",
+    "end": 88.197,
+    "source": "script"
+  },
+  "footage_discovery": "footage_discovery.json",
+  "visual_outage": {
+    "policy": "isolate_scene",
+    "scenes": [
+      4,
+      5,
+      6
+    ],
+    "detail": "All visual verification routes failed for this candidate. All visual AI routes are disabled or cooling down."
+  },
+  "footage_verification": "footage_verification.json",
+  "unverified_scenes": [
+    6
+  ],
+  "visual_plan": {
+    "scenes": 6,
+    "tiers": {
+      "real_footage": 3,
+      "data_visualization": 1,
+      "explainer_animation": 2
+    },
+    "code_visuals": 3,
+    "footage_scenes": 3
+  },
+  "code_visual_share": {
+    "scenes": 6,
+    "generated": 3,
+    "footage": 3,
+    "share": 0.5,
+    "max_share": 0.6
+  },
+  "music_bed": true,
+  "sound_design": true,
+  "timeline": {
+    "duration": 88.497,
+    "fps": 30,
+    "resolution": "1080x1920",
+    "scenes": 6,
+    "footage_scenes": 3,
+    "code_visual_scenes": 3,
+    "voiceover_sentences": 9,
+    "subtitle_events": 54,
+    "sound_effects": 6,
+    "has_music": true,
+    "problems": []
+  }
+}
