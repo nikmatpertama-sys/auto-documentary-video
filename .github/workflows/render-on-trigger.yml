@@ -1,0 +1,47 @@
+name: Render (single topic trigger)
+
+# `workflow_dispatch` cannot be called by the cloud agent; a push can. Editing
+# `.ci/render-trigger` therefore starts one real render through the production
+# workflow, so a fix can be proven on the real provider stack instead of only in
+# unit tests. The first non-comment, non-empty line of the sentinel is the topic.
+on:
+  push:
+    paths:
+      - ".ci/render-trigger"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: render-trigger-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      topic: ${{ steps.read.outputs.topic }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+      - name: Read the requested topic
+        id: read
+        shell: bash
+        run: |
+          set -euo pipefail
+          topic="$(grep -v '^[[:space:]]*#' .ci/render-trigger | grep -v '^[[:space:]]*$' | head -n 1)"
+          if [ -z "$topic" ]; then
+            echo "No topic found in .ci/render-trigger" >&2
+            exit 1
+          fi
+          printf 'topic=%s\n' "$topic" >> "$GITHUB_OUTPUT"
+          echo "Requested topic: $topic"
+
+  render:
+    needs: prepare
+    uses: ./.github/workflows/render.yml
+    with:
+      topic: ${{ needs.prepare.outputs.topic }}
+      language: en
+    secrets: inherit

@@ -1,0 +1,10 @@
+This file is a trigger, not content.
+
+Editing or pushing it (on main) starts `.github/workflows/render-on-trigger.yml`,
+which runs one real render through `render.yml` with the production provider
+credentials. The first non-comment, non-empty line is the topic.
+
+Single-topic trigger requested 2026-11-29: subject-based footage verification,
+camera-directive stripping, Cloudflare compact prompt, Groq crop token cap.
+
+Topic: Ant colony life cycle
