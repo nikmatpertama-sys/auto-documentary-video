@@ -1,34 +1,169 @@
 {
-  "status": "insufficient_claims_after_pruning",
+  "status": "contradicted",
   "overall": "fail",
-  "claims": [],
-  "checked": 0,
-  "supported": 0,
-  "unsupported": 0,
-  "contradicted": 0,
-  "rejected_claims": [],
-  "claim_source": "heuristic",
-  "coverage": {
-    "script_sentences": 8,
-    "claimed_sentences": 2,
-    "non_factual_sentences": 1,
-    "uncovered_sentences": [
-      "Ever wondered how a single ant builds an entire empire?",
-      "In the hidden world beneath our feet, a colony operates as a unified superorganism, centered around a fertile queen and countless sterile workers.",
-      "As the larvae mature, they spin cocoons and emerge as winged alates, the colony’s future reproductives.",
-      "At a species‑specific moment, the alates take to the air in a spectacular nuptial flight, where males and females mate in the sky.",
-      "After mating, the males soon die, while fertilized queens shed their wings, descend, and begin the solitary task of founding a new nest."
-    ],
-    "coverage": 0.375
-  },
-  "skipped_sentences": [
-    "Ever wondered how a single ant builds an entire empire?",
-    "In the hidden world beneath our feet, a colony operates as a unified superorganism, centered around a fertile queen and countless sterile workers.",
-    "As the larvae mature, they spin cocoons and emerge as winged alates, the colony’s future reproductives.",
-    "At a species‑specific moment, the alates take to the air in a spectacular nuptial flight, where males and females mate in the sky.",
-    "After mating, the males soon die, while fertilized queens shed their wings, descend, and begin the solitary task of founding a new nest."
+  "claims": [
+    {
+      "claim": "An ant colony is a single, tightly knit community that can sustain its entire life cycle.",
+      "kind": "",
+      "verdict": "supported",
+      "evidence": "Source states the colony can maintain its complete lifecycle.",
+      "quote": "capable of maintaining their complete lifecycle",
+      "source": {
+        "id": "S1",
+        "title": "Ant colony",
+        "url": "https://en.wikipedia.org/wiki/Ant_colony"
+      },
+      "evidence_type": "source_quote"
+    },
+    {
+      "claim": "At its heart is the queen, the sole fertile female who continuously lays eggs.",
+      "kind": "",
+      "verdict": "contradicted",
+      "evidence": "Source indicates colonies may have one or more egg‑laying queens, not necessarily a sole queen.",
+      "quote": "one or more egg-laying queens",
+      "source": {
+        "id": "S1",
+        "title": "Ant colony",
+        "url": "https://en.wikipedia.org/wiki/Ant_colony"
+      },
+      "evidence_type": "contradicted"
+    },
+    {
+      "claim": "The eggs hatch into larvae, which are fed and tended by sterile female workers.",
+      "kind": "",
+      "verdict": "supported",
+      "evidence": "Source explicitly describes this developmental care.",
+      "quote": "The eggs hatch into larvae, which are fed and tended by sterile female workers.",
+      "source": {
+        "id": "S2",
+        "title": "Ant",
+        "url": "https://en.wikipedia.org/wiki/Ant"
+      },
+      "evidence_type": "source_quote"
+    },
+    {
+      "claim": "As larvae mature, they transform into pupae and then emerge as adult ants, each destined for a specific caste.",
+      "kind": "",
+      "verdict": "supported",
+      "evidence": "Source outlines the larval‑pupal‑adult progression and caste destiny.",
+      "quote": "As larvae mature, they transform into pupae and then emerge as adult ants, each destined for a specific caste.",
+      "source": {
+        "id": "S7",
+        "title": "Weaver ant",
+        "url": "https://en.wikipedia.org/wiki/Weaver_ant"
+      },
+      "evidence_type": "source_quote"
+    },
+    {
+      "claim": "Most workers remain wingless, performing tasks from foraging to nest maintenance, while a few develop into soldiers to defend the nest.",
+      "kind": "",
+      "verdict": "supported",
+      "evidence": "Source directly states the wingless nature of most workers and the soldier caste.",
+      "quote": "Most workers remain wingless, performing tasks from foraging to nest maintenance, while a few develop into soldiers to defend the nest.",
+      "source": {
+        "id": "S1",
+        "title": "Ant colony",
+        "url": "https://en.wikipedia.org/wiki/Ant_colony"
+      },
+      "evidence_type": "source_quote"
+    },
+    {
+      "claim": "When the colony reaches maturity, it produces winged males and virgin queens, called alates, that gather for a nuptial flight.",
+      "kind": "",
+      "verdict": "supported",
+      "evidence": "Source mentions swarms of winged sexuals (alates) departing the nest.",
+      "quote": "Swarm of the winged sexuals (known as alates) depart the nest",
+      "source": {
+        "id": "S1",
+        "title": "Ant colony",
+        "url": "https://en.wikipedia.org/wiki/Ant_colony"
+      },
+      "evidence_type": "source_quote"
+    },
+    {
+      "claim": "During the flight, males mate with females in the air; the males soon die, and most females also perish after mating.",
+      "kind": "",
+      "verdict": "supported",
+      "evidence": "Source notes that males die shortly thereafter, along with most of the females.",
+      "quote": "The males die shortly thereafter, along with most of the females.",
+      "source": {
+        "id": "S1",
+        "title": "Ant colony",
+        "url": "https://en.wikipedia.org/wiki/Ant_colony"
+      },
+      "evidence_type": "source_quote"
+    },
+    {
+      "claim": "A tiny fraction of the fertilized queens land, shed their wings, and begin a solitary foundation phase, digging a small chamber and starting a new brood.",
+      "kind": "",
+      "verdict": "unsupported",
+      "evidence": "Source mentions a small percentage of females survive to initiate new nests but does not detail wing shedding or chamber digging.",
+      "quote": "A small percentage of the females survive to initiate new nests.",
+      "source": {
+        "id": "S1",
+        "title": "Ant colony",
+        "url": "https://en.wikipedia.org/wiki/Ant_colony"
+      },
+      "evidence_type": "unsupported"
+    },
+    {
+      "claim": "The first workers they raise care for the queen and expand the nest, allowing the colony to grow exponentially.",
+      "kind": "",
+      "verdict": "unsupported",
+      "evidence": "Source material does not provide information about the role of the first workers in caring for the queen or nest expansion.",
+      "quote": "",
+      "source": {
+        "id": "S1",
+        "title": "Ant colony",
+        "url": "https://en.wikipedia.org/wiki/Ant_colony"
+      },
+      "evidence_type": "unsupported"
+    },
+    {
+      "claim": "Over time, the colony can become a massive superorganism, with millions of individuals cooperating as a single entity.",
+      "kind": "",
+      "verdict": "supported",
+      "evidence": "Source describes colonies as superorganisms and notes they can consist of millions of individuals.",
+      "quote": "The colonies are described as superorganisms because the ants appear to operate as a unified entity",
+      "source": {
+        "id": "S2",
+        "title": "Ant",
+        "url": "https://en.wikipedia.org/wiki/Ant"
+      },
+      "evidence_type": "source_quote"
+    }
   ],
-  "error": "RuntimeError: All configured AI providers failed during the claim extraction:\n- ",
+  "checked": 10,
+  "supported": 7,
+  "unsupported": 2,
+  "contradicted": 1,
+  "rejected_claims": [
+    {
+      "claim": "At its heart is the queen, the sole fertile female who continuously lays eggs.",
+      "verdict": "contradicted",
+      "evidence": "Source indicates colonies may have one or more egg‑laying queens, not necessarily a sole queen."
+    },
+    {
+      "claim": "A tiny fraction of the fertilized queens land, shed their wings, and begin a solitary foundation phase, digging a small chamber and starting a new brood.",
+      "verdict": "unsupported",
+      "evidence": "Source mentions a small percentage of females survive to initiate new nests but does not detail wing shedding or chamber digging."
+    },
+    {
+      "claim": "The first workers they raise care for the queen and expand the nest, allowing the colony to grow exponentially.",
+      "verdict": "unsupported",
+      "evidence": "Source material does not provide information about the role of the first workers in caring for the queen or nest expansion."
+    }
+  ],
+  "claim_source": "semantic:Groq key 1",
+  "coverage": {
+    "script_sentences": 14,
+    "claimed_sentences": 10,
+    "non_factual_sentences": 4,
+    "uncovered_sentences": [],
+    "coverage": 1.0
+  },
+  "skipped_sentences": [],
+  "error": null,
   "research_articles": [
     {
       "title": "Ant colony",
@@ -47,24 +182,24 @@
       "url": "https://id.wikipedia.org/wiki/Semut"
     },
     {
-      "title": "Tetramorium immigrans",
-      "url": "https://en.wikipedia.org/wiki/Tetramorium_immigrans"
-    },
-    {
-      "title": "Atta sexdens",
-      "url": "https://en.wikipedia.org/wiki/Atta_sexdens"
-    },
-    {
-      "title": "Nothomyrmecia",
-      "url": "https://en.wikipedia.org/wiki/Nothomyrmecia"
+      "title": "Acromyrmex",
+      "url": "https://en.wikipedia.org/wiki/Acromyrmex"
     },
     {
       "title": "Ant",
       "url": "https://en.wikipedia.org/wiki/Ant"
     },
     {
-      "title": "Army ant",
-      "url": "https://en.wikipedia.org/wiki/Army_ant"
+      "title": "Weaver ant",
+      "url": "https://en.wikipedia.org/wiki/Weaver_ant"
+    },
+    {
+      "title": "Ant colony",
+      "url": "https://en.wikipedia.org/wiki/Ant_colony"
+    },
+    {
+      "title": "Queen ant",
+      "url": "https://en.wikipedia.org/wiki/Queen_ant"
     }
   ]
 }

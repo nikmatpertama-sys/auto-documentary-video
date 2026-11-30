@@ -2,9 +2,9 @@
   "status": "failed",
   "current_stage": "fact_checking",
   "error_type": "RuntimeError",
-  "error_message": "Removing the unsupported sentence left fewer than 3 verifiable claims, so the narration cannot be verified.",
-  "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/main.py\", line 11355, in run_with_diagnostics\n    main()\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/main.py\", line 11056, in main\n    verification = fact_check_plan(plan, research_data)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/main.py\", line 2637, in fact_check_plan\n    _fail_fact_check(\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/main.py\", line 2254, in _fail_fact_check\n    raise RuntimeError(message)\nRuntimeError: Removing the unsupported sentence left fewer than 3 verifiable claims, so the narration cannot be verified.\n",
-  "finished_at_epoch": 1796031396.1675484,
+  "error_message": "Fact check found claims contradicted by the source material after repair: At its heart is the queen, the sole fertile female who continuously lays eggs. (Source indicates colonies may have one or more egg‑laying queens, not necessarily a sole queen.)",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/main.py\", line 11408, in run_with_diagnostics\n    main()\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/main.py\", line 11109, in main\n    verification = fact_check_plan(plan, research_data)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/main.py\", line 2641, in fact_check_plan\n    _fail_fact_check(\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/main.py\", line 2307, in _fail_fact_check\n    raise RuntimeError(message)\nRuntimeError: Fact check found claims contradicted by the source material after repair: At its heart is the queen, the sole fertile female who continuously lays eggs. (Source indicates colonies may have one or more egg‑laying queens, not necessarily a sole queen.)\n",
+  "finished_at_epoch": 1796031935.231351,
   "configuration": {
     "project_release": "MM6",
     "visual_verification_required": true,
@@ -55,7 +55,7 @@
         "scope": "Gemini::686c1eb68c95",
         "circuit": "open",
         "category": "quota_exhausted",
-        "retry_after_seconds": 80603.8,
+        "retry_after_seconds": 80064.2,
         "reason": "daily/period quota exhausted; the route stays unavailable until its reset",
         "exhausted": true,
         "remaining_ratio": 0.0,
@@ -63,12 +63,12 @@
       },
       {
         "scope": "Groq::d37dcb776c4a",
-        "circuit": "open",
-        "category": "rate_limit_temporary",
-        "retry_after_seconds": 211.2,
-        "reason": "Groq rate limit reached; retry after about 259s",
+        "circuit": "closed",
+        "category": null,
+        "retry_after_seconds": 0.0,
+        "reason": "RPD 996/1000, TPM 479/8000",
         "exhausted": false,
-        "remaining_ratio": 0.898125,
+        "remaining_ratio": 0.059875,
         "last_status": 413
       },
       {
@@ -142,14 +142,14 @@
         "state": "open",
         "category": "quota_exhausted",
         "reason": "daily/period quota exhausted; the route stays unavailable until its reset",
-        "retry_after_seconds": 80603.781996207
+        "retry_after_seconds": 80064.165039275
       },
       {
         "scope": "Groq::d37dcb776c4a",
-        "state": "open",
-        "category": "rate_limit_temporary",
-        "reason": "Groq rate limit reached; retry after about 259s",
-        "retry_after_seconds": 211.165904044
+        "state": "closed",
+        "category": null,
+        "reason": "RPD 996/1000, TPM 479/8000",
+        "retry_after_seconds": 0.0
       },
       {
         "scope": "OpenRouterAccount::0baf2d3a933f",
@@ -189,7 +189,7 @@
     ],
     "visual_readiness": {
       "stage": "production start",
-      "checked_at": "2026-11-30T09:32:46.890752+00:00",
+      "checked_at": "2026-11-30T09:43:42.469399+00:00",
       "usable_routes": 5,
       "usable": [
         {
