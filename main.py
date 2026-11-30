@@ -1529,6 +1529,35 @@ def post_with_transient_retry(url, retries=1, **kwargs):
     )
 
 
+TEXT_ROUTE_MAX_WAIT_SECONDS = 300.0
+
+
+def _route_wait_seconds(route):
+    """Seconds until this route's cooldown clears, or None when it is not waiting."""
+    now = time.monotonic()
+    waits = []
+    for scope in (route.get("scope"), route.get("shared_scope"), route.get("model_scope")):
+        if not scope:
+            continue
+        pool = QUOTA_ROUTER.pools.get(str(scope)) or {}
+        until = float(pool.get("cooldown_until", 0.0) or 0.0)
+        if until > now:
+            waits.append(until - now)
+    return max(waits) if waits else None
+
+
+def _soonest_text_route(routes, limit=TEXT_ROUTE_MAX_WAIT_SECONDS):
+    """The route that comes back soonest within the wait budget, with its wait."""
+    candidates = []
+    for route in routes:
+        wait = _route_wait_seconds(route)
+        if wait is not None and 0 < wait <= limit:
+            candidates.append((wait, route))
+    if not candidates:
+        return None, None
+    return min(candidates, key=lambda item: item[0])
+
+
 def transient_retry_after(exc):
     """Seconds until a provider's own short rate-limit window clears, else None.
 
@@ -1795,9 +1824,23 @@ def call_json_with_providers(prompt, label="auxiliary request"):
     pending = list(routes)
     retryable = []
     retry_wait = None
+    waited_for_cooldown = False
     while pending:
         ranked = QUOTA_ROUTER.rank_routes(pending)
         if not ranked:
+            if not waited_for_cooldown:
+                # Every route is inside a cooldown the router itself set (a Groq
+                # per-minute window, for example). A run that stops here does so
+                # with no failed request at all, so wait for the soonest reset.
+                wait, route = _soonest_text_route(pending)
+                if route is not None:
+                    print(
+                        f"{label}: every provider route is cooling down; waiting "
+                        f"{wait:.0f}s for {route['name']}."
+                    )
+                    time.sleep(wait + 1)
+                    waited_for_cooldown = True
+                    continue
             break
         route = ranked[0]
         pending.remove(route)
@@ -1826,6 +1869,16 @@ def call_json_with_providers(prompt, label="auxiliary request"):
             except Exception as exc:
                 errors.append(f"{route['name']} (after waiting): {exc}")
                 print(f"{label}: {errors[-1]}")
+    if not errors:
+        errors = [
+            "{}: unavailable ({})".format(
+                route["name"],
+                (QUOTA_ROUTER.pools.get(str(route.get("scope"))) or {}).get(
+                    "quota_detail"
+                ) or "cooling down beyond the wait budget",
+            )
+            for route in routes
+        ]
     raise RuntimeError(
         f"All configured AI providers failed during the {label}:\n- " + "\n- ".join(errors)
     )

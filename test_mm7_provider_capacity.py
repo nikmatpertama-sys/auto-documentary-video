@@ -347,6 +347,55 @@ class RateLimitRecoveryTests(unittest.TestCase):
                 main.call_json_with_providers("prompt", "unit test")
         self.assertEqual(sleeps, [])
 
+    def test_a_route_inside_a_cooldown_is_waited_for(self):
+        from quota_router import QuotaAwareRouter
+
+        router = QuotaAwareRouter()
+        scope = main._quota_scope("Groq", api_key="groq-key")
+        router._set_cooldown(scope, 60, "tokens per minute (TPM)")
+        sleeps = []
+
+        def fake_sleep(seconds):
+            sleeps.append(seconds)
+            # The wait is what clears the window; without moving the clock on,
+            # the pool would still be cooling when the route is re-ranked.
+            router.pools[scope]["cooldown_until"] = 0.0
+
+        with contextlib.ExitStack() as stack:
+            for patcher in self._routes(router, groq=["groq-key"]):
+                stack.enter_context(patcher)
+            stack.enter_context(mock.patch.object(
+                main, "call_openai_compatible", return_value={"ok": True}
+            ))
+            stack.enter_context(mock.patch.object(
+                main.time, "sleep", side_effect=fake_sleep
+            ))
+            result, provider = main.call_json_with_providers("prompt", "unit test")
+        self.assertEqual(result, {"ok": True})
+        self.assertEqual(provider, "Groq key 1")
+        self.assertEqual(len(sleeps), 1)
+        self.assertGreater(sleeps[0], 55)
+        self.assertLess(sleeps[0], 63)
+
+    def test_a_daily_cooldown_is_not_waited_for(self):
+        from quota_router import QuotaAwareRouter
+
+        router = QuotaAwareRouter()
+        scope = main._quota_scope("Groq", api_key="groq-key")
+        router._set_cooldown(scope, 7200, "daily quota exhausted")
+        sleeps = []
+        with contextlib.ExitStack() as stack:
+            for patcher in self._routes(router, groq=["groq-key"]):
+                stack.enter_context(patcher)
+            stack.enter_context(mock.patch.object(
+                main.time, "sleep", side_effect=sleeps.append
+            ))
+            with self.assertRaisesRegex(
+                RuntimeError, r"Groq key 1: unavailable \(daily quota exhausted\)"
+            ):
+                main.call_json_with_providers("prompt", "unit test")
+        self.assertEqual(sleeps, [])
+
     def test_the_minute_hint_is_read_and_a_healthy_error_is_not_retried(self):
         self.assertAlmostEqual(
             main.transient_retry_after(
