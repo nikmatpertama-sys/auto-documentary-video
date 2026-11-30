@@ -1529,6 +1529,33 @@ def post_with_transient_retry(url, retries=1, **kwargs):
     )
 
 
+def transient_retry_after(exc):
+    """Seconds until a provider's own short rate-limit window clears, else None.
+
+    A per-minute token limit answers "Please try again in 23.1s", which is a
+    short pause rather than a dead provider: one real run aborted because the
+    only remaining routes were inside that window. A daily quota ("retry in
+    22h37m", "requests per day") is not worth waiting for.
+    """
+    text = str(exc or "")
+    lowered = text.lower()
+    if any(marker in lowered for marker in (
+        "per day", "free_tier", "resource_exhausted", "daily quota",
+    )):
+        return None
+    if re.search(r"[0-9]+\s*h\s*[0-9]+\s*m", lowered):
+        return None
+    if "429" not in text and "rate limit" not in lowered and "rate_limit" not in lowered:
+        return None
+    match = re.search(r"(try again|retry) in ([0-9]+(?:\.[0-9]+)?)\s*s", text, re.I)
+    if not match:
+        return None
+    wait = float(match.group(2))
+    if wait <= 0 or wait > 60:
+        return None
+    return wait
+
+
 def call_openai_compatible(provider, api_key, model, prompt):
     if provider == "Groq":
         url = (
@@ -1766,6 +1793,8 @@ def call_json_with_providers(prompt, label="auxiliary request"):
 
     errors = []
     pending = list(routes)
+    retryable = []
+    retry_wait = None
     while pending:
         ranked = QUOTA_ROUTER.rank_routes(pending)
         if not ranked:
@@ -1778,6 +1807,25 @@ def call_json_with_providers(prompt, label="auxiliary request"):
         except Exception as exc:
             errors.append(f"{route['name']}: {exc}")
             print(f"{label}: {errors[-1]}")
+            wait = transient_retry_after(exc)
+            if wait:
+                retryable.append(route)
+                retry_wait = wait if retry_wait is None else min(retry_wait, wait)
+    # Every route is inside a short rate-limit window: wait it out once instead
+    # of ending the stage with a provider outage the pause would have cleared.
+    if retryable and retry_wait:
+        print(
+            f"{label}: providers are rate limited for {retry_wait:.0f}s; "
+            "waiting before one more attempt."
+        )
+        time.sleep(retry_wait + 1)
+        for route in retryable:
+            QUOTA_ROUTER.mark_selected(route)
+            try:
+                return route["run"](), route["name"]
+            except Exception as exc:
+                errors.append(f"{route['name']} (after waiting): {exc}")
+                print(f"{label}: {errors[-1]}")
     raise RuntimeError(
         f"All configured AI providers failed during the {label}:\n- " + "\n- ".join(errors)
     )
@@ -2260,9 +2308,21 @@ def _retrieve_evidence_for_rejected_claims(plan, verification, research_data, cl
         f"{len(retrieval.get('articles') or [])} additional source(s) for "
         f"{len(rejected)} rejected claim(s); re-verifying against the enriched brief."
     )
-    rechecked = _verify_claims(
-        plan["script"], claims, research_data, label="fact check with retrieved evidence"
-    )
+    try:
+        rechecked = _verify_claims(
+            plan["script"], claims, research_data,
+            label="fact check with retrieved evidence",
+        )
+    except Exception as exc:
+        # Re-checking against the extra passages only ever makes a verdict more
+        # generous. If no provider can be reached right now, the verdicts we
+        # already have still stand and the repair path continues instead of the
+        # whole run aborting on an optional step.
+        print(
+            "Re-verification against the retrieved evidence could not run "
+            f"({str(exc)[:300]}); keeping the original verdicts."
+        )
+        return verification
     rechecked["evidence_retrieval"] = research_data["claim_evidence"]
     return rechecked
 

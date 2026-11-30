@@ -6,6 +6,7 @@ because the corrected script was shorter than the length gate. Both are pinned
 here.
 """
 
+import contextlib
 import unittest
 from unittest import mock
 
@@ -275,6 +276,122 @@ class ProviderCapabilityTests(unittest.TestCase):
             )
         self.assertEqual(readiness["usable_routes"], 0)
         self.assertEqual(readiness["blocked"][0]["provider"], "Groq")
+
+
+class RateLimitRecoveryTests(unittest.TestCase):
+    """A short rate-limit window must not end the stage as an outage.
+
+    One real run died in fact checking because Gemini's daily quota was gone and
+    the only remaining route, Groq, answered "try again in 23.1s". Waiting that
+    pause out is the difference between a completed video and nothing.
+    """
+
+    def _routes(self, router, groq=(), gemini=()):
+        return [
+            mock.patch.object(main, "GROQ_KEYS", list(groq)),
+            mock.patch.object(main, "OPENROUTER_KEYS", []),
+            mock.patch.object(main, "GEMINI_KEYS", list(gemini)),
+            mock.patch.object(main, "DEEPSEEK_KEYS", []),
+            mock.patch.object(main, "CLOUDFLARE_CREDENTIALS", []),
+            mock.patch.object(main, "QUOTA_ROUTER", router),
+        ]
+
+    def test_a_per_minute_limit_is_waited_out_once(self):
+        from quota_router import QuotaAwareRouter
+
+        minute_limit = RuntimeError(
+            'Groq HTTP 429: {"error":{"message":"Rate limit reached for model '
+            '`openai/gpt-oss-120b` in organization `org_x` on tokens per minute '
+            '(TPM): Limit 8000, Used 3723, Requested 7358. Please try again in '
+            '23.1075s."}}'
+        )
+        replies = [minute_limit, {"ok": True}]
+        sleeps = []
+        with contextlib.ExitStack() as stack:
+            for patcher in self._routes(QuotaAwareRouter(), groq=["groq-key"]):
+                stack.enter_context(patcher)
+            stack.enter_context(mock.patch.object(
+                main, "call_openai_compatible", side_effect=replies
+            ))
+            stack.enter_context(mock.patch.object(
+                main.time, "sleep", side_effect=sleeps.append
+            ))
+            result, provider = main.call_json_with_providers("prompt", "unit test")
+        self.assertEqual(result, {"ok": True})
+        self.assertEqual(provider, "Groq key 1")
+        self.assertEqual(len(sleeps), 1)
+        self.assertAlmostEqual(sleeps[0], 24.1075, places=3)
+
+    def test_a_daily_quota_ends_the_stage_without_waiting(self):
+        from quota_router import QuotaAwareRouter
+
+        daily = RuntimeError(
+            'Gemini HTTP 429: {"error":{"code":429,"message":"You exceeded your '
+            'current quota ... Quota exceeded for metric: generativelanguage.'
+            'googleapis.com/generate_content_free_tier_requests, limit: 20, model: '
+            'gemini-3.8-flash, description: Generate content requests per day limit '
+            'exceeded on Free Tier. Please retry in 22h37m2.274564091s.",'
+            '"status":"RESOURCE_EXHAUSTED"}}'
+        )
+        sleeps = []
+        with contextlib.ExitStack() as stack:
+            for patcher in self._routes(QuotaAwareRouter(), gemini=["gemini-key"]):
+                stack.enter_context(patcher)
+            stack.enter_context(mock.patch.object(
+                main, "call_gemini", side_effect=daily
+            ))
+            stack.enter_context(mock.patch.object(
+                main.time, "sleep", side_effect=sleeps.append
+            ))
+            with self.assertRaisesRegex(RuntimeError, "All configured AI providers"):
+                main.call_json_with_providers("prompt", "unit test")
+        self.assertEqual(sleeps, [])
+
+    def test_the_minute_hint_is_read_and_a_healthy_error_is_not_retried(self):
+        self.assertAlmostEqual(
+            main.transient_retry_after(
+                RuntimeError("Groq HTTP 429: tokens per minute (TPM). "
+                             "Please try again in 23.1075s.")
+            ),
+            23.1075,
+            places=3,
+        )
+        self.assertIsNone(main.transient_retry_after(
+            RuntimeError("Groq HTTP 401: invalid api key")
+        ))
+        self.assertIsNone(main.transient_retry_after(
+            RuntimeError("Gemini HTTP 429: requests per day limit exceeded, "
+                         "please retry in 22h37m")
+        ))
+
+
+class EvidenceRecheckOutageTests(unittest.TestCase):
+    def test_an_unreachable_recheck_keeps_the_original_verdicts(self):
+        verification = {
+            "claims": [{"claim": "Ants farm aphids.", "verdict": "unsupported"}],
+            "supported": 0,
+            "unsupported": 1,
+            "contradicted": 0,
+        }
+        retrieval = {
+            "brief": "The ants tend aphids for honeydew.",
+            "articles": [{"title": "Aphids", "url": "https://example.org/aphids"}],
+            "queries": ["ants farm aphids"],
+            "characters": 40,
+        }
+        with mock.patch.object(
+            main.research_module, "gather_claim_evidence", return_value=retrieval
+        ), mock.patch.object(
+            main, "_verify_claims",
+            side_effect=RuntimeError("All configured AI providers failed"),
+        ), mock.patch("builtins.print"):
+            result = main._retrieve_evidence_for_rejected_claims(
+                {"script": "Ants farm aphids."},
+                verification,
+                {"brief": "brief", "articles": []},
+                [{"claim": "Ants farm aphids."}],
+            )
+        self.assertIs(result, verification)
 
 
 if __name__ == "__main__":
