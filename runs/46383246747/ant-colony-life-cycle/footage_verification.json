@@ -1,0 +1,733 @@
+{
+  "schema": "mm7-footage-verification",
+  "generated_at": "2026-11-30T09:11:50+00:00",
+  "vision_required": true,
+  "vision_providers": [
+    "Groq (1 key(s), qwen/qwen3.8-27b)",
+    "OpenRouter (1 key(s), nvidia/nemotron-3.5-super-vl:free)",
+    "OpenRouter backup model (google/gemma-4-31b-it:free)",
+    "Gemini (1 key(s), gemini-3.8-flash)",
+    "Cloudflare Workers AI (2 key pair(s), @cf/meta/llama-3.2-11b-vision-instruct)"
+  ],
+  "license_required": true,
+  "scene_count": 3,
+  "approved_scenes": 3,
+  "unverified_scenes": [],
+  "scenes": [
+    {
+      "scene": 1,
+      "narration": "What hidden world thrives beneath our feet? Ant colonies are eusocial, communal, and efficiently organized.",
+      "visual_query": "ant nest entrance",
+      "accepted": {
+        "source": "Wikimedia Commons",
+        "id": "109840074",
+        "title": "File:Ant nest in my swimming pool video.webm",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Ant_nest_in_my_swimming_pool_video.webm",
+        "file_url": "https://upload.wikimedia.org/wikipedia/commons/2/25/Ant_nest_in_my_swimming_pool_video.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "media_file": "output/footage/scene_01.mp4",
+        "license": {
+          "status": "confirmed",
+          "name": "Creative Commons Attribution",
+          "url": "https://creativecommons.org/licenses/by/4.0/",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Ant_nest_in_my_swimming_pool_video.webm",
+          "provider": "Wikimedia Commons",
+          "provider_host": "commons.wikimedia.org",
+          "evidence": "CC BY-SA 4.0",
+          "attribution_required": true,
+          "attribution_text": "File:Ant nest in my swimming pool video.webm, Killarnee, Wikimedia Commons, Creative Commons Attribution",
+          "reuse_allowed": true,
+          "commercial_use": true,
+          "modifications_allowed": true,
+          "family": "creative_commons",
+          "verification_status": "license_verified",
+          "credit": {
+            "source": "Wikimedia Commons",
+            "creator": "Killarnee",
+            "title": "File:Ant nest in my swimming pool video.webm",
+            "page_url": "https://commons.wikimedia.org/wiki/File:Ant_nest_in_my_swimming_pool_video.webm",
+            "direct_url": "https://upload.wikimedia.org/wikipedia/commons/2/25/Ant_nest_in_my_swimming_pool_video.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "license_name": "Creative Commons Attribution",
+            "license_url": "https://creativecommons.org/licenses/by/4.0/",
+            "attribution": "File:Ant nest in my swimming pool video.webm, Killarnee, Wikimedia Commons, Creative Commons Attribution",
+            "requires_attribution": true,
+            "verification_status": "license_verified",
+            "commercial_use": true,
+            "modifications_allowed": true
+          },
+          "checked": true,
+          "notes": "Explicit reusable licence named by the source."
+        }
+      },
+      "visual_research": {
+        "scene": null,
+        "subject": "ant nest entrance",
+        "entities": [
+          {
+            "name": "ant",
+            "canonical": "ant",
+            "type": "organism",
+            "matched": "ants",
+            "position": 142,
+            "aliases": [
+              "ant",
+              "ant",
+              "ants"
+            ],
+            "historic_names": [],
+            "scientific_names": [
+              "Formicidae",
+              "Camponotus",
+              "Formica"
+            ],
+            "modern_terms": [],
+            "local_names": {
+              "id": "semut"
+            },
+            "disambiguation": [
+              "eusocial insect"
+            ],
+            "archive_terms": [
+              "ant colony macro"
+            ]
+          }
+        ],
+        "action": "discover",
+        "environment": "",
+        "period": "",
+        "period_terms": [],
+        "shot_types": [
+          "wide"
+        ],
+        "needs": [
+          {
+            "id": "organism:ant",
+            "label": "Close view of ant",
+            "relation": "the organism itself",
+            "queries": [
+              "ant close up",
+              "ant colony macro",
+              "Formicidae footage",
+              "Camponotus footage",
+              "ant in natural habitat"
+            ]
+          },
+          {
+            "id": "habitat:ant",
+            "label": "Habitat around ant",
+            "relation": "the environment the organism lives in",
+            "queries": [
+              "ant habitat wide shot",
+              "ant colony in nature"
+            ]
+          },
+          {
+            "id": "action:discover",
+            "label": "Visible action: discover",
+            "relation": "what is happening in the scene, shown as an action",
+            "queries": [
+              "researcher examining specimen",
+              "microscope laboratory work",
+              "ant nest entrance discover"
+            ]
+          }
+        ],
+        "keywords": [
+          "ant",
+          "nest",
+          "entrance"
+        ],
+        "disambiguation": [
+          "eusocial insect"
+        ],
+        "negative_terms": [
+          "cartoon",
+          "animation",
+          "cgi",
+          "illustration",
+          "slideshow",
+          "logo",
+          "meme",
+          "video game",
+          "green screen",
+          "template",
+          "zoo enclosure",
+          "toy"
+        ],
+        "alternatives": [
+          "soil mound with ants",
+          "ant hill surface activity"
+        ],
+        "source_preference": [
+          "Wikimedia Commons",
+          "Internet Archive",
+          "Openverse"
+        ],
+        "language": "en"
+      },
+      "credit": {
+        "source": "Wikimedia Commons",
+        "creator": "Killarnee",
+        "title": "File:Ant nest in my swimming pool video.webm",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Ant_nest_in_my_swimming_pool_video.webm",
+        "direct_url": "https://upload.wikimedia.org/wikipedia/commons/2/25/Ant_nest_in_my_swimming_pool_video.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "license_name": "Creative Commons Attribution",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "attribution": "File:Ant nest in my swimming pool video.webm, Killarnee, Wikimedia Commons, Creative Commons Attribution",
+        "requires_attribution": true,
+        "verification_status": "license_verified",
+        "commercial_use": true,
+        "modifications_allowed": true,
+        "scene": 1,
+        "selected_file": "output/footage/scene_01.mp4"
+      },
+      "verification": {
+        "status": "approved",
+        "visual_status": "visual_verified",
+        "crop_status": "not_required",
+        "asset_status": "asset_approved",
+        "crop_failure": null,
+        "method": "Groq key 1 (qwen/qwen3.8-27b) Vision",
+        "provider": "Groq key 1 (qwen/qwen3.8-27b)",
+        "confidence": 0.95,
+        "reason": "The frames clearly show an ant nest structure (a plastic pool component) populated with ants and eggs, which directly matches the primary visual query for an 'ant nest entrance' and the source metadata describing an ant nest found in a swimming pool rod.",
+        "query": "ant nest",
+        "frames": [
+          "output/vision/scene_01/frame_01_0.92s.jpg",
+          "output/vision/scene_01/frame_02_2.29s.jpg",
+          "output/vision/scene_01/frame_03_3.67s.jpg"
+        ],
+        "frame_count": 3,
+        "rejected_candidates": 0
+      },
+      "rejected_candidates": [],
+      "license_rejections": [
+        {
+          "source": "Library of Congress",
+          "id": "http://www.loc.gov/item/2021692327/",
+          "title": "Sujatha Gidla: 2018 National Book Festival",
+          "page_url": "http://www.loc.gov/item/2021692327/",
+          "status": "unconfirmed",
+          "evidence": "(no licence metadata supplied by the provider)"
+        }
+      ],
+      "queries_tried": [
+        "ant nest entrance macro close",
+        "ant nest entrance",
+        "ant nest macro",
+        "ant entrance",
+        "ant nest",
+        "entrance ant nest",
+        "ant close up",
+        "ant habitat wide shot"
+      ],
+      "reused_from_scene": null
+    },
+    {
+      "scene": 2,
+      "narration": "Ants form colonies that range in size from a few dozen individuals often living in small natural cavities to highly organised colonies that may occupy large territories with a sizeable nest.",
+      "visual_query": "ant colony with multiple nests",
+      "accepted": {
+        "source": "Pixabay",
+        "id": "35564",
+        "title": null,
+        "page_url": "https://pixabay.com/videos/id-35564/",
+        "file_url": "https://cdn.pixabay.com/video/2020/04/09/35564-406021916_large.mp4",
+        "media_file": "output/footage/scene_02.mp4",
+        "license": {
+          "status": "confirmed",
+          "name": "Pixabay Content License",
+          "url": "https://pixabay.com/service/license-summary/",
+          "source_url": "https://pixabay.com/videos/id-35564/",
+          "provider": "Pixabay",
+          "provider_host": "pixabay.com",
+          "evidence": "Pixabay Content License",
+          "attribution_required": false,
+          "attribution_text": "Hans, Pixabay, Pixabay Content License",
+          "reuse_allowed": true,
+          "commercial_use": true,
+          "modifications_allowed": true,
+          "family": "stock_license",
+          "verification_status": "license_verified",
+          "credit": {
+            "source": "Pixabay",
+            "creator": "Hans",
+            "title": "",
+            "page_url": "https://pixabay.com/videos/id-35564/",
+            "direct_url": "https://cdn.pixabay.com/video/2020/04/09/35564-406021916_large.mp4",
+            "license_name": "Pixabay Content License",
+            "license_url": "https://pixabay.com/service/license-summary/",
+            "attribution": "Hans, Pixabay, Pixabay Content License",
+            "requires_attribution": false,
+            "verification_status": "license_verified",
+            "commercial_use": true,
+            "modifications_allowed": true
+          },
+          "checked": true,
+          "notes": "Explicit reusable licence named by the source."
+        }
+      },
+      "visual_research": {
+        "scene": null,
+        "subject": "ant colony with multiple nests",
+        "entities": [
+          {
+            "name": "ant",
+            "canonical": "ant",
+            "type": "organism",
+            "matched": "ants",
+            "position": 142,
+            "aliases": [
+              "ant",
+              "ant",
+              "ants"
+            ],
+            "historic_names": [],
+            "scientific_names": [
+              "Formicidae",
+              "Camponotus",
+              "Formica"
+            ],
+            "modern_terms": [],
+            "local_names": {
+              "id": "semut"
+            },
+            "disambiguation": [
+              "eusocial insect"
+            ],
+            "archive_terms": [
+              "ant colony macro"
+            ]
+          }
+        ],
+        "action": "discover",
+        "environment": "",
+        "period": "",
+        "period_terms": [],
+        "shot_types": [
+          "wide"
+        ],
+        "needs": [
+          {
+            "id": "organism:ant",
+            "label": "Close view of ant",
+            "relation": "the organism itself",
+            "queries": [
+              "ant close up",
+              "ant colony macro",
+              "Formicidae footage",
+              "Camponotus footage",
+              "ant in natural habitat"
+            ]
+          },
+          {
+            "id": "habitat:ant",
+            "label": "Habitat around ant",
+            "relation": "the environment the organism lives in",
+            "queries": [
+              "ant habitat wide shot",
+              "ant colony in nature"
+            ]
+          },
+          {
+            "id": "action:discover",
+            "label": "Visible action: discover",
+            "relation": "what is happening in the scene, shown as an action",
+            "queries": [
+              "researcher examining specimen",
+              "microscope laboratory work",
+              "ant colony with multiple nests discover"
+            ]
+          }
+        ],
+        "keywords": [
+          "ant",
+          "colony",
+          "multiple",
+          "nests"
+        ],
+        "disambiguation": [
+          "eusocial insect"
+        ],
+        "negative_terms": [
+          "cartoon",
+          "animation",
+          "cgi",
+          "illustration",
+          "slideshow",
+          "logo",
+          "meme",
+          "video game",
+          "green screen",
+          "template",
+          "zoo enclosure",
+          "toy"
+        ],
+        "alternatives": [
+          "large ant nest with many entrances",
+          "ant colony with complex tunnel system"
+        ],
+        "source_preference": [
+          "Wikimedia Commons",
+          "Internet Archive",
+          "Openverse"
+        ],
+        "language": "en"
+      },
+      "credit": {
+        "source": "Pixabay",
+        "creator": "Hans",
+        "title": "",
+        "page_url": "https://pixabay.com/videos/id-35564/",
+        "direct_url": "https://cdn.pixabay.com/video/2020/04/09/35564-406021916_large.mp4",
+        "license_name": "Pixabay Content License",
+        "license_url": "https://pixabay.com/service/license-summary/",
+        "attribution": "Hans, Pixabay, Pixabay Content License",
+        "requires_attribution": false,
+        "verification_status": "license_verified",
+        "commercial_use": true,
+        "modifications_allowed": true,
+        "scene": 2,
+        "selected_file": "output/footage/scene_02.mp4"
+      },
+      "verification": {
+        "status": "approved",
+        "visual_status": "visual_verified",
+        "crop_status": "reframe_ready",
+        "asset_status": "asset_approved",
+        "crop_failure": {
+          "status": "crop_failed_api",
+          "detail": "No vision provider produced a safe dynamic crop plan. Gemini visual verification HTTP 503: {   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",     \"status\": \"UNAVAILABLE\"   } }  | Groq visual verification HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in o",
+          "fallback": "whole_frame_fit_9x16"
+        },
+        "method": "Groq key 1 (qwen/qwen3.8-27b) + crop tracker  Vision",
+        "provider": "Groq key 1 (qwen/qwen3.8-27b) + crop tracker ",
+        "confidence": 0.95,
+        "reason": "The frames clearly show a dense colony of wood ants (Formica) clustered on a nest structure made of twigs and leaves, which directly matches the primary visual query for an ant colony. The source metadata explicitly identifies the footage as a 'wood ant colony' in Germany, supporting the species and geographic context. The visual evidence of a highly organized, large group of ants aligns perfectly with the narration describing colonies that occupy large territories. | Whole-frame 9:16 fit (nothing cropped) verified via whole-frame fit (no crop) (0.95): The complete frame is rendered, so no verified content is cut away.",
+        "query": "ant colony",
+        "frames": [
+          "output/vision/scene_02/frame_01_4.37s.jpg",
+          "output/vision/scene_02/frame_02_10.92s.jpg",
+          "output/vision/scene_02/frame_03_17.47s.jpg"
+        ],
+        "frame_count": 3,
+        "rejected_candidates": 1
+      },
+      "rejected_candidates": [
+        {
+          "source": "Wikimedia Commons",
+          "id": "48428139",
+          "title": "File:A Spring Morning with a Carpenter Ant Colony in an Old Fir Stump in East Knox Mountain Park.webm",
+          "query": "ant colony",
+          "status": "rejected",
+          "provider": "Groq key 1 (qwen/qwen3.8-27b)",
+          "confidence": 0.0,
+          "reason": "The frames show a decaying tree stump in a forest, but the primary visual query requires visible ants. No ants are visible in the provided frames, only the wood structure."
+        }
+      ],
+      "license_rejections": [
+        {
+          "source": "Library of Congress",
+          "id": "http://www.loc.gov/item/2021692327/",
+          "title": "Sujatha Gidla: 2018 National Book Festival",
+          "page_url": "http://www.loc.gov/item/2021692327/",
+          "status": "unconfirmed",
+          "evidence": "(no licence metadata supplied by the provider)"
+        }
+      ],
+      "queries_tried": [
+        "ant colony multiple nests macro close",
+        "ant colony multiple nests",
+        "ant colony macro",
+        "ant multiple nests",
+        "ant colony",
+        "ant colony multiple",
+        "ant close up",
+        "ant habitat wide shot"
+      ],
+      "reused_from_scene": null
+    },
+    {
+      "scene": 3,
+      "narration": "The typical colony consists of one or more egg-laying queens, numerous sterile females, and, seasonally, many winged sexual males and females.",
+      "visual_query": "ant queen with workers",
+      "accepted": {
+        "source": "Pixabay",
+        "id": "100569",
+        "title": null,
+        "page_url": "https://pixabay.com/videos/id-100569/",
+        "file_url": "https://cdn.pixabay.com/video/2021/12/14/100569-657153151_large.mp4",
+        "media_file": "output/footage/scene_03.mp4",
+        "license": {
+          "status": "confirmed",
+          "name": "Pixabay Content License",
+          "url": "https://pixabay.com/service/license-summary/",
+          "source_url": "https://pixabay.com/videos/id-100569/",
+          "provider": "Pixabay",
+          "provider_host": "pixabay.com",
+          "evidence": "Pixabay Content License",
+          "attribution_required": false,
+          "attribution_text": "SlimeyFox, Pixabay, Pixabay Content License",
+          "reuse_allowed": true,
+          "commercial_use": true,
+          "modifications_allowed": true,
+          "family": "stock_license",
+          "verification_status": "license_verified",
+          "credit": {
+            "source": "Pixabay",
+            "creator": "SlimeyFox",
+            "title": "",
+            "page_url": "https://pixabay.com/videos/id-100569/",
+            "direct_url": "https://cdn.pixabay.com/video/2021/12/14/100569-657153151_large.mp4",
+            "license_name": "Pixabay Content License",
+            "license_url": "https://pixabay.com/service/license-summary/",
+            "attribution": "SlimeyFox, Pixabay, Pixabay Content License",
+            "requires_attribution": false,
+            "verification_status": "license_verified",
+            "commercial_use": true,
+            "modifications_allowed": true
+          },
+          "checked": true,
+          "notes": "Explicit reusable licence named by the source."
+        }
+      },
+      "visual_research": {
+        "scene": null,
+        "subject": "ant queen with workers",
+        "entities": [
+          {
+            "name": "ant",
+            "canonical": "ant",
+            "type": "organism",
+            "matched": "ants",
+            "position": 142,
+            "aliases": [
+              "ant",
+              "ant",
+              "ants"
+            ],
+            "historic_names": [],
+            "scientific_names": [
+              "Formicidae",
+              "Camponotus",
+              "Formica"
+            ],
+            "modern_terms": [],
+            "local_names": {
+              "id": "semut"
+            },
+            "disambiguation": [
+              "eusocial insect"
+            ],
+            "archive_terms": [
+              "ant colony macro"
+            ]
+          }
+        ],
+        "action": "discover",
+        "environment": "",
+        "period": "",
+        "period_terms": [],
+        "shot_types": [
+          "wide"
+        ],
+        "needs": [
+          {
+            "id": "organism:ant",
+            "label": "Close view of ant",
+            "relation": "the organism itself",
+            "queries": [
+              "ant close up",
+              "ant colony macro",
+              "Formicidae footage",
+              "Camponotus footage",
+              "ant in natural habitat"
+            ]
+          },
+          {
+            "id": "habitat:ant",
+            "label": "Habitat around ant",
+            "relation": "the environment the organism lives in",
+            "queries": [
+              "ant habitat wide shot",
+              "ant colony in nature"
+            ]
+          },
+          {
+            "id": "action:discover",
+            "label": "Visible action: discover",
+            "relation": "what is happening in the scene, shown as an action",
+            "queries": [
+              "researcher examining specimen",
+              "microscope laboratory work",
+              "ant queen with workers discover"
+            ]
+          }
+        ],
+        "keywords": [
+          "ant",
+          "queen",
+          "workers"
+        ],
+        "disambiguation": [
+          "eusocial insect"
+        ],
+        "negative_terms": [
+          "cartoon",
+          "animation",
+          "cgi",
+          "illustration",
+          "slideshow",
+          "logo",
+          "meme",
+          "video game",
+          "green screen",
+          "template",
+          "zoo enclosure",
+          "toy"
+        ],
+        "alternatives": [
+          "workers surrounding queen ant",
+          "queen ant among sterile females"
+        ],
+        "source_preference": [
+          "Wikimedia Commons",
+          "Internet Archive",
+          "Openverse"
+        ],
+        "language": "en"
+      },
+      "credit": {
+        "source": "Pixabay",
+        "creator": "SlimeyFox",
+        "title": "",
+        "page_url": "https://pixabay.com/videos/id-100569/",
+        "direct_url": "https://cdn.pixabay.com/video/2021/12/14/100569-657153151_large.mp4",
+        "license_name": "Pixabay Content License",
+        "license_url": "https://pixabay.com/service/license-summary/",
+        "attribution": "SlimeyFox, Pixabay, Pixabay Content License",
+        "requires_attribution": false,
+        "verification_status": "license_verified",
+        "commercial_use": true,
+        "modifications_allowed": true,
+        "scene": 3,
+        "selected_file": "output/footage/scene_03.mp4"
+      },
+      "verification": {
+        "status": "approved",
+        "visual_status": "visual_verified",
+        "crop_status": "reframe_ready",
+        "asset_status": "asset_approved",
+        "crop_failure": {
+          "status": "crop_failed_api",
+          "detail": "No vision provider produced a safe dynamic crop plan. Groq visual verification HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 3612, Requested 6936. Please try again in 30.411428571s. Need more tokens? Upgrade to Dev Tier today at https://cons",
+          "fallback": "whole_frame_fit_9x16"
+        },
+        "method": "Groq key 1 (qwen/qwen3.8-27b) + crop tracker  Vision",
+        "provider": "Groq key 1 (qwen/qwen3.8-27b) + crop tracker ",
+        "confidence": 0.95,
+        "reason": "The frames clearly show a macro shot of a winged ant (queen) surrounded by worker ants on a wooden surface, which directly matches the primary visual query and the narration describing a colony with queens and sterile females. The source metadata explicitly tags the footage as 'queen ant' and 'macro', supporting the identification. | Whole-frame 9:16 fit (nothing cropped) verified via whole-frame fit (no crop) (0.95): The complete frame is rendered, so no verified content is cut away.",
+        "query": "queen ant macro",
+        "frames": [
+          "output/vision/scene_03/frame_01_7.32s.jpg",
+          "output/vision/scene_03/frame_02_18.30s.jpg",
+          "output/vision/scene_03/frame_03_29.29s.jpg"
+        ],
+        "frame_count": 3,
+        "rejected_candidates": 0
+      },
+      "rejected_candidates": [],
+      "license_rejections": [
+        {
+          "source": "Library of Congress",
+          "id": "http://www.loc.gov/item/2021692327/",
+          "title": "Sujatha Gidla: 2018 National Book Festival",
+          "page_url": "http://www.loc.gov/item/2021692327/",
+          "status": "unconfirmed",
+          "evidence": "(no licence metadata supplied by the provider)"
+        },
+        {
+          "source": "Library of Congress",
+          "id": "http://www.loc.gov/item/2021692327/",
+          "title": "Sujatha Gidla: 2018 National Book Festival",
+          "page_url": "http://www.loc.gov/item/2021692327/",
+          "status": "unconfirmed",
+          "evidence": "(no licence metadata supplied by the provider)"
+        }
+      ],
+      "queries_tried": [
+        "ant queen workers macro close",
+        "queen ant workers",
+        "queen ant macro",
+        "queen workers",
+        "ant queen workers",
+        "queen ant",
+        "ant close up",
+        "ant habitat wide shot",
+        "queen ant macro nature",
+        "queen ant on leaf closeup",
+        "queen ant crawling plant"
+      ],
+      "reused_from_scene": null
+    }
+  ],
+  "license_rejections": [
+    {
+      "scene": 1,
+      "source": "Library of Congress",
+      "title": "Sujatha Gidla: 2018 National Book Festival",
+      "status": "unconfirmed",
+      "evidence": "(no licence metadata supplied by the provider)"
+    },
+    {
+      "scene": 2,
+      "source": "Library of Congress",
+      "title": "Sujatha Gidla: 2018 National Book Festival",
+      "status": "unconfirmed",
+      "evidence": "(no licence metadata supplied by the provider)"
+    },
+    {
+      "scene": 3,
+      "source": "Library of Congress",
+      "title": "Sujatha Gidla: 2018 National Book Festival",
+      "status": "unconfirmed",
+      "evidence": "(no licence metadata supplied by the provider)"
+    },
+    {
+      "scene": 3,
+      "source": "Library of Congress",
+      "title": "Sujatha Gidla: 2018 National Book Festival",
+      "status": "unconfirmed",
+      "evidence": "(no licence metadata supplied by the provider)"
+    },
+    {
+      "scene": 4,
+      "source": "Library of Congress",
+      "title": "Sujatha Gidla: 2018 National Book Festival",
+      "status": "unconfirmed",
+      "evidence": "(no licence metadata supplied by the provider)"
+    },
+    {
+      "scene": 5,
+      "source": "Library of Congress",
+      "title": "Sujatha Gidla: 2018 National Book Festival",
+      "status": "unconfirmed",
+      "evidence": "(no licence metadata supplied by the provider)"
+    },
+    {
+      "scene": 6,
+      "source": "Library of Congress",
+      "title": "Sujatha Gidla: 2018 National Book Festival",
+      "status": "unconfirmed",
+      "evidence": "(no licence metadata supplied by the provider)"
+    },
+    {
+      "scene": 7,
+      "source": "Library of Congress",
+      "title": "Sujatha Gidla: 2018 National Book Festival",
+      "status": "unconfirmed",
+      "evidence": "(no licence metadata supplied by the provider)"
+    }
+  ],
+  "discovery_report": "footage_discovery.json",
+  "credits_manifest": "credits.json"
+}
