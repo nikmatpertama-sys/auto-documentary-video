@@ -1,0 +1,70 @@
+{
+  "status": "insufficient_claims_after_pruning",
+  "overall": "fail",
+  "claims": [],
+  "checked": 0,
+  "supported": 0,
+  "unsupported": 0,
+  "contradicted": 0,
+  "rejected_claims": [],
+  "claim_source": "heuristic",
+  "coverage": {
+    "script_sentences": 8,
+    "claimed_sentences": 2,
+    "non_factual_sentences": 1,
+    "uncovered_sentences": [
+      "Ever wondered how a single ant builds an entire empire?",
+      "In the hidden world beneath our feet, a colony operates as a unified superorganism, centered around a fertile queen and countless sterile workers.",
+      "As the larvae mature, they spin cocoons and emerge as winged alates, the colony’s future reproductives.",
+      "At a species‑specific moment, the alates take to the air in a spectacular nuptial flight, where males and females mate in the sky.",
+      "After mating, the males soon die, while fertilized queens shed their wings, descend, and begin the solitary task of founding a new nest."
+    ],
+    "coverage": 0.375
+  },
+  "skipped_sentences": [
+    "Ever wondered how a single ant builds an entire empire?",
+    "In the hidden world beneath our feet, a colony operates as a unified superorganism, centered around a fertile queen and countless sterile workers.",
+    "As the larvae mature, they spin cocoons and emerge as winged alates, the colony’s future reproductives.",
+    "At a species‑specific moment, the alates take to the air in a spectacular nuptial flight, where males and females mate in the sky.",
+    "After mating, the males soon die, while fertilized queens shed their wings, descend, and begin the solitary task of founding a new nest."
+  ],
+  "error": "RuntimeError: All configured AI providers failed during the claim extraction:\n- ",
+  "research_articles": [
+    {
+      "title": "Ant colony",
+      "url": "https://en.wikipedia.org/wiki/Ant_colony"
+    },
+    {
+      "title": "Ant",
+      "url": "https://en.wikipedia.org/wiki/Ant"
+    },
+    {
+      "title": "Koloni semut",
+      "url": "https://id.wikipedia.org/wiki/Koloni_semut"
+    },
+    {
+      "title": "Semut",
+      "url": "https://id.wikipedia.org/wiki/Semut"
+    },
+    {
+      "title": "Tetramorium immigrans",
+      "url": "https://en.wikipedia.org/wiki/Tetramorium_immigrans"
+    },
+    {
+      "title": "Atta sexdens",
+      "url": "https://en.wikipedia.org/wiki/Atta_sexdens"
+    },
+    {
+      "title": "Nothomyrmecia",
+      "url": "https://en.wikipedia.org/wiki/Nothomyrmecia"
+    },
+    {
+      "title": "Ant",
+      "url": "https://en.wikipedia.org/wiki/Ant"
+    },
+    {
+      "title": "Army ant",
+      "url": "https://en.wikipedia.org/wiki/Army_ant"
+    }
+  ]
+}

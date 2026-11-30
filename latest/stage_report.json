@@ -5,29 +5,29 @@
     {
       "name": "research",
       "status": "completed",
-      "started_at_epoch": 1796030351.7932673,
-      "finished_at_epoch": 1796030355.5535161,
-      "duration_seconds": 3.76
+      "started_at_epoch": 1796031166.8908882,
+      "finished_at_epoch": 1796031170.0545933,
+      "duration_seconds": 3.16
     },
     {
       "name": "documentary_plan_generation",
       "status": "completed",
-      "started_at_epoch": 1796030355.5537615,
-      "finished_at_epoch": 1796030366.1500494,
-      "duration_seconds": 10.6
+      "started_at_epoch": 1796031170.0565033,
+      "finished_at_epoch": 1796031179.7969403,
+      "duration_seconds": 9.74
     },
     {
       "name": "fact_checking",
       "status": "failed",
-      "started_at_epoch": 1796030366.150447,
-      "finished_at_epoch": 1796030577.7963736,
+      "started_at_epoch": 1796031179.797369,
+      "finished_at_epoch": 1796031396.1662347,
       "failure_type": "RuntimeError",
-      "failure_message": "All configured AI providers failed during the fact check with retrieved evidence:\n- Gemini key 1: Gemini HTTP 429: {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 22h37m2.274564091s.\",     \"status\": \"RESOURCE_EXHAUSTED\",     \"details\": [       {         \"@type\": \"type.googleapis.com/google.rpc.Help\n- Groq key 1: Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 3723, Requested 7358. Please try again in 23.1075s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}} "
+      "failure_message": "Removing the unsupported sentence left fewer than 3 verifiable claims, so the narration cannot be verified."
     }
   ],
   "visual_readiness": {
     "stage": "production start",
-    "checked_at": "2026-11-30T09:19:11.793128+00:00",
+    "checked_at": "2026-11-30T09:32:46.890752+00:00",
     "usable_routes": 5,
     "usable": [
       {
@@ -145,7 +145,7 @@
   },
   "failure": {
     "error_type": "RuntimeError",
-    "error_message": "All configured AI providers failed during the fact check with retrieved evidence:\n- Gemini key 1: Gemini HTTP 429: {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 22h37m2.274564091s.\",     \"status\": \"RESOURCE_EXHAUSTED\",     \"details\": [       {         \"@type\": \"type.googleapis.com/google.rpc.Help\n- Groq key 1: Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 3723, Requested 7358. Please try again in 23.1075s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}} ",
-    "finished_at_epoch": 1796030577.7976847
+    "error_message": "Removing the unsupported sentence left fewer than 3 verifiable claims, so the narration cannot be verified.",
+    "finished_at_epoch": 1796031396.1675484
   }
 }
