@@ -1,151 +1,85 @@
 {
-  "status": "failed",
-  "current_stage": "fact_checking",
-  "stages": [
-    {
-      "name": "research",
-      "status": "completed",
-      "started_at_epoch": 1796033074.7885458,
-      "finished_at_epoch": 1796033075.7757852,
-      "duration_seconds": 0.99
-    },
-    {
-      "name": "documentary_plan_generation",
-      "status": "completed",
-      "started_at_epoch": 1796033075.7809844,
-      "finished_at_epoch": 1796033083.4989784,
-      "duration_seconds": 7.72
-    },
-    {
-      "name": "fact_checking",
-      "status": "failed",
-      "started_at_epoch": 1796033083.4993641,
-      "finished_at_epoch": 1796033287.769972,
-      "failure_type": "RuntimeError",
-      "failure_message": "All configured AI providers failed during the fact-check after removing unsupported sentences:\n- Groq key 1: unavailable (Groq rate limit reached; retry after about 691s)\n- OpenRouter key 1: unavailable ($100 of $100 remaining)\n- Gemini key 1: unavailable (daily/period quota exhausted; the route stays unavailable until its reset (reset in 78911s))\n- DeepSeek key 1: unavailable (payment/credit/quota exhausted (HTTP 402))\n- Cloudflare AI key pair 1: unavailable (Cloudflare Workers AI daily neuron allocation is exhausted)\n- Cloudflare AI key pair 2: unavailable (Cloudflare Workers AI daily neuron allocation is exhausted)"
-    }
-  ],
-  "visual_readiness": {
-    "stage": "production start",
-    "checked_at": "2026-11-30T10:04:34.788404+00:00",
-    "usable_routes": 5,
-    "usable": [
-      {
-        "provider": "Groq",
-        "route": "Groq key 1 (qwen/qwen3.8-27b)",
-        "probe": "ok",
-        "probe_detail": "credential and model answered"
+  "generated_at": "2026-11-30T12:35:32+00:00",
+  "environment": {
+    "python": "3.11.18",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+    "machine": "x86_64",
+    "cpu_count": 4,
+    "cwd": "/home/runner/work/auto-documentary-video/auto-documentary-video",
+    "tools": {
+      "ffmpeg": {
+        "available": true,
+        "version": "ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers"
       },
-      {
-        "provider": "OpenRouter",
-        "route": "OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free)",
-        "probe": "ok",
-        "probe_detail": "credential accepted"
-      },
-      {
-        "provider": "Gemini",
-        "route": "Gemini key 1 (gemini-3.8-flash)",
-        "probe": "ok",
-        "probe_detail": "credential and model answered"
-      },
-      {
-        "provider": "Cloudflare",
-        "route": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)",
-        "probe": "ok",
-        "probe_detail": "token and account answered"
-      },
-      {
-        "provider": "Cloudflare",
-        "route": "Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)",
-        "probe": "ok",
-        "probe_detail": "token and account answered"
+      "ffprobe": {
+        "available": true,
+        "version": "ffprobe version 8.0.1-3ubuntu2 Copyright (c) 2007-2025 the FFmpeg developers"
       }
-    ],
-    "blocked": [],
-    "recoverable_routes": 0,
-    "capacity": [
-      {
-        "scope": "Cloudflare::8ae813dd6e84",
-        "circuit": "closed",
-        "category": null,
-        "retry_after_seconds": 0.0,
-        "reason": "not yet observed",
-        "exhausted": false,
-        "remaining_ratio": null,
-        "last_status": 200
-      },
-      {
-        "scope": "Cloudflare::a86c256c3a4b",
-        "circuit": "closed",
-        "category": null,
-        "retry_after_seconds": 0.0,
-        "reason": "not yet observed",
-        "exhausted": false,
-        "remaining_ratio": null,
-        "last_status": 200
-      },
-      {
-        "scope": "Gemini::686c1eb68c95",
-        "circuit": "closed",
-        "category": null,
-        "retry_after_seconds": 0.0,
-        "reason": "not yet observed",
-        "exhausted": false,
-        "remaining_ratio": null,
-        "last_status": 200
-      },
-      {
-        "scope": "Groq::d37dcb776c4a",
-        "circuit": "closed",
-        "category": null,
-        "retry_after_seconds": 0.0,
-        "reason": "RPD 999/1000, TPM 7985/8000",
-        "exhausted": false,
-        "remaining_ratio": 0.998125,
-        "last_status": 200
-      },
-      {
-        "scope": "OpenRouterAccount::0baf2d3a933f",
-        "circuit": "closed",
-        "category": null,
-        "retry_after_seconds": 0.0,
-        "reason": "not yet observed",
-        "exhausted": false,
-        "remaining_ratio": null,
-        "last_status": null
-      },
-      {
-        "scope": "OpenRouterKey::d4b3058318bf",
-        "circuit": "closed",
-        "category": null,
-        "retry_after_seconds": 0.0,
-        "reason": "not yet observed",
-        "exhausted": false,
-        "remaining_ratio": null,
-        "last_status": 200
-      },
-      {
-        "scope": "OpenRouterModel::f96f1282cfcb",
-        "circuit": "closed",
-        "category": null,
-        "retry_after_seconds": 0.0,
-        "reason": "not yet observed",
-        "exhausted": false,
-        "remaining_ratio": null,
-        "last_status": null
-      }
-    ],
-    "job_budgets": {
-      "research": 1,
-      "script_generation": 1,
-      "fact_checking": 1,
-      "visual_verification": 3,
-      "crop_planning": 2
-    }
+    },
+    "credential_names_present": [
+      "AI_TEXT_TOKEN_CEILING",
+      "COVERR_API_KEY",
+      "DEEPSEEK_API_KEY",
+      "GEMINI_API_KEY",
+      "GROQ_API_KEY",
+      "OPENROUTER_API_KEY",
+      "PIXABAY_API_KEY",
+      "TOKENIZERS_PARALLELISM"
+    ]
   },
-  "failure": {
-    "error_type": "RuntimeError",
-    "error_message": "All configured AI providers failed during the fact-check after removing unsupported sentences:\n- Groq key 1: unavailable (Groq rate limit reached; retry after about 691s)\n- OpenRouter key 1: unavailable ($100 of $100 remaining)\n- Gemini key 1: unavailable (daily/period quota exhausted; the route stays unavailable until its reset (reset in 78911s))\n- DeepSeek key 1: unavailable (payment/credit/quota exhausted (HTTP 402))\n- Cloudflare AI key pair 1: unavailable (Cloudflare Workers AI daily neuron allocation is exhausted)\n- Cloudflare AI key pair 2: unavailable (Cloudflare Workers AI daily neuron allocation is exhausted)",
-    "finished_at_epoch": 1796033287.771349
+  "run": {
+    "total_elapsed_seconds": 46.121,
+    "stage_count": 5,
+    "failed_stage": "fact_check",
+    "stages": [
+      {
+        "stage": "cache_prune",
+        "status": "completed",
+        "started_at": "2026-11-30T12:34:46+00:00",
+        "details": {},
+        "duration_seconds": 0.007
+      },
+      {
+        "stage": "preflight",
+        "status": "completed",
+        "started_at": "2026-11-30T12:34:46+00:00",
+        "details": {
+          "topic": "platipus",
+          "provider_keys": "4"
+        },
+        "duration_seconds": 0.0
+      },
+      {
+        "stage": "source_pool",
+        "status": "completed",
+        "started_at": "2026-11-30T12:34:46+00:00",
+        "details": {
+          "topic": "platipus",
+          "urls": "24",
+          "excerpts": "0"
+        },
+        "duration_seconds": 6.817
+      },
+      {
+        "stage": "script_generation",
+        "status": "completed",
+        "started_at": "2026-11-30T12:34:53+00:00",
+        "details": {
+          "topic": "platipus",
+          "words": "106"
+        },
+        "duration_seconds": 4.967
+      },
+      {
+        "stage": "fact_check",
+        "status": "failed",
+        "started_at": "2026-11-30T12:34:58+00:00",
+        "details": {
+          "claims": "8"
+        },
+        "duration_seconds": 34.162,
+        "error": "RuntimeError: The documentary script was blocked because its factual claims were not fully confirmed by fetched trusted sources. No voice-over or video was produced. Details: Narration did not pass evidence validation. C4=insufficient: The provided excerpt discusses bone inner structure in Desmostylia and contains no information about platypus hatchlings or milk secretion.; C6=insufficient: The provided excerpts discuss elderly sports injuries and medical-grade honey for wounds, containing no information regarding male platypus ankle spurs or toxins.; C7=insufficient: The provided excerpt discusses benthic feeding behaviour and vibrissal crypts in the Guiana dolphin, containing no information about platypus fur insulation. Claim repair failed: ValueError: Removing this claim would leave its scene without narration."
+      }
+    ]
   }
 }
