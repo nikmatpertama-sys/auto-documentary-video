@@ -8,49 +8,57 @@ PlayResY: 1920
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Default,DejaVu Sans,60,&H00FFFFFF,&H000000FF,&H00000000,&H64000000,-1,0,0,0,100,100,1,0,1,3,1,2,70,70,320,1
+Style: Hook,DejaVu Sans,56,&H00FFFFFF,&H000000FF,&H00000000,&H64000000,-1,0,0,0,100,100,1,0,1,4,1,8,60,60,120,1
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 0,0:00:00.75,0:00:02.94,Default,,0,0,0,,Ant colonies are eusocial,
-Dialogue: 0,0:00:02.94,0:00:04.44,Default,,0,0,0,,communal, and efficiently
-Dialogue: 0,0:00:04.44,0:00:06.77,Default,,0,0,0,,organized, with a typical colony
-Dialogue: 0,0:00:06.77,0:00:08.27,Default,,0,0,0,,consisting of one or more
-Dialogue: 0,0:00:08.27,0:00:10.47,Default,,0,0,0,,egg-laying queens, numerous
-Dialogue: 0,0:00:10.47,0:00:12.45,Default,,0,0,0,,sterile female workers, and
-Dialogue: 0,0:00:12.45,0:00:13.90,Default,,0,0,0,,specialized soldiers.
-Dialogue: 0,0:00:14.60,0:00:16.46,Default,,0,0,0,,The queen lays eggs, and
-Dialogue: 0,0:00:16.46,0:00:18.41,Default,,0,0,0,,the workers tend the larvae,
-Dialogue: 0,0:00:18.41,0:00:20.46,Default,,0,0,0,,feeding them and protecting them
-Dialogue: 0,0:00:20.46,0:00:22.19,Default,,0,0,0,,until they emerge as adults.
-Dialogue: 0,0:00:22.49,0:00:25.08,Default,,0,0,0,,Each caste performs its role,
-Dialogue: 0,0:00:25.08,0:00:26.99,Default,,0,0,0,,showcasing a remarkable example
-Dialogue: 0,0:00:26.99,0:00:28.63,Default,,0,0,0,,of self-organization.
-Dialogue: 0,0:00:28.93,0:00:30.65,Default,,0,0,0,,When conditions are right, the
-Dialogue: 0,0:00:30.65,0:00:32.60,Default,,0,0,0,,alates, or winged males and
-Dialogue: 0,0:00:32.60,0:00:34.83,Default,,0,0,0,,females, embark on a mating
-Dialogue: 0,0:00:34.83,0:00:36.38,Default,,0,0,0,,flight, leaving the nest
-Dialogue: 0,0:00:36.38,0:00:37.42,Default,,0,0,0,,in swarms.
-Dialogue: 0,0:00:37.72,0:00:39.90,Default,,0,0,0,,A founding queen lands, sheds
-Dialogue: 0,0:00:39.90,0:00:41.67,Default,,0,0,0,,her wings, and begins laying
-Dialogue: 0,0:00:41.67,0:00:43.85,Default,,0,0,0,,eggs alone, while she also
-Dialogue: 0,0:00:43.85,0:00:45.85,Default,,0,0,0,,forages to sustain herself.
-Dialogue: 0,0:00:46.15,0:00:48.20,Default,,0,0,0,,This process is crucial for
-Dialogue: 0,0:00:48.20,0:00:49.25,Default,,0,0,0,,the establishment of
-Dialogue: 0,0:00:49.25,0:00:50.47,Default,,0,0,0,,new colonies.
-Dialogue: 0,0:00:50.77,0:00:52.25,Default,,0,0,0,,Some ant species form
-Dialogue: 0,0:00:52.25,0:00:53.80,Default,,0,0,0,,supercolonies that stretch
-Dialogue: 0,0:00:53.80,0:00:56.29,Default,,0,0,0,,across vast territories, linking
-Dialogue: 0,0:00:56.29,0:00:58.02,Default,,0,0,0,,millions of nests into a
-Dialogue: 0,0:00:58.02,0:00:59.79,Default,,0,0,0,,single cooperative entity.
-Dialogue: 0,0:01:00.09,0:01:02.91,Default,,0,0,0,,With over 13,800 described
-Dialogue: 0,0:01:02.91,0:01:04.91,Default,,0,0,0,,species, ants can be found
-Dialogue: 0,0:01:04.91,0:01:06.68,Default,,0,0,0,,in almost every environment on
-Dialogue: 0,0:01:06.68,0:01:08.86,Default,,0,0,0,,Earth, from the freezing tundra
-Dialogue: 0,0:01:08.86,0:01:10.22,Default,,0,0,0,,to the hottest deserts.
-Dialogue: 0,0:01:10.52,0:01:12.07,Default,,0,0,0,,Their ability to thrive in
-Dialogue: 0,0:01:12.07,0:01:13.94,Default,,0,0,0,,such diverse conditions is a
-Dialogue: 0,0:01:13.94,0:01:15.66,Default,,0,0,0,,result of their highly organized
-Dialogue: 0,0:01:15.66,0:01:16.85,Default,,0,0,0,,social structure.
-Dialogue: 0,0:01:17.15,0:01:18.98,Default,,0,0,0,,Watch the playlist The Bigger
-Dialogue: 0,0:01:18.98,0:01:20.59,Default,,0,0,0,,Picture in 1 Minute for
-Dialogue: 0,0:01:20.59,0:01:21.37,Default,,0,0,0,,more of these one
-Dialogue: 0,0:01:21.37,0:01:22.43,Default,,0,0,0,,minute stories.
+Dialogue: 0,0:00:00.75,0:00:02.46,Default,,0,0,0,,What hidden world thrives
+Dialogue: 0,0:00:02.46,0:00:03.70,Default,,0,0,0,,beneath a single grain
+Dialogue: 0,0:00:03.70,0:00:04.75,Default,,0,0,0,,of sand?
+Dialogue: 0,0:00:05.45,0:00:07.63,Default,,0,0,0,,Inside an ant colony, a
+Dialogue: 0,0:00:07.63,0:00:09.13,Default,,0,0,0,,queen ant begins the cycle
+Dialogue: 0,0:00:09.13,0:00:10.45,Default,,0,0,0,,by laying eggs in the
+Dialogue: 0,0:00:10.45,0:00:11.59,Default,,0,0,0,,safety of the nest.
+Dialogue: 0,0:00:11.89,0:00:13.61,Default,,0,0,0,,A queen ant begins the
+Dialogue: 0,0:00:13.61,0:00:15.56,Default,,0,0,0,,cycle by laying eggs in
+Dialogue: 0,0:00:15.56,0:00:17.11,Default,,0,0,0,,the safety of the nest.
+Dialogue: 0,0:00:17.41,0:00:19.87,Default,,0,0,0,,Those eggs hatch into larvae,
+Dialogue: 0,0:00:19.87,0:00:21.09,Default,,0,0,0,,which are fed by worker
+Dialogue: 0,0:00:21.09,0:00:23.32,Default,,0,0,0,,ants until they spin cocoons
+Dialogue: 0,0:00:23.32,0:00:24.82,Default,,0,0,0,,and emerge as pupae.
+Dialogue: 0,0:00:25.12,0:00:27.02,Default,,0,0,0,,When the pupae mature, they
+Dialogue: 0,0:00:27.02,0:00:29.15,Default,,0,0,0,,become sterile female workers
+Dialogue: 0,0:00:29.15,0:00:31.97,Default,,0,0,0,,or, in some species, soldiers,
+Dialogue: 0,0:00:31.97,0:00:33.88,Default,,0,0,0,,each performing tasks that keep
+Dialogue: 0,0:00:33.88,0:00:35.56,Default,,0,0,0,,the nest clean, feed the
+Dialogue: 0,0:00:35.56,0:00:37.79,Default,,0,0,0,,brood, and defend the entrance.
+Dialogue: 0,0:00:38.09,0:00:39.85,Default,,0,0,0,,As the colony grows, the
+Dialogue: 0,0:00:39.85,0:00:41.85,Default,,0,0,0,,queen produces winged males and
+Dialogue: 0,0:00:41.85,0:00:44.62,Default,,0,0,0,,females—called alates—who will
+Dialogue: 0,0:00:44.62,0:00:45.76,Default,,0,0,0,,leave the nest for a
+Dialogue: 0,0:00:45.76,0:00:47.12,Default,,0,0,0,,brief mating flight.
+Dialogue: 0,0:00:47.42,0:00:49.23,Default,,0,0,0,,After the nuptial flight, the
+Dialogue: 0,0:00:49.23,0:00:51.55,Default,,0,0,0,,males die, while most females
+Dialogue: 0,0:00:51.55,0:00:54.00,Default,,0,0,0,,also perish; a few fertilized
+Dialogue: 0,0:00:54.00,0:00:56.32,Default,,0,0,0,,queens land, shed their wings,
+Dialogue: 0,0:00:56.32,0:00:58.46,Default,,0,0,0,,and start new nests underground.
+Dialogue: 0,0:00:58.76,0:01:00.29,Default,,0,0,0,,Through this endless cycle of
+Dialogue: 0,0:01:00.29,0:01:02.87,Default,,0,0,0,,birth, labor, and dispersal, ant
+Dialogue: 0,0:01:02.87,0:01:04.14,Default,,0,0,0,,colonies sustain their
+Dialogue: 0,0:01:04.14,0:01:05.82,Default,,0,0,0,,populations across every
+Dialogue: 0,0:01:05.82,0:01:07.95,Default,,0,0,0,,continent except Antarctica,
+Dialogue: 0,0:01:07.95,0:01:09.26,Default,,0,0,0,,illustrating the power of
+Dialogue: 0,0:01:09.26,0:01:11.03,Default,,0,0,0,,eusocial cooperation.
+Dialogue: 0,0:01:11.33,0:01:13.09,Default,,0,0,0,,Ants form colonies that range
+Dialogue: 0,0:01:13.09,0:01:14.45,Default,,0,0,0,,in size from a few
+Dialogue: 0,0:01:14.45,0:01:16.77,Default,,0,0,0,,dozen individuals often living
+Dialogue: 0,0:01:16.77,0:01:19.09,Default,,0,0,0,,in small natural cavities to
+Dialogue: 0,0:01:19.09,0:01:21.27,Default,,0,0,0,,highly organised colonies that
+Dialogue: 0,0:01:21.27,0:01:23.31,Default,,0,0,0,,may occupy large territories
+Dialogue: 0,0:01:23.31,0:01:24.90,Default,,0,0,0,,with a sizeable nest.
+Dialogue: 0,0:01:25.20,0:01:27.29,Default,,0,0,0,,Ant colonies are eusocial,
+Dialogue: 0,0:01:27.29,0:01:28.65,Default,,0,0,0,,communal, and efficiently
+Dialogue: 0,0:01:28.65,0:01:29.52,Default,,0,0,0,,organized.
+Dialogue: 0,0:01:29.82,0:01:31.51,Default,,0,0,0,,Keep going with the playlist
+Dialogue: 0,0:01:31.51,0:01:32.53,Default,,0,0,0,,The Bigger Picture in
+Dialogue: 0,0:01:32.53,0:01:33.45,Default,,0,0,0,,1 Minute.
+Dialogue: 1,0:00:00.50,0:00:05.40,Hook,,0,0,0,,What hidden world\Nthrives beneath a\Nsingle grain of sand?

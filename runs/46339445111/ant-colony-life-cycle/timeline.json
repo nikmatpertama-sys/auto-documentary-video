@@ -1,0 +1,895 @@
+{
+  "version": "1.0.0",
+  "title": "The Secret Life Cycle of Ant Colonies",
+  "topic": "",
+  "duration": 93.75,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "output_dir": "output",
+  "tracks": {
+    "video": {
+      "name": "video",
+      "items": [
+        {
+          "track": "video",
+          "scene": 1,
+          "scene_id": null,
+          "start": 0.0,
+          "end": 11.886,
+          "duration": 11.886,
+          "source_type": "footage",
+          "path": "output/footage/scene_01.mp4",
+          "visual_type": "footage",
+          "code_visual_type": null,
+          "illustrative": false,
+          "disclosure": null,
+          "component_version": null,
+          "transition_in": "none",
+          "transition_out": "cut"
+        },
+        {
+          "track": "video",
+          "scene": 2,
+          "scene_id": null,
+          "start": 11.886,
+          "end": 17.413,
+          "duration": 5.527,
+          "source_type": "footage",
+          "path": "output/footage/scene_02.mp4",
+          "visual_type": "footage",
+          "code_visual_type": null,
+          "illustrative": false,
+          "disclosure": null,
+          "component_version": null,
+          "transition_in": "cut",
+          "transition_out": "cut"
+        },
+        {
+          "track": "video",
+          "scene": 3,
+          "scene_id": null,
+          "start": 17.413,
+          "end": 25.117,
+          "duration": 7.704,
+          "source_type": "footage",
+          "path": "output/footage/scene_03.mp4",
+          "visual_type": "footage",
+          "code_visual_type": null,
+          "illustrative": false,
+          "disclosure": null,
+          "component_version": null,
+          "transition_in": "cut",
+          "transition_out": "cut"
+        },
+        {
+          "track": "video",
+          "scene": 4,
+          "scene_id": null,
+          "start": 25.117,
+          "end": 38.086,
+          "duration": 12.969,
+          "source_type": "footage",
+          "path": "output/footage/scene_04.mp4",
+          "visual_type": "footage",
+          "code_visual_type": null,
+          "illustrative": false,
+          "disclosure": null,
+          "component_version": null,
+          "transition_in": "cut",
+          "transition_out": "cut"
+        },
+        {
+          "track": "video",
+          "scene": 5,
+          "scene_id": null,
+          "start": 38.086,
+          "end": 47.421,
+          "duration": 9.335,
+          "source_type": "footage",
+          "path": "output/footage/scene_05.mp4",
+          "visual_type": "footage",
+          "code_visual_type": null,
+          "illustrative": false,
+          "disclosure": null,
+          "component_version": null,
+          "transition_in": "cut",
+          "transition_out": "cut"
+        },
+        {
+          "track": "video",
+          "scene": 6,
+          "scene_id": null,
+          "start": 47.421,
+          "end": 58.756,
+          "duration": 11.335,
+          "source_type": "footage",
+          "path": "output/footage/scene_06.mp4",
+          "visual_type": "footage",
+          "code_visual_type": null,
+          "illustrative": false,
+          "disclosure": null,
+          "component_version": null,
+          "transition_in": "cut",
+          "transition_out": "cut"
+        },
+        {
+          "track": "video",
+          "scene": 7,
+          "scene_id": null,
+          "start": 58.756,
+          "end": 71.328,
+          "duration": 12.572,
+          "source_type": "footage",
+          "path": "output/footage/scene_07.mp4",
+          "visual_type": "footage",
+          "code_visual_type": null,
+          "illustrative": false,
+          "disclosure": null,
+          "component_version": null,
+          "transition_in": "cut",
+          "transition_out": "cut"
+        },
+        {
+          "track": "video",
+          "scene": 8,
+          "scene_id": null,
+          "start": 71.328,
+          "end": 93.75,
+          "duration": 22.422,
+          "source_type": "footage",
+          "path": "output/footage/scene_08.mp4",
+          "visual_type": "footage",
+          "code_visual_type": null,
+          "illustrative": false,
+          "disclosure": null,
+          "component_version": null,
+          "transition_in": "cut",
+          "transition_out": "none"
+        }
+      ]
+    },
+    "voiceover": {
+      "name": "voiceover",
+      "items": [
+        {
+          "track": "voiceover",
+          "sentence": 1,
+          "start": 0.75,
+          "end": 4.755,
+          "duration": 4.005,
+          "text": "What hidden world thrives beneath a single grain of sand?"
+        },
+        {
+          "track": "voiceover",
+          "sentence": 2,
+          "start": 5.455,
+          "end": 11.586,
+          "duration": 6.131,
+          "text": "Inside an ant colony, a queen ant begins the cycle by laying eggs in the safety of the nest."
+        },
+        {
+          "track": "voiceover",
+          "sentence": 3,
+          "start": 11.886,
+          "end": 17.113,
+          "duration": 5.227,
+          "text": "A queen ant begins the cycle by laying eggs in the safety of the nest."
+        },
+        {
+          "track": "voiceover",
+          "sentence": 4,
+          "start": 17.413,
+          "end": 24.817,
+          "duration": 7.404,
+          "text": "Those eggs hatch into larvae, which are fed by worker ants until they spin cocoons and emerge as pupae."
+        },
+        {
+          "track": "voiceover",
+          "sentence": 5,
+          "start": 25.117,
+          "end": 37.786,
+          "duration": 12.669,
+          "text": "When the pupae mature, they become sterile female workers or, in some species, soldiers, each performing tasks that keep the nest clean, feed the brood, and defend the entrance."
+        },
+        {
+          "track": "voiceover",
+          "sentence": 6,
+          "start": 38.086,
+          "end": 47.121,
+          "duration": 9.035,
+          "text": "As the colony grows, the queen produces winged males and females—called alates—who will leave the nest for a brief mating flight."
+        },
+        {
+          "track": "voiceover",
+          "sentence": 7,
+          "start": 47.421,
+          "end": 58.456,
+          "duration": 11.035,
+          "text": "After the nuptial flight, the males die, while most females also perish; a few fertilized queens land, shed their wings, and start new nests underground."
+        },
+        {
+          "track": "voiceover",
+          "sentence": 8,
+          "start": 58.756,
+          "end": 71.028,
+          "duration": 12.272,
+          "text": "Through this endless cycle of birth, labor, and dispersal, ant colonies sustain their populations across every continent except Antarctica, illustrating the power of eusocial cooperation."
+        },
+        {
+          "track": "voiceover",
+          "sentence": 9,
+          "start": 71.328,
+          "end": 84.901,
+          "duration": 13.573,
+          "text": "Ants form colonies that range in size from a few dozen individuals often living in small natural cavities to highly organised colonies that may occupy large territories with a sizeable nest."
+        },
+        {
+          "track": "voiceover",
+          "sentence": 10,
+          "start": 85.201,
+          "end": 89.518,
+          "duration": 4.316,
+          "text": "Ant colonies are eusocial, communal, and efficiently organized."
+        },
+        {
+          "track": "voiceover",
+          "sentence": 11,
+          "start": 89.818,
+          "end": 93.45,
+          "duration": 3.633,
+          "text": "Keep going with the playlist The Bigger Picture in 1 Minute."
+        }
+      ]
+    },
+    "subtitles": {
+      "name": "subtitles",
+      "items": [
+        {
+          "start": 0.5,
+          "end": 5.4,
+          "duration": 4.9,
+          "text": "What hidden world\\Nthrives beneath a\\Nsingle grain of sand?",
+          "style": "Hook",
+          "track": "subtitles",
+          "caption": 1
+        },
+        {
+          "start": 0.75,
+          "end": 2.46,
+          "duration": 1.71,
+          "text": "What hidden world thrives",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 2
+        },
+        {
+          "start": 2.46,
+          "end": 3.7,
+          "duration": 1.24,
+          "text": "beneath a single grain",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 3
+        },
+        {
+          "start": 3.7,
+          "end": 4.75,
+          "duration": 1.05,
+          "text": "of sand?",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 4
+        },
+        {
+          "start": 5.45,
+          "end": 7.63,
+          "duration": 2.18,
+          "text": "Inside an ant colony, a",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 5
+        },
+        {
+          "start": 7.63,
+          "end": 9.13,
+          "duration": 1.5,
+          "text": "queen ant begins the cycle",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 6
+        },
+        {
+          "start": 9.13,
+          "end": 10.45,
+          "duration": 1.32,
+          "text": "by laying eggs in the",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 7
+        },
+        {
+          "start": 10.45,
+          "end": 11.59,
+          "duration": 1.14,
+          "text": "safety of the nest.",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 8
+        },
+        {
+          "start": 11.89,
+          "end": 13.61,
+          "duration": 1.72,
+          "text": "A queen ant begins the",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 9
+        },
+        {
+          "start": 13.61,
+          "end": 15.56,
+          "duration": 1.95,
+          "text": "cycle by laying eggs in",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 10
+        },
+        {
+          "start": 15.56,
+          "end": 17.11,
+          "duration": 1.55,
+          "text": "the safety of the nest.",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 11
+        },
+        {
+          "start": 17.41,
+          "end": 19.87,
+          "duration": 2.46,
+          "text": "Those eggs hatch into larvae,",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 12
+        },
+        {
+          "start": 19.87,
+          "end": 21.09,
+          "duration": 1.22,
+          "text": "which are fed by worker",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 13
+        },
+        {
+          "start": 21.09,
+          "end": 23.32,
+          "duration": 2.23,
+          "text": "ants until they spin cocoons",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 14
+        },
+        {
+          "start": 23.32,
+          "end": 24.82,
+          "duration": 1.5,
+          "text": "and emerge as pupae.",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 15
+        },
+        {
+          "start": 25.12,
+          "end": 27.02,
+          "duration": 1.9,
+          "text": "When the pupae mature, they",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 16
+        },
+        {
+          "start": 27.02,
+          "end": 29.15,
+          "duration": 2.13,
+          "text": "become sterile female workers",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 17
+        },
+        {
+          "start": 29.15,
+          "end": 31.97,
+          "duration": 2.82,
+          "text": "or, in some species, soldiers,",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 18
+        },
+        {
+          "start": 31.97,
+          "end": 33.88,
+          "duration": 1.91,
+          "text": "each performing tasks that keep",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 19
+        },
+        {
+          "start": 33.88,
+          "end": 35.56,
+          "duration": 1.68,
+          "text": "the nest clean, feed the",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 20
+        },
+        {
+          "start": 35.56,
+          "end": 37.79,
+          "duration": 2.23,
+          "text": "brood, and defend the entrance.",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 21
+        },
+        {
+          "start": 38.09,
+          "end": 39.85,
+          "duration": 1.76,
+          "text": "As the colony grows, the",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 22
+        },
+        {
+          "start": 39.85,
+          "end": 41.85,
+          "duration": 2.0,
+          "text": "queen produces winged males and",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 23
+        },
+        {
+          "start": 41.85,
+          "end": 44.62,
+          "duration": 2.77,
+          "text": "females—called alates—who will",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 24
+        },
+        {
+          "start": 44.62,
+          "end": 45.76,
+          "duration": 1.14,
+          "text": "leave the nest for a",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 25
+        },
+        {
+          "start": 45.76,
+          "end": 47.12,
+          "duration": 1.36,
+          "text": "brief mating flight.",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 26
+        },
+        {
+          "start": 47.42,
+          "end": 49.23,
+          "duration": 1.81,
+          "text": "After the nuptial flight, the",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 27
+        },
+        {
+          "start": 49.23,
+          "end": 51.55,
+          "duration": 2.32,
+          "text": "males die, while most females",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 28
+        },
+        {
+          "start": 51.55,
+          "end": 54.0,
+          "duration": 2.45,
+          "text": "also perish; a few fertilized",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 29
+        },
+        {
+          "start": 54.0,
+          "end": 56.32,
+          "duration": 2.32,
+          "text": "queens land, shed their wings,",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 30
+        },
+        {
+          "start": 56.32,
+          "end": 58.46,
+          "duration": 2.14,
+          "text": "and start new nests underground.",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 31
+        },
+        {
+          "start": 58.76,
+          "end": 60.29,
+          "duration": 1.53,
+          "text": "Through this endless cycle of",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 32
+        },
+        {
+          "start": 60.29,
+          "end": 62.87,
+          "duration": 2.58,
+          "text": "birth, labor, and dispersal, ant",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 33
+        },
+        {
+          "start": 62.87,
+          "end": 64.14,
+          "duration": 1.27,
+          "text": "colonies sustain their",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 34
+        },
+        {
+          "start": 64.14,
+          "end": 65.82,
+          "duration": 1.68,
+          "text": "populations across every",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 35
+        },
+        {
+          "start": 65.82,
+          "end": 67.95,
+          "duration": 2.13,
+          "text": "continent except Antarctica,",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 36
+        },
+        {
+          "start": 67.95,
+          "end": 69.26,
+          "duration": 1.31,
+          "text": "illustrating the power of",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 37
+        },
+        {
+          "start": 69.26,
+          "end": 71.03,
+          "duration": 1.77,
+          "text": "eusocial cooperation.",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 38
+        },
+        {
+          "start": 71.33,
+          "end": 73.09,
+          "duration": 1.76,
+          "text": "Ants form colonies that range",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 39
+        },
+        {
+          "start": 73.09,
+          "end": 74.45,
+          "duration": 1.36,
+          "text": "in size from a few",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 40
+        },
+        {
+          "start": 74.45,
+          "end": 76.77,
+          "duration": 2.32,
+          "text": "dozen individuals often living",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 41
+        },
+        {
+          "start": 76.77,
+          "end": 79.09,
+          "duration": 2.32,
+          "text": "in small natural cavities to",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 42
+        },
+        {
+          "start": 79.09,
+          "end": 81.27,
+          "duration": 2.18,
+          "text": "highly organised colonies that",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 43
+        },
+        {
+          "start": 81.27,
+          "end": 83.31,
+          "duration": 2.04,
+          "text": "may occupy large territories",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 44
+        },
+        {
+          "start": 83.31,
+          "end": 84.9,
+          "duration": 1.59,
+          "text": "with a sizeable nest.",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 45
+        },
+        {
+          "start": 85.2,
+          "end": 87.29,
+          "duration": 2.09,
+          "text": "Ant colonies are eusocial,",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 46
+        },
+        {
+          "start": 87.29,
+          "end": 88.65,
+          "duration": 1.36,
+          "text": "communal, and efficiently",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 47
+        },
+        {
+          "start": 88.65,
+          "end": 89.52,
+          "duration": 0.87,
+          "text": "organized.",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 48
+        },
+        {
+          "start": 89.82,
+          "end": 91.51,
+          "duration": 1.69,
+          "text": "Keep going with the playlist",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 49
+        },
+        {
+          "start": 91.51,
+          "end": 92.53,
+          "duration": 1.02,
+          "text": "The Bigger Picture in",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 50
+        },
+        {
+          "start": 92.53,
+          "end": 93.45,
+          "duration": 0.92,
+          "text": "1 Minute.",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 51
+        }
+      ]
+    },
+    "music": {
+      "name": "music",
+      "item": {
+        "track": "music",
+        "path": "output/music_bed.wav",
+        "start": 0.0,
+        "end": 93.75,
+        "gain_db": -23.0,
+        "ducked_under_voiceover": true
+      }
+    },
+    "sound_effects": {
+      "name": "sound_effects",
+      "items": [
+        {
+          "track": "sound_effects",
+          "kind": "impact",
+          "at": 0.55,
+          "path": "output/sfx_track.wav"
+        },
+        {
+          "track": "sound_effects",
+          "kind": "whoosh",
+          "at": 11.886,
+          "path": "output/sfx_track.wav"
+        },
+        {
+          "track": "sound_effects",
+          "kind": "whoosh",
+          "at": 17.413,
+          "path": "output/sfx_track.wav"
+        },
+        {
+          "track": "sound_effects",
+          "kind": "whoosh",
+          "at": 25.117,
+          "path": "output/sfx_track.wav"
+        },
+        {
+          "track": "sound_effects",
+          "kind": "whoosh",
+          "at": 38.086,
+          "path": "output/sfx_track.wav"
+        },
+        {
+          "track": "sound_effects",
+          "kind": "whoosh",
+          "at": 47.421,
+          "path": "output/sfx_track.wav"
+        },
+        {
+          "track": "sound_effects",
+          "kind": "whoosh",
+          "at": 58.756,
+          "path": "output/sfx_track.wav"
+        },
+        {
+          "track": "sound_effects",
+          "kind": "whoosh",
+          "at": 71.328,
+          "path": "output/sfx_track.wav"
+        }
+      ]
+    },
+    "transitions": {
+      "name": "transitions",
+      "items": [
+        {
+          "track": "transitions",
+          "after_scene": 1,
+          "at": 11.886,
+          "type": "cut"
+        },
+        {
+          "track": "transitions",
+          "after_scene": 2,
+          "at": 17.413,
+          "type": "cut"
+        },
+        {
+          "track": "transitions",
+          "after_scene": 3,
+          "at": 25.117,
+          "type": "cut"
+        },
+        {
+          "track": "transitions",
+          "after_scene": 4,
+          "at": 38.086,
+          "type": "cut"
+        },
+        {
+          "track": "transitions",
+          "after_scene": 5,
+          "at": 47.421,
+          "type": "cut"
+        },
+        {
+          "track": "transitions",
+          "after_scene": 6,
+          "at": 58.756,
+          "type": "cut"
+        },
+        {
+          "track": "transitions",
+          "after_scene": 7,
+          "at": 71.328,
+          "type": "cut"
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "scene": 1,
+      "start": 0.0,
+      "end": 11.886,
+      "duration": 11.886,
+      "source_type": "footage",
+      "path": "output/footage/scene_01.mp4",
+      "visual_type": "footage"
+    },
+    {
+      "scene": 2,
+      "start": 11.886,
+      "end": 17.413,
+      "duration": 5.527,
+      "source_type": "footage",
+      "path": "output/footage/scene_02.mp4",
+      "visual_type": "footage"
+    },
+    {
+      "scene": 3,
+      "start": 17.413,
+      "end": 25.117,
+      "duration": 7.704,
+      "source_type": "footage",
+      "path": "output/footage/scene_03.mp4",
+      "visual_type": "footage"
+    },
+    {
+      "scene": 4,
+      "start": 25.117,
+      "end": 38.086,
+      "duration": 12.969,
+      "source_type": "footage",
+      "path": "output/footage/scene_04.mp4",
+      "visual_type": "footage"
+    },
+    {
+      "scene": 5,
+      "start": 38.086,
+      "end": 47.421,
+      "duration": 9.335,
+      "source_type": "footage",
+      "path": "output/footage/scene_05.mp4",
+      "visual_type": "footage"
+    },
+    {
+      "scene": 6,
+      "start": 47.421,
+      "end": 58.756,
+      "duration": 11.335,
+      "source_type": "footage",
+      "path": "output/footage/scene_06.mp4",
+      "visual_type": "footage"
+    },
+    {
+      "scene": 7,
+      "start": 58.756,
+      "end": 71.328,
+      "duration": 12.572,
+      "source_type": "footage",
+      "path": "output/footage/scene_07.mp4",
+      "visual_type": "footage"
+    },
+    {
+      "scene": 8,
+      "start": 71.328,
+      "end": 93.75,
+      "duration": 22.422,
+      "source_type": "footage",
+      "path": "output/footage/scene_08.mp4",
+      "visual_type": "footage"
+    }
+  ]
+}
