@@ -9193,6 +9193,34 @@ def _speechify_choose_voice(api_keys):
     return ""
 
 
+# Provider ids published for the narrator names this channel uses. The
+# catalogue is the authority when it can be read; these ids are what a key
+# without the ``voices`` scope has to try instead.
+SPEECHIFY_VOICE_NAME_IDS = {
+    "keenan": ("ken",),
+}
+SPEECHIFY_NAMED_VOICE_IDS = []
+
+
+def _speechify_name_guesses(name):
+    """Spellings of one narrator name that the speech endpoint may accept."""
+    slug = re.sub(r"[^a-z0-9]+", "-", str(name or "").lower()).strip("-")
+    if not slug:
+        return []
+    guesses = [
+        *SPEECHIFY_VOICE_NAME_IDS.get(slug, ()),
+        f"{slug}_32",
+        slug,
+        f"{slug}-simba-english",
+    ]
+    ordered = []
+    for candidate in guesses:
+        candidate = str(candidate or "").strip()
+        if candidate and candidate not in ordered:
+            ordered.append(candidate)
+    return ordered
+
+
 def _speechify_named_voice_ids(api_keys):
     """Voice ids for the configured narrator name, best guess first.
 
@@ -9205,12 +9233,7 @@ def _speechify_named_voice_ids(api_keys):
     if not name:
         return []
     resolved = _speechify_voice_named(SPEECHIFY_VOICE_NAME, api_keys)
-    guesses = [
-        resolved,
-        f"{name}_32",
-        name,
-        f"{name}-simba-english",
-    ]
+    guesses = [resolved, *_speechify_name_guesses(SPEECHIFY_VOICE_NAME)]
     ordered = []
     for candidate in guesses:
         candidate = str(candidate or "").strip()
@@ -9284,9 +9307,12 @@ def _speechify_voice_named(name, api_keys):
 
 def _speechify_voice_candidates(api_keys):
     """Ordered voice ids: the named narrator, pinned secret, catalog, fallback."""
+    global SPEECHIFY_NAMED_VOICE_IDS
+    named = _speechify_named_voice_ids(api_keys)
+    SPEECHIFY_NAMED_VOICE_IDS = list(named)
     candidates = []
     for candidate in (
-        *_speechify_named_voice_ids(api_keys),
+        *named,
         SPEECHIFY_VOICE_ID,
         _speechify_choose_voice(api_keys),
         SPEECHIFY_DOCUMENTED_VOICE_ID,
@@ -9484,6 +9510,14 @@ def _generate_speechify_parts(sentences):
                     continue
                 if candidate != voice_id:
                     print(f"Speechify switched to voice {candidate!r} after a voice-id rejection.")
+                if SPEECHIFY_VOICE_NAME and candidate not in SPEECHIFY_NAMED_VOICE_IDS:
+                    print(
+                        "WARNING: the requested narrator "
+                        f"{SPEECHIFY_VOICE_NAME!r} could not be used with this "
+                        f"credential, so the voice-over uses {candidate!r}. Set "
+                        "SPEECHIFY_VOICE_ID to the exact id from the Speechify "
+                        "voice catalogue, or grant the key the voices scope."
+                    )
                 voice_id = candidate
                 SPEECHIFY_VOICE_USED = candidate
                 break
@@ -9940,6 +9974,70 @@ def scene_durations(
 # VIDEO RENDERING
 # ============================================================
 
+# A stock clip often opens or closes on a fade to black. Those frames are not
+# picture, and using them paints a black gap into the film (the 2026-11-30 run
+# failed QC at 30.0 s because of exactly this).
+FOOTAGE_EDGE_GUARD_SECONDS = 0.12
+
+
+def footage_black_spans(path, min_duration=0.15):
+    """Black stretches inside one source clip, measured with FFmpeg."""
+    binary = shutil.which("ffmpeg")
+    if not binary or not Path(str(path)).is_file():
+        return []
+    result = subprocess.run(
+        [binary, "-hide_banner", "-nostats", "-i", str(path),
+         "-vf", f"blackdetect=d={min_duration}:pix_th=0.10", "-an", "-f", "null", "-"],
+        capture_output=True,
+        text=True,
+    )
+    text = (result.stderr or "") + (result.stdout or "")
+    return [
+        (float(start), float(end))
+        for start, end in re.findall(
+            r"black_start:(\d+(?:\.\d+)?) black_end:(\d+(?:\.\d+)?)", text
+        )
+    ]
+
+
+def footage_visible_window(path, source_duration):
+    """Where the real picture starts and ends inside a source clip.
+
+    Returns ``(start, end)`` in seconds. A black lead-in is skipped and a black
+    tail is cut, so a clip that fades in or out from black can never contribute
+    a black frame to the finished film. When the whole clip is black the
+    original bounds are returned and the normal fallback handles it.
+    """
+    duration = float(source_duration or 0.0)
+    if duration <= 0.0:
+        return 0.0, duration
+    start, end = 0.0, duration
+    for black_start, black_end in footage_black_spans(path):
+        if black_start <= 0.05:
+            start = max(start, black_end + FOOTAGE_EDGE_GUARD_SECONDS)
+        if black_end >= duration - 0.10:
+            end = min(end, black_start - FOOTAGE_EDGE_GUARD_SECONDS)
+    if end - start < 0.5:
+        return 0.0, duration
+    return start, end
+
+
+def footage_clean_window_clip(source, start, end):
+    """Cut the picture-only part of a clip so it can be looped without a fade."""
+    clean_dir = OUT / "footage_clean"
+    clean_dir.mkdir(parents=True, exist_ok=True)
+    destination = clean_dir / f"{Path(str(source)).stem}_{start:.2f}_{end:.2f}.mp4"
+    if destination.is_file() and destination.stat().st_size > 0:
+        return destination
+    run([
+        "ffmpeg", "-y", "-ss", f"{start:.3f}", "-i", str(source),
+        "-t", f"{max(0.2, end - start):.3f}", "-an",
+        "-c:v", "libx264", "-preset", "veryfast", "-crf", "16",
+        "-pix_fmt", "yuv420p", str(destination),
+    ])
+    return destination
+
+
 def render_footage_scene(
     source,
     duration,
@@ -9989,7 +10087,26 @@ def render_footage_scene(
             )
 
     source_duration = ffprobe_duration(source)
-    loop_args = ["-stream_loop", "-1"] if source_duration < duration + 0.1 else []
+    window_start, window_end = footage_visible_window(source, source_duration)
+    render_source = source
+    seek_args = []
+    if window_start > 0.02 and (window_end - window_start) >= duration + 0.1:
+        # Enough picture after the fade: seek into it, no extra encode.
+        seek_args = ["-ss", f"{window_start:.3f}"]
+        print(
+            f"Footage window: skipping a {window_start:.2f}s black lead-in in "
+            f"{Path(str(source)).name}."
+        )
+    elif window_start > 0.02 or window_end < source_duration - 0.05:
+        render_source = footage_clean_window_clip(source, window_start, window_end)
+        print(
+            f"Footage window: using {window_start:.2f}s-{window_end:.2f}s of "
+            f"{Path(str(source)).name} (black edges removed)."
+        )
+    usable_duration = ffprobe_duration(render_source) - (
+        float(seek_args[1]) if seek_args else 0.0
+    )
+    loop_args = ["-stream_loop", "-1"] if usable_duration < duration + 0.1 else []
 
     video_args = (
         ["-filter_complex", filter_complex, "-map", "[v]"]
@@ -9998,7 +10115,7 @@ def render_footage_scene(
     )
 
     cmd = [
-        "ffmpeg", "-y", *loop_args, "-i", str(source),
+        "ffmpeg", "-y", *seek_args, *loop_args, "-i", str(render_source),
         "-t", f"{duration:.3f}", *video_args, "-an",
         "-c:v", "libx264", "-preset", X264_PRESET, "-crf", "20",
         "-r", str(FPS), "-pix_fmt", "yuv420p", "-movflags", "+faststart",

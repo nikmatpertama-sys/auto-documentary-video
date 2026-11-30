@@ -15,15 +15,18 @@ from __future__ import annotations
 import json
 import os
 import re
+import time
 from pathlib import Path
 
 import requests
 
 USER_AGENT = os.getenv(
     "REFERENCE_IMAGE_USER_AGENT",
-    "auto-documentary-video/1.0 (reference image retrieval)",
+    "auto-documentary-video/1.0 (documentary production pipeline; "
+    "+https://github.com/nikmatpertama-sys/auto-documentary-video)",
 )
 REQUEST_TIMEOUT = (10, 40)
+DOWNLOAD_ATTEMPTS = int(os.getenv("REFERENCE_IMAGE_DOWNLOAD_ATTEMPTS", "3"))
 
 WIKIMEDIA_API = "https://commons.wikimedia.org/w/api.php"
 OPENVERSE_API = "https://api.openverse.org/v1/images/"
@@ -61,12 +64,13 @@ def _clean_html(value):
 
 
 def _candidate(source, *, title, image_url, page_url, author, licence, licence_url,
-               description=""):
+               description="", fallback_url=""):
     return {
         "source": source,
         "title": re.sub(r"\s+", " ", str(title or "")).strip()[:200],
         "description": _clean_html(description)[:400],
         "image_url": image_url,
+        "image_fallback_url": fallback_url or "",
         "page_url": page_url,
         "author": _clean_html(author)[:160],
         "license": re.sub(r"\s+", " ", str(licence or "")).strip()[:120],
@@ -122,6 +126,7 @@ def search_wikimedia(query, limit=MAX_CANDIDATES):
             licence=licence,
             licence_url=licence_url,
             description=(meta.get("ImageDescription") or {}).get("value") or "",
+            fallback_url=info.get("url") or "",
         ))
     return results
 
@@ -206,19 +211,59 @@ def extension_for(entry):
     return ".jpg"
 
 
+def _get_image(url, source, attempts=DOWNLOAD_ATTEMPTS):
+    """Download one picture, backing off when the archive throttles us.
+
+    Wikimedia Commons answers 429 on bursts of thumbnail requests. A single
+    attempt used to throw the candidate away and leave the scene on a generated
+    diagram, so a throttled request is retried with the server's ``Retry-After``
+    (or exponential backoff) instead.
+    """
+    delay = 2.0
+    last_error = None
+    attempts = max(1, int(attempts))
+    for attempt in range(1, attempts + 1):
+        try:
+            response = requests.get(
+                url,
+                headers={"User-Agent": USER_AGENT, "Accept": "image/*"},
+                timeout=REQUEST_TIMEOUT,
+                stream=True,
+            )
+        except requests.RequestException as exc:
+            last_error = RuntimeError(
+                f"Reference image download failed from {source}: {str(exc)[:160]}"
+            )
+        else:
+            status = response.status_code
+            if status < 400:
+                return response
+            last_error = RuntimeError(
+                f"Reference image download HTTP {status} from {source}"
+            )
+            if status not in (429, 500, 502, 503, 504):
+                raise last_error
+            retry_after = response.headers.get("Retry-After")
+            try:
+                wait = float(retry_after)
+            except (TypeError, ValueError):
+                wait = delay
+            if attempt < attempts:
+                time.sleep(min(max(wait, 1.0), 20.0))
+        delay = min(delay * 2, 20.0)
+    raise last_error or RuntimeError(f"Reference image download failed from {source}")
+
+
 def download_image(entry, destination):
     """Download one picture and return its path."""
-    response = requests.get(
-        entry["image_url"],
-        headers={"User-Agent": USER_AGENT},
-        timeout=REQUEST_TIMEOUT,
-        stream=True,
-    )
-    if response.status_code >= 400:
-        raise RuntimeError(
-            f"Reference image download HTTP {response.status_code} from "
-            f"{entry.get('source')}"
-        )
+    source = entry.get("source")
+    try:
+        response = _get_image(entry["image_url"], source)
+    except RuntimeError:
+        fallback = str(entry.get("image_fallback_url") or "").strip()
+        if not fallback or fallback == entry.get("image_url"):
+            raise
+        response = _get_image(fallback, source)
     body = response.content
     if len(body) < 4000:
         raise RuntimeError("Reference image download was too small to be a picture.")
