@@ -1,0 +1,997 @@
+{
+  "title": "The Hidden Life Cycle of an Ant Colony",
+  "hook": "What if a tiny insect builds a living city?",
+  "script": "Inside an ant colony, a population of ants, typically from a single species, maintains their complete lifecycle. Ant colonies are eusocial, communal, and efficiently organized, with a social structure that has been developed through convergent evolution, similar to other social Hymenoptera. The typical colony consists of one or more egg-laying queens, numerous sterile females, known as workers, and seasonally, many winged sexual males and females. These ants undertake flights at species-characteristic times of the day to establish new colonies. Ants form colonies that range in size from a few dozen individuals, often living in small natural cavities, to highly organised colonies that may occupy large territories with a sizeable nest, or nests, that consist of millions of individuals. Ant colonies are made up of different castes, including workers, soldiers, and queens, each with distinct roles and responsibilities. Ants have colonised almost every landmass on Earth, with the exception of Antarctica and a few remote or inhospitable islands. They thrive in moist tropical ecosystems and may exceed the combined biomass of wild birds and mammals. See the rest of the series in our playlist The Bigger Picture in 1 Minute.",
+  "scenes": [
+    {
+      "narration": "Inside an ant colony, a population of ants, typically from a single species, maintains their complete lifecycle.",
+      "visual_query": "ant nest entrance",
+      "visual_queries": [
+        "ant hill soil mound",
+        "ant colony ground opening"
+      ],
+      "source_label": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Ant_colony",
+      "visual_type": "unavailable",
+      "sentence_start": 0,
+      "sentence_end": 0,
+      "wants_macro_footage": true,
+      "visual_research": {
+        "scene": null,
+        "subject": "ant nest entrance",
+        "entities": [
+          {
+            "name": "ant",
+            "canonical": "ant",
+            "type": "organism",
+            "matched": "ants",
+            "position": 78,
+            "aliases": [
+              "ant",
+              "ant",
+              "ants"
+            ],
+            "historic_names": [],
+            "scientific_names": [
+              "Formicidae",
+              "Camponotus",
+              "Formica"
+            ],
+            "modern_terms": [],
+            "local_names": {
+              "id": "semut"
+            },
+            "disambiguation": [
+              "eusocial insect"
+            ],
+            "archive_terms": [
+              "ant colony macro"
+            ]
+          },
+          {
+            "name": "Antarctica",
+            "canonical": "antarctica",
+            "type": "place",
+            "matched": "antarctica",
+            "position": 1043,
+            "aliases": [
+              "antarctica",
+              "Antarctica",
+              "Antarctic"
+            ],
+            "historic_names": [
+              "Antarctic expedition 1910s"
+            ],
+            "scientific_names": [],
+            "modern_terms": [
+              "Antarctic ice sheet"
+            ],
+            "local_names": {
+              "id": "Antartika"
+            },
+            "disambiguation": [
+              "southern polar continent"
+            ],
+            "archive_terms": [
+              "Antarctica historical expedition film"
+            ]
+          }
+        ],
+        "action": "",
+        "environment": "",
+        "period": "",
+        "period_terms": [],
+        "shot_types": [
+          "process"
+        ],
+        "needs": [
+          {
+            "id": "organism:ant",
+            "label": "Close view of ant",
+            "relation": "the organism itself",
+            "queries": [
+              "ant close up",
+              "ant colony macro",
+              "Formicidae footage",
+              "Camponotus footage",
+              "ant in natural habitat"
+            ]
+          },
+          {
+            "id": "habitat:ant",
+            "label": "Habitat around ant",
+            "relation": "the environment the organism lives in",
+            "queries": [
+              "ant habitat wide shot",
+              "ant colony in nature"
+            ]
+          },
+          {
+            "id": "place:antarctica",
+            "label": "Location: Antarctica",
+            "relation": "the place the narration names",
+            "queries": [
+              "Antarctic expedition 1910s",
+              "Antarctica aerial view",
+              "Antarctic ice sheet",
+              "Antarctica landscape"
+            ]
+          }
+        ],
+        "keywords": [
+          "ant",
+          "Antarctica",
+          "nest",
+          "entrance"
+        ],
+        "disambiguation": [
+          "eusocial insect",
+          "southern polar continent"
+        ],
+        "negative_terms": [
+          "cartoon",
+          "animation",
+          "cgi",
+          "illustration",
+          "slideshow",
+          "logo",
+          "meme",
+          "video game",
+          "green screen",
+          "template",
+          "map",
+          "cartoon map",
+          "zoo enclosure",
+          "toy"
+        ],
+        "alternatives": [
+          "ant hill soil mound",
+          "ant colony ground opening"
+        ],
+        "source_preference": [
+          "Wikimedia Commons",
+          "Internet Archive",
+          "Openverse",
+          "Library of Congress"
+        ],
+        "language": "en"
+      },
+      "visual_verification_outage": {
+        "policy": "isolate_scene",
+        "detail": "All visual verification routes failed for this candidate. Groq visual verification HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197030, Requested 3191. Please try again in 1m35.472s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}  | Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): returned confidence 0.00, no evidence (no visible ant ",
+        "candidate": "Pixabay:39116"
+      },
+      "visual_status": "unavailable",
+      "visual_failure_reason": "Visual verification was unavailable for this scene: All visual verification routes failed for this candidate. Groq visual verification HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197030, Requested 3191. Please try again in 1m35.472s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}  | Cloudflare Vision key pai",
+      "verification_unavailable": true
+    },
+    {
+      "narration": "Ant colonies are eusocial, communal, and efficiently organized, with a social structure that has been developed through convergent evolution, similar to other social Hymenoptera.",
+      "visual_query": "ants working together",
+      "visual_queries": [
+        "ants cooperating",
+        "ants communicating"
+      ],
+      "source_label": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Ant_colony",
+      "sentence_start": 1,
+      "sentence_end": 1,
+      "visual_type": "unavailable",
+      "wants_macro_footage": true,
+      "visual_research": {
+        "scene": null,
+        "subject": "ants working together",
+        "entities": [
+          {
+            "name": "ant",
+            "canonical": "ant",
+            "type": "organism",
+            "matched": "ants",
+            "position": 78,
+            "aliases": [
+              "ant",
+              "ant",
+              "ants"
+            ],
+            "historic_names": [],
+            "scientific_names": [
+              "Formicidae",
+              "Camponotus",
+              "Formica"
+            ],
+            "modern_terms": [],
+            "local_names": {
+              "id": "semut"
+            },
+            "disambiguation": [
+              "eusocial insect"
+            ],
+            "archive_terms": [
+              "ant colony macro"
+            ]
+          },
+          {
+            "name": "Antarctica",
+            "canonical": "antarctica",
+            "type": "place",
+            "matched": "antarctica",
+            "position": 1043,
+            "aliases": [
+              "antarctica",
+              "Antarctica",
+              "Antarctic"
+            ],
+            "historic_names": [
+              "Antarctic expedition 1910s"
+            ],
+            "scientific_names": [],
+            "modern_terms": [
+              "Antarctic ice sheet"
+            ],
+            "local_names": {
+              "id": "Antartika"
+            },
+            "disambiguation": [
+              "southern polar continent"
+            ],
+            "archive_terms": [
+              "Antarctica historical expedition film"
+            ]
+          }
+        ],
+        "action": "",
+        "environment": "",
+        "period": "",
+        "period_terms": [],
+        "shot_types": [
+          "process"
+        ],
+        "needs": [
+          {
+            "id": "organism:ant",
+            "label": "Close view of ant",
+            "relation": "the organism itself",
+            "queries": [
+              "ant close up",
+              "ant colony macro",
+              "Formicidae footage",
+              "Camponotus footage",
+              "ant in natural habitat"
+            ]
+          },
+          {
+            "id": "habitat:ant",
+            "label": "Habitat around ant",
+            "relation": "the environment the organism lives in",
+            "queries": [
+              "ant habitat wide shot",
+              "ant colony in nature"
+            ]
+          },
+          {
+            "id": "place:antarctica",
+            "label": "Location: Antarctica",
+            "relation": "the place the narration names",
+            "queries": [
+              "Antarctic expedition 1910s",
+              "Antarctica aerial view",
+              "Antarctic ice sheet",
+              "Antarctica landscape"
+            ]
+          }
+        ],
+        "keywords": [
+          "ant",
+          "Antarctica",
+          "ants",
+          "working",
+          "together"
+        ],
+        "disambiguation": [
+          "eusocial insect",
+          "southern polar continent"
+        ],
+        "negative_terms": [
+          "cartoon",
+          "animation",
+          "cgi",
+          "illustration",
+          "slideshow",
+          "logo",
+          "meme",
+          "video game",
+          "green screen",
+          "template",
+          "map",
+          "cartoon map",
+          "zoo enclosure",
+          "toy"
+        ],
+        "alternatives": [
+          "ants cooperating",
+          "ants communicating"
+        ],
+        "source_preference": [
+          "Wikimedia Commons",
+          "Internet Archive",
+          "Openverse",
+          "Library of Congress"
+        ],
+        "language": "en"
+      },
+      "visual_verification_outage": {
+        "policy": "isolate_scene",
+        "detail": "All visual verification routes failed for this candidate. All visual AI routes are disabled or cooling down.",
+        "candidate": "Wikimedia Commons:41139358"
+      },
+      "visual_status": "unavailable",
+      "visual_failure_reason": "Visual verification was unavailable for this scene: All visual verification routes failed for this candidate. All visual AI routes are disabled or cooling down.",
+      "verification_unavailable": true
+    },
+    {
+      "narration": "The typical colony consists of one or more egg-laying queens, numerous sterile females, known as workers, and seasonally, many winged sexual males and females.",
+      "visual_query": "queen ant surrounded by workers",
+      "visual_queries": [
+        "worker ants caring for eggs",
+        "ant workers transporting food"
+      ],
+      "source_label": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Ant_colony",
+      "sentence_start": 2,
+      "sentence_end": 2,
+      "visual_type": "unavailable",
+      "wants_macro_footage": true,
+      "visual_research": {
+        "scene": null,
+        "subject": "queen ant surrounded by workers",
+        "entities": [
+          {
+            "name": "ant",
+            "canonical": "ant",
+            "type": "organism",
+            "matched": "ants",
+            "position": 78,
+            "aliases": [
+              "ant",
+              "ant",
+              "ants"
+            ],
+            "historic_names": [],
+            "scientific_names": [
+              "Formicidae",
+              "Camponotus",
+              "Formica"
+            ],
+            "modern_terms": [],
+            "local_names": {
+              "id": "semut"
+            },
+            "disambiguation": [
+              "eusocial insect"
+            ],
+            "archive_terms": [
+              "ant colony macro"
+            ]
+          },
+          {
+            "name": "Antarctica",
+            "canonical": "antarctica",
+            "type": "place",
+            "matched": "antarctica",
+            "position": 1043,
+            "aliases": [
+              "antarctica",
+              "Antarctica",
+              "Antarctic"
+            ],
+            "historic_names": [
+              "Antarctic expedition 1910s"
+            ],
+            "scientific_names": [],
+            "modern_terms": [
+              "Antarctic ice sheet"
+            ],
+            "local_names": {
+              "id": "Antartika"
+            },
+            "disambiguation": [
+              "southern polar continent"
+            ],
+            "archive_terms": [
+              "Antarctica historical expedition film"
+            ]
+          }
+        ],
+        "action": "",
+        "environment": "",
+        "period": "",
+        "period_terms": [],
+        "shot_types": [
+          "process"
+        ],
+        "needs": [
+          {
+            "id": "organism:ant",
+            "label": "Close view of ant",
+            "relation": "the organism itself",
+            "queries": [
+              "ant close up",
+              "ant colony macro",
+              "Formicidae footage",
+              "Camponotus footage",
+              "ant in natural habitat"
+            ]
+          },
+          {
+            "id": "habitat:ant",
+            "label": "Habitat around ant",
+            "relation": "the environment the organism lives in",
+            "queries": [
+              "ant habitat wide shot",
+              "ant colony in nature"
+            ]
+          },
+          {
+            "id": "place:antarctica",
+            "label": "Location: Antarctica",
+            "relation": "the place the narration names",
+            "queries": [
+              "Antarctic expedition 1910s",
+              "Antarctica aerial view",
+              "Antarctic ice sheet",
+              "Antarctica landscape"
+            ]
+          }
+        ],
+        "keywords": [
+          "ant",
+          "Antarctica",
+          "queen",
+          "surrounded",
+          "workers"
+        ],
+        "disambiguation": [
+          "eusocial insect",
+          "southern polar continent"
+        ],
+        "negative_terms": [
+          "cartoon",
+          "animation",
+          "cgi",
+          "illustration",
+          "slideshow",
+          "logo",
+          "meme",
+          "video game",
+          "green screen",
+          "template",
+          "map",
+          "cartoon map",
+          "zoo enclosure",
+          "toy"
+        ],
+        "alternatives": [
+          "worker ants caring for eggs",
+          "ant workers transporting food"
+        ],
+        "source_preference": [
+          "Wikimedia Commons",
+          "Internet Archive",
+          "Openverse",
+          "Library of Congress"
+        ],
+        "language": "en"
+      },
+      "visual_verification_outage": {
+        "policy": "isolate_scene",
+        "detail": "All visual verification routes failed for this candidate. All visual AI routes are disabled or cooling down.",
+        "candidate": "Pixabay:100569"
+      },
+      "visual_status": "unavailable",
+      "visual_failure_reason": "Visual verification was unavailable for this scene: All visual verification routes failed for this candidate. All visual AI routes are disabled or cooling down.",
+      "verification_unavailable": true
+    },
+    {
+      "narration": "These ants undertake flights at species-characteristic times of the day to establish new colonies.",
+      "visual_query": "large ant colony",
+      "visual_queries": [
+        "ant colony with many individuals",
+        "large ant nest"
+      ],
+      "source_label": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Ant_colony",
+      "sentence_start": 3,
+      "sentence_end": 3,
+      "visual_type": "unavailable",
+      "wants_macro_footage": true,
+      "visual_research": {
+        "scene": null,
+        "subject": "large ant colony",
+        "entities": [
+          {
+            "name": "ant",
+            "canonical": "ant",
+            "type": "organism",
+            "matched": "ants",
+            "position": 78,
+            "aliases": [
+              "ant",
+              "ant",
+              "ants"
+            ],
+            "historic_names": [],
+            "scientific_names": [
+              "Formicidae",
+              "Camponotus",
+              "Formica"
+            ],
+            "modern_terms": [],
+            "local_names": {
+              "id": "semut"
+            },
+            "disambiguation": [
+              "eusocial insect"
+            ],
+            "archive_terms": [
+              "ant colony macro"
+            ]
+          },
+          {
+            "name": "Antarctica",
+            "canonical": "antarctica",
+            "type": "place",
+            "matched": "antarctica",
+            "position": 1043,
+            "aliases": [
+              "antarctica",
+              "Antarctica",
+              "Antarctic"
+            ],
+            "historic_names": [
+              "Antarctic expedition 1910s"
+            ],
+            "scientific_names": [],
+            "modern_terms": [
+              "Antarctic ice sheet"
+            ],
+            "local_names": {
+              "id": "Antartika"
+            },
+            "disambiguation": [
+              "southern polar continent"
+            ],
+            "archive_terms": [
+              "Antarctica historical expedition film"
+            ]
+          }
+        ],
+        "action": "",
+        "environment": "",
+        "period": "",
+        "period_terms": [],
+        "shot_types": [
+          "process"
+        ],
+        "needs": [
+          {
+            "id": "organism:ant",
+            "label": "Close view of ant",
+            "relation": "the organism itself",
+            "queries": [
+              "ant close up",
+              "ant colony macro",
+              "Formicidae footage",
+              "Camponotus footage",
+              "ant in natural habitat"
+            ]
+          },
+          {
+            "id": "habitat:ant",
+            "label": "Habitat around ant",
+            "relation": "the environment the organism lives in",
+            "queries": [
+              "ant habitat wide shot",
+              "ant colony in nature"
+            ]
+          },
+          {
+            "id": "place:antarctica",
+            "label": "Location: Antarctica",
+            "relation": "the place the narration names",
+            "queries": [
+              "Antarctic expedition 1910s",
+              "Antarctica aerial view",
+              "Antarctic ice sheet",
+              "Antarctica landscape"
+            ]
+          }
+        ],
+        "keywords": [
+          "ant",
+          "Antarctica",
+          "large",
+          "colony"
+        ],
+        "disambiguation": [
+          "eusocial insect",
+          "southern polar continent"
+        ],
+        "negative_terms": [
+          "cartoon",
+          "animation",
+          "cgi",
+          "illustration",
+          "slideshow",
+          "logo",
+          "meme",
+          "video game",
+          "green screen",
+          "template",
+          "map",
+          "cartoon map",
+          "zoo enclosure",
+          "toy"
+        ],
+        "alternatives": [
+          "ant colony with many individuals",
+          "large ant nest"
+        ],
+        "source_preference": [
+          "Wikimedia Commons",
+          "Internet Archive",
+          "Openverse",
+          "Library of Congress"
+        ],
+        "language": "en"
+      },
+      "visual_verification_outage": {
+        "policy": "isolate_scene",
+        "detail": "All visual verification routes failed for this candidate. All visual AI routes are disabled or cooling down.",
+        "candidate": "Wikimedia Commons:42598820"
+      },
+      "visual_status": "unavailable",
+      "visual_failure_reason": "Visual verification was unavailable for this scene: All visual verification routes failed for this candidate. All visual AI routes are disabled or cooling down.",
+      "verification_unavailable": true
+    },
+    {
+      "narration": "Ants form colonies that range in size from a few dozen individuals, often living in small natural cavities, to highly organised colonies that may occupy large territories with a sizeable nest, or nests, that consist of millions of individuals.",
+      "visual_query": "different castes of ants",
+      "visual_queries": [
+        "worker ants",
+        "soldier ants",
+        "queen ant"
+      ],
+      "source_label": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Ant",
+      "sentence_start": 4,
+      "sentence_end": 4,
+      "visual_type": "unavailable",
+      "wants_macro_footage": true,
+      "visual_research": {
+        "scene": null,
+        "subject": "different castes of ants",
+        "entities": [
+          {
+            "name": "ant",
+            "canonical": "ant",
+            "type": "organism",
+            "matched": "ants",
+            "position": 78,
+            "aliases": [
+              "ant",
+              "ant",
+              "ants"
+            ],
+            "historic_names": [],
+            "scientific_names": [
+              "Formicidae",
+              "Camponotus",
+              "Formica"
+            ],
+            "modern_terms": [],
+            "local_names": {
+              "id": "semut"
+            },
+            "disambiguation": [
+              "eusocial insect"
+            ],
+            "archive_terms": [
+              "ant colony macro"
+            ]
+          },
+          {
+            "name": "Antarctica",
+            "canonical": "antarctica",
+            "type": "place",
+            "matched": "antarctica",
+            "position": 1043,
+            "aliases": [
+              "antarctica",
+              "Antarctica",
+              "Antarctic"
+            ],
+            "historic_names": [
+              "Antarctic expedition 1910s"
+            ],
+            "scientific_names": [],
+            "modern_terms": [
+              "Antarctic ice sheet"
+            ],
+            "local_names": {
+              "id": "Antartika"
+            },
+            "disambiguation": [
+              "southern polar continent"
+            ],
+            "archive_terms": [
+              "Antarctica historical expedition film"
+            ]
+          }
+        ],
+        "action": "",
+        "environment": "",
+        "period": "",
+        "period_terms": [],
+        "shot_types": [
+          "process"
+        ],
+        "needs": [
+          {
+            "id": "organism:ant",
+            "label": "Close view of ant",
+            "relation": "the organism itself",
+            "queries": [
+              "ant close up",
+              "ant colony macro",
+              "Formicidae footage",
+              "Camponotus footage",
+              "ant in natural habitat"
+            ]
+          },
+          {
+            "id": "habitat:ant",
+            "label": "Habitat around ant",
+            "relation": "the environment the organism lives in",
+            "queries": [
+              "ant habitat wide shot",
+              "ant colony in nature"
+            ]
+          },
+          {
+            "id": "place:antarctica",
+            "label": "Location: Antarctica",
+            "relation": "the place the narration names",
+            "queries": [
+              "Antarctic expedition 1910s",
+              "Antarctica aerial view",
+              "Antarctic ice sheet",
+              "Antarctica landscape"
+            ]
+          }
+        ],
+        "keywords": [
+          "ant",
+          "Antarctica",
+          "different",
+          "castes",
+          "ants"
+        ],
+        "disambiguation": [
+          "eusocial insect",
+          "southern polar continent"
+        ],
+        "negative_terms": [
+          "cartoon",
+          "animation",
+          "cgi",
+          "illustration",
+          "slideshow",
+          "logo",
+          "meme",
+          "video game",
+          "green screen",
+          "template",
+          "map",
+          "cartoon map",
+          "zoo enclosure",
+          "toy"
+        ],
+        "alternatives": [
+          "worker ants",
+          "soldier ants",
+          "queen ant"
+        ],
+        "source_preference": [
+          "Wikimedia Commons",
+          "Internet Archive",
+          "Openverse",
+          "Library of Congress"
+        ],
+        "language": "en"
+      },
+      "visual_verification_outage": {
+        "policy": "isolate_scene",
+        "detail": "All visual verification routes failed for this candidate. All visual AI routes are disabled or cooling down.",
+        "candidate": "Wikimedia Commons:145152600"
+      },
+      "visual_status": "unavailable",
+      "visual_failure_reason": "Visual verification was unavailable for this scene: All visual verification routes failed for this candidate. All visual AI routes are disabled or cooling down.",
+      "verification_unavailable": true
+    },
+    {
+      "narration": "Ant colonies are made up of different castes, including workers, soldiers, and queens, each with distinct roles and responsibilities. Ants have colonised almost every landmass on Earth, with the exception of Antarctica and a few remote or inhospitable islands. They thrive in moist tropical ecosystems and may exceed the combined biomass of wild birds and mammals. See the rest of the series in our playlist The Bigger Picture in 1 Minute.",
+      "visual_query": "ant tunnel network view",
+      "visual_queries": [
+        "ant colony interior chambers",
+        "cross‑section of ant underground tunnels"
+      ],
+      "source_label": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Ant",
+      "sentence_start": 5,
+      "sentence_end": 8,
+      "visual_type": "unavailable",
+      "wants_macro_footage": true,
+      "visual_research": {
+        "scene": null,
+        "subject": "ant tunnel network view",
+        "entities": [
+          {
+            "name": "ant",
+            "canonical": "ant",
+            "type": "organism",
+            "matched": "ants",
+            "position": 78,
+            "aliases": [
+              "ant",
+              "ant",
+              "ants"
+            ],
+            "historic_names": [],
+            "scientific_names": [
+              "Formicidae",
+              "Camponotus",
+              "Formica"
+            ],
+            "modern_terms": [],
+            "local_names": {
+              "id": "semut"
+            },
+            "disambiguation": [
+              "eusocial insect"
+            ],
+            "archive_terms": [
+              "ant colony macro"
+            ]
+          },
+          {
+            "name": "Antarctica",
+            "canonical": "antarctica",
+            "type": "place",
+            "matched": "antarctica",
+            "position": 1043,
+            "aliases": [
+              "antarctica",
+              "Antarctica",
+              "Antarctic"
+            ],
+            "historic_names": [
+              "Antarctic expedition 1910s"
+            ],
+            "scientific_names": [],
+            "modern_terms": [
+              "Antarctic ice sheet"
+            ],
+            "local_names": {
+              "id": "Antartika"
+            },
+            "disambiguation": [
+              "southern polar continent"
+            ],
+            "archive_terms": [
+              "Antarctica historical expedition film"
+            ]
+          }
+        ],
+        "action": "",
+        "environment": "",
+        "period": "",
+        "period_terms": [],
+        "shot_types": [
+          "process"
+        ],
+        "needs": [
+          {
+            "id": "organism:ant",
+            "label": "Close view of ant",
+            "relation": "the organism itself",
+            "queries": [
+              "ant close up",
+              "ant colony macro",
+              "Formicidae footage",
+              "Camponotus footage",
+              "ant in natural habitat"
+            ]
+          },
+          {
+            "id": "habitat:ant",
+            "label": "Habitat around ant",
+            "relation": "the environment the organism lives in",
+            "queries": [
+              "ant habitat wide shot",
+              "ant colony in nature"
+            ]
+          },
+          {
+            "id": "place:antarctica",
+            "label": "Location: Antarctica",
+            "relation": "the place the narration names",
+            "queries": [
+              "Antarctic expedition 1910s",
+              "Antarctica aerial view",
+              "Antarctic ice sheet",
+              "Antarctica landscape"
+            ]
+          }
+        ],
+        "keywords": [
+          "ant",
+          "Antarctica",
+          "tunnel",
+          "network",
+          "view"
+        ],
+        "disambiguation": [
+          "eusocial insect",
+          "southern polar continent"
+        ],
+        "negative_terms": [
+          "cartoon",
+          "animation",
+          "cgi",
+          "illustration",
+          "slideshow",
+          "logo",
+          "meme",
+          "video game",
+          "green screen",
+          "template",
+          "map",
+          "cartoon map",
+          "zoo enclosure",
+          "toy"
+        ],
+        "alternatives": [
+          "ant colony interior chambers",
+          "cross‑section of ant underground tunnels"
+        ],
+        "source_preference": [
+          "Wikimedia Commons",
+          "Internet Archive",
+          "Openverse",
+          "Library of Congress"
+        ],
+        "language": "en"
+      },
+      "visual_verification_outage": {
+        "policy": "isolate_scene",
+        "detail": "All visual verification routes failed for this candidate. All visual AI routes are disabled or cooling down.",
+        "candidate": "Wikimedia Commons:73108379"
+      },
+      "visual_status": "unavailable",
+      "visual_failure_reason": "Visual verification was unavailable for this scene: All visual verification routes failed for this candidate. All visual AI routes are disabled or cooling down.",
+      "verification_unavailable": true
+    }
+  ],
+  "cta": {
+    "text": "See the rest of the series in our playlist The Bigger Picture in 1 Minute.",
+    "source": "appended"
+  },
+  "fact_check": {
+    "overall": "pass",
+    "checked": 8,
+    "supported": 8,
+    "unsupported": 0,
+    "contradicted": 0,
+    "claim_source": "semantic:Cloudflare AI key pair 1"
+  }
+}

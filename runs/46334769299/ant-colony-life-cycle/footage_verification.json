@@ -1,0 +1,84 @@
+{
+  "schema": "mm7-footage-verification",
+  "generated_at": "2026-11-30T01:45:14+00:00",
+  "vision_required": true,
+  "vision_providers": [
+    "Groq (1 key(s), qwen/qwen3.8-27b)",
+    "OpenRouter (1 key(s), nvidia/nemotron-3.5-super-vl:free)",
+    "OpenRouter backup model (google/gemma-4-31b-it:free)",
+    "Gemini (1 key(s), gemini-3.8-flash)",
+    "Cloudflare Workers AI (2 key pair(s), @cf/meta/llama-3.2-11b-vision-instruct)"
+  ],
+  "license_required": true,
+  "scene_count": 0,
+  "approved_scenes": 0,
+  "unverified_scenes": [],
+  "scenes": [],
+  "license_rejections": [
+    {
+      "scene": 1,
+      "source": "Library of Congress",
+      "title": "Sujatha Gidla: 2018 National Book Festival",
+      "status": "unconfirmed",
+      "evidence": "(no licence metadata supplied by the provider)"
+    },
+    {
+      "scene": 2,
+      "source": "Library of Congress",
+      "title": "Sujatha Gidla: 2018 National Book Festival",
+      "status": "unconfirmed",
+      "evidence": "(no licence metadata supplied by the provider)"
+    },
+    {
+      "scene": 3,
+      "source": "Library of Congress",
+      "title": "Sujatha Gidla: 2018 National Book Festival",
+      "status": "unconfirmed",
+      "evidence": "(no licence metadata supplied by the provider)"
+    },
+    {
+      "scene": 4,
+      "source": "Library of Congress",
+      "title": "Sujatha Gidla: 2018 National Book Festival",
+      "status": "unconfirmed",
+      "evidence": "(no licence metadata supplied by the provider)"
+    },
+    {
+      "scene": 5,
+      "source": "Library of Congress",
+      "title": "Sujatha Gidla: 2018 National Book Festival",
+      "status": "unconfirmed",
+      "evidence": "(no licence metadata supplied by the provider)"
+    },
+    {
+      "scene": 6,
+      "source": "Library of Congress",
+      "title": "Albert in Blunderland",
+      "status": "unconfirmed",
+      "evidence": "(no licence metadata supplied by the provider)"
+    },
+    {
+      "scene": 6,
+      "source": "Library of Congress",
+      "title": "Sujatha Gidla: 2018 National Book Festival",
+      "status": "unconfirmed",
+      "evidence": "(no licence metadata supplied by the provider)"
+    },
+    {
+      "scene": 6,
+      "source": "Library of Congress",
+      "title": "Clara Anne Nicolosi Collection",
+      "status": "unconfirmed",
+      "evidence": "(no licence metadata supplied by the provider)"
+    },
+    {
+      "scene": 6,
+      "source": "Library of Congress",
+      "title": "Sujatha Gidla: 2018 National Book Festival",
+      "status": "unconfirmed",
+      "evidence": "(no licence metadata supplied by the provider)"
+    }
+  ],
+  "discovery_report": "footage_discovery.json",
+  "credits_manifest": "credits.json"
+}
