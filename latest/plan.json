@@ -1,32 +1,33 @@
 {
-  "title": "Ant Colony: The Hidden Life Cycle",
-  "hook": "What if a tiny insect builds an entire city underground?",
-  "script": "What if a tiny insect builds an entire city underground? Ant colonies are eusocial superorganisms, each a bustling community of queens, workers, soldiers, and seasonal winged alates. The queen begins the life cycle by laying eggs deep within the nest, where they are tended by sterile female workers. Eggs hatch into larvae, which are cared for by workers until they transform into pupae and then emerge as adult ants. Among the emerging adults are the winged males and future queens, known as alates, that wait for the nuptial flight. At a species‑specific time of day, swarms of alates take to the air, mate, and the males soon die. A few fertilized queens land, shed their wings, and start a new colony by founding a nest and raising the first brood alone. Back in the original colony, workers continue to expand tunnels, care for brood, and defend against threats, ensuring the colony’s longevity. Through this continuous cycle of reproduction, development, and cooperation, ant colonies persist for years, shaping ecosystems worldwide. Explore the next marvel in The Bigger Picture in 1 Minute playlist.",
+  "title": "The Rise and Echo of Platipus Records",
+  "hook": "What if a London label shaped trance music’s golden era?",
+  "script": "What if a London label shaped trance music’s golden era? Founded in 1993 by Simon Berry, Platipus Records began in the heart of London’s club scene. Its first releases were Berry’s own projects—Union Jack, Clanger and Art of Trance—setting a psychedelic tone. Soon the roster grew, adding Dawnseekers and Quietman, and the label scored hits like BT’s “Anomaly (Calling Your Name)” and Robert Miles’s “Children. ” Success with Art of Trance’s “Madagascar” in 1999 prompted a shift toward a more epic trance style, moving away from earlier acid sounds. To showcase diversity, Platipus launched sub‑labels: Gekko delivered tribal‑techno trance, while Platipus Euro focused on uplifting progressive tracks. After seventeen years, Platipus Records Ltd ceased trading in April 2010, and its artists briefly moved to Porcupine Records before founding Platipus Music at the end of 2011. Today, the label’s catalog remains a touchstone for fans, echoing the era when trance first found its soaring anthem. Discover the next story in The Bigger Picture in 1 Minute playlist.",
   "scenes": [
     {
-      "narration": "What if a tiny insect builds an entire city underground? Ant colonies are eusocial superorganisms, each a bustling community of queens, workers, soldiers, and seasonal winged alates.",
-      "visual_query": "ant nest entrance with workers",
+      "narration": "What if a London label shaped trance music’s golden era? Founded in 1993 by Simon Berry, Platipus Records began in the heart of London’s club scene.",
+      "visual_query": "London record store exterior",
       "visual_queries": [
-        "ant nest entrance with workers",
-        "ant tunnel opening with foraging ants"
+        "London record store interior",
+        "London street with music shop sign"
       ],
       "source_label": "Wikipedia",
-      "source_url": "https://en.wikipedia.org/wiki/Ant_colony",
+      "source_url": "https://en.wikipedia.org/wiki/Platipus_Records",
       "visual_research": {
-        "subject": "ant nest entrance",
-        "action": "workers moving in and out of the entrance",
-        "environment": "soil nest entrance",
+        "subject": "London record store",
+        "action": "store sign displayed on street",
+        "environment": "urban street in London",
+        "period": "1990s",
         "alternatives": [
-          "ant tunnel opening with foraging ants"
+          "record shop interior with vinyl racks",
+          "street view showing music shop signage"
         ],
         "keywords": [
-          "ant",
-          "nest",
-          "entrance",
-          "workers"
+          "record store",
+          "London",
+          "sign"
         ],
         "disambiguation": [
-          "termite, not ant"
+          "not a modern digital store"
         ],
         "negative_terms": [
           "cartoon",
@@ -34,12 +35,12 @@
         ],
         "entities": [
           {
-            "name": "queen ant",
-            "canonical": "queen ant",
-            "type": "organism",
-            "matched": "queen ant",
+            "name": "Simon Berry",
+            "canonical": "simon berry",
+            "type": "person",
+            "matched": "simon berry",
             "aliases": [
-              "queen ant"
+              "Simon Berry"
             ],
             "historic_names": [],
             "scientific_names": [],
@@ -49,12 +50,12 @@
             "archive_terms": []
           },
           {
-            "name": "worker ant",
-            "canonical": "worker ant",
-            "type": "organism",
-            "matched": "worker ant",
+            "name": "Platipus Records",
+            "canonical": "platipus records",
+            "type": "organization",
+            "matched": "platipus records",
             "aliases": [
-              "worker ant"
+              "Platipus Records"
             ],
             "historic_names": [],
             "scientific_names": [],
@@ -70,29 +71,31 @@
       "sentence_end": 1
     },
     {
-      "narration": "The queen begins the life cycle by laying eggs deep within the nest, where they are tended by sterile female workers.",
-      "visual_query": "queen ant surrounded by eggs",
+      "narration": "Its first releases were Berry’s own projects—Union Jack, Clanger and Art of Trance—setting a psychedelic tone.",
+      "visual_query": "Vinyl record covers of Union Jack",
       "visual_queries": [
-        "queen ant surrounded by eggs",
-        "worker ants caring for brood inside nest"
+        "CD artwork of Art of Trance",
+        "Shelf displaying early Platipus releases"
       ],
       "source_label": "Wikipedia",
-      "source_url": "https://en.wikipedia.org/wiki/Ant_colony",
+      "source_url": "https://en.wikipedia.org/wiki/Platipus_Records",
       "visual_research": {
-        "subject": "queen ant with eggs",
-        "action": "queen laying eggs and workers tending them",
-        "environment": "underground nest chamber",
+        "subject": "record covers",
+        "action": "covers displayed on a shelf",
+        "environment": "record shop or studio",
+        "period": "early 1990s",
         "alternatives": [
-          "worker ants caring for brood inside nest"
+          "close‑up of Union Jack vinyl label",
+          "display of Art of Trance CD art"
         ],
         "keywords": [
-          "queen",
-          "eggs",
-          "workers",
-          "brood"
+          "Union Jack",
+          "Clanger",
+          "Art of Trance",
+          "record cover"
         ],
         "disambiguation": [
-          "bee queen, not ant"
+          "not a concert poster"
         ],
         "negative_terms": [
           "cartoon",
@@ -100,12 +103,12 @@
         ],
         "entities": [
           {
-            "name": "queen ant",
-            "canonical": "queen ant",
-            "type": "organism",
-            "matched": "queen ant",
+            "name": "Union Jack",
+            "canonical": "union jack",
+            "type": "organization",
+            "matched": "union jack",
             "aliases": [
-              "queen ant"
+              "Union Jack"
             ],
             "historic_names": [],
             "scientific_names": [],
@@ -115,12 +118,12 @@
             "archive_terms": []
           },
           {
-            "name": "ant eggs",
-            "canonical": "ant eggs",
-            "type": "object",
-            "matched": "ant eggs",
+            "name": "Clanger",
+            "canonical": "clanger",
+            "type": "organization",
+            "matched": "clanger",
             "aliases": [
-              "ant eggs"
+              "Clanger"
             ],
             "historic_names": [],
             "scientific_names": [],
@@ -130,12 +133,12 @@
             "archive_terms": []
           },
           {
-            "name": "worker ant",
-            "canonical": "worker ant",
-            "type": "organism",
-            "matched": "worker ant",
+            "name": "Art of Trance",
+            "canonical": "art of trance",
+            "type": "organization",
+            "matched": "art of trance",
             "aliases": [
-              "worker ant"
+              "Art of Trance"
             ],
             "historic_names": [],
             "scientific_names": [],
@@ -150,29 +153,31 @@
       "sentence_end": 2
     },
     {
-      "narration": "Eggs hatch into larvae, which are cared for by workers until they transform into pupae and then emerge as adult ants.",
-      "visual_query": "ant larvae being tended by workers",
+      "narration": "Soon the roster grew, adding Dawnseekers and Quietman, and the label scored hits like BT’s “Anomaly (Calling Your Name)” and Robert Miles’s “Children. ”",
+      "visual_query": "DJ booth with BT performing",
       "visual_queries": [
-        "ant larvae being tended by workers",
-        "pupating ant inside nest chamber"
+        "Concert crowd listening to Robert Miles",
+        "Club stage with trance lighting"
       ],
       "source_label": "Wikipedia",
-      "source_url": "https://en.wikipedia.org/wiki/Ant_colony",
+      "source_url": "https://en.wikipedia.org/wiki/Platipus_Records",
       "visual_research": {
-        "subject": "ant larvae",
-        "action": "workers feeding and cleaning larvae",
-        "environment": "nest interior",
+        "subject": "DJ performance",
+        "action": "DJ mixing tracks live",
+        "environment": "nightclub or festival",
+        "period": "late 1990s",
         "alternatives": [
-          "pupating ant inside nest chamber"
+          "audience dancing to BT track",
+          "stage screen showing Robert Miles video"
         ],
         "keywords": [
-          "larva",
-          "worker",
-          "pupa",
-          "nest"
+          "BT",
+          "Robert Miles",
+          "trance",
+          "live"
         ],
         "disambiguation": [
-          "caterpillar, not ant larva"
+          "not a studio recording session"
         ],
         "negative_terms": [
           "cartoon",
@@ -180,12 +185,12 @@
         ],
         "entities": [
           {
-            "name": "ant larva",
-            "canonical": "ant larva",
-            "type": "organism",
-            "matched": "ant larva",
+            "name": "BT",
+            "canonical": "bt",
+            "type": "person",
+            "matched": "bt",
             "aliases": [
-              "ant larva"
+              "BT"
             ],
             "historic_names": [],
             "scientific_names": [],
@@ -195,12 +200,42 @@
             "archive_terms": []
           },
           {
-            "name": "worker ant",
-            "canonical": "worker ant",
-            "type": "organism",
-            "matched": "worker ant",
+            "name": "Robert Miles",
+            "canonical": "robert miles",
+            "type": "person",
+            "matched": "robert miles",
             "aliases": [
-              "worker ant"
+              "Robert Miles"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          },
+          {
+            "name": "Dawnseekers",
+            "canonical": "dawnseekers",
+            "type": "organization",
+            "matched": "dawnseekers",
+            "aliases": [
+              "Dawnseekers"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          },
+          {
+            "name": "Quietman",
+            "canonical": "quietman",
+            "type": "organization",
+            "matched": "quietman",
+            "aliases": [
+              "Quietman"
             ],
             "historic_names": [],
             "scientific_names": [],
@@ -215,29 +250,30 @@
       "sentence_end": 3
     },
     {
-      "narration": "Among the emerging adults are the winged males and future queens, known as alates, that wait for the nuptial flight.",
-      "visual_query": "winged ant alates clustered in nest",
+      "narration": "Success with Art of Trance’s “Madagascar” in 1999 prompted a shift toward a more epic trance style, moving away from earlier acid sounds.",
+      "visual_query": "Trance festival stage with epic lighting",
       "visual_queries": [
-        "winged ant alates clustered in nest",
-        "future queen ant with wings inside colony"
+        "Crowd dancing to Art of Trance track",
+        "Large LED screen showing psychedelic visuals"
       ],
       "source_label": "Wikipedia",
-      "source_url": "https://en.wikipedia.org/wiki/Ant_colony",
+      "source_url": "https://en.wikipedia.org/wiki/Platipus_Records",
       "visual_research": {
-        "subject": "winged alates",
-        "action": "alates gathered together awaiting flight",
-        "environment": "nest chamber",
+        "subject": "festival stage",
+        "action": "stage lighting and visuals during performance",
+        "environment": "outdoor music festival",
+        "period": "1999 onward",
         "alternatives": [
-          "future queen ant with wings inside colony"
+          "audience illuminated by laser show",
+          "DJ booth with Art of Trance logo"
         ],
         "keywords": [
-          "alate",
-          "winged",
-          "male",
-          "female"
+          "trance",
+          "festival",
+          "epic style"
         ],
         "disambiguation": [
-          "dragonfly, not ant alate"
+          "not a classical concert"
         ],
         "negative_terms": [
           "cartoon",
@@ -245,27 +281,12 @@
         ],
         "entities": [
           {
-            "name": "male alate",
-            "canonical": "male alate",
-            "type": "organism",
-            "matched": "male alate",
+            "name": "Art of Trance",
+            "canonical": "art of trance",
+            "type": "organization",
+            "matched": "art of trance",
             "aliases": [
-              "male alate"
-            ],
-            "historic_names": [],
-            "scientific_names": [],
-            "modern_terms": [],
-            "local_names": {},
-            "disambiguation": [],
-            "archive_terms": []
-          },
-          {
-            "name": "female alate",
-            "canonical": "female alate",
-            "type": "organism",
-            "matched": "female alate",
-            "aliases": [
-              "female alate"
+              "Art of Trance"
             ],
             "historic_names": [],
             "scientific_names": [],
@@ -280,29 +301,30 @@
       "sentence_end": 4
     },
     {
-      "narration": "At a species‑specific time of day, swarms of alates take to the air, mate, and the males soon die.",
-      "visual_query": "swarm of winged ants taking flight",
+      "narration": "To showcase diversity, Platipus launched sub‑labels: Gekko delivered tribal‑techno trance, while Platipus Euro focused on uplifting progressive tracks.",
+      "visual_query": "Gekko label logo on vinyl",
       "visual_queries": [
-        "swarm of winged ants taking flight",
-        "male ants in flight during nuptial swarm"
+        "Platipus Euro logo on album cover",
+        "Record sleeve showing sub‑label branding"
       ],
       "source_label": "Wikipedia",
-      "source_url": "https://en.wikipedia.org/wiki/Ant_colony",
+      "source_url": "https://en.wikipedia.org/wiki/Platipus_Records",
       "visual_research": {
-        "subject": "alate swarm",
-        "action": "alates flying away from the nest",
-        "environment": "open sky above nest",
+        "subject": "record label logo",
+        "action": "logo printed on record sleeve",
+        "environment": "studio or retail display",
+        "period": "early 2000s",
         "alternatives": [
-          "male ants in flight during nuptial swarm"
+          "close‑up of Gekko branding on CD",
+          "Euro sub‑label artwork on vinyl"
         ],
         "keywords": [
-          "swarm",
-          "alate",
-          "flight",
-          "mating"
+          "Gekko",
+          "Platipus Euro",
+          "logo"
         ],
         "disambiguation": [
-          "bird flock, not ant swarm"
+          "not the disco label Gekko Records"
         ],
         "negative_terms": [
           "cartoon",
@@ -310,12 +332,12 @@
         ],
         "entities": [
           {
-            "name": "male alate",
-            "canonical": "male alate",
-            "type": "organism",
-            "matched": "male alate",
+            "name": "Gekko",
+            "canonical": "gekko",
+            "type": "organization",
+            "matched": "gekko",
             "aliases": [
-              "male alate"
+              "Gekko"
             ],
             "historic_names": [],
             "scientific_names": [],
@@ -325,12 +347,12 @@
             "archive_terms": []
           },
           {
-            "name": "female alate",
-            "canonical": "female alate",
-            "type": "organism",
-            "matched": "female alate",
+            "name": "Platipus Euro",
+            "canonical": "platipus euro",
+            "type": "organization",
+            "matched": "platipus euro",
             "aliases": [
-              "female alate"
+              "Platipus Euro"
             ],
             "historic_names": [],
             "scientific_names": [],
@@ -345,29 +367,30 @@
       "sentence_end": 5
     },
     {
-      "narration": "A few fertilized queens land, shed their wings, and start a new colony by founding a nest and raising the first brood alone.",
-      "visual_query": "single queen ant founding new nest",
+      "narration": "After seventeen years, Platipus Records Ltd ceased trading in April 2010, and its artists briefly moved to Porcupine Records before founding Platipus Music at the end of 2011. Today, the label’s catalog remains a touchstone for fans, echoing the era when trance first found its soaring anthem. Discover the next story in The Bigger Picture in 1 Minute playlist.",
+      "visual_query": "Closed sign on Platipus Records shop",
       "visual_queries": [
-        "single queen ant founding new nest",
-        "queen ant shedding wings on soil"
+        "Platipus Music logo on website homepage",
+        "Porcupine Records storefront sign"
       ],
       "source_label": "Wikipedia",
-      "source_url": "https://en.wikipedia.org/wiki/Ant_colony",
+      "source_url": "https://en.wikipedia.org/wiki/Platipus_Records",
       "visual_research": {
-        "subject": "founding queen",
-        "action": "queen digging a new nest after shedding wings",
-        "environment": "ground surface with loose soil",
+        "subject": "storefront sign",
+        "action": "sign indicating closure or new branding",
+        "environment": "urban street or office lobby",
+        "period": "2010‑2011",
         "alternatives": [
-          "queen ant shedding wings on soil"
+          "website screenshot showing Platipus Music branding",
+          "Porcupine Records logo on a wall"
         ],
         "keywords": [
-          "queen",
-          "nest",
-          "founding",
-          "wing shedding"
+          "closed sign",
+          "Platipus Records",
+          "new label"
         ],
         "disambiguation": [
-          "bee queen, not ant queen"
+          "not a generic closed shop sign"
         ],
         "negative_terms": [
           "cartoon",
@@ -375,12 +398,42 @@
         ],
         "entities": [
           {
-            "name": "queen ant",
-            "canonical": "queen ant",
-            "type": "organism",
-            "matched": "queen ant",
+            "name": "Platipus Records Ltd",
+            "canonical": "platipus records ltd",
+            "type": "organization",
+            "matched": "platipus records ltd",
             "aliases": [
-              "queen ant"
+              "Platipus Records Ltd"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          },
+          {
+            "name": "Porcupine Records",
+            "canonical": "porcupine records",
+            "type": "organization",
+            "matched": "porcupine records",
+            "aliases": [
+              "Porcupine Records"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          },
+          {
+            "name": "Platipus Music",
+            "canonical": "platipus music",
+            "type": "organization",
+            "matched": "platipus music",
+            "aliases": [
+              "Platipus Music"
             ],
             "historic_names": [],
             "scientific_names": [],
@@ -392,76 +445,11 @@
         ]
       },
       "sentence_start": 6,
-      "sentence_end": 6
-    },
-    {
-      "narration": "Back in the original colony, workers continue to expand tunnels, care for brood, and defend against threats, ensuring the colony’s longevity. Through this continuous cycle of reproduction, development, and cooperation, ant colonies persist for years, shaping ecosystems worldwide. Explore the next marvel in The Bigger Picture in 1 Minute playlist.",
-      "visual_query": "worker ants carrying food in tunnel",
-      "visual_queries": [
-        "worker ants carrying food in tunnel",
-        "soldier ants guarding nest entrance"
-      ],
-      "source_label": "Wikipedia",
-      "source_url": "https://en.wikipedia.org/wiki/Ant_colony",
-      "visual_research": {
-        "subject": "worker ants",
-        "action": "workers expanding tunnels and soldiers defending entrance",
-        "environment": "underground nest network",
-        "alternatives": [
-          "soldier ants guarding nest entrance"
-        ],
-        "keywords": [
-          "worker",
-          "soldier",
-          "tunnel",
-          "defense"
-        ],
-        "disambiguation": [
-          "termite, not ant"
-        ],
-        "negative_terms": [
-          "cartoon",
-          "diagram"
-        ],
-        "entities": [
-          {
-            "name": "worker ant",
-            "canonical": "worker ant",
-            "type": "organism",
-            "matched": "worker ant",
-            "aliases": [
-              "worker ant"
-            ],
-            "historic_names": [],
-            "scientific_names": [],
-            "modern_terms": [],
-            "local_names": {},
-            "disambiguation": [],
-            "archive_terms": []
-          },
-          {
-            "name": "soldier ant",
-            "canonical": "soldier ant",
-            "type": "organism",
-            "matched": "soldier ant",
-            "aliases": [
-              "soldier ant"
-            ],
-            "historic_names": [],
-            "scientific_names": [],
-            "modern_terms": [],
-            "local_names": {},
-            "disambiguation": [],
-            "archive_terms": []
-          }
-        ]
-      },
-      "sentence_start": 7,
-      "sentence_end": 9
+      "sentence_end": 8
     }
   ],
   "cta": {
-    "text": "Explore the next marvel in The Bigger Picture in 1 Minute playlist.",
+    "text": "Discover the next story in The Bigger Picture in 1 Minute playlist.",
     "source": "script"
   }
 }

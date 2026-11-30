@@ -1,0 +1,139 @@
+Markdown cleanup: no generated upgrade/validation files found.
+Visual readiness (production start): 5 usable route(s).
+  + Groq key 1 (qwen/qwen3.8-27b): credential and model answered
+  + OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free): credential accepted
+  + Gemini key 1 (gemini-3.8-flash): credential and model answered
+  + Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): token and account answered
+  + Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): token and account answered
+Pipeline stage started: research
+1/8 Researching credible sources for: platipus
+Research warning: Only one source article matched the topic; treat scene-level detail conservatively.
+Research complete: 1 source article(s) stored in research.json.
+Pipeline stage started: documentary_plan_generation
+2/8 Generating documentary plan from the research material...
+Quota-aware routing snapshot:
+  - Groq key 1: 99.8% measured (RPD 999/1000, TPM 7985/8000)
+  - OpenRouter key 1: 100.0% measured ($100 of $100 remaining)
+  - Gemini key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - DeepSeek key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1
+Quota-aware selection: OpenRouter key 1 (best currently known capacity).
+OpenRouter key 1: OpenRouter HTTP 429: {"error":{"message":"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit","code":429,"metadata":{"headers":{"X-RateLimit-Limit":"50","X-RateLimit-Remaining":"0","X-RateLimit-Reset":"1796083200000"},"limit_source":"openrouter_free_tier_daily","remedy_hint":"Wait for the daily reset (see X-RateLimit-Reset), or purchase credits to raise your free-model daily limit.","provider_name":null,"previous_errors":[{"code":429,"message":"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credit
+Rechecking provider availability and ranking the remaining routes...
+Quota-aware routing snapshot:
+  - Groq key 1: 99.8% measured (RPD 999/1000, TPM 7985/8000)
+  - Gemini key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - DeepSeek key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Groq key 1
+Quota-aware selection: Groq key 1 (best currently known capacity).
+Documentary plan generated successfully by Groq key 1.
+Narration length is decided by the measured voice-over, not by a word count; the script is measured and extended after speech.
+Script ready: 166 words, 6 scenes.
+Pipeline stage started: fact_checking
+3/8 Fact-checking claims against the research material...
+Quota-aware routing snapshot:
+  - Groq key 1: 53.6% measured (RPD 999/1000, TPM 4290/8000)
+  - Gemini key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - DeepSeek key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Groq key 1
+Quota-aware routing snapshot:
+  - Groq key 1: 15.9% measured (RPD 998/1000, TPM 1269/8000)
+  - Gemini key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - DeepSeek key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Gemini key 1
+fact check: Gemini key 1: Gemini HTTP 429: {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 21h55m11.582296339s.",     "status": "RESOURCE_EXHAUSTED",     "details": [       {         "@type": "type.googleapis.com/google.rpc.Hel
+Quota-aware routing snapshot:
+  - Groq key 1: 15.9% measured (RPD 998/1000, TPM 1269/8000)
+  - DeepSeek key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: DeepSeek key 1
+fact check: DeepSeek key 1: DeepSeek HTTP 402: {"error":{"message":"Insufficient Balance (request_id: 9e3f19a5-e284-4113-ad7f-86ee7cc67fc1)","type":"insufficient_balance_error","param":null,"code":"invalid_request_error"}}
+Quota-aware routing snapshot:
+  - Groq key 1: 15.9% measured (RPD 998/1000, TPM 1269/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 1
+fact check: Cloudflare AI key pair 1: Cloudflare AI HTTP 429: {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage. (9d59ddae-8a7f-46c7-8856-880a6b195829)","code":4006}],"success":false,"result":{},"messages":[]}
+Quota-aware routing snapshot:
+  - Groq key 1: 15.9% measured (RPD 998/1000, TPM 1269/8000)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 2
+fact check: Cloudflare AI key pair 2: Cloudflare AI HTTP 429: {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage. (08e95a10-bf38-4c68-9a22-e1ecc787252f)","code":4006}],"success":false,"result":{},"messages":[]}
+Quota-aware routing snapshot:
+  - Groq key 1: 15.9% measured (RPD 998/1000, TPM 1269/8000)
+  Selected next: Groq key 1
+fact check: Groq key 1: Groq HTTP 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7770, Requested 4899. Please try again in 35.0175s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing","type":"tokens","code":"rate_limit_exceeded"}} 
+fact check: providers are rate limited for 35s; waiting before one more attempt.
+Retrieved 1 additional source(s) for 1 rejected claim(s); re-verifying against the enriched brief.
+Quota-aware routing snapshot:
+  - Groq key 1: 1.7% measured (RPD 997/1000, TPM 139/8000)
+  Selected next: Groq key 1
+Fact check: 4 supported (4 with a cited source), 2 unsupported, 0 contradicted (overall revise); sentence coverage 100%.
+Quota-aware routing snapshot:
+  - Groq key 1: 1.8% measured (RPD 996/1000, TPM 144/8000)
+  Selected next: Groq key 1
+fact-check repair: Groq key 1: Groq HTTP 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7994, Requested 5736. Please try again in 42.975s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing","type":"tokens","code":"rate_limit_exceeded"}} 
+fact-check repair: providers are rate limited for 43s; waiting before one more attempt.
+fact-check repair: Groq key 1 (after waiting): Groq returned an unreadable response: Expecting ',' delimiter: line 1 column 5627 (char 5626); body={'id': 'chatcmpl-73fa719b-0387-4d07-bd5a-38d505e2d5a1', 'object': 'chat.completion', 'created': 1796033188, 'model': 'openai/gpt-oss-120b', 'choices': [{'index': 0, 'message': {'role': 'assistant', 'content': '{"title":"The Rise and Echo of Platipus Records","hook":"What if a London label shaped trance music’s golden era?","script":"What if a London label shaped trance music’s golden era? Founded in 1993 by Simon Berry, Platipus Records was based in London. Its first releases were Berry’s own projects—Union Jack, Clanger and Art of Trance. Soon the roster grew, adding Dawnseekers and Quietman, and the label scored hits like BT’s “Anomaly (Calling Your Name)” and Robert Miles’s “Children.” Su
+Fact-check repair attempt 1 failed: All configured AI providers failed during the fact-check repair:
+- Groq key 1: Groq HTTP 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7994, Requested
+Quota-aware routing snapshot:
+  - Groq key 1: 2.4% measured (RPD 995/1000, TPM 191/8000)
+  Selected next: Groq key 1
+fact-check repair: Groq key 1: Groq HTTP 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7978, Requested 7204. Please try again in 53.865s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing","type":"tokens","code":"rate_limit_exceeded"}} 
+fact-check repair: providers are rate limited for 54s; waiting before one more attempt.
+fact-check repair: Groq key 1 (after waiting): Groq returned an unreadable response: Expecting ',' delimiter: line 1 column 9008 (char 9007); body={'id': 'chatcmpl-67c93d4b-d78c-4322-92ae-76706a9a2891', 'object': 'chat.completion', 'created': 1796033251, 'model': 'openai/gpt-oss-120b', 'choices': [{'index': 0, 'message': {'role': 'assistant', 'content': '{"title":"The Rise and Echo of Platipus Records","hook":"What if a London label shaped trance music’s golden era?","script":"What if a London label shaped trance music’s golden era? Founded in 1993 by Simon Berry, Platipus Records was based in London. Its early releases were Berry’s own projects—Union Jack, Clanger and Art of Trance. Later the roster grew, adding Dawnseekers and Quietman, and the label released tracks such as BT’s “Anomaly (Calling Your Name)” and Robert Miles’s “Child
+Fact-check repair attempt 2 failed: All configured AI providers failed during the fact-check repair:
+- Groq key 1: Groq HTTP 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7978, Requested
+Fact check: dropped a scene whose only narration was an unsupported claim instead of speaking it: Its first releases were Berry’s own projects—Union Jack, Clanger and Art of Trance—setting a psychedelic tone.
+Fact check: removed 2 unsupported sentence(s) from the narration instead of speaking an unverified claim: Founded in 1993 by Simon Berry, Platipus Records began in the heart of London’s club scene. | Its first releases were Berry’s own projects—Union Jack, Clanger and Art of Trance—setting a psychedelic tone.
+Quota-aware routing snapshot:
+  - Groq key 1: 1.8% measured (RPD 994/1000, TPM 140/8000)
+  Selected next: Groq key 1
+Quota-aware routing snapshot:
+  - Groq key 1: 27.2% measured (RPD 993/1000, TPM 2177/8000)
+  Selected next: Groq key 1
+fact-check after removing unsupported sentences: Groq key 1: Groq HTTP 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4864, Requested 5689. Please try again in 19.1475s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing","type":"tokens","code":"rate_limit_exceeded"}} 
+fact-check after removing unsupported sentences: providers are rate limited for 19s; waiting before one more attempt.
+Fact check after removing 2 sentence(s): 3 supported, 1 unsupported, 0 contradicted.
+Fact check: dropped a scene whose only narration was an unsupported claim instead of speaking it: To showcase diversity, Platipus launched sub‑labels: Gekko delivered tribal‑techno trance, while Platipus Euro focused on uplifting progressive tracks.
+Fact check: removed 1 unsupported sentence(s) from the narration instead of speaking an unverified claim: To showcase diversity, Platipus launched sub‑labels: Gekko delivered tribal‑techno trance, while Platipus Euro focused on uplifting progressive tracks.
+Quota-aware routing snapshot:
+  - Groq key 1: 1.7% measured (RPD 992/1000, TPM 139/8000)
+  Selected next: Groq key 1
+claim extraction: Groq key 1: Groq HTTP 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4976, Requested 3964. Please try again in 7.05s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing","type":"tokens","code":"rate_limit_exceeded"}} 
+claim extraction: providers are rate limited for 7s; waiting before one more attempt.
+claim extraction: Groq key 1 (after waiting): Groq HTTP 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 3897, Requested 4572. Please try again in 3.517499999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing","type":"tokens","code":"rate_limit_exceeded"}} 
+Semantic claim extraction unavailable (All configured AI providers failed during the claim extraction:
+- Groq key 1: Groq HTTP 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m82gm669errt); using sentence-level analysis.
+Traceback (most recent call last):
+  File "/home/runner/work/auto-documentary-video/auto-documentary-video/main.py", line 11461, in run_with_diagnostics
+    main()
+  File "/home/runner/work/auto-documentary-video/auto-documentary-video/main.py", line 11162, in main
+    verification = fact_check_plan(plan, research_data)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/auto-documentary-video/auto-documentary-video/main.py", line 2751, in fact_check_plan
+    verification = _verify_claims(
+                   ^^^^^^^^^^^^^^^
+  File "/home/runner/work/auto-documentary-video/auto-documentary-video/main.py", line 2072, in _verify_claims
+    payload, provider = call_json_with_providers(prompt, label)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/auto-documentary-video/auto-documentary-video/main.py", line 1882, in call_json_with_providers
+    raise RuntimeError(
+RuntimeError: All configured AI providers failed during the fact-check after removing unsupported sentences:
+- Groq key 1: unavailable (Groq rate limit reached; retry after about 691s)
+- OpenRouter key 1: unavailable ($100 of $100 remaining)
+- Gemini key 1: unavailable (daily/period quota exhausted; the route stays unavailable until its reset (reset in 78911s))
+- DeepSeek key 1: unavailable (payment/credit/quota exhausted (HTTP 402))
+- Cloudflare AI key pair 1: unavailable (Cloudflare Workers AI daily neuron allocation is exhausted)
+- Cloudflare AI key pair 2: unavailable (Cloudflare Workers AI daily neuron allocation is exhausted)
+Markdown cleanup: no generated upgrade/validation files found.
