@@ -72,6 +72,32 @@ class DarkPlateTests(unittest.TestCase):
         self.assertIn("overlay=(W-w)/2:(H-h)/2", command)
 
 
+class VisualVerdictPromptTests(unittest.TestCase):
+    def test_the_cloudflare_example_number_is_not_zero(self):
+        prompt = main.cloudflare_verification_prompt("ant nest entrance")
+        self.assertIn("ant nest entrance", prompt)
+        self.assertNotIn('"confidence": 0.0', prompt)
+        self.assertIn('"confidence": 0.9', prompt)
+
+    def test_a_positive_verdict_with_a_copied_zero_is_kept(self):
+        score = main.positive_confidence_without_a_number(
+            True, 0.0, "a large group of ants on the ground",
+            "do these frames show ants?",
+        )
+        self.assertEqual(score, main.VISION_MIN_CONFIDENCE)
+
+    def test_a_negative_zero_is_still_a_rejection(self):
+        score = main.positive_confidence_without_a_number(
+            False, 0.0, "a person in a white shirt is shown instead",
+            "do these frames show ants?",
+        )
+        self.assertEqual(score, 0.0)
+
+    def test_an_empty_zero_answer_is_not_promoted(self):
+        score = main.positive_confidence_without_a_number(True, 0.0, "", "show ants")
+        self.assertEqual(score, 0.0)
+
+
 class MacroPreferenceTests(unittest.TestCase):
     def test_small_subjects_ask_for_macro_footage(self):
         self.assertTrue(main.wants_macro_footage("ant colony life cycle"))

@@ -179,6 +179,12 @@ now handled explicitly.
   overlap with the prompt), a timeout or an HTTP failure counts as the route
   being unavailable. Counts are kept per route in `VISION_ZERO_VERDICTS` and
   printed with the footage summary.
+- **A positive verdict is not discarded for a copied 0.00.** The Cloudflare 11B
+  model copies the example number out of its instructions, so the JSON template
+  now shows a realistic `0.9` and `relevant=true` with `0.00` is promoted to
+  `VISION_MIN_CONFIDENCE`; `relevant=false` with a description is still a
+  rejection. Without this, a run whose only live route is Cloudflare rejected
+  every clip and stopped on `MAX_CODE_VISUAL_SHARE`.
 - **`VISION_OUTAGE_POLICY`** (default `isolate_scene` when `ENABLE_CODE_VISUALS`
   is on, `fail` otherwise). With `isolate_scene`, a scene whose every verifier
   failed is marked `unavailable`, records `visual_verification_outage` and

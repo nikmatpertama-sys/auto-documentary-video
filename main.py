@@ -5384,6 +5384,41 @@ def is_substantive_visual_verdict(reason, prompt):
     return True
 
 
+def positive_confidence_without_a_number(relevant, confidence, reason, prompt):
+    """Confidence for a positive verdict that printed 0.00 by accident.
+
+    Small vision models sometimes copy the example number from their
+    instructions while still naming the requested subject. A ``relevant=true``
+    answer with a substantive description is a positive judgement, so it is
+    accepted at the minimum bar instead of being discarded as "no evidence".
+    """
+    if relevant and float(confidence or 0.0) <= 0.0 and is_substantive_visual_verdict(
+        reason, prompt
+    ):
+        return VISION_MIN_CONFIDENCE
+    return confidence
+
+
+def cloudflare_verification_prompt(subject):
+    """Short binary question for the 11B Cloudflare vision model.
+
+    The example number matters: the model copies it verbatim, so the example
+    must show a realistic clear-match value instead of 0.0.
+    """
+    subject = re.sub(r"\s+", " ", str(subject or "")).strip() or "the requested subject"
+    return (
+        "You are checking one stock-video candidate for a documentary.\n"
+        f"QUESTION: do these frames show {subject}?\n"
+        "Judge the visible subject and action only; the camera framing does not "
+        "matter. Reject animations, games, CGI, text, interfaces and unrelated "
+        "subjects.\n"
+        "Answer with one JSON object only. Pick the confidence yourself: about "
+        "0.9 when the subject is clearly visible, 0.0 when it is absent. Do not "
+        "copy the example number.\n"
+        '{"relevant": true, "confidence": 0.9, "reason": "what you actually see"}'
+    )
+
+
 def _verify_with_gemini(frames, prompt, api_key=None, return_json=False):
     effective_frames = list(frames) if return_json else list(frames[:2])
     _enforce_vision_image_limit("Gemini", effective_frames)
@@ -6444,8 +6479,8 @@ VISUAL MATCH RULES:
 - The narration provides context, but do not require every fact in the narration to appear in one clip.
 - Do not infer the main subject if it is not visible. If the frames contradict the requested shot, reject.
 
-Return ONLY JSON:
-{{"relevant": true, "confidence": 0.0, "reason": "brief visible evidence and metadata basis"}}
+Return ONLY JSON (the number below is an example of a clear match, not a fixed value):
+{{"relevant": true, "confidence": 0.92, "reason": "brief visible evidence and metadata basis"}}
 
 Set relevant=true only when the frames clearly show the named main subject and the clip does not contradict the scene narration; source metadata must support any specific geographic or species claim. If the main subject is absent, if only a broad setting matches, or if the shot is animated or generated, set false. Confidence must be a number from 0 to 1: use 0.90-1.00 when the subject and the requested action are both clearly visible, 0.75-0.89 when the subject is clear and the action is approximate, and below 0.60 when unsure."""
 
@@ -6497,15 +6532,8 @@ Set relevant=true only when the frames clearly show the named main subject and t
     # Cloudflare's 11B vision model ignores a long rule list and answers
     # "no evidence", which used to retire the only route left after the daily
     # free allowances were gone. A short binary question gets a real verdict.
-    subject_text = str(scene.get("visual_query") or query or "the requested subject")
-    compact_prompt = (
-        "You are checking one stock-video candidate for a documentary.\n"
-        f"QUESTION: do these frames show {subject_text.strip()}?\n"
-        "Judge the visible subject and action only; the camera framing does not "
-        "matter. Reject animations, games, CGI, text, interfaces and unrelated "
-        "subjects.\n"
-        "Answer with one JSON object only: "
-        '{"relevant": true, "confidence": 0.0, "reason": "what you actually see"}'
+    compact_prompt = cloudflare_verification_prompt(
+        str(scene.get("visual_query") or query or "")
     )
 
     for key_index, credentials in enumerate(CLOUDFLARE_CREDENTIALS, 1):
@@ -6636,6 +6664,17 @@ Set relevant=true only when the frames clearly show the named main subject and t
 
         try:
             relevant, confidence, reason = verify()
+
+            promoted = positive_confidence_without_a_number(
+                relevant, confidence, reason, prompt
+            )
+            if promoted != confidence:
+                print(
+                    f"Visual verifier: {provider_name} answered relevant=true "
+                    f"with confidence 0.00; treating it as "
+                    f"{float(promoted):.2f}."
+                )
+                confidence = promoted
 
             if confidence <= 0.0 and is_substantive_visual_verdict(
                 reason, prompt
