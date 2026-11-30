@@ -2,9 +2,9 @@
   "status": "failed",
   "current_stage": "footage_search_download_and_visual_verification",
   "error_type": "RuntimeError",
-  "error_message": "6 of 6 scene(s) would be generated visuals (100%), above MAX_CODE_VISUAL_SHARE=60%. The run stops instead of shipping a film that is mostly diagrams. Raise MAX_CODE_VISUAL_SHARE deliberately, or supply topics/footage the archives can actually match.",
-  "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/main.py\", line 11127, in run_with_diagnostics\n    main()\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/main.py\", line 10988, in main\n    _share = enforce_code_visual_share(plan)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/main.py\", line 10156, in enforce_code_visual_share\n    raise RuntimeError(\nRuntimeError: 6 of 6 scene(s) would be generated visuals (100%), above MAX_CODE_VISUAL_SHARE=60%. The run stops instead of shipping a film that is mostly diagrams. Raise MAX_CODE_VISUAL_SHARE deliberately, or supply topics/footage the archives can actually match.\n",
-  "finished_at_epoch": 1796003130.8057573,
+  "error_message": "7 of 8 scene(s) would be generated visuals (88%), above MAX_CODE_VISUAL_SHARE=60%. The run stops instead of shipping a film that is mostly diagrams. Raise MAX_CODE_VISUAL_SHARE deliberately, or supply topics/footage the archives can actually match.",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/main.py\", line 11166, in run_with_diagnostics\n    main()\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/main.py\", line 11027, in main\n    _share = enforce_code_visual_share(plan)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/main.py\", line 10195, in enforce_code_visual_share\n    raise RuntimeError(\nRuntimeError: 7 of 8 scene(s) would be generated visuals (88%), above MAX_CODE_VISUAL_SHARE=60%. The run stops instead of shipping a film that is mostly diagrams. Raise MAX_CODE_VISUAL_SHARE deliberately, or supply topics/footage the archives can actually match.\n",
+  "finished_at_epoch": 1796004470.0358217,
   "configuration": {
     "project_release": "MM6",
     "visual_verification_required": true,
@@ -29,20 +29,20 @@
       "Pixabay"
     ],
     "footage_source_requests": {
-      "Coverr": 6,
-      "Internet Archive": 68,
-      "Wikimedia Commons": 59,
-      "NASA": 29,
-      "Library of Congress": 8,
-      "Openverse": 7,
-      "Web Search": 18,
-      "Google Search": 8,
-      "Pixabay": 35
+      "Coverr": 8,
+      "Internet Archive": 80,
+      "Wikimedia Commons": 77,
+      "NASA": 50,
+      "Library of Congress": 2,
+      "Openverse": 5,
+      "Web Search": 16,
+      "Google Search": 7,
+      "Pixabay": 42
     },
     "footage_source_cooldowns_seconds": {
-      "Openverse": 41,
-      "Web Search": 29,
-      "Google Search": 30
+      "Library of Congress": 827,
+      "Openverse": 29,
+      "Web Search": 70
     },
     "quota_capacity": [
       {
@@ -69,7 +69,7 @@
         "scope": "Gemini::686c1eb68c95",
         "circuit": "open",
         "category": "quota_exhausted",
-        "retry_after_seconds": 22468.9,
+        "retry_after_seconds": 21129.3,
         "reason": "daily/period quota exhausted; the route stays unavailable until its reset",
         "exhausted": true,
         "remaining_ratio": 0.0,
@@ -166,7 +166,7 @@
         "state": "open",
         "category": "quota_exhausted",
         "reason": "daily/period quota exhausted; the route stays unavailable until its reset",
-        "retry_after_seconds": 22468.928765495002
+        "retry_after_seconds": 21129.328675804
       },
       {
         "scope": "Groq::d37dcb776c4a",
@@ -220,7 +220,7 @@
     ],
     "visual_readiness": {
       "stage": "footage stage",
-      "checked_at": "2026-11-30T01:34:41.162033+00:00",
+      "checked_at": "2026-11-30T02:00:47.637261+00:00",
       "usable_routes": 3,
       "usable": [
         {
@@ -257,7 +257,7 @@
           "reason": "daily/period quota exhausted; the route stays unavailable until its reset",
           "category": "quota_exhausted",
           "circuit": "open",
-          "retry_after_seconds": 23118.6
+          "retry_after_seconds": 21551.7
         }
       ],
       "recoverable_routes": 0,
@@ -286,7 +286,7 @@
           "scope": "Gemini::686c1eb68c95",
           "circuit": "open",
           "category": "quota_exhausted",
-          "retry_after_seconds": 23118.6,
+          "retry_after_seconds": 21551.7,
           "reason": "daily/period quota exhausted; the route stays unavailable until its reset",
           "exhausted": true,
           "remaining_ratio": 0.0,
@@ -297,9 +297,9 @@
           "circuit": "closed",
           "category": null,
           "retry_after_seconds": 0.0,
-          "reason": "RPD 999/1000, TPM 3679/8000",
+          "reason": "RPD 999/1000, TPM 3884/8000",
           "exhausted": false,
-          "remaining_ratio": 0.459875,
+          "remaining_ratio": 0.4855,
           "last_status": 200
         },
         {
@@ -375,28 +375,25 @@
       "policy": "isolate_scene",
       "scenes": [
         1,
-        2,
         3,
         4,
         5,
-        6
+        6,
+        7,
+        8
       ],
       "detail": "All visual verification routes failed for this candidate. All visual AI routes are disabled or cooling down."
     },
     "visual_outage_policy": "isolate_scene",
     "max_code_visual_share": 0.6,
     "code_visual_share": {
-      "scenes": 6,
-      "generated": 6,
-      "footage": 0,
-      "share": 1.0,
+      "scenes": 8,
+      "generated": 7,
+      "footage": 1,
+      "share": 0.875,
       "max_share": 0.6
     },
-    "visual_zero_verdicts": {
-      "Cloudflare::5cf9eb7118": 4,
-      "Cloudflare::071869b9af": 3,
-      "Groq::3e6ef62e97": 1
-    },
+    "visual_zero_verdicts": {},
     "frame_image_limits": {
       "groq": 3,
       "openrouter": 4,

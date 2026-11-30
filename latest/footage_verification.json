@@ -1,6 +1,6 @@
 {
   "schema": "mm7-footage-verification",
-  "generated_at": "2026-11-30T01:45:14+00:00",
+  "generated_at": "2026-11-30T02:07:36+00:00",
   "vision_required": true,
   "vision_providers": [
     "Groq (1 key(s), qwen/qwen3.8-27b)",
@@ -10,10 +10,232 @@
     "Cloudflare Workers AI (2 key pair(s), @cf/meta/llama-3.2-11b-vision-instruct)"
   ],
   "license_required": true,
-  "scene_count": 0,
-  "approved_scenes": 0,
+  "scene_count": 1,
+  "approved_scenes": 1,
   "unverified_scenes": [],
-  "scenes": [],
+  "scenes": [
+    {
+      "scene": 2,
+      "narration": "The queen lays eggs, and the workers tend the larvae, feeding them and protecting them until they emerge as adults.",
+      "visual_query": "queen ant with workers",
+      "accepted": {
+        "source": "Pixabay",
+        "id": "100569",
+        "title": null,
+        "page_url": "https://pixabay.com/videos/id-100569/",
+        "file_url": "https://cdn.pixabay.com/video/2021/12/14/100569-657153151_large.mp4",
+        "media_file": "output/footage/scene_02.mp4",
+        "license": {
+          "status": "confirmed",
+          "name": "Pixabay Content License",
+          "url": "https://pixabay.com/service/license-summary/",
+          "source_url": "https://pixabay.com/videos/id-100569/",
+          "provider": "Pixabay",
+          "provider_host": "pixabay.com",
+          "evidence": "Pixabay Content License",
+          "attribution_required": false,
+          "attribution_text": "SlimeyFox, Pixabay, Pixabay Content License",
+          "reuse_allowed": true,
+          "commercial_use": true,
+          "modifications_allowed": true,
+          "family": "stock_license",
+          "verification_status": "license_verified",
+          "credit": {
+            "source": "Pixabay",
+            "creator": "SlimeyFox",
+            "title": "",
+            "page_url": "https://pixabay.com/videos/id-100569/",
+            "direct_url": "https://cdn.pixabay.com/video/2021/12/14/100569-657153151_large.mp4",
+            "license_name": "Pixabay Content License",
+            "license_url": "https://pixabay.com/service/license-summary/",
+            "attribution": "SlimeyFox, Pixabay, Pixabay Content License",
+            "requires_attribution": false,
+            "verification_status": "license_verified",
+            "commercial_use": true,
+            "modifications_allowed": true
+          },
+          "checked": true,
+          "notes": "Explicit reusable licence named by the source."
+        }
+      },
+      "visual_research": {
+        "scene": null,
+        "subject": "queen ant with workers",
+        "entities": [
+          {
+            "name": "ant",
+            "canonical": "ant",
+            "type": "organism",
+            "matched": "ants",
+            "position": 890,
+            "aliases": [
+              "ant",
+              "ant",
+              "ants"
+            ],
+            "historic_names": [],
+            "scientific_names": [
+              "Formicidae",
+              "Camponotus",
+              "Formica"
+            ],
+            "modern_terms": [],
+            "local_names": {
+              "id": "semut"
+            },
+            "disambiguation": [
+              "eusocial insect"
+            ],
+            "archive_terms": [
+              "ant colony macro"
+            ]
+          }
+        ],
+        "action": "hunt",
+        "environment": "desert",
+        "period": "",
+        "period_terms": [],
+        "shot_types": [
+          "process"
+        ],
+        "needs": [
+          {
+            "id": "organism:ant",
+            "label": "Close view of ant",
+            "relation": "the organism itself",
+            "queries": [
+              "ant close up",
+              "ant colony macro",
+              "Formicidae footage",
+              "Camponotus footage",
+              "ant in natural habitat"
+            ]
+          },
+          {
+            "id": "habitat:ant",
+            "label": "Habitat around ant",
+            "relation": "the environment the organism lives in",
+            "queries": [
+              "ant habitat wide shot",
+              "ant colony in nature"
+            ]
+          },
+          {
+            "id": "action:hunt",
+            "label": "Visible action: hunt",
+            "relation": "what is happening in the scene, shown as an action",
+            "queries": [
+              "predator hunting prey nature",
+              "animal catching food",
+              "queen ant with workers hunt"
+            ]
+          },
+          {
+            "id": "environment",
+            "label": "Setting: desert",
+            "relation": "the environment around the scene's subject",
+            "queries": [
+              "desert wide shot",
+              "desert documentary footage"
+            ]
+          }
+        ],
+        "keywords": [
+          "ant",
+          "queen",
+          "workers"
+        ],
+        "disambiguation": [
+          "eusocial insect"
+        ],
+        "negative_terms": [
+          "cartoon",
+          "animation",
+          "cgi",
+          "illustration",
+          "slideshow",
+          "logo",
+          "meme",
+          "video game",
+          "green screen",
+          "template",
+          "zoo enclosure",
+          "toy"
+        ],
+        "alternatives": [
+          "workers caring for queen",
+          "queen surrounded by sterile females"
+        ],
+        "source_preference": [
+          "Wikimedia Commons",
+          "Internet Archive",
+          "Openverse"
+        ],
+        "language": "en"
+      },
+      "credit": {
+        "source": "Pixabay",
+        "creator": "SlimeyFox",
+        "title": "",
+        "page_url": "https://pixabay.com/videos/id-100569/",
+        "direct_url": "https://cdn.pixabay.com/video/2021/12/14/100569-657153151_large.mp4",
+        "license_name": "Pixabay Content License",
+        "license_url": "https://pixabay.com/service/license-summary/",
+        "attribution": "SlimeyFox, Pixabay, Pixabay Content License",
+        "requires_attribution": false,
+        "verification_status": "license_verified",
+        "commercial_use": true,
+        "modifications_allowed": true,
+        "scene": 2,
+        "selected_file": "output/footage/scene_02.mp4"
+      },
+      "verification": {
+        "status": "approved",
+        "visual_status": "visual_verified",
+        "crop_status": "reframe_ready",
+        "asset_status": "asset_approved",
+        "crop_failure": {
+          "status": "crop_failed_api",
+          "detail": "No vision provider produced a safe dynamic crop plan. Groq visual verification HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197422, Requested 7332. Please try again in 34m13.728s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.",
+          "fallback": "whole_frame_fit_9x16"
+        },
+        "method": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) + crop tracker  Vision",
+        "provider": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) + crop tracker ",
+        "confidence": 0.9,
+        "reason": "the image shows a group of ants, with one ant appearing larger and more prominent than the others, which could indicate that it is the queen. | Whole-frame 9:16 fit (nothing cropped) verified via whole-frame fit (no crop) (0.90): The complete frame is rendered, so no verified content is cut away.",
+        "query": "queen ant macro",
+        "frames": [
+          "output/vision/scene_02/frame_01_7.32s.jpg",
+          "output/vision/scene_02/frame_02_18.30s.jpg",
+          "output/vision/scene_02/frame_03_29.29s.jpg"
+        ],
+        "frame_count": 3,
+        "rejected_candidates": 0
+      },
+      "rejected_candidates": [],
+      "license_rejections": [
+        {
+          "source": "Library of Congress",
+          "id": "http://www.loc.gov/item/2021692327/",
+          "title": "Sujatha Gidla: 2018 National Book Festival",
+          "page_url": "http://www.loc.gov/item/2021692327/",
+          "status": "unconfirmed",
+          "evidence": "(no licence metadata supplied by the provider)"
+        }
+      ],
+      "queries_tried": [
+        "queen ant workers macro close",
+        "queen ant workers",
+        "queen ant macro",
+        "queen workers",
+        "queen ant",
+        "workers queen ant",
+        "ant close up",
+        "ant habitat wide shot"
+      ],
+      "reused_from_scene": null
+    }
+  ],
   "license_rejections": [
     {
       "scene": 1,
@@ -44,6 +266,20 @@
       "evidence": "(no licence metadata supplied by the provider)"
     },
     {
+      "scene": 4,
+      "source": "Library of Congress",
+      "title": "Clara Anne Nicolosi Collection",
+      "status": "unconfirmed",
+      "evidence": "(no licence metadata supplied by the provider)"
+    },
+    {
+      "scene": 4,
+      "source": "Library of Congress",
+      "title": "Sujatha Gidla: 2018 National Book Festival",
+      "status": "unconfirmed",
+      "evidence": "(no licence metadata supplied by the provider)"
+    },
+    {
       "scene": 5,
       "source": "Library of Congress",
       "title": "Sujatha Gidla: 2018 National Book Festival",
@@ -53,26 +289,19 @@
     {
       "scene": 6,
       "source": "Library of Congress",
-      "title": "Albert in Blunderland",
+      "title": "Sujatha Gidla: 2018 National Book Festival",
       "status": "unconfirmed",
       "evidence": "(no licence metadata supplied by the provider)"
     },
     {
-      "scene": 6,
+      "scene": 7,
       "source": "Library of Congress",
       "title": "Sujatha Gidla: 2018 National Book Festival",
       "status": "unconfirmed",
       "evidence": "(no licence metadata supplied by the provider)"
     },
     {
-      "scene": 6,
-      "source": "Library of Congress",
-      "title": "Clara Anne Nicolosi Collection",
-      "status": "unconfirmed",
-      "evidence": "(no licence metadata supplied by the provider)"
-    },
-    {
-      "scene": 6,
+      "scene": 8,
       "source": "Library of Congress",
       "title": "Sujatha Gidla: 2018 National Book Festival",
       "status": "unconfirmed",
