@@ -3,7 +3,7 @@ name: Render (single topic trigger)
 # `workflow_dispatch` cannot be called by the cloud agent; a push can. Editing
 # `.ci/render-trigger` therefore starts one real render through the production
 # workflow, so a fix can be proven on the real provider stack instead of only in
-# unit tests. The first non-comment, non-empty line of the sentinel is the topic.
+# unit tests. The `Topic:` line of the sentinel is the topic.
 on:
   push:
     paths:
@@ -30,7 +30,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          topic="$(grep -v '^[[:space:]]*#' .ci/render-trigger | grep -v '^[[:space:]]*$' | head -n 1)"
+          topic="$(grep -iE '^[[:space:]]*topic[[:space:]]*:' .ci/render-trigger | head -n 1 | sed -E 's/^[[:space:]]*[Tt]opic[[:space:]]*:[[:space:]]*//')"
+          if [ -z "$topic" ]; then
+            topic="$(grep -v '^[[:space:]]*#' .ci/render-trigger | grep -v '^[[:space:]]*$' | head -n 1)"
+          fi
           if [ -z "$topic" ]; then
             echo "No topic found in .ci/render-trigger" >&2
             exit 1

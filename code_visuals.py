@@ -51,8 +51,9 @@ DEFAULT_DURATION = 6.0
 
 # Canvas-safe area for a 1080x1920 Reels frame: the platform UI covers the
 # bottom band, and the existing caption style already reserves MarginV=420.
+# Captions sit at MarginV=320-330, so generated content stops above them.
 SAFE_TOP = 260
-SAFE_BOTTOM = 1420
+SAFE_BOTTOM = 1330
 
 VISUAL_TYPES = (
     "timeline",
@@ -382,7 +383,7 @@ def _footer(draw, spec, geo):
     scale = geo["scale"]
     disclosure = spec.get("disclosure")
     if spec.get("illustrative") and disclosure:
-        box_top = geo["height"] - _px(470, scale)
+        box_top = geo["height"] - _px(560, scale)
         draw.rounded_rectangle(
             [geo["left"], box_top, geo["width"] - geo["left"], box_top + _px(96, scale)],
             radius=_px(18, scale),
@@ -403,7 +404,7 @@ def _footer(draw, spec, geo):
     if source:
         draw_text_block(
             draw,
-            (geo["left"], geo["height"] - _px(330, scale)),
+            (geo["left"], geo["height"] - _px(680, scale)),
             "Source: " + str(source),
             _font(_px(24, scale)),
             PALETTE["muted"],

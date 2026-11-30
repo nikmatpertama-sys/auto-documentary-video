@@ -1,8 +1,9 @@
 """Closing call to action for every documentary narration.
 
 The CTA is part of the spoken script, not metadata: it has to be the last
-sentence the narration says, it must ask the viewer to follow the channel and
-to comment, and it must be present in the generated voice-over.
+sentence the narration says, and it must invite the viewer to the channel's
+playlist. The channel's playlist is called *The Bigger Picture in 1 Minute*, so
+the spoken line names that playlist instead of asking for a follow or a comment.
 
 Kept in its own module so the scriptwriter (``main.py``) and the final quality
 control (``qc.py``) apply exactly the same rule.
@@ -11,30 +12,34 @@ control (``qc.py``) apply exactly the same rule.
 import hashlib
 import re
 
-FOLLOW_PATTERN = re.compile(
-    r"\b(follow|follows|following|subscribe|subscribed|subscribing|"
-    r"ikuti|ikut|langganan)\b",
-    re.IGNORECASE,
+PLAYLIST_NAME = "The Bigger Picture in 1 Minute"
+
+# A CTA counts when it points at the playlist. Older scripts that asked for a
+# follow or a comment are not accepted any more: the closing line changed.
+PLAYLIST_PATTERN = re.compile(r"\bplaylist\b", re.IGNORECASE)
+BIGGER_PICTURE_PATTERN = re.compile(
+    r"\bbigger\s+picture\b", re.IGNORECASE
 )
-COMMENT_PATTERN = re.compile(
-    r"\b(comment|comments|commented|reply|replies|let us know|tell us|"
-    r"komentar|pendapatmu|pendapat)\b",
+LEGACY_PATTERN = re.compile(
+    r"\b(follow|follows|following|subscribe|subscribed|subscribing|"
+    r"comment|comments|commented|reply|replies|"
+    r"ikuti|ikut|langganan|komentar)\b",
     re.IGNORECASE,
 )
 
 CTA_TEMPLATES = {
     "en": [
-        "Follow for more documentaries like this, and tell us in the comments what you would explore next.",
-        "Follow to catch the next documentary, and let us know your thoughts in the comments below.",
-        "Follow so you do not miss the next story, and share your questions in the comments.",
-        "Follow for the next documentary in this series, and drop your thoughts in the comments below.",
-        "Follow for more stories from this world, and tell us in the comments what we should cover next.",
+        f"Check out our playlist {PLAYLIST_NAME} for the next story.",
+        f"Watch the playlist {PLAYLIST_NAME} for more of these one minute stories.",
+        f"Keep going with the playlist {PLAYLIST_NAME}.",
+        f"The next one is waiting in our playlist {PLAYLIST_NAME}.",
+        f"See the rest of the series in our playlist {PLAYLIST_NAME}.",
     ],
     "id": [
-        "Ikuti untuk dokumenter berikutnya, dan tulis pendapatmu di kolom komentar.",
-        "Ikuti terus channel ini untuk dokumenter lain, dan bagikan pendapatmu di komentar.",
-        "Ikuti untuk cerita berikutnya, dan beri tahu kami di kolom komentar apa yang ingin kamu jelajahi.",
-        "Jangan lewatkan dokumenter berikutnya: ikuti channel ini dan tulis pertanyaanmu di komentar.",
+        f"Cek playlist {PLAYLIST_NAME} untuk cerita berikutnya.",
+        f"Lanjutkan ke playlist {PLAYLIST_NAME} untuk kisah satu menit lainnya.",
+        f"Cerita selanjutnya ada di playlist {PLAYLIST_NAME}.",
+        f"Tonton kelanjutannya di playlist {PLAYLIST_NAME}.",
     ],
 }
 
@@ -50,9 +55,13 @@ def split_sentences(text):
 
 
 def is_cta_sentence(sentence):
-    """True only for a sentence that asks for both a follow and a comment."""
+    """True only for a sentence that points the viewer at the playlist."""
     text = str(sentence or "")
-    return bool(FOLLOW_PATTERN.search(text) and COMMENT_PATTERN.search(text))
+    if not PLAYLIST_PATTERN.search(text):
+        return False
+    # Naming the playlist keeps the CTA specific; a generic "check the playlist"
+    # would not tell the viewer which one.
+    return bool(BIGGER_PICTURE_PATTERN.search(text))
 
 
 def ends_with_cta(script):
@@ -85,14 +94,23 @@ def build_cta(language, topic=None, seed=None):
 
 
 def strip_cta_sentences(text):
-    """Remove CTA sentences from a narration, so only the final one is spoken."""
+    """Remove CTA and legacy follow/comment sentences from a narration.
+
+    A scriptwriter may still close with the old follow/comment line, or with a
+    playlist mention in the middle of the film. Only the final playlist CTA is
+    spoken, so both forms are removed here.
+    """
     sentences = split_sentences(text)
-    kept = [sentence for sentence in sentences if not is_cta_sentence(sentence)]
+    kept = [
+        sentence for sentence in sentences
+        if not is_cta_sentence(sentence)
+        and not (PLAYLIST_PATTERN.search(sentence) or LEGACY_PATTERN.search(sentence))
+    ]
     return " ".join(kept).strip()
 
 
 def enforce_cta(narrations, language, topic=None, seed=None):
-    """Guarantee the narration ends with exactly one follow+comment sentence.
+    """Guarantee the narration ends with exactly one playlist CTA.
 
     ``narrations`` is the per-scene narration text. A script that already ends
     with a CTA keeps it verbatim; otherwise any stray CTA is removed and a
@@ -106,7 +124,20 @@ def enforce_cta(narrations, language, topic=None, seed=None):
 
     script = " ".join(narrations).strip()
     if ends_with_cta(script):
-        return narrations, {"text": last_sentence(script), "source": "script"}
+        final = last_sentence(script)
+        # The closing line is right, but an earlier follow/comment ask may still
+        # sit in the middle of the film. Only the final playlist CTA is spoken.
+        cleaned = []
+        for narration in narrations:
+            kept = [
+                sentence for sentence in split_sentences(narration)
+                if (sentence == final or not is_cta_sentence(sentence))
+                and not LEGACY_PATTERN.search(sentence)
+            ]
+            cleaned.append(" ".join(kept).strip() or narration)
+        if cleaned and final not in split_sentences(cleaned[-1]):
+            cleaned[-1] = f"{cleaned[-1].rstrip()} {final}".strip()
+        return cleaned, {"text": final, "source": "script"}
 
     cleaned = [strip_cta_sentences(item) for item in narrations]
     cleaned = [item for item in cleaned if item] or narrations

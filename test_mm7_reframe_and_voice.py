@@ -103,16 +103,29 @@ class ExtendedSceneCropTests(unittest.TestCase):
 class SpeechifyVoiceChainTests(unittest.TestCase):
     def test_documented_voice_is_the_fallback_when_catalog_is_unreadable(self):
         with unittest.mock.patch.object(main, "SPEECHIFY_VOICE_ID", ""):
-            with unittest.mock.patch.object(main, "_speechify_choose_voice", return_value=""):
-                candidates = main._speechify_voice_candidates(["key"])
+            with unittest.mock.patch.object(main, "SPEECHIFY_VOICE_NAME", ""):
+                with unittest.mock.patch.object(main, "_speechify_choose_voice", return_value=""):
+                    candidates = main._speechify_voice_candidates(["key"])
         self.assertEqual(candidates, [main.SPEECHIFY_DOCUMENTED_VOICE_ID])
 
-    def test_pinned_voice_is_tried_first(self):
+    def test_pinned_voice_is_tried_first_when_no_name_is_configured(self):
         with unittest.mock.patch.object(main, "SPEECHIFY_VOICE_ID", "pinned_voice"):
-            with unittest.mock.patch.object(main, "_speechify_choose_voice", return_value="catalog_voice"):
-                candidates = main._speechify_voice_candidates(["key"])
+            with unittest.mock.patch.object(main, "SPEECHIFY_VOICE_NAME", ""):
+                with unittest.mock.patch.object(main, "_speechify_choose_voice", return_value="catalog_voice"):
+                    candidates = main._speechify_voice_candidates(["key"])
         self.assertEqual(candidates[0], "pinned_voice")
         self.assertEqual(candidates[-1], main.SPEECHIFY_DOCUMENTED_VOICE_ID)
+
+    def test_the_named_narrator_is_the_first_candidate(self):
+        # Keenan is the channel's narrator; a pinned secret voice must not win
+        # over the narrator the channel asked for.
+        with unittest.mock.patch.object(main, "SPEECHIFY_VOICE_NAME", "keenan"):
+            with unittest.mock.patch.object(main, "SPEECHIFY_VOICE_ID", "pinned_voice"):
+                with unittest.mock.patch.object(main, "_speechify_voice_named", return_value="keenan_id"):
+                    with unittest.mock.patch.object(main, "_speechify_choose_voice", return_value=""):
+                        candidates = main._speechify_voice_candidates(["key"])
+        self.assertEqual(candidates[0], "keenan_id")
+        self.assertIn("pinned_voice", candidates)
 
     def test_only_voice_rejections_rotate_the_voice(self):
         self.assertTrue(main._speechify_invalid_voice_error(RuntimeError("Speechify key 1 HTTP 404: voice not found")))

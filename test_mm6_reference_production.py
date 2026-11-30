@@ -105,11 +105,11 @@ class CaptionStyleTests(unittest.TestCase):
         style = reference_style.caption_style("id")
         self.assertTrue(style["uppercase"])
         self.assertLessEqual(style["max_words"], 4)
-        self.assertGreaterEqual(style["margin_v"], 400)
+        self.assertGreaterEqual(style["margin_v"], 300)
         header = "\n".join(reference_style.caption_ass_header(style))
         self.assertIn("PlayResX: 1080", header)
         self.assertIn("PlayResY: 1920", header)
-        self.assertIn(",70,70,420,1", header)
+        self.assertIn(",70,70,330,1", header)
         self.assertIn(",-1,0,0,0,", header)  # bold flag
 
     def test_caption_text_uppercases_indonesian(self):

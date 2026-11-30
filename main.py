@@ -25,6 +25,7 @@ import requests
 import edge_tts
 
 import code_visuals
+import reference_media
 import footage_discovery
 import footage_license
 import scene_manifest
@@ -235,6 +236,12 @@ CLOUDFLARE_VISION_MODEL = os.getenv(
 ).strip()
 SPEECHIFY_MODEL = os.getenv("SPEECHIFY_MODEL", "simba-3.5").strip() or "simba-3.5"
 SPEECHIFY_VOICE_ID = os.getenv("SPEECHIFY_VOICE_ID", "").strip()
+# The narrator is chosen by name, not by an opaque id: the channel's voice is
+# Speechify's "Keenan". The name is resolved against the live voice catalogue,
+# and a few documented id spellings are tried in order (the speech endpoint
+# rotates to the next candidate when an id is rejected), so a renamed catalogue
+# entry cannot silently swap the narrator back to a different voice.
+SPEECHIFY_VOICE_NAME = os.getenv("SPEECHIFY_VOICE_NAME", "keenan").strip()
 # A workspace key can be authorised for speech synthesis while GET /v1/voices
 # answers 403 insufficient_scope. Speechify documents this shared voice id, and
 # it was verified against the live speech endpoint (HTTP 200, wav audio), so it
@@ -391,6 +398,10 @@ VISION_OUTAGE_STREAK_LIMIT = 2
 DYNAMIC_CROP_MODE = "ai_content_aware_dynamic_crop"
 WHOLE_FRAME_FIT_MODE = "whole_frame_fit_9x16"
 WHOLE_FRAME_FIT_BLUR_SIGMA = 40
+# The bars above and below a 16:9 frame on the 9:16 canvas are a dark plate, not
+# a blurred copy of the frame: the blur read as an unclear extra image instead of
+# a clean cinematic letterbox.
+WHOLE_FRAME_BACKGROUND = os.getenv("WHOLE_FRAME_BACKGROUND", "0x0B0B0D").strip() or "0x0B0B0D"
 # Share of a rejected claim's significant words that must appear in a narration
 # sentence before that sentence is treated as the one carrying the claim.
 UNSUPPORTED_SENTENCE_MATCH_RATIO = 0.6
@@ -5206,6 +5217,39 @@ CAMERA_DIRECTIVE_PATTERN = re.compile(
 )
 
 
+# Very small subjects are unrecognisable at phone size unless the clip itself is
+# a macro shot: a colony of ants filmed from three metres away reads as dirt.
+SMALL_SUBJECT_PATTERN = re.compile(
+    r"\b(ants?|bees?|wasps?|hornets?|insects?|beetles?|bugs?|flies|fly|"
+    r"mosquito(?:es)?|butterfl(?:y|ies)|moths?|spiders?|mites?|ticks?|termites?|"
+    r"grasshoppers?|crickets?|dragonfl(?:y|ies)|ladybugs?|aphids?|plankton|krill|"
+    r"parasites?|larva(?:e)?|caterpillars?|pupae?|nematodes?|worms?|"
+    r"semut|lebah|tawon|serangga|kumbang|nyamuk|kupu-kupu|laba-laba|belalang|"
+    r"ulat|larva|kutu|cacing)\b",
+    re.IGNORECASE,
+)
+
+MACRO_METADATA_PATTERN = re.compile(
+    r"\b(macro|close[- ]?up|extreme close|microscop\w*|magnif\w*|"
+    r"detail shot|super macro|zoom(?:ed)? in)\b",
+    re.IGNORECASE,
+)
+
+
+def wants_macro_footage(*texts):
+    """True when the scene is about a subject too small to read at phone size."""
+    return any(SMALL_SUBJECT_PATTERN.search(str(text or "")) for text in texts)
+
+
+def candidate_is_macro(hit):
+    """True when the catalog metadata advertises a close/macro shot."""
+    descriptor = " ".join(
+        str((hit or {}).get(key) or "")
+        for key in ("title", "tags", "metadata", "description")
+    )
+    return bool(MACRO_METADATA_PATTERN.search(descriptor))
+
+
 def strip_camera_directives(text):
     """Drop shot-type words while keeping the visible subject intact."""
     cleaned = re.sub(r"\s+", " ", str(text or "")).strip()
@@ -6593,7 +6637,7 @@ Set relevant=true only when the frames clearly show the named main subject and t
         try:
             relevant, confidence, reason = verify()
 
-            if confidence <= 0.0 and relevant is False and is_substantive_visual_verdict(
+            if confidence <= 0.0 and is_substantive_visual_verdict(
                 reason, prompt
             ):
                 # The model inspected the frames and described what it saw. That
@@ -6794,7 +6838,7 @@ Set relevant=true only when the frames clearly show the named main subject and t
     return combined
 
 
-def rank_footage_candidates_by_source(candidates):
+def rank_footage_candidates_by_source(candidates, prefer_macro=False):
     """Rank primarily by visual-intent relevance; trust tier breaks near-ties only."""
     candidates_by_source = {}
     for candidate_item in candidates:
@@ -6819,7 +6863,10 @@ def rank_footage_candidates_by_source(candidates):
         # Other candidates remain eligible because catalog dimensions may omit
         # display rotation; their actual ratio is checked after download.
         portrait_hint = int(has_native_portrait_metadata_hint(hit))
-        return (int(score / 0.08), portrait_hint, -trust_rank, score)
+        # For a small subject the macro hint is worth more than a portrait
+        # source: a close-up landscape clip still reads better than a wide shot.
+        macro_hint = int(bool(prefer_macro) and candidate_is_macro(hit))
+        return (int(score / 0.08), macro_hint, portrait_hint, -trust_rank, score)
 
     return sorted(capped, key=sort_key, reverse=True)
 
@@ -7319,18 +7366,44 @@ def _visual_readiness_entries():
     return entries
 
 
+def visual_route_is_warm():
+    """True when at least one visual route could answer right now.
+
+    A route in a cooldown is not evidence that the whole stack is down: the
+    verifier may simply have rejected the last candidate's frames. Only a stack
+    with no usable route at all justifies skipping the remaining scenes.
+    """
+    now = time.monotonic()
+    for _provider, _name, route in _visual_readiness_entries():
+        route_id = str(route.get("id") or "")
+        if route_id in VISION_DISABLED_PROVIDERS:
+            continue
+        remaining = _provider_cooldown_remaining(route_id)
+        for scope_name in (route.get("scope"), route.get("shared_scope"), route.get("model_scope")):
+            if not scope_name:
+                continue
+            pool_state = QUOTA_ROUTER.pools.get(str(scope_name), {})
+            remaining = max(remaining, float(pool_state.get("cooldown_until", 0.0)) - now)
+        if remaining <= 0:
+            return True
+    return False
+
+
 def visual_outage_blocks_search():
     """True when a verifier outage means more searching cannot help.
 
     Only the isolating policy may skip a scene, and only after the stack has
-    failed for consecutive scenes. The skip never approves footage: the scene
-    goes to the documented fallback, and the render guard still refuses a scene
-    with neither.
+    failed for consecutive scenes *and* no visual route is available any more.
+    A single candidate that fails verification is a rejected clip, not an
+    outage, so the next scene still searches. The skip never approves footage:
+    the scene goes to the documented fallback, and the render guard still
+    refuses a scene with neither.
     """
     return (
         VISION_OUTAGE_POLICY == "isolate_scene"
         and ENABLE_CODE_VISUALS
         and int(VISION_OUTAGE_STATE.get("streak") or 0) >= VISION_OUTAGE_STREAK_LIMIT
+        and not visual_route_is_warm()
     )
 
 
@@ -7649,6 +7722,19 @@ def fetch_footage(plan):
         )
         raw_queries = [item for item in raw_queries if str(item).strip()]
 
+        # Small subjects (ants, bees, insects) read as dust at 9:16 unless the
+        # clip itself is a macro shot. A macro variant is searched first, so the
+        # ranking can prefer the close footage the topic needs.
+        if wants_macro_footage(scene.get("visual_query"), scene.get("narration"), TOPIC):
+            macro_base = str(scene.get("visual_query") or raw_queries[0] or "").strip()
+            macro_query = f"{macro_base} macro close up" if macro_base else "macro close up"
+            raw_queries = [macro_query] + raw_queries
+            scene["wants_macro_footage"] = True
+            print(
+                f"Scene {i}: small-subject topic; searching a macro variant first "
+                f"({macro_query[:90]})."
+            )
+
         queries = expand_visual_queries(
             raw_queries,
             scene.get("narration", ""),
@@ -7889,7 +7975,10 @@ def fetch_footage(plan):
         # Only sparse strict pools pay for relaxed metadata matching and the
         # larger fallback search wave. Relaxed candidates are never auto-accepted:
         # they must pass the same downloaded-video visual verification below.
-        ranked = rank_footage_candidates_by_source(candidates.values())
+        ranked = rank_footage_candidates_by_source(
+            candidates.values(),
+            prefer_macro=bool(scene.get("wants_macro_footage")),
+        )
         targeted_search_threshold = min(12, VISION_CANDIDATE_LIMIT)
         if len(ranked) < targeted_search_threshold:
             print(
@@ -7898,7 +7987,10 @@ def fetch_footage(plan):
             )
             for query in list(queries):
                 collect_query_candidates(query, allow_relaxed=True)
-                ranked = rank_footage_candidates_by_source(candidates.values())
+                ranked = rank_footage_candidates_by_source(
+            candidates.values(),
+            prefer_macro=bool(scene.get("wants_macro_footage")),
+        )
                 if len(ranked) >= VISION_CANDIDATE_LIMIT:
                     break
 
@@ -7918,7 +8010,10 @@ def fetch_footage(plan):
             for query in extra_queries:
                 queries.append(query)
                 collect_query_candidates(query, allow_relaxed=True)
-                ranked = rank_footage_candidates_by_source(candidates.values())
+                ranked = rank_footage_candidates_by_source(
+            candidates.values(),
+            prefer_macro=bool(scene.get("wants_macro_footage")),
+        )
                 if len(ranked) >= VISION_CANDIDATE_LIMIT:
                     break
 
@@ -7964,7 +8059,10 @@ def fetch_footage(plan):
         # Semantic relevance is the primary sort signal. Trusted open archives
         # only break close-score ties; a much stronger match can rank first.
         ranked = balance_ranked_footage(
-            rank_footage_candidates_by_source(candidates.values())
+            rank_footage_candidates_by_source(
+            candidates.values(),
+            prefer_macro=bool(scene.get("wants_macro_footage")),
+        )
         )
         portrait_hints = sum(
             1 for item in ranked if has_native_portrait_metadata_hint(item[1])
@@ -8057,7 +8155,10 @@ def fetch_footage(plan):
                         )
 
                     if retry_queries:
-                        ranked = rank_footage_candidates_by_source(candidates.values())
+                        ranked = rank_footage_candidates_by_source(
+            candidates.values(),
+            prefer_macro=bool(scene.get("wants_macro_footage")),
+        )
                         new_candidates = [
                             item for item in ranked
                             if f"{item[1].get('source')}:{item[1].get('id')}"
@@ -8101,7 +8202,10 @@ def fetch_footage(plan):
                                 allow_relaxed=True,
                                 include_coverr=(rescue_index == 0),
                             )
-                        ranked = rank_footage_candidates_by_source(candidates.values())
+                        ranked = rank_footage_candidates_by_source(
+            candidates.values(),
+            prefer_macro=bool(scene.get("wants_macro_footage")),
+        )
                         untried = [
                             item for item in ranked
                             if f"{item[1].get('source')}:{item[1].get('id')}"
@@ -8975,8 +9079,10 @@ def _create_silence(path, duration):
 
 def _speechify_choose_voice(api_keys):
     """Discover the best calm/deep male voice, rotating catalog keys and pages."""
-    if SPEECHIFY_VOICE_ID:
-        return SPEECHIFY_VOICE_ID
+    if SPEECHIFY_VOICE_NAME:
+        # A named narrator is a deliberate choice; the calm/deep scoring must
+        # not replace it with a different voice.
+        return _speechify_voice_named(SPEECHIFY_VOICE_NAME, api_keys) or SPEECHIFY_VOICE_ID
 
     if isinstance(api_keys, str):
         api_keys = [api_keys]
@@ -9087,10 +9193,104 @@ def _speechify_choose_voice(api_keys):
     return ""
 
 
+def _speechify_named_voice_ids(api_keys):
+    """Voice ids for the configured narrator name, best guess first.
+
+    The catalogue is the authority: when it can be read, the id whose
+    display name matches is used. The extra spellings cover the documented
+    "<name>_32" ids and the community slug, and are only tried when the
+    catalogue cannot be read or rejects the request.
+    """
+    name = re.sub(r"[^a-z0-9]+", "-", SPEECHIFY_VOICE_NAME.lower()).strip("-")
+    if not name:
+        return []
+    resolved = _speechify_voice_named(SPEECHIFY_VOICE_NAME, api_keys)
+    guesses = [
+        resolved,
+        f"{name}_32",
+        name,
+        f"{name}-simba-english",
+    ]
+    ordered = []
+    for candidate in guesses:
+        candidate = str(candidate or "").strip()
+        if candidate and candidate not in ordered:
+            ordered.append(candidate)
+    return ordered
+
+
+def _speechify_voice_named(name, api_keys):
+    """Id of the catalogue voice whose display name matches ``name``."""
+    target = re.sub(r"[^a-z0-9]+", " ", str(name or "").lower()).strip()
+    if not target:
+        return ""
+    if isinstance(api_keys, str):
+        api_keys = [api_keys]
+    api_keys = [str(key).strip() for key in (api_keys or []) if str(key).strip()]
+    for key_index, api_key in enumerate(api_keys):
+        cursor = None
+        seen_cursors = set()
+        try:
+            for _page in range(8):
+                params = {
+                    "type": "shared",
+                    "locale": LANGUAGE["speechify_locale"],
+                    "model": SPEECHIFY_MODEL,
+                    "limit": 200,
+                }
+                if cursor:
+                    params["cursor"] = cursor
+                response = requests.get(
+                    "https://api.speechify.ai/v1/voices",
+                    headers={"Authorization": f"Bearer {api_key}"},
+                    params=params,
+                    timeout=(12, 35),
+                )
+                if response.status_code >= 400:
+                    raise RuntimeError(f"HTTP {response.status_code}")
+                data = response.json()
+                voices = data.get("voices", data.get("data", []))
+                if isinstance(voices, dict):
+                    voices = voices.get("voices", [])
+                for voice in voices if isinstance(voices, list) else []:
+                    if not isinstance(voice, dict):
+                        continue
+                    display = re.sub(
+                        r"[^a-z0-9]+", " ", str(
+                            voice.get("display_name") or voice.get("name") or ""
+                        ).lower()
+                    ).strip()
+                    voice_id = str(voice.get("id") or voice.get("voice_id") or "").strip()
+                    if voice_id and display == target:
+                        print(
+                            f"Speechify narrator matched by name: {voice_id} "
+                            f"({SPEECHIFY_VOICE_NAME})."
+                        )
+                        return voice_id
+                next_cursor = data.get("next_cursor") or data.get("nextCursor")
+                has_more = bool(data.get("has_more", data.get("hasMore", False)))
+                if not has_more or not next_cursor or next_cursor in seen_cursors:
+                    break
+                seen_cursors.add(next_cursor)
+                cursor = next_cursor
+        except Exception as exc:
+            print(
+                f"Speechify catalogue name lookup failed on key slot {key_index + 1}: "
+                f"{str(exc)[:160]}"
+            )
+            continue
+    return ""
+
+
 def _speechify_voice_candidates(api_keys):
-    """Ordered voice ids: pinned secret, catalog pick, documented shared voice."""
+    """Ordered voice ids: the named narrator, pinned secret, catalog, fallback."""
     candidates = []
-    for candidate in (SPEECHIFY_VOICE_ID, _speechify_choose_voice(api_keys), SPEECHIFY_DOCUMENTED_VOICE_ID):
+    for candidate in (
+        *_speechify_named_voice_ids(api_keys),
+        SPEECHIFY_VOICE_ID,
+        _speechify_choose_voice(api_keys),
+        SPEECHIFY_DOCUMENTED_VOICE_ID,
+    ):
         candidate = str(candidate or "").strip()
         if candidate and candidate not in candidates:
             candidates.append(candidate)
@@ -9455,7 +9655,7 @@ def needs_duration_extension(spoken_duration):
 
 
 def verify_cta_in_voiceover(plan, sentence_events, spoken_duration):
-    """Fail unless the follow + comment CTA is the last thing spoken.
+    """Fail unless the playlist CTA is the last thing spoken.
 
     A CTA that only lives in the plan is not a CTA: the generated voice-over must
     end with it, so the last spoken sentence is checked against the narration
@@ -9465,8 +9665,9 @@ def verify_cta_in_voiceover(plan, sentence_events, spoken_duration):
     cta_text = str(cta.get("text") or "").strip()
     if not cta_text or not script_cta.is_cta_sentence(cta_text):
         raise RuntimeError(
-            "The narration has no closing CTA that asks for both a follow and a "
-            "comment, so the voice-over cannot end with one."
+            "The narration has no closing CTA that points at the "
+            f"{script_cta.PLAYLIST_NAME!r} playlist, so the voice-over cannot "
+            "end with one."
         )
     sentences = split_sentences(str((plan or {}).get("script") or ""))
     if not sentences or not script_cta.is_cta_sentence(sentences[-1]):
@@ -9481,8 +9682,8 @@ def verify_cta_in_voiceover(plan, sentence_events, spoken_duration):
     if spoken_text and not script_cta.is_cta_sentence(spoken_text):
         raise RuntimeError(
             "The final spoken sentence is not the CTA "
-            f"({spoken_text[:120]!r}); the audio does not end with a follow and "
-            "comment call."
+            f"({spoken_text[:120]!r}); the audio does not end with the playlist "
+            "call to action."
         )
     end = float(last_event.get("end") or 0.0)
     if abs(end - float(spoken_duration or 0.0)) > 1.0:
@@ -9495,7 +9696,7 @@ def verify_cta_in_voiceover(plan, sentence_events, spoken_duration):
     PIPELINE_STATE["cta_verification"] = result
     print(
         f"CTA verified in the audio: final spoken sentence ends at {end:.2f}s "
-        f"({script_cta.FOLLOW_PATTERN.search(cta_text).group(0)} + comment)."
+        f"(playlist {script_cta.PLAYLIST_NAME})."
     )
     return result
 
@@ -9766,14 +9967,14 @@ def render_footage_scene(
         plan_mode = smart_crop_plan.get("mode")
         if plan_mode == WHOLE_FRAME_FIT_MODE:
             # The subject was wider than a 9:16 window, so the whole frame is kept:
-            # full width scaled to the portrait width, centred over a blurred copy
-            # of the same frame. Not one pixel of the original is cropped away.
+            # full width scaled to the portrait width, centred on a dark letterbox
+            # plate. Not one pixel of the original is cropped away, and nothing
+            # unclear is invented to fill the empty space.
             filter_complex = (
-                "[0:v]split=2[bgsrc][fgsrc];"
-                f"[bgsrc]scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,"
-                f"crop={W}:{H},gblur=sigma={WHOLE_FRAME_FIT_BLUR_SIGMA}[bg];"
-                f"[fgsrc]scale={W}:-2:flags=lanczos[fg];"
-                f"[bg][fg]overlay=(W-w)/2:(H-h)/2,fps={FPS},setsar=1,format=yuv420p[v]"
+                f"color=c={WHOLE_FRAME_BACKGROUND}:s={W}x{H}:r={FPS}[bg];"
+                f"[0:v]scale={W}:-2:flags=lanczos[fg];"
+                "[bg][fg]overlay=(W-w)/2:(H-h)/2:format=auto,"
+                "fps=" + f"{FPS},setsar=1,format=yuv420p[v]"
             )
         elif plan_mode == DYNAMIC_CROP_MODE:
             crop_width, crop_height, x_expression = smart_crop_geometry(source_info, smart_crop_plan)
@@ -9848,6 +10049,146 @@ def enforce_code_visual_share(plan, max_share=None):
             )
         )
     return summary
+
+
+REFERENCE_IMAGES_ENABLED = os.getenv(
+    "REFERENCE_IMAGES_ENABLED", "true"
+).strip().lower() not in ("0", "false", "no", "off")
+
+
+def render_reference_image_scene(scene, duration, output):
+    """Render a credited still as a slow cinematic push-in.
+
+    The picture is never cropped (the whole frame is shown on the dark plate),
+    and the move is a gentle zoom, so a table or a caption inside the source
+    image stays readable for the whole scene.
+    """
+    source = Path(str(scene.get("media_file") or ""))
+    if not source.is_file():
+        raise RuntimeError(f"Reference image is missing: {source}")
+    zoom = "min(1.0+0.0009*on,1.08)"
+    filter_complex = (
+        f"color=c={WHOLE_FRAME_BACKGROUND}:s={W}x{H}:r={FPS}[bg];"
+        f"[0:v]scale={W}:{H}:force_original_aspect_ratio=decrease:flags=lanczos,"
+        f"zoompan=z='{zoom}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':"
+        f"d=1:s={W}x{H}:fps={FPS}[fg];"
+        "[bg][fg]overlay=(W-w)/2:(H-h)/2:format=auto,"
+        f"fps={FPS},setsar=1,format=yuv420p[v]"
+    )
+    cmd = [
+        "ffmpeg", "-y", "-loop", "1", "-i", str(source),
+        "-t", f"{float(duration) + 0.35:.3f}",
+        "-filter_complex", filter_complex, "-map", "[v]", "-an",
+        "-c:v", "libx264", "-preset", X264_PRESET, "-crf", "20",
+        "-r", str(FPS), "-pix_fmt", "yuv420p", "-movflags", "+faststart",
+        str(output),
+    ]
+    run(cmd)
+    return output
+
+
+def attach_reference_images(plan, limit_per_scene=4):
+    """Give scenes that would be a generated diagram a real, credited picture.
+
+    A still from an open-licence archive beats an invented infographic: the
+    viewer sees the actual map, table or photograph the narration is about. The
+    picture is verified with the same vision check as footage, so an unrelated
+    image can never slip in, and the scene keeps its generated visual when no
+    picture passes.
+    """
+    if not REFERENCE_IMAGES_ENABLED:
+        return {"attached": 0, "checked": 0}
+    scenes = list((plan or {}).get("scenes") or [])
+    attached = 0
+    checked = 0
+    manifest = []
+    for index, scene in enumerate(scenes, 1):
+        if scene.get("media_file") or not isinstance(scene.get("code_visual"), dict):
+            continue
+        queries = []
+        for value in (
+            scene.get("visual_query"),
+            *(scene.get("visual_queries") or [])[:2],
+            (scene.get("code_visual") or {}).get("title"),
+        ):
+            text = strip_camera_directives(value)
+            if text and text not in queries:
+                queries.append(text)
+        if not queries:
+            continue
+        try:
+            candidates = reference_media.find_reference_images(queries, limit=limit_per_scene + 2)
+        except Exception as exc:
+            print(f"Scene {index}: reference image search failed ({str(exc)[:200]}).")
+            continue
+        if not candidates:
+            print(f"Scene {index}: no licensed reference image matched; keeping the generated visual.")
+            continue
+        accepted = None
+        for entry in candidates[:limit_per_scene]:
+            checked += 1
+            destination = OUT / "reference" / f"scene_{index:02d}{reference_media.extension_for(entry)}"
+            try:
+                reference_media.download_image(entry, destination)
+                data = Path(destination).read_bytes()
+                relevant, confidence, reason, provider = verify_footage_visually(
+                    destination,
+                    {**scene, "visual_query": queries[0]},
+                    queries[0],
+                    f"{entry.get('title')} | {entry.get('description')} | {entry.get('license')}",
+                    frames_override=[data, data],
+                )
+            except VisionVerificationError as exc:
+                print(
+                    f"Scene {index}: reference image verification unavailable "
+                    f"({str(exc)[:200]}); keeping the generated visual."
+                )
+                break
+            except Exception as exc:
+                print(f"Scene {index}: reference image rejected ({str(exc)[:200]}).")
+                continue
+            if relevant and confidence is not None and confidence >= VISION_MIN_CONFIDENCE:
+                print(
+                    f"Scene {index}: reference image accepted via {provider} "
+                    f"({confidence:.2f}) — {reference_media.attribution(entry)[:140]}"
+                )
+                accepted = (entry, destination, confidence, reason, provider)
+                break
+            print(
+                f"Scene {index}: reference image rejected ({confidence}): "
+                f"{str(reason)[:160]}"
+            )
+        if not accepted:
+            continue
+        entry, destination, confidence, reason, provider = accepted
+        record = reference_media.manifest_entry(entry, destination.relative_to(OUT))
+        record.update({
+            "scene": index,
+            "confidence": confidence,
+            "verification_reason": str(reason)[:400],
+            "vision_provider": provider,
+        })
+        manifest.append(record)
+        scene.pop("code_visual", None)
+        scene.pop("code_visual_documentation", None)
+        scene["media_file"] = str(destination)
+        scene["visual_type"] = "reference_image"
+        scene["reference_image"] = record
+        scene["visual_status"] = "reference_image"
+        scene["visual_reason"] = (
+            f"Licensed reference image verified via {provider} ({confidence:.2f}): "
+            f"{reference_media.attribution(entry)}"
+        )
+        scene["credit"] = reference_media.attribution(entry)
+        attached += 1
+    if manifest:
+        try:
+            reference_media.write_manifest(manifest, str(OUT / "reference_images.json"))
+        except Exception as exc:
+            print(f"Reference image manifest warning: {str(exc)[:200]}")
+    if attached:
+        print(f"Reference images: {attached} scene(s) now use a credited still instead of a diagram.")
+    return {"attached": attached, "checked": checked}
 
 
 def ensure_every_scene_has_a_visual_source(plan):
@@ -9984,6 +10325,13 @@ def render(plan, sentence_events, total_duration):
                 else None,
             )
 
+        elif scene.get("visual_type") == "reference_image" and scene.get("media_file"):
+            print(
+                f"Scene {i}: rendering the credited reference image "
+                f"({str((scene.get('reference_image') or {}).get('source') or 'open archive')})."
+            )
+            render_reference_image_scene(scene, duration, output)
+
         elif isinstance(scene.get("code_visual"), dict):
             # Tahap 4: only a scene that finished footage discovery without an
             # approved clip may be explained by a documented code visual.
@@ -10075,8 +10423,14 @@ def render(plan, sentence_events, total_duration):
         fonts_arg = ":fontsdir=" + str(fonts_dir).replace(":", r"\:")
 
     inputs = ["-i", str(base), "-i", str(OUT / "voiceover.wav")]
+    # Cinematic bookends: a short fade up from black and a slower fade out at the
+    # end, so the film opens and closes instead of cutting in and out.
+    assembled_duration = max(0.0, ffprobe_duration(base))
+    fade_out_start = max(0.0, assembled_duration - 0.7)
     graph_parts = [
-        "[0:v]subtitles=" + captions_path + fonts_arg + "[v]",
+        "[0:v]subtitles=" + captions_path + fonts_arg
+        + ",fade=t=in:st=0:d=0.35"
+        + f",fade=t=out:st={fade_out_start:.2f}:d=0.7[v]",
         "[1:a]highpass=f=65,lowpass=f=15000,"
         "acompressor=threshold=-22dB:ratio=2.5:attack=15:release=220:makeup=1.1"
         + ("[vo0]" if music_file else "[vo]"),
@@ -10504,6 +10858,14 @@ def main():
         )
     except Exception as _visual_exc:
         print(f"Code visual planning warning: {str(_visual_exc)[:300]}")
+
+    # A scene that would be an invented diagram first gets a real, credited
+    # picture from an open-licence archive: the viewer sees the actual map, table
+    # or photograph instead of an unclear generated visual.
+    try:
+        attach_reference_images(plan)
+    except Exception as _reference_exc:
+        print(f"Reference image stage warning: {str(_reference_exc)[:300]}")
 
     ensure_every_scene_has_a_visual_source(plan)
     _share = enforce_code_visual_share(plan)

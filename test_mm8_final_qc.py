@@ -13,7 +13,7 @@ import qc
 import timeline as timeline_module
 
 HAS_FFMPEG = shutil.which("ffmpeg") is not None
-CTA = "Follow for more documentaries like this, and tell us in the comments what you would explore next."
+CTA = "Check out our playlist The Bigger Picture in 1 Minute for the next story."
 CAPTIONS = """[Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 Dialogue: 0,0:00:00.20,0:00:01.80,Default,,0,0,0,,In 1990 the colony held 20 percent.

@@ -85,6 +85,8 @@ def _scene_source(scene):
     if scene.get("code_visual"):
         return "code_visual"
     if scene.get("media_file"):
+        if str(scene.get("visual_type") or "") == "reference_image":
+            return "reference_image"
         return "footage"
     return "missing"
 
@@ -124,7 +126,7 @@ def build_timeline(
             "end": _round(end),
             "duration": _round(duration),
             "source_type": source_type,
-            "path": scene.get("media_file") if source_type == "footage" else (
+            "path": scene.get("media_file") if source_type in ("footage", "reference_image") else (
                 documentation.get("output_path") if source_type == "code_visual" else None
             ),
             "visual_type": scene.get("visual_type") or ("footage" if source_type == "footage" else None),
@@ -353,6 +355,9 @@ def timeline_summary(timeline):
     items = scene_items(timeline)
     code_visuals = [item for item in items if item.get("source_type") == "code_visual"]
     footage = [item for item in items if item.get("source_type") == "footage"]
+    reference_images = [
+        item for item in items if item.get("source_type") == "reference_image"
+    ]
     return {
         "duration": _round((timeline or {}).get("duration")),
         "fps": (timeline or {}).get("fps"),

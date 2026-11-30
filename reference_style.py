@@ -40,7 +40,7 @@ LANGUAGE_PROFILES = {
         "caption_max_words": 4,
         "caption_max_chars": 26,
         "caption_font_size": 66,
-        "caption_margin_v": 420,
+        "caption_margin_v": 330,
         "caption_outline": 4,
     },
     "en": {
@@ -54,7 +54,7 @@ LANGUAGE_PROFILES = {
         "caption_max_words": 5,
         "caption_max_chars": 32,
         "caption_font_size": 60,
-        "caption_margin_v": 400,
+        "caption_margin_v": 320,
         "caption_outline": 3,
     },
 }

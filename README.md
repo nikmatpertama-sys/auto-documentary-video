@@ -133,6 +133,39 @@ instead of shipping a blank or unrelated cut. See
 [`TAHAP4_FINAL_REPORT.md`](TAHAP4_FINAL_REPORT.md) for the audit, test counts
 and the failure/recovery simulations.
 
+## MM10 — channel upgrade (narrator, CTA, framing, stills)
+
+- **Narrator by name.** `SPEECHIFY_VOICE_NAME` (default `keenan`) resolves the
+  narrator from the live Speechify catalogue and is tried before a pinned
+  `SPEECHIFY_VOICE_ID`. When the catalogue cannot be read, the documented id
+  spellings (`keenan_32`, `keenan`, `keenan-simba-english`) are tried in order
+  and the speech endpoint rotates past a rejected id, so the run never falls
+  back to a different narrator silently.
+- **Playlist CTA.** The closing spoken line is now a playlist invitation
+  ("Check out our playlist The Bigger Picture in 1 Minute ..."), defined in
+  `script_cta.py`. A follow/comment request is no longer a valid CTA for the
+  scriptwriter, the voice-over check or the final QC.
+- **Dark letterbox, never a blur.** A 16:9 clip shown uncropped on the 9:16
+  canvas keeps every pixel on a dark plate (`WHOLE_FRAME_BACKGROUND`, default
+  `0x0B0B0D`) instead of a blurred copy of itself.
+- **Macro-first footage for small subjects.** When the scene is about ants,
+  bees, insects or another tiny subject (`SMALL_SUBJECT_PATTERN`), a `macro
+  close up` query variant is searched first and macro/close-up candidates are
+  ranked ahead of wide shots.
+- **Credited reference stills instead of unclear diagrams.** A scene that would
+  become a generated infographic first searches Wikimedia Commons and Openverse
+  for a commercially reusable picture (`reference_media.py`), verifies it with
+  the same vision gate as footage, keeps its author/licence/source, and renders
+  it as a slow push-in. Only when no picture passes does the documented code
+  visual remain. Licences with NonCommercial, NoDerivatives, fair use or an
+  unknown status are rejected.
+- **Cinematic finish.** Generated visuals stop above the caption band, captions
+  sit at `MarginV=320-330`, and the final cut fades up from black and out at the
+  end.
+- **Outage handling.** A candidate whose frames the verifier rejected is a
+  rejected clip, not a provider outage: remaining scenes keep searching unless
+  no visual route is warm and the streak limit is reached.
+
 ## MM8 Tahap 5 — verifier outages, real readiness and the visual-mix cap
 
 Run `46260001196` stopped with `Visual verification cannot continue after

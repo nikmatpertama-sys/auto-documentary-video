@@ -316,6 +316,12 @@ jobs:
           SPVO_API_3: ${{ secrets.SPVO_API_3 }}
           SPEECHIFY_API_KEY: ${{ secrets.SPEECHIFY_API_KEY }}
           SPEECHIFY_VOICE_ID: ${{ secrets.SPEECHIFY_VOICE_ID }}
+          # Pinned narrator by name: Speechify's Keenan.
+          SPEECHIFY_VOICE_NAME: "keenan"
+          # Empty 16:9 bars are a dark plate, never a blurred copy.
+          WHOLE_FRAME_BACKGROUND: "0x0B0B0D"
+          # A diagram scene first tries a credited still from an open archive.
+          REFERENCE_IMAGES_ENABLED: "true"
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           COVERR_API_KEY: ${{ secrets.COVERR_API_KEY }}
@@ -373,6 +379,12 @@ jobs:
           SPEECHIFY_API_KEY: ${{ secrets.SPEECHIFY_API_KEY }}
           SPEECHIFY_MODEL: simba-3.5
           SPEECHIFY_VOICE_ID: ${{ secrets.SPEECHIFY_VOICE_ID }}
+          # Pinned narrator by name: Speechify's Keenan.
+          SPEECHIFY_VOICE_NAME: "keenan"
+          # Empty 16:9 bars are a dark plate, never a blurred copy.
+          WHOLE_FRAME_BACKGROUND: "0x0B0B0D"
+          # A diagram scene first tries a credited still from an open archive.
+          REFERENCE_IMAGES_ENABLED: "true"
 
           # Existing footage API credentials retained.
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}

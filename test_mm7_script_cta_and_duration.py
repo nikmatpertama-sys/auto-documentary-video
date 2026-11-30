@@ -74,8 +74,8 @@ class ClosingCtaTests(unittest.TestCase):
 
     def test_a_written_cta_is_kept_verbatim(self):
         narrations = SHORT + [
-            "Follow for more documentaries like this, and tell us in the comments "
-            "what you would explore next."
+            "Check out our playlist The Bigger Picture in 1 Minute for the next "
+            "story."
         ]
         plan = main.validate_plan_candidate(build_plan(narrations))
         self.assertEqual(plan["cta"]["source"], "script")
@@ -86,13 +86,15 @@ class ClosingCtaTests(unittest.TestCase):
     def test_only_the_final_cta_survives(self):
         narrations = [
             "Ants live in colonies.",
-            "Subscribe and comment below for more.",
+            "Follow the channel and comment below for more.",
             "The queen lays eggs.",
-            "Follow and tell us what you think in the comments.",
+            "Check out our playlist The Bigger Picture in 1 Minute for the next "
+            "story.",
         ]
         plan = main.validate_plan_candidate(build_plan(narrations))
         body = " ".join(scene["narration"] for scene in plan["scenes"]).lower()
-        self.assertEqual(body.count("follow"), 1)
+        self.assertEqual(body.count("bigger picture"), 1)
+        self.assertTrue(body.endswith("for the next story."))
         self.assertTrue(script_cta.ends_with_cta(plan["script"]))
         self.assertEqual(plan["cta"]["source"], "script")
 
@@ -110,8 +112,8 @@ class SpokenCtaTests(unittest.TestCase):
             build_plan(
                 SHORT
                 + [
-                    "Follow for more documentaries like this, and let us know your "
-                    "thoughts in the comments below."
+                    "Check out our playlist The Bigger Picture in 1 Minute for the "
+                    "next story."
                 ]
             )
         )
