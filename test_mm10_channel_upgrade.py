@@ -93,6 +93,18 @@ class VisualVerdictPromptTests(unittest.TestCase):
         )
         self.assertEqual(score, 0.0)
 
+    def test_a_short_specific_rejection_is_a_judgement(self):
+        self.assertTrue(main.is_substantive_visual_verdict(
+            "no winged alates visible",
+            "do these frames show winged alates?",
+        ))
+
+    def test_a_short_echo_is_not_a_judgement(self):
+        self.assertFalse(main.is_substantive_visual_verdict(
+            "do these frames show",
+            "do these frames show winged alates?",
+        ))
+
     def test_an_empty_zero_answer_is_not_promoted(self):
         score = main.positive_confidence_without_a_number(True, 0.0, "", "show ants")
         self.assertEqual(score, 0.0)

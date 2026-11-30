@@ -5371,16 +5371,21 @@ def is_substantive_visual_verdict(reason, prompt):
     a provider outage and must not reject footage.
     """
     cleaned = re.sub(r"\s+", " ", str(reason or "")).strip()
-    if len(cleaned.split()) < 5:
+    # Three words is enough for a real judgement: the smallest useful answer is
+    # short and specific ("no winged alates visible"), and treating it as an
+    # empty answer retired the only live verifier and cost a whole run.
+    if len(cleaned.split()) < 3:
         return False
+    instruction_text = re.sub(r"\s+", " ", str(prompt or "")).lower()
     answer = _visual_answer_shingles(cleaned)
-    if not answer:
-        return False
     instruction = _visual_answer_shingles(prompt)
-    if instruction:
+    if answer and instruction:
         echoed = len(answer & instruction) / len(answer)
         if echoed >= 0.6:
             return False
+    elif cleaned.lower().strip(" .") in instruction_text:
+        # Too short for a six-word shingle; a verbatim quote still shows up.
+        return False
     return True
 
 
