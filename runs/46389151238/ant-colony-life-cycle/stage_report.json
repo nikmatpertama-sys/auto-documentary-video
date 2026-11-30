@@ -1,0 +1,151 @@
+{
+  "status": "failed",
+  "current_stage": "fact_checking",
+  "stages": [
+    {
+      "name": "research",
+      "status": "completed",
+      "started_at_epoch": 1796030351.7932673,
+      "finished_at_epoch": 1796030355.5535161,
+      "duration_seconds": 3.76
+    },
+    {
+      "name": "documentary_plan_generation",
+      "status": "completed",
+      "started_at_epoch": 1796030355.5537615,
+      "finished_at_epoch": 1796030366.1500494,
+      "duration_seconds": 10.6
+    },
+    {
+      "name": "fact_checking",
+      "status": "failed",
+      "started_at_epoch": 1796030366.150447,
+      "finished_at_epoch": 1796030577.7963736,
+      "failure_type": "RuntimeError",
+      "failure_message": "All configured AI providers failed during the fact check with retrieved evidence:\n- Gemini key 1: Gemini HTTP 429: {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 22h37m2.274564091s.\",     \"status\": \"RESOURCE_EXHAUSTED\",     \"details\": [       {         \"@type\": \"type.googleapis.com/google.rpc.Help\n- Groq key 1: Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 3723, Requested 7358. Please try again in 23.1075s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}} "
+    }
+  ],
+  "visual_readiness": {
+    "stage": "production start",
+    "checked_at": "2026-11-30T09:19:11.793128+00:00",
+    "usable_routes": 5,
+    "usable": [
+      {
+        "provider": "Groq",
+        "route": "Groq key 1 (qwen/qwen3.8-27b)",
+        "probe": "ok",
+        "probe_detail": "credential and model answered"
+      },
+      {
+        "provider": "OpenRouter",
+        "route": "OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free)",
+        "probe": "ok",
+        "probe_detail": "credential accepted"
+      },
+      {
+        "provider": "Gemini",
+        "route": "Gemini key 1 (gemini-3.8-flash)",
+        "probe": "ok",
+        "probe_detail": "credential and model answered"
+      },
+      {
+        "provider": "Cloudflare",
+        "route": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)",
+        "probe": "ok",
+        "probe_detail": "token and account answered"
+      },
+      {
+        "provider": "Cloudflare",
+        "route": "Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)",
+        "probe": "ok",
+        "probe_detail": "token and account answered"
+      }
+    ],
+    "blocked": [],
+    "recoverable_routes": 0,
+    "capacity": [
+      {
+        "scope": "Cloudflare::8ae813dd6e84",
+        "circuit": "closed",
+        "category": null,
+        "retry_after_seconds": 0.0,
+        "reason": "not yet observed",
+        "exhausted": false,
+        "remaining_ratio": null,
+        "last_status": 200
+      },
+      {
+        "scope": "Cloudflare::a86c256c3a4b",
+        "circuit": "closed",
+        "category": null,
+        "retry_after_seconds": 0.0,
+        "reason": "not yet observed",
+        "exhausted": false,
+        "remaining_ratio": null,
+        "last_status": 200
+      },
+      {
+        "scope": "Gemini::686c1eb68c95",
+        "circuit": "closed",
+        "category": null,
+        "retry_after_seconds": 0.0,
+        "reason": "not yet observed",
+        "exhausted": false,
+        "remaining_ratio": null,
+        "last_status": 200
+      },
+      {
+        "scope": "Groq::d37dcb776c4a",
+        "circuit": "closed",
+        "category": null,
+        "retry_after_seconds": 0.0,
+        "reason": "RPD 999/1000, TPM 7985/8000",
+        "exhausted": false,
+        "remaining_ratio": 0.998125,
+        "last_status": 200
+      },
+      {
+        "scope": "OpenRouterAccount::0baf2d3a933f",
+        "circuit": "closed",
+        "category": null,
+        "retry_after_seconds": 0.0,
+        "reason": "not yet observed",
+        "exhausted": false,
+        "remaining_ratio": null,
+        "last_status": null
+      },
+      {
+        "scope": "OpenRouterKey::d4b3058318bf",
+        "circuit": "closed",
+        "category": null,
+        "retry_after_seconds": 0.0,
+        "reason": "not yet observed",
+        "exhausted": false,
+        "remaining_ratio": null,
+        "last_status": 200
+      },
+      {
+        "scope": "OpenRouterModel::f96f1282cfcb",
+        "circuit": "closed",
+        "category": null,
+        "retry_after_seconds": 0.0,
+        "reason": "not yet observed",
+        "exhausted": false,
+        "remaining_ratio": null,
+        "last_status": null
+      }
+    ],
+    "job_budgets": {
+      "research": 1,
+      "script_generation": 1,
+      "fact_checking": 1,
+      "visual_verification": 3,
+      "crop_planning": 2
+    }
+  },
+  "failure": {
+    "error_type": "RuntimeError",
+    "error_message": "All configured AI providers failed during the fact check with retrieved evidence:\n- Gemini key 1: Gemini HTTP 429: {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 22h37m2.274564091s.\",     \"status\": \"RESOURCE_EXHAUSTED\",     \"details\": [       {         \"@type\": \"type.googleapis.com/google.rpc.Help\n- Groq key 1: Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 3723, Requested 7358. Please try again in 23.1075s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}} ",
+    "finished_at_epoch": 1796030577.7976847
+  }
+}

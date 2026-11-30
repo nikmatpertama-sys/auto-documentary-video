@@ -1,104 +1,78 @@
 {
   "status": "failed",
-  "current_stage": "video_rendering",
+  "current_stage": "fact_checking",
   "stages": [
     {
       "name": "research",
       "status": "completed",
-      "started_at_epoch": 1796027918.6762927,
-      "finished_at_epoch": 1796027921.056123,
-      "duration_seconds": 2.38
+      "started_at_epoch": 1796030351.7932673,
+      "finished_at_epoch": 1796030355.5535161,
+      "duration_seconds": 3.76
     },
     {
       "name": "documentary_plan_generation",
       "status": "completed",
-      "started_at_epoch": 1796027921.05641,
-      "finished_at_epoch": 1796027929.960913,
-      "duration_seconds": 8.9
+      "started_at_epoch": 1796030355.5537615,
+      "finished_at_epoch": 1796030366.1500494,
+      "duration_seconds": 10.6
     },
     {
       "name": "fact_checking",
-      "status": "completed",
-      "started_at_epoch": 1796027929.9612608,
-      "finished_at_epoch": 1796028271.2586017,
-      "duration_seconds": 341.3
-    },
-    {
-      "name": "voiceover_and_subtitle_generation",
-      "status": "completed",
-      "started_at_epoch": 1796028271.2626038,
-      "finished_at_epoch": 1796028290.9606452,
-      "duration_seconds": 19.7
-    },
-    {
-      "name": "footage_search_download_and_visual_verification",
-      "status": "completed",
-      "started_at_epoch": 1796028290.961092,
-      "finished_at_epoch": 1796029910.326046,
-      "duration_seconds": 1619.36
-    },
-    {
-      "name": "video_rendering",
       "status": "failed",
-      "started_at_epoch": 1796029918.564289,
-      "finished_at_epoch": 1796029987.0545561,
-      "failure_type": "ValueError",
-      "failure_message": "y1 must be greater than or equal to y0"
+      "started_at_epoch": 1796030366.150447,
+      "finished_at_epoch": 1796030577.7963736,
+      "failure_type": "RuntimeError",
+      "failure_message": "All configured AI providers failed during the fact check with retrieved evidence:\n- Gemini key 1: Gemini HTTP 429: {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 22h37m2.274564091s.\",     \"status\": \"RESOURCE_EXHAUSTED\",     \"details\": [       {         \"@type\": \"type.googleapis.com/google.rpc.Help\n- Groq key 1: Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 3723, Requested 7358. Please try again in 23.1075s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}} "
     }
   ],
   "visual_readiness": {
-    "stage": "footage stage",
-    "checked_at": "2026-11-30T08:44:50.961725+00:00",
-    "usable_routes": 3,
+    "stage": "production start",
+    "checked_at": "2026-11-30T09:19:11.793128+00:00",
+    "usable_routes": 5,
     "usable": [
       {
         "provider": "Groq",
         "route": "Groq key 1 (qwen/qwen3.8-27b)",
-        "probe": "not_checked",
-        "probe_detail": "used the measurements recorded earlier in this run"
+        "probe": "ok",
+        "probe_detail": "credential and model answered"
+      },
+      {
+        "provider": "OpenRouter",
+        "route": "OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free)",
+        "probe": "ok",
+        "probe_detail": "credential accepted"
       },
       {
         "provider": "Gemini",
         "route": "Gemini key 1 (gemini-3.8-flash)",
-        "probe": "not_checked",
-        "probe_detail": "used the measurements recorded earlier in this run"
-      },
-      {
-        "provider": "Cloudflare",
-        "route": "Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)",
-        "probe": "not_checked",
-        "probe_detail": "used the measurements recorded earlier in this run"
-      }
-    ],
-    "blocked": [
-      {
-        "provider": "OpenRouter",
-        "route": "OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free)",
-        "reason": "$100 of $100 remaining",
-        "category": null,
-        "circuit": "closed",
-        "retry_after_seconds": null
+        "probe": "ok",
+        "probe_detail": "credential and model answered"
       },
       {
         "provider": "Cloudflare",
         "route": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)",
-        "reason": "Cloudflare Workers AI daily neuron allocation is exhausted",
-        "category": "quota_exhausted",
-        "circuit": "half_open",
-        "retry_after_seconds": null
+        "probe": "ok",
+        "probe_detail": "token and account answered"
+      },
+      {
+        "provider": "Cloudflare",
+        "route": "Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)",
+        "probe": "ok",
+        "probe_detail": "token and account answered"
       }
     ],
+    "blocked": [],
     "recoverable_routes": 0,
     "capacity": [
       {
         "scope": "Cloudflare::8ae813dd6e84",
-        "circuit": "half_open",
-        "category": "quota_exhausted",
+        "circuit": "closed",
+        "category": null,
         "retry_after_seconds": 0.0,
-        "reason": "Cloudflare Workers AI daily neuron allocation is exhausted",
-        "exhausted": true,
-        "remaining_ratio": 0.0,
-        "last_status": 429
+        "reason": "not yet observed",
+        "exhausted": false,
+        "remaining_ratio": null,
+        "last_status": 200
       },
       {
         "scope": "Cloudflare::a86c256c3a4b",
@@ -112,46 +86,26 @@
       },
       {
         "scope": "Gemini::686c1eb68c95",
-        "circuit": "half_open",
-        "category": "rate_limit_temporary",
+        "circuit": "closed",
+        "category": null,
         "retry_after_seconds": 0.0,
-        "reason": "temporary provider error HTTP 503",
+        "reason": "not yet observed",
         "exhausted": false,
         "remaining_ratio": null,
-        "last_status": 503
+        "last_status": 200
       },
       {
         "scope": "Groq::d37dcb776c4a",
         "circuit": "closed",
         "category": null,
         "retry_after_seconds": 0.0,
-        "reason": "RPD 999/1000, TPM 3929/8000",
+        "reason": "RPD 999/1000, TPM 7985/8000",
         "exhausted": false,
-        "remaining_ratio": 0.491125,
+        "remaining_ratio": 0.998125,
         "last_status": 200
       },
       {
         "scope": "OpenRouterAccount::0baf2d3a933f",
-        "circuit": "half_open",
-        "category": "quota_exhausted",
-        "retry_after_seconds": 0.0,
-        "reason": "OpenRouter free-model daily account quota exhausted",
-        "exhausted": true,
-        "remaining_ratio": 0.0,
-        "last_status": null
-      },
-      {
-        "scope": "OpenRouterKey::d4b3058318bf",
-        "circuit": "closed",
-        "category": null,
-        "retry_after_seconds": 0.0,
-        "reason": "$100 of $100 remaining",
-        "exhausted": false,
-        "remaining_ratio": 1.0,
-        "last_status": 429
-      },
-      {
-        "scope": "OpenRouterModel::3b9040735193",
         "circuit": "closed",
         "category": null,
         "retry_after_seconds": 0.0,
@@ -159,6 +113,16 @@
         "exhausted": false,
         "remaining_ratio": null,
         "last_status": null
+      },
+      {
+        "scope": "OpenRouterKey::d4b3058318bf",
+        "circuit": "closed",
+        "category": null,
+        "retry_after_seconds": 0.0,
+        "reason": "not yet observed",
+        "exhausted": false,
+        "remaining_ratio": null,
+        "last_status": 200
       },
       {
         "scope": "OpenRouterModel::f96f1282cfcb",
@@ -169,26 +133,6 @@
         "exhausted": false,
         "remaining_ratio": null,
         "last_status": null
-      },
-      {
-        "scope": "Speechify::0baf2d3a933f",
-        "circuit": "closed",
-        "category": null,
-        "retry_after_seconds": 0.0,
-        "reason": "not yet observed",
-        "exhausted": false,
-        "remaining_ratio": null,
-        "last_status": 200
-      },
-      {
-        "scope": "deepseek::shared",
-        "circuit": "half_open",
-        "category": "quota_exhausted",
-        "retry_after_seconds": 0.0,
-        "reason": "payment/credit/quota exhausted (HTTP 402)",
-        "exhausted": true,
-        "remaining_ratio": 0.0,
-        "last_status": 402
       }
     ],
     "job_budgets": {
@@ -199,53 +143,9 @@
       "crop_planning": 2
     }
   },
-  "scene_manifest": "output/scene_manifest.json",
-  "voice_narration_duration": 76.097,
-  "voice_provider": "Speechify",
-  "voice": "ken",
-  "voice_model": "simba-3.5",
-  "language": "en",
-  "voiceover_manifest": "output/voiceover_manifest.json",
-  "cta": "Check out our playlist The Bigger Picture in 1 Minute for the next story.",
-  "cta_verification": {
-    "text": "Check out our playlist The Bigger Picture in 1 Minute for the next story.",
-    "end": 76.097,
-    "source": "appended"
-  },
-  "footage_discovery": "footage_discovery.json",
-  "visual_outage": {
-    "policy": "isolate_scene",
-    "scenes": [
-      4,
-      5,
-      6,
-      7
-    ],
-    "detail": "All visual verification routes failed for this candidate. All visual AI routes are disabled or cooling down."
-  },
-  "footage_verification": "footage_verification.json",
-  "unverified_scenes": [],
-  "visual_plan": {
-    "scenes": 7,
-    "tiers": {
-      "real_footage": 3,
-      "explainer_animation": 2,
-      "data_visualization": 1,
-      "reconstruction_illustration": 1
-    },
-    "code_visuals": 4,
-    "footage_scenes": 3
-  },
-  "code_visual_share": {
-    "scenes": 7,
-    "generated": 4,
-    "footage": 3,
-    "share": 0.5714285714285714,
-    "max_share": 0.6
-  },
   "failure": {
-    "error_type": "ValueError",
-    "error_message": "y1 must be greater than or equal to y0",
-    "finished_at_epoch": 1796029987.0575683
+    "error_type": "RuntimeError",
+    "error_message": "All configured AI providers failed during the fact check with retrieved evidence:\n- Gemini key 1: Gemini HTTP 429: {   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 22h37m2.274564091s.\",     \"status\": \"RESOURCE_EXHAUSTED\",     \"details\": [       {         \"@type\": \"type.googleapis.com/google.rpc.Help\n- Groq key 1: Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 3723, Requested 7358. Please try again in 23.1075s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}} ",
+    "finished_at_epoch": 1796030577.7976847
   }
 }
