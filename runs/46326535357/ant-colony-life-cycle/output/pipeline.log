@@ -1,0 +1,1549 @@
+Markdown cleanup: no generated upgrade/validation files found.
+Visual readiness (production start): 5 usable route(s).
+  + Groq key 1 (qwen/qwen3.8-27b): credential and model answered
+  + OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free): credential accepted
+  + Gemini key 1 (gemini-3.8-flash): credential and model answered
+  + Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): token and account answered
+  + Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): token and account answered
+Pipeline stage started: research
+1/8 Researching credible sources for: Ant colony life cycle
+Research complete: 4 source article(s) stored in research.json.
+Pipeline stage started: documentary_plan_generation
+2/8 Generating documentary plan from the research material...
+Quota-aware routing snapshot:
+  - Groq key 1: 99.8% measured (RPD 999/1000, TPM 7985/8000)
+  - OpenRouter key 1: 100.0% measured ($100 of $100 remaining)
+  - Gemini key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - DeepSeek key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1
+Quota-aware selection: OpenRouter key 1 (best currently known capacity).
+OpenRouter key 1: OpenRouter returned an unreadable response: Provider response did not contain a complete JSON object.; body={'id': 'gen-1795997035-mKw6MxHEmjU7mFkfhnnw', 'object': 'chat.completion', 'created': 1795997035, 'model': 'liquid/lfm-3-1.7b:free', 'provider': 'Liquid', 'system_fingerprint': None, 'service_tier': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': 'We need to produce a JSON object with fields: title, hook, script, scenes (array). The content must be a mini-documentary for vertical 9:16 video on Facebook Reels about ant colony life cycle. Must be at least 70 seconds narration. End with call to action naming playlist "The Bigger Picture in 1 Minute". Each
+Rechecking provider availability and ranking the remaining routes...
+Quota-aware routing snapshot:
+  - Groq key 1: 99.8% measured (RPD 999/1000, TPM 7985/8000)
+  - Gemini key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - DeepSeek key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Groq key 1
+Quota-aware selection: Groq key 1 (best currently known capacity).
+Closing CTA added to the final scene: Keep going with the playlist The Bigger Picture in 1 Minute.
+Documentary plan generated successfully by Groq key 1.
+Narration length is decided by the measured voice-over, not by a word count; the script is measured and extended after speech.
+Script ready: 217 words, 7 scenes.
+Pipeline stage started: fact_checking
+3/8 Fact-checking claims against the research material...
+Quota-aware routing snapshot:
+  - Groq key 1: 45.9% measured (RPD 999/1000, TPM 3671/8000)
+  - OpenRouter key 1: 100.0% measured ($100 of $100 remaining)
+  - Gemini key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - DeepSeek key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1
+Quota-aware routing snapshot:
+  - Groq key 1: 45.9% measured (RPD 999/1000, TPM 3671/8000)
+  - OpenRouter key 1: 100.0% measured ($100 of $100 remaining)
+  - Gemini key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - DeepSeek key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1
+fact check: OpenRouter key 1: OpenRouter returned an unreadable response: Provider response did not contain a complete JSON object.; body={'id': 'gen-1795997149-v9aJVCGe8e9tqUOgI5SY', 'object': 'chat.completion', 'created': 1795997149, 'model': 'particle-ai/particle-1:free', 'provider': 'Particle AI', 'system_fingerprint': None, 'service_tier': 'free', 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': 'We need answer only JSON. Need verify claims against sources. Need exact one entry per claim order. Need decide verdicts. Need quote verbatim from source material at least 4 words for supported. For unsupported evidence non-empty. Need overall.\n\nLet\'s parse claims.\n\n1 "Beneath the soil, milli
+Quota-aware routing snapshot:
+  - Groq key 1: 45.9% measured (RPD 999/1000, TPM 3671/8000)
+  - Gemini key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - DeepSeek key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Gemini key 1
+Retrieved 4 additional source(s) for 5 rejected claim(s); re-verifying against the enriched brief.
+Quota-aware routing snapshot:
+  - Groq key 1: 45.9% measured (RPD 999/1000, TPM 3671/8000)
+  - OpenRouter key 1: 100.0% measured ($100 of $100 remaining)
+  - Gemini key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - DeepSeek key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1
+fact check with retrieved evidence: OpenRouter key 1: OpenRouter returned an unreadable response: Provider response did not contain a complete JSON object.; body={'id': 'gen-1795997321-u9zkh0TalV7FzIETtlCB', 'object': 'chat.completion', 'created': 1795997321, 'model': 'liquid/lfm-3-1.7b:free', 'provider': 'Liquid', 'system_fingerprint': None, 'service_tier': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': 'We need to verify each claim against the source material. We have source list IDs: S1, S2, S3, S4, S5, S6, S7, S8. The source material is provided as a block of text with citations and quotes. Let\'s parse.\n\nThe source material includes multiple paragraphs from Wikipedia entries for Ant colony, Ant, etc., p
+Quota-aware routing snapshot:
+  - Groq key 1: 45.9% measured (RPD 999/1000, TPM 3671/8000)
+  - Gemini key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - DeepSeek key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Gemini key 1
+Temporary AI service issue; retrying once in 5s...
+fact check with retrieved evidence: Gemini key 1: Gemini HTTP 429: {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 7h50m52.38687577s.",     "status": "RESOURCE_EXHAUSTED",     "details": [       {         "@type": "type.googleapis.com/google.rpc.Help"
+Quota-aware routing snapshot:
+  - Groq key 1: 45.9% measured (RPD 999/1000, TPM 3671/8000)
+  - DeepSeek key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: DeepSeek key 1
+fact check with retrieved evidence: DeepSeek key 1: DeepSeek HTTP 402: {"error":{"message":"Insufficient Balance (request_id: 5ba404ae-99a8-4a2b-aa10-418e74c012b2)","type":"insufficient_balance_error","param":null,"code":"invalid_request_error"}}
+Quota-aware routing snapshot:
+  - Groq key 1: 45.9% measured (RPD 999/1000, TPM 3671/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 1
+Fact check: 4 supported (4 with a cited source), 3 unsupported, 0 contradicted (overall revise); sentence coverage 100%.
+Quota-aware routing snapshot:
+  - Groq key 1: 45.9% measured (RPD 999/1000, TPM 3671/8000)
+  - OpenRouter key 1: 100.0% measured ($100 of $100 remaining)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1
+fact-check repair: OpenRouter key 1: OpenRouter returned an unreadable response: Provider response did not contain a complete JSON object.; body={'id': 'gen-1795997362-RmlW8yuewDZFlYrS7YcH', 'object': 'chat.completion', 'created': 1795997362, 'model': 'nvidia/nemotron-3.5-lightning:free', 'provider': 'Nvidia', 'system_fingerprint': None, 'service_tier': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': 'Here\'s a thinking process:\n\n1.  **Analyze User Input:**\n   - **Role:** Expert documentary writer and visual producer\n   - **Task:** Rewrite a documentary script to ensure every factual claim is supported by the source material\n   - **Rules:**\n     - Contradicted claims: Never restate, don\'
+Quota-aware routing snapshot:
+  - Groq key 1: 45.9% measured (RPD 999/1000, TPM 3671/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 2
+Closing CTA added to the final scene: Keep going with the playlist The Bigger Picture in 1 Minute.
+Quota-aware routing snapshot:
+  - Groq key 1: 45.9% measured (RPD 999/1000, TPM 3671/8000)
+  - OpenRouter key 1: 100.0% measured ($100 of $100 remaining)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1
+Quota-aware routing snapshot:
+  - Groq key 1: 45.9% measured (RPD 999/1000, TPM 3671/8000)
+  - OpenRouter key 1: 100.0% measured ($100 of $100 remaining)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1
+fact-check re-verification: OpenRouter key 1: OpenRouter returned an unreadable response: Provider response did not contain a complete JSON object.; body={'id': 'gen-1795997471-FrcOpSHZIqxQ8nrNvVGT', 'object': 'chat.completion', 'created': 1795997471, 'model': 'liquid/lfm-3-1.7b:free', 'provider': 'Liquid', 'system_fingerprint': None, 'service_tier': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': 'We need to process the claims and verify them using the source material. The source list includes multiple entries with IDs: S1, S2, S3, S4, S5, S6, S7, S8. Also there is a "SOURCE MATERIAL" which seems to be several paragraphs from Wikipedia pages (English). We\'ll have to match each claim to the appropriate
+Quota-aware routing snapshot:
+  - Groq key 1: 45.9% measured (RPD 999/1000, TPM 3671/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 1
+Fact check after repair 1: 5 supported, 0 unsupported, 0 contradicted.
+Fact check stored in fact_check.json (overall pass, 5 claim(s) checked).
+Pipeline stage started: voiceover_and_subtitle_generation
+4/8 Generating the verified voice-over and subtitles...
+Speechify catalogue name lookup failed on key slot 1: HTTP 403
+Speechify catalogue name lookup failed on key slot 1: HTTP 403
+Speechify rejected voice 'keenan_32'; trying the next configured voice id.
+Speechify rejected voice 'keenan'; trying the next configured voice id.
+Speechify rejected voice 'keenan-simba-english'; trying the next configured voice id.
+Speechify switched to voice 'geffen_32' after a voice-id rejection.
+Speechify VO sentence 1/8 rendered (7.03s).
+Speechify VO sentence 2/8 rendered (9.41s).
+Speechify VO sentence 3/8 rendered (9.45s).
+Speechify VO sentence 4/8 rendered (8.50s).
+Speechify VO sentence 5/8 rendered (7.78s).
+Speechify VO sentence 6/8 rendered (6.50s).
+Speechify VO sentence 7/8 rendered (5.24s).
+Speechify VO sentence 8/8 rendered (3.80s).
+Voice-over provider: Speechify (model simba-3.5, voice geffen_32, locale en-US).
+VO speaks 60.97s of narration, below the 70s format minimum. No silence padding is added; the script/delivery must be adjusted and the VO regenerated.
+VO audio check: 61.27s, mean -23.6 dBFS, peak -4.8 dBFS
+VO timeline ready: 61.27s (minimum 70s; no maximum duration).
+Voice-over speaks 60.97s of narration; extending the script (attempt 1/4) instead of padding with silence.
+Duration planning: 60.97s for 143 words (2.35 words/s); about 178 words are needed at this rate (no word limit is enforced).
+Quota-aware routing snapshot:
+  - Groq key 1: 45.9% measured (RPD 999/1000, TPM 3671/8000)
+  - OpenRouter key 1: 100.0% measured ($100 of $100 remaining)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1
+duration extension: OpenRouter key 1: OpenRouter returned an unreadable response: Provider response did not contain a complete JSON object.; body={'id': 'gen-1795997517-gWIR4gEXfnbUfNBpJAPx', 'object': 'chat.completion', 'created': 1795997517, 'model': 'recursive/flint-v1.0:free', 'provider': 'Recursive', 'system_fingerprint': None, 'service_tier': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': '{\n  "title": "The Hidden City Inside a Grain of Sand",\n  "hook": "What if an entire city lived inside a single grain of sand?",\n  "script": "An ant colony is a population of ants, typically from a single species, capable of maintaining their complete lifecycle. Ant colonies are eusocial, communal, and efficiently organized, and they re
+Quota-aware routing snapshot:
+  - Groq key 1: 45.9% measured (RPD 999/1000, TPM 3671/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 2
+Closing CTA added to the final scene: Keep going with the playlist The Bigger Picture in 1 Minute.
+Duration recovery: the provider returned 153 words (attempt 1/3, about 178 estimated); asking for more sourced detail.
+Quota-aware routing snapshot:
+  - Groq key 1: 45.9% measured (RPD 999/1000, TPM 3671/8000)
+  - OpenRouter key 1: 100.0% measured ($100 of $100 remaining)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1
+Closing CTA added to the final scene: Keep going with the playlist The Bigger Picture in 1 Minute.
+Duration recovery: script expanded to 205 words by OpenRouter key 1 (length is not judged by a word rule; the next voice-over is measured).
+Quota-aware routing snapshot:
+  - Groq key 1: 45.9% measured (RPD 999/1000, TPM 3671/8000)
+  - OpenRouter key 1: 100.0% measured ($100 of $100 remaining)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1
+claim extraction: OpenRouter key 1: OpenRouter returned an unreadable response: Provider response did not contain a complete JSON object.; body={'id': 'gen-1795997778-vKM6aXIy7vhq9Q5fZdHT', 'object': 'chat.completion', 'created': 1795997778, 'model': 'nvidia/nemotron-3.5-lightning:free', 'provider': 'Nvidia', 'system_fingerprint': None, 'service_tier': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': 'Here\'s a thinking process:\n\n1.  **Analyze the User\'s Request:**\n   - **Role:** Documentary fact-checking editor.\n   - **Task:** Read the complete narration and classify every sentence into exactly one of two lists: `claims` or `non_factual`.\n   - **Definitions:**\n     - `claims`: sentences
+Quota-aware routing snapshot:
+  - Groq key 1: 45.9% measured (RPD 999/1000, TPM 3671/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 1
+Quota-aware routing snapshot:
+  - Groq key 1: 45.9% measured (RPD 999/1000, TPM 3671/8000)
+  - OpenRouter key 1: 100.0% measured ($100 of $100 remaining)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1
+fact check: OpenRouter key 1: OpenRouter returned an unreadable response: Provider response did not contain a complete JSON object.; body={'id': 'gen-1795997837-TPCW1lOdU1dOla7dG0Ar', 'object': 'chat.completion', 'created': 1795997837, 'model': 'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free', 'provider': 'Nvidia', 'system_fingerprint': None, 'service_tier': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': 'We need to evaluate each claim against source material.\n\nLet\'s parse each claim:\n\n1. "An ant colony is a population of ants, usually from one species, that can maintain its complete life cycle."\n\nSource: In first source (Ant colony) says: "An ant colony is a population of an
+Quota-aware routing snapshot:
+  - Groq key 1: 45.9% measured (RPD 999/1000, TPM 3671/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 2
+Retrieved 1 additional source(s) for 2 rejected claim(s); re-verifying against the enriched brief.
+Quota-aware routing snapshot:
+  - Groq key 1: 45.9% measured (RPD 999/1000, TPM 3671/8000)
+  - OpenRouter key 1: 100.0% measured ($100 of $100 remaining)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1
+fact check with retrieved evidence: OpenRouter key 1: OpenRouter returned an unreadable response: Provider response did not contain a complete JSON object.; body={'id': 'gen-1795997949-K4CUey5RLhGKF4fb2uga', 'object': 'chat.completion', 'created': 1795997949, 'model': 'recursive/flint-v1.0:free', 'provider': 'Recursive', 'system_fingerprint': None, 'service_tier': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': 'We need answer only JSON object. Need process claims vs source. Must follow schema exactly. Need decide verdicts. We need be strict fact-checker, use source material/source list plus universal knowledge. Need no markdown, only valid JSON.\n\nWe need inspect claims and source material.\n\nWe need return 
+Quota-aware routing snapshot:
+  - Groq key 1: 45.9% measured (RPD 999/1000, TPM 3671/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 1
+Fact check: 9 supported (9 with a cited source), 4 unsupported, 0 contradicted (overall revise); sentence coverage 100%.
+Quota-aware routing snapshot:
+  - Groq key 1: 45.9% measured (RPD 999/1000, TPM 3671/8000)
+  - OpenRouter key 1: 100.0% measured ($100 of $100 remaining)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1
+Closing CTA added to the final scene: Keep going with the playlist The Bigger Picture in 1 Minute.
+Quota-aware routing snapshot:
+  - Groq key 1: 45.9% measured (RPD 999/1000, TPM 3671/8000)
+  - OpenRouter key 1: 100.0% measured ($100 of $100 remaining)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1
+Quota-aware routing snapshot:
+  - Groq key 1: 45.9% measured (RPD 999/1000, TPM 3671/8000)
+  - OpenRouter key 1: 100.0% measured ($100 of $100 remaining)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1
+fact-check re-verification: OpenRouter key 1: OpenRouter returned an unreadable response: Provider response did not contain a complete JSON object.; body={'id': 'gen-1795998219-5yS7tVOBzsZSWMV4oeNK', 'object': 'chat.completion', 'created': 1795998219, 'model': 'liquid/lfm-3-1.7b:free', 'provider': 'Liquid', 'system_fingerprint': None, 'service_tier': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': 'We need to process each claim and verify against the source material. We have SOURCE LIST with IDs S1-S9, but many are duplicates or similar. The source material is given under [en] sections for various topics.\n\nWe need to map claims 1-7 to evidence from sources. Let\'s parse the provided source material.\n
+Quota-aware routing snapshot:
+  - Groq key 1: 45.9% measured (RPD 999/1000, TPM 3671/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 2
+Fact check after repair 1: 7 supported, 0 unsupported, 0 contradicted.
+Speechify catalogue name lookup failed on key slot 1: HTTP 403
+Speechify catalogue name lookup failed on key slot 1: HTTP 403
+Speechify rejected voice 'keenan_32'; trying the next configured voice id.
+Speechify rejected voice 'keenan'; trying the next configured voice id.
+Speechify rejected voice 'keenan-simba-english'; trying the next configured voice id.
+Speechify switched to voice 'geffen_32' after a voice-id rejection.
+Speechify VO sentence 1/8 rendered (6.67s).
+Speechify VO sentence 2/8 rendered (9.23s).
+Speechify VO sentence 3/8 rendered (4.90s).
+Speechify VO sentence 4/8 rendered (7.45s).
+Speechify VO sentence 5/8 rendered (9.24s).
+Speechify VO sentence 6/8 rendered (8.69s).
+Speechify VO sentence 7/8 rendered (3.95s).
+Speechify VO sentence 8/8 rendered (3.80s).
+Voice-over provider: Speechify (model simba-3.5, voice geffen_32, locale en-US).
+VO speaks 57.17s of narration, below the 70s format minimum. No silence padding is added; the script/delivery must be adjusted and the VO regenerated.
+VO audio check: 57.47s, mean -23.5 dBFS, peak -4.8 dBFS
+VO timeline ready: 57.47s (minimum 70s; no maximum duration).
+Voice-over speaks 57.17s of narration; extending the script (attempt 2/4) instead of padding with silence.
+Duration planning: 57.17s for 138 words (2.41 words/s); about 183 words are needed at this rate (no word limit is enforced).
+Quota-aware routing snapshot:
+  - Groq key 1: 45.9% measured (RPD 999/1000, TPM 3671/8000)
+  - OpenRouter key 1: 100.0% measured ($100 of $100 remaining)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1
+Closing CTA added to the final scene: Keep going with the playlist The Bigger Picture in 1 Minute.
+Duration recovery: script expanded to 234 words by OpenRouter key 1 (length is not judged by a word rule; the next voice-over is measured).
+Quota-aware routing snapshot:
+  - Groq key 1: 45.9% measured (RPD 999/1000, TPM 3671/8000)
+  - OpenRouter key 1: 100.0% measured ($100 of $100 remaining)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1
+Quota-aware routing snapshot:
+  - Groq key 1: 45.9% measured (RPD 999/1000, TPM 3671/8000)
+  - OpenRouter key 1: 100.0% measured ($100 of $100 remaining)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1
+fact check: OpenRouter key 1: OpenRouter returned an unreadable response: Provider response did not contain a complete JSON object.; body={'id': 'gen-1795998329-xFYbR5FcC0ObgtljMMfZ', 'object': 'chat.completion', 'created': 1795998329, 'model': 'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free', 'provider': 'Nvidia', 'system_fingerprint': None, 'service_tier': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': 'We need to evaluate each claim against source material.\n\nClaim 1: "An ant colony is a population of ants, typically from a single species, that can maintain its complete life cycle from egg to adult, operating as a eusocial unit with overlapping generations and cooperative brood 
+Quota-aware routing snapshot:
+  - Groq key 1: 45.9% measured (RPD 999/1000, TPM 3671/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 1
+Fact check: 7 supported (7 with a cited source), 0 unsupported, 0 contradicted (overall pass); sentence coverage 100%.
+Speechify catalogue name lookup failed on key slot 1: HTTP 403
+Speechify catalogue name lookup failed on key slot 1: HTTP 403
+Speechify rejected voice 'keenan_32'; trying the next configured voice id.
+Speechify rejected voice 'keenan'; trying the next configured voice id.
+Speechify rejected voice 'keenan-simba-english'; trying the next configured voice id.
+Speechify switched to voice 'geffen_32' after a voice-id rejection.
+Speechify VO sentence 1/8 rendered (12.84s).
+Speechify VO sentence 2/8 rendered (15.76s).
+Speechify VO sentence 3/8 rendered (11.26s).
+Speechify VO sentence 4/8 rendered (12.51s).
+Speechify VO sentence 5/8 rendered (15.22s).
+Speechify VO sentence 6/8 rendered (14.67s).
+Speechify VO sentence 7/8 rendered (12.84s).
+Speechify VO sentence 8/8 rendered (3.80s).
+Voice-over provider: Speechify (model simba-3.5, voice geffen_32, locale en-US).
+VO audio check: 102.45s, mean -23.5 dBFS, peak -4.8 dBFS
+VO timeline ready: 102.45s (minimum 70s; no maximum duration).
+CTA verified in the audio: final spoken sentence ends at 102.15s (playlist The Bigger Picture in 1 Minute).
+Voice-over verified: 102.15s of narration (minimum 70s), ending with the spoken CTA: Keep going with the playlist The Bigger Picture in 1 Minute.
+Pipeline stage started: footage_search_download_and_visual_verification
+5/8 Searching, downloading and visually verifying footage...
+Footage request budget for 7 scene(s): Coverr=30, Internet Archive=240, Wikimedia Commons=200, NASA=240, Web Search=96, Google Search=61. Cached searches do not consume it.
+Footage discovery priority: Coverr native-vertical API -> Internet Archive -> Wikimedia Commons -> NASA -> Google Search direct reusable-video files. Coverr vertical/free/non-AI search is enabled via COVERR_API_KEY. Pexels/Pixabay remain disabled unless explicitly enabled.
+Visual verification enabled with automatic failover: Groq (1 key(s), qwen/qwen3.8-27b) -> OpenRouter (1 key(s), nvidia/nemotron-3.5-super-vl:free) -> OpenRouter backup model (google/gemma-4-31b-it:free) -> Gemini (1 key(s), gemini-3.8-flash) -> Cloudflare Workers AI (2 key pair(s), @cf/meta/llama-3.2-11b-vision-instruct). Minimum confidence=0.72.
+Visual readiness (footage stage): 4 usable route(s), 1 unavailable.
+  - Gemini key 1 (gemini-3.8-flash): daily/period quota exhausted; the route stays unavailable until its reset
+  + Groq key 1 (qwen/qwen3.8-27b): used the measurements recorded earlier in this run
+  + OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free): used the measurements recorded earlier in this run
+  + Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): used the measurements recorded earlier in this run
+  + Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): used the measurements recorded earlier in this run
+Scene 1: small-subject topic; searching a macro variant first (ant colony macro close up).
+Scene 1: semantic research plan (4 visual need(s)) added 3 need-specific query variant(s).
+Scene 1: applying metadata anchors independently to each of 8 search variants.
+  Coverr: 0 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'ant colony macro close' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'ant colony macro' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'ant colony' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'ant colony' produced 6 candidate(s).
+  Wikimedia Commons: 6 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: 0 candidate(s); source result cached.
+Openverse temporarily unavailable; persisted cooldown for 60s.
+  Openverse search unavailable for 'ant colony macro close': 404 Client Error: Not Found for url: https://api.openverse.org/v1/videos/?q=ant+colony+macro+close&page_size=10&license_type=commercial%2Cmodification
+  DuckDuckGo web discovery returned no usable result page (unknown).
+  Google web discovery returned no usable result page (unknown).
+  Web Search: 0 candidate(s); source result cached.
+  DuckDuckGo web discovery returned no usable result page (unknown).
+Web Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+  Google web discovery unavailable (rate_limited): 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Dant%2Bcolony%2Bmacro%2Bclose%2Bvideo%2B%2528%2522creati
+  Google Search: 0 candidate(s); source result cached.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'ant colony macro' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'ant colony' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: relaxed query 'ant' produced 1 candidate(s).
+  Internet Archive: 1 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'ant colony' produced 6 candidate(s).
+  Wikimedia Commons: 6 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: 1 video candidate(s).
+  Library of Congress: 1 candidate(s); source result cached.
+  Openverse: skipped during persisted cooldown (14s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (52s remaining); no stale cache available.
+  Google Search: 0 candidate(s); source result cached.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'ant macro' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: relaxed query 'ant' produced 1 candidate(s).
+  Internet Archive: 1 candidate(s); source result cached.
+  Wikimedia Commons: 20 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+Library of Congress rate-limited; persisted cooldown for 1200s (Retry-After respected when supplied).
+Library of Congress rate-limited; persisted cooldown for 1200s (Retry-After respected when supplied).
+  Library of Congress search unavailable for 'ant macro': 429 Client Error: Too Many Requests for url: https://www.loc.gov/search/?q=ant+macro&fo=json&fa=online-format%3Avideo&c=8
+  Openverse: skipped during persisted cooldown (12s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (50s remaining); no stale cache available.
+  Google Search: 0 candidate(s); source result cached.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'ant colony' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: relaxed query 'ant' produced 1 candidate(s).
+  Internet Archive: 1 candidate(s); source result cached.
+  Wikimedia Commons: 6 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (1196s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (7s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (45s remaining); no stale cache available.
+  Google Search: 0 candidate(s); source result cached.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 1 cached candidate(s) (independent source cache, age 188m).
+  Wikimedia Commons: 2 cached candidate(s) (independent source cache, age 188m).
+  NASA: 0 cached candidate(s) (independent source cache, age 188m).
+  Library of Congress: skipped during persisted cooldown (1192s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (4s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (42s remaining); no stale cache available.
+  Google Search: 0 candidate(s); source result cached.
+  Pixabay: 25 cached candidate(s) (independent source cache, age 188m).
+  Internet Archive: 1 cached candidate(s) (independent source cache, age 188m).
+  Wikimedia Commons: 2 cached candidate(s) (independent source cache, age 188m).
+  NASA: 0 cached candidate(s) (independent source cache, age 188m).
+  Library of Congress: skipped during persisted cooldown (1187s remaining); no stale cache available.
+Openverse temporarily unavailable; persisted cooldown for 60s.
+  Openverse search unavailable for 'ant working together': 404 Client Error: Not Found for url: https://api.openverse.org/v1/videos/?q=ant+working+together&page_size=10&license_type=commercial%2Cmodification
+  Web Search: skipped during persisted cooldown (37s remaining); no stale cache available.
+  Google Search: 0 candidate(s); source result cached.
+  Pixabay: 25 cached candidate(s) (independent source cache, age 188m).
+  Internet Archive: 2 cached candidate(s) (independent source cache, age 226m).
+  Wikimedia Commons: 14 cached candidate(s) (independent source cache, age 226m).
+  NASA: 0 cached candidate(s) (independent source cache, age 226m).
+  Library of Congress: 8 cached candidate(s) (independent source cache, age 225m).
+  Openverse: skipped during persisted cooldown (55s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (32s remaining); no stale cache available.
+  Google Search: 0 candidate(s); source result cached.
+  Pixabay: 25 cached candidate(s) (independent source cache, age 225m).
+  Source deduplication: 1 duplicate candidate(s) removed.
+  Internet Archive: 0 cached candidate(s) (independent source cache, age 225m).
+  Wikimedia Commons: 3 cached candidate(s) (independent source cache, age 225m).
+  NASA: 0 cached candidate(s) (independent source cache, age 225m).
+  Library of Congress: 3 cached candidate(s) (independent source cache, age 225m).
+  Openverse: skipped during persisted cooldown (50s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (27s remaining); no stale cache available.
+  Google Search: 0 candidate(s); source result cached.
+  Pixabay: 25 cached candidate(s) (independent source cache, age 224m).
+Scene 1: footage discovery summary — strict=209, relaxed=0, ranked=21, partial-metadata-for-visual-review=4, visual-check-limit=26; filtered=metadata:68, resolution:8, relevance:3, context:9, license:1
+Scene 1: portrait metadata hints=0; orientation deferred to downloaded-file ffprobe=7.
+Scene 1: 75 metadata-qualified candidate(s) across 8 search variants; checking up to 7 candidates.
+  Candidate rank 1: Wikimedia Commons ID=48428139 score=1.00 match=2/2 query='ant colony' metadata=File:A Spring Morning with a Carpenter Ant Colony in an Old Fir Stump in East Knox Mountain Park.webm A Spring Morning with a Carpenter Ant Colony in an Old Fir
+  Candidate rank 2: Internet Archive ID=miteiya-kya-kalyug-ka-ant-hone-wala-hai_202007 score=0.92 match=1/1 query='ant close up' metadata=Miteiya Kya Kalyug Ka Ant Hone Wala Hai <span style="color:rgb(3,3,3);font-family:Roboto, Arial, sans-serif;font-size:14px;white-space:pre-wrap;background-color
+  Candidate rank 3: Pixabay ID=35564 score=0.91 match=2/2 query='ant colony' metadata=wood ants, ants, creepy-crawlies, sonnung, insects, ant people, crawl, wood ant colony, animals, Germany, Baden-Württemberg, Süßen https://pixabay.com/videos/id
+  Candidate rank 4: Wikimedia Commons ID=42598820 score=1.00 match=2/2 query='ant colony' metadata=File:Large ant colony.webm Large ant colony 
+  Candidate rank 5: Pixabay ID=4165 score=0.91 match=2/2 query='ant colony' metadata=ants, swarmflight, young queens, male, sex animals, swarm out, swarm, insects, wood ant colony, winged male, winged females, winged queens, ant people, wood ant
+Scene 1: candidate download budget=900 MB (metadata relevance 1.00).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 45.9% measured (RPD 999/1000, TPM 3671/8000)
+  - OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free): 100.0% measured ($100 of $100 remaining)
+  - OpenRouter key 1 (google/gemma-4-31b-it:free): 100.0% measured ($100 of $100 remaining)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free)
+Visual verifier: quota-aware selection -> OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) (attempt 1/3)...
+Visual verifier: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) returned REJECT (0.85).
+Scene 1: visual check 1/7 via OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) — REJECT (0.85): The frames show only a decaying tree stump in a forest; no ants or ant colony activity are visible, so the required main subject is absent despite metadata mentioning a carpenter ant colony.
+Scene 1: candidate download budget=900 MB (metadata relevance 0.92).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 45.9% measured (RPD 999/1000, TPM 3671/8000)
+  - OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free): 100.0% measured ($100 of $100 remaining)
+  - OpenRouter key 1 (google/gemma-4-31b-it:free): 100.0% measured ($100 of $100 remaining)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1 (google/gemma-4-31b-it:free)
+Visual verifier: quota-aware selection -> OpenRouter key 1 (google/gemma-4-31b-it:free) (attempt 1/3)...
+Visual verifier OpenRouter key 1 (google/gemma-4-31b-it:free) returned HTTP 429; temporary rate limit; retry after provider reset. It will be reconsidered after 45s. Detail: OpenRouter visual verification HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"Google AI Studio","is_byok":false,"provider_error_code":"429","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your ow
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 45.9% measured (RPD 999/1000, TPM 3671/8000)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)
+Visual verifier: quota-aware selection -> Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
+Visual verifier Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) reported no evidence (confidence 0.00, 1/3); asking the next verifier.
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 45.9% measured (RPD 999/1000, TPM 3671/8000)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)
+Visual verifier: quota-aware selection -> Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
+Visual verifier Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) reported no evidence (confidence 0.00, 1/3); asking the next verifier.
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 45.9% measured (RPD 999/1000, TPM 3671/8000)
+  Selected next: Groq key 1 (qwen/qwen3.8-27b)
+Visual verifier: quota-aware selection -> Groq key 1 (qwen/qwen3.8-27b) (attempt 1/3)...
+Visual verifier: Groq key 1 (qwen/qwen3.8-27b) rejected this candidate (confidence 0.00): The frames show a classical painting of a human figure, not ants or an ant colony. The source metadata is about a religious topic (Kalyug) and does not support the visual query.
+Scene 1: visual check 2/7 via Groq key 1 (qwen/qwen3.8-27b) — REJECT (0.00): The frames show a classical painting of a human figure, not ants or an ant colony. The source metadata is about a religious topic (Kalyug) and does not support the visual query.
+Scene 1: candidate download budget=900 MB (metadata relevance 0.91).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 53.9% measured (RPD 999/1000, TPM 4313/8000)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Groq key 1 (qwen/qwen3.8-27b)
+Visual verifier: quota-aware selection -> Groq key 1 (qwen/qwen3.8-27b) (attempt 1/3)...
+Visual verifier: Groq key 1 (qwen/qwen3.8-27b) returned PASS (1.00).
+Scene 1: visual check 3/7 via Groq key 1 (qwen/qwen3.8-27b) — PASS (1.00): The frames clearly show a dense cluster of wood ants, which directly matches the primary visual query for an ant colony. The source metadata explicitly identifies the footage as a 'wood ant colony' in Germany, supporting
+Quota-aware routing snapshot:
+  - Groq crop tracker key 1 (qwen/qwen3.8-27b): 14.0% measured (RPD 998/1000, TPM 1119/8000)
+  - OpenRouter crop tracker key 1 (nvidia/nemotron-3.5-super-vl:free): 100.0% measured ($100 of $100 remaining)
+  Selected next: OpenRouter crop tracker key 1 (nvidia/nemotron-3.5-super-vl:free)
+Crop planner: OpenRouter crop tracker key 1 (nvidia/nemotron-3.5-super-vl:free) receives 6 sampled frame(s) in 2 request(s) of at most 4 image(s).
+Smart crop planner: OpenRouter crop tracker key 1 (nvidia/nemotron-3.5-super-vl:free) tracked 6 frame(s) for 'wood ant colony swarming over forest floor debris' via batched_multi_request; all boxes fit inside 9:16.
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 14.0% measured (RPD 998/1000, TPM 1119/8000)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)
+Visual verifier: quota-aware selection -> Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
+Visual verifier Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) reported no evidence (confidence 0.00, 2/3); asking the next verifier.
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 14.0% measured (RPD 998/1000, TPM 1119/8000)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)
+Visual verifier: quota-aware selection -> Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
+Visual verifier: Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) rejected this candidate (confidence 0.00): a large group of ants in close-up
+Scene 1: post-crop verification via Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) — REJECT (0.00): a large group of ants in close-up
+Scene 1: candidate download budget=900 MB (metadata relevance 1.00).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 14.0% measured (RPD 998/1000, TPM 1119/8000)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)
+Visual verifier: quota-aware selection -> Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
+Visual verifier: Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) rejected this candidate (confidence 0.00): a large group of ants on the ground
+Scene 1: visual check 4/7 via Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) — REJECT (0.00): a large group of ants on the ground
+Scene 1: candidate download budget=900 MB (metadata relevance 0.91).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 14.0% measured (RPD 998/1000, TPM 1119/8000)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)
+Visual verifier: quota-aware selection -> Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
+Visual verifier Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) reported no evidence (confidence 0.00, 2/3); asking the next verifier.
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 14.0% measured (RPD 998/1000, TPM 1119/8000)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)
+Visual verifier: quota-aware selection -> Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
+Visual verifier Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) gave no evidence for 3 candidate(s); retiring this route.
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 14.0% measured (RPD 998/1000, TPM 1119/8000)
+  Selected next: Groq key 1 (qwen/qwen3.8-27b)
+Visual verifier: quota-aware selection -> Groq key 1 (qwen/qwen3.8-27b) (attempt 1/3)...
+Visual verifier: Groq key 1 (qwen/qwen3.8-27b) returned PASS (0.95).
+Scene 1: visual check 5/7 via Groq key 1 (qwen/qwen3.8-27b) — PASS (0.95): The frames clearly show a dense swarm of winged ants (alates) emerging from a tree stump, which directly matches the primary visual query for an ant colony and the specific metadata tags for 'wood ant colony' and 'swarmf
+Quota-aware routing snapshot:
+  - Groq crop tracker key 1 (qwen/qwen3.8-27b): 22.2% measured (RPD 997/1000, TPM 1779/8000)
+  - OpenRouter crop tracker key 1 (nvidia/nemotron-3.5-super-vl:free): 100.0% measured ($100 of $100 remaining)
+  Selected next: OpenRouter crop tracker key 1 (nvidia/nemotron-3.5-super-vl:free)
+Crop planner: OpenRouter crop tracker key 1 (nvidia/nemotron-3.5-super-vl:free) receives 6 sampled frame(s) in 2 request(s) of at most 4 image(s).
+Vertical framing: OpenRouter crop tracker key 1 (nvidia/nemotron-3.5-super-vl:free) kept the whole frame for 'wood ant colony on tree stump'; a 9:16 crop would have cut the subject (Sample 1: the subject spans 86% of the frame width, wider than the 32% a 9:16 crop keeps, so the whole frame is shown instead of cutting the subject.).
+Scene 1: post-crop verification via whole-frame fit (no crop) — PASS (0.95): The complete frame is rendered, so no verified content is cut away.
+Scene 1: accepted Pixabay metadata=0.91, visual confidence=0.95 — ants, swarmflight, young queens, male, sex animals, swarm out, swarm, insects, wood ant colony, winged male, winged females, winged queens, 
+Scene 2: small-subject topic; searching a macro variant first (ant workers macro close up).
+Scene 2: semantic research plan (4 visual need(s)) added 3 need-specific query variant(s).
+Scene 2: applying metadata anchors independently to each of 8 search variants.
+  Coverr: 0 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'ant workers macro close' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'ant workers macro' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'ant workers' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'ant workers' produced 3 candidate(s).
+  Wikimedia Commons: 3 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (986s remaining); no stale cache available.
+Openverse temporarily unavailable; persisted cooldown for 60s.
+  Openverse search unavailable for 'ant workers macro close': 404 Client Error: Not Found for url: https://api.openverse.org/v1/videos/?q=ant+workers+macro+close&page_size=10&license_type=commercial%2Cmodification
+  DuckDuckGo web discovery returned no usable result page (unknown).
+Web Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+  Google web discovery unavailable (rate_limited): 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Dant%2Bworkers%2Bmacro%2Bclose%2Bvideo%2B%2528%2522creat
+  Web Search: source entered cooldown mid-search; partial results were not cached.
+Google Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+Google Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+  Google Search search unavailable for 'ant workers macro close': 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Dant%2Bworkers%2Bmacro%2Bclose%2Bfiletype%253Amp4%2B%2528%2522public%2Bdomain%2522%2BOR%2B%2522Creative%2BCommons%2522%2BOR%2BCC0%2BOR%2B%2522CC%2BBY%2522%2529%26num%3D30%26filter%3D0&q=EgQE8sVCGJeIs9gGIjCZXIS0PNHs3rr_ZNFqp1rQ8x0s3TRwtE2so3TQOJfQd8nfz9n95exRegUsAGYkUv4yAnJSWgFDYIbU5u-UsZHBrgE
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'ant workers' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: relaxed query 'ant' produced 1 candidate(s).
+  Internet Archive: 1 candidate(s); source result cached.
+  Wikimedia Commons: 3 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (980s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (55s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (88s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (88s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 1 cached candidate(s) (independent source cache, age 4m).
+  Wikimedia Commons: 20 cached candidate(s) (independent source cache, age 4m).
+  NASA: 0 cached candidate(s) (independent source cache, age 4m).
+  Library of Congress: skipped during persisted cooldown (980s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (55s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (88s remaining); no stale cache available.
+  Google Search: 0 cached candidate(s) (independent source cache, age 4m).
+  Pixabay: 25 cached candidate(s) (independent source cache, age 4m).
+  Internet Archive: 30 item(s) matched 'ant nest workers' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'ant nest' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: relaxed query 'ant' produced 1 candidate(s).
+  Internet Archive: 1 candidate(s); source result cached.
+  Wikimedia Commons: 1 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (977s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (52s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (84s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (85s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 2 cached candidate(s) (independent source cache, age 231m).
+  Wikimedia Commons: 19 cached candidate(s) (independent source cache, age 231m).
+  NASA: 6 cached candidate(s) (independent source cache, age 231m).
+  Library of Congress: 8 cached candidate(s) (independent source cache, age 231m).
+  Openverse: skipped during persisted cooldown (51s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (84s remaining); no stale cache available.
+  Google Search: serving 0 stale cached candidate(s) while source cools down (85s remaining).
+  Pixabay: 25 cached candidate(s) (independent source cache, age 231m).
+  Internet Archive: 30 item(s) matched 'workers ant' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: relaxed query 'ant' produced 1 candidate(s).
+  Internet Archive: 1 candidate(s); source result cached.
+  Wikimedia Commons: 13 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (974s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (49s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (82s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (82s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 2 cached candidate(s) (independent source cache, age 229m).
+  Wikimedia Commons: 14 cached candidate(s) (independent source cache, age 229m).
+  NASA: 0 cached candidate(s) (independent source cache, age 229m).
+  Library of Congress: 8 cached candidate(s) (independent source cache, age 229m).
+  Openverse: skipped during persisted cooldown (49s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (81s remaining); no stale cache available.
+  Google Search: 0 cached candidate(s) (independent source cache, age 3m).
+  Pixabay: 25 cached candidate(s) (independent source cache, age 229m).
+  Source deduplication: 1 duplicate candidate(s) removed.
+  Internet Archive: 0 cached candidate(s) (independent source cache, age 229m).
+  Wikimedia Commons: 3 cached candidate(s) (independent source cache, age 229m).
+  NASA: 0 cached candidate(s) (independent source cache, age 229m).
+  Library of Congress: 3 cached candidate(s) (independent source cache, age 228m).
+  Openverse: skipped during persisted cooldown (49s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (81s remaining); no stale cache available.
+  Google Search: 0 cached candidate(s) (independent source cache, age 3m).
+  Pixabay: 25 cached candidate(s) (independent source cache, age 228m).
+Scene 2: footage discovery summary — strict=208, relaxed=0, ranked=22, partial-metadata-for-visual-review=7, visual-check-limit=26; filtered=metadata:100, resolution:16, duration:1, relevance:2, context:6, license:4
+Scene 2: portrait metadata hints=0; orientation deferred to downloaded-file ffprobe=7.
+Scene 2: 88 metadata-qualified candidate(s) across 8 search variants; checking up to 8 candidates.
+  Candidate rank 1: Wikimedia Commons ID=73108379 score=1.00 match=1/1 query='ant' metadata=File:Ant in Slow Motion.webm Ant in slow motion. Photographed with a 10x macro lens. Unidentified Formicidae Videos of 2018 Videos of Formicidae
+  Candidate rank 2: Internet Archive ID=miteiya-kya-kalyug-ka-ant-hone-wala-hai_202007 score=0.90 match=1/1 query='ant' metadata=Miteiya Kya Kalyug Ka Ant Hone Wala Hai <span style="color:rgb(3,3,3);font-family:Roboto, Arial, sans-serif;font-size:14px;white-space:pre-wrap;background-color
+  Candidate rank 3: Pixabay ID=346605 score=0.91 match=2/2 query='ant workers' metadata=ants, ant nest, workers, insects, fauna, savage, animals https://pixabay.com/videos/id-346605/
+  Candidate rank 4: NASA ID=Paul Rudd Video - Horizontal score=0.70 match=1/1 query='ant' metadata=Paul Rudd Explores the Quantum Realm with NASA Journey into the quantum realm with Paul Rudd! The “Ant-Man and the Wasp: Quantumania” actor and NASA quantum phy
+  Candidate rank 5: Wikimedia Commons ID=116234697 score=1.00 match=1/1 query='ant' metadata=File:Ant trail on concrete kerb.webm Ants running to and from the camera on a concrete kerb 
+Scene 2: candidate download budget=900 MB (metadata relevance 1.00).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 22.2% measured (RPD 997/1000, TPM 1779/8000)
+  - OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free): 100.0% measured ($100 of $100 remaining)
+  - OpenRouter key 1 (google/gemma-4-31b-it:free): 100.0% measured ($100 of $100 remaining)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free)
+Visual verifier: quota-aware selection -> OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) (attempt 1/3)...
+Visual verifier: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) returned PASS (0.92).
+Scene 2: visual check 1/8 via OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) — PASS (0.92): The frames clearly show an ant moving across a textured surface, matching the primary visual query of ant workers; metadata identifies the footage as an ant photographed with a macro lens, supporting the subject without 
+Quota-aware routing snapshot:
+  - Groq crop tracker key 1 (qwen/qwen3.8-27b): 22.2% measured (RPD 997/1000, TPM 1779/8000)
+  - OpenRouter crop tracker key 1 (nvidia/nemotron-3.5-super-vl:free): 100.0% measured ($100 of $100 remaining)
+  - OpenRouter crop tracker key 1 (google/gemma-4-31b-it:free): 100.0% measured ($100 of $100 remaining)
+  Selected next: OpenRouter crop tracker key 1 (google/gemma-4-31b-it:free)
+Crop planner: OpenRouter crop tracker key 1 (google/gemma-4-31b-it:free) receives 6 sampled frame(s) in 2 request(s) of at most 4 image(s).
+Crop planner OpenRouter crop tracker key 1 (google/gemma-4-31b-it:free) failed (rate_limit_temporary): OpenRouter visual verification HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"Google AI Studio","is_byok":false,"provider_error_code":"429","limit_source":"u
+Quota-aware routing snapshot:
+  - Groq crop tracker key 1 (qwen/qwen3.8-27b): 22.2% measured (RPD 997/1000, TPM 1779/8000)
+  - OpenRouter crop tracker key 1 (nvidia/nemotron-3.5-super-vl:free): 100.0% measured ($100 of $100 remaining)
+  Selected next: OpenRouter crop tracker key 1 (nvidia/nemotron-3.5-super-vl:free)
+Crop planner: OpenRouter crop tracker key 1 (nvidia/nemotron-3.5-super-vl:free) receives 6 sampled frame(s) in 2 request(s) of at most 4 image(s).
+Crop planner: merged tracking from OpenRouter crop tracker key 1 (nvidia/nemotron-3.5-super-vl:free) was inconsistent (subject centre jumped 0.95 of the frame width between samples 4 and 5); using a representative frame.
+Smart crop planner: OpenRouter crop tracker key 1 (nvidia/nemotron-3.5-super-vl:free) tracked 2 frame(s) for 'ant worker on textured surface' via representative_frame; all boxes fit inside 9:16.
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 22.2% measured (RPD 997/1000, TPM 1779/8000)
+  - OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free): 100.0% measured ($100 of $100 remaining)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free)
+Visual verifier: quota-aware selection -> OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) (attempt 1/3)...
+Visual verifier: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) returned REJECT (0.95).
+Scene 2: post-crop verification via OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) — REJECT (0.95): The sampled frames show only a blurry, grainy textured surface with no clearly visible ant or insect subject; metadata references an ant video but the visible footage does not show the required main s
+Scene 2: candidate download budget=900 MB (metadata relevance 0.90).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 22.2% measured (RPD 997/1000, TPM 1779/8000)
+  - OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free): 100.0% measured ($100 of $100 remaining)
+  - OpenRouter key 1 (google/gemma-4-31b-it:free): 100.0% measured ($100 of $100 remaining)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1 (google/gemma-4-31b-it:free)
+Visual verifier: quota-aware selection -> OpenRouter key 1 (google/gemma-4-31b-it:free) (attempt 1/3)...
+Visual verifier OpenRouter key 1 (google/gemma-4-31b-it:free) returned HTTP 429; temporary rate limit; retry after provider reset. It will be reconsidered after 45s. Detail: OpenRouter visual verification HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"Google AI Studio","is_byok":false,"provider_error_code":"429","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your ow
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 22.2% measured (RPD 997/1000, TPM 1779/8000)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)
+Visual verifier: quota-aware selection -> Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
+Visual verifier: Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) rejected this candidate (confidence 0.00): The image shows a person in a white shirt, not ants.
+Scene 2: visual check 2/8 via Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) — REJECT (0.00): The image shows a person in a white shirt, not ants.
+Scene 2: candidate download budget=900 MB (metadata relevance 0.91).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 22.2% measured (RPD 997/1000, TPM 1779/8000)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)
+Visual verifier: quota-aware selection -> Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
+Visual verifier: Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) rejected this candidate (confidence 0.00): the image shows a hole in the ground with ants inside
+Scene 2: visual check 3/8 via Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) — REJECT (0.00): the image shows a hole in the ground with ants inside
+Scene 2: candidate download budget=180 MB (metadata relevance 0.70).
+Scene 2: candidate rejected/skipped (NASA): Downloaded source is neither native 9:16 nor a supported landscape source for content-aware reframing: 640x360 (aspect 1.7778).
+Scene 2: candidate download budget=900 MB (metadata relevance 1.00).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 22.2% measured (RPD 997/1000, TPM 1779/8000)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)
+Visual verifier: quota-aware selection -> Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
+Visual verifier: Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) rejected this candidate (confidence 0.00): small black insects on a light-colored surface
+Scene 2: visual check 5/8 via Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) — REJECT (0.00): small black insects on a light-colored surface
+Scene 2: candidate download budget=900 MB (metadata relevance 0.90).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 22.2% measured (RPD 997/1000, TPM 1779/8000)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)
+Visual verifier: quota-aware selection -> Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
+Visual verifier: Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) rejected this candidate (confidence 0.00): the image shows a large group of ants, likely workers, in a natural setting
+Scene 2: visual check 6/8 via Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) — REJECT (0.00): the image shows a large group of ants, likely workers, in a natural setting
+Scene 2: candidate download budget=900 MB (metadata relevance 1.00).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 22.2% measured (RPD 997/1000, TPM 1779/8000)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)
+Visual verifier: quota-aware selection -> Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
+Visual verifier: Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) rejected this candidate (confidence 0.00): the subject is a wasp, not an ant
+Scene 2: visual check 7/8 via Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) — REJECT (0.00): the subject is a wasp, not an ant
+Scene 2: candidate download budget=900 MB (metadata relevance 0.90).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 22.2% measured (RPD 997/1000, TPM 1779/8000)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)
+Visual verifier: quota-aware selection -> Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
+Visual verifier: Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) rejected this candidate (confidence 0.00): small black insects on the ground
+Scene 2: visual check 8/8 via Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) — REJECT (0.00): small black insects on the ground
+Scene 2: candidate download budget=180 MB (metadata relevance 0.30).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 22.2% measured (RPD 997/1000, TPM 1779/8000)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)
+Visual verifier: quota-aware selection -> Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
+Visual verifier: Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) rejected this candidate (confidence 0.00): the image shows a beekeeper holding a frame of bees, not ants
+Scene 2: visual check 9/8 via Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) — REJECT (0.00): the image shows a beekeeper holding a frame of bees, not ants
+Scene 2: candidate download budget=180 MB (metadata relevance 0.27).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 22.2% measured (RPD 997/1000, TPM 1779/8000)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)
+Visual verifier: quota-aware selection -> Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
+Visual verifier: Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) rejected this candidate (confidence 0.00): there is no ant worker visible in the image
+Scene 2: visual check 10/8 via Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) — REJECT (0.00): there is no ant worker visible in the image
+Scene 2: candidate download budget=180 MB (metadata relevance 0.12).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 22.2% measured (RPD 997/1000, TPM 1779/8000)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)
+Visual verifier: quota-aware selection -> Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
+Visual verifier: Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) rejected this candidate (confidence 0.00): the image shows an ant's head
+Scene 2: visual check 11/8 via Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) — REJECT (0.00): the image shows an ant's head
+Scene 2: candidate download budget=180 MB (metadata relevance 0.12).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 22.2% measured (RPD 997/1000, TPM 1779/8000)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)
+Visual verifier: quota-aware selection -> Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
+Visual verifier Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) gave no evidence for 3 candidate(s); retiring this route.
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 22.2% measured (RPD 997/1000, TPM 1779/8000)
+  Selected next: Groq key 1 (qwen/qwen3.8-27b)
+Visual verifier: quota-aware selection -> Groq key 1 (qwen/qwen3.8-27b) (attempt 1/3)...
+Visual verifier: Groq key 1 (qwen/qwen3.8-27b) returned REJECT (0.05).
+Scene 2: visual check 12/8 via Groq key 1 (qwen/qwen3.8-27b) — REJECT (0.05): The frames show a forest floor with dry leaves, twigs, and green stems, but no ants are visible. The primary visual query requires the main subject (ants) to be clearly visible, which is not the case here.
+Scene 2: candidate download budget=180 MB (metadata relevance 0.12).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 59.3% measured (RPD 998/1000, TPM 4746/8000)
+  Selected next: Groq key 1 (qwen/qwen3.8-27b)
+Visual verifier: quota-aware selection -> Groq key 1 (qwen/qwen3.8-27b) (attempt 1/3)...
+Visual verifier: Groq key 1 (qwen/qwen3.8-27b) returned REJECT (0.95).
+Scene 2: visual check 13/8 via Groq key 1 (qwen/qwen3.8-27b) — REJECT (0.95): The frames show a forest floor with leaf litter and green foliage, but no ants are visible in any of the sampled frames. The primary visual query requires the main subject (ants) to be visible.
+Scene 2: candidate download budget=180 MB (metadata relevance 0.06).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 15.5% measured (RPD 997/1000, TPM 1238/8000)
+  Selected next: Groq key 1 (qwen/qwen3.8-27b)
+Visual verifier: quota-aware selection -> Groq key 1 (qwen/qwen3.8-27b) (attempt 1/3)...
+Visual verifier Groq key 1 (qwen/qwen3.8-27b) has no quota left (daily/period quota exhausted; the route stays unavailable until its reset); parking this route. Detail: Groq visual verification HTTP 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 196758, Requested 3322. Please try again in 34.56s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing","type":"tokens","code":"rate_limit_exceeded"}} 
+All remaining visual routes are temporarily cooling down; waiting 1.8s for quota/service recovery (budget remaining 600.0s).
+Quota-aware routing snapshot:
+  - OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free): 100.0% measured ($100 of $100 remaining)
+  Selected next: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free)
+Visual verifier: quota-aware selection -> OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) (attempt 1/3)...
+Visual verifier: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) returned REJECT (0.95).
+Scene 2: visual check 14/8 via OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) — REJECT (0.95): The frames show a honey bee on yellow oilseed rape blossoms, not ant workers; metadata confirms bee/pollination subject matter, so the primary visual query is absent.
+Scene 2: skipping remaining Library of Congress candidates during its 752s rate-limit cooldown.
+Scene 2: initial candidates exhausted; starting one rejection-guided search retry with 2 targeted query variant(s).
+  Coverr: 0 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'ant macro closeup natural leaf detailed footage' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: relaxed query 'ant macro closeup' produced 1 candidate(s).
+  Internet Archive: 1 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'ant macro' produced 20 candidate(s).
+  Wikimedia Commons: 20 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (746s remaining); no stale cache available.
+Openverse temporarily unavailable; persisted cooldown for 60s.
+  Openverse search unavailable for 'ant macro closeup on natural leaf detailed footage': 404 Client Error: Not Found for url: https://api.openverse.org/v1/videos/?q=ant+macro+closeup+on+natural+leaf+detailed+footage&page_size=10&license_type=commercial%2Cmodification
+  DuckDuckGo web discovery returned no usable result page (unknown).
+Web Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+  Google web discovery unavailable (rate_limited): 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Dant%2Bmacro%2Bcloseup%2Bon%2Bnatural%2Bleaf%2Bdetailed%
+  Web Search: source entered cooldown mid-search; partial results were not cached.
+Google Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+Google Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+  Google Search search unavailable for 'ant macro closeup on natural leaf detailed footage': 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Dant%2Bmacro%2Bcloseup%2Bon%2Bnatural%2Bleaf%2Bdetailed%2Bfootage%2Bfiletype%253Amp4%2B%2528%2522public%2Bdomain%2522%2BOR%2B%2522Creative%2BCommons%2522%2BOR%2BCC0%2BOR%2B%2522CC%2BBY%2522%2529%26num%3D30%26filter%3D0&q=EgQE8sVCGIeKs9gGIjD64t2Z4VB6Yhx8Gkp7Zy9A5ANvfvfdOQPdHV7eXpeqrakzucM7A4GJP4VdcZzk4RIyAnJSWgFDYIzwgpC1numiRg
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'wild ant crawling plant macro documentary video' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'wild ant crawling' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'wild ant' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'wild ant' produced 2 candidate(s).
+  Wikimedia Commons: 2 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (734s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (49s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (81s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (82s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+Scene 2: adaptive retry found 14 untried candidate(s); checking up to 4 of them.
+Scene 2: candidate download budget=900 MB (metadata relevance 0.88).
+Quota-aware routing snapshot:
+  - OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free): 100.0% measured ($100 of $100 remaining)
+  - OpenRouter key 1 (google/gemma-4-31b-it:free): 100.0% measured ($100 of $100 remaining)
+  Selected next: OpenRouter key 1 (google/gemma-4-31b-it:free)
+Visual verifier: quota-aware selection -> OpenRouter key 1 (google/gemma-4-31b-it:free) (attempt 1/3)...
+Visual verifier OpenRouter key 1 (google/gemma-4-31b-it:free) returned HTTP 429; temporary rate limit; retry after provider reset. It will be reconsidered after 45s. Detail: OpenRouter visual verification HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"Google AI Studio","is_byok":false,"provider_error_code":"429","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your ow
+All remaining visual routes are temporarily cooling down; waiting 45.2s for quota/service recovery (budget remaining 600.0s).
+Quota-aware routing snapshot:
+  - OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free): 100.0% measured ($100 of $100 remaining)
+  Selected next: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free)
+Visual verifier: quota-aware selection -> OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) (attempt 1/3)...
+Visual verifier: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) returned PASS (0.92).
+Scene 2: visual check 15/22 via OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) — PASS (0.92): The frames clearly show multiple reddish-brown ants moving across a rough surface, matching the primary visual query for ant workers. The source metadata explicitly tags ant, red ant, and active, supporting the visible s
+Quota-aware routing snapshot:
+  - OpenRouter crop tracker key 1 (nvidia/nemotron-3.5-super-vl:free): 100.0% measured ($100 of $100 remaining)
+  Selected next: OpenRouter crop tracker key 1 (nvidia/nemotron-3.5-super-vl:free)
+Crop planner: OpenRouter crop tracker key 1 (nvidia/nemotron-3.5-super-vl:free) receives 6 sampled frame(s) in 2 request(s) of at most 4 image(s).
+Crop planner: merged tracking from OpenRouter crop tracker key 1 (nvidia/nemotron-3.5-super-vl:free) was inconsistent (subject width changed 0.47 of the frame between samples 2 and 3); using a representative frame.
+Vertical framing: OpenRouter crop tracker key 1 (nvidia/nemotron-3.5-super-vl:free) kept the whole frame for 'group of red ants crawling on textured bark'; a 9:16 crop would have cut the subject (Sample 1: the subject spans 100% of the frame width, wider than the 32% a 9:16 crop keeps, so the whole frame is shown instead of cutting the subject.).
+Scene 2: post-crop verification via whole-frame fit (no crop) — PASS (0.92): The complete frame is rendered, so no verified content is cut away.
+Scene 2: accepted Pixabay metadata=0.88, visual confidence=0.92 — ant, nighttime, active, red ant, red, bite https://pixabay.com/videos/id-2800/
+Scene 3: small-subject topic; searching a macro variant first (ant queen macro close up).
+Scene 3: semantic research plan (4 visual need(s)) added 3 need-specific query variant(s).
+Scene 3: applying metadata anchors independently to each of 8 search variants.
+  Coverr: 0 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'ant queen macro close' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'ant queen macro' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'ant queen' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'ant queen' produced 4 candidate(s).
+  Wikimedia Commons: 4 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (662s remaining); no stale cache available.
+Openverse temporarily unavailable; persisted cooldown for 60s.
+  Openverse search unavailable for 'ant queen macro close': 404 Client Error: Not Found for url: https://api.openverse.org/v1/videos/?q=ant+queen+macro+close&page_size=10&license_type=commercial%2Cmodification
+  Web Search: skipped during persisted cooldown (9s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (10s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'queen ant macro' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'queen ant' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'queen' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'queen ant' produced 3 candidate(s).
+  Wikimedia Commons: 3 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (657s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (55s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (4s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (5s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'queen macro' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'queen' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: 2 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (654s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (52s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (2s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (2s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'queen ant' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'queen' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: 3 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (652s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (50s remaining); no stale cache available.
+  DuckDuckGo web discovery returned no usable result page (unknown).
+Web Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+  Google web discovery unavailable (rate_limited): 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Dqueen%2Bant%2Bvideo%2B%2528%2522creative%2Bcommons%2522
+  Web Search: source entered cooldown mid-search; partial results were not cached.
+Google Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+Google Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+  Google Search search unavailable for 'queen ant': 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Dqueen%2Bant%2Bfiletype%253Amp4%2B%2528%2522public%2Bdomain%2522%2BOR%2B%2522Creative%2BCommons%2522%2BOR%2BCC0%2BOR%2B%2522CC%2BBY%2522%2529%26num%3D30%26filter%3D0&q=EgQE8sVCGOSKs9gGIjC9i4CFTUcfDchJXfHPFSPeSvhpzs6uiuTwIVYcFNj3vOL4lS0PKmQWyNg2rBxKCtcyAnJSWgFDYNvYsunMtoCt5QE
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 1 cached candidate(s) (independent source cache, age 205m).
+  Wikimedia Commons: 4 cached candidate(s) (independent source cache, age 205m).
+  NASA: 0 cached candidate(s) (independent source cache, age 205m).
+  Library of Congress: skipped during persisted cooldown (649s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (46s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (89s remaining); no stale cache available.
+  Google Search: serving 0 stale cached candidate(s) while source cools down (90s remaining).
+  Pixabay: 25 cached candidate(s) (independent source cache, age 205m).
+  Internet Archive: 1 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'queen ant' produced 3 candidate(s).
+  Wikimedia Commons: 3 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (643s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (41s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (83s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (84s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 2 cached candidate(s) (independent source cache, age 235m).
+  Wikimedia Commons: 14 cached candidate(s) (independent source cache, age 235m).
+  NASA: 0 cached candidate(s) (independent source cache, age 235m).
+  Library of Congress: 8 cached candidate(s) (independent source cache, age 234m).
+  Openverse: skipped during persisted cooldown (40s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (83s remaining); no stale cache available.
+  Google Search: 0 cached candidate(s) (independent source cache, age 9m).
+  Pixabay: 25 cached candidate(s) (independent source cache, age 234m).
+  Source deduplication: 1 duplicate candidate(s) removed.
+  Internet Archive: 0 cached candidate(s) (independent source cache, age 234m).
+  Wikimedia Commons: 3 cached candidate(s) (independent source cache, age 234m).
+  NASA: 0 cached candidate(s) (independent source cache, age 234m).
+  Library of Congress: 3 cached candidate(s) (independent source cache, age 234m).
+  Openverse: skipped during persisted cooldown (40s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (83s remaining); no stale cache available.
+  Google Search: 0 cached candidate(s) (independent source cache, age 9m).
+  Pixabay: 25 cached candidate(s) (independent source cache, age 233m).
+Scene 3: footage discovery summary — strict=68, relaxed=0, ranked=12, partial-metadata-for-visual-review=24, visual-check-limit=26; filtered=metadata:173, resolution:10, relevance:7, context:3, license:1
+Scene 3: portrait metadata hints=0; orientation deferred to downloaded-file ffprobe=7.
+Scene 3: 39 metadata-qualified candidate(s) across 8 search variants; checking up to 7 candidates.
+  Candidate rank 1: Pixabay ID=375601 score=0.91 match=2/2 query='queen macro' metadata=bee, bees, beekeeping, honey, hive, nature, macro, wings, entomology, colony, bug, yellow, herd, animal, fly, queen, employee, needle, poison, healthy, health, 
+  Candidate rank 2: Internet Archive ID=miteiya-kya-kalyug-ka-ant-hone-wala-hai_202007 score=0.90 match=1/1 query='ant close up' metadata=Miteiya Kya Kalyug Ka Ant Hone Wala Hai <span style="color:rgb(3,3,3);font-family:Roboto, Arial, sans-serif;font-size:14px;white-space:pre-wrap;background-color
+  Candidate rank 3: Wikimedia Commons ID=118517403 score=0.60 match=1/1 query='ant close up' metadata=File:Close-up of Paederus rove beetle.webm Close up video of a charlie ant (rove beetle from genus Paederus), not entire sure which species though, maybe Paeder
+  Candidate rank 4: Pixabay ID=100569 score=0.90 match=3/3 query='queen ant macro' metadata=ant, insects, queen ant, macro, species, habitat, garden, animals, wildlife https://pixabay.com/videos/id-100569/
+  Candidate rank 5: Wikimedia Commons ID=60966523 score=0.60 match=1/1 query='ant close up' metadata=File:Fire ants perpetually rebuild sinking towers - Supplementary Movie S2.webm Close up view of ant tower construction on an 8 mm central rod. Video is in real
+Scene 3: candidate download budget=900 MB (metadata relevance 0.91).
+Quota-aware routing snapshot:
+  - OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free): 100.0% measured ($100 of $100 remaining)
+  - OpenRouter key 1 (google/gemma-4-31b-it:free): 100.0% measured ($100 of $100 remaining)
+  Selected next: OpenRouter key 1 (google/gemma-4-31b-it:free)
+Visual verifier: quota-aware selection -> OpenRouter key 1 (google/gemma-4-31b-it:free) (attempt 1/3)...
+Visual verifier OpenRouter key 1 (google/gemma-4-31b-it:free) returned HTTP 429; temporary rate limit; retry after provider reset. It will be reconsidered after 45s. Detail: OpenRouter visual verification HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"Google AI Studio","is_byok":false,"provider_error_code":"429","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your ow
+All remaining visual routes are temporarily cooling down; waiting 45.2s for quota/service recovery (budget remaining 600.0s).
+Quota-aware routing snapshot:
+  - OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free): 100.0% measured ($100 of $100 remaining)
+  Selected next: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free)
+Visual verifier: quota-aware selection -> OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) (attempt 1/3)...
+Visual verifier: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) returned REJECT (0.95).
+Scene 3: visual check 1/7 via OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) — REJECT (0.95): The frames show a dense cluster of honey bees, not an ant queen. Metadata confirms the subject is bees/beekeeping, which conflicts with the required ant queen subject.
+Scene 3: candidate download budget=900 MB (metadata relevance 0.90).
+Quota-aware routing snapshot:
+  - OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free): 100.0% measured ($100 of $100 remaining)
+  - OpenRouter key 1 (google/gemma-4-31b-it:free): 100.0% measured ($100 of $100 remaining)
+  Selected next: OpenRouter key 1 (google/gemma-4-31b-it:free)
+Visual verifier: quota-aware selection -> OpenRouter key 1 (google/gemma-4-31b-it:free) (attempt 1/3)...
+Visual verifier OpenRouter key 1 (google/gemma-4-31b-it:free) returned HTTP 429; temporary rate limit; retry after provider reset. It will be reconsidered after 45s. Detail: OpenRouter visual verification HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"Google AI Studio","is_byok":false,"provider_error_code":"429","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your ow
+All remaining visual routes are temporarily cooling down; waiting 45.2s for quota/service recovery (budget remaining 600.0s).
+Quota-aware routing snapshot:
+  - OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free): 100.0% measured ($100 of $100 remaining)
+  Selected next: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free)
+Visual verifier: quota-aware selection -> OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) (attempt 1/3)...
+Visual verifier: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) rejected this candidate (confidence 0.00): The frames show paintings of human figures, not ants or an ant queen; metadata describes a religious discussion unrelated to insects.
+Scene 3: visual check 2/7 via OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) — REJECT (0.00): The frames show paintings of human figures, not ants or an ant queen; metadata describes a religious discussion unrelated to insects.
+Scene 3: candidate download budget=180 MB (metadata relevance 0.60).
+Scene 3: candidate rejected/skipped (Wikimedia Commons): Downloaded source is neither native 9:16 nor a supported landscape source for content-aware reframing: 1080x1080 (aspect 1.0000).
+Scene 3: candidate download budget=900 MB (metadata relevance 0.90).
+Quota-aware routing snapshot:
+  - OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free): 100.0% measured ($100 of $100 remaining)
+  Selected next: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free)
+Visual verifier: quota-aware selection -> OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) (attempt 1/3)...
+Visual verifier: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) returned PASS (0.82).
+Scene 3: visual check 4/7 via OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) — PASS (0.82): Frame 1 clearly shows a winged ant queen surrounded by worker ants on wood, matching the primary visual query and narration; metadata confirms queen ant macro footage. Frame 2 is mostly out of focus but consistent with t
+Quota-aware routing snapshot:
+  - Groq crop tracker key 1 (qwen/qwen3.8-27b): 0.0% measured (daily/period quota exhausted; the route stays unavailable until its reset (reset in 259s))
+  - OpenRouter crop tracker key 1 (nvidia/nemotron-3.5-super-vl:free): 100.0% measured ($100 of $100 remaining)
+  Selected next: OpenRouter crop tracker key 1 (nvidia/nemotron-3.5-super-vl:free)
+Crop planner: OpenRouter crop tracker key 1 (nvidia/nemotron-3.5-super-vl:free) receives 6 sampled frame(s) in 2 request(s) of at most 4 image(s).
+Crop planner: merged tracking from OpenRouter crop tracker key 1 (nvidia/nemotron-3.5-super-vl:free) was inconsistent (subject centre jumped 0.60 of the frame width between samples 5 and 6); using a representative frame.
+Vertical framing: OpenRouter crop tracker key 1 (nvidia/nemotron-3.5-super-vl:free) kept the whole frame for 'queen ant with wings surrounded by worker ants on wood'; a 9:16 crop would have cut the subject (Sample 1: the subject spans 66% of the frame width, wider than the 32% a 9:16 crop keeps, so the whole frame is shown instead of cutting the subject.).
+Scene 3: post-crop verification via whole-frame fit (no crop) — PASS (0.82): The complete frame is rendered, so no verified content is cut away.
+Scene 3: accepted Pixabay metadata=0.90, visual confidence=0.82 — ant, insects, queen ant, macro, species, habitat, garden, animals, wildlife https://pixabay.com/videos/id-100569/
+Scene 4: small-subject topic; searching a macro variant first (ant colony size macro close up).
+Scene 4: semantic research plan (4 visual need(s)) added 3 need-specific query variant(s).
+Scene 4: applying metadata anchors independently to each of 8 search variants.
+  Coverr: 0 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'ant colony size macro close' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'ant colony size' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'ant colony' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'ant colony size' produced 1 candidate(s).
+  Wikimedia Commons: 1 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (391s remaining); no stale cache available.
+Openverse temporarily unavailable; persisted cooldown for 60s.
+  Openverse search unavailable for 'ant colony size macro close': 404 Client Error: Not Found for url: https://api.openverse.org/v1/videos/?q=ant+colony+size+macro+close&page_size=10&license_type=commercial%2Cmodification
+  DuckDuckGo web discovery returned no usable result page (unknown).
+Web Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+  Google web discovery unavailable (rate_limited): 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Dant%2Bcolony%2Bsize%2Bmacro%2Bclose%2Bvideo%2B%2528%252
+  Web Search: source entered cooldown mid-search; partial results were not cached.
+Google Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+Google Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+  Google Search search unavailable for 'ant colony size macro close': 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Dant%2Bcolony%2Bsize%2Bmacro%2Bclose%2Bfiletype%253Amp4%2B%2528%2522public%2Bdomain%2522%2BOR%2B%2522Creative%2BCommons%2522%2BOR%2BCC0%2BOR%2B%2522CC%2BBY%2522%2529%26num%3D30%26filter%3D0&q=EgQE8sVCGOqMs9gGIjBjJu1FqudUdXDTb9K73-2RFeBzTlpqHBk_blqyaz1uECCaU_O05H5ll1XrTdWULB4yAnJSWgFDYOnS8pqX6b6FUg
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'ant colony size' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'ant colony' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: relaxed query 'ant' produced 1 candidate(s).
+  Internet Archive: 1 candidate(s); source result cached.
+  Wikimedia Commons: 1 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (384s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (54s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (87s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (87s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 1 cached candidate(s) (independent source cache, age 14m).
+  Wikimedia Commons: 6 cached candidate(s) (independent source cache, age 14m).
+  NASA: 0 cached candidate(s) (independent source cache, age 14m).
+  Library of Congress: 1 cached candidate(s) (independent source cache, age 14m).
+  Openverse: skipped during persisted cooldown (53s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (86s remaining); no stale cache available.
+  Google Search: 0 cached candidate(s) (independent source cache, age 14m).
+  Pixabay: 25 cached candidate(s) (independent source cache, age 14m).
+  Internet Archive: 1 candidate(s); source result cached.
+  Wikimedia Commons: 4 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (381s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (51s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (84s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (84s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 1 cached candidate(s) (independent source cache, age 14m).
+  Wikimedia Commons: 6 cached candidate(s) (independent source cache, age 14m).
+  NASA: 0 cached candidate(s) (independent source cache, age 14m).
+  Library of Congress: skipped during persisted cooldown (381s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (51s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (84s remaining); no stale cache available.
+  Google Search: 0 cached candidate(s) (independent source cache, age 14m).
+  Pixabay: 25 cached candidate(s) (independent source cache, age 14m).
+  Internet Archive: 1 candidate(s); source result cached.
+  Wikimedia Commons: 1 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (379s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (49s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (82s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (82s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 2 cached candidate(s) (independent source cache, age 239m).
+  Wikimedia Commons: 14 cached candidate(s) (independent source cache, age 239m).
+  NASA: 0 cached candidate(s) (independent source cache, age 239m).
+  Library of Congress: 8 cached candidate(s) (independent source cache, age 239m).
+  Openverse: skipped during persisted cooldown (49s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (82s remaining); no stale cache available.
+  Google Search: 0 cached candidate(s) (independent source cache, age 13m).
+  Pixabay: 25 cached candidate(s) (independent source cache, age 239m).
+  Source deduplication: 1 duplicate candidate(s) removed.
+  Internet Archive: 0 cached candidate(s) (independent source cache, age 239m).
+  Wikimedia Commons: 3 cached candidate(s) (independent source cache, age 239m).
+  NASA: 0 cached candidate(s) (independent source cache, age 239m).
+  Library of Congress: 3 cached candidate(s) (independent source cache, age 238m).
+  Openverse: skipped during persisted cooldown (49s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (82s remaining); no stale cache available.
+  Google Search: 0 cached candidate(s) (independent source cache, age 13m).
+  Pixabay: 25 cached candidate(s) (independent source cache, age 238m).
+Scene 4: footage discovery summary — strict=201, relaxed=0, ranked=20, partial-metadata-for-visual-review=4, visual-check-limit=26; filtered=metadata:44, resolution:8, relevance:2, context:9, license:1
+Scene 4: portrait metadata hints=0; orientation deferred to downloaded-file ffprobe=7.
+Scene 4: 60 metadata-qualified candidate(s) across 8 search variants; checking up to 7 candidates.
+  Candidate rank 1: Wikimedia Commons ID=48428139 score=1.00 match=2/2 query='ant colony' metadata=File:A Spring Morning with a Carpenter Ant Colony in an Old Fir Stump in East Knox Mountain Park.webm A Spring Morning with a Carpenter Ant Colony in an Old Fir
+  Candidate rank 2: Pixabay ID=26593 score=0.88 match=1/1 query='ant close up' metadata=ant, macro, forest, moss, close up, nature, insect, macro shot https://pixabay.com/videos/id-26593/
+  Candidate rank 3: Internet Archive ID=miteiya-kya-kalyug-ka-ant-hone-wala-hai_202007 score=0.90 match=1/1 query='ant close up' metadata=Miteiya Kya Kalyug Ka Ant Hone Wala Hai <span style="color:rgb(3,3,3);font-family:Roboto, Arial, sans-serif;font-size:14px;white-space:pre-wrap;background-color
+  Candidate rank 4: Wikimedia Commons ID=42598820 score=1.00 match=2/2 query='ant colony' metadata=File:Large ant colony.webm Large ant colony 
+  Candidate rank 5: Pixabay ID=219826 score=0.88 match=1/1 query='ant close up' metadata=ant, flower, insect, insect behavior, flower feeding, close up, garden, pollinator, wildlife, macro, spring blossom, nature https://pixabay.com/videos/id-219826
+Scene 4: candidate download budget=900 MB (metadata relevance 1.00).
+Quota-aware routing snapshot:
+  - OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free): 100.0% measured ($100 of $100 remaining)
+  - OpenRouter key 1 (google/gemma-4-31b-it:free): 100.0% measured ($100 of $100 remaining)
+  Selected next: OpenRouter key 1 (google/gemma-4-31b-it:free)
+Visual verifier: quota-aware selection -> OpenRouter key 1 (google/gemma-4-31b-it:free) (attempt 1/3)...
+Visual verifier OpenRouter key 1 (google/gemma-4-31b-it:free) returned HTTP 429; temporary rate limit; retry after provider reset. It will be reconsidered after 45s. Detail: OpenRouter visual verification HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"Google AI Studio","is_byok":false,"provider_error_code":"429","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your ow
+All remaining visual routes are temporarily cooling down; waiting 45.2s for quota/service recovery (budget remaining 600.0s).
+Quota-aware routing snapshot:
+  - OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free): 100.0% measured ($100 of $100 remaining)
+  Selected next: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free)
+Visual verifier: quota-aware selection -> OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) (attempt 1/3)...
+Visual verifier: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) returned REJECT (0.85).
+Scene 4: visual check 1/7 via OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) — REJECT (0.85): The frames show a weathered tree stump in a forest but no visible ants or ant colony; metadata references a carpenter ant colony, yet the primary visual subject required by the query is absent.
+Scene 4: candidate download budget=900 MB (metadata relevance 0.88).
+Quota-aware routing snapshot:
+  - OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free): 100.0% measured ($100 of $100 remaining)
+  Selected next: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free)
+Visual verifier: quota-aware selection -> OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) (attempt 1/3)...
+Visual verifier: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) returned PASS (0.78).
+Scene 4: visual check 2/7 via OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) — PASS (0.78): Frames show a macro close-up of moss with a small ant visible in image 1; metadata confirms ant macro forest moss footage, matching the primary subject and narration context.
+Quota-aware routing snapshot:
+  - Groq crop tracker key 1 (qwen/qwen3.8-27b): 0.0% measured (daily/period quota exhausted; the route stays unavailable until its reset (reset in 259s))
+  - OpenRouter crop tracker key 1 (nvidia/nemotron-3.5-super-vl:free): 100.0% measured ($100 of $100 remaining)
+  Selected next: OpenRouter crop tracker key 1 (nvidia/nemotron-3.5-super-vl:free)
+Crop planner: OpenRouter crop tracker key 1 (nvidia/nemotron-3.5-super-vl:free) receives 6 sampled frame(s) in 2 request(s) of at most 4 image(s).
+Smart crop planner: OpenRouter crop tracker key 1 (nvidia/nemotron-3.5-super-vl:free) tracked 6 frame(s) for 'ant on moss' via batched_multi_request; all boxes fit inside 9:16.
+Quota-aware routing snapshot:
+  - OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free): 100.0% measured ($100 of $100 remaining)
+  - OpenRouter key 1 (google/gemma-4-31b-it:free): 100.0% measured ($100 of $100 remaining)
+  Selected next: OpenRouter key 1 (google/gemma-4-31b-it:free)
+Visual verifier: quota-aware selection -> OpenRouter key 1 (google/gemma-4-31b-it:free) (attempt 1/3)...
+Visual verifier OpenRouter key 1 (google/gemma-4-31b-it:free) returned HTTP 429; temporary rate limit; retry after provider reset. It will be reconsidered after 45s. Detail: OpenRouter visual verification HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"Google AI Studio","is_byok":false,"provider_error_code":"429","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your ow
+All remaining visual routes are temporarily cooling down; waiting 45.2s for quota/service recovery (budget remaining 600.0s).
+Quota-aware routing snapshot:
+  - OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free): 100.0% measured ($100 of $100 remaining)
+  Selected next: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free)
+Visual verifier: quota-aware selection -> OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) (attempt 1/3)...
+Visual verifier: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) returned PASS (0.82).
+Scene 4: post-crop verification via OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) — PASS (0.82): Frames show a small ant on mossy ground in macro close-up; metadata confirms ant macro forest moss nature insect. Subject matches primary query, though ant colony size is not visible.
+Scene 4: accepted Pixabay metadata=0.88, visual confidence=0.78 — ant, macro, forest, moss, close up, nature, insect, macro shot https://pixabay.com/videos/id-26593/
+Scene 5: small-subject topic; searching a macro variant first (ant distribution macro close up).
+Scene 5: semantic research plan (4 visual need(s)) added 3 need-specific query variant(s).
+Scene 5: applying metadata anchors independently to each of 8 search variants.
+  Coverr: 0 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'ant distribution macro close' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'ant distribution macro' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'ant distribution' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'ant distribution' produced 2 candidate(s).
+  Wikimedia Commons: 2 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (239s remaining); no stale cache available.
+Openverse temporarily unavailable; persisted cooldown for 60s.
+  Openverse search unavailable for 'ant distribution macro close': 404 Client Error: Not Found for url: https://api.openverse.org/v1/videos/?q=ant+distribution+macro+close&page_size=10&license_type=commercial%2Cmodification
+  DuckDuckGo web discovery returned no usable result page (unknown).
+Web Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+  Google web discovery unavailable (rate_limited): 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Dant%2Bdistribution%2Bmacro%2Bclose%2Bvideo%2B%2528%2522
+  Web Search: source entered cooldown mid-search; partial results were not cached.
+Google Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+Google Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+  Google Search search unavailable for 'ant distribution macro close': 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Dant%2Bdistribution%2Bmacro%2Bclose%2Bfiletype%253Amp4%2B%2528%2522public%2Bdomain%2522%2BOR%2B%2522Creative%2BCommons%2522%2BOR%2BCC0%2BOR%2B%2522CC%2BBY%2522%2529%26num%3D30%26filter%3D0&q=EgQE8sVCGIGOs9gGIjBKTZkYfsOjtdLSaskDSUdRIC_-NWzMGdrbXGjtREcYeawO0_1zLiLx6AFfCccr_r0yAnJSWgFDYP3ZqcHP2cruNA
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'ant distribution' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: relaxed query 'ant' produced 1 candidate(s).
+  Internet Archive: 1 candidate(s); source result cached.
+  Wikimedia Commons: 2 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (234s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (55s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (88s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (88s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 1 cached candidate(s) (independent source cache, age 16m).
+  Wikimedia Commons: 20 cached candidate(s) (independent source cache, age 16m).
+  NASA: 0 cached candidate(s) (independent source cache, age 16m).
+  Library of Congress: skipped during persisted cooldown (234s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (55s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (88s remaining); no stale cache available.
+  Google Search: 0 cached candidate(s) (independent source cache, age 16m).
+  Pixabay: 25 cached candidate(s) (independent source cache, age 16m).
+  Internet Archive: 30 item(s) matched 'ant nest distribution' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'ant nest' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: relaxed query 'ant' produced 1 candidate(s).
+  Internet Archive: 1 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'ant nest' produced 11 candidate(s).
+  Wikimedia Commons: 11 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (228s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (50s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (82s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (83s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 2 cached candidate(s) (independent source cache, age 244m).
+  Wikimedia Commons: 19 cached candidate(s) (independent source cache, age 244m).
+  NASA: 6 cached candidate(s) (independent source cache, age 244m).
+  Library of Congress: 8 cached candidate(s) (independent source cache, age 244m).
+  Openverse: skipped during persisted cooldown (49s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (82s remaining); no stale cache available.
+  Google Search: serving 0 stale cached candidate(s) while source cools down (82s remaining).
+  Pixabay: 25 cached candidate(s) (independent source cache, age 244m).
+  Internet Archive: 30 item(s) matched 'distribution ant' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: relaxed query 'ant' produced 1 candidate(s).
+  Internet Archive: 1 candidate(s); source result cached.
+  Wikimedia Commons: 2 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (226s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (47s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (80s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (80s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 2 cached candidate(s) (independent source cache, age 242m).
+  Wikimedia Commons: 14 cached candidate(s) (independent source cache, age 242m).
+  NASA: 0 cached candidate(s) (independent source cache, age 242m).
+  Library of Congress: 8 cached candidate(s) (independent source cache, age 241m).
+  Openverse: skipped during persisted cooldown (47s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (80s remaining); no stale cache available.
+  Google Search: 0 cached candidate(s) (independent source cache, age 16m).
+  Pixabay: 25 cached candidate(s) (independent source cache, age 241m).
+  Source deduplication: 1 duplicate candidate(s) removed.
+  Internet Archive: 0 cached candidate(s) (independent source cache, age 241m).
+  Wikimedia Commons: 3 cached candidate(s) (independent source cache, age 241m).
+  NASA: 0 cached candidate(s) (independent source cache, age 241m).
+  Library of Congress: 3 cached candidate(s) (independent source cache, age 241m).
+  Openverse: skipped during persisted cooldown (47s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (80s remaining); no stale cache available.
+  Google Search: 0 cached candidate(s) (independent source cache, age 16m).
+  Pixabay: 25 cached candidate(s) (independent source cache, age 240m).
+Scene 5: footage discovery summary — strict=216, relaxed=0, ranked=22, partial-metadata-for-visual-review=10, visual-check-limit=26; filtered=metadata:75, resolution:9, duration:1, relevance:6, context:11, license:3
+Scene 5: portrait metadata hints=0; orientation deferred to downloaded-file ffprobe=7.
+Scene 5: 82 metadata-qualified candidate(s) across 8 search variants; checking up to 8 candidates.
+  Candidate rank 1: Wikimedia Commons ID=73108379 score=1.00 match=1/1 query='ant' metadata=File:Ant in Slow Motion.webm Ant in slow motion. Photographed with a 10x macro lens. Unidentified Formicidae Videos of 2018 Videos of Formicidae
+  Candidate rank 2: Pixabay ID=114679 score=0.90 match=2/2 query='ant macro' metadata=ants, anthill, forest, woods, tree, sky, spring, insects, crowd, contrast, macro ants, macro ant, macro, macro lens, nature https://pixabay.com/videos/id-114679
+  Candidate rank 3: Internet Archive ID=miteiya-kya-kalyug-ka-ant-hone-wala-hai_202007 score=0.93 match=1/1 query='ant' metadata=Miteiya Kya Kalyug Ka Ant Hone Wala Hai <span style="color:rgb(3,3,3);font-family:Roboto, Arial, sans-serif;font-size:14px;white-space:pre-wrap;background-color
+  Candidate rank 4: NASA ID=Paul Rudd Video - Horizontal score=0.72 match=1/1 query='ant' metadata=Paul Rudd Explores the Quantum Realm with NASA Journey into the quantum realm with Paul Rudd! The “Ant-Man and the Wasp: Quantumania” actor and NASA quantum phy
+  Candidate rank 5: Wikimedia Commons ID=116234697 score=1.00 match=1/1 query='ant' metadata=File:Ant trail on concrete kerb.webm Ants running to and from the camera on a concrete kerb 
+Scene 5: candidate download budget=900 MB (metadata relevance 1.00).
+Quota-aware routing snapshot:
+  - OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free): 100.0% measured ($100 of $100 remaining)
+  - OpenRouter key 1 (google/gemma-4-31b-it:free): 100.0% measured ($100 of $100 remaining)
+  Selected next: OpenRouter key 1 (google/gemma-4-31b-it:free)
+Visual verifier: quota-aware selection -> OpenRouter key 1 (google/gemma-4-31b-it:free) (attempt 1/3)...
+Visual verifier OpenRouter key 1 (google/gemma-4-31b-it:free) returned HTTP 429; temporary rate limit; retry after provider reset. It will be reconsidered after 45s. Detail: OpenRouter visual verification HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"Google AI Studio","is_byok":false,"provider_error_code":"429","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your ow
+All remaining visual routes are temporarily cooling down; waiting 45.2s for quota/service recovery (budget remaining 600.0s).
+Quota-aware routing snapshot:
+  - OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free): 100.0% measured ($100 of $100 remaining)
+  Selected next: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free)
+Visual verifier: quota-aware selection -> OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) (attempt 1/3)...
+Visual verifier: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) returned PASS (0.88).
+Scene 5: visual check 1/8 via OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) — PASS (0.88): Frames show a real ant on a textured surface in slow-motion macro footage; metadata identifies it as Formicidae, supporting the ant subject, though colony size or distribution is not visible.
+Quota-aware routing snapshot:
+  - Groq crop tracker key 1 (qwen/qwen3.8-27b): 0.0% measured (daily/period quota exhausted; the route stays unavailable until its reset (reset in 259s))
+  - OpenRouter crop tracker key 1 (nvidia/nemotron-3.5-super-vl:free): 100.0% measured ($100 of $100 remaining)
+  Selected next: OpenRouter crop tracker key 1 (nvidia/nemotron-3.5-super-vl:free)
+Crop planner: OpenRouter crop tracker key 1 (nvidia/nemotron-3.5-super-vl:free) receives 6 sampled frame(s) in 2 request(s) of at most 4 image(s).
+Crop planner: merged tracking from OpenRouter crop tracker key 1 (nvidia/nemotron-3.5-super-vl:free) was inconsistent (subject centre jumped 0.95 of the frame width between samples 4 and 5); using a representative frame.
+Smart crop planner: OpenRouter crop tracker key 1 (nvidia/nemotron-3.5-super-vl:free) tracked 2 frame(s) for 'single ant on textured surface' via representative_frame; all boxes fit inside 9:16.
+Quota-aware routing snapshot:
+  - OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free): 100.0% measured ($100 of $100 remaining)
+  Selected next: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free)
+Visual verifier: quota-aware selection -> OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) (attempt 1/3)...
+Visual verifier: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) returned REJECT (0.05).
+Scene 5: post-crop verification via OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) — REJECT (0.05): The frames show only a blurry textured surface with no clearly visible ant; metadata identifies an ant but the visible footage does not show the required main subject.
+Scene 5: candidate download budget=900 MB (metadata relevance 0.90).
+Quota-aware routing snapshot:
+  - OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free): 100.0% measured ($100 of $100 remaining)
+  - OpenRouter key 1 (google/gemma-4-31b-it:free): 100.0% measured ($100 of $100 remaining)
+  Selected next: OpenRouter key 1 (google/gemma-4-31b-it:free)
+Visual verifier: quota-aware selection -> OpenRouter key 1 (google/gemma-4-31b-it:free) (attempt 1/3)...
+Visual verifier OpenRouter key 1 (google/gemma-4-31b-it:free) returned HTTP 429; temporary rate limit; retry after provider reset. It will be reconsidered after 45s. Detail: OpenRouter visual verification HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"Google AI Studio","is_byok":false,"provider_error_code":"429","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your ow
+All remaining visual routes are temporarily cooling down; waiting 45.2s for quota/service recovery (budget remaining 600.0s).
+Quota-aware routing snapshot:
+  - OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free): 100.0% measured ($100 of $100 remaining)
+  Selected next: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free)
+Visual verifier: quota-aware selection -> OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) (attempt 1/3)...
+Visual verifier: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) returned PASS (0.82).
+Scene 5: visual check 2/8 via OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) — PASS (0.82): Frames show a dense macro crowd of ants on forest floor debris; metadata confirms ants, anthill, macro lens, forest, and nature context.
+Quota-aware routing snapshot:
+  - Groq crop tracker key 1 (qwen/qwen3.8-27b): 0.0% measured (daily/period quota exhausted; the route stays unavailable until its reset (reset in 259s))
+  - OpenRouter crop tracker key 1 (nvidia/nemotron-3.5-super-vl:free): 100.0% measured ($100 of $100 remaining)
+  Selected next: OpenRouter crop tracker key 1 (nvidia/nemotron-3.5-super-vl:free)
+Crop planner: OpenRouter crop tracker key 1 (nvidia/nemotron-3.5-super-vl:free) receives 6 sampled frame(s) in 2 request(s) of at most 4 image(s).
+Smart crop planner: OpenRouter crop tracker key 1 (nvidia/nemotron-3.5-super-vl:free) tracked 6 frame(s) for 'macro view of a dense ant colony covering the ground' via batched_multi_request; all boxes fit inside 9:16.
+Quota-aware routing snapshot:
+  - OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free): 100.0% measured ($100 of $100 remaining)
+  Selected next: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free)
+Visual verifier: quota-aware selection -> OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) (attempt 1/3)...
+Visual verifier: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) returned PASS (0.92).
+Scene 5: post-crop verification via OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) — PASS (0.92): The frames clearly show a dense macro view of numerous ants covering the ground, matching the primary visual query and narration about ant colonies; metadata confirms ants, anthill, forest, and macro 
+Scene 5: accepted Pixabay metadata=0.90, visual confidence=0.82 — ants, anthill, forest, woods, tree, sky, spring, insects, crowd, contrast, macro ants, macro ant, macro, macro lens, nature https://pixabay.
+Scene 6: small-subject topic; searching a macro variant first (ant cooperation macro close up).
+Scene 6: semantic research plan (4 visual need(s)) added 3 need-specific query variant(s).
+Scene 6: applying metadata anchors independently to each of 8 search variants.
+  Coverr: 0 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'ant cooperation macro close' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'ant cooperation macro' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'ant cooperation' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: 0 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (90s remaining); no stale cache available.
+Openverse temporarily unavailable; persisted cooldown for 60s.
+  Openverse search unavailable for 'ant cooperation macro close': 404 Client Error: Not Found for url: https://api.openverse.org/v1/videos/?q=ant+cooperation+macro+close&page_size=10&license_type=commercial%2Cmodification
+  DuckDuckGo web discovery returned no usable result page (unknown).
+Web Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+  Google web discovery unavailable (rate_limited): 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Dant%2Bcooperation%2Bmacro%2Bclose%2Bvideo%2B%2528%2522c
+  Web Search: source entered cooldown mid-search; partial results were not cached.
+Google Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+Google Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+  Google Search search unavailable for 'ant cooperation macro close': 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Dant%2Bcooperation%2Bmacro%2Bclose%2Bfiletype%253Amp4%2B%2528%2522public%2Bdomain%2522%2BOR%2B%2522Creative%2BCommons%2522%2BOR%2BCC0%2BOR%2B%2522CC%2BBY%2522%2529%26num%3D30%26filter%3D0&q=EgQE8sVCGJePs9gGIjAnu5W7Z7A2exu2g4f6J-X4PmaMLA_1gs5K2W9BUwFQcRh5M_TzepCnHMDay7F367UyAnJSWgFDYK7X5vHgsqW3jQE
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'ant cooperation' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: relaxed query 'ant' produced 1 candidate(s).
+  Internet Archive: 1 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'ant' produced 19 candidate(s).
+  Wikimedia Commons: 19 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (82s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (53s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (85s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (86s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 1 cached candidate(s) (independent source cache, age 19m).
+  Wikimedia Commons: 20 cached candidate(s) (independent source cache, age 19m).
+  NASA: 0 cached candidate(s) (independent source cache, age 19m).
+  Library of Congress: skipped during persisted cooldown (82s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (52s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (85s remaining); no stale cache available.
+  Google Search: 0 cached candidate(s) (independent source cache, age 19m).
+  Pixabay: 25 cached candidate(s) (independent source cache, age 19m).
+  Internet Archive: 30 item(s) matched 'ant nest cooperation' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'ant nest' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: relaxed query 'ant' produced 1 candidate(s).
+  Internet Archive: 1 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'ant nest' produced 11 candidate(s).
+  Wikimedia Commons: 11 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (77s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (48s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (80s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (81s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 2 cached candidate(s) (independent source cache, age 246m).
+  Wikimedia Commons: 19 cached candidate(s) (independent source cache, age 246m).
+  NASA: 6 cached candidate(s) (independent source cache, age 246m).
+  Library of Congress: 8 cached candidate(s) (independent source cache, age 246m).
+  Openverse: skipped during persisted cooldown (47s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (80s remaining); no stale cache available.
+  Google Search: serving 0 stale cached candidate(s) while source cools down (81s remaining).
+  Pixabay: 25 cached candidate(s) (independent source cache, age 246m).
+  Internet Archive: 30 item(s) matched 'cooperation ant' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: relaxed query 'ant' produced 1 candidate(s).
+  Internet Archive: 1 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'ant' produced 19 candidate(s).
+  Wikimedia Commons: 19 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (73s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (44s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (76s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (77s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 2 cached candidate(s) (independent source cache, age 244m).
+  Wikimedia Commons: 14 cached candidate(s) (independent source cache, age 244m).
+  NASA: 0 cached candidate(s) (independent source cache, age 244m).
+  Library of Congress: 8 cached candidate(s) (independent source cache, age 244m).
+  Openverse: skipped during persisted cooldown (43s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (76s remaining); no stale cache available.
+  Google Search: 0 cached candidate(s) (independent source cache, age 18m).
+  Pixabay: 25 cached candidate(s) (independent source cache, age 244m).
+  Source deduplication: 1 duplicate candidate(s) removed.
+  Internet Archive: 0 cached candidate(s) (independent source cache, age 244m).
+  Wikimedia Commons: 3 cached candidate(s) (independent source cache, age 244m).
+  NASA: 0 cached candidate(s) (independent source cache, age 244m).
+  Library of Congress: 3 cached candidate(s) (independent source cache, age 243m).
+  Openverse: skipped during persisted cooldown (43s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (76s remaining); no stale cache available.
+  Google Search: 0 cached candidate(s) (independent source cache, age 18m).
+  Pixabay: 25 cached candidate(s) (independent source cache, age 243m).
+Scene 6: footage discovery summary — strict=230, relaxed=0, ranked=22, partial-metadata-for-visual-review=7, visual-check-limit=26; filtered=metadata:91, resolution:11, duration:3, relevance:9, context:10, license:3
+Scene 6: portrait metadata hints=0; orientation deferred to downloaded-file ffprobe=7.
+Scene 6: 84 metadata-qualified candidate(s) across 8 search variants; checking up to 8 candidates.
+  Candidate rank 1: Wikimedia Commons ID=73108379 score=1.00 match=1/1 query='ant' metadata=File:Ant in Slow Motion.webm Ant in slow motion. Photographed with a 10x macro lens. Unidentified Formicidae Videos of 2018 Videos of Formicidae
+  Candidate rank 2: Pixabay ID=292366 score=0.90 match=2/2 query='ant macro' metadata=mushroom, fungus, nature, forest, macro, closeup, ant, insect https://pixabay.com/videos/id-292366/
+  Candidate rank 3: Internet Archive ID=miteiya-kya-kalyug-ka-ant-hone-wala-hai_202007 score=0.92 match=1/1 query='ant' metadata=Miteiya Kya Kalyug Ka Ant Hone Wala Hai <span style="color:rgb(3,3,3);font-family:Roboto, Arial, sans-serif;font-size:14px;white-space:pre-wrap;background-color
+  Candidate rank 4: NASA ID=Paul Rudd Video - Horizontal score=0.75 match=1/1 query='ant' metadata=Paul Rudd Explores the Quantum Realm with NASA Journey into the quantum realm with Paul Rudd! The “Ant-Man and the Wasp: Quantumania” actor and NASA quantum phy
+  Candidate rank 5: Wikimedia Commons ID=116234697 score=1.00 match=1/1 query='ant' metadata=File:Ant trail on concrete kerb.webm Ants running to and from the camera on a concrete kerb 
+Scene 6: candidate download budget=900 MB (metadata relevance 1.00).
+Quota-aware routing snapshot:
+  - OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free): 100.0% measured ($100 of $100 remaining)
+  - OpenRouter key 1 (google/gemma-4-31b-it:free): 100.0% measured ($100 of $100 remaining)
+  Selected next: OpenRouter key 1 (google/gemma-4-31b-it:free)
+Visual verifier: quota-aware selection -> OpenRouter key 1 (google/gemma-4-31b-it:free) (attempt 1/3)...
+Visual verifier OpenRouter key 1 (google/gemma-4-31b-it:free) returned HTTP 429; temporary rate limit; retry after provider reset. It will be reconsidered after 45s. Detail: OpenRouter visual verification HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"Google AI Studio","is_byok":false,"provider_error_code":"429","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your ow
+All remaining visual routes are temporarily cooling down; waiting 45.2s for quota/service recovery (budget remaining 600.0s).
+Quota-aware routing snapshot:
+  - OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free): 100.0% measured ($100 of $100 remaining)
+  Selected next: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free)
+Visual verifier: quota-aware selection -> OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) (attempt 1/3)...
+Visual verifier: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) returned PASS (0.82).
+Scene 6: visual check 1/8 via OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) — PASS (0.82): Frames show a real ant on a textured surface in slow-motion macro footage; metadata identifies Formicidae and slow-motion ant video. Subject matches primary query, though cooperation between multiple ants is not visible 
+Quota-aware routing snapshot:
+  - Groq crop tracker key 1 (qwen/qwen3.8-27b): 0.0% measured (daily/period quota exhausted; the route stays unavailable until its reset (reset in 259s))
+  - OpenRouter crop tracker key 1 (nvidia/nemotron-3.5-super-vl:free): 100.0% measured ($100 of $100 remaining)
+  Selected next: OpenRouter crop tracker key 1 (nvidia/nemotron-3.5-super-vl:free)
+Crop planner: OpenRouter crop tracker key 1 (nvidia/nemotron-3.5-super-vl:free) receives 6 sampled frame(s) in 2 request(s) of at most 4 image(s).
+Crop planner: merged tracking from OpenRouter crop tracker key 1 (nvidia/nemotron-3.5-super-vl:free) was inconsistent (subject centre jumped 0.95 of the frame width between samples 4 and 5); using a representative frame.
+Smart crop planner: OpenRouter crop tracker key 1 (nvidia/nemotron-3.5-super-vl:free) tracked 2 frame(s) for 'single ant on textured surface' via representative_frame; all boxes fit inside 9:16.
+Quota-aware routing snapshot:
+  - OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free): 100.0% measured ($100 of $100 remaining)
+  Selected next: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free)
+Visual verifier: quota-aware selection -> OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) (attempt 1/3)...
+Visual verifier: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) returned REJECT (0.95).
+Scene 6: post-crop verification via OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) — REJECT (0.95): The frames show only a textured surface with no visible ant or insect subject; metadata identifies an ant clip but the visual evidence does not confirm the required main subject.
+Scene 6: candidate download budget=900 MB (metadata relevance 0.90).
+Quota-aware routing snapshot:
+  - OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free): 100.0% measured ($100 of $100 remaining)
+  - OpenRouter key 1 (google/gemma-4-31b-it:free): 100.0% measured ($100 of $100 remaining)
+  Selected next: OpenRouter key 1 (google/gemma-4-31b-it:free)
+Visual verifier: quota-aware selection -> OpenRouter key 1 (google/gemma-4-31b-it:free) (attempt 1/3)...
+Visual verifier OpenRouter key 1 (google/gemma-4-31b-it:free) returned HTTP 429; temporary rate limit; retry after provider reset. It will be reconsidered after 45s. Detail: OpenRouter visual verification HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"Google AI Studio","is_byok":false,"provider_error_code":"429","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your ow
+All remaining visual routes are temporarily cooling down; waiting 45.2s for quota/service recovery (budget remaining 600.0s).
+Quota-aware routing snapshot:
+  - OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free): 100.0% measured ($100 of $100 remaining)
+  Selected next: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free)
+Visual verifier: quota-aware selection -> OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) (attempt 1/3)...
+Visual verifier: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) returned REJECT (0.95).
+Scene 6: visual check 2/8 via OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) — REJECT (0.95): The frames show mushrooms growing on forest soil, not ants; metadata tags include ant but the visible subject is fungi, so the primary visual query is not met.
+Scene 6: candidate download budget=900 MB (metadata relevance 0.92).
+Quota-aware routing snapshot:
+  - OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free): 100.0% measured ($100 of $100 remaining)
+  - OpenRouter key 1 (google/gemma-4-31b-it:free): 100.0% measured ($100 of $100 remaining)
+  Selected next: OpenRouter key 1 (google/gemma-4-31b-it:free)
+Visual verifier: quota-aware selection -> OpenRouter key 1 (google/gemma-4-31b-it:free) (attempt 1/3)...
+Visual verifier OpenRouter key 1 (google/gemma-4-31b-it:free) has no quota left (daily/period quota exhausted; the route stays unavailable until its reset); parking this route. Detail: OpenRouter visual verification HTTP 429: {"error":{"message":"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit","code":429,"metadata":{"headers":{"X-RateLimit-Limit":"50","X-RateLimit-Remaining":"0","X-RateLimit-Reset":"1796083200000"},"limit_source":"openrouter_free_tier_daily","remedy_hint":"Wait for the daily reset (see X-RateLimit-Reset), or purchase credits
+Scene 6: candidate rejected/skipped (Internet Archive): All visual verification routes failed for this candidate. OpenRouter visual verification HTTP 429: {"error":{"message":"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit","code":429,"metadata":{"headers":{"X-RateLim
+Scene 6: every visual verifier failed for this candidate (policy isolate_scene); the scene is isolated instead of ending the run. An outage never turns an unchecked clip into approved footage.
+Scene 6: no verified relevant footage (Visual verification was unavailable for this scene: All visual verification routes failed for this candidate. OpenRouter visual verification HTTP 429: {"error":{"message":"Rate limit exceeded: free-mo). The scene is left for the documented code-visual fallback; available real footage is never replaced.
+Scene 7: small-subject topic; searching a macro variant first (ant behavior macro close up).
+Scene 7: semantic research plan (4 visual need(s)) added 3 need-specific query variant(s).
+Scene 7: applying metadata anchors independently to each of 8 search variants.
+  Coverr: 0 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'ant behavior macro close' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'ant behavior macro' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: relaxed query 'ant behavior' produced 1 candidate(s).
+  Internet Archive: 1 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'ant behavior' produced 1 candidate(s).
+  Wikimedia Commons: 1 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: 2 video candidate(s).
+  Library of Congress: 2 candidate(s); source result cached.
+Openverse temporarily unavailable; persisted cooldown for 60s.
+  Openverse search unavailable for 'ant behavior macro close': 404 Client Error: Not Found for url: https://api.openverse.org/v1/videos/?q=ant+behavior+macro+close&page_size=10&license_type=commercial%2Cmodification
+  DuckDuckGo web discovery returned no usable result page (unknown).
+Web Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+  Google web discovery unavailable (rate_limited): 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Dant%2Bbehavior%2Bmacro%2Bclose%2Bvideo%2B%2528%2522crea
+  Web Search: source entered cooldown mid-search; partial results were not cached.
+Google Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+Google Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+  Google Search search unavailable for 'ant behavior macro close': 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Dant%2Bbehavior%2Bmacro%2Bclose%2Bfiletype%253Amp4%2B%2528%2522public%2Bdomain%2522%2BOR%2B%2522Creative%2BCommons%2522%2BOR%2BCC0%2BOR%2B%2522CC%2BBY%2522%2529%26num%3D30%26filter%3D0&q=EgQE8sVCGMeRs9gGIjAkoHVLS59Nw_t0MiHO0eAXnxo3WYyQ6PEC-Hxep6PSHsuXMqVyCQFFx1-xHwzb7mAyAnJSWgFDYOP_3czi4L-XVQ
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 1 candidate(s); source result cached.
+  Wikimedia Commons: 1 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: 8 video candidate(s).
+  Library of Congress: 8 candidate(s); source result cached.
+  Openverse: skipped during persisted cooldown (21s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (54s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (54s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 1 cached candidate(s) (independent source cache, age 24m).
+  Wikimedia Commons: 20 cached candidate(s) (independent source cache, age 24m).
+  NASA: 0 cached candidate(s) (independent source cache, age 24m).
+Library of Congress rate-limited; persisted cooldown for 1200s (Retry-After respected when supplied).
+Library of Congress rate-limited; persisted cooldown for 1200s (Retry-After respected when supplied).
+  Library of Congress search unavailable for 'ant macro': 429 Client Error: Too Many Requests for url: https://www.loc.gov/search/?q=ant+macro&fo=json&fa=online-format%3Avideo&c=8
+  Openverse: skipped during persisted cooldown (21s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (53s remaining); no stale cache available.
+  Google Search: 0 cached candidate(s) (independent source cache, age 24m).
+  Pixabay: 25 cached candidate(s) (independent source cache, age 24m).
+  Internet Archive: 30 item(s) matched 'ant nest behavior' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'ant nest' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: relaxed query 'ant' produced 1 candidate(s).
+  Internet Archive: 1 candidate(s); source result cached.
+  Wikimedia Commons: 1 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (1195s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (15s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (48s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (49s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 2 cached candidate(s) (independent source cache, age 252m).
+  Wikimedia Commons: 19 cached candidate(s) (independent source cache, age 252m).
+  NASA: 6 cached candidate(s) (independent source cache, age 252m).
+  Library of Congress: 8 cached candidate(s) (independent source cache, age 252m).
+  Openverse: skipped during persisted cooldown (15s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (48s remaining); no stale cache available.
+  Google Search: serving 0 stale cached candidate(s) while source cools down (48s remaining).
+  Pixabay: 25 cached candidate(s) (independent source cache, age 252m).
+  Internet Archive: 30 item(s) matched 'behavior ant' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: relaxed query 'ant' produced 1 candidate(s).
+  Internet Archive: 1 candidate(s); source result cached.
+  Wikimedia Commons: 1 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (1192s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (13s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (45s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (46s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 2 cached candidate(s) (independent source cache, age 250m).
+  Wikimedia Commons: 14 cached candidate(s) (independent source cache, age 250m).
+  NASA: 0 cached candidate(s) (independent source cache, age 250m).
+  Library of Congress: 8 cached candidate(s) (independent source cache, age 249m).
+  Openverse: skipped during persisted cooldown (12s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (45s remaining); no stale cache available.
+  Google Search: 0 cached candidate(s) (independent source cache, age 24m).
+  Pixabay: 25 cached candidate(s) (independent source cache, age 249m).
+  Source deduplication: 1 duplicate candidate(s) removed.
+  Internet Archive: 0 cached candidate(s) (independent source cache, age 249m).
+  Wikimedia Commons: 3 cached candidate(s) (independent source cache, age 249m).
+  NASA: 0 cached candidate(s) (independent source cache, age 249m).
+  Library of Congress: 3 cached candidate(s) (independent source cache, age 249m).
+  Openverse: skipped during persisted cooldown (12s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (45s remaining); no stale cache available.
+  Google Search: 0 cached candidate(s) (independent source cache, age 24m).
+  Pixabay: 25 cached candidate(s) (independent source cache, age 248m).
+Scene 7: footage discovery summary — strict=201, relaxed=0, ranked=22, partial-metadata-for-visual-review=9, visual-check-limit=26; filtered=metadata:84, resolution:8, duration:1, relevance:2, context:9, license:3
+Scene 7: portrait metadata hints=0; orientation deferred to downloaded-file ffprobe=7.
+Scene 7: 78 metadata-qualified candidate(s) across 8 search variants; checking up to 8 candidates.
+  Candidate rank 1: Wikimedia Commons ID=73108379 score=1.00 match=1/1 query='ant' metadata=File:Ant in Slow Motion.webm Ant in slow motion. Photographed with a 10x macro lens. Unidentified Formicidae Videos of 2018 Videos of Formicidae
+  Candidate rank 2: Pixabay ID=219826 score=0.90 match=3/3 query='ant behavior macro close' metadata=ant, flower, insect, insect behavior, flower feeding, close up, garden, pollinator, wildlife, macro, spring blossom, nature https://pixabay.com/videos/id-219826
+  Candidate rank 3: Internet Archive ID=miteiya-kya-kalyug-ka-ant-hone-wala-hai_202007 score=0.90 match=1/1 query='ant' metadata=Miteiya Kya Kalyug Ka Ant Hone Wala Hai <span style="color:rgb(3,3,3);font-family:Roboto, Arial, sans-serif;font-size:14px;white-space:pre-wrap;background-color
+  Candidate rank 4: NASA ID=Paul Rudd Video - Horizontal score=0.70 match=1/1 query='ant' metadata=Paul Rudd Explores the Quantum Realm with NASA Journey into the quantum realm with Paul Rudd! The “Ant-Man and the Wasp: Quantumania” actor and NASA quantum phy
+  Candidate rank 5: Wikimedia Commons ID=116234697 score=1.00 match=1/1 query='ant' metadata=File:Ant trail on concrete kerb.webm Ants running to and from the camera on a concrete kerb 
+Scene 7: candidate download budget=900 MB (metadata relevance 1.00).
+Scene 7: candidate rejected/skipped (Wikimedia Commons): All visual verification routes failed for this candidate. All visual AI routes are disabled or cooling down.
+Scene 7: every visual verifier failed for this candidate (policy isolate_scene); the scene is isolated instead of ending the run. An outage never turns an unchecked clip into approved footage.
+Scene 7: no verified relevant footage (Visual verification was unavailable for this scene: All visual verification routes failed for this candidate. All visual AI routes are disabled or cooling down.). The scene is left for the documented code-visual fallback; available real footage is never replaced.
+Footage discovery report: 2114 raw candidate(s), 213 unique, 30 downloaded, 9 passed visual review. Flags: duplicate_heavy, provider_down:Openverse.
+Visual verifiers that rejected candidates with confidence 0.00: Cloudflare=10, Cloudflare=1, Groq=1, OpenRouter=1.
+Visual verification outage: scene(s) 6, 7 could not be verified because no visual route answered. Those scenes are left to the documented fallback; no clip was approved without a verdict. Policy: isolate_scene.
+Footage verification report: 5/5 approved by AI Vision, 16 candidate(s) rejected for an unconfirmed licence.
+Visual plan: 5 scene(s) covered by footage, 2 documented code visual(s).
+Scene 6: reference image rejected (Reference image download HTTP 429 from Wikimedia Commons).
+Scene 6: reference image rejected (Reference image download HTTP 429 from Wikimedia Commons).
+Scene 6: reference image verification unavailable (All visual verification routes failed for this candidate. All visual AI routes are disabled or cooling down.); keeping the generated visual.
+Scene 7: reference image rejected (Reference image download HTTP 429 from Wikimedia Commons).
+Scene 7: reference image verification unavailable (All visual verification routes failed for this candidate. All visual AI routes are disabled or cooling down.); keeping the generated visual.
+Visual mix: 5 scene(s) with real footage, 2 documented code visual(s) (29% of 7; limit 60%).
+Pipeline stage started: video_rendering
+6/8 Editing scenes, mixing audio and rendering...
+Scene 1/8 rendered: 14.29s
+Scene 2/8 rendered: 16.06s
+Scene 3/8 rendered: 11.56s
+Scene 4/8 rendered: 12.81s
+Scene 5/8 rendered: 15.52s
+Scene 6: no approved footage; rendering documented code visual (infographic).
+Code visual infographic: 1s/15s
+Code visual infographic: 2s/15s
+Code visual infographic: 3s/15s
+Code visual infographic: 4s/15s
+Code visual infographic: 5s/15s
+Code visual infographic: 6s/15s
+Code visual infographic: 7s/15s
+Code visual infographic: 8s/15s
+Code visual infographic: 9s/15s
+Code visual infographic: 10s/15s
+Code visual infographic: 11s/15s
+Code visual infographic: 12s/15s
+Code visual infographic: 13s/15s
+Code visual infographic: 14s/15s
+Scene 6/8 rendered: 14.97s
+Scene 7: no approved footage; rendering documented code visual (stat_chart).
+Code visual stat_chart: 1s/17s
+Code visual stat_chart: 2s/17s
+Code visual stat_chart: 3s/17s
+Code visual stat_chart: 4s/17s
+Code visual stat_chart: 5s/17s
+Code visual stat_chart: 6s/17s
+Code visual stat_chart: 7s/17s
+Code visual stat_chart: 8s/17s
+Code visual stat_chart: 9s/17s
+Code visual stat_chart: 10s/17s
+Code visual stat_chart: 11s/17s
+Code visual stat_chart: 12s/17s
+Code visual stat_chart: 13s/17s
+Code visual stat_chart: 14s/17s
+Code visual stat_chart: 15s/17s
+Code visual stat_chart: 16s/17s
+Code visual stat_chart: 17s/17s
+Scene 7/8 rendered: 17.24s
+Music bed ready (102.5s, original FFmpeg synthesis, -23 dB under the narration).
+Final video: documentary.mp4; duration 102.45s (complete VO timeline 102.45s; no upper limit).
+Timeline: 102.45s, 7 scene(s) (2 code visual(s)), 59 subtitle event(s).
+Pipeline stage started: quality_control
+7/8 Running final quality control...
+Traceback (most recent call last):
+  File "/home/runner/work/auto-documentary-video/auto-documentary-video/main.py", line 11010, in run_with_diagnostics
+    main()
+  File "/home/runner/work/auto-documentary-video/auto-documentary-video/main.py", line 10968, in main
+    qc_report = qc_module.run_qc(
+                ^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/auto-documentary-video/auto-documentary-video/qc.py", line 679, in run_qc
+    raise RuntimeError(
+RuntimeError: Final quality control failed: no_black_gap_over_0.5s (1 black stretch(es)); no_black_or_empty_frames (empty/black frames at [30.0])
+Markdown cleanup: no generated upgrade/validation files found.

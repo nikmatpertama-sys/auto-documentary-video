@@ -1,84 +1,121 @@
 {
-  "title": "What If the Great War Never Happened?",
-  "hook": "What if the Great War never scarred the 20th century?",
-  "script": "World War I erupted on 28 July 1914 and lasted until 11 November 1918, engulfing the globe in a conflict known as the Great War. The war involved two coalitions: the Allies, which consisted of countries such as Britain, France, and Russia, and the Central Powers, which included Germany, Austria-Hungary, and Italy. The causes of World War I were complex and multifaceted, including the rise of the German Empire, which disturbed the long-standing balance of power in Europe, and the exacerbation of imperial rivalries. The war saw important developments in weaponry, including machine guns, artillery, aircraft, chemical weapons, and tanks. The conflict also contributed to the spread of the Spanish flu pandemic. World War I was a global conflict that caused widespread destruction and loss of life, resulting in the loss of over 9 million prajurit. The war had a profound impact on the world, leading to the downfall of empires and the rise of new nations. The war led to significant changes in the global political landscape. Please follow us for the next documentary and share your thoughts in the comments.",
+  "title": "The Hidden City Inside a Grain of Sand",
+  "hook": "What if an entire city lived inside a single grain of sand?",
+  "script": "An ant colony is a population of ants, typically from a single species, that can maintain its complete life cycle from egg to adult, operating as a eusocial unit with overlapping generations and cooperative brood care. Inside, sterile wingless females constitute the workforce, including workers, soldiers, and other specialized castes, and they coordinate tasks such as foraging, nest maintenance, and defense, making the colony function as a superorganism. At the heart of the colony, one or more egg-laying queens produce the next generation; each queen can lay thousands of eggs daily, ensuring continuous colony growth. After the nuptial flight, the males die shortly thereafter, and most females also perish, but a small percentage survive, shed their wings, and begin establishing new nests alone, restarting the cycle. Nest size varies dramatically: some colonies start with just a few dozen ants in tiny natural cavities, while others expand into massive territories containing millions of individuals, and in rare cases supercolonies can reach hundreds of millions. Ants have colonized almost every landmass on Earth except Antarctica and a few remote islands, and their highly organized social structure contributes to their enormous ecological success, with total biomass exceeding that of many vertebrate groups. Through cooperative actions—tending brood, foraging for food, building living bridges, and responding to threats—the colony operates as a single mind, enabling complex collective behavior. Keep going with the playlist The Bigger Picture in 1 Minute.",
   "scenes": [
     {
-      "narration": "World War I erupted on 28 July 1914 and lasted until 11 November 1918, engulfing the globe in a conflict known as the Great War.",
-      "visual_query": "troops in combat zones",
+      "narration": "An ant colony is a population of ants, typically from a single species, that can maintain its complete life cycle from egg to adult, operating as a eusocial unit with overlapping generations and cooperative brood care.",
+      "visual_query": "ant colony",
       "visual_queries": [
-        "troops in combat zones",
-        "military parade grounds"
+        "ants working together",
+        "ant nest"
       ],
-      "source_label": "Wikipedia - World War I",
-      "source_url": "https://en.wikipedia.org/wiki/World_War_I",
-      "visual_type": "unavailable",
+      "source_label": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Ant_colony",
+      "visual_type": "footage",
       "sentence_start": 0,
       "sentence_end": 0,
+      "wants_macro_footage": true,
       "visual_research": {
         "scene": null,
-        "subject": "World War I soldiers marching",
+        "subject": "ant colony",
         "entities": [
           {
-            "name": "What If",
-            "canonical": "what if",
-            "type": "entity",
-            "matched": "what if",
+            "name": "ant",
+            "canonical": "ant",
+            "type": "organism",
+            "matched": "ants",
+            "position": 73,
             "aliases": [
-              "What If"
+              "ant",
+              "ant",
+              "ants"
             ],
             "historic_names": [],
-            "scientific_names": [],
+            "scientific_names": [
+              "Formicidae",
+              "Camponotus",
+              "Formica"
+            ],
             "modern_terms": [],
-            "local_names": {},
-            "disambiguation": [],
-            "archive_terms": []
+            "local_names": {
+              "id": "semut"
+            },
+            "disambiguation": [
+              "eusocial insect"
+            ],
+            "archive_terms": [
+              "ant colony macro"
+            ]
           },
           {
-            "name": "Great War Never",
-            "canonical": "great war never",
-            "type": "entity",
-            "matched": "great war never",
+            "name": "Antarctica",
+            "canonical": "antarctica",
+            "type": "place",
+            "matched": "antarctica",
+            "position": 1174,
             "aliases": [
-              "Great War Never"
+              "antarctica",
+              "Antarctica",
+              "Antarctic"
             ],
-            "historic_names": [],
+            "historic_names": [
+              "Antarctic expedition 1910s"
+            ],
             "scientific_names": [],
-            "modern_terms": [],
-            "local_names": {},
-            "disambiguation": [],
-            "archive_terms": []
+            "modern_terms": [
+              "Antarctic ice sheet"
+            ],
+            "local_names": {
+              "id": "Antartika"
+            },
+            "disambiguation": [
+              "southern polar continent"
+            ],
+            "archive_terms": [
+              "Antarctica historical expedition film"
+            ]
           }
         ],
-        "action": "generate erupt",
+        "action": "generate",
         "environment": "",
-        "period": "1910s",
-        "period_terms": [
-          "1914",
-          "1910s",
-          "1910s archive footage"
-        ],
+        "period": "",
+        "period_terms": [],
         "shot_types": [
           "wide",
           "process"
         ],
         "needs": [
           {
-            "id": "entity:what if",
-            "label": "Subject: What If",
-            "relation": "the named subject of the scene",
+            "id": "organism:ant",
+            "label": "Close view of ant",
+            "relation": "the organism itself",
             "queries": [
-              "What If close up",
-              "What If 1914"
+              "ant close up",
+              "ant colony macro",
+              "Formicidae footage",
+              "Camponotus footage",
+              "ant in natural habitat"
             ]
           },
           {
-            "id": "entity:great war never",
-            "label": "Subject: Great War Never",
-            "relation": "the named subject of the scene",
+            "id": "habitat:ant",
+            "label": "Habitat around ant",
+            "relation": "the environment the organism lives in",
             "queries": [
-              "Great War Never close up",
-              "Great War Never 1914"
+              "ant habitat wide shot",
+              "ant colony in nature"
+            ]
+          },
+          {
+            "id": "place:antarctica",
+            "label": "Location: Antarctica",
+            "relation": "the place the narration names",
+            "queries": [
+              "Antarctic expedition 1910s",
+              "Antarctica aerial view",
+              "Antarctic ice sheet",
+              "Antarctica landscape"
             ]
           },
           {
@@ -88,29 +125,19 @@
             "queries": [
               "turbine generator spinning",
               "power plant machinery",
-              "World War I soldiers marching generate"
-            ]
-          },
-          {
-            "id": "period_archive",
-            "label": "Period material: 1910s",
-            "relation": "archival material from the narrated period",
-            "queries": [
-              "World War I soldiers marching 1910s archive",
-              "1910s archive footage"
+              "ant colony generate"
             ]
           }
         ],
         "keywords": [
-          "What If",
-          "Great War Never",
-          "world",
-          "war",
-          "i",
-          "soldiers",
-          "marching"
+          "ant",
+          "Antarctica",
+          "colony"
         ],
-        "disambiguation": [],
+        "disambiguation": [
+          "eusocial insect",
+          "southern polar continent"
+        ],
         "negative_terms": [
           "cartoon",
           "animation",
@@ -121,109 +148,275 @@
           "meme",
           "video game",
           "green screen",
-          "template"
+          "template",
+          "map",
+          "cartoon map",
+          "zoo enclosure",
+          "toy"
         ],
         "alternatives": [
-          "World War I soldiers marching",
-          "World War I battlefield trenches"
+          "ants working together",
+          "ant nest"
         ],
         "source_preference": [
           "Wikimedia Commons",
           "Internet Archive",
-          "Openverse"
+          "Openverse",
+          "Library of Congress"
         ],
         "language": "en"
       },
-      "visual_query_rescue": [
-        "troops in combat zones",
-        "military parade grounds",
-        "army units on march"
-      ],
-      "visual_verification_outage": {
-        "policy": "isolate_scene",
-        "detail": "All visual verification routes failed for this candidate. Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): returned confidence 0.00, no evidence (no combat zones visible) | Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): returned confidence 0.00, no evidence (no combat zones visible) | Visual failover recovery wait budget exhausted; next provider reset is in 35583.2s.",
-        "candidate": "Wikimedia Commons:195399717"
+      "media_file": "output/footage/scene_01.mp4",
+      "selected_footage_source": "Pixabay",
+      "selected_footage_tags": "ants, swarmflight, young queens, male, sex animals, swarm out, swarm, insects, wood ant colony, winged male, winged females, winged queens, ant people, wood ants, insect, winged, vespoidea, tree stump",
+      "selected_footage_url": "https://pixabay.com/videos/id-4165/",
+      "source": "Pixabay",
+      "creator": "TheUjulala",
+      "page_url": "https://pixabay.com/videos/id-4165/",
+      "license": "Pixabay Content License",
+      "license_info": {
+        "status": "confirmed",
+        "name": "Pixabay Content License",
+        "url": "https://pixabay.com/service/license-summary/",
+        "source_url": "https://pixabay.com/videos/id-4165/",
+        "provider": "Pixabay",
+        "provider_host": "pixabay.com",
+        "evidence": "Pixabay Content License",
+        "attribution_required": false,
+        "attribution_text": "TheUjulala, Pixabay, Pixabay Content License",
+        "reuse_allowed": true,
+        "commercial_use": true,
+        "modifications_allowed": true,
+        "family": "stock_license",
+        "verification_status": "license_verified",
+        "credit": {
+          "source": "Pixabay",
+          "creator": "TheUjulala",
+          "title": "",
+          "page_url": "https://pixabay.com/videos/id-4165/",
+          "direct_url": "https://cdn.pixabay.com/video/2016/08/03/4165-177682148_medium.mp4",
+          "license_name": "Pixabay Content License",
+          "license_url": "https://pixabay.com/service/license-summary/",
+          "attribution": "TheUjulala, Pixabay, Pixabay Content License",
+          "requires_attribution": false,
+          "verification_status": "license_verified",
+          "commercial_use": true,
+          "modifications_allowed": true
+        },
+        "checked": true,
+        "notes": "Explicit reusable licence named by the source."
       },
-      "visual_status": "unavailable",
-      "visual_failure_reason": "Visual verification was unavailable for this scene: All visual verification routes failed for this candidate. Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): returned confidence 0.00, no evidence (no combat zones visible) | Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): returned confidence 0.00, no evidence (no combat zones visible) | Visual failover recovery wait budget exhausted; next provider reset is in 35583.2s.",
-      "verification_unavailable": true
+      "license_reuse_confirmed": true,
+      "coverr_attribution": false,
+      "source_video_dimensions": {
+        "width": 1280,
+        "height": 720,
+        "sample_aspect_ratio": "1:1",
+        "aspect_ratio": 1.777778,
+        "rotation_degrees": 0.0
+      },
+      "output_aspect_ratio": "9:16",
+      "visual_status": "visual_verified",
+      "crop_status": "reframe_ready",
+      "asset_status": "asset_approved",
+      "smart_vertical_reframe": {
+        "mode": "whole_frame_fit_9x16",
+        "target_aspect": "9:16",
+        "subject_kind": "whole_frame",
+        "source_width": 1280,
+        "source_height": 720,
+        "source_aspect_ratio": 1.777778,
+        "subject": "wood ant colony on tree stump",
+        "reason": "Sample 1: the subject spans 86% of the frame width, wider than the 32% a 9:16 crop keeps, so the whole frame is shown instead of cutting the subject.",
+        "layout": "The complete source frame is shown: scaled to the 1080px portrait width and centred over a blurred copy of itself. No content is cropped away, so no scene-critical subject is cut off.",
+        "points": [],
+        "source_duration": 14.8148,
+        "vision_provider": "OpenRouter crop tracker key 1 (nvidia/nemotron-3.5-super-vl:free)",
+        "frame_selection": "batched_multi_request",
+        "frame_batching": {
+          "sampled_frames": 6,
+          "requests": 2,
+          "images_per_request_limit": 4
+        }
+      },
+      "footage_search_retry_count": 0,
+      "footage_search_retry_queries": [],
+      "footage_visual_rejection_count": 4,
+      "vision_rejections": [
+        {
+          "source": "Wikimedia Commons",
+          "id": "48428139",
+          "title": "File:A Spring Morning with a Carpenter Ant Colony in an Old Fir Stump in East Knox Mountain Park.webm",
+          "query": "ant colony",
+          "status": "rejected",
+          "provider": "OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free)",
+          "confidence": 0.85,
+          "reason": "The frames show only a decaying tree stump in a forest; no ants or ant colony activity are visible, so the required main subject is absent despite metadata mentioning a carpenter ant colony."
+        },
+        {
+          "source": "Internet Archive",
+          "id": "miteiya-kya-kalyug-ka-ant-hone-wala-hai_202007",
+          "title": "Miteiya Kya Kalyug Ka Ant Hone Wala Hai",
+          "query": "ant close up",
+          "status": "rejected",
+          "provider": "Groq key 1 (qwen/qwen3.8-27b)",
+          "confidence": 0.0,
+          "reason": "The frames show a classical painting of a human figure, not ants or an ant colony. The source metadata is about a religious topic (Kalyug) and does not support the visual query."
+        },
+        {
+          "source": "Wikimedia Commons",
+          "id": "42598820",
+          "title": "File:Large ant colony.webm",
+          "query": "ant colony",
+          "status": "rejected",
+          "provider": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)",
+          "confidence": 0.0,
+          "reason": "a large group of ants on the ground"
+        }
+      ],
+      "license_rejections": [
+        {
+          "source": "Library of Congress",
+          "id": "http://www.loc.gov/item/2021692327/",
+          "title": "Sujatha Gidla: 2018 National Book Festival",
+          "page_url": "http://www.loc.gov/item/2021692327/",
+          "status": "unconfirmed",
+          "evidence": "(no licence metadata supplied by the provider)"
+        }
+      ],
+      "visual_verification": {
+        "status": "approved",
+        "visual_status": "visual_verified",
+        "crop_status": "reframe_ready",
+        "asset_status": "asset_approved",
+        "crop_failure": null,
+        "method": "Groq key 1 (qwen/qwen3.8-27b) + crop tracker OpenRouter crop tracker key 1 (nvidia/nemotron-3.5-super-vl:free) Vision",
+        "provider": "Groq key 1 (qwen/qwen3.8-27b) + crop tracker OpenRouter crop tracker key 1 (nvidia/nemotron-3.5-super-vl:free)",
+        "confidence": 0.95,
+        "reason": "The frames clearly show a dense swarm of winged ants (alates) emerging from a tree stump, which directly matches the primary visual query for an ant colony and the specific metadata tags for 'wood ant colony' and 'swarmflight'. The visual evidence of the colony's reproductive event aligns perfectly with the narration's context of a population maintaining its life cycle. | Whole-frame 9:16 fit (nothing cropped) verified via whole-frame fit (no crop) (0.95): The complete frame is rendered, so no verified content is cut away.",
+        "query": "ant colony",
+        "frames": [
+          "output/vision/scene_01/frame_01_2.96s.jpg",
+          "output/vision/scene_01/frame_02_7.41s.jpg",
+          "output/vision/scene_01/frame_03_11.85s.jpg"
+        ],
+        "frame_count": 3,
+        "rejected_candidates": 3
+      }
     },
     {
-      "narration": "The war involved two coalitions: the Allies, which consisted of countries such as Britain, France, and Russia, and the Central Powers, which included Germany, Austria-Hungary, and Italy.",
-      "visual_query": "Map of World War I alliances",
+      "narration": "Inside, sterile wingless females constitute the workforce, including workers, soldiers, and other specialized castes, and they coordinate tasks such as foraging, nest maintenance, and defense, making the colony function as a superorganism.",
+      "visual_query": "ant workers",
       "visual_queries": [
-        "Map of World War I alliances",
-        "Photograph of Allied leaders"
+        "ants carrying food",
+        "ants tending to young"
       ],
-      "source_label": "Wikipedia - World War I",
-      "source_url": "https://en.wikipedia.org/wiki/World_War_I",
+      "source_label": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Ant",
+      "visual_type": "footage",
       "sentence_start": 1,
       "sentence_end": 1,
-      "visual_type": "unavailable",
+      "wants_macro_footage": true,
       "visual_research": {
         "scene": null,
-        "subject": "Map of World War I alliances",
+        "subject": "ant workers",
         "entities": [
           {
-            "name": "What If",
-            "canonical": "what if",
-            "type": "entity",
-            "matched": "what if",
+            "name": "ant",
+            "canonical": "ant",
+            "type": "organism",
+            "matched": "ants",
+            "position": 73,
             "aliases": [
-              "What If"
+              "ant",
+              "ant",
+              "ants"
             ],
             "historic_names": [],
-            "scientific_names": [],
+            "scientific_names": [
+              "Formicidae",
+              "Camponotus",
+              "Formica"
+            ],
             "modern_terms": [],
-            "local_names": {},
-            "disambiguation": [],
-            "archive_terms": []
+            "local_names": {
+              "id": "semut"
+            },
+            "disambiguation": [
+              "eusocial insect"
+            ],
+            "archive_terms": [
+              "ant colony macro"
+            ]
           },
           {
-            "name": "Great War Never",
-            "canonical": "great war never",
-            "type": "entity",
-            "matched": "great war never",
+            "name": "Antarctica",
+            "canonical": "antarctica",
+            "type": "place",
+            "matched": "antarctica",
+            "position": 1174,
             "aliases": [
-              "Great War Never"
+              "antarctica",
+              "Antarctica",
+              "Antarctic"
             ],
-            "historic_names": [],
+            "historic_names": [
+              "Antarctic expedition 1910s"
+            ],
             "scientific_names": [],
-            "modern_terms": [],
-            "local_names": {},
-            "disambiguation": [],
-            "archive_terms": []
+            "modern_terms": [
+              "Antarctic ice sheet"
+            ],
+            "local_names": {
+              "id": "Antartika"
+            },
+            "disambiguation": [
+              "southern polar continent"
+            ],
+            "archive_terms": [
+              "Antarctica historical expedition film"
+            ]
           }
         ],
-        "action": "generate erupt",
+        "action": "generate",
         "environment": "",
-        "period": "1910s",
-        "period_terms": [
-          "1914",
-          "1910s",
-          "1910s archive footage"
-        ],
+        "period": "",
+        "period_terms": [],
         "shot_types": [
           "wide",
           "process"
         ],
         "needs": [
           {
-            "id": "entity:what if",
-            "label": "Subject: What If",
-            "relation": "the named subject of the scene",
+            "id": "organism:ant",
+            "label": "Close view of ant",
+            "relation": "the organism itself",
             "queries": [
-              "What If close up",
-              "What If 1914"
+              "ant close up",
+              "ant colony macro",
+              "Formicidae footage",
+              "Camponotus footage",
+              "ant in natural habitat"
             ]
           },
           {
-            "id": "entity:great war never",
-            "label": "Subject: Great War Never",
-            "relation": "the named subject of the scene",
+            "id": "habitat:ant",
+            "label": "Habitat around ant",
+            "relation": "the environment the organism lives in",
             "queries": [
-              "Great War Never close up",
-              "Great War Never 1914"
+              "ant habitat wide shot",
+              "ant colony in nature"
+            ]
+          },
+          {
+            "id": "place:antarctica",
+            "label": "Location: Antarctica",
+            "relation": "the place the narration names",
+            "queries": [
+              "Antarctic expedition 1910s",
+              "Antarctica aerial view",
+              "Antarctic ice sheet",
+              "Antarctica landscape"
             ]
           },
           {
@@ -233,29 +426,19 @@
             "queries": [
               "turbine generator spinning",
               "power plant machinery",
-              "Map of World War I alliances generate"
-            ]
-          },
-          {
-            "id": "period_archive",
-            "label": "Period material: 1910s",
-            "relation": "archival material from the narrated period",
-            "queries": [
-              "Map of World War I alliances 1910s archive",
-              "1910s archive footage"
+              "ant workers generate"
             ]
           }
         ],
         "keywords": [
-          "What If",
-          "Great War Never",
-          "map",
-          "world",
-          "war",
-          "i",
-          "alliances"
+          "ant",
+          "Antarctica",
+          "workers"
         ],
-        "disambiguation": [],
+        "disambiguation": [
+          "eusocial insect",
+          "southern polar continent"
+        ],
         "negative_terms": [
           "cartoon",
           "animation",
@@ -266,151 +449,1649 @@
           "meme",
           "video game",
           "green screen",
-          "template"
+          "template",
+          "map",
+          "cartoon map",
+          "zoo enclosure",
+          "toy"
         ],
         "alternatives": [
-          "Map of World War I alliances",
-          "Photograph of Allied leaders"
+          "ants carrying food",
+          "ants tending to young"
         ],
         "source_preference": [
           "Wikimedia Commons",
           "Internet Archive",
-          "Openverse"
+          "Openverse",
+          "Library of Congress"
+        ],
+        "language": "en"
+      },
+      "media_file": "output/footage/scene_02.mp4",
+      "selected_footage_source": "Pixabay",
+      "selected_footage_tags": "ant, nighttime, active, red ant, red, bite",
+      "selected_footage_url": "https://pixabay.com/videos/id-2800/",
+      "source": "Pixabay",
+      "creator": "dslr99",
+      "page_url": "https://pixabay.com/videos/id-2800/",
+      "license": "Pixabay Content License",
+      "license_info": {
+        "status": "confirmed",
+        "name": "Pixabay Content License",
+        "url": "https://pixabay.com/service/license-summary/",
+        "source_url": "https://pixabay.com/videos/id-2800/",
+        "provider": "Pixabay",
+        "provider_host": "pixabay.com",
+        "evidence": "Pixabay Content License",
+        "attribution_required": false,
+        "attribution_text": "dslr99, Pixabay, Pixabay Content License",
+        "reuse_allowed": true,
+        "commercial_use": true,
+        "modifications_allowed": true,
+        "family": "stock_license",
+        "verification_status": "license_verified",
+        "credit": {
+          "source": "Pixabay",
+          "creator": "dslr99",
+          "title": "",
+          "page_url": "https://pixabay.com/videos/id-2800/",
+          "direct_url": "https://cdn.pixabay.com/video/2016/04/14/2800-162896281_large.mp4",
+          "license_name": "Pixabay Content License",
+          "license_url": "https://pixabay.com/service/license-summary/",
+          "attribution": "dslr99, Pixabay, Pixabay Content License",
+          "requires_attribution": false,
+          "verification_status": "license_verified",
+          "commercial_use": true,
+          "modifications_allowed": true
+        },
+        "checked": true,
+        "notes": "Explicit reusable licence named by the source."
+      },
+      "license_reuse_confirmed": true,
+      "coverr_attribution": false,
+      "source_video_dimensions": {
+        "width": 1920,
+        "height": 1080,
+        "sample_aspect_ratio": "1:1",
+        "aspect_ratio": 1.777778,
+        "rotation_degrees": 0.0
+      },
+      "output_aspect_ratio": "9:16",
+      "visual_status": "visual_verified",
+      "crop_status": "reframe_ready",
+      "asset_status": "asset_approved",
+      "smart_vertical_reframe": {
+        "mode": "whole_frame_fit_9x16",
+        "target_aspect": "9:16",
+        "subject_kind": "whole_frame",
+        "source_width": 1920,
+        "source_height": 1080,
+        "source_aspect_ratio": 1.777778,
+        "subject": "group of red ants crawling on textured bark",
+        "reason": "Sample 1: the subject spans 100% of the frame width, wider than the 32% a 9:16 crop keeps, so the whole frame is shown instead of cutting the subject.",
+        "layout": "The complete source frame is shown: scaled to the 1080px portrait width and centred over a blurred copy of itself. No content is cropped away, so no scene-critical subject is cut off.",
+        "points": [],
+        "source_duration": 18.0417,
+        "vision_provider": "OpenRouter crop tracker key 1 (nvidia/nemotron-3.5-super-vl:free)",
+        "frame_selection": "representative_frame",
+        "frame_batching": {
+          "sampled_frames": 6,
+          "requests": 2,
+          "images_per_request_limit": 4
+        }
+      },
+      "footage_search_retry_count": 2,
+      "footage_search_retry_queries": [
+        "ant macro closeup on natural leaf detailed footage",
+        "wild ant crawling on plant macro documentary video"
+      ],
+      "footage_visual_rejection_count": 13,
+      "vision_rejections": [
+        {
+          "source": "Internet Archive",
+          "id": "miteiya-kya-kalyug-ka-ant-hone-wala-hai_202007",
+          "title": "Miteiya Kya Kalyug Ka Ant Hone Wala Hai",
+          "query": "ant",
+          "status": "rejected",
+          "provider": "Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)",
+          "confidence": 0.0,
+          "reason": "The image shows a person in a white shirt, not ants."
+        },
+        {
+          "source": "Pixabay",
+          "id": "346605",
+          "title": null,
+          "query": "ant workers",
+          "status": "rejected",
+          "provider": "Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)",
+          "confidence": 0.0,
+          "reason": "the image shows a hole in the ground with ants inside"
+        },
+        {
+          "source": "NASA",
+          "id": "Paul Rudd Video - Horizontal",
+          "title": "Paul Rudd Explores the Quantum Realm with NASA",
+          "query": "ant",
+          "status": "failed",
+          "provider": "n/a",
+          "confidence": null,
+          "reason": "Downloaded source is neither native 9:16 nor a supported landscape source for content-aware reframing: 640x360 (aspect 1.7778)."
+        },
+        {
+          "source": "Wikimedia Commons",
+          "id": "116234697",
+          "title": "File:Ant trail on concrete kerb.webm",
+          "query": "ant",
+          "status": "rejected",
+          "provider": "Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)",
+          "confidence": 0.0,
+          "reason": "small black insects on a light-colored surface"
+        },
+        {
+          "source": "Pixabay",
+          "id": "35564",
+          "title": null,
+          "query": "ant",
+          "status": "rejected",
+          "provider": "Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)",
+          "confidence": 0.0,
+          "reason": "the image shows a large group of ants, likely workers, in a natural setting"
+        },
+        {
+          "source": "Wikimedia Commons",
+          "id": "149885327",
+          "title": "File:Wasp and ant.webm",
+          "query": "ant",
+          "status": "rejected",
+          "provider": "Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)",
+          "confidence": 0.0,
+          "reason": "the subject is a wasp, not an ant"
+        },
+        {
+          "source": "Pixabay",
+          "id": "15649",
+          "title": null,
+          "query": "ant",
+          "status": "rejected",
+          "provider": "Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)",
+          "confidence": 0.0,
+          "reason": "small black insects on the ground"
+        },
+        {
+          "source": "Pixabay",
+          "id": "39116",
+          "title": null,
+          "query": "ant workers macro close",
+          "status": "rejected",
+          "provider": "Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)",
+          "confidence": 0.0,
+          "reason": "the image shows a beekeeper holding a frame of bees, not ants"
+        },
+        {
+          "source": "Pixabay",
+          "id": "30470",
+          "title": null,
+          "query": "ant close up",
+          "status": "rejected",
+          "provider": "Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)",
+          "confidence": 0.0,
+          "reason": "there is no ant worker visible in the image"
+        },
+        {
+          "source": "Wikimedia Commons",
+          "id": "90702665",
+          "title": "File:3D-портрет муравья.webm",
+          "query": "ant",
+          "status": "rejected",
+          "provider": "Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)",
+          "confidence": 0.0,
+          "reason": "the image shows an ant's head"
+        },
+        {
+          "source": "Wikimedia Commons",
+          "id": "64550726",
+          "title": "File:Formicidae in Rhodope mountain, Bulgaria video.webm",
+          "query": "ant",
+          "status": "rejected",
+          "provider": "Groq key 1 (qwen/qwen3.8-27b)",
+          "confidence": 0.05,
+          "reason": "The frames show a forest floor with dry leaves, twigs, and green stems, but no ants are visible. The primary visual query requires the main subject (ants) to be clearly visible, which is not the case here."
+        },
+        {
+          "source": "Wikimedia Commons",
+          "id": "64551641",
+          "title": "File:Formicidae in Rhodope mountain, Bulgaria video 02.webm",
+          "query": "ant",
+          "status": "rejected",
+          "provider": "Groq key 1 (qwen/qwen3.8-27b)",
+          "confidence": 0.95,
+          "reason": "The frames show a forest floor with leaf litter and green foliage, but no ants are visible in any of the sampled frames. The primary visual query requires the main subject (ants) to be visible."
+        },
+        {
+          "source": "Pixabay",
+          "id": "37144",
+          "title": null,
+          "query": "ant workers macro close",
+          "status": "rejected",
+          "provider": "OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free)",
+          "confidence": 0.95,
+          "reason": "The frames show a honey bee on yellow oilseed rape blossoms, not ant workers; metadata confirms bee/pollination subject matter, so the primary visual query is absent."
+        }
+      ],
+      "license_rejections": [
+        {
+          "source": "Library of Congress",
+          "id": "http://www.loc.gov/item/2018600163/",
+          "title": "Albert in Blunderland",
+          "page_url": "http://www.loc.gov/item/2018600163/",
+          "status": "unconfirmed",
+          "evidence": "(no licence metadata supplied by the provider)"
+        },
+        {
+          "source": "Library of Congress",
+          "id": "http://www.loc.gov/item/2021692327/",
+          "title": "Sujatha Gidla: 2018 National Book Festival",
+          "page_url": "http://www.loc.gov/item/2021692327/",
+          "status": "unconfirmed",
+          "evidence": "(no licence metadata supplied by the provider)"
+        },
+        {
+          "source": "Library of Congress",
+          "id": "http://www.loc.gov/item/afc2001001.116064/",
+          "title": "Clara Anne Nicolosi Collection",
+          "page_url": "http://www.loc.gov/item/afc2001001.116064/",
+          "status": "unconfirmed",
+          "evidence": "(no licence metadata supplied by the provider)"
+        },
+        {
+          "source": "Library of Congress",
+          "id": "http://www.loc.gov/item/2021692327/",
+          "title": "Sujatha Gidla: 2018 National Book Festival",
+          "page_url": "http://www.loc.gov/item/2021692327/",
+          "status": "unconfirmed",
+          "evidence": "(no licence metadata supplied by the provider)"
+        }
+      ],
+      "visual_verification": {
+        "status": "approved",
+        "visual_status": "visual_verified",
+        "crop_status": "reframe_ready",
+        "asset_status": "asset_approved",
+        "crop_failure": null,
+        "method": "OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) + crop tracker OpenRouter crop tracker key 1 (nvidia/nemotron-3.5-super-vl:free) Vision",
+        "provider": "OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) + crop tracker OpenRouter crop tracker key 1 (nvidia/nemotron-3.5-super-vl:free)",
+        "confidence": 0.92,
+        "reason": "The frames clearly show multiple reddish-brown ants moving across a rough surface, matching the primary visual query for ant workers. The source metadata explicitly tags ant, red ant, and active, supporting the visible subject. | Whole-frame 9:16 fit (nothing cropped) verified via whole-frame fit (no crop) (0.92): The complete frame is rendered, so no verified content is cut away.",
+        "query": "ant",
+        "frames": [
+          "output/vision/scene_02/frame_01_3.61s.jpg",
+          "output/vision/scene_02/frame_02_9.02s.jpg",
+          "output/vision/scene_02/frame_03_14.43s.jpg"
+        ],
+        "frame_count": 3,
+        "rejected_candidates": 13
+      }
+    },
+    {
+      "narration": "At the heart of the colony, one or more egg-laying queens produce the next generation; each queen can lay thousands of eggs daily, ensuring continuous colony growth.",
+      "visual_query": "ant queen",
+      "visual_queries": [
+        "queen ant laying eggs",
+        "queen ant surrounded by workers"
+      ],
+      "source_label": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Ant_colony",
+      "visual_type": "footage",
+      "sentence_start": 2,
+      "sentence_end": 2,
+      "wants_macro_footage": true,
+      "visual_research": {
+        "scene": null,
+        "subject": "ant queen",
+        "entities": [
+          {
+            "name": "ant",
+            "canonical": "ant",
+            "type": "organism",
+            "matched": "ants",
+            "position": 73,
+            "aliases": [
+              "ant",
+              "ant",
+              "ants"
+            ],
+            "historic_names": [],
+            "scientific_names": [
+              "Formicidae",
+              "Camponotus",
+              "Formica"
+            ],
+            "modern_terms": [],
+            "local_names": {
+              "id": "semut"
+            },
+            "disambiguation": [
+              "eusocial insect"
+            ],
+            "archive_terms": [
+              "ant colony macro"
+            ]
+          },
+          {
+            "name": "Antarctica",
+            "canonical": "antarctica",
+            "type": "place",
+            "matched": "antarctica",
+            "position": 1174,
+            "aliases": [
+              "antarctica",
+              "Antarctica",
+              "Antarctic"
+            ],
+            "historic_names": [
+              "Antarctic expedition 1910s"
+            ],
+            "scientific_names": [],
+            "modern_terms": [
+              "Antarctic ice sheet"
+            ],
+            "local_names": {
+              "id": "Antartika"
+            },
+            "disambiguation": [
+              "southern polar continent"
+            ],
+            "archive_terms": [
+              "Antarctica historical expedition film"
+            ]
+          }
+        ],
+        "action": "generate",
+        "environment": "",
+        "period": "",
+        "period_terms": [],
+        "shot_types": [
+          "wide",
+          "process"
+        ],
+        "needs": [
+          {
+            "id": "organism:ant",
+            "label": "Close view of ant",
+            "relation": "the organism itself",
+            "queries": [
+              "ant close up",
+              "ant colony macro",
+              "Formicidae footage",
+              "Camponotus footage",
+              "ant in natural habitat"
+            ]
+          },
+          {
+            "id": "habitat:ant",
+            "label": "Habitat around ant",
+            "relation": "the environment the organism lives in",
+            "queries": [
+              "ant habitat wide shot",
+              "ant colony in nature"
+            ]
+          },
+          {
+            "id": "place:antarctica",
+            "label": "Location: Antarctica",
+            "relation": "the place the narration names",
+            "queries": [
+              "Antarctic expedition 1910s",
+              "Antarctica aerial view",
+              "Antarctic ice sheet",
+              "Antarctica landscape"
+            ]
+          },
+          {
+            "id": "action:generate",
+            "label": "Visible action: generate",
+            "relation": "what is happening in the scene, shown as an action",
+            "queries": [
+              "turbine generator spinning",
+              "power plant machinery",
+              "ant queen generate"
+            ]
+          }
+        ],
+        "keywords": [
+          "ant",
+          "Antarctica",
+          "queen"
+        ],
+        "disambiguation": [
+          "eusocial insect",
+          "southern polar continent"
+        ],
+        "negative_terms": [
+          "cartoon",
+          "animation",
+          "cgi",
+          "illustration",
+          "slideshow",
+          "logo",
+          "meme",
+          "video game",
+          "green screen",
+          "template",
+          "map",
+          "cartoon map",
+          "zoo enclosure",
+          "toy"
+        ],
+        "alternatives": [
+          "queen ant laying eggs",
+          "queen ant surrounded by workers"
+        ],
+        "source_preference": [
+          "Wikimedia Commons",
+          "Internet Archive",
+          "Openverse",
+          "Library of Congress"
+        ],
+        "language": "en"
+      },
+      "media_file": "output/footage/scene_03.mp4",
+      "selected_footage_source": "Pixabay",
+      "selected_footage_tags": "ant, insects, queen ant, macro, species, habitat, garden, animals, wildlife",
+      "selected_footage_url": "https://pixabay.com/videos/id-100569/",
+      "source": "Pixabay",
+      "creator": "SlimeyFox",
+      "page_url": "https://pixabay.com/videos/id-100569/",
+      "license": "Pixabay Content License",
+      "license_info": {
+        "status": "confirmed",
+        "name": "Pixabay Content License",
+        "url": "https://pixabay.com/service/license-summary/",
+        "source_url": "https://pixabay.com/videos/id-100569/",
+        "provider": "Pixabay",
+        "provider_host": "pixabay.com",
+        "evidence": "Pixabay Content License",
+        "attribution_required": false,
+        "attribution_text": "SlimeyFox, Pixabay, Pixabay Content License",
+        "reuse_allowed": true,
+        "commercial_use": true,
+        "modifications_allowed": true,
+        "family": "stock_license",
+        "verification_status": "license_verified",
+        "credit": {
+          "source": "Pixabay",
+          "creator": "SlimeyFox",
+          "title": "",
+          "page_url": "https://pixabay.com/videos/id-100569/",
+          "direct_url": "https://cdn.pixabay.com/video/2021/12/14/100569-657153151_large.mp4",
+          "license_name": "Pixabay Content License",
+          "license_url": "https://pixabay.com/service/license-summary/",
+          "attribution": "SlimeyFox, Pixabay, Pixabay Content License",
+          "requires_attribution": false,
+          "verification_status": "license_verified",
+          "commercial_use": true,
+          "modifications_allowed": true
+        },
+        "checked": true,
+        "notes": "Explicit reusable licence named by the source."
+      },
+      "license_reuse_confirmed": true,
+      "coverr_attribution": false,
+      "source_video_dimensions": {
+        "width": 1920,
+        "height": 1080,
+        "sample_aspect_ratio": "1:1",
+        "aspect_ratio": 1.777778,
+        "rotation_degrees": 0.0
+      },
+      "output_aspect_ratio": "9:16",
+      "visual_status": "visual_verified",
+      "crop_status": "reframe_ready",
+      "asset_status": "asset_approved",
+      "smart_vertical_reframe": {
+        "mode": "whole_frame_fit_9x16",
+        "target_aspect": "9:16",
+        "subject_kind": "whole_frame",
+        "source_width": 1920,
+        "source_height": 1080,
+        "source_aspect_ratio": 1.777778,
+        "subject": "queen ant with wings surrounded by worker ants on wood",
+        "reason": "Sample 1: the subject spans 66% of the frame width, wider than the 32% a 9:16 crop keeps, so the whole frame is shown instead of cutting the subject.",
+        "layout": "The complete source frame is shown: scaled to the 1080px portrait width and centred over a blurred copy of itself. No content is cropped away, so no scene-critical subject is cut off.",
+        "points": [],
+        "source_duration": 36.6067,
+        "vision_provider": "OpenRouter crop tracker key 1 (nvidia/nemotron-3.5-super-vl:free)",
+        "frame_selection": "representative_frame",
+        "frame_batching": {
+          "sampled_frames": 6,
+          "requests": 2,
+          "images_per_request_limit": 4
+        }
+      },
+      "footage_search_retry_count": 0,
+      "footage_search_retry_queries": [],
+      "footage_visual_rejection_count": 2,
+      "vision_rejections": [
+        {
+          "source": "Pixabay",
+          "id": "375601",
+          "title": null,
+          "query": "queen macro",
+          "status": "rejected",
+          "provider": "OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free)",
+          "confidence": 0.95,
+          "reason": "The frames show a dense cluster of honey bees, not an ant queen. Metadata confirms the subject is bees/beekeeping, which conflicts with the required ant queen subject."
+        },
+        {
+          "source": "Internet Archive",
+          "id": "miteiya-kya-kalyug-ka-ant-hone-wala-hai_202007",
+          "title": "Miteiya Kya Kalyug Ka Ant Hone Wala Hai",
+          "query": "ant close up",
+          "status": "rejected",
+          "provider": "OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free)",
+          "confidence": 0.0,
+          "reason": "The frames show paintings of human figures, not ants or an ant queen; metadata describes a religious discussion unrelated to insects."
+        },
+        {
+          "source": "Wikimedia Commons",
+          "id": "118517403",
+          "title": "File:Close-up of Paederus rove beetle.webm",
+          "query": "ant close up",
+          "status": "failed",
+          "provider": "n/a",
+          "confidence": null,
+          "reason": "Downloaded source is neither native 9:16 nor a supported landscape source for content-aware reframing: 1080x1080 (aspect 1.0000)."
+        }
+      ],
+      "license_rejections": [
+        {
+          "source": "Library of Congress",
+          "id": "http://www.loc.gov/item/2021692327/",
+          "title": "Sujatha Gidla: 2018 National Book Festival",
+          "page_url": "http://www.loc.gov/item/2021692327/",
+          "status": "unconfirmed",
+          "evidence": "(no licence metadata supplied by the provider)"
+        }
+      ],
+      "visual_verification": {
+        "status": "approved",
+        "visual_status": "visual_verified",
+        "crop_status": "reframe_ready",
+        "asset_status": "asset_approved",
+        "crop_failure": null,
+        "method": "OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) + crop tracker OpenRouter crop tracker key 1 (nvidia/nemotron-3.5-super-vl:free) Vision",
+        "provider": "OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) + crop tracker OpenRouter crop tracker key 1 (nvidia/nemotron-3.5-super-vl:free)",
+        "confidence": 0.82,
+        "reason": "Frame 1 clearly shows a winged ant queen surrounded by worker ants on wood, matching the primary visual query and narration; metadata confirms queen ant macro footage. Frame 2 is mostly out of focus but consistent with the same ant colony setting. | Whole-frame 9:16 fit (nothing cropped) verified via whole-frame fit (no crop) (0.82): The complete frame is rendered, so no verified content is cut away.",
+        "query": "queen ant macro",
+        "frames": [
+          "output/vision/scene_03/frame_01_7.32s.jpg",
+          "output/vision/scene_03/frame_02_18.30s.jpg",
+          "output/vision/scene_03/frame_03_29.29s.jpg"
+        ],
+        "frame_count": 3,
+        "rejected_candidates": 3
+      }
+    },
+    {
+      "narration": "After the nuptial flight, the males die shortly thereafter, and most females also perish, but a small percentage survive, shed their wings, and begin establishing new nests alone, restarting the cycle.",
+      "visual_query": "ant colony size",
+      "visual_queries": [
+        "small ant colony",
+        "large ant colony"
+      ],
+      "source_label": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Queen_ant",
+      "visual_type": "footage",
+      "sentence_start": 3,
+      "sentence_end": 3,
+      "wants_macro_footage": true,
+      "visual_research": {
+        "scene": null,
+        "subject": "ant colony size",
+        "entities": [
+          {
+            "name": "ant",
+            "canonical": "ant",
+            "type": "organism",
+            "matched": "ants",
+            "position": 73,
+            "aliases": [
+              "ant",
+              "ant",
+              "ants"
+            ],
+            "historic_names": [],
+            "scientific_names": [
+              "Formicidae",
+              "Camponotus",
+              "Formica"
+            ],
+            "modern_terms": [],
+            "local_names": {
+              "id": "semut"
+            },
+            "disambiguation": [
+              "eusocial insect"
+            ],
+            "archive_terms": [
+              "ant colony macro"
+            ]
+          },
+          {
+            "name": "Antarctica",
+            "canonical": "antarctica",
+            "type": "place",
+            "matched": "antarctica",
+            "position": 1174,
+            "aliases": [
+              "antarctica",
+              "Antarctica",
+              "Antarctic"
+            ],
+            "historic_names": [
+              "Antarctic expedition 1910s"
+            ],
+            "scientific_names": [],
+            "modern_terms": [
+              "Antarctic ice sheet"
+            ],
+            "local_names": {
+              "id": "Antartika"
+            },
+            "disambiguation": [
+              "southern polar continent"
+            ],
+            "archive_terms": [
+              "Antarctica historical expedition film"
+            ]
+          }
+        ],
+        "action": "generate",
+        "environment": "",
+        "period": "",
+        "period_terms": [],
+        "shot_types": [
+          "wide",
+          "process"
+        ],
+        "needs": [
+          {
+            "id": "organism:ant",
+            "label": "Close view of ant",
+            "relation": "the organism itself",
+            "queries": [
+              "ant close up",
+              "ant colony macro",
+              "Formicidae footage",
+              "Camponotus footage",
+              "ant in natural habitat"
+            ]
+          },
+          {
+            "id": "habitat:ant",
+            "label": "Habitat around ant",
+            "relation": "the environment the organism lives in",
+            "queries": [
+              "ant habitat wide shot",
+              "ant colony in nature"
+            ]
+          },
+          {
+            "id": "place:antarctica",
+            "label": "Location: Antarctica",
+            "relation": "the place the narration names",
+            "queries": [
+              "Antarctic expedition 1910s",
+              "Antarctica aerial view",
+              "Antarctic ice sheet",
+              "Antarctica landscape"
+            ]
+          },
+          {
+            "id": "action:generate",
+            "label": "Visible action: generate",
+            "relation": "what is happening in the scene, shown as an action",
+            "queries": [
+              "turbine generator spinning",
+              "power plant machinery",
+              "ant colony size generate"
+            ]
+          }
+        ],
+        "keywords": [
+          "ant",
+          "Antarctica",
+          "colony",
+          "size"
+        ],
+        "disambiguation": [
+          "eusocial insect",
+          "southern polar continent"
+        ],
+        "negative_terms": [
+          "cartoon",
+          "animation",
+          "cgi",
+          "illustration",
+          "slideshow",
+          "logo",
+          "meme",
+          "video game",
+          "green screen",
+          "template",
+          "map",
+          "cartoon map",
+          "zoo enclosure",
+          "toy"
+        ],
+        "alternatives": [
+          "small ant colony",
+          "large ant colony"
+        ],
+        "source_preference": [
+          "Wikimedia Commons",
+          "Internet Archive",
+          "Openverse",
+          "Library of Congress"
+        ],
+        "language": "en"
+      },
+      "media_file": "output/footage/scene_04.mp4",
+      "selected_footage_source": "Pixabay",
+      "selected_footage_tags": "ant, macro, forest, moss, close up, nature, insect, macro shot",
+      "selected_footage_url": "https://pixabay.com/videos/id-26593/",
+      "source": "Pixabay",
+      "creator": "TheMarcKnight",
+      "page_url": "https://pixabay.com/videos/id-26593/",
+      "license": "Pixabay Content License",
+      "license_info": {
+        "status": "confirmed",
+        "name": "Pixabay Content License",
+        "url": "https://pixabay.com/service/license-summary/",
+        "source_url": "https://pixabay.com/videos/id-26593/",
+        "provider": "Pixabay",
+        "provider_host": "pixabay.com",
+        "evidence": "Pixabay Content License",
+        "attribution_required": false,
+        "attribution_text": "TheMarcKnight, Pixabay, Pixabay Content License",
+        "reuse_allowed": true,
+        "commercial_use": true,
+        "modifications_allowed": true,
+        "family": "stock_license",
+        "verification_status": "license_verified",
+        "credit": {
+          "source": "Pixabay",
+          "creator": "TheMarcKnight",
+          "title": "",
+          "page_url": "https://pixabay.com/videos/id-26593/",
+          "direct_url": "https://cdn.pixabay.com/video/2019/09/05/26593-359160170_large.mp4",
+          "license_name": "Pixabay Content License",
+          "license_url": "https://pixabay.com/service/license-summary/",
+          "attribution": "TheMarcKnight, Pixabay, Pixabay Content License",
+          "requires_attribution": false,
+          "verification_status": "license_verified",
+          "commercial_use": true,
+          "modifications_allowed": true
+        },
+        "checked": true,
+        "notes": "Explicit reusable licence named by the source."
+      },
+      "license_reuse_confirmed": true,
+      "coverr_attribution": false,
+      "source_video_dimensions": {
+        "width": 1920,
+        "height": 1080,
+        "sample_aspect_ratio": "1:1",
+        "aspect_ratio": 1.777778,
+        "rotation_degrees": 0.0
+      },
+      "output_aspect_ratio": "9:16",
+      "visual_status": "visual_verified",
+      "crop_status": "reframe_ready",
+      "asset_status": "asset_approved",
+      "smart_vertical_reframe": {
+        "mode": "ai_content_aware_dynamic_crop",
+        "target_aspect": "9:16",
+        "subject_kind": "discrete",
+        "extended_scene_frames": 0,
+        "source_width": 1920,
+        "source_height": 1080,
+        "source_aspect_ratio": 1.777778,
+        "crop_width_fraction": 0.316406,
+        "subject": "ant on moss",
+        "reason": "A single ant is visible crawling on moss across all frames; it remains within a narrow vertical region, so a 9:16 window can contain it with margin. | A small ant is visible on the moss in both frames; it remains within a single vertical window across the short clip.",
+        "points": [
+          {
+            "t": 2.7775,
+            "bbox": [
+              0.44,
+              0.45,
+              0.5,
+              0.56
+            ],
+            "confidence": 0.85,
+            "x": 0.344297
+          },
+          {
+            "t": 7.2215,
+            "bbox": [
+              0.51,
+              0.45,
+              0.56,
+              0.54
+            ],
+            "confidence": 0.85,
+            "x": 0.35013
+          },
+          {
+            "t": 11.6655,
+            "bbox": [
+              0.49,
+              0.46,
+              0.55,
+              0.55
+            ],
+            "confidence": 0.85,
+            "x": 0.356797
+          },
+          {
+            "t": 16.1095,
+            "bbox": [
+              0.46,
+              0.47,
+              0.52,
+              0.56
+            ],
+            "confidence": 0.85,
+            "x": 0.308464
+          },
+          {
+            "t": 20.5535,
+            "bbox": [
+              0.36,
+              0.45,
+              0.42,
+              0.52
+            ],
+            "confidence": 0.7,
+            "x": 0.241797
+          },
+          {
+            "t": 24.9975,
+            "bbox": [
+              0.3,
+              0.63,
+              0.34,
+              0.7
+            ],
+            "confidence": 0.7,
+            "x": 0.196797
+          }
+        ],
+        "source_duration": 27.775,
+        "vision_provider": "OpenRouter crop tracker key 1 (nvidia/nemotron-3.5-super-vl:free)",
+        "frame_selection": "batched_multi_request",
+        "frame_batching": {
+          "sampled_frames": 6,
+          "requests": 2,
+          "images_per_request_limit": 4
+        }
+      },
+      "footage_search_retry_count": 0,
+      "footage_search_retry_queries": [],
+      "footage_visual_rejection_count": 1,
+      "vision_rejections": [
+        {
+          "source": "Wikimedia Commons",
+          "id": "48428139",
+          "title": "File:A Spring Morning with a Carpenter Ant Colony in an Old Fir Stump in East Knox Mountain Park.webm",
+          "query": "ant colony",
+          "status": "rejected",
+          "provider": "OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free)",
+          "confidence": 0.85,
+          "reason": "The frames show a weathered tree stump in a forest but no visible ants or ant colony; metadata references a carpenter ant colony, yet the primary visual subject required by the query is absent."
+        }
+      ],
+      "license_rejections": [
+        {
+          "source": "Library of Congress",
+          "id": "http://www.loc.gov/item/2021692327/",
+          "title": "Sujatha Gidla: 2018 National Book Festival",
+          "page_url": "http://www.loc.gov/item/2021692327/",
+          "status": "unconfirmed",
+          "evidence": "(no licence metadata supplied by the provider)"
+        }
+      ],
+      "visual_verification": {
+        "status": "approved",
+        "visual_status": "visual_verified",
+        "crop_status": "reframe_ready",
+        "asset_status": "asset_approved",
+        "crop_failure": null,
+        "method": "OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) + crop tracker OpenRouter crop tracker key 1 (nvidia/nemotron-3.5-super-vl:free) Vision",
+        "provider": "OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) + crop tracker OpenRouter crop tracker key 1 (nvidia/nemotron-3.5-super-vl:free)",
+        "confidence": 0.78,
+        "reason": "Frames show a macro close-up of moss with a small ant visible in image 1; metadata confirms ant macro forest moss footage, matching the primary subject and narration context. | Smart 9:16 crop verified via OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) (0.82): Frames show a small ant on mossy ground in macro close-up; metadata confirms ant macro forest moss nature insect. Subject matches primary query, though ant colony size is not visib",
+        "query": "ant close up",
+        "frames": [
+          "output/vision/scene_04/frame_01_5.55s.jpg",
+          "output/vision/scene_04/frame_02_13.89s.jpg",
+          "output/vision/scene_04/frame_03_22.22s.jpg"
+        ],
+        "frame_count": 3,
+        "rejected_candidates": 1
+      }
+    },
+    {
+      "narration": "Nest size varies dramatically: some colonies start with just a few dozen ants in tiny natural cavities, while others expand into massive territories containing millions of individuals, and in rare cases supercolonies can reach hundreds of millions.",
+      "visual_query": "ant distribution",
+      "visual_queries": [
+        "ants in different environments",
+        "ant habitats"
+      ],
+      "source_label": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Ant",
+      "visual_type": "footage",
+      "sentence_start": 4,
+      "sentence_end": 4,
+      "wants_macro_footage": true,
+      "visual_research": {
+        "scene": null,
+        "subject": "ant distribution",
+        "entities": [
+          {
+            "name": "ant",
+            "canonical": "ant",
+            "type": "organism",
+            "matched": "ants",
+            "position": 73,
+            "aliases": [
+              "ant",
+              "ant",
+              "ants"
+            ],
+            "historic_names": [],
+            "scientific_names": [
+              "Formicidae",
+              "Camponotus",
+              "Formica"
+            ],
+            "modern_terms": [],
+            "local_names": {
+              "id": "semut"
+            },
+            "disambiguation": [
+              "eusocial insect"
+            ],
+            "archive_terms": [
+              "ant colony macro"
+            ]
+          },
+          {
+            "name": "Antarctica",
+            "canonical": "antarctica",
+            "type": "place",
+            "matched": "antarctica",
+            "position": 1174,
+            "aliases": [
+              "antarctica",
+              "Antarctica",
+              "Antarctic"
+            ],
+            "historic_names": [
+              "Antarctic expedition 1910s"
+            ],
+            "scientific_names": [],
+            "modern_terms": [
+              "Antarctic ice sheet"
+            ],
+            "local_names": {
+              "id": "Antartika"
+            },
+            "disambiguation": [
+              "southern polar continent"
+            ],
+            "archive_terms": [
+              "Antarctica historical expedition film"
+            ]
+          }
+        ],
+        "action": "generate",
+        "environment": "",
+        "period": "",
+        "period_terms": [],
+        "shot_types": [
+          "wide",
+          "process"
+        ],
+        "needs": [
+          {
+            "id": "organism:ant",
+            "label": "Close view of ant",
+            "relation": "the organism itself",
+            "queries": [
+              "ant close up",
+              "ant colony macro",
+              "Formicidae footage",
+              "Camponotus footage",
+              "ant in natural habitat"
+            ]
+          },
+          {
+            "id": "habitat:ant",
+            "label": "Habitat around ant",
+            "relation": "the environment the organism lives in",
+            "queries": [
+              "ant habitat wide shot",
+              "ant colony in nature"
+            ]
+          },
+          {
+            "id": "place:antarctica",
+            "label": "Location: Antarctica",
+            "relation": "the place the narration names",
+            "queries": [
+              "Antarctic expedition 1910s",
+              "Antarctica aerial view",
+              "Antarctic ice sheet",
+              "Antarctica landscape"
+            ]
+          },
+          {
+            "id": "action:generate",
+            "label": "Visible action: generate",
+            "relation": "what is happening in the scene, shown as an action",
+            "queries": [
+              "turbine generator spinning",
+              "power plant machinery",
+              "ant distribution generate"
+            ]
+          }
+        ],
+        "keywords": [
+          "ant",
+          "Antarctica",
+          "distribution"
+        ],
+        "disambiguation": [
+          "eusocial insect",
+          "southern polar continent"
+        ],
+        "negative_terms": [
+          "cartoon",
+          "animation",
+          "cgi",
+          "illustration",
+          "slideshow",
+          "logo",
+          "meme",
+          "video game",
+          "green screen",
+          "template",
+          "map",
+          "cartoon map",
+          "zoo enclosure",
+          "toy"
+        ],
+        "alternatives": [
+          "ants in different environments",
+          "ant habitats"
+        ],
+        "source_preference": [
+          "Wikimedia Commons",
+          "Internet Archive",
+          "Openverse",
+          "Library of Congress"
+        ],
+        "language": "en"
+      },
+      "media_file": "output/footage/scene_05.mp4",
+      "selected_footage_source": "Pixabay",
+      "selected_footage_tags": "ants, anthill, forest, woods, tree, sky, spring, insects, crowd, contrast, macro ants, macro ant, macro, macro lens, nature",
+      "selected_footage_url": "https://pixabay.com/videos/id-114679/",
+      "source": "Pixabay",
+      "creator": "ENERGYtoEXPLORE",
+      "page_url": "https://pixabay.com/videos/id-114679/",
+      "license": "Pixabay Content License",
+      "license_info": {
+        "status": "confirmed",
+        "name": "Pixabay Content License",
+        "url": "https://pixabay.com/service/license-summary/",
+        "source_url": "https://pixabay.com/videos/id-114679/",
+        "provider": "Pixabay",
+        "provider_host": "pixabay.com",
+        "evidence": "Pixabay Content License",
+        "attribution_required": false,
+        "attribution_text": "ENERGYtoEXPLORE, Pixabay, Pixabay Content License",
+        "reuse_allowed": true,
+        "commercial_use": true,
+        "modifications_allowed": true,
+        "family": "stock_license",
+        "verification_status": "license_verified",
+        "credit": {
+          "source": "Pixabay",
+          "creator": "ENERGYtoEXPLORE",
+          "title": "",
+          "page_url": "https://pixabay.com/videos/id-114679/",
+          "direct_url": "https://cdn.pixabay.com/video/2022/04/21/114679-701839034_large.mp4",
+          "license_name": "Pixabay Content License",
+          "license_url": "https://pixabay.com/service/license-summary/",
+          "attribution": "ENERGYtoEXPLORE, Pixabay, Pixabay Content License",
+          "requires_attribution": false,
+          "verification_status": "license_verified",
+          "commercial_use": true,
+          "modifications_allowed": true
+        },
+        "checked": true,
+        "notes": "Explicit reusable licence named by the source."
+      },
+      "license_reuse_confirmed": true,
+      "coverr_attribution": false,
+      "source_video_dimensions": {
+        "width": 3840,
+        "height": 2160,
+        "sample_aspect_ratio": "1:1",
+        "aspect_ratio": 1.777778,
+        "rotation_degrees": 0.0
+      },
+      "output_aspect_ratio": "9:16",
+      "visual_status": "visual_verified",
+      "crop_status": "reframe_ready",
+      "asset_status": "asset_approved",
+      "smart_vertical_reframe": {
+        "mode": "ai_content_aware_dynamic_crop",
+        "target_aspect": "9:16",
+        "subject_kind": "extended",
+        "extended_scene_frames": 6,
+        "source_width": 3840,
+        "source_height": 2160,
+        "source_aspect_ratio": 1.777778,
+        "crop_width_fraction": 0.316406,
+        "subject": "macro view of a dense ant colony covering the ground",
+        "reason": "The entire frame is filled with a moving mass of ants and debris, forming a continuous crowd texture rather than a single bounded object; a vertical 9:16 window can pan across this expanse while preserving the scene. | The frames show a dense crowd of ants covering the anthill surface; no single ant",
+        "points": [
+          {
+            "t": 1.9686,
+            "bbox": [
+              0.0,
+              0.3,
+              1.0,
+              1.0
+            ],
+            "confidence": 0.92,
+            "x": 0.341797
+          },
+          {
+            "t": 5.1184,
+            "bbox": [
+              0.0,
+              0.3,
+              1.0,
+              1.0
+            ],
+            "confidence": 0.92,
+            "x": 0.341797
+          },
+          {
+            "t": 8.2683,
+            "bbox": [
+              0.0,
+              0.3,
+              1.0,
+              1.0
+            ],
+            "confidence": 0.92,
+            "x": 0.341797
+          },
+          {
+            "t": 11.4181,
+            "bbox": [
+              0.0,
+              0.3,
+              1.0,
+              1.0
+            ],
+            "confidence": 0.92,
+            "x": 0.341797
+          },
+          {
+            "t": 14.5679,
+            "bbox": [
+              0.0,
+              0.25,
+              1.0,
+              1.0
+            ],
+            "confidence": 0.92,
+            "x": 0.341797
+          },
+          {
+            "t": 17.7177,
+            "bbox": [
+              0.0,
+              0.25,
+              1.0,
+              1.0
+            ],
+            "confidence": 0.92,
+            "x": 0.341797
+          }
+        ],
+        "source_duration": 19.6863,
+        "vision_provider": "OpenRouter crop tracker key 1 (nvidia/nemotron-3.5-super-vl:free)",
+        "frame_selection": "batched_multi_request",
+        "frame_batching": {
+          "sampled_frames": 6,
+          "requests": 2,
+          "images_per_request_limit": 4
+        }
+      },
+      "footage_search_retry_count": 0,
+      "footage_search_retry_queries": [],
+      "footage_visual_rejection_count": 1,
+      "vision_rejections": [],
+      "license_rejections": [
+        {
+          "source": "Library of Congress",
+          "id": "http://www.loc.gov/item/2021692327/",
+          "title": "Sujatha Gidla: 2018 National Book Festival",
+          "page_url": "http://www.loc.gov/item/2021692327/",
+          "status": "unconfirmed",
+          "evidence": "(no licence metadata supplied by the provider)"
+        },
+        {
+          "source": "Library of Congress",
+          "id": "http://www.loc.gov/item/afc2001001.116064/",
+          "title": "Clara Anne Nicolosi Collection",
+          "page_url": "http://www.loc.gov/item/afc2001001.116064/",
+          "status": "unconfirmed",
+          "evidence": "(no licence metadata supplied by the provider)"
+        },
+        {
+          "source": "Library of Congress",
+          "id": "http://www.loc.gov/item/2021692327/",
+          "title": "Sujatha Gidla: 2018 National Book Festival",
+          "page_url": "http://www.loc.gov/item/2021692327/",
+          "status": "unconfirmed",
+          "evidence": "(no licence metadata supplied by the provider)"
+        }
+      ],
+      "visual_verification": {
+        "status": "approved",
+        "visual_status": "visual_verified",
+        "crop_status": "reframe_ready",
+        "asset_status": "asset_approved",
+        "crop_failure": null,
+        "method": "OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) + crop tracker OpenRouter crop tracker key 1 (nvidia/nemotron-3.5-super-vl:free) Vision",
+        "provider": "OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) + crop tracker OpenRouter crop tracker key 1 (nvidia/nemotron-3.5-super-vl:free)",
+        "confidence": 0.82,
+        "reason": "Frames show a dense macro crowd of ants on forest floor debris; metadata confirms ants, anthill, macro lens, forest, and nature context. | Smart 9:16 crop verified via OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) (0.92): The frames clearly show a dense macro view of numerous ants covering the ground, matching the primary visual query and narration about ant colonies; metadata confirms ants, anthill",
+        "query": "ant macro",
+        "frames": [
+          "output/vision/scene_05/frame_01_3.94s.jpg",
+          "output/vision/scene_05/frame_02_9.84s.jpg",
+          "output/vision/scene_05/frame_03_15.75s.jpg"
+        ],
+        "frame_count": 3,
+        "rejected_candidates": 0
+      }
+    },
+    {
+      "narration": "Ants have colonized almost every landmass on Earth except Antarctica and a few remote islands, and their highly organized social structure contributes to their enormous ecological success, with total biomass exceeding that of many vertebrate groups.",
+      "visual_query": "ant cooperation",
+      "visual_queries": [
+        "ants working together",
+        "ants communicating"
+      ],
+      "source_label": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Ant",
+      "visual_type": "unavailable",
+      "sentence_start": 5,
+      "sentence_end": 5,
+      "wants_macro_footage": true,
+      "visual_research": {
+        "scene": null,
+        "subject": "ant cooperation",
+        "entities": [
+          {
+            "name": "ant",
+            "canonical": "ant",
+            "type": "organism",
+            "matched": "ants",
+            "position": 73,
+            "aliases": [
+              "ant",
+              "ant",
+              "ants"
+            ],
+            "historic_names": [],
+            "scientific_names": [
+              "Formicidae",
+              "Camponotus",
+              "Formica"
+            ],
+            "modern_terms": [],
+            "local_names": {
+              "id": "semut"
+            },
+            "disambiguation": [
+              "eusocial insect"
+            ],
+            "archive_terms": [
+              "ant colony macro"
+            ]
+          },
+          {
+            "name": "Antarctica",
+            "canonical": "antarctica",
+            "type": "place",
+            "matched": "antarctica",
+            "position": 1174,
+            "aliases": [
+              "antarctica",
+              "Antarctica",
+              "Antarctic"
+            ],
+            "historic_names": [
+              "Antarctic expedition 1910s"
+            ],
+            "scientific_names": [],
+            "modern_terms": [
+              "Antarctic ice sheet"
+            ],
+            "local_names": {
+              "id": "Antartika"
+            },
+            "disambiguation": [
+              "southern polar continent"
+            ],
+            "archive_terms": [
+              "Antarctica historical expedition film"
+            ]
+          }
+        ],
+        "action": "generate",
+        "environment": "",
+        "period": "",
+        "period_terms": [],
+        "shot_types": [
+          "wide",
+          "process"
+        ],
+        "needs": [
+          {
+            "id": "organism:ant",
+            "label": "Close view of ant",
+            "relation": "the organism itself",
+            "queries": [
+              "ant close up",
+              "ant colony macro",
+              "Formicidae footage",
+              "Camponotus footage",
+              "ant in natural habitat"
+            ]
+          },
+          {
+            "id": "habitat:ant",
+            "label": "Habitat around ant",
+            "relation": "the environment the organism lives in",
+            "queries": [
+              "ant habitat wide shot",
+              "ant colony in nature"
+            ]
+          },
+          {
+            "id": "place:antarctica",
+            "label": "Location: Antarctica",
+            "relation": "the place the narration names",
+            "queries": [
+              "Antarctic expedition 1910s",
+              "Antarctica aerial view",
+              "Antarctic ice sheet",
+              "Antarctica landscape"
+            ]
+          },
+          {
+            "id": "action:generate",
+            "label": "Visible action: generate",
+            "relation": "what is happening in the scene, shown as an action",
+            "queries": [
+              "turbine generator spinning",
+              "power plant machinery",
+              "ant cooperation generate"
+            ]
+          }
+        ],
+        "keywords": [
+          "ant",
+          "Antarctica",
+          "cooperation"
+        ],
+        "disambiguation": [
+          "eusocial insect",
+          "southern polar continent"
+        ],
+        "negative_terms": [
+          "cartoon",
+          "animation",
+          "cgi",
+          "illustration",
+          "slideshow",
+          "logo",
+          "meme",
+          "video game",
+          "green screen",
+          "template",
+          "map",
+          "cartoon map",
+          "zoo enclosure",
+          "toy"
+        ],
+        "alternatives": [
+          "ants working together",
+          "ants communicating"
+        ],
+        "source_preference": [
+          "Wikimedia Commons",
+          "Internet Archive",
+          "Openverse",
+          "Library of Congress"
         ],
         "language": "en"
       },
       "visual_verification_outage": {
         "policy": "isolate_scene",
-        "detail": "All visual verification routes failed for this candidate. Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): returned confidence 0.00, no evidence (the map shows the world with countries labeled, but no indication of alliances) | Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): returned confidence 0.00, no evidence (the map shows the world with countries labeled, but no indication of alliances) | Visual failover recovery wait budget exhausted; next provider reset is in 35509.8s.",
-        "candidate": "Pixabay:30092"
+        "detail": "All visual verification routes failed for this candidate. OpenRouter visual verification HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLimit-Remaining\":\"0\",\"X-RateLimit-Reset\":\"1796083200000\"},\"limit_source\":\"openrouter_free_tier_daily\",\"remedy_hint\":\"Wait for the daily reset (see X-RateLimit-Reset), or purchase credits to raise your free-model daily limit.\",\"p",
+        "candidate": "Internet Archive:miteiya-kya-kalyug-ka-ant-hone-wala-hai_202007"
       },
       "visual_status": "unavailable",
-      "visual_failure_reason": "Visual verification was unavailable for this scene: All visual verification routes failed for this candidate. Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): returned confidence 0.00, no evidence (the map shows the world with countries labeled, but no indication of alliances) | Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): returned confidence 0.00, no evidence (the map shows the world with countries labeled, but no indication of alliances) | Visual failover recovery wait budget exhausted; next provi",
+      "visual_failure_reason": "Visual verification was unavailable for this scene: All visual verification routes failed for this candidate. OpenRouter visual verification HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLimit-Remaining\":\"0\",\"X-RateLimit-Reset\":\"1796083200000\"},\"limit_source\":\"openrouter_free_tier_daily\",\"remedy_hint\":\"Wait for th",
       "verification_unavailable": true
     },
     {
-      "narration": "The causes of World War I were complex and multifaceted, including the rise of the German Empire, which disturbed the long-standing balance of power in Europe, and the exacerbation of imperial rivalries.",
-      "visual_query": "German Empire map",
+      "narration": "Through cooperative actions—tending brood, foraging for food, building living bridges, and responding to threats—the colony operates as a single mind, enabling complex collective behavior. Keep going with the playlist The Bigger Picture in 1 Minute.",
+      "visual_query": "ant behavior",
       "visual_queries": [
-        "German Empire map",
-        "Photograph of Kaiser Wilhelm II"
+        "ants interacting",
+        "ants in their natural habitat"
       ],
-      "source_label": "Wikipedia - World War I",
-      "source_url": "https://en.wikipedia.org/wiki/World_War_I",
-      "sentence_start": 2,
-      "sentence_end": 2,
+      "source_label": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Ant_colony",
       "visual_type": "unavailable",
-      "visual_status": "unavailable",
-      "verification_unavailable": true,
-      "visual_failure_reason": "Visual verification was unavailable for this scene after All visual verification routes failed for this candidate. Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): returned confidence 0.00, no evidence (the map shows the world with countries labeled, but no indication of alliances) | Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): returned confidence 0.00, no evidence (the map shows the world with countries l"
-    },
-    {
-      "narration": "The war saw important developments in weaponry, including machine guns, artillery, aircraft, chemical weapons, and tanks.",
-      "visual_query": "World War I tank prototype",
-      "visual_queries": [
-        "World War I tank prototype",
-        "World War I aircraft over battlefield"
-      ],
-      "source_label": "Wikipedia - World War I",
-      "source_url": "https://en.wikipedia.org/wiki/World_War_I",
-      "sentence_start": 3,
-      "sentence_end": 3,
-      "visual_type": "unavailable",
-      "visual_status": "unavailable",
-      "verification_unavailable": true,
-      "visual_failure_reason": "Visual verification was unavailable for this scene after All visual verification routes failed for this candidate. Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): returned confidence 0.00, no evidence (the map shows the world with countries labeled, but no indication of alliances) | Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): returned confidence 0.00, no evidence (the map shows the world with countries l"
-    },
-    {
-      "narration": "The conflict also contributed to the spread of the Spanish flu pandemic.",
-      "visual_query": "1918 influenza patients in hospital",
-      "visual_queries": [
-        "1918 influenza patients in hospital",
-        "World War I medical tent treating soldiers"
-      ],
-      "source_label": "Wikipedia - World War I",
-      "source_url": "https://en.wikipedia.org/wiki/World_War_I",
-      "sentence_start": 4,
-      "sentence_end": 4,
-      "visual_type": "unavailable",
-      "visual_status": "unavailable",
-      "verification_unavailable": true,
-      "visual_failure_reason": "Visual verification was unavailable for this scene after All visual verification routes failed for this candidate. Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): returned confidence 0.00, no evidence (the map shows the world with countries labeled, but no indication of alliances) | Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): returned confidence 0.00, no evidence (the map shows the world with countries l"
-    },
-    {
-      "narration": "World War I was a global conflict that caused widespread destruction and loss of life, resulting in the loss of over 9 million prajurit.",
-      "visual_query": "World War I destruction",
-      "visual_queries": [
-        "World War I destruction",
-        "Photograph of devastated city"
-      ],
-      "source_label": "Wikipedia - World War I",
-      "source_url": "https://en.wikipedia.org/wiki/World_War_I",
-      "sentence_start": 5,
-      "sentence_end": 5,
-      "visual_type": "unavailable",
-      "visual_status": "unavailable",
-      "verification_unavailable": true,
-      "visual_failure_reason": "Visual verification was unavailable for this scene after All visual verification routes failed for this candidate. Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): returned confidence 0.00, no evidence (the map shows the world with countries labeled, but no indication of alliances) | Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): returned confidence 0.00, no evidence (the map shows the world with countries l"
-    },
-    {
-      "narration": "The war had a profound impact on the world, leading to the downfall of empires and the rise of new nations.",
-      "visual_query": "World War I cemetery headstones",
-      "visual_queries": [
-        "World War I cemetery headstones",
-        "World War I memorial wall"
-      ],
-      "source_label": "Wikipedia - World War I",
-      "source_url": "https://en.wikipedia.org/wiki/World_War_I",
       "sentence_start": 6,
-      "sentence_end": 6,
-      "visual_type": "unavailable",
-      "visual_status": "unavailable",
-      "verification_unavailable": true,
-      "visual_failure_reason": "Visual verification was unavailable for this scene after All visual verification routes failed for this candidate. Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): returned confidence 0.00, no evidence (the map shows the world with countries labeled, but no indication of alliances) | Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): returned confidence 0.00, no evidence (the map shows the world with countries l"
-    },
-    {
-      "narration": "The war led to significant changes in the global political landscape.",
-      "visual_query": "Map of Europe after World War I",
-      "visual_queries": [
-        "Map of Europe after World War I",
-        "Photograph of Paris Peace Conference"
-      ],
-      "source_label": "Wikipedia - World War I",
-      "source_url": "https://en.wikipedia.org/wiki/World_War_I",
-      "sentence_start": 7,
       "sentence_end": 7,
-      "visual_type": "unavailable",
+      "wants_macro_footage": true,
+      "visual_research": {
+        "scene": null,
+        "subject": "ant behavior",
+        "entities": [
+          {
+            "name": "ant",
+            "canonical": "ant",
+            "type": "organism",
+            "matched": "ants",
+            "position": 73,
+            "aliases": [
+              "ant",
+              "ant",
+              "ants"
+            ],
+            "historic_names": [],
+            "scientific_names": [
+              "Formicidae",
+              "Camponotus",
+              "Formica"
+            ],
+            "modern_terms": [],
+            "local_names": {
+              "id": "semut"
+            },
+            "disambiguation": [
+              "eusocial insect"
+            ],
+            "archive_terms": [
+              "ant colony macro"
+            ]
+          },
+          {
+            "name": "Antarctica",
+            "canonical": "antarctica",
+            "type": "place",
+            "matched": "antarctica",
+            "position": 1174,
+            "aliases": [
+              "antarctica",
+              "Antarctica",
+              "Antarctic"
+            ],
+            "historic_names": [
+              "Antarctic expedition 1910s"
+            ],
+            "scientific_names": [],
+            "modern_terms": [
+              "Antarctic ice sheet"
+            ],
+            "local_names": {
+              "id": "Antartika"
+            },
+            "disambiguation": [
+              "southern polar continent"
+            ],
+            "archive_terms": [
+              "Antarctica historical expedition film"
+            ]
+          }
+        ],
+        "action": "generate",
+        "environment": "",
+        "period": "",
+        "period_terms": [],
+        "shot_types": [
+          "wide",
+          "process"
+        ],
+        "needs": [
+          {
+            "id": "organism:ant",
+            "label": "Close view of ant",
+            "relation": "the organism itself",
+            "queries": [
+              "ant close up",
+              "ant colony macro",
+              "Formicidae footage",
+              "Camponotus footage",
+              "ant in natural habitat"
+            ]
+          },
+          {
+            "id": "habitat:ant",
+            "label": "Habitat around ant",
+            "relation": "the environment the organism lives in",
+            "queries": [
+              "ant habitat wide shot",
+              "ant colony in nature"
+            ]
+          },
+          {
+            "id": "place:antarctica",
+            "label": "Location: Antarctica",
+            "relation": "the place the narration names",
+            "queries": [
+              "Antarctic expedition 1910s",
+              "Antarctica aerial view",
+              "Antarctic ice sheet",
+              "Antarctica landscape"
+            ]
+          },
+          {
+            "id": "action:generate",
+            "label": "Visible action: generate",
+            "relation": "what is happening in the scene, shown as an action",
+            "queries": [
+              "turbine generator spinning",
+              "power plant machinery",
+              "ant behavior generate"
+            ]
+          }
+        ],
+        "keywords": [
+          "ant",
+          "Antarctica",
+          "behavior"
+        ],
+        "disambiguation": [
+          "eusocial insect",
+          "southern polar continent"
+        ],
+        "negative_terms": [
+          "cartoon",
+          "animation",
+          "cgi",
+          "illustration",
+          "slideshow",
+          "logo",
+          "meme",
+          "video game",
+          "green screen",
+          "template",
+          "map",
+          "cartoon map",
+          "zoo enclosure",
+          "toy"
+        ],
+        "alternatives": [
+          "ants interacting",
+          "ants in their natural habitat"
+        ],
+        "source_preference": [
+          "Wikimedia Commons",
+          "Internet Archive",
+          "Openverse",
+          "Library of Congress"
+        ],
+        "language": "en"
+      },
+      "visual_verification_outage": {
+        "policy": "isolate_scene",
+        "detail": "All visual verification routes failed for this candidate. All visual AI routes are disabled or cooling down.",
+        "candidate": "Wikimedia Commons:73108379"
+      },
       "visual_status": "unavailable",
-      "verification_unavailable": true,
-      "visual_failure_reason": "Visual verification was unavailable for this scene after All visual verification routes failed for this candidate. Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): returned confidence 0.00, no evidence (the map shows the world with countries labeled, but no indication of alliances) | Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): returned confidence 0.00, no evidence (the map shows the world with countries l"
-    },
-    {
-      "narration": "Please follow us for the next documentary and share your thoughts in the comments.",
-      "visual_query": "Subscribe button",
-      "visual_queries": [
-        "Subscribe button",
-        "Comment section"
-      ],
-      "source_label": "",
-      "source_url": "",
-      "sentence_start": 8,
-      "sentence_end": 8,
-      "visual_type": "unavailable",
-      "visual_status": "unavailable",
-      "verification_unavailable": true,
-      "visual_failure_reason": "Visual verification was unavailable for this scene after All visual verification routes failed for this candidate. Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): returned confidence 0.00, no evidence (the map shows the world with countries labeled, but no indication of alliances) | Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): returned confidence 0.00, no evidence (the map shows the world with countries l"
+      "visual_failure_reason": "Visual verification was unavailable for this scene: All visual verification routes failed for this candidate. All visual AI routes are disabled or cooling down.",
+      "verification_unavailable": true
     }
   ],
   "cta": {
-    "text": "Please follow us for the next documentary and share your thoughts in the comments.",
-    "source": "script"
+    "text": "Keep going with the playlist The Bigger Picture in 1 Minute.",
+    "source": "appended"
   },
   "fact_check": {
     "overall": "pass",
-    "checked": 8,
-    "supported": 8,
+    "checked": 7,
+    "supported": 7,
     "unsupported": 0,
     "contradicted": 0,
-    "claim_source": "semantic:Cloudflare AI key pair 2"
+    "claim_source": "semantic:OpenRouter key 1"
   }
 }

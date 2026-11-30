@@ -1,51 +1,72 @@
 {
   "status": "failed",
-  "current_stage": "footage_search_download_and_visual_verification",
+  "current_stage": "quality_control",
   "stages": [
     {
       "name": "research",
       "status": "completed",
-      "started_at_epoch": 1795989477.0291867,
-      "finished_at_epoch": 1795989480.1659207,
-      "duration_seconds": 3.14
+      "started_at_epoch": 1795997032.1982915,
+      "finished_at_epoch": 1795997035.2546878,
+      "duration_seconds": 3.06
     },
     {
       "name": "documentary_plan_generation",
       "status": "completed",
-      "started_at_epoch": 1795989480.1662254,
-      "finished_at_epoch": 1795989491.1238184,
-      "duration_seconds": 10.96
+      "started_at_epoch": 1795997035.2548788,
+      "finished_at_epoch": 1795997068.180196,
+      "duration_seconds": 32.93
     },
     {
       "name": "fact_checking",
       "status": "completed",
-      "started_at_epoch": 1795989491.1241958,
-      "finished_at_epoch": 1795989653.0172608,
-      "duration_seconds": 161.89
+      "started_at_epoch": 1795997068.1805484,
+      "finished_at_epoch": 1795997504.4867964,
+      "duration_seconds": 436.31
     },
     {
       "name": "voiceover_and_subtitle_generation",
       "status": "completed",
-      "started_at_epoch": 1795989653.0221128,
-      "finished_at_epoch": 1795989812.5528471,
-      "duration_seconds": 159.53
+      "started_at_epoch": 1795997504.4896295,
+      "finished_at_epoch": 1795998436.1150563,
+      "duration_seconds": 931.63
     },
     {
       "name": "footage_search_download_and_visual_verification",
       "status": "completed",
-      "started_at_epoch": 1795989812.5532248,
-      "finished_at_epoch": 1795990090.0730672,
-      "duration_seconds": 277.52
+      "started_at_epoch": 1795998436.1154299,
+      "finished_at_epoch": 1795999989.9368646,
+      "duration_seconds": 1553.82
+    },
+    {
+      "name": "video_rendering",
+      "status": "completed",
+      "started_at_epoch": 1795999995.9260383,
+      "finished_at_epoch": 1796000100.5609097,
+      "duration_seconds": 104.63
+    },
+    {
+      "name": "quality_control",
+      "status": "failed",
+      "started_at_epoch": 1796000100.724518,
+      "finished_at_epoch": 1796000118.5068967,
+      "failure_type": "RuntimeError",
+      "failure_message": "Final quality control failed: no_black_gap_over_0.5s (1 black stretch(es)); no_black_or_empty_frames (empty/black frames at [30.0])"
     }
   ],
   "visual_readiness": {
     "stage": "footage stage",
-    "checked_at": "2026-11-29T22:03:32.553880+00:00",
-    "usable_routes": 3,
+    "checked_at": "2026-11-30T00:27:16.115935+00:00",
+    "usable_routes": 4,
     "usable": [
       {
         "provider": "Groq",
         "route": "Groq key 1 (qwen/qwen3.8-27b)",
+        "probe": "not_checked",
+        "probe_detail": "used the measurements recorded earlier in this run"
+      },
+      {
+        "provider": "OpenRouter",
+        "route": "OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free)",
         "probe": "not_checked",
         "probe_detail": "used the measurements recorded earlier in this run"
       },
@@ -64,20 +85,12 @@
     ],
     "blocked": [
       {
-        "provider": "OpenRouter",
-        "route": "OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free)",
-        "reason": "$100 of $100 remaining",
-        "category": null,
-        "circuit": "closed",
-        "retry_after_seconds": null
-      },
-      {
         "provider": "Gemini",
         "route": "Gemini key 1 (gemini-3.8-flash)",
         "reason": "daily/period quota exhausted; the route stays unavailable until its reset",
         "category": "quota_exhausted",
         "circuit": "open",
-        "retry_after_seconds": 35787.3
+        "retry_after_seconds": 27163.5
       }
     ],
     "recoverable_routes": 0,
@@ -106,7 +119,7 @@
         "scope": "Gemini::686c1eb68c95",
         "circuit": "open",
         "category": "quota_exhausted",
-        "retry_after_seconds": 35787.3,
+        "retry_after_seconds": 27163.5,
         "reason": "daily/period quota exhausted; the route stays unavailable until its reset",
         "exhausted": true,
         "remaining_ratio": 0.0,
@@ -117,19 +130,19 @@
         "circuit": "closed",
         "category": null,
         "retry_after_seconds": 0.0,
-        "reason": "RPD 999/1000, TPM 3744/8000",
+        "reason": "RPD 999/1000, TPM 3671/8000",
         "exhausted": false,
-        "remaining_ratio": 0.468,
+        "remaining_ratio": 0.458875,
         "last_status": 200
       },
       {
         "scope": "OpenRouterAccount::0baf2d3a933f",
-        "circuit": "half_open",
-        "category": "quota_exhausted",
+        "circuit": "closed",
+        "category": null,
         "retry_after_seconds": 0.0,
-        "reason": "OpenRouter free-model daily account quota exhausted",
-        "exhausted": true,
-        "remaining_ratio": 0.0,
+        "reason": "not yet observed",
+        "exhausted": false,
+        "remaining_ratio": null,
         "last_status": null
       },
       {
@@ -140,7 +153,7 @@
         "reason": "$100 of $100 remaining",
         "exhausted": false,
         "remaining_ratio": 1.0,
-        "last_status": 429
+        "last_status": 200
       },
       {
         "scope": "OpenRouterModel::3b9040735193",
@@ -192,64 +205,63 @@
     }
   },
   "scene_manifest": "output/scene_manifest.json",
-  "voice_narration_duration": 72.942,
+  "voice_narration_duration": 102.154,
   "voice_provider": "Speechify",
   "voice": "geffen_32",
   "voice_model": "simba-3.5",
   "language": "en",
   "voiceover_manifest": "output/voiceover_manifest.json",
-  "cta": "Please follow us for the next documentary and share your thoughts in the comments.",
+  "cta": "Keep going with the playlist The Bigger Picture in 1 Minute.",
   "cta_verification": {
-    "text": "Please follow us for the next documentary and share your thoughts in the comments.",
-    "end": 72.942,
-    "source": "script"
+    "text": "Keep going with the playlist The Bigger Picture in 1 Minute.",
+    "end": 102.154,
+    "source": "appended"
   },
   "footage_discovery": "footage_discovery.json",
   "visual_outage": {
     "policy": "isolate_scene",
     "scenes": [
-      1,
-      2,
-      3,
-      4,
-      5,
       6,
-      7,
-      8,
-      9
+      7
     ],
-    "detail": "All visual verification routes failed for this candidate. Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): returned confidence 0.00, no evidence (the map shows the world with countries labeled, but no indication of alliances) | Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): returned confidence 0.00, no evidence (the map shows the world with countries l"
+    "detail": "All visual verification routes failed for this candidate. All visual AI routes are disabled or cooling down."
   },
   "footage_verification": "footage_verification.json",
-  "unverified_scenes": [
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9
-  ],
+  "unverified_scenes": [],
   "visual_plan": {
-    "scenes": 9,
+    "scenes": 7,
     "tiers": {
-      "data_visualization": 5,
-      "explainer_animation": 2,
-      "reconstruction_illustration": 2
+      "real_footage": 5,
+      "data_visualization": 2
     },
-    "code_visuals": 9,
-    "footage_scenes": 0
+    "code_visuals": 2,
+    "footage_scenes": 5
   },
   "code_visual_share": {
-    "scenes": 9,
-    "generated": 9,
-    "footage": 0,
-    "share": 1.0,
+    "scenes": 7,
+    "generated": 2,
+    "footage": 5,
+    "share": 0.2857142857142857,
     "max_share": 0.6
+  },
+  "music_bed": true,
+  "sound_design": true,
+  "timeline": {
+    "duration": 102.454,
+    "fps": 30,
+    "resolution": "1080x1920",
+    "scenes": 7,
+    "footage_scenes": 5,
+    "code_visual_scenes": 2,
+    "voiceover_sentences": 8,
+    "subtitle_events": 59,
+    "sound_effects": 7,
+    "has_music": true,
+    "problems": []
   },
   "failure": {
     "error_type": "RuntimeError",
-    "error_message": "9 of 9 scene(s) would be generated visuals (100%), above MAX_CODE_VISUAL_SHARE=60%. The run stops instead of shipping a film that is mostly diagrams. Raise MAX_CODE_VISUAL_SHARE deliberately, or supply topics/footage the archives can actually match.",
-    "finished_at_epoch": 1795990090.0779366
+    "error_message": "Final quality control failed: no_black_gap_over_0.5s (1 black stretch(es)); no_black_or_empty_frames (empty/black frames at [30.0])",
+    "finished_at_epoch": 1796000118.5085957
   }
 }

@@ -1,45 +1,194 @@
 {
-  "project_id": "bagaimana jika perang dunia tidak pernah terjadi",
-  "title": "What If the Great War Never Happened?",
+  "project_id": "Ant colony life cycle",
+  "title": "The Hidden City Inside a Grain of Sand",
   "topic": "",
-  "created_at": "2026-11-29T22:00:53.017629+00:00",
-  "updated_at": "2026-11-29T22:00:53.017926+00:00",
+  "created_at": "2026-11-30T00:11:44.487106+00:00",
+  "updated_at": "2026-11-30T00:55:00.613326+00:00",
   "version": 1,
   "output_dir": "output",
   "manifest_path": "output/scene_manifest.json",
   "scenes": [
     {
-      "narration": "World War I erupted on 28 July 1914 and lasted until 11 November 1918, engulfing the globe in a conflict known as the Great War.",
-      "visual_query": "World War I soldiers marching",
+      "narration": "An ant colony is a population of ants, typically from a single species, capable of maintaining their complete lifecycle.",
+      "visual_query": "ant colony",
       "visual_queries": [
-        "World War I soldiers marching",
-        "World War I battlefield trenches"
+        "ants working together",
+        "ant nest"
       ],
-      "source_label": "Wikipedia - World War I",
-      "source_url": "https://en.wikipedia.org/wiki/World_War_I",
+      "source_label": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Ant_colony",
       "visual_type": "footage",
       "sentence_start": 0,
       "sentence_end": 0,
-      "project_id": "bagaimana jika perang dunia tidak pernah terjadi",
-      "scene_id": "scene-e3bfec716609",
+      "project_id": "Ant colony life cycle",
+      "scene_id": "scene-6eabcc69e1a3",
       "scene_number": 1,
       "order": 1,
       "index": 0,
       "status": "pending",
       "content": {
-        "narration": "World War I erupted on 28 July 1914 and lasted until 11 November 1918, engulfing the globe in a conflict known as the Great War.",
+        "narration": "An ant colony is a population of ants, typically from a single species, that can maintain its complete life cycle from egg to adult, operating as a eusocial unit with overlapping generations and cooperative brood care.",
         "voiceover_range": {
           "start": null,
           "end": null
         },
-        "visual_need": "World War I soldiers marching",
+        "visual_need": "ant colony",
         "visual_target": null,
         "factual_context": null,
         "visual_queries": [
-          "World War I soldiers marching",
-          "World War I battlefield trenches"
+          "ants working together",
+          "ant nest"
         ],
-        "visual_research": null
+        "visual_research": {
+          "scene": null,
+          "subject": "ant colony",
+          "entities": [
+            {
+              "name": "ant",
+              "canonical": "ant",
+              "type": "organism",
+              "matched": "ants",
+              "position": 73,
+              "aliases": [
+                "ant",
+                "ant",
+                "ants"
+              ],
+              "historic_names": [],
+              "scientific_names": [
+                "Formicidae",
+                "Camponotus",
+                "Formica"
+              ],
+              "modern_terms": [],
+              "local_names": {
+                "id": "semut"
+              },
+              "disambiguation": [
+                "eusocial insect"
+              ],
+              "archive_terms": [
+                "ant colony macro"
+              ]
+            },
+            {
+              "name": "Antarctica",
+              "canonical": "antarctica",
+              "type": "place",
+              "matched": "antarctica",
+              "position": 1174,
+              "aliases": [
+                "antarctica",
+                "Antarctica",
+                "Antarctic"
+              ],
+              "historic_names": [
+                "Antarctic expedition 1910s"
+              ],
+              "scientific_names": [],
+              "modern_terms": [
+                "Antarctic ice sheet"
+              ],
+              "local_names": {
+                "id": "Antartika"
+              },
+              "disambiguation": [
+                "southern polar continent"
+              ],
+              "archive_terms": [
+                "Antarctica historical expedition film"
+              ]
+            }
+          ],
+          "action": "generate",
+          "environment": "",
+          "period": "",
+          "period_terms": [],
+          "shot_types": [
+            "wide",
+            "process"
+          ],
+          "needs": [
+            {
+              "id": "organism:ant",
+              "label": "Close view of ant",
+              "relation": "the organism itself",
+              "queries": [
+                "ant close up",
+                "ant colony macro",
+                "Formicidae footage",
+                "Camponotus footage",
+                "ant in natural habitat"
+              ]
+            },
+            {
+              "id": "habitat:ant",
+              "label": "Habitat around ant",
+              "relation": "the environment the organism lives in",
+              "queries": [
+                "ant habitat wide shot",
+                "ant colony in nature"
+              ]
+            },
+            {
+              "id": "place:antarctica",
+              "label": "Location: Antarctica",
+              "relation": "the place the narration names",
+              "queries": [
+                "Antarctic expedition 1910s",
+                "Antarctica aerial view",
+                "Antarctic ice sheet",
+                "Antarctica landscape"
+              ]
+            },
+            {
+              "id": "action:generate",
+              "label": "Visible action: generate",
+              "relation": "what is happening in the scene, shown as an action",
+              "queries": [
+                "turbine generator spinning",
+                "power plant machinery",
+                "ant colony generate"
+              ]
+            }
+          ],
+          "keywords": [
+            "ant",
+            "Antarctica",
+            "colony"
+          ],
+          "disambiguation": [
+            "eusocial insect",
+            "southern polar continent"
+          ],
+          "negative_terms": [
+            "cartoon",
+            "animation",
+            "cgi",
+            "illustration",
+            "slideshow",
+            "logo",
+            "meme",
+            "video game",
+            "green screen",
+            "template",
+            "map",
+            "cartoon map",
+            "zoo enclosure",
+            "toy"
+          ],
+          "alternatives": [
+            "ants working together",
+            "ant nest"
+          ],
+          "source_preference": [
+            "Wikimedia Commons",
+            "Internet Archive",
+            "Openverse",
+            "Library of Congress"
+          ],
+          "language": "en"
+        }
       },
       "discovery": {
         "query_plan": [],
@@ -49,18 +198,49 @@
         "sources": []
       },
       "asset": {
-        "path": null,
-        "hash": null,
+        "path": "output/footage/scene_01.mp4",
+        "hash": "8638f49e792d41d4fe189806f95d135469ffe641100c84fe4643dfab689d62f0",
         "duration": null,
         "resolution": null,
         "format": null,
-        "license": null,
+        "license": {
+          "status": "confirmed",
+          "name": "Pixabay Content License",
+          "url": "https://pixabay.com/service/license-summary/",
+          "source_url": "https://pixabay.com/videos/id-4165/",
+          "provider": "Pixabay",
+          "provider_host": "pixabay.com",
+          "evidence": "Pixabay Content License",
+          "attribution_required": false,
+          "attribution_text": "TheUjulala, Pixabay, Pixabay Content License",
+          "reuse_allowed": true,
+          "commercial_use": true,
+          "modifications_allowed": true,
+          "family": "stock_license",
+          "verification_status": "license_verified",
+          "credit": {
+            "source": "Pixabay",
+            "creator": "TheUjulala",
+            "title": "",
+            "page_url": "https://pixabay.com/videos/id-4165/",
+            "direct_url": "https://cdn.pixabay.com/video/2016/08/03/4165-177682148_medium.mp4",
+            "license_name": "Pixabay Content License",
+            "license_url": "https://pixabay.com/service/license-summary/",
+            "attribution": "TheUjulala, Pixabay, Pixabay Content License",
+            "requires_attribution": false,
+            "verification_status": "license_verified",
+            "commercial_use": true,
+            "modifications_allowed": true
+          },
+          "checked": true,
+          "notes": "Explicit reusable licence named by the source."
+        },
         "attribution": null,
-        "source": null,
-        "source_url": "https://en.wikipedia.org/wiki/World_War_I"
+        "source": "Pixabay",
+        "source_url": "https://en.wikipedia.org/wiki/Ant_colony"
       },
       "verification": {
-        "status": null,
+        "status": "visual_verified",
         "confidence": null,
         "model": null,
         "checked_at": null,
@@ -71,7 +251,7 @@
         "crop_trajectory": null,
         "bounding_boxes": null,
         "fallback": null,
-        "validation_status": null
+        "validation_status": "reframe_ready"
       },
       "timeline": {
         "position": null,
@@ -87,42 +267,227 @@
         "attempts": 0,
         "last_error": null,
         "recovery": null,
-        "updated_at": "2026-11-29T22:00:53.017720+00:00"
+        "updated_at": "2026-11-30T00:55:00.613275+00:00"
       },
-      "created_at": "2026-11-29T22:00:53.017726+00:00",
-      "updated_at": "2026-11-29T22:00:53.017720+00:00"
+      "created_at": "2026-11-30T00:11:44.487164+00:00",
+      "updated_at": "2026-11-30T00:55:00.613273+00:00",
+      "media_file": "output/footage/scene_01.mp4",
+      "visual_status": "visual_verified",
+      "crop_status": "reframe_ready",
+      "selected_footage_source": "Pixabay",
+      "license_info": {
+        "status": "confirmed",
+        "name": "Pixabay Content License",
+        "url": "https://pixabay.com/service/license-summary/",
+        "source_url": "https://pixabay.com/videos/id-4165/",
+        "provider": "Pixabay",
+        "provider_host": "pixabay.com",
+        "evidence": "Pixabay Content License",
+        "attribution_required": false,
+        "attribution_text": "TheUjulala, Pixabay, Pixabay Content License",
+        "reuse_allowed": true,
+        "commercial_use": true,
+        "modifications_allowed": true,
+        "family": "stock_license",
+        "verification_status": "license_verified",
+        "credit": {
+          "source": "Pixabay",
+          "creator": "TheUjulala",
+          "title": "",
+          "page_url": "https://pixabay.com/videos/id-4165/",
+          "direct_url": "https://cdn.pixabay.com/video/2016/08/03/4165-177682148_medium.mp4",
+          "license_name": "Pixabay Content License",
+          "license_url": "https://pixabay.com/service/license-summary/",
+          "attribution": "TheUjulala, Pixabay, Pixabay Content License",
+          "requires_attribution": false,
+          "verification_status": "license_verified",
+          "commercial_use": true,
+          "modifications_allowed": true
+        },
+        "checked": true,
+        "notes": "Explicit reusable licence named by the source."
+      }
     },
     {
-      "narration": "The war involved two coalitions: the Allies and the Central Powers.",
-      "visual_query": "Map of World War I alliances",
+      "narration": "Ant colonies are eusocial, communal, and efficiently organized, with various castes of sterile, wingless females, most of which are workers.",
+      "visual_query": "ant workers",
       "visual_queries": [
-        "Map of World War I alliances",
-        "Photograph of Allied leaders"
+        "ants carrying food",
+        "ants tending to young"
       ],
-      "source_label": "Wikipedia - World War I",
-      "source_url": "https://en.wikipedia.org/wiki/World_War_I",
+      "source_label": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Ant",
       "sentence_start": 1,
       "sentence_end": 1,
-      "project_id": "bagaimana jika perang dunia tidak pernah terjadi",
-      "scene_id": "scene-a2ada1c0c621",
+      "project_id": "Ant colony life cycle",
+      "scene_id": "scene-f6e6ab8d9bde",
       "scene_number": 2,
       "order": 2,
       "index": 1,
-      "status": "pending",
+      "status": "rendered",
       "content": {
-        "narration": "The war involved two coalitions: the Allies and the Central Powers.",
+        "narration": "Inside, sterile wingless females constitute the workforce, including workers, soldiers, and other specialized castes, and they coordinate tasks such as foraging, nest maintenance, and defense, making the colony function as a superorganism.",
         "voiceover_range": {
           "start": null,
           "end": null
         },
-        "visual_need": "Map of World War I alliances",
+        "visual_need": "ant workers",
         "visual_target": null,
         "factual_context": null,
         "visual_queries": [
-          "Map of World War I alliances",
-          "Photograph of Allied leaders"
+          "ants carrying food",
+          "ants tending to young"
         ],
-        "visual_research": null
+        "visual_research": {
+          "scene": null,
+          "subject": "ant workers",
+          "entities": [
+            {
+              "name": "ant",
+              "canonical": "ant",
+              "type": "organism",
+              "matched": "ants",
+              "position": 73,
+              "aliases": [
+                "ant",
+                "ant",
+                "ants"
+              ],
+              "historic_names": [],
+              "scientific_names": [
+                "Formicidae",
+                "Camponotus",
+                "Formica"
+              ],
+              "modern_terms": [],
+              "local_names": {
+                "id": "semut"
+              },
+              "disambiguation": [
+                "eusocial insect"
+              ],
+              "archive_terms": [
+                "ant colony macro"
+              ]
+            },
+            {
+              "name": "Antarctica",
+              "canonical": "antarctica",
+              "type": "place",
+              "matched": "antarctica",
+              "position": 1174,
+              "aliases": [
+                "antarctica",
+                "Antarctica",
+                "Antarctic"
+              ],
+              "historic_names": [
+                "Antarctic expedition 1910s"
+              ],
+              "scientific_names": [],
+              "modern_terms": [
+                "Antarctic ice sheet"
+              ],
+              "local_names": {
+                "id": "Antartika"
+              },
+              "disambiguation": [
+                "southern polar continent"
+              ],
+              "archive_terms": [
+                "Antarctica historical expedition film"
+              ]
+            }
+          ],
+          "action": "generate",
+          "environment": "",
+          "period": "",
+          "period_terms": [],
+          "shot_types": [
+            "wide",
+            "process"
+          ],
+          "needs": [
+            {
+              "id": "organism:ant",
+              "label": "Close view of ant",
+              "relation": "the organism itself",
+              "queries": [
+                "ant close up",
+                "ant colony macro",
+                "Formicidae footage",
+                "Camponotus footage",
+                "ant in natural habitat"
+              ]
+            },
+            {
+              "id": "habitat:ant",
+              "label": "Habitat around ant",
+              "relation": "the environment the organism lives in",
+              "queries": [
+                "ant habitat wide shot",
+                "ant colony in nature"
+              ]
+            },
+            {
+              "id": "place:antarctica",
+              "label": "Location: Antarctica",
+              "relation": "the place the narration names",
+              "queries": [
+                "Antarctic expedition 1910s",
+                "Antarctica aerial view",
+                "Antarctic ice sheet",
+                "Antarctica landscape"
+              ]
+            },
+            {
+              "id": "action:generate",
+              "label": "Visible action: generate",
+              "relation": "what is happening in the scene, shown as an action",
+              "queries": [
+                "turbine generator spinning",
+                "power plant machinery",
+                "ant workers generate"
+              ]
+            }
+          ],
+          "keywords": [
+            "ant",
+            "Antarctica",
+            "workers"
+          ],
+          "disambiguation": [
+            "eusocial insect",
+            "southern polar continent"
+          ],
+          "negative_terms": [
+            "cartoon",
+            "animation",
+            "cgi",
+            "illustration",
+            "slideshow",
+            "logo",
+            "meme",
+            "video game",
+            "green screen",
+            "template",
+            "map",
+            "cartoon map",
+            "zoo enclosure",
+            "toy"
+          ],
+          "alternatives": [
+            "ants carrying food",
+            "ants tending to young"
+          ],
+          "source_preference": [
+            "Wikimedia Commons",
+            "Internet Archive",
+            "Openverse",
+            "Library of Congress"
+          ],
+          "language": "en"
+        }
       },
       "discovery": {
         "query_plan": [],
@@ -132,18 +497,49 @@
         "sources": []
       },
       "asset": {
-        "path": null,
-        "hash": null,
+        "path": "output/footage/scene_02.mp4",
+        "hash": "46935d0bf93370821df941bb74c2b1b46ac92bea61dd7f09c3965842999614c2",
         "duration": null,
         "resolution": null,
         "format": null,
-        "license": null,
+        "license": {
+          "status": "confirmed",
+          "name": "Pixabay Content License",
+          "url": "https://pixabay.com/service/license-summary/",
+          "source_url": "https://pixabay.com/videos/id-2800/",
+          "provider": "Pixabay",
+          "provider_host": "pixabay.com",
+          "evidence": "Pixabay Content License",
+          "attribution_required": false,
+          "attribution_text": "dslr99, Pixabay, Pixabay Content License",
+          "reuse_allowed": true,
+          "commercial_use": true,
+          "modifications_allowed": true,
+          "family": "stock_license",
+          "verification_status": "license_verified",
+          "credit": {
+            "source": "Pixabay",
+            "creator": "dslr99",
+            "title": "",
+            "page_url": "https://pixabay.com/videos/id-2800/",
+            "direct_url": "https://cdn.pixabay.com/video/2016/04/14/2800-162896281_large.mp4",
+            "license_name": "Pixabay Content License",
+            "license_url": "https://pixabay.com/service/license-summary/",
+            "attribution": "dslr99, Pixabay, Pixabay Content License",
+            "requires_attribution": false,
+            "verification_status": "license_verified",
+            "commercial_use": true,
+            "modifications_allowed": true
+          },
+          "checked": true,
+          "notes": "Explicit reusable licence named by the source."
+        },
         "attribution": null,
-        "source": null,
-        "source_url": "https://en.wikipedia.org/wiki/World_War_I"
+        "source": "Pixabay",
+        "source_url": "https://en.wikipedia.org/wiki/Ant"
       },
       "verification": {
-        "status": null,
+        "status": "visual_verified",
         "confidence": null,
         "model": null,
         "checked_at": null,
@@ -154,7 +550,7 @@
         "crop_trajectory": null,
         "bounding_boxes": null,
         "fallback": null,
-        "validation_status": null
+        "validation_status": "reframe_ready"
       },
       "timeline": {
         "position": null,
@@ -166,46 +562,231 @@
         "audio_placement": null
       },
       "diagnostics": {
-        "production_status": "pending",
+        "production_status": "rendered",
         "attempts": 0,
         "last_error": null,
         "recovery": null,
-        "updated_at": "2026-11-29T22:00:53.017751+00:00"
+        "updated_at": "2026-11-30T00:55:00.613303+00:00"
       },
-      "created_at": "2026-11-29T22:00:53.017754+00:00",
-      "updated_at": "2026-11-29T22:00:53.017751+00:00"
+      "created_at": "2026-11-30T00:11:44.487180+00:00",
+      "updated_at": "2026-11-30T00:55:00.613304+00:00",
+      "media_file": "output/footage/scene_02.mp4",
+      "visual_status": "visual_verified",
+      "crop_status": "reframe_ready",
+      "selected_footage_source": "Pixabay",
+      "license_info": {
+        "status": "confirmed",
+        "name": "Pixabay Content License",
+        "url": "https://pixabay.com/service/license-summary/",
+        "source_url": "https://pixabay.com/videos/id-2800/",
+        "provider": "Pixabay",
+        "provider_host": "pixabay.com",
+        "evidence": "Pixabay Content License",
+        "attribution_required": false,
+        "attribution_text": "dslr99, Pixabay, Pixabay Content License",
+        "reuse_allowed": true,
+        "commercial_use": true,
+        "modifications_allowed": true,
+        "family": "stock_license",
+        "verification_status": "license_verified",
+        "credit": {
+          "source": "Pixabay",
+          "creator": "dslr99",
+          "title": "",
+          "page_url": "https://pixabay.com/videos/id-2800/",
+          "direct_url": "https://cdn.pixabay.com/video/2016/04/14/2800-162896281_large.mp4",
+          "license_name": "Pixabay Content License",
+          "license_url": "https://pixabay.com/service/license-summary/",
+          "attribution": "dslr99, Pixabay, Pixabay Content License",
+          "requires_attribution": false,
+          "verification_status": "license_verified",
+          "commercial_use": true,
+          "modifications_allowed": true
+        },
+        "checked": true,
+        "notes": "Explicit reusable licence named by the source."
+      }
     },
     {
-      "narration": "The causes of World War I included the rise of the German Empire, which disturbed the long-standing balance of power in Europe and the exacerbation of imperial rivalries.",
-      "visual_query": "German Empire map",
+      "narration": "The typical colony consists of one or more egg-laying queens, numerous sterile females, and, seasonally, many winged sexual males and females.",
+      "visual_query": "ant queen",
       "visual_queries": [
-        "German Empire map",
-        "Photograph of Kaiser Wilhelm II"
+        "queen ant laying eggs",
+        "queen ant surrounded by workers"
       ],
-      "source_label": "Wikipedia - World War I",
-      "source_url": "https://en.wikipedia.org/wiki/World_War_I",
+      "source_label": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Queen_ant",
       "sentence_start": 2,
       "sentence_end": 2,
-      "project_id": "bagaimana jika perang dunia tidak pernah terjadi",
-      "scene_id": "scene-ba11b4973b23",
+      "project_id": "Ant colony life cycle",
+      "scene_id": "scene-e87349c389d1",
       "scene_number": 3,
       "order": 3,
       "index": 2,
-      "status": "pending",
+      "status": "rendered",
       "content": {
-        "narration": "The causes of World War I included the rise of the German Empire, which disturbed the long-standing balance of power in Europe and the exacerbation of imperial rivalries.",
+        "narration": "At the heart of the colony, one or more egg-laying queens produce the next generation; each queen can lay thousands of eggs daily, ensuring continuous colony growth.",
         "voiceover_range": {
           "start": null,
           "end": null
         },
-        "visual_need": "German Empire map",
+        "visual_need": "ant queen",
         "visual_target": null,
         "factual_context": null,
         "visual_queries": [
-          "German Empire map",
-          "Photograph of Kaiser Wilhelm II"
+          "queen ant laying eggs",
+          "queen ant surrounded by workers"
         ],
-        "visual_research": null
+        "visual_research": {
+          "scene": null,
+          "subject": "ant queen",
+          "entities": [
+            {
+              "name": "ant",
+              "canonical": "ant",
+              "type": "organism",
+              "matched": "ants",
+              "position": 73,
+              "aliases": [
+                "ant",
+                "ant",
+                "ants"
+              ],
+              "historic_names": [],
+              "scientific_names": [
+                "Formicidae",
+                "Camponotus",
+                "Formica"
+              ],
+              "modern_terms": [],
+              "local_names": {
+                "id": "semut"
+              },
+              "disambiguation": [
+                "eusocial insect"
+              ],
+              "archive_terms": [
+                "ant colony macro"
+              ]
+            },
+            {
+              "name": "Antarctica",
+              "canonical": "antarctica",
+              "type": "place",
+              "matched": "antarctica",
+              "position": 1174,
+              "aliases": [
+                "antarctica",
+                "Antarctica",
+                "Antarctic"
+              ],
+              "historic_names": [
+                "Antarctic expedition 1910s"
+              ],
+              "scientific_names": [],
+              "modern_terms": [
+                "Antarctic ice sheet"
+              ],
+              "local_names": {
+                "id": "Antartika"
+              },
+              "disambiguation": [
+                "southern polar continent"
+              ],
+              "archive_terms": [
+                "Antarctica historical expedition film"
+              ]
+            }
+          ],
+          "action": "generate",
+          "environment": "",
+          "period": "",
+          "period_terms": [],
+          "shot_types": [
+            "wide",
+            "process"
+          ],
+          "needs": [
+            {
+              "id": "organism:ant",
+              "label": "Close view of ant",
+              "relation": "the organism itself",
+              "queries": [
+                "ant close up",
+                "ant colony macro",
+                "Formicidae footage",
+                "Camponotus footage",
+                "ant in natural habitat"
+              ]
+            },
+            {
+              "id": "habitat:ant",
+              "label": "Habitat around ant",
+              "relation": "the environment the organism lives in",
+              "queries": [
+                "ant habitat wide shot",
+                "ant colony in nature"
+              ]
+            },
+            {
+              "id": "place:antarctica",
+              "label": "Location: Antarctica",
+              "relation": "the place the narration names",
+              "queries": [
+                "Antarctic expedition 1910s",
+                "Antarctica aerial view",
+                "Antarctic ice sheet",
+                "Antarctica landscape"
+              ]
+            },
+            {
+              "id": "action:generate",
+              "label": "Visible action: generate",
+              "relation": "what is happening in the scene, shown as an action",
+              "queries": [
+                "turbine generator spinning",
+                "power plant machinery",
+                "ant queen generate"
+              ]
+            }
+          ],
+          "keywords": [
+            "ant",
+            "Antarctica",
+            "queen"
+          ],
+          "disambiguation": [
+            "eusocial insect",
+            "southern polar continent"
+          ],
+          "negative_terms": [
+            "cartoon",
+            "animation",
+            "cgi",
+            "illustration",
+            "slideshow",
+            "logo",
+            "meme",
+            "video game",
+            "green screen",
+            "template",
+            "map",
+            "cartoon map",
+            "zoo enclosure",
+            "toy"
+          ],
+          "alternatives": [
+            "queen ant laying eggs",
+            "queen ant surrounded by workers"
+          ],
+          "source_preference": [
+            "Wikimedia Commons",
+            "Internet Archive",
+            "Openverse",
+            "Library of Congress"
+          ],
+          "language": "en"
+        }
       },
       "discovery": {
         "query_plan": [],
@@ -215,18 +796,49 @@
         "sources": []
       },
       "asset": {
-        "path": null,
-        "hash": null,
+        "path": "output/footage/scene_03.mp4",
+        "hash": "a381b383d88b4c3e766b2faf02ad3a2004daeccad8fb61c5b075dbe89067bb04",
         "duration": null,
         "resolution": null,
         "format": null,
-        "license": null,
+        "license": {
+          "status": "confirmed",
+          "name": "Pixabay Content License",
+          "url": "https://pixabay.com/service/license-summary/",
+          "source_url": "https://pixabay.com/videos/id-100569/",
+          "provider": "Pixabay",
+          "provider_host": "pixabay.com",
+          "evidence": "Pixabay Content License",
+          "attribution_required": false,
+          "attribution_text": "SlimeyFox, Pixabay, Pixabay Content License",
+          "reuse_allowed": true,
+          "commercial_use": true,
+          "modifications_allowed": true,
+          "family": "stock_license",
+          "verification_status": "license_verified",
+          "credit": {
+            "source": "Pixabay",
+            "creator": "SlimeyFox",
+            "title": "",
+            "page_url": "https://pixabay.com/videos/id-100569/",
+            "direct_url": "https://cdn.pixabay.com/video/2021/12/14/100569-657153151_large.mp4",
+            "license_name": "Pixabay Content License",
+            "license_url": "https://pixabay.com/service/license-summary/",
+            "attribution": "SlimeyFox, Pixabay, Pixabay Content License",
+            "requires_attribution": false,
+            "verification_status": "license_verified",
+            "commercial_use": true,
+            "modifications_allowed": true
+          },
+          "checked": true,
+          "notes": "Explicit reusable licence named by the source."
+        },
         "attribution": null,
-        "source": null,
-        "source_url": "https://en.wikipedia.org/wiki/World_War_I"
+        "source": "Pixabay",
+        "source_url": "https://en.wikipedia.org/wiki/Queen_ant"
       },
       "verification": {
-        "status": null,
+        "status": "visual_verified",
         "confidence": null,
         "model": null,
         "checked_at": null,
@@ -237,7 +849,7 @@
         "crop_trajectory": null,
         "bounding_boxes": null,
         "fallback": null,
-        "validation_status": null
+        "validation_status": "reframe_ready"
       },
       "timeline": {
         "position": null,
@@ -249,46 +861,232 @@
         "audio_placement": null
       },
       "diagnostics": {
-        "production_status": "pending",
+        "production_status": "rendered",
         "attempts": 0,
         "last_error": null,
         "recovery": null,
-        "updated_at": "2026-11-29T22:00:53.017774+00:00"
+        "updated_at": "2026-11-30T00:55:00.613308+00:00"
       },
-      "created_at": "2026-11-29T22:00:53.017777+00:00",
-      "updated_at": "2026-11-29T22:00:53.017774+00:00"
+      "created_at": "2026-11-30T00:11:44.487192+00:00",
+      "updated_at": "2026-11-30T00:55:00.613309+00:00",
+      "media_file": "output/footage/scene_03.mp4",
+      "visual_status": "visual_verified",
+      "crop_status": "reframe_ready",
+      "selected_footage_source": "Pixabay",
+      "license_info": {
+        "status": "confirmed",
+        "name": "Pixabay Content License",
+        "url": "https://pixabay.com/service/license-summary/",
+        "source_url": "https://pixabay.com/videos/id-100569/",
+        "provider": "Pixabay",
+        "provider_host": "pixabay.com",
+        "evidence": "Pixabay Content License",
+        "attribution_required": false,
+        "attribution_text": "SlimeyFox, Pixabay, Pixabay Content License",
+        "reuse_allowed": true,
+        "commercial_use": true,
+        "modifications_allowed": true,
+        "family": "stock_license",
+        "verification_status": "license_verified",
+        "credit": {
+          "source": "Pixabay",
+          "creator": "SlimeyFox",
+          "title": "",
+          "page_url": "https://pixabay.com/videos/id-100569/",
+          "direct_url": "https://cdn.pixabay.com/video/2021/12/14/100569-657153151_large.mp4",
+          "license_name": "Pixabay Content License",
+          "license_url": "https://pixabay.com/service/license-summary/",
+          "attribution": "SlimeyFox, Pixabay, Pixabay Content License",
+          "requires_attribution": false,
+          "verification_status": "license_verified",
+          "commercial_use": true,
+          "modifications_allowed": true
+        },
+        "checked": true,
+        "notes": "Explicit reusable licence named by the source."
+      }
     },
     {
-      "narration": "The war saw important developments in weaponry, including machine guns, artillery, aircraft, chemical weapons, and tanks.",
-      "visual_query": "World War I tank prototype",
+      "narration": "Ants form colonies that range in size from a few dozen individuals to highly organized colonies that may occupy large territories.",
+      "visual_query": "ant colony size",
       "visual_queries": [
-        "World War I tank prototype",
-        "World War I aircraft over battlefield"
+        "small ant colony",
+        "large ant colony"
       ],
-      "source_label": "Wikipedia - World War I",
-      "source_url": "https://en.wikipedia.org/wiki/World_War_I",
+      "source_label": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Ant_colony",
       "sentence_start": 3,
       "sentence_end": 3,
-      "project_id": "bagaimana jika perang dunia tidak pernah terjadi",
-      "scene_id": "scene-ddccf2f0b263",
+      "project_id": "Ant colony life cycle",
+      "scene_id": "scene-3d1df79cd2bb",
       "scene_number": 4,
       "order": 4,
       "index": 3,
-      "status": "pending",
+      "status": "rendered",
       "content": {
-        "narration": "The war saw important developments in weaponry, including machine guns, artillery, aircraft, chemical weapons, and tanks.",
+        "narration": "After the nuptial flight, the males die shortly thereafter, and most females also perish, but a small percentage survive, shed their wings, and begin establishing new nests alone, restarting the cycle.",
         "voiceover_range": {
           "start": null,
           "end": null
         },
-        "visual_need": "World War I tank prototype",
+        "visual_need": "ant colony size",
         "visual_target": null,
         "factual_context": null,
         "visual_queries": [
-          "World War I tank prototype",
-          "World War I aircraft over battlefield"
+          "small ant colony",
+          "large ant colony"
         ],
-        "visual_research": null
+        "visual_research": {
+          "scene": null,
+          "subject": "ant colony size",
+          "entities": [
+            {
+              "name": "ant",
+              "canonical": "ant",
+              "type": "organism",
+              "matched": "ants",
+              "position": 73,
+              "aliases": [
+                "ant",
+                "ant",
+                "ants"
+              ],
+              "historic_names": [],
+              "scientific_names": [
+                "Formicidae",
+                "Camponotus",
+                "Formica"
+              ],
+              "modern_terms": [],
+              "local_names": {
+                "id": "semut"
+              },
+              "disambiguation": [
+                "eusocial insect"
+              ],
+              "archive_terms": [
+                "ant colony macro"
+              ]
+            },
+            {
+              "name": "Antarctica",
+              "canonical": "antarctica",
+              "type": "place",
+              "matched": "antarctica",
+              "position": 1174,
+              "aliases": [
+                "antarctica",
+                "Antarctica",
+                "Antarctic"
+              ],
+              "historic_names": [
+                "Antarctic expedition 1910s"
+              ],
+              "scientific_names": [],
+              "modern_terms": [
+                "Antarctic ice sheet"
+              ],
+              "local_names": {
+                "id": "Antartika"
+              },
+              "disambiguation": [
+                "southern polar continent"
+              ],
+              "archive_terms": [
+                "Antarctica historical expedition film"
+              ]
+            }
+          ],
+          "action": "generate",
+          "environment": "",
+          "period": "",
+          "period_terms": [],
+          "shot_types": [
+            "wide",
+            "process"
+          ],
+          "needs": [
+            {
+              "id": "organism:ant",
+              "label": "Close view of ant",
+              "relation": "the organism itself",
+              "queries": [
+                "ant close up",
+                "ant colony macro",
+                "Formicidae footage",
+                "Camponotus footage",
+                "ant in natural habitat"
+              ]
+            },
+            {
+              "id": "habitat:ant",
+              "label": "Habitat around ant",
+              "relation": "the environment the organism lives in",
+              "queries": [
+                "ant habitat wide shot",
+                "ant colony in nature"
+              ]
+            },
+            {
+              "id": "place:antarctica",
+              "label": "Location: Antarctica",
+              "relation": "the place the narration names",
+              "queries": [
+                "Antarctic expedition 1910s",
+                "Antarctica aerial view",
+                "Antarctic ice sheet",
+                "Antarctica landscape"
+              ]
+            },
+            {
+              "id": "action:generate",
+              "label": "Visible action: generate",
+              "relation": "what is happening in the scene, shown as an action",
+              "queries": [
+                "turbine generator spinning",
+                "power plant machinery",
+                "ant colony size generate"
+              ]
+            }
+          ],
+          "keywords": [
+            "ant",
+            "Antarctica",
+            "colony",
+            "size"
+          ],
+          "disambiguation": [
+            "eusocial insect",
+            "southern polar continent"
+          ],
+          "negative_terms": [
+            "cartoon",
+            "animation",
+            "cgi",
+            "illustration",
+            "slideshow",
+            "logo",
+            "meme",
+            "video game",
+            "green screen",
+            "template",
+            "map",
+            "cartoon map",
+            "zoo enclosure",
+            "toy"
+          ],
+          "alternatives": [
+            "small ant colony",
+            "large ant colony"
+          ],
+          "source_preference": [
+            "Wikimedia Commons",
+            "Internet Archive",
+            "Openverse",
+            "Library of Congress"
+          ],
+          "language": "en"
+        }
       },
       "discovery": {
         "query_plan": [],
@@ -298,18 +1096,49 @@
         "sources": []
       },
       "asset": {
-        "path": null,
-        "hash": null,
+        "path": "output/footage/scene_04.mp4",
+        "hash": "f3693695e3e6d8aaf7e02f16672cd405d16cc9972080d51a602d99a66828e4f4",
         "duration": null,
         "resolution": null,
         "format": null,
-        "license": null,
+        "license": {
+          "status": "confirmed",
+          "name": "Pixabay Content License",
+          "url": "https://pixabay.com/service/license-summary/",
+          "source_url": "https://pixabay.com/videos/id-26593/",
+          "provider": "Pixabay",
+          "provider_host": "pixabay.com",
+          "evidence": "Pixabay Content License",
+          "attribution_required": false,
+          "attribution_text": "TheMarcKnight, Pixabay, Pixabay Content License",
+          "reuse_allowed": true,
+          "commercial_use": true,
+          "modifications_allowed": true,
+          "family": "stock_license",
+          "verification_status": "license_verified",
+          "credit": {
+            "source": "Pixabay",
+            "creator": "TheMarcKnight",
+            "title": "",
+            "page_url": "https://pixabay.com/videos/id-26593/",
+            "direct_url": "https://cdn.pixabay.com/video/2019/09/05/26593-359160170_large.mp4",
+            "license_name": "Pixabay Content License",
+            "license_url": "https://pixabay.com/service/license-summary/",
+            "attribution": "TheMarcKnight, Pixabay, Pixabay Content License",
+            "requires_attribution": false,
+            "verification_status": "license_verified",
+            "commercial_use": true,
+            "modifications_allowed": true
+          },
+          "checked": true,
+          "notes": "Explicit reusable licence named by the source."
+        },
         "attribution": null,
-        "source": null,
-        "source_url": "https://en.wikipedia.org/wiki/World_War_I"
+        "source": "Pixabay",
+        "source_url": "https://en.wikipedia.org/wiki/Ant_colony"
       },
       "verification": {
-        "status": null,
+        "status": "visual_verified",
         "confidence": null,
         "model": null,
         "checked_at": null,
@@ -320,7 +1149,7 @@
         "crop_trajectory": null,
         "bounding_boxes": null,
         "fallback": null,
-        "validation_status": null
+        "validation_status": "reframe_ready"
       },
       "timeline": {
         "position": null,
@@ -332,46 +1161,231 @@
         "audio_placement": null
       },
       "diagnostics": {
-        "production_status": "pending",
+        "production_status": "rendered",
         "attempts": 0,
         "last_error": null,
         "recovery": null,
-        "updated_at": "2026-11-29T22:00:53.017796+00:00"
+        "updated_at": "2026-11-30T00:55:00.613312+00:00"
       },
-      "created_at": "2026-11-29T22:00:53.017800+00:00",
-      "updated_at": "2026-11-29T22:00:53.017796+00:00"
+      "created_at": "2026-11-30T00:11:44.487209+00:00",
+      "updated_at": "2026-11-30T00:55:00.613313+00:00",
+      "media_file": "output/footage/scene_04.mp4",
+      "visual_status": "visual_verified",
+      "crop_status": "reframe_ready",
+      "selected_footage_source": "Pixabay",
+      "license_info": {
+        "status": "confirmed",
+        "name": "Pixabay Content License",
+        "url": "https://pixabay.com/service/license-summary/",
+        "source_url": "https://pixabay.com/videos/id-26593/",
+        "provider": "Pixabay",
+        "provider_host": "pixabay.com",
+        "evidence": "Pixabay Content License",
+        "attribution_required": false,
+        "attribution_text": "TheMarcKnight, Pixabay, Pixabay Content License",
+        "reuse_allowed": true,
+        "commercial_use": true,
+        "modifications_allowed": true,
+        "family": "stock_license",
+        "verification_status": "license_verified",
+        "credit": {
+          "source": "Pixabay",
+          "creator": "TheMarcKnight",
+          "title": "",
+          "page_url": "https://pixabay.com/videos/id-26593/",
+          "direct_url": "https://cdn.pixabay.com/video/2019/09/05/26593-359160170_large.mp4",
+          "license_name": "Pixabay Content License",
+          "license_url": "https://pixabay.com/service/license-summary/",
+          "attribution": "TheMarcKnight, Pixabay, Pixabay Content License",
+          "requires_attribution": false,
+          "verification_status": "license_verified",
+          "commercial_use": true,
+          "modifications_allowed": true
+        },
+        "checked": true,
+        "notes": "Explicit reusable licence named by the source."
+      }
     },
     {
-      "narration": "The conflict also contributed to the spread of the Spanish flu pandemic.",
-      "visual_query": "1918 influenza patients in hospital",
+      "narration": "Ants have colonized almost every landmass on Earth, and their success in many environments has been attributed to their social organization.",
+      "visual_query": "ant distribution",
       "visual_queries": [
-        "1918 influenza patients in hospital",
-        "World War I medical tent treating soldiers"
+        "ants in different environments",
+        "ant habitats"
       ],
-      "source_label": "Wikipedia - World War I",
-      "source_url": "https://en.wikipedia.org/wiki/World_War_I",
+      "source_label": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Ant",
       "sentence_start": 4,
       "sentence_end": 4,
-      "project_id": "bagaimana jika perang dunia tidak pernah terjadi",
-      "scene_id": "scene-148ca30dd17c",
+      "project_id": "Ant colony life cycle",
+      "scene_id": "scene-04ac050d0101",
       "scene_number": 5,
       "order": 5,
       "index": 4,
-      "status": "pending",
+      "status": "rendered",
       "content": {
-        "narration": "The conflict also contributed to the spread of the Spanish flu pandemic.",
+        "narration": "Nest size varies dramatically: some colonies start with just a few dozen ants in tiny natural cavities, while others expand into massive territories containing millions of individuals, and in rare cases supercolonies can reach hundreds of millions.",
         "voiceover_range": {
           "start": null,
           "end": null
         },
-        "visual_need": "1918 influenza patients in hospital",
+        "visual_need": "ant distribution",
         "visual_target": null,
         "factual_context": null,
         "visual_queries": [
-          "1918 influenza patients in hospital",
-          "World War I medical tent treating soldiers"
+          "ants in different environments",
+          "ant habitats"
         ],
-        "visual_research": null
+        "visual_research": {
+          "scene": null,
+          "subject": "ant distribution",
+          "entities": [
+            {
+              "name": "ant",
+              "canonical": "ant",
+              "type": "organism",
+              "matched": "ants",
+              "position": 73,
+              "aliases": [
+                "ant",
+                "ant",
+                "ants"
+              ],
+              "historic_names": [],
+              "scientific_names": [
+                "Formicidae",
+                "Camponotus",
+                "Formica"
+              ],
+              "modern_terms": [],
+              "local_names": {
+                "id": "semut"
+              },
+              "disambiguation": [
+                "eusocial insect"
+              ],
+              "archive_terms": [
+                "ant colony macro"
+              ]
+            },
+            {
+              "name": "Antarctica",
+              "canonical": "antarctica",
+              "type": "place",
+              "matched": "antarctica",
+              "position": 1174,
+              "aliases": [
+                "antarctica",
+                "Antarctica",
+                "Antarctic"
+              ],
+              "historic_names": [
+                "Antarctic expedition 1910s"
+              ],
+              "scientific_names": [],
+              "modern_terms": [
+                "Antarctic ice sheet"
+              ],
+              "local_names": {
+                "id": "Antartika"
+              },
+              "disambiguation": [
+                "southern polar continent"
+              ],
+              "archive_terms": [
+                "Antarctica historical expedition film"
+              ]
+            }
+          ],
+          "action": "generate",
+          "environment": "",
+          "period": "",
+          "period_terms": [],
+          "shot_types": [
+            "wide",
+            "process"
+          ],
+          "needs": [
+            {
+              "id": "organism:ant",
+              "label": "Close view of ant",
+              "relation": "the organism itself",
+              "queries": [
+                "ant close up",
+                "ant colony macro",
+                "Formicidae footage",
+                "Camponotus footage",
+                "ant in natural habitat"
+              ]
+            },
+            {
+              "id": "habitat:ant",
+              "label": "Habitat around ant",
+              "relation": "the environment the organism lives in",
+              "queries": [
+                "ant habitat wide shot",
+                "ant colony in nature"
+              ]
+            },
+            {
+              "id": "place:antarctica",
+              "label": "Location: Antarctica",
+              "relation": "the place the narration names",
+              "queries": [
+                "Antarctic expedition 1910s",
+                "Antarctica aerial view",
+                "Antarctic ice sheet",
+                "Antarctica landscape"
+              ]
+            },
+            {
+              "id": "action:generate",
+              "label": "Visible action: generate",
+              "relation": "what is happening in the scene, shown as an action",
+              "queries": [
+                "turbine generator spinning",
+                "power plant machinery",
+                "ant distribution generate"
+              ]
+            }
+          ],
+          "keywords": [
+            "ant",
+            "Antarctica",
+            "distribution"
+          ],
+          "disambiguation": [
+            "eusocial insect",
+            "southern polar continent"
+          ],
+          "negative_terms": [
+            "cartoon",
+            "animation",
+            "cgi",
+            "illustration",
+            "slideshow",
+            "logo",
+            "meme",
+            "video game",
+            "green screen",
+            "template",
+            "map",
+            "cartoon map",
+            "zoo enclosure",
+            "toy"
+          ],
+          "alternatives": [
+            "ants in different environments",
+            "ant habitats"
+          ],
+          "source_preference": [
+            "Wikimedia Commons",
+            "Internet Archive",
+            "Openverse",
+            "Library of Congress"
+          ],
+          "language": "en"
+        }
       },
       "discovery": {
         "query_plan": [],
@@ -381,18 +1395,49 @@
         "sources": []
       },
       "asset": {
-        "path": null,
-        "hash": null,
+        "path": "output/footage/scene_05.mp4",
+        "hash": "e71187c9632500ce8f63c1b470ad7184de62b754d2d4671be3cc323750755c77",
         "duration": null,
         "resolution": null,
         "format": null,
-        "license": null,
+        "license": {
+          "status": "confirmed",
+          "name": "Pixabay Content License",
+          "url": "https://pixabay.com/service/license-summary/",
+          "source_url": "https://pixabay.com/videos/id-114679/",
+          "provider": "Pixabay",
+          "provider_host": "pixabay.com",
+          "evidence": "Pixabay Content License",
+          "attribution_required": false,
+          "attribution_text": "ENERGYtoEXPLORE, Pixabay, Pixabay Content License",
+          "reuse_allowed": true,
+          "commercial_use": true,
+          "modifications_allowed": true,
+          "family": "stock_license",
+          "verification_status": "license_verified",
+          "credit": {
+            "source": "Pixabay",
+            "creator": "ENERGYtoEXPLORE",
+            "title": "",
+            "page_url": "https://pixabay.com/videos/id-114679/",
+            "direct_url": "https://cdn.pixabay.com/video/2022/04/21/114679-701839034_large.mp4",
+            "license_name": "Pixabay Content License",
+            "license_url": "https://pixabay.com/service/license-summary/",
+            "attribution": "ENERGYtoEXPLORE, Pixabay, Pixabay Content License",
+            "requires_attribution": false,
+            "verification_status": "license_verified",
+            "commercial_use": true,
+            "modifications_allowed": true
+          },
+          "checked": true,
+          "notes": "Explicit reusable licence named by the source."
+        },
         "attribution": null,
-        "source": null,
-        "source_url": "https://en.wikipedia.org/wiki/World_War_I"
+        "source": "Pixabay",
+        "source_url": "https://en.wikipedia.org/wiki/Ant"
       },
       "verification": {
-        "status": null,
+        "status": "visual_verified",
         "confidence": null,
         "model": null,
         "checked_at": null,
@@ -403,7 +1448,7 @@
         "crop_trajectory": null,
         "bounding_boxes": null,
         "fallback": null,
-        "validation_status": null
+        "validation_status": "reframe_ready"
       },
       "timeline": {
         "position": null,
@@ -415,46 +1460,231 @@
         "audio_placement": null
       },
       "diagnostics": {
-        "production_status": "pending",
+        "production_status": "rendered",
         "attempts": 0,
         "last_error": null,
         "recovery": null,
-        "updated_at": "2026-11-29T22:00:53.017819+00:00"
+        "updated_at": "2026-11-30T00:55:00.613316+00:00"
       },
-      "created_at": "2026-11-29T22:00:53.017822+00:00",
-      "updated_at": "2026-11-29T22:00:53.017819+00:00"
+      "created_at": "2026-11-30T00:11:44.487219+00:00",
+      "updated_at": "2026-11-30T00:55:00.613317+00:00",
+      "media_file": "output/footage/scene_05.mp4",
+      "visual_status": "visual_verified",
+      "crop_status": "reframe_ready",
+      "selected_footage_source": "Pixabay",
+      "license_info": {
+        "status": "confirmed",
+        "name": "Pixabay Content License",
+        "url": "https://pixabay.com/service/license-summary/",
+        "source_url": "https://pixabay.com/videos/id-114679/",
+        "provider": "Pixabay",
+        "provider_host": "pixabay.com",
+        "evidence": "Pixabay Content License",
+        "attribution_required": false,
+        "attribution_text": "ENERGYtoEXPLORE, Pixabay, Pixabay Content License",
+        "reuse_allowed": true,
+        "commercial_use": true,
+        "modifications_allowed": true,
+        "family": "stock_license",
+        "verification_status": "license_verified",
+        "credit": {
+          "source": "Pixabay",
+          "creator": "ENERGYtoEXPLORE",
+          "title": "",
+          "page_url": "https://pixabay.com/videos/id-114679/",
+          "direct_url": "https://cdn.pixabay.com/video/2022/04/21/114679-701839034_large.mp4",
+          "license_name": "Pixabay Content License",
+          "license_url": "https://pixabay.com/service/license-summary/",
+          "attribution": "ENERGYtoEXPLORE, Pixabay, Pixabay Content License",
+          "requires_attribution": false,
+          "verification_status": "license_verified",
+          "commercial_use": true,
+          "modifications_allowed": true
+        },
+        "checked": true,
+        "notes": "Explicit reusable licence named by the source."
+      }
     },
     {
-      "narration": "World War I was a global conflict that caused widespread destruction and loss of life.",
-      "visual_query": "World War I destruction",
+      "narration": "Understanding this hidden city shows how cooperation can create complexity far beyond any single insect.",
+      "visual_query": "ant cooperation",
       "visual_queries": [
-        "World War I destruction",
-        "Photograph of devastated city"
+        "ants working together",
+        "ants communicating"
       ],
-      "source_label": "Wikipedia - World War I",
-      "source_url": "https://en.wikipedia.org/wiki/World_War_I",
+      "source_label": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Ant_colony",
       "sentence_start": 5,
       "sentence_end": 5,
-      "project_id": "bagaimana jika perang dunia tidak pernah terjadi",
-      "scene_id": "scene-f0f097a5fd5f",
+      "project_id": "Ant colony life cycle",
+      "scene_id": "scene-7bf1cbb514c2",
       "scene_number": 6,
       "order": 6,
       "index": 5,
-      "status": "pending",
+      "status": "rendered",
       "content": {
-        "narration": "World War I was a global conflict that caused widespread destruction and loss of life.",
+        "narration": "Ants have colonized almost every landmass on Earth except Antarctica and a few remote islands, and their highly organized social structure contributes to their enormous ecological success, with total biomass exceeding that of many vertebrate groups.",
         "voiceover_range": {
           "start": null,
           "end": null
         },
-        "visual_need": "World War I destruction",
+        "visual_need": "ant cooperation",
         "visual_target": null,
         "factual_context": null,
         "visual_queries": [
-          "World War I destruction",
-          "Photograph of devastated city"
+          "ants working together",
+          "ants communicating"
         ],
-        "visual_research": null
+        "visual_research": {
+          "scene": null,
+          "subject": "ant cooperation",
+          "entities": [
+            {
+              "name": "ant",
+              "canonical": "ant",
+              "type": "organism",
+              "matched": "ants",
+              "position": 73,
+              "aliases": [
+                "ant",
+                "ant",
+                "ants"
+              ],
+              "historic_names": [],
+              "scientific_names": [
+                "Formicidae",
+                "Camponotus",
+                "Formica"
+              ],
+              "modern_terms": [],
+              "local_names": {
+                "id": "semut"
+              },
+              "disambiguation": [
+                "eusocial insect"
+              ],
+              "archive_terms": [
+                "ant colony macro"
+              ]
+            },
+            {
+              "name": "Antarctica",
+              "canonical": "antarctica",
+              "type": "place",
+              "matched": "antarctica",
+              "position": 1174,
+              "aliases": [
+                "antarctica",
+                "Antarctica",
+                "Antarctic"
+              ],
+              "historic_names": [
+                "Antarctic expedition 1910s"
+              ],
+              "scientific_names": [],
+              "modern_terms": [
+                "Antarctic ice sheet"
+              ],
+              "local_names": {
+                "id": "Antartika"
+              },
+              "disambiguation": [
+                "southern polar continent"
+              ],
+              "archive_terms": [
+                "Antarctica historical expedition film"
+              ]
+            }
+          ],
+          "action": "generate",
+          "environment": "",
+          "period": "",
+          "period_terms": [],
+          "shot_types": [
+            "wide",
+            "process"
+          ],
+          "needs": [
+            {
+              "id": "organism:ant",
+              "label": "Close view of ant",
+              "relation": "the organism itself",
+              "queries": [
+                "ant close up",
+                "ant colony macro",
+                "Formicidae footage",
+                "Camponotus footage",
+                "ant in natural habitat"
+              ]
+            },
+            {
+              "id": "habitat:ant",
+              "label": "Habitat around ant",
+              "relation": "the environment the organism lives in",
+              "queries": [
+                "ant habitat wide shot",
+                "ant colony in nature"
+              ]
+            },
+            {
+              "id": "place:antarctica",
+              "label": "Location: Antarctica",
+              "relation": "the place the narration names",
+              "queries": [
+                "Antarctic expedition 1910s",
+                "Antarctica aerial view",
+                "Antarctic ice sheet",
+                "Antarctica landscape"
+              ]
+            },
+            {
+              "id": "action:generate",
+              "label": "Visible action: generate",
+              "relation": "what is happening in the scene, shown as an action",
+              "queries": [
+                "turbine generator spinning",
+                "power plant machinery",
+                "ant cooperation generate"
+              ]
+            }
+          ],
+          "keywords": [
+            "ant",
+            "Antarctica",
+            "cooperation"
+          ],
+          "disambiguation": [
+            "eusocial insect",
+            "southern polar continent"
+          ],
+          "negative_terms": [
+            "cartoon",
+            "animation",
+            "cgi",
+            "illustration",
+            "slideshow",
+            "logo",
+            "meme",
+            "video game",
+            "green screen",
+            "template",
+            "map",
+            "cartoon map",
+            "zoo enclosure",
+            "toy"
+          ],
+          "alternatives": [
+            "ants working together",
+            "ants communicating"
+          ],
+          "source_preference": [
+            "Wikimedia Commons",
+            "Internet Archive",
+            "Openverse",
+            "Library of Congress"
+          ],
+          "language": "en"
+        }
       },
       "discovery": {
         "query_plan": [],
@@ -472,10 +1702,10 @@
         "license": null,
         "attribution": null,
         "source": null,
-        "source_url": "https://en.wikipedia.org/wiki/World_War_I"
+        "source_url": "https://en.wikipedia.org/wiki/Ant_colony"
       },
       "verification": {
-        "status": null,
+        "status": "unavailable",
         "confidence": null,
         "model": null,
         "checked_at": null,
@@ -498,46 +1728,196 @@
         "audio_placement": null
       },
       "diagnostics": {
-        "production_status": "pending",
+        "production_status": "rendered",
         "attempts": 0,
         "last_error": null,
         "recovery": null,
-        "updated_at": "2026-11-29T22:00:53.017848+00:00"
+        "updated_at": "2026-11-30T00:55:00.613320+00:00"
       },
-      "created_at": "2026-11-29T22:00:53.017851+00:00",
-      "updated_at": "2026-11-29T22:00:53.017848+00:00"
+      "created_at": "2026-11-30T00:11:44.487230+00:00",
+      "updated_at": "2026-11-30T00:55:00.613321+00:00",
+      "visual_status": "unavailable"
     },
     {
-      "narration": "The war resulted in the loss of millions of lives and had a profound impact on the world.",
-      "visual_query": "World War I cemetery headstones",
+      "narration": "Explore the fascinating world of ants and learn more about their social structure and behavior. Keep going with the playlist The Bigger Picture in 1 Minute.",
+      "visual_query": "ant behavior",
       "visual_queries": [
-        "World War I cemetery headstones",
-        "World War I memorial wall"
+        "ants interacting",
+        "ants in their natural habitat"
       ],
-      "source_label": "Wikipedia - World War I",
-      "source_url": "https://en.wikipedia.org/wiki/World_War_I",
+      "source_label": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Ant",
       "sentence_start": 6,
-      "sentence_end": 6,
-      "project_id": "bagaimana jika perang dunia tidak pernah terjadi",
-      "scene_id": "scene-6ec2d29b3c5b",
+      "sentence_end": 7,
+      "project_id": "Ant colony life cycle",
+      "scene_id": "scene-f66eb2997ef0",
       "scene_number": 7,
       "order": 7,
       "index": 6,
-      "status": "pending",
+      "status": "rendered",
       "content": {
-        "narration": "The war resulted in the loss of millions of lives and had a profound impact on the world.",
+        "narration": "Through cooperative actions—tending brood, foraging for food, building living bridges, and responding to threats—the colony operates as a single mind, enabling complex collective behavior. Keep going with the playlist The Bigger Picture in 1 Minute.",
         "voiceover_range": {
           "start": null,
           "end": null
         },
-        "visual_need": "World War I cemetery headstones",
+        "visual_need": "ant behavior",
         "visual_target": null,
         "factual_context": null,
         "visual_queries": [
-          "World War I cemetery headstones",
-          "World War I memorial wall"
+          "ants interacting",
+          "ants in their natural habitat"
         ],
-        "visual_research": null
+        "visual_research": {
+          "scene": null,
+          "subject": "ant behavior",
+          "entities": [
+            {
+              "name": "ant",
+              "canonical": "ant",
+              "type": "organism",
+              "matched": "ants",
+              "position": 73,
+              "aliases": [
+                "ant",
+                "ant",
+                "ants"
+              ],
+              "historic_names": [],
+              "scientific_names": [
+                "Formicidae",
+                "Camponotus",
+                "Formica"
+              ],
+              "modern_terms": [],
+              "local_names": {
+                "id": "semut"
+              },
+              "disambiguation": [
+                "eusocial insect"
+              ],
+              "archive_terms": [
+                "ant colony macro"
+              ]
+            },
+            {
+              "name": "Antarctica",
+              "canonical": "antarctica",
+              "type": "place",
+              "matched": "antarctica",
+              "position": 1174,
+              "aliases": [
+                "antarctica",
+                "Antarctica",
+                "Antarctic"
+              ],
+              "historic_names": [
+                "Antarctic expedition 1910s"
+              ],
+              "scientific_names": [],
+              "modern_terms": [
+                "Antarctic ice sheet"
+              ],
+              "local_names": {
+                "id": "Antartika"
+              },
+              "disambiguation": [
+                "southern polar continent"
+              ],
+              "archive_terms": [
+                "Antarctica historical expedition film"
+              ]
+            }
+          ],
+          "action": "generate",
+          "environment": "",
+          "period": "",
+          "period_terms": [],
+          "shot_types": [
+            "wide",
+            "process"
+          ],
+          "needs": [
+            {
+              "id": "organism:ant",
+              "label": "Close view of ant",
+              "relation": "the organism itself",
+              "queries": [
+                "ant close up",
+                "ant colony macro",
+                "Formicidae footage",
+                "Camponotus footage",
+                "ant in natural habitat"
+              ]
+            },
+            {
+              "id": "habitat:ant",
+              "label": "Habitat around ant",
+              "relation": "the environment the organism lives in",
+              "queries": [
+                "ant habitat wide shot",
+                "ant colony in nature"
+              ]
+            },
+            {
+              "id": "place:antarctica",
+              "label": "Location: Antarctica",
+              "relation": "the place the narration names",
+              "queries": [
+                "Antarctic expedition 1910s",
+                "Antarctica aerial view",
+                "Antarctic ice sheet",
+                "Antarctica landscape"
+              ]
+            },
+            {
+              "id": "action:generate",
+              "label": "Visible action: generate",
+              "relation": "what is happening in the scene, shown as an action",
+              "queries": [
+                "turbine generator spinning",
+                "power plant machinery",
+                "ant behavior generate"
+              ]
+            }
+          ],
+          "keywords": [
+            "ant",
+            "Antarctica",
+            "behavior"
+          ],
+          "disambiguation": [
+            "eusocial insect",
+            "southern polar continent"
+          ],
+          "negative_terms": [
+            "cartoon",
+            "animation",
+            "cgi",
+            "illustration",
+            "slideshow",
+            "logo",
+            "meme",
+            "video game",
+            "green screen",
+            "template",
+            "map",
+            "cartoon map",
+            "zoo enclosure",
+            "toy"
+          ],
+          "alternatives": [
+            "ants interacting",
+            "ants in their natural habitat"
+          ],
+          "source_preference": [
+            "Wikimedia Commons",
+            "Internet Archive",
+            "Openverse",
+            "Library of Congress"
+          ],
+          "language": "en"
+        }
       },
       "discovery": {
         "query_plan": [],
@@ -555,10 +1935,10 @@
         "license": null,
         "attribution": null,
         "source": null,
-        "source_url": "https://en.wikipedia.org/wiki/World_War_I"
+        "source_url": "https://en.wikipedia.org/wiki/Ant"
       },
       "verification": {
-        "status": null,
+        "status": "unavailable",
         "confidence": null,
         "model": null,
         "checked_at": null,
@@ -581,182 +1961,19 @@
         "audio_placement": null
       },
       "diagnostics": {
-        "production_status": "pending",
+        "production_status": "rendered",
         "attempts": 0,
         "last_error": null,
         "recovery": null,
-        "updated_at": "2026-11-29T22:00:53.017868+00:00"
+        "updated_at": "2026-11-30T00:55:00.613324+00:00"
       },
-      "created_at": "2026-11-29T22:00:53.017871+00:00",
-      "updated_at": "2026-11-29T22:00:53.017868+00:00"
-    },
-    {
-      "narration": "The aftermath of the war led to significant changes in the global political landscape.",
-      "visual_query": "Map of Europe after World War I",
-      "visual_queries": [
-        "Map of Europe after World War I",
-        "Photograph of Paris Peace Conference"
-      ],
-      "source_label": "Wikipedia - World War I",
-      "source_url": "https://en.wikipedia.org/wiki/World_War_I",
-      "sentence_start": 7,
-      "sentence_end": 7,
-      "project_id": "bagaimana jika perang dunia tidak pernah terjadi",
-      "scene_id": "scene-205ffc24c16b",
-      "scene_number": 8,
-      "order": 8,
-      "index": 7,
-      "status": "pending",
-      "content": {
-        "narration": "The aftermath of the war led to significant changes in the global political landscape.",
-        "voiceover_range": {
-          "start": null,
-          "end": null
-        },
-        "visual_need": "Map of Europe after World War I",
-        "visual_target": null,
-        "factual_context": null,
-        "visual_queries": [
-          "Map of Europe after World War I",
-          "Photograph of Paris Peace Conference"
-        ],
-        "visual_research": null
-      },
-      "discovery": {
-        "query_plan": [],
-        "providers": [],
-        "candidates": [],
-        "metadata": {},
-        "sources": []
-      },
-      "asset": {
-        "path": null,
-        "hash": null,
-        "duration": null,
-        "resolution": null,
-        "format": null,
-        "license": null,
-        "attribution": null,
-        "source": null,
-        "source_url": "https://en.wikipedia.org/wiki/World_War_I"
-      },
-      "verification": {
-        "status": null,
-        "confidence": null,
-        "model": null,
-        "checked_at": null,
-        "evidence": null
-      },
-      "reframing": {
-        "method": null,
-        "crop_trajectory": null,
-        "bounding_boxes": null,
-        "fallback": null,
-        "validation_status": null
-      },
-      "timeline": {
-        "position": null,
-        "in_point": null,
-        "out_point": null,
-        "duration": null,
-        "voiceover_alignment": null,
-        "subtitle_timing": null,
-        "audio_placement": null
-      },
-      "diagnostics": {
-        "production_status": "pending",
-        "attempts": 0,
-        "last_error": null,
-        "recovery": null,
-        "updated_at": "2026-11-29T22:00:53.017898+00:00"
-      },
-      "created_at": "2026-11-29T22:00:53.017902+00:00",
-      "updated_at": "2026-11-29T22:00:53.017898+00:00"
-    },
-    {
-      "narration": "Please follow us for the next documentary and share your thoughts in the comments.",
-      "visual_query": "Subscribe button",
-      "visual_queries": [
-        "Subscribe button",
-        "Comment section"
-      ],
-      "source_label": "",
-      "source_url": "",
-      "sentence_start": 8,
-      "sentence_end": 8,
-      "project_id": "bagaimana jika perang dunia tidak pernah terjadi",
-      "scene_id": "scene-04e0698ac3a3",
-      "scene_number": 9,
-      "order": 9,
-      "index": 8,
-      "status": "pending",
-      "content": {
-        "narration": "Please follow us for the next documentary and share your thoughts in the comments.",
-        "voiceover_range": {
-          "start": null,
-          "end": null
-        },
-        "visual_need": "Subscribe button",
-        "visual_target": null,
-        "factual_context": null,
-        "visual_queries": [
-          "Subscribe button",
-          "Comment section"
-        ],
-        "visual_research": null
-      },
-      "discovery": {
-        "query_plan": [],
-        "providers": [],
-        "candidates": [],
-        "metadata": {},
-        "sources": []
-      },
-      "asset": {
-        "path": null,
-        "hash": null,
-        "duration": null,
-        "resolution": null,
-        "format": null,
-        "license": null,
-        "attribution": null,
-        "source": null,
-        "source_url": ""
-      },
-      "verification": {
-        "status": null,
-        "confidence": null,
-        "model": null,
-        "checked_at": null,
-        "evidence": null
-      },
-      "reframing": {
-        "method": null,
-        "crop_trajectory": null,
-        "bounding_boxes": null,
-        "fallback": null,
-        "validation_status": null
-      },
-      "timeline": {
-        "position": null,
-        "in_point": null,
-        "out_point": null,
-        "duration": null,
-        "voiceover_alignment": null,
-        "subtitle_timing": null,
-        "audio_placement": null
-      },
-      "diagnostics": {
-        "production_status": "pending",
-        "attempts": 0,
-        "last_error": null,
-        "recovery": null,
-        "updated_at": "2026-11-29T22:00:53.017920+00:00"
-      },
-      "created_at": "2026-11-29T22:00:53.017923+00:00",
-      "updated_at": "2026-11-29T22:00:53.017920+00:00"
+      "created_at": "2026-11-30T00:11:44.487240+00:00",
+      "updated_at": "2026-11-30T00:55:00.613325+00:00",
+      "visual_status": "unavailable"
     }
   ],
-  "diagnostics": {},
+  "diagnostics": {
+    "stage": "video_rendering"
+  },
   "metadata": {}
 }

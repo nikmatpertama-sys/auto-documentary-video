@@ -1,0 +1,72 @@
+[Script Info]
+Title: Reference-style vertical documentary captions
+ScriptType: v4.00+
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+PlayResX: 1080
+PlayResY: 1920
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,DejaVu Sans,60,&H00FFFFFF,&H000000FF,&H00000000,&H64000000,-1,0,0,0,100,100,1,0,1,3,1,2,70,70,320,1
+Style: Hook,DejaVu Sans,56,&H00FFFFFF,&H000000FF,&H00000000,&H64000000,-1,0,0,0,100,100,1,0,1,4,1,8,60,60,120,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.75,0:00:01.80,Default,,0,0,0,,An ant colony is a
+Dialogue: 0,0:00:01.80,0:00:03.69,Default,,0,0,0,,population of ants, typically
+Dialogue: 0,0:00:03.69,0:00:05.41,Default,,0,0,0,,from a single species, that
+Dialogue: 0,0:00:05.41,0:00:06.81,Default,,0,0,0,,can maintain its complete life
+Dialogue: 0,0:00:06.81,0:00:08.62,Default,,0,0,0,,cycle from egg to adult,
+Dialogue: 0,0:00:08.62,0:00:10.16,Default,,0,0,0,,operating as a eusocial unit
+Dialogue: 0,0:00:10.16,0:00:12.01,Default,,0,0,0,,with overlapping generations and
+Dialogue: 0,0:00:12.01,0:00:13.59,Default,,0,0,0,,cooperative brood care.
+Dialogue: 0,0:00:14.29,0:00:16.43,Default,,0,0,0,,Inside, sterile wingless females
+Dialogue: 0,0:00:16.43,0:00:18.02,Default,,0,0,0,,constitute the workforce,
+Dialogue: 0,0:00:18.02,0:00:20.29,Default,,0,0,0,,including workers, soldiers, and
+Dialogue: 0,0:00:20.29,0:00:22.19,Default,,0,0,0,,other specialized castes, and
+Dialogue: 0,0:00:22.19,0:00:23.78,Default,,0,0,0,,they coordinate tasks such as
+Dialogue: 0,0:00:23.78,0:00:25.92,Default,,0,0,0,,foraging, nest maintenance, and
+Dialogue: 0,0:00:25.92,0:00:27.82,Default,,0,0,0,,defense, making the colony
+Dialogue: 0,0:00:27.82,0:00:30.05,Default,,0,0,0,,function as a superorganism.
+Dialogue: 0,0:00:30.35,0:00:31.06,Default,,0,0,0,,At the heart of the
+Dialogue: 0,0:00:31.06,0:00:33.34,Default,,0,0,0,,colony, one or more egg-laying
+Dialogue: 0,0:00:33.34,0:00:34.97,Default,,0,0,0,,queens produce the next
+Dialogue: 0,0:00:34.97,0:00:37.47,Default,,0,0,0,,generation; each queen can lay
+Dialogue: 0,0:00:37.47,0:00:39.29,Default,,0,0,0,,thousands of eggs daily,
+Dialogue: 0,0:00:39.29,0:00:40.88,Default,,0,0,0,,ensuring continuous colony
+Dialogue: 0,0:00:40.88,0:00:41.61,Default,,0,0,0,,growth.
+Dialogue: 0,0:00:41.91,0:00:43.53,Default,,0,0,0,,After the nuptial flight, the
+Dialogue: 0,0:00:43.53,0:00:45.53,Default,,0,0,0,,males die shortly thereafter,
+Dialogue: 0,0:00:45.53,0:00:47.71,Default,,0,0,0,,and most females also perish,
+Dialogue: 0,0:00:47.71,0:00:49.75,Default,,0,0,0,,but a small percentage survive,
+Dialogue: 0,0:00:49.75,0:00:50.93,Default,,0,0,0,,shed their wings, and begin
+Dialogue: 0,0:00:50.93,0:00:53.06,Default,,0,0,0,,establishing new nests alone,
+Dialogue: 0,0:00:53.06,0:00:54.42,Default,,0,0,0,,restarting the cycle.
+Dialogue: 0,0:00:54.72,0:00:57.18,Default,,0,0,0,,Nest size varies dramatically:
+Dialogue: 0,0:00:57.18,0:00:58.36,Default,,0,0,0,,some colonies start with just
+Dialogue: 0,0:00:58.36,0:00:59.59,Default,,0,0,0,,a few dozen ants in
+Dialogue: 0,0:00:59.59,0:01:01.49,Default,,0,0,0,,tiny natural cavities, while
+Dialogue: 0,0:01:01.49,0:01:03.08,Default,,0,0,0,,others expand into massive
+Dialogue: 0,0:01:03.08,0:01:04.58,Default,,0,0,0,,territories containing millions
+Dialogue: 0,0:01:04.58,0:01:06.49,Default,,0,0,0,,of individuals, and in rare
+Dialogue: 0,0:01:06.49,0:01:08.49,Default,,0,0,0,,cases supercolonies can reach
+Dialogue: 0,0:01:08.49,0:01:09.94,Default,,0,0,0,,hundreds of millions.
+Dialogue: 0,0:01:10.24,0:01:11.97,Default,,0,0,0,,Ants have colonized almost every
+Dialogue: 0,0:01:11.97,0:01:13.38,Default,,0,0,0,,landmass on Earth except
+Dialogue: 0,0:01:13.38,0:01:15.19,Default,,0,0,0,,Antarctica and a few remote
+Dialogue: 0,0:01:15.19,0:01:16.69,Default,,0,0,0,,islands, and their highly
+Dialogue: 0,0:01:16.69,0:01:17.92,Default,,0,0,0,,organized social structure
+Dialogue: 0,0:01:17.92,0:01:19.51,Default,,0,0,0,,contributes to their enormous
+Dialogue: 0,0:01:19.51,0:01:21.69,Default,,0,0,0,,ecological success, with total
+Dialogue: 0,0:01:21.69,0:01:23.51,Default,,0,0,0,,biomass exceeding that of many
+Dialogue: 0,0:01:23.51,0:01:24.91,Default,,0,0,0,,vertebrate groups.
+Dialogue: 0,0:01:25.21,0:01:25.98,Default,,0,0,0,,Through cooperative
+Dialogue: 0,0:01:25.98,0:01:28.93,Default,,0,0,0,,actions—tending brood, foraging
+Dialogue: 0,0:01:28.93,0:01:30.56,Default,,0,0,0,,for food, building living
+Dialogue: 0,0:01:30.56,0:01:32.01,Default,,0,0,0,,bridges, and responding to
+Dialogue: 0,0:01:32.01,0:01:34.37,Default,,0,0,0,,threats—the colony operates as a
+Dialogue: 0,0:01:34.37,0:01:36.69,Default,,0,0,0,,single mind, enabling complex
+Dialogue: 0,0:01:36.69,0:01:38.05,Default,,0,0,0,,collective behavior.
+Dialogue: 0,0:01:38.35,0:01:40.04,Default,,0,0,0,,Keep going with the playlist
+Dialogue: 0,0:01:40.04,0:01:41.23,Default,,0,0,0,,The Bigger Picture in
+Dialogue: 0,0:01:41.23,0:01:42.15,Default,,0,0,0,,1 Minute.
+Dialogue: 1,0:00:00.50,0:00:05.40,Hook,,0,0,0,,What if an entire city\Nlived inside a single\Ngrain of sand?
