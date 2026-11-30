@@ -398,6 +398,79 @@ class ClaimsAbsentFromTheScriptTests(unittest.TestCase):
         self.assertEqual(len(analysis["claims"]), 2)
 
 
+class ContradictedClaimTests(unittest.TestCase):
+    """A contradicted claim is wrong, so dropping it is the only honest route.
+
+    One real run aborted because the queen was described as the only fertile
+    female while the source says a colony may have one or more egg-laying
+    queens. The repair model kept the wording, and the run shipped nothing.
+    """
+
+    NARRATION = [
+        "Ant colonies are eusocial and communal.",
+        "Colonies may have one or more egg-laying queens.",
+        "Workers feed the brood as the larvae grow.",
+        "Winged alates take to the air in a nuptial flight.",
+        "After mating, queens shed their wings and found a new nest.",
+        "At its heart is the queen, the sole fertile female who lays eggs.",
+    ]
+    CONTRADICTED = "At its heart is the queen, the sole fertile female who lays eggs."
+
+    def test_the_contradicted_scene_is_dropped_instead_of_ending_the_run(self):
+        plan = {
+            "title": "Inside an Ant Colony",
+            "hook": "What if a colony is one animal?",
+            "script": " ".join(self.NARRATION),
+            "scenes": [{"narration": text} for text in self.NARRATION],
+        }
+
+        def fake_json(prompt, label):
+            if "fact-checking editor" in prompt:
+                return ({
+                    "claims": [{"claim": text, "kind": "other"} for text in self.NARRATION],
+                    "non_factual": [],
+                }, "mock")
+            raise RuntimeError("no provider")
+
+        def fake_verify(script, claims, research_data, label="fact check"):
+            items = []
+            for claim in claims:
+                if "sole fertile" in claim:
+                    items.append({
+                        "claim": claim,
+                        "verdict": "contradicted",
+                        "evidence": "Colonies may have one or more egg-laying queens.",
+                    })
+                else:
+                    items.append({"claim": claim, "verdict": "supported", "evidence": "source"})
+            contradicted = sum(1 for item in items if item["verdict"] == "contradicted")
+            unsupported = sum(1 for item in items if item["verdict"] == "unsupported")
+            return {
+                "claims": items,
+                "supported": len(items) - contradicted - unsupported,
+                "unsupported": unsupported,
+                "contradicted": contradicted,
+                "overall": "revise" if (contradicted or unsupported) else "pass",
+                "sourced_supports": len(items) - contradicted - unsupported,
+            }
+
+        with patch.object(main, "call_json_with_providers", side_effect=fake_json), \
+             patch.object(main, "_verify_claims", side_effect=fake_verify), \
+             patch.object(
+                 main.research_module, "gather_claim_evidence",
+                 return_value={"brief": "", "articles": [], "queries": [], "warnings": []},
+             ), \
+             patch.object(main.research_module, "write_research_files"):
+            result = main.fact_check_plan(
+                plan, {"brief": "", "articles": [], "topic_terms": []}
+            )
+
+        self.assertEqual(result["overall"], "pass")
+        self.assertNotIn(self.CONTRADICTED, plan["script"])
+        self.assertEqual(len(plan["scenes"]), 5)
+        self.assertTrue(main.script_cta.ends_with_cta(plan["script"]))
+
+
 class SceneNarrationPunctuationTests(unittest.TestCase):
     """A repair reply without a closing mark broke the scene-to-sentence map.
 

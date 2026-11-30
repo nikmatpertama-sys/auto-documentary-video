@@ -2380,7 +2380,26 @@ def _retrieve_evidence_for_rejected_claims(plan, verification, research_data, cl
     return rechecked
 
 
-def prune_unsupported_sentences(plan, unsupported):
+def _rebuild_script_from_scenes(plan):
+    """Re-derive the script text, the closing CTA and the scene sentence map.
+
+    Called after narration sentences are pruned, so the voice-over, subtitles
+    and scene timing all follow the text that is actually spoken.
+    """
+    narrations, cta_info = script_cta.enforce_cta(
+        [scene.get("narration", "") for scene in plan.get("scenes") or []],
+        SCRIPT_LANGUAGE,
+        topic=plan.get("title") or plan.get("topic"),
+        seed=plan.get("hook"),
+    )
+    for scene, narration in zip(plan.get("scenes") or [], narrations):
+        scene["narration"] = narration
+    plan["script"] = " ".join(narrations).strip()
+    plan["cta"] = cta_info
+    assign_scene_sentence_ranges(plan)
+
+
+def prune_unsupported_sentences(plan, unsupported, reason="unsupported"):
     """Delete narration sentences whose claims the research could not support.
 
     A repair model can hand back the very same unsupported sentence twice. The
@@ -2453,7 +2472,7 @@ def prune_unsupported_sentences(plan, unsupported):
             for scene, narration, dropped in emptied:
                 print(
                     "Fact check: dropped a scene whose only narration was an "
-                    "unsupported claim instead of speaking it: "
+                    f"{reason} claim instead of speaking it: "
                     + str(narration)[:160]
                 )
                 removed.extend(dropped)
@@ -2464,8 +2483,8 @@ def prune_unsupported_sentences(plan, unsupported):
             # count, so the claim stays supported by nothing and the caller
             # still fails the fact check honestly.
             print(
-                "Fact check: a scene's only narration is an unsupported claim, "
-                "but removing the scene would leave fewer than "
+                "Fact check: a scene's only narration is an "
+                f"{reason} claim, but removing the scene would leave fewer than "
                 f"{MIN_PLAN_SCENES} scenes; the claim cannot be pruned."
             )
     return removed
@@ -2638,6 +2657,50 @@ def fact_check_plan(plan, research_data, max_repairs=2):
         if item["verdict"] == "contradicted"
     ]
     if contradicted:
+        # A contradicted claim is wrong, not merely unsupported, so it must never
+        # be spoken. Delete the sentence carrying it and verify the shortened
+        # script instead of aborting the whole video over one sentence.
+        removed = prune_unsupported_sentences(plan, contradicted, reason="contradicted")
+        if removed:
+            print(
+                "Fact check: dropped "
+                f"{len(removed)} contradicted sentence(s) from the narration "
+                "instead of speaking a claim the source contradicts: "
+                + " | ".join(sentence[:160] for sentence in removed[:3])
+            )
+            _rebuild_script_from_scenes(plan)
+            pruned_analysis = analyse_script_claims(plan["script"])
+            if len(pruned_analysis["claims"]) < MIN_FACT_CHECK_CLAIMS:
+                _fail_fact_check(
+                    research_data,
+                    "insufficient_claims_after_pruning",
+                    "Removing the contradicted sentence left fewer than "
+                    f"{MIN_FACT_CHECK_CLAIMS} verifiable claims, so the "
+                    "narration cannot be verified.",
+                    pruned_analysis,
+                )
+            verification = _verify_claims(
+                plan["script"],
+                pruned_analysis["claims"],
+                research_data,
+                label="fact-check after removing contradicted sentences",
+            )
+            verification["claim_source"] = pruned_analysis["source"]
+            verification["coverage"] = pruned_analysis.get("coverage")
+            verification["skipped_sentences"] = pruned_analysis.get("skipped_sentences") or []
+            verification["pruned_sentences"] = (removed + (verification.get("pruned_sentences") or []))
+            verification["status"] = "checked"
+            contradicted = [
+                item for item in verification["claims"]
+                if item["verdict"] == "contradicted"
+            ]
+            print(
+                f"Fact check after removing {len(removed)} contradicted sentence(s): "
+                f"{verification['supported']} supported, "
+                f"{verification['unsupported']} unsupported, "
+                f"{verification['contradicted']} contradicted."
+            )
+    if contradicted:
         _fail_fact_check(
             research_data,
             "contradicted",
@@ -2671,19 +2734,9 @@ def fact_check_plan(plan, research_data, max_repairs=2):
                     "instead of speaking an unverified claim: "
                     + " | ".join(sentence[:160] for sentence in removed[:3])
                 )
-                narrations, cta_info = script_cta.enforce_cta(
-                    [scene.get("narration", "") for scene in plan.get("scenes") or []],
-                    SCRIPT_LANGUAGE,
-                    topic=plan.get("title") or plan.get("topic"),
-                    seed=plan.get("hook"),
-                )
-                for scene, narration in zip(plan.get("scenes") or [], narrations):
-                    scene["narration"] = narration
-                plan["script"] = " ".join(narrations).strip()
-                plan["cta"] = cta_info
                 # The scene-to-sentence map has to follow the shortened script,
                 # otherwise subtitles and voice-over timing would use stale text.
-                assign_scene_sentence_ranges(plan)
+                _rebuild_script_from_scenes(plan)
 
                 pruned_analysis = analyse_script_claims(plan["script"])
                 if len(pruned_analysis["claims"]) < MIN_FACT_CHECK_CLAIMS:
