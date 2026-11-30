@@ -1,10 +1,10 @@
 {
   "status": "failed",
-  "current_stage": "quality_control",
+  "current_stage": "fact_checking",
   "error_type": "RuntimeError",
-  "error_message": "Final quality control failed: no_black_or_empty_frames (empty/black frames at [93.0])",
-  "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/main.py\", line 11171, in run_with_diagnostics\n    main()\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/main.py\", line 11129, in main\n    qc_report = qc_module.run_qc(\n                ^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/qc.py\", line 679, in run_qc\n    raise RuntimeError(\nRuntimeError: Final quality control failed: no_black_or_empty_frames (empty/black frames at [93.0])\n",
-  "finished_at_epoch": 1796005670.248602,
+  "error_message": "Fact check could not support 2 claim(s) after 2 repair attempt(s) and could not remove them from the narration, so the script is not safe to narrate: The label's history is a testament to the evolution of trance music, and its legacy continues to influence the genre today. | Check out our playlist The Bigger Picture in 1 Minute for the next story.. Set ALLOW_UNSUPPORTED_CLAIMS=1 only to keep such wording with an explicit flag in fact_check.json.",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/main.py\", line 11171, in run_with_diagnostics\n    main()\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/main.py\", line 10872, in main\n    verification = fact_check_plan(plan, research_data)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/main.py\", line 2504, in fact_check_plan\n    _fail_fact_check(\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/main.py\", line 2116, in _fail_fact_check\n    raise RuntimeError(message)\nRuntimeError: Fact check could not support 2 claim(s) after 2 repair attempt(s) and could not remove them from the narration, so the script is not safe to narrate: The label's history is a testament to the evolution of trance music, and its legacy continues to influence the genre today. | Check out our playlist The Bigger Picture in 1 Minute for the next story.. Set ALLOW_UNSUPPORTED_CLAIMS=1 only to keep such wording with an explicit flag in fact_check.json.\n",
+  "finished_at_epoch": 1796024141.5483506,
   "configuration": {
     "project_release": "MM6",
     "visual_verification_required": true,
@@ -28,20 +28,8 @@
       "Pexels",
       "Pixabay"
     ],
-    "footage_source_requests": {
-      "Coverr": 8,
-      "Internet Archive": 105,
-      "Wikimedia Commons": 100,
-      "NASA": 50,
-      "Library of Congress": 2,
-      "Openverse": 6,
-      "Web Search": 14,
-      "Google Search": 6,
-      "Pixabay": 45
-    },
-    "footage_source_cooldowns_seconds": {
-      "Library of Congress": 563
-    },
+    "footage_source_requests": {},
+    "footage_source_cooldowns_seconds": {},
     "quota_capacity": [
       {
         "scope": "Cloudflare::8ae813dd6e84",
@@ -67,7 +55,7 @@
         "scope": "Gemini::686c1eb68c95",
         "circuit": "open",
         "category": "quota_exhausted",
-        "retry_after_seconds": 19929.7,
+        "retry_after_seconds": 1457.9,
         "reason": "daily/period quota exhausted; the route stays unavailable until its reset",
         "exhausted": true,
         "remaining_ratio": 0.0,
@@ -75,13 +63,13 @@
       },
       {
         "scope": "Groq::d37dcb776c4a",
-        "circuit": "half_open",
-        "category": "quota_exhausted",
+        "circuit": "closed",
+        "category": null,
         "retry_after_seconds": 0.0,
-        "reason": "daily/period quota exhausted; the route stays unavailable until its reset",
+        "reason": "RPD 999/1000, TPM 1641/8000",
         "exhausted": false,
-        "remaining_ratio": 0.0,
-        "last_status": 429
+        "remaining_ratio": 0.205125,
+        "last_status": 200
       },
       {
         "scope": "OpenRouterAccount::0baf2d3a933f",
@@ -124,16 +112,6 @@
         "last_status": null
       },
       {
-        "scope": "Speechify::0baf2d3a933f",
-        "circuit": "closed",
-        "category": null,
-        "retry_after_seconds": 0.0,
-        "reason": "not yet observed",
-        "exhausted": false,
-        "remaining_ratio": null,
-        "last_status": 200
-      },
-      {
         "scope": "deepseek::shared",
         "circuit": "half_open",
         "category": "quota_exhausted",
@@ -164,13 +142,13 @@
         "state": "open",
         "category": "quota_exhausted",
         "reason": "daily/period quota exhausted; the route stays unavailable until its reset",
-        "retry_after_seconds": 19929.689068122
+        "retry_after_seconds": 1457.886134602
       },
       {
         "scope": "Groq::d37dcb776c4a",
-        "state": "half_open",
-        "category": "quota_exhausted",
-        "reason": "daily/period quota exhausted; the route stays unavailable until its reset",
+        "state": "closed",
+        "category": null,
+        "reason": "RPD 999/1000, TPM 1641/8000",
         "retry_after_seconds": 0.0
       },
       {
@@ -202,13 +180,6 @@
         "retry_after_seconds": 0.0
       },
       {
-        "scope": "Speechify::0baf2d3a933f",
-        "state": "closed",
-        "category": null,
-        "reason": "not yet observed",
-        "retry_after_seconds": 0.0
-      },
-      {
         "scope": "deepseek::shared",
         "state": "half_open",
         "category": "quota_exhausted",
@@ -217,47 +188,42 @@
       }
     ],
     "visual_readiness": {
-      "stage": "footage stage",
-      "checked_at": "2026-11-30T02:16:24.096730+00:00",
-      "usable_routes": 3,
+      "stage": "production start",
+      "checked_at": "2026-11-30T07:31:31.798436+00:00",
+      "usable_routes": 5,
       "usable": [
         {
           "provider": "Groq",
           "route": "Groq key 1 (qwen/qwen3.8-27b)",
-          "probe": "not_checked",
-          "probe_detail": "used the measurements recorded earlier in this run"
+          "probe": "ok",
+          "probe_detail": "credential and model answered"
         },
-        {
-          "provider": "Cloudflare",
-          "route": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)",
-          "probe": "not_checked",
-          "probe_detail": "used the measurements recorded earlier in this run"
-        },
-        {
-          "provider": "Cloudflare",
-          "route": "Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)",
-          "probe": "not_checked",
-          "probe_detail": "used the measurements recorded earlier in this run"
-        }
-      ],
-      "blocked": [
         {
           "provider": "OpenRouter",
           "route": "OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free)",
-          "reason": "$100 of $100 remaining",
-          "category": null,
-          "circuit": "closed",
-          "retry_after_seconds": null
+          "probe": "ok",
+          "probe_detail": "credential accepted"
         },
         {
           "provider": "Gemini",
           "route": "Gemini key 1 (gemini-3.8-flash)",
-          "reason": "daily/period quota exhausted; the route stays unavailable until its reset",
-          "category": "quota_exhausted",
-          "circuit": "open",
-          "retry_after_seconds": 20615.8
+          "probe": "ok",
+          "probe_detail": "credential and model answered"
+        },
+        {
+          "provider": "Cloudflare",
+          "route": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)",
+          "probe": "ok",
+          "probe_detail": "token and account answered"
+        },
+        {
+          "provider": "Cloudflare",
+          "route": "Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)",
+          "probe": "ok",
+          "probe_detail": "token and account answered"
         }
       ],
+      "blocked": [],
       "recoverable_routes": 0,
       "capacity": [
         {
@@ -282,46 +248,26 @@
         },
         {
           "scope": "Gemini::686c1eb68c95",
-          "circuit": "open",
-          "category": "quota_exhausted",
-          "retry_after_seconds": 20615.8,
-          "reason": "daily/period quota exhausted; the route stays unavailable until its reset",
-          "exhausted": true,
-          "remaining_ratio": 0.0,
-          "last_status": 429
+          "circuit": "closed",
+          "category": null,
+          "retry_after_seconds": 0.0,
+          "reason": "not yet observed",
+          "exhausted": false,
+          "remaining_ratio": null,
+          "last_status": 200
         },
         {
           "scope": "Groq::d37dcb776c4a",
           "circuit": "closed",
           "category": null,
           "retry_after_seconds": 0.0,
-          "reason": "RPD 999/1000, TPM 3874/8000",
+          "reason": "RPD 999/1000, TPM 7985/8000",
           "exhausted": false,
-          "remaining_ratio": 0.48425,
+          "remaining_ratio": 0.998125,
           "last_status": 200
         },
         {
           "scope": "OpenRouterAccount::0baf2d3a933f",
-          "circuit": "half_open",
-          "category": "quota_exhausted",
-          "retry_after_seconds": 0.0,
-          "reason": "OpenRouter free-model daily account quota exhausted",
-          "exhausted": true,
-          "remaining_ratio": 0.0,
-          "last_status": null
-        },
-        {
-          "scope": "OpenRouterKey::d4b3058318bf",
-          "circuit": "closed",
-          "category": null,
-          "retry_after_seconds": 0.0,
-          "reason": "$100 of $100 remaining",
-          "exhausted": false,
-          "remaining_ratio": 1.0,
-          "last_status": 429
-        },
-        {
-          "scope": "OpenRouterModel::3b9040735193",
           "circuit": "closed",
           "category": null,
           "retry_after_seconds": 0.0,
@@ -329,6 +275,16 @@
           "exhausted": false,
           "remaining_ratio": null,
           "last_status": null
+        },
+        {
+          "scope": "OpenRouterKey::d4b3058318bf",
+          "circuit": "closed",
+          "category": null,
+          "retry_after_seconds": 0.0,
+          "reason": "not yet observed",
+          "exhausted": false,
+          "remaining_ratio": null,
+          "last_status": 200
         },
         {
           "scope": "OpenRouterModel::f96f1282cfcb",
@@ -339,26 +295,6 @@
           "exhausted": false,
           "remaining_ratio": null,
           "last_status": null
-        },
-        {
-          "scope": "Speechify::0baf2d3a933f",
-          "circuit": "closed",
-          "category": null,
-          "retry_after_seconds": 0.0,
-          "reason": "not yet observed",
-          "exhausted": false,
-          "remaining_ratio": null,
-          "last_status": 200
-        },
-        {
-          "scope": "deepseek::shared",
-          "circuit": "half_open",
-          "category": "quota_exhausted",
-          "retry_after_seconds": 0.0,
-          "reason": "payment/credit/quota exhausted (HTTP 402)",
-          "exhausted": true,
-          "remaining_ratio": 0.0,
-          "last_status": 402
         }
       ],
       "job_budgets": {
@@ -372,17 +308,8 @@
     "visual_outage": null,
     "visual_outage_policy": "isolate_scene",
     "max_code_visual_share": 0.6,
-    "code_visual_share": {
-      "scenes": 8,
-      "generated": 0,
-      "footage": 8,
-      "share": 0.0,
-      "max_share": 0.6
-    },
-    "visual_zero_verdicts": {
-      "Cloudflare::5cf9eb7118": 4,
-      "Cloudflare::071869b9af": 2
-    },
+    "code_visual_share": null,
+    "visual_zero_verdicts": {},
     "frame_image_limits": {
       "groq": 3,
       "openrouter": 4,

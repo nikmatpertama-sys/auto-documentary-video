@@ -1,0 +1,109 @@
+Markdown cleanup: no generated upgrade/validation files found.
+Visual readiness (production start): 5 usable route(s).
+  + Groq key 1 (qwen/qwen3.8-27b): credential and model answered
+  + OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free): credential accepted
+  + Gemini key 1 (gemini-3.8-flash): credential and model answered
+  + Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): token and account answered
+  + Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): token and account answered
+Pipeline stage started: research
+1/8 Researching credible sources for: platipus
+Research warning: Only one source article matched the topic; treat scene-level detail conservatively.
+Research complete: 1 source article(s) stored in research.json.
+Pipeline stage started: documentary_plan_generation
+2/8 Generating documentary plan from the research material...
+Quota-aware routing snapshot:
+  - Groq key 1: 99.8% measured (RPD 999/1000, TPM 7985/8000)
+  - OpenRouter key 1: 100.0% measured ($100 of $100 remaining)
+  - Gemini key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - DeepSeek key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1
+Quota-aware selection: OpenRouter key 1 (best currently known capacity).
+OpenRouter key 1: OpenRouter HTTP 429: {"error":{"message":"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit","code":429,"metadata":{"headers":{"X-RateLimit-Limit":"50","X-RateLimit-Remaining":"0","X-RateLimit-Reset":"1796083200000"},"limit_source":"openrouter_free_tier_daily","remedy_hint":"Wait for the daily reset (see X-RateLimit-Reset), or purchase credits to raise your free-model daily limit.","provider_name":null,"previous_errors":[{"code":429,"message":"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credit
+Rechecking provider availability and ranking the remaining routes...
+Quota-aware routing snapshot:
+  - Groq key 1: 99.8% measured (RPD 999/1000, TPM 7985/8000)
+  - Gemini key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - DeepSeek key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Groq key 1
+Quota-aware selection: Groq key 1 (best currently known capacity).
+Closing CTA added to the final scene: Check out our playlist The Bigger Picture in 1 Minute for the next story.
+Documentary plan generated successfully by Groq key 1.
+Narration length is decided by the measured voice-over, not by a word count; the script is measured and extended after speech.
+Script ready: 169 words, 7 scenes.
+Pipeline stage started: fact_checking
+3/8 Fact-checking claims against the research material...
+Quota-aware routing snapshot:
+  - Groq key 1: 20.5% measured (RPD 999/1000, TPM 1641/8000)
+  - Gemini key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - DeepSeek key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Gemini key 1
+Temporary AI service issue; retrying once in 5s...
+claim extraction: Gemini key 1: Gemini HTTP 429: {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 27m13.578003723s.",     "status": "RESOURCE_EXHAUSTED",     "details": [       {         "@type": "type.googleapis.com/google.rpc.Help",
+Quota-aware routing snapshot:
+  - Groq key 1: 20.5% measured (RPD 999/1000, TPM 1641/8000)
+  - DeepSeek key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: DeepSeek key 1
+claim extraction: DeepSeek key 1: DeepSeek HTTP 402: {"error":{"message":"Insufficient Balance (request_id: 63006d46-1679-4d73-88eb-def4806f537c)","type":"insufficient_balance_error","param":null,"code":"invalid_request_error"}}
+Quota-aware routing snapshot:
+  - Groq key 1: 20.5% measured (RPD 999/1000, TPM 1641/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 1
+Quota-aware routing snapshot:
+  - Groq key 1: 20.5% measured (RPD 999/1000, TPM 1641/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 2
+Claim evidence retrieval found no new passage for 3 rejected claim(s); keeping the original verdicts.
+Fact check: 5 supported (5 with a cited source), 3 unsupported, 0 contradicted (overall revise); sentence coverage 100%.
+Quota-aware routing snapshot:
+  - Groq key 1: 20.5% measured (RPD 999/1000, TPM 1641/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 1
+Closing CTA added to the final scene: Check out our playlist The Bigger Picture in 1 Minute for the next story.
+Quota-aware routing snapshot:
+  - Groq key 1: 20.5% measured (RPD 999/1000, TPM 1641/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 2
+Quota-aware routing snapshot:
+  - Groq key 1: 20.5% measured (RPD 999/1000, TPM 1641/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 1
+Fact check after repair 1: 6 supported, 2 unsupported, 0 contradicted.
+Quota-aware routing snapshot:
+  - Groq key 1: 20.5% measured (RPD 999/1000, TPM 1641/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 2
+Closing CTA added to the final scene: Check out our playlist The Bigger Picture in 1 Minute for the next story.
+Fact-check repair attempt 1 failed: Scene 7 narration is not an exact consecutive passage from the script. Regenerate the plan.
+Quota-aware routing snapshot:
+  - Groq key 1: 20.5% measured (RPD 999/1000, TPM 1641/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 1
+Closing CTA added to the final scene: Check out our playlist The Bigger Picture in 1 Minute for the next story.
+Fact-check repair attempt 2 failed: Scene 7 narration is not an exact consecutive passage from the script. Regenerate the plan.
+Traceback (most recent call last):
+  File "/home/runner/work/auto-documentary-video/auto-documentary-video/main.py", line 11171, in run_with_diagnostics
+    main()
+  File "/home/runner/work/auto-documentary-video/auto-documentary-video/main.py", line 10872, in main
+    verification = fact_check_plan(plan, research_data)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/auto-documentary-video/auto-documentary-video/main.py", line 2504, in fact_check_plan
+    _fail_fact_check(
+  File "/home/runner/work/auto-documentary-video/auto-documentary-video/main.py", line 2116, in _fail_fact_check
+    raise RuntimeError(message)
+RuntimeError: Fact check could not support 2 claim(s) after 2 repair attempt(s) and could not remove them from the narration, so the script is not safe to narrate: The label's history is a testament to the evolution of trance music, and its legacy continues to influence the genre today. | Check out our playlist The Bigger Picture in 1 Minute for the next story.. Set ALLOW_UNSUPPORTED_CLAIMS=1 only to keep such wording with an explicit flag in fact_check.json.
+Markdown cleanup: no generated upgrade/validation files found.

@@ -1,0 +1,151 @@
+{
+  "status": "failed",
+  "current_stage": "fact_checking",
+  "stages": [
+    {
+      "name": "research",
+      "status": "completed",
+      "started_at_epoch": 1796023891.7985904,
+      "finished_at_epoch": 1796023892.7989247,
+      "duration_seconds": 1.0
+    },
+    {
+      "name": "documentary_plan_generation",
+      "status": "completed",
+      "started_at_epoch": 1796023892.799239,
+      "finished_at_epoch": 1796023901.270467,
+      "duration_seconds": 8.47
+    },
+    {
+      "name": "fact_checking",
+      "status": "failed",
+      "started_at_epoch": 1796023901.2708504,
+      "finished_at_epoch": 1796024141.5469105,
+      "failure_type": "RuntimeError",
+      "failure_message": "Fact check could not support 2 claim(s) after 2 repair attempt(s) and could not remove them from the narration, so the script is not safe to narrate: The label's history is a testament to the evolution of trance music, and its legacy continues to influence the genre today. | Check out our playlist The Bigger Picture in 1 Minute for the next story.. Set ALLOW_UNSUPPORTED_CLAIMS=1 only to keep such wording with an explicit flag in fact_check.json."
+    }
+  ],
+  "visual_readiness": {
+    "stage": "production start",
+    "checked_at": "2026-11-30T07:31:31.798436+00:00",
+    "usable_routes": 5,
+    "usable": [
+      {
+        "provider": "Groq",
+        "route": "Groq key 1 (qwen/qwen3.8-27b)",
+        "probe": "ok",
+        "probe_detail": "credential and model answered"
+      },
+      {
+        "provider": "OpenRouter",
+        "route": "OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free)",
+        "probe": "ok",
+        "probe_detail": "credential accepted"
+      },
+      {
+        "provider": "Gemini",
+        "route": "Gemini key 1 (gemini-3.8-flash)",
+        "probe": "ok",
+        "probe_detail": "credential and model answered"
+      },
+      {
+        "provider": "Cloudflare",
+        "route": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)",
+        "probe": "ok",
+        "probe_detail": "token and account answered"
+      },
+      {
+        "provider": "Cloudflare",
+        "route": "Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)",
+        "probe": "ok",
+        "probe_detail": "token and account answered"
+      }
+    ],
+    "blocked": [],
+    "recoverable_routes": 0,
+    "capacity": [
+      {
+        "scope": "Cloudflare::8ae813dd6e84",
+        "circuit": "closed",
+        "category": null,
+        "retry_after_seconds": 0.0,
+        "reason": "not yet observed",
+        "exhausted": false,
+        "remaining_ratio": null,
+        "last_status": 200
+      },
+      {
+        "scope": "Cloudflare::a86c256c3a4b",
+        "circuit": "closed",
+        "category": null,
+        "retry_after_seconds": 0.0,
+        "reason": "not yet observed",
+        "exhausted": false,
+        "remaining_ratio": null,
+        "last_status": 200
+      },
+      {
+        "scope": "Gemini::686c1eb68c95",
+        "circuit": "closed",
+        "category": null,
+        "retry_after_seconds": 0.0,
+        "reason": "not yet observed",
+        "exhausted": false,
+        "remaining_ratio": null,
+        "last_status": 200
+      },
+      {
+        "scope": "Groq::d37dcb776c4a",
+        "circuit": "closed",
+        "category": null,
+        "retry_after_seconds": 0.0,
+        "reason": "RPD 999/1000, TPM 7985/8000",
+        "exhausted": false,
+        "remaining_ratio": 0.998125,
+        "last_status": 200
+      },
+      {
+        "scope": "OpenRouterAccount::0baf2d3a933f",
+        "circuit": "closed",
+        "category": null,
+        "retry_after_seconds": 0.0,
+        "reason": "not yet observed",
+        "exhausted": false,
+        "remaining_ratio": null,
+        "last_status": null
+      },
+      {
+        "scope": "OpenRouterKey::d4b3058318bf",
+        "circuit": "closed",
+        "category": null,
+        "retry_after_seconds": 0.0,
+        "reason": "not yet observed",
+        "exhausted": false,
+        "remaining_ratio": null,
+        "last_status": 200
+      },
+      {
+        "scope": "OpenRouterModel::f96f1282cfcb",
+        "circuit": "closed",
+        "category": null,
+        "retry_after_seconds": 0.0,
+        "reason": "not yet observed",
+        "exhausted": false,
+        "remaining_ratio": null,
+        "last_status": null
+      }
+    ],
+    "job_budgets": {
+      "research": 1,
+      "script_generation": 1,
+      "fact_checking": 1,
+      "visual_verification": 3,
+      "crop_planning": 2
+    }
+  },
+  "failure": {
+    "error_type": "RuntimeError",
+    "error_message": "Fact check could not support 2 claim(s) after 2 repair attempt(s) and could not remove them from the narration, so the script is not safe to narrate: The label's history is a testament to the evolution of trance music, and its legacy continues to influence the genre today. | Check out our playlist The Bigger Picture in 1 Minute for the next story.. Set ALLOW_UNSUPPORTED_CLAIMS=1 only to keep such wording with an explicit flag in fact_check.json.",
+    "finished_at_epoch": 1796024141.5483506
+  }
+}
