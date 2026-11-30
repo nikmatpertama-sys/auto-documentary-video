@@ -1,30 +1,32 @@
 {
-  "title": "The Hidden Life Cycle of an Ant Colony",
-  "hook": "Ever wondered how a tiny ant becomes a bustling superorganism?",
-  "script": "Ever wondered how a tiny ant becomes a bustling superorganism? An ant colony is a single, tightly knit community that can sustain its entire life cycle. At its heart is the queen, the sole fertile female who continuously lays eggs. The eggs hatch into larvae, which are fed and tended by sterile female workers. As larvae mature, they transform into pupae and then emerge as adult ants, each destined for a specific caste. Most workers remain wingless, performing tasks from foraging to nest maintenance, while a few develop into soldiers to defend the nest. When the colony reaches maturity, it produces winged males and virgin queens, called alates, that gather for a nuptial flight. During the flight, males mate with females in the air; the males soon die, and most females also perish after mating. A tiny fraction of the fertilized queens land, shed their wings, and begin a solitary foundation phase, digging a small chamber and starting a new brood. The first workers they raise care for the queen and expand the nest, allowing the colony to grow exponentially. Over time, the colony can become a massive superorganism, with millions of individuals cooperating as a single entity. Thus, the humble ant’s life cycle is a remarkable journey from a single egg to a complex, self‑sustaining society. Discover the next marvel in The Bigger Picture in 1 Minute. See the rest of the series in our playlist The Bigger Picture in 1 Minute.",
+  "title": "Ant Colony: The Hidden Life Cycle",
+  "hook": "What if a tiny insect builds an entire city underground?",
+  "script": "What if a tiny insect builds an entire city underground? Ant colonies are eusocial superorganisms, each a bustling community of queens, workers, soldiers, and seasonal winged alates. The queen begins the life cycle by laying eggs deep within the nest, where they are tended by sterile female workers. Eggs hatch into larvae, which are cared for by workers until they transform into pupae and then emerge as adult ants. Among the emerging adults are the winged males and future queens, known as alates, that wait for the nuptial flight. At a species‑specific time of day, swarms of alates take to the air, mate, and the males soon die. A few fertilized queens land, shed their wings, and start a new colony by founding a nest and raising the first brood alone. Back in the original colony, workers continue to expand tunnels, care for brood, and defend against threats, ensuring the colony’s longevity. Through this continuous cycle of reproduction, development, and cooperation, ant colonies persist for years, shaping ecosystems worldwide. Explore the next marvel in The Bigger Picture in 1 Minute playlist.",
   "scenes": [
     {
-      "narration": "Ever wondered how a tiny ant becomes a bustling superorganism? An ant colony is a single, tightly knit community that can sustain its entire life cycle.",
-      "visual_query": "ant colony entrance with moving ants",
+      "narration": "What if a tiny insect builds an entire city underground? Ant colonies are eusocial superorganisms, each a bustling community of queens, workers, soldiers, and seasonal winged alates.",
+      "visual_query": "ant nest entrance with workers",
       "visual_queries": [
-        "close-up of ant trail emerging from nest",
-        "wide view of ant mound and foragers"
+        "ant nest entrance with workers",
+        "ant tunnel opening with foraging ants"
       ],
       "source_label": "Wikipedia",
       "source_url": "https://en.wikipedia.org/wiki/Ant_colony",
       "visual_research": {
-        "subject": "ant colony entrance",
-        "action": "ants moving in and out of the nest",
-        "environment": "soil surface near a natural nest",
+        "subject": "ant nest entrance",
+        "action": "workers moving in and out of the entrance",
+        "environment": "soil nest entrance",
         "alternatives": [
-          "ant trail leading away from a mound"
+          "ant tunnel opening with foraging ants"
         ],
         "keywords": [
-          "ant colony",
-          "ants"
+          "ant",
+          "nest",
+          "entrance",
+          "workers"
         ],
         "disambiguation": [
-          "ant farm, not a man-made formicarium"
+          "termite, not ant"
         ],
         "negative_terms": [
           "cartoon",
@@ -32,12 +34,27 @@
         ],
         "entities": [
           {
-            "name": "Ants",
-            "canonical": "ants",
+            "name": "queen ant",
+            "canonical": "queen ant",
             "type": "organism",
-            "matched": "ants",
+            "matched": "queen ant",
             "aliases": [
-              "Ants"
+              "queen ant"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          },
+          {
+            "name": "worker ant",
+            "canonical": "worker ant",
+            "type": "organism",
+            "matched": "worker ant",
+            "aliases": [
+              "worker ant"
             ],
             "historic_names": [],
             "scientific_names": [],
@@ -53,27 +70,29 @@
       "sentence_end": 1
     },
     {
-      "narration": "At its heart is the queen, the sole fertile female who continuously lays eggs.",
-      "visual_query": "queen ant laying eggs inside nest",
+      "narration": "The queen begins the life cycle by laying eggs deep within the nest, where they are tended by sterile female workers.",
+      "visual_query": "queen ant surrounded by eggs",
       "visual_queries": [
-        "queen ant surrounded by egg chamber",
-        "macro view of queen with brood"
+        "queen ant surrounded by eggs",
+        "worker ants caring for brood inside nest"
       ],
       "source_label": "Wikipedia",
       "source_url": "https://en.wikipedia.org/wiki/Ant_colony",
       "visual_research": {
-        "subject": "queen ant",
-        "action": "laying eggs",
-        "environment": "interior of an ant nest",
+        "subject": "queen ant with eggs",
+        "action": "queen laying eggs and workers tending them",
+        "environment": "underground nest chamber",
         "alternatives": [
-          "queen ant attending to egg chamber"
+          "worker ants caring for brood inside nest"
         ],
         "keywords": [
           "queen",
-          "eggs"
+          "eggs",
+          "workers",
+          "brood"
         ],
         "disambiguation": [
-          "queen bee, not a bee"
+          "bee queen, not ant"
         ],
         "negative_terms": [
           "cartoon",
@@ -81,12 +100,42 @@
         ],
         "entities": [
           {
-            "name": "Queen ant",
+            "name": "queen ant",
             "canonical": "queen ant",
             "type": "organism",
             "matched": "queen ant",
             "aliases": [
-              "Queen ant"
+              "queen ant"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          },
+          {
+            "name": "ant eggs",
+            "canonical": "ant eggs",
+            "type": "object",
+            "matched": "ant eggs",
+            "aliases": [
+              "ant eggs"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          },
+          {
+            "name": "worker ant",
+            "canonical": "worker ant",
+            "type": "organism",
+            "matched": "worker ant",
+            "aliases": [
+              "worker ant"
             ],
             "historic_names": [],
             "scientific_names": [],
@@ -101,28 +150,29 @@
       "sentence_end": 2
     },
     {
-      "narration": "The eggs hatch into larvae, which are fed and tended by sterile female workers.",
-      "visual_query": "worker ant feeding larval ant",
+      "narration": "Eggs hatch into larvae, which are cared for by workers until they transform into pupae and then emerge as adult ants.",
+      "visual_query": "ant larvae being tended by workers",
       "visual_queries": [
-        "workers tending to larvae in nest",
-        "ant workers cleaning brood chamber"
+        "ant larvae being tended by workers",
+        "pupating ant inside nest chamber"
       ],
       "source_label": "Wikipedia",
       "source_url": "https://en.wikipedia.org/wiki/Ant_colony",
       "visual_research": {
-        "subject": "worker ant",
-        "action": "feeding and caring for larvae",
-        "environment": "nest chamber",
+        "subject": "ant larvae",
+        "action": "workers feeding and cleaning larvae",
+        "environment": "nest interior",
         "alternatives": [
-          "worker ant moving larvae"
+          "pupating ant inside nest chamber"
         ],
         "keywords": [
-          "worker",
           "larva",
-          "care"
+          "worker",
+          "pupa",
+          "nest"
         ],
         "disambiguation": [
-          "larva of other insects, not butterfly"
+          "caterpillar, not ant larva"
         ],
         "negative_terms": [
           "cartoon",
@@ -130,12 +180,12 @@
         ],
         "entities": [
           {
-            "name": "Worker ant",
-            "canonical": "worker ant",
+            "name": "ant larva",
+            "canonical": "ant larva",
             "type": "organism",
-            "matched": "worker ant",
+            "matched": "ant larva",
             "aliases": [
-              "Worker ant"
+              "ant larva"
             ],
             "historic_names": [],
             "scientific_names": [],
@@ -145,12 +195,12 @@
             "archive_terms": []
           },
           {
-            "name": "Larva",
-            "canonical": "larva",
+            "name": "worker ant",
+            "canonical": "worker ant",
             "type": "organism",
-            "matched": "larva",
+            "matched": "worker ant",
             "aliases": [
-              "Larva"
+              "worker ant"
             ],
             "historic_names": [],
             "scientific_names": [],
@@ -165,27 +215,29 @@
       "sentence_end": 3
     },
     {
-      "narration": "As larvae mature, they transform into pupae and then emerge as adult ants, each destined for a specific caste.",
-      "visual_query": "ant pupa inside nest chamber",
+      "narration": "Among the emerging adults are the winged males and future queens, known as alates, that wait for the nuptial flight.",
+      "visual_query": "winged ant alates clustered in nest",
       "visual_queries": [
-        "pupal stage ant in soil",
-        "emerging adult ant from pupa"
+        "winged ant alates clustered in nest",
+        "future queen ant with wings inside colony"
       ],
       "source_label": "Wikipedia",
       "source_url": "https://en.wikipedia.org/wiki/Ant_colony",
       "visual_research": {
-        "subject": "ant pupa",
-        "action": "undergoing metamorphosis",
+        "subject": "winged alates",
+        "action": "alates gathered together awaiting flight",
         "environment": "nest chamber",
         "alternatives": [
-          "pupa close‑up in soil"
+          "future queen ant with wings inside colony"
         ],
         "keywords": [
-          "pupa",
-          "metamorphosis"
+          "alate",
+          "winged",
+          "male",
+          "female"
         ],
         "disambiguation": [
-          "pupa of butterfly, not butterfly"
+          "dragonfly, not ant alate"
         ],
         "negative_terms": [
           "cartoon",
@@ -193,12 +245,27 @@
         ],
         "entities": [
           {
-            "name": "Pupa",
-            "canonical": "pupa",
+            "name": "male alate",
+            "canonical": "male alate",
             "type": "organism",
-            "matched": "pupa",
+            "matched": "male alate",
             "aliases": [
-              "Pupa"
+              "male alate"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          },
+          {
+            "name": "female alate",
+            "canonical": "female alate",
+            "type": "organism",
+            "matched": "female alate",
+            "aliases": [
+              "female alate"
             ],
             "historic_names": [],
             "scientific_names": [],
@@ -213,27 +280,29 @@
       "sentence_end": 4
     },
     {
-      "narration": "Most workers remain wingless, performing tasks from foraging to nest maintenance, while a few develop into soldiers to defend the nest.",
-      "visual_query": "soldier ant guarding nest entrance",
+      "narration": "At a species‑specific time of day, swarms of alates take to the air, mate, and the males soon die.",
+      "visual_query": "swarm of winged ants taking flight",
       "visual_queries": [
-        "soldier ant with enlarged head defending",
-        "worker ant foraging on ground"
+        "swarm of winged ants taking flight",
+        "male ants in flight during nuptial swarm"
       ],
       "source_label": "Wikipedia",
       "source_url": "https://en.wikipedia.org/wiki/Ant_colony",
       "visual_research": {
-        "subject": "soldier ant",
-        "action": "guarding the nest entrance",
-        "environment": "nest entrance on soil",
+        "subject": "alate swarm",
+        "action": "alates flying away from the nest",
+        "environment": "open sky above nest",
         "alternatives": [
-          "soldier ant blocking tunnel"
+          "male ants in flight during nuptial swarm"
         ],
         "keywords": [
-          "soldier",
-          "defense"
+          "swarm",
+          "alate",
+          "flight",
+          "mating"
         ],
         "disambiguation": [
-          "soldier beetle, not beetle"
+          "bird flock, not ant swarm"
         ],
         "negative_terms": [
           "cartoon",
@@ -241,12 +310,27 @@
         ],
         "entities": [
           {
-            "name": "Soldier ant",
-            "canonical": "soldier ant",
+            "name": "male alate",
+            "canonical": "male alate",
             "type": "organism",
-            "matched": "soldier ant",
+            "matched": "male alate",
             "aliases": [
-              "Soldier ant"
+              "male alate"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          },
+          {
+            "name": "female alate",
+            "canonical": "female alate",
+            "type": "organism",
+            "matched": "female alate",
+            "aliases": [
+              "female alate"
             ],
             "historic_names": [],
             "scientific_names": [],
@@ -261,27 +345,29 @@
       "sentence_end": 5
     },
     {
-      "narration": "When the colony reaches maturity, it produces winged males and virgin queens, called alates, that gather for a nuptial flight.",
-      "visual_query": "winged alates taking nuptial flight",
+      "narration": "A few fertilized queens land, shed their wings, and start a new colony by founding a nest and raising the first brood alone.",
+      "visual_query": "single queen ant founding new nest",
       "visual_queries": [
-        "swarm of winged ants leaving nest",
-        "male and female alates in flight"
+        "single queen ant founding new nest",
+        "queen ant shedding wings on soil"
       ],
       "source_label": "Wikipedia",
       "source_url": "https://en.wikipedia.org/wiki/Ant_colony",
       "visual_research": {
-        "subject": "winged alates",
-        "action": "taking flight for mating",
-        "environment": "open sky above the nest",
+        "subject": "founding queen",
+        "action": "queen digging a new nest after shedding wings",
+        "environment": "ground surface with loose soil",
         "alternatives": [
-          "mass of winged ants soaring"
+          "queen ant shedding wings on soil"
         ],
         "keywords": [
-          "alates",
-          "nuptial flight"
+          "queen",
+          "nest",
+          "founding",
+          "wing shedding"
         ],
         "disambiguation": [
-          "alate of other insects, not aphid"
+          "bee queen, not ant queen"
         ],
         "negative_terms": [
           "cartoon",
@@ -289,27 +375,12 @@
         ],
         "entities": [
           {
-            "name": "Male alate",
-            "canonical": "male alate",
+            "name": "queen ant",
+            "canonical": "queen ant",
             "type": "organism",
-            "matched": "male alate",
+            "matched": "queen ant",
             "aliases": [
-              "Male alate"
-            ],
-            "historic_names": [],
-            "scientific_names": [],
-            "modern_terms": [],
-            "local_names": {},
-            "disambiguation": [],
-            "archive_terms": []
-          },
-          {
-            "name": "Female alate",
-            "canonical": "female alate",
-            "type": "organism",
-            "matched": "female alate",
-            "aliases": [
-              "Female alate"
+              "queen ant"
             ],
             "historic_names": [],
             "scientific_names": [],
@@ -324,27 +395,29 @@
       "sentence_end": 6
     },
     {
-      "narration": "During the flight, males mate with females in the air; the males soon die, and most females also perish after mating.",
-      "visual_query": "winged alates mating in flight",
+      "narration": "Back in the original colony, workers continue to expand tunnels, care for brood, and defend against threats, ensuring the colony’s longevity. Through this continuous cycle of reproduction, development, and cooperation, ant colonies persist for years, shaping ecosystems worldwide. Explore the next marvel in The Bigger Picture in 1 Minute playlist.",
+      "visual_query": "worker ants carrying food in tunnel",
       "visual_queries": [
-        "male alates pursuing females in sky",
-        "alates clustering during nuptial flight"
+        "worker ants carrying food in tunnel",
+        "soldier ants guarding nest entrance"
       ],
       "source_label": "Wikipedia",
       "source_url": "https://en.wikipedia.org/wiki/Ant_colony",
       "visual_research": {
-        "subject": "mating alates",
-        "action": "mating in mid‑air",
-        "environment": "air above the nest",
+        "subject": "worker ants",
+        "action": "workers expanding tunnels and soldiers defending entrance",
+        "environment": "underground nest network",
         "alternatives": [
-          "alates briefly touching during flight"
+          "soldier ants guarding nest entrance"
         ],
         "keywords": [
-          "mating",
-          "alates"
+          "worker",
+          "soldier",
+          "tunnel",
+          "defense"
         ],
         "disambiguation": [
-          "birds mating, not birds"
+          "termite, not ant"
         ],
         "negative_terms": [
           "cartoon",
@@ -352,12 +425,12 @@
         ],
         "entities": [
           {
-            "name": "Male alate",
-            "canonical": "male alate",
+            "name": "worker ant",
+            "canonical": "worker ant",
             "type": "organism",
-            "matched": "male alate",
+            "matched": "worker ant",
             "aliases": [
-              "Male alate"
+              "worker ant"
             ],
             "historic_names": [],
             "scientific_names": [],
@@ -367,12 +440,12 @@
             "archive_terms": []
           },
           {
-            "name": "Female alate",
-            "canonical": "female alate",
+            "name": "soldier ant",
+            "canonical": "soldier ant",
             "type": "organism",
-            "matched": "female alate",
+            "matched": "soldier ant",
             "aliases": [
-              "Female alate"
+              "soldier ant"
             ],
             "historic_names": [],
             "scientific_names": [],
@@ -384,107 +457,11 @@
         ]
       },
       "sentence_start": 7,
-      "sentence_end": 7
-    },
-    {
-      "narration": "A tiny fraction of the fertilized queens land, shed their wings, and begin a solitary foundation phase, digging a small chamber and starting a new brood.",
-      "visual_query": "founding queen ant digging new nest",
-      "visual_queries": [
-        "queen ant sealing first chamber",
-        "queen ant without wings excavating soil"
-      ],
-      "source_label": "Wikipedia",
-      "source_url": "https://en.wikipedia.org/wiki/Ant_colony",
-      "visual_research": {
-        "subject": "founding queen ant",
-        "action": "digging a new nest chamber",
-        "environment": "forest floor soil",
-        "alternatives": [
-          "queen ant closing entrance after digging"
-        ],
-        "keywords": [
-          "queen",
-          "nest foundation"
-        ],
-        "disambiguation": [
-          "queen bee, not bee"
-        ],
-        "negative_terms": [
-          "cartoon",
-          "diagram"
-        ],
-        "entities": [
-          {
-            "name": "Queen ant",
-            "canonical": "queen ant",
-            "type": "organism",
-            "matched": "queen ant",
-            "aliases": [
-              "Queen ant"
-            ],
-            "historic_names": [],
-            "scientific_names": [],
-            "modern_terms": [],
-            "local_names": {},
-            "disambiguation": [],
-            "archive_terms": []
-          }
-        ]
-      },
-      "sentence_start": 8,
-      "sentence_end": 8
-    },
-    {
-      "narration": "The first workers they raise care for the queen and expand the nest, allowing the colony to grow exponentially. Over time, the colony can become a massive superorganism, with millions of individuals cooperating as a single entity. Thus, the humble ant’s life cycle is a remarkable journey from a single egg to a complex, self‑sustaining society. Discover the next marvel in The Bigger Picture in 1 Minute. See the rest of the series in our playlist The Bigger Picture in 1 Minute.",
-      "visual_query": "large ant supercolony trail on forest floor",
-      "visual_queries": [
-        "thousands of ants moving in coordinated line",
-        "massive ant traffic across leaf litter"
-      ],
-      "source_label": "Wikipedia",
-      "source_url": "https://en.wikipedia.org/wiki/Ant_colony",
-      "visual_research": {
-        "subject": "ant supercolony trail",
-        "action": "travelling together in massive numbers",
-        "environment": "forest floor leaf litter",
-        "alternatives": [
-          "dense ant traffic across soil"
-        ],
-        "keywords": [
-          "supercolony",
-          "ant trail"
-        ],
-        "disambiguation": [
-          "human crowd, not humans"
-        ],
-        "negative_terms": [
-          "cartoon",
-          "diagram"
-        ],
-        "entities": [
-          {
-            "name": "Ants",
-            "canonical": "ants",
-            "type": "organism",
-            "matched": "ants",
-            "aliases": [
-              "Ants"
-            ],
-            "historic_names": [],
-            "scientific_names": [],
-            "modern_terms": [],
-            "local_names": {},
-            "disambiguation": [],
-            "archive_terms": []
-          }
-        ]
-      },
-      "sentence_start": 9,
-      "sentence_end": 13
+      "sentence_end": 9
     }
   ],
   "cta": {
-    "text": "See the rest of the series in our playlist The Bigger Picture in 1 Minute.",
-    "source": "appended"
+    "text": "Explore the next marvel in The Bigger Picture in 1 Minute playlist.",
+    "source": "script"
   }
 }
