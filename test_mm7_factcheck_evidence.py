@@ -260,6 +260,179 @@ class UnsupportedSentencePruningTests(unittest.TestCase):
         self.assertEqual(removed, [])
         self.assertEqual(plan["scenes"][0]["narration"], "Only one claim here about ants.")
 
+    def test_a_scene_that_only_speaks_an_unsupported_claim_is_dropped(self):
+        plan = {
+            "script": "",
+            "scenes": [
+                {"narration": "Workers tend the larvae in the dark chambers."},
+                {"narration": "The queen stores sperm for years after one flight."},
+                {"narration": "Colonies defend a territory around the nest entrance."},
+                {"narration": "Some species raid the nests of their neighbours."},
+                {
+                    "narration": (
+                        "The colony's story is a testament to the evolution of "
+                        "cooperation, and its legacy continues to inspire us today."
+                    )
+                },
+            ],
+        }
+        removed = main.prune_unsupported_sentences(plan, [{
+            "claim": (
+                "The colony's story is a testament to the evolution of cooperation, "
+                "and its legacy continues to inspire us today."
+            ),
+            "verdict": "unsupported",
+        }])
+        self.assertEqual(len(removed), 1)
+        self.assertEqual(len(plan["scenes"]), 4)
+        self.assertNotIn("testament", plan["scenes"][-1]["narration"])
+
+    def test_the_scene_is_kept_when_dropping_it_would_break_the_minimum(self):
+        plan = {
+            "script": "",
+            "scenes": [
+                {"narration": "Workers tend the larvae in the dark chambers."},
+                {
+                    "narration": (
+                        "The colony's story is a testament to the evolution of "
+                        "cooperation."
+                    )
+                },
+            ],
+        }
+        removed = main.prune_unsupported_sentences(plan, [{
+            "claim": "The colony's story is a testament to the evolution of cooperation.",
+            "verdict": "unsupported",
+        }])
+        self.assertEqual(removed, [])
+        self.assertEqual(len(plan["scenes"]), 2)
+
+
+class PlaylistCloserIsNotAClaimTests(unittest.TestCase):
+    """A run failed because the verifier was asked to support our own CTA name.
+
+    The closing invitation names the channel playlist *The Bigger Picture in 1
+    Minute*. No research source contains that name, so it was returned as an
+    unsupported claim twice and the whole render aborted. The invitation is not
+    a statement about the world and must never enter fact checking.
+    """
+
+    SCRIPT = (
+        "Ants live in colonies. The queen lays eggs that hatch into larvae. "
+        "Check out our playlist The Bigger Picture in 1 Minute for the next story."
+    )
+
+    def test_playlist_sentence_is_classified_as_non_factual(self):
+        payload = {
+            "claims": [
+                {"claim": "Ants live in colonies.", "kind": "behaviour"},
+                {"claim": "The queen lays eggs that hatch into larvae.", "kind": "cause"},
+                {
+                    "claim": (
+                        "Check out our playlist The Bigger Picture in 1 Minute "
+                        "for the next story."
+                    ),
+                    "kind": "other",
+                },
+            ],
+            "non_factual": [],
+        }
+        with patch.object(main, "call_json_with_providers",
+                          return_value=(payload, "mock")):
+            analysis = main.analyse_script_claims(self.SCRIPT)
+        self.assertEqual(len(analysis["claims"]), 2)
+        self.assertIn(
+            "Check out our playlist The Bigger Picture in 1 Minute for the next story.",
+            analysis["non_factual"],
+        )
+        self.assertTrue(any(
+            "The Bigger Picture" in item for item in analysis["non_factual"]
+        ))
+
+    def test_heuristic_path_also_skips_the_playlist(self):
+        with patch.object(main, "call_json_with_providers",
+                          side_effect=RuntimeError("no provider")):
+            analysis = main.analyse_script_claims(self.SCRIPT)
+        self.assertFalse(any(
+            "Bigger Picture" in claim for claim in analysis["claims"]
+        ))
+
+
+class ClaimsAbsentFromTheScriptTests(unittest.TestCase):
+    """An invented extractor sentence must not block a run it is not in.
+
+    Pruning can only delete sentences the narration contains, so a claim the
+    extractor invented survived every repair and failed the run over text that
+    is never spoken.
+    """
+
+    def test_invented_sentence_is_not_verified(self):
+        payload = {
+            "claims": [
+                {"claim": "Ants live in colonies.", "kind": "behaviour"},
+                {"claim": "Ants build towers on Mars.", "kind": "behaviour"},
+            ],
+            "non_factual": [],
+        }
+        with patch.object(main, "call_json_with_providers",
+                          return_value=(payload, "mock")):
+            analysis = main.analyse_script_claims(
+                "Ants live in colonies. Workers feed the brood."
+            )
+        self.assertIn("Ants live in colonies.", analysis["claims"])
+        self.assertNotIn("Ants build towers on Mars.", analysis["claims"])
+        self.assertIn("Workers feed the brood.", analysis["claims"])
+
+    def test_a_verbatim_claim_is_kept(self):
+        script = "Workers feed the brood until they pupate. The queen lays eggs."
+        payload = {
+            "claims": [
+                {"claim": "Workers feed the brood until they pupate.", "kind": "cause"},
+                {"claim": "The queen lays eggs.", "kind": "behaviour"},
+            ],
+            "non_factual": [],
+        }
+        with patch.object(main, "call_json_with_providers",
+                          return_value=(payload, "mock")):
+            analysis = main.analyse_script_claims(script)
+        self.assertEqual(len(analysis["claims"]), 2)
+
+
+class SceneNarrationPunctuationTests(unittest.TestCase):
+    """A repair reply without a closing mark broke the scene-to-sentence map.
+
+    The script is the scenes joined with spaces, so a scene that does not end a
+    sentence merges with the next one and validation rejects the whole plan with
+    "not an exact consecutive passage from the script". Two repair attempts
+    failed that way and the run aborted.
+    """
+
+    def test_narration_missing_a_closing_mark_is_accepted(self):
+        narrations = [
+            "Ants live in colonies.",
+            "The queen lays eggs that hatch into larvae",
+            "Workers feed the brood.",
+            "The colony grows through the season.",
+        ]
+        plan = {
+            "title": "Ant colony life cycle",
+            "hook": "What if a colony thinks?",
+            "script": " ".join(narrations),
+            "scenes": [
+                {"narration": text,
+                 "visual_query": "ant colony soil",
+                 "visual_queries": ["ant colony"],
+                 "source_label": "Ant",
+                 "source_url": "https://en.wikipedia.org/wiki/Ant"}
+                for text in narrations
+            ],
+        }
+        validated = main.validate_plan_candidate(plan)
+        self.assertTrue(
+            validated["scenes"][1]["narration"].endswith("larvae.")
+        )
+        self.assertEqual(len(validated["scenes"]), 4)
+
 
 if __name__ == "__main__":
     unittest.main()

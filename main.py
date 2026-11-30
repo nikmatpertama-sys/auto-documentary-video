@@ -1900,6 +1900,12 @@ def validate_plan_candidate(candidate):
         narration = re.sub(r"\s+", " ", str(scene.get("narration", ""))).strip()
         if not narration:
             raise RuntimeError(f"Scene {scene_index} has empty narration.")
+        # The script is the scenes joined with a single space, and the
+        # scene-to-sentence map then has to find each scene as whole sentences.
+        # A scene narration the writer left without a closing mark would merge
+        # with the next scene and the map would reject the plan.
+        if not re.search(r"[.!?][\"'\u2019\u201d\)\]]*$", narration):
+            narration = narration + "."
         scene["narration"] = narration
         scene_narrations.append(narration)
 
@@ -1984,6 +1990,80 @@ MIN_FACT_CHECK_CLAIMS = 3
 NO_CLAIMS_COVERAGE = 0.8
 
 
+# A claim the extractor writes down so differently that almost none of its
+# significant words appear in any narration sentence is not a claim of this
+# script; verifying it would block a run over text that is never spoken.
+CLAIM_PRESENCE_RATIO = 0.6
+
+
+def _normalise_for_match(text):
+    return re.sub(r"[^a-z0-9 ]+", " ", str(text or "").lower()).strip()
+
+
+def _drop_claims_absent_from_script(claims, script):
+    """Keep only claims the narration actually says.
+
+    The semantic extractor is told to copy sentences verbatim, but it can still
+    return a sentence the script does not contain. Such a claim can never be
+    pruned from the narration either, so before an earlier fix one hallucinated
+    claim aborted the whole run.
+    """
+    script_norm = _normalise_for_match(script)
+    sentence_words = [
+        {word for word in _normalise_for_match(sentence).split() if len(word) > 3}
+        for sentence in split_sentences(script)
+    ]
+    kept = []
+    absent = []
+    for claim in claims:
+        claim_norm = _normalise_for_match(claim)
+        if not claim_norm:
+            continue
+        if claim_norm in script_norm:
+            kept.append(claim)
+            continue
+        words = {word for word in claim_norm.split() if len(word) > 3}
+        known = bool(words) and any(
+            len(words & sentence) / float(len(words)) >= CLAIM_PRESENCE_RATIO
+            for sentence in sentence_words
+        )
+        (kept if known else absent).append(claim)
+    if absent:
+        print(
+            "Claim extraction returned "
+            f"{len(absent)} claim(s) that the narration does not contain; they "
+            "are not verified and cannot block the run: "
+            + " | ".join(str(item)[:120] for item in absent[:3])
+        )
+    return kept
+
+
+def _is_playlist_closer(sentence):
+    """True for the closing playlist invitation, which asserts nothing.
+
+    The spoken CTA names our own playlist (*The Bigger Picture in 1 Minute*).
+    No research source can support that name, so verifying it as a factual claim
+    turned a correct narration into a failed run. It is an invitation, not a
+    statement about the world, so it is classified as non-factual.
+    """
+    text = str(sentence or "")
+    return bool(script_cta.is_cta_sentence(text) or script_cta.PLAYLIST_PATTERN.search(text))
+
+
+def _split_playlist_closers(claims, non_factual):
+    """Move playlist/CTA sentences out of the factual claims."""
+    kept = []
+    moved = []
+    for claim in claims:
+        (moved if _is_playlist_closer(claim) else kept).append(claim)
+    seen = {str(item).lower() for item in non_factual}
+    for item in moved:
+        if str(item).lower() not in seen:
+            non_factual.append(item)
+            seen.add(str(item).lower())
+    return kept, non_factual
+
+
 def analyse_script_claims(script):
     """Classify every narration sentence as a factual claim or non-factual.
 
@@ -2049,9 +2129,18 @@ def analyse_script_claims(script):
                     sentence for sentence in uncovered
                     if sentence.lower() not in {claim.lower() for claim in analysis["claims"]}
                 ]
-                analysis["coverage"] = research_module.claim_coverage(
-                    script, analysis["claims"], analysis["non_factual"]
-                )
+            analysis["claims"] = _drop_claims_absent_from_script(
+                analysis["claims"], script
+            )
+            # A CTA sentence is often the one the extractor leaves uncovered and
+            # the recovery step re-reads as a claim; the closing invitation must
+            # never be verified against the research.
+            analysis["claims"], analysis["non_factual"] = _split_playlist_closers(
+                analysis["claims"], analysis["non_factual"]
+            )
+            analysis["coverage"] = research_module.claim_coverage(
+                script, analysis["claims"], analysis["non_factual"]
+            )
             return analysis
         analysis["error"] = "The semantic extractor returned no sentence classification."
         print("Claim extraction returned no usable classification; falling back to sentence-level analysis.")
@@ -2063,8 +2152,9 @@ def analyse_script_claims(script):
         )
 
     heuristic = research_module.extract_claims(script)
-    analysis.update(claims=heuristic, non_factual=[], source="heuristic")
-    analysis["coverage"] = research_module.claim_coverage(script, heuristic, [])
+    claims, non_factual = _split_playlist_closers(heuristic, [])
+    analysis.update(claims=claims, non_factual=non_factual, source="heuristic")
+    analysis["coverage"] = research_module.claim_coverage(script, claims, non_factual)
     analysis["skipped_sentences"] = list(
         analysis["coverage"].get("uncovered_sentences") or []
     )
@@ -2205,6 +2295,7 @@ def prune_unsupported_sentences(plan, unsupported):
         return []
 
     removed = []
+    emptied = []
     for scene in plan.get("scenes") or []:
         sentences = split_sentences(scene.get("narration", ""))
         if not sentences:
@@ -2229,10 +2320,41 @@ def prune_unsupported_sentences(plan, unsupported):
                 dropped.append(sentence)
             else:
                 kept.append(sentence)
-        # Never blank a scene: a narration cannot be left with no sentence.
-        if kept and dropped:
+        if not dropped:
+            continue
+        if kept:
             scene["narration"] = " ".join(kept).strip()
             removed.extend(dropped)
+        else:
+            # The scene existed only to speak the unsupported sentence. Blanking
+            # it is not allowed and keeping it would narrate an unverified
+            # claim, so the scene is remembered here and dropped below when the
+            # plan still keeps enough scenes.
+            emptied.append((scene, scene.get("narration", ""), dropped))
+
+    if emptied:
+        scenes = list(plan.get("scenes") or [])
+        emptied_ids = {id(scene) for scene, _, _ in emptied}
+        remaining = [scene for scene in scenes if id(scene) not in emptied_ids]
+        if len(remaining) >= MIN_PLAN_SCENES:
+            for scene, narration, dropped in emptied:
+                print(
+                    "Fact check: dropped a scene whose only narration was an "
+                    "unsupported claim instead of speaking it: "
+                    + str(narration)[:160]
+                )
+                removed.extend(dropped)
+                scene["narration"] = ""
+            plan["scenes"] = remaining
+        else:
+            # Dropping the scene would leave the plan below the minimum scene
+            # count, so the claim stays supported by nothing and the caller
+            # still fails the fact check honestly.
+            print(
+                "Fact check: a scene's only narration is an unsupported claim, "
+                "but removing the scene would leave fewer than "
+                f"{MIN_PLAN_SCENES} scenes; the claim cannot be pruned."
+            )
     return removed
 
 
@@ -10587,11 +10709,13 @@ def render(plan, sentence_events, total_duration):
     # Cinematic bookends: a short fade up from black and a slower fade out at the
     # end, so the film opens and closes instead of cutting in and out.
     assembled_duration = max(0.0, ffprobe_duration(base))
-    fade_out_start = max(0.0, assembled_duration - 0.7)
+    fade_in_seconds = qc_module.FADE_IN_SECONDS
+    fade_out_seconds = qc_module.FADE_OUT_SECONDS
+    fade_out_start = max(0.0, assembled_duration - fade_out_seconds)
     graph_parts = [
         "[0:v]subtitles=" + captions_path + fonts_arg
-        + ",fade=t=in:st=0:d=0.35"
-        + f",fade=t=out:st={fade_out_start:.2f}:d=0.7[v]",
+        + f",fade=t=in:st=0:d={fade_in_seconds:.2f}"
+        + f",fade=t=out:st={fade_out_start:.2f}:d={fade_out_seconds:.2f}[v]",
         "[1:a]highpass=f=65,lowpass=f=15000,"
         "acompressor=threshold=-22dB:ratio=2.5:attack=15:release=220:makeup=1.1"
         + ("[vo0]" if music_file else "[vo]"),

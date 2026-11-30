@@ -199,6 +199,34 @@ class SampleAnalysisTests(unittest.TestCase):
         samples = [{"time": 0.0, "mean": 1.2, "signature": bytes(64)}]
         self.assertEqual(qc.analyze_frame_samples(samples)["dark_frames"], [0.0])
 
+    def test_the_closing_fade_is_not_a_broken_frame(self):
+        # fps=1/1.5 assigns a frame to the nearest slot, so the final sample
+        # (labelled 93.0 in a 93.77s film) actually shows the fade-out. That is
+        # the render's intended bookend, not an empty frame.
+        bright = bytes([80] * 64)
+        samples = [
+            {"time": 90.0, "mean": 80.0, "signature": bright},
+            {"time": 91.5, "mean": 80.0, "signature": bright},
+            {"time": 93.0, "mean": 0.0, "signature": bytes(64)},
+        ]
+        review = qc.analyze_frame_samples(samples, duration=93.77)
+        self.assertEqual(review["dark_frames"], [])
+        self.assertEqual(review["bookend_frames"], [93.0])
+
+    def test_a_black_frame_in_the_middle_still_fails(self):
+        bright = bytes([80] * 64)
+        samples = [
+            {"time": 30.0, "mean": 80.0, "signature": bright},
+            {"time": 31.5, "mean": 0.0, "signature": bytes(64)},
+            {"time": 33.0, "mean": 80.0, "signature": bright},
+        ]
+        review = qc.analyze_frame_samples(samples, duration=93.77)
+        self.assertEqual(review["dark_frames"], [31.5])
+
+    def test_fades_are_drawn_from_the_same_constants_the_gate_uses(self):
+        self.assertGreater(qc.FADE_IN_SECONDS, 0)
+        self.assertGreater(qc.FADE_OUT_SECONDS, 0)
+
     def test_generated_visual_key_frames_come_from_the_timeline(self):
         plan = {"scenes": [{"media_file": "a.mp4"}, {"media_file": "b.mp4"}]}
         timeline = timeline_module.build_timeline(

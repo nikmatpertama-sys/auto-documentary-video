@@ -34,6 +34,13 @@ DUPLICATE_FRAME_DISTANCE = 2.5  # 8x8 signature distance treated as a repeat
 MAX_DUPLICATE_RATIO = 0.35      # above this the cut is repeating itself
 UNPLANNED_SILENCE_SECONDS = 2.0
 
+# The render opens and closes with a deliberate fade against black. Those
+# bookends make the first and last moments of the picture genuinely black, so
+# the frame review must not report them as a broken render. main.py renders the
+# fades from these same two values, keeping render and gate in sync.
+FADE_IN_SECONDS = 0.35
+FADE_OUT_SECONDS = 0.7
+
 
 def _ffprobe_json(path, args):
     result = subprocess.run(
@@ -191,16 +198,45 @@ def _signature_spread(signature):
     return variance ** 0.5
 
 
-def analyze_frame_samples(samples):
-    """Classify sampled frames: empty/black, and how much the picture repeats."""
+def analyze_frame_samples(
+    samples,
+    duration=None,
+    interval=SAMPLE_INTERVAL_SECONDS,
+    fade_in=FADE_IN_SECONDS,
+    fade_out=FADE_OUT_SECONDS,
+):
+    """Classify sampled frames: empty/black, and how much the picture repeats.
+
+    ``duration`` lets the review separate a genuinely broken frame from the
+    deliberate fade-in/fade-out bookends. ``fps=1/interval`` assigns a frame to
+    the nearest sample slot, so a sample labelled with a slot start can show a
+    picture from up to half a slot later; a slot therefore counts as a bookend
+    when any part of it overlaps a fade window.
+    """
     samples = list(samples or [])
-    # A dark frame is only "empty" when it has no detail at all; a deliberately
-    # dark infographic still carries text and panels.
-    dark = [
-        item["time"] for item in samples
-        if item["mean"] < MIN_FRAME_LUMA
-        and _signature_spread(item["signature"]) < MIN_FRAME_SPREAD
-    ]
+    half_slot = max(0.0, float(interval)) / 2.0
+    bookend_frames = []
+    dark = []
+    for item in samples:
+        empty = (
+            item["mean"] < MIN_FRAME_LUMA
+            and _signature_spread(item["signature"]) < MIN_FRAME_SPREAD
+        )
+        if not empty:
+            continue
+        # A dark sample is only "empty" when it has no detail at all; a
+        # deliberately dark infographic still carries text and panels. Without
+        # the film's duration there is no known bookend to excuse.
+        in_bookend = False
+        if duration is not None:
+            in_bookend = (
+                float(item["time"]) < float(fade_in) + half_slot
+                or float(item["time"]) + half_slot > float(duration) - float(fade_out)
+            )
+        if in_bookend:
+            bookend_frames.append(item["time"])
+        else:
+            dark.append(item["time"])
     low_light = [item["time"] for item in samples if item["mean"] < MIN_VISIBLE_LUMA]
     distances = []
     duplicates = []
@@ -213,6 +249,7 @@ def analyze_frame_samples(samples):
     return {
         "samples": len(samples),
         "dark_frames": dark,
+        "bookend_frames": bookend_frames,
         "low_light_frames": low_light,
         "duplicate_pairs": duplicates[:40],
         "duplicate_ratio": round(ratio, 3),
@@ -374,7 +411,9 @@ def run_qc(
     decode_errors = detect_decode_errors(final_path)
     silence_windows = detect_silence_windows(final_path)
     samples = sample_frame_signatures(final_path, sample_interval)
-    frame_review = analyze_frame_samples(samples)
+    frame_review = analyze_frame_samples(
+        samples, duration=media["duration"], interval=sample_interval
+    )
     caption_events = count_caption_events(captions_path)
     script = str((plan or {}).get("script") or "")
     words = len(script.split())
@@ -501,7 +540,14 @@ def run_qc(
     add(
         "no_black_or_empty_frames",
         not frame_review["dark_frames"],
-        "every sampled frame has picture content" if not frame_review["dark_frames"]
+        "every sampled frame has picture content"
+        + (
+            " ({} frame(s) inside the intentional fade bookends)".format(
+                len(frame_review["bookend_frames"])
+            )
+            if frame_review["bookend_frames"] else ""
+        )
+        if not frame_review["dark_frames"]
         else "empty/black frames at {}".format(frame_review["dark_frames"][:6]),
     )
     add(
