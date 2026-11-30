@@ -1,0 +1,1017 @@
+{
+  "project_id": "platipus",
+  "title": "The Rise of Platipus Records",
+  "topic": "",
+  "created_at": "2026-11-30T12:35:47.588209+00:00",
+  "updated_at": "2026-11-30T12:35:47.588591+00:00",
+  "version": 1,
+  "output_dir": "output",
+  "manifest_path": "output/scene_manifest.json",
+  "scenes": [
+    {
+      "narration": "What if a record label could shape the sound of trance? Platipus Records was born in London in 1993, the brainchild of Simon Berry.",
+      "visual_query": "London street with record label office sign",
+      "visual_queries": [
+        "London music shop window displaying Platipus Records logo",
+        "London street view with a building bearing the Platipus Records sign"
+      ],
+      "source_label": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Platipus_Records",
+      "visual_research": {
+        "subject": "record label office sign",
+        "action": "sign displayed on building façade",
+        "environment": "London street",
+        "period": "1990s",
+        "alternatives": [
+          "record shop window with Platipus Records logo"
+        ],
+        "keywords": [
+          "record label",
+          "sign",
+          "London"
+        ],
+        "disambiguation": [
+          "record label, not a music festival"
+        ],
+        "negative_terms": [
+          "cartoon",
+          "diagram"
+        ],
+        "entities": [
+          {
+            "name": "Simon Berry",
+            "canonical": "simon berry",
+            "type": "person",
+            "matched": "simon berry",
+            "aliases": [
+              "Simon Berry"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          }
+        ]
+      },
+      "visual_type": "footage",
+      "sentence_start": 0,
+      "sentence_end": 1,
+      "project_id": "platipus",
+      "scene_id": "scene-cc4a45d965ca",
+      "scene_number": 1,
+      "order": 1,
+      "index": 0,
+      "status": "pending",
+      "content": {
+        "narration": "What if a record label could shape the sound of trance? Platipus Records was born in London in 1993, the brainchild of Simon Berry.",
+        "voiceover_range": {
+          "start": null,
+          "end": null
+        },
+        "visual_need": "London street with record label office sign",
+        "visual_target": null,
+        "factual_context": null,
+        "visual_queries": [
+          "London music shop window displaying Platipus Records logo",
+          "London street view with a building bearing the Platipus Records sign"
+        ],
+        "visual_research": {
+          "subject": "record label office sign",
+          "action": "sign displayed on building façade",
+          "environment": "London street",
+          "period": "1990s",
+          "alternatives": [
+            "record shop window with Platipus Records logo"
+          ],
+          "keywords": [
+            "record label",
+            "sign",
+            "London"
+          ],
+          "disambiguation": [
+            "record label, not a music festival"
+          ],
+          "negative_terms": [
+            "cartoon",
+            "diagram"
+          ],
+          "entities": [
+            {
+              "name": "Simon Berry",
+              "canonical": "simon berry",
+              "type": "person",
+              "matched": "simon berry",
+              "aliases": [
+                "Simon Berry"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            }
+          ]
+        }
+      },
+      "discovery": {
+        "query_plan": [],
+        "providers": [],
+        "candidates": [],
+        "metadata": {},
+        "sources": []
+      },
+      "asset": {
+        "path": null,
+        "hash": null,
+        "duration": null,
+        "resolution": null,
+        "format": null,
+        "license": null,
+        "attribution": null,
+        "source": null,
+        "source_url": "https://en.wikipedia.org/wiki/Platipus_Records"
+      },
+      "verification": {
+        "status": null,
+        "confidence": null,
+        "model": null,
+        "checked_at": null,
+        "evidence": null
+      },
+      "reframing": {
+        "method": null,
+        "crop_trajectory": null,
+        "bounding_boxes": null,
+        "fallback": null,
+        "validation_status": null
+      },
+      "timeline": {
+        "position": null,
+        "in_point": null,
+        "out_point": null,
+        "duration": null,
+        "voiceover_alignment": null,
+        "subtitle_timing": null,
+        "audio_placement": null
+      },
+      "diagnostics": {
+        "production_status": "pending",
+        "attempts": 0,
+        "last_error": null,
+        "recovery": null,
+        "updated_at": "2026-11-30T12:35:47.588326+00:00"
+      },
+      "created_at": "2026-11-30T12:35:47.588332+00:00",
+      "updated_at": "2026-11-30T12:35:47.588326+00:00"
+    },
+    {
+      "narration": "Berry’s first releases were his own projects – Union Jack, Clanger and Art of Trance – setting a psychedelic trance tone.",
+      "visual_query": "Vinyl record sleeve of Union Jack",
+      "visual_queries": [
+        "Album cover of Art of Trance",
+        "Close‑up of Clanger vinyl sleeve"
+      ],
+      "source_label": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Platipus_Records",
+      "visual_research": {
+        "subject": "vinyl record sleeve",
+        "action": "sleeve shown on a shelf or table",
+        "environment": "indoor studio or record store",
+        "period": "early 1990s",
+        "alternatives": [
+          "album cover of Clanger"
+        ],
+        "keywords": [
+          "vinyl",
+          "record",
+          "Union Jack",
+          "Art of Trance"
+        ],
+        "disambiguation": [
+          "Union Jack, not the flag"
+        ],
+        "negative_terms": [
+          "cartoon"
+        ],
+        "entities": [
+          {
+            "name": "Union Jack",
+            "canonical": "union jack",
+            "type": "organization",
+            "matched": "union jack",
+            "aliases": [
+              "Union Jack"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          },
+          {
+            "name": "Art of Trance",
+            "canonical": "art of trance",
+            "type": "organization",
+            "matched": "art of trance",
+            "aliases": [
+              "Art of Trance"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          }
+        ]
+      },
+      "sentence_start": 2,
+      "sentence_end": 2,
+      "project_id": "platipus",
+      "scene_id": "scene-6bdb9de76c60",
+      "scene_number": 2,
+      "order": 2,
+      "index": 1,
+      "status": "pending",
+      "content": {
+        "narration": "Berry’s first releases were his own projects – Union Jack, Clanger and Art of Trance – setting a psychedelic trance tone.",
+        "voiceover_range": {
+          "start": null,
+          "end": null
+        },
+        "visual_need": "Vinyl record sleeve of Union Jack",
+        "visual_target": null,
+        "factual_context": null,
+        "visual_queries": [
+          "Album cover of Art of Trance",
+          "Close‑up of Clanger vinyl sleeve"
+        ],
+        "visual_research": {
+          "subject": "vinyl record sleeve",
+          "action": "sleeve shown on a shelf or table",
+          "environment": "indoor studio or record store",
+          "period": "early 1990s",
+          "alternatives": [
+            "album cover of Clanger"
+          ],
+          "keywords": [
+            "vinyl",
+            "record",
+            "Union Jack",
+            "Art of Trance"
+          ],
+          "disambiguation": [
+            "Union Jack, not the flag"
+          ],
+          "negative_terms": [
+            "cartoon"
+          ],
+          "entities": [
+            {
+              "name": "Union Jack",
+              "canonical": "union jack",
+              "type": "organization",
+              "matched": "union jack",
+              "aliases": [
+                "Union Jack"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            },
+            {
+              "name": "Art of Trance",
+              "canonical": "art of trance",
+              "type": "organization",
+              "matched": "art of trance",
+              "aliases": [
+                "Art of Trance"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            }
+          ]
+        }
+      },
+      "discovery": {
+        "query_plan": [],
+        "providers": [],
+        "candidates": [],
+        "metadata": {},
+        "sources": []
+      },
+      "asset": {
+        "path": null,
+        "hash": null,
+        "duration": null,
+        "resolution": null,
+        "format": null,
+        "license": null,
+        "attribution": null,
+        "source": null,
+        "source_url": "https://en.wikipedia.org/wiki/Platipus_Records"
+      },
+      "verification": {
+        "status": null,
+        "confidence": null,
+        "model": null,
+        "checked_at": null,
+        "evidence": null
+      },
+      "reframing": {
+        "method": null,
+        "crop_trajectory": null,
+        "bounding_boxes": null,
+        "fallback": null,
+        "validation_status": null
+      },
+      "timeline": {
+        "position": null,
+        "in_point": null,
+        "out_point": null,
+        "duration": null,
+        "voiceover_alignment": null,
+        "subtitle_timing": null,
+        "audio_placement": null
+      },
+      "diagnostics": {
+        "production_status": "pending",
+        "attempts": 0,
+        "last_error": null,
+        "recovery": null,
+        "updated_at": "2026-11-30T12:35:47.588386+00:00"
+      },
+      "created_at": "2026-11-30T12:35:47.588390+00:00",
+      "updated_at": "2026-11-30T12:35:47.588386+00:00"
+    },
+    {
+      "narration": "As the label grew, artists like Dawnseekers and Quietman joined, and tracks such as BT’s “Anomaly (Calling Your Name)” and Robert Miles’ “Children” were released.",
+      "visual_query": "DJ booth with crowd dancing to trance music",
+      "visual_queries": [
+        "Turntable playing BT “Anomaly (Calling Your Name)” record",
+        "Club dance floor with lights and a DJ mixing"
+      ],
+      "source_label": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Platipus_Records",
+      "visual_research": {
+        "subject": "DJ booth",
+        "action": "DJ mixing tracks while crowd dances",
+        "environment": "nightclub interior",
+        "period": "late 1990s",
+        "alternatives": [
+          "close‑up of a turntable playing the BT record"
+        ],
+        "keywords": [
+          "DJ",
+          "trance",
+          "club",
+          "BT",
+          "Robert Miles"
+        ],
+        "disambiguation": [
+          "BT, not the abbreviation for British Telecom"
+        ],
+        "negative_terms": [
+          "cartoon"
+        ],
+        "entities": [
+          {
+            "name": "BT",
+            "canonical": "bt",
+            "type": "person",
+            "matched": "bt",
+            "aliases": [
+              "BT"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          },
+          {
+            "name": "Robert Miles",
+            "canonical": "robert miles",
+            "type": "person",
+            "matched": "robert miles",
+            "aliases": [
+              "Robert Miles"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          }
+        ]
+      },
+      "sentence_start": 3,
+      "sentence_end": 3,
+      "project_id": "platipus",
+      "scene_id": "scene-5d96fd191f37",
+      "scene_number": 3,
+      "order": 3,
+      "index": 2,
+      "status": "pending",
+      "content": {
+        "narration": "As the label grew, artists like Dawnseekers and Quietman joined, and tracks such as BT’s “Anomaly (Calling Your Name)” and Robert Miles’ “Children” were released.",
+        "voiceover_range": {
+          "start": null,
+          "end": null
+        },
+        "visual_need": "DJ booth with crowd dancing to trance music",
+        "visual_target": null,
+        "factual_context": null,
+        "visual_queries": [
+          "Turntable playing BT “Anomaly (Calling Your Name)” record",
+          "Club dance floor with lights and a DJ mixing"
+        ],
+        "visual_research": {
+          "subject": "DJ booth",
+          "action": "DJ mixing tracks while crowd dances",
+          "environment": "nightclub interior",
+          "period": "late 1990s",
+          "alternatives": [
+            "close‑up of a turntable playing the BT record"
+          ],
+          "keywords": [
+            "DJ",
+            "trance",
+            "club",
+            "BT",
+            "Robert Miles"
+          ],
+          "disambiguation": [
+            "BT, not the abbreviation for British Telecom"
+          ],
+          "negative_terms": [
+            "cartoon"
+          ],
+          "entities": [
+            {
+              "name": "BT",
+              "canonical": "bt",
+              "type": "person",
+              "matched": "bt",
+              "aliases": [
+                "BT"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            },
+            {
+              "name": "Robert Miles",
+              "canonical": "robert miles",
+              "type": "person",
+              "matched": "robert miles",
+              "aliases": [
+                "Robert Miles"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            }
+          ]
+        }
+      },
+      "discovery": {
+        "query_plan": [],
+        "providers": [],
+        "candidates": [],
+        "metadata": {},
+        "sources": []
+      },
+      "asset": {
+        "path": null,
+        "hash": null,
+        "duration": null,
+        "resolution": null,
+        "format": null,
+        "license": null,
+        "attribution": null,
+        "source": null,
+        "source_url": "https://en.wikipedia.org/wiki/Platipus_Records"
+      },
+      "verification": {
+        "status": null,
+        "confidence": null,
+        "model": null,
+        "checked_at": null,
+        "evidence": null
+      },
+      "reframing": {
+        "method": null,
+        "crop_trajectory": null,
+        "bounding_boxes": null,
+        "fallback": null,
+        "validation_status": null
+      },
+      "timeline": {
+        "position": null,
+        "in_point": null,
+        "out_point": null,
+        "duration": null,
+        "voiceover_alignment": null,
+        "subtitle_timing": null,
+        "audio_placement": null
+      },
+      "diagnostics": {
+        "production_status": "pending",
+        "attempts": 0,
+        "last_error": null,
+        "recovery": null,
+        "updated_at": "2026-11-30T12:35:47.588438+00:00"
+      },
+      "created_at": "2026-11-30T12:35:47.588442+00:00",
+      "updated_at": "2026-11-30T12:35:47.588438+00:00"
+    },
+    {
+      "narration": "The 1999 success of Art of Trance’s “Calling Your Name” and “Madagascar” pushed Platipus toward an epic trance sound, while its sub‑labels Gekko and Platipus Euro explored tribal and uplifting styles.",
+      "visual_query": "Club interior with laser lights and trance crowd",
+      "visual_queries": [
+        "DJ screen displaying Gekko label logo during a set",
+        "Dance floor illuminated by colorful lasers with a banner for Platipus Euro"
+      ],
+      "source_label": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Platipus_Records",
+      "visual_research": {
+        "subject": "club interior with laser lights",
+        "action": "lights flashing as crowd moves to music",
+        "environment": "nightclub",
+        "period": "1999 onward",
+        "alternatives": [
+          "DJ mixing with Gekko logo projected behind"
+        ],
+        "keywords": [
+          "Gekko",
+          "Platipus Euro",
+          "trance",
+          "club"
+        ],
+        "disambiguation": [
+          "Gekko, not Disco Gekko Records"
+        ],
+        "negative_terms": [
+          "cartoon"
+        ],
+        "entities": [
+          {
+            "name": "Gekko",
+            "canonical": "gekko",
+            "type": "organization",
+            "matched": "gekko",
+            "aliases": [
+              "Gekko"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          },
+          {
+            "name": "Platipus Euro",
+            "canonical": "platipus euro",
+            "type": "organization",
+            "matched": "platipus euro",
+            "aliases": [
+              "Platipus Euro"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          }
+        ]
+      },
+      "sentence_start": 4,
+      "sentence_end": 4,
+      "project_id": "platipus",
+      "scene_id": "scene-62895da0d57a",
+      "scene_number": 4,
+      "order": 4,
+      "index": 3,
+      "status": "pending",
+      "content": {
+        "narration": "The 1999 success of Art of Trance’s “Calling Your Name” and “Madagascar” pushed Platipus toward an epic trance sound, while its sub‑labels Gekko and Platipus Euro explored tribal and uplifting styles.",
+        "voiceover_range": {
+          "start": null,
+          "end": null
+        },
+        "visual_need": "Club interior with laser lights and trance crowd",
+        "visual_target": null,
+        "factual_context": null,
+        "visual_queries": [
+          "DJ screen displaying Gekko label logo during a set",
+          "Dance floor illuminated by colorful lasers with a banner for Platipus Euro"
+        ],
+        "visual_research": {
+          "subject": "club interior with laser lights",
+          "action": "lights flashing as crowd moves to music",
+          "environment": "nightclub",
+          "period": "1999 onward",
+          "alternatives": [
+            "DJ mixing with Gekko logo projected behind"
+          ],
+          "keywords": [
+            "Gekko",
+            "Platipus Euro",
+            "trance",
+            "club"
+          ],
+          "disambiguation": [
+            "Gekko, not Disco Gekko Records"
+          ],
+          "negative_terms": [
+            "cartoon"
+          ],
+          "entities": [
+            {
+              "name": "Gekko",
+              "canonical": "gekko",
+              "type": "organization",
+              "matched": "gekko",
+              "aliases": [
+                "Gekko"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            },
+            {
+              "name": "Platipus Euro",
+              "canonical": "platipus euro",
+              "type": "organization",
+              "matched": "platipus euro",
+              "aliases": [
+                "Platipus Euro"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            }
+          ]
+        }
+      },
+      "discovery": {
+        "query_plan": [],
+        "providers": [],
+        "candidates": [],
+        "metadata": {},
+        "sources": []
+      },
+      "asset": {
+        "path": null,
+        "hash": null,
+        "duration": null,
+        "resolution": null,
+        "format": null,
+        "license": null,
+        "attribution": null,
+        "source": null,
+        "source_url": "https://en.wikipedia.org/wiki/Platipus_Records"
+      },
+      "verification": {
+        "status": null,
+        "confidence": null,
+        "model": null,
+        "checked_at": null,
+        "evidence": null
+      },
+      "reframing": {
+        "method": null,
+        "crop_trajectory": null,
+        "bounding_boxes": null,
+        "fallback": null,
+        "validation_status": null
+      },
+      "timeline": {
+        "position": null,
+        "in_point": null,
+        "out_point": null,
+        "duration": null,
+        "voiceover_alignment": null,
+        "subtitle_timing": null,
+        "audio_placement": null
+      },
+      "diagnostics": {
+        "production_status": "pending",
+        "attempts": 0,
+        "last_error": null,
+        "recovery": null,
+        "updated_at": "2026-11-30T12:35:47.588487+00:00"
+      },
+      "created_at": "2026-11-30T12:35:47.588491+00:00",
+      "updated_at": "2026-11-30T12:35:47.588487+00:00"
+    },
+    {
+      "narration": "After seventeen years, Platipus Records ceased trading in April 2010, only to re‑emerge as Porcupine Records and later as Platipus Music at the end of 2011.",
+      "visual_query": "Closed sign on record label storefront",
+      "visual_queries": [
+        "Website screenshot showing Platipus Music logo",
+        "Empty storefront window with a “Closed” board"
+      ],
+      "source_label": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Platipus_Records",
+      "visual_research": {
+        "subject": "closed sign on storefront",
+        "action": "sign indicating the shop is closed",
+        "environment": "street front",
+        "period": "2010",
+        "alternatives": [
+          "computer screen displaying the Platipus Music website"
+        ],
+        "keywords": [
+          "closed sign",
+          "record label",
+          "storefront"
+        ],
+        "disambiguation": [
+          "Platipus Records, not the animal platypus"
+        ],
+        "negative_terms": [
+          "cartoon"
+        ],
+        "entities": [
+          {
+            "name": "Platipus Records",
+            "canonical": "platipus records",
+            "type": "organization",
+            "matched": "platipus records",
+            "aliases": [
+              "Platipus Records"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          }
+        ]
+      },
+      "sentence_start": 5,
+      "sentence_end": 5,
+      "project_id": "platipus",
+      "scene_id": "scene-05d5ea8231d0",
+      "scene_number": 5,
+      "order": 5,
+      "index": 4,
+      "status": "pending",
+      "content": {
+        "narration": "After seventeen years, Platipus Records ceased trading in April 2010, only to re‑emerge as Porcupine Records and later as Platipus Music at the end of 2011.",
+        "voiceover_range": {
+          "start": null,
+          "end": null
+        },
+        "visual_need": "Closed sign on record label storefront",
+        "visual_target": null,
+        "factual_context": null,
+        "visual_queries": [
+          "Website screenshot showing Platipus Music logo",
+          "Empty storefront window with a “Closed” board"
+        ],
+        "visual_research": {
+          "subject": "closed sign on storefront",
+          "action": "sign indicating the shop is closed",
+          "environment": "street front",
+          "period": "2010",
+          "alternatives": [
+            "computer screen displaying the Platipus Music website"
+          ],
+          "keywords": [
+            "closed sign",
+            "record label",
+            "storefront"
+          ],
+          "disambiguation": [
+            "Platipus Records, not the animal platypus"
+          ],
+          "negative_terms": [
+            "cartoon"
+          ],
+          "entities": [
+            {
+              "name": "Platipus Records",
+              "canonical": "platipus records",
+              "type": "organization",
+              "matched": "platipus records",
+              "aliases": [
+                "Platipus Records"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            }
+          ]
+        }
+      },
+      "discovery": {
+        "query_plan": [],
+        "providers": [],
+        "candidates": [],
+        "metadata": {},
+        "sources": []
+      },
+      "asset": {
+        "path": null,
+        "hash": null,
+        "duration": null,
+        "resolution": null,
+        "format": null,
+        "license": null,
+        "attribution": null,
+        "source": null,
+        "source_url": "https://en.wikipedia.org/wiki/Platipus_Records"
+      },
+      "verification": {
+        "status": null,
+        "confidence": null,
+        "model": null,
+        "checked_at": null,
+        "evidence": null
+      },
+      "reframing": {
+        "method": null,
+        "crop_trajectory": null,
+        "bounding_boxes": null,
+        "fallback": null,
+        "validation_status": null
+      },
+      "timeline": {
+        "position": null,
+        "in_point": null,
+        "out_point": null,
+        "duration": null,
+        "voiceover_alignment": null,
+        "subtitle_timing": null,
+        "audio_placement": null
+      },
+      "diagnostics": {
+        "production_status": "pending",
+        "attempts": 0,
+        "last_error": null,
+        "recovery": null,
+        "updated_at": "2026-11-30T12:35:47.588556+00:00"
+      },
+      "created_at": "2026-11-30T12:35:47.588560+00:00",
+      "updated_at": "2026-11-30T12:35:47.588556+00:00"
+    },
+    {
+      "narration": "Through its rise, shift, and rebirth, Platipus mirrored trance music’s journey from underground psychedelia to mainstream anthems, leaving a lasting imprint on electronic sound. The next one is waiting in our playlist The Bigger Picture in 1 Minute.",
+      "visual_query": "City skyline at night with neon lights",
+      "visual_queries": [
+        "Abstract visual of sound waves over a dark background",
+        "Nighttime urban street with glowing neon signage"
+      ],
+      "source_label": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Platipus_Records",
+      "visual_research": {
+        "subject": "city skyline at night",
+        "action": "lights glowing, suggesting a lasting legacy",
+        "environment": "urban nightscape",
+        "alternatives": [
+          "abstract animation of sound waves against a night sky"
+        ],
+        "keywords": [
+          "city skyline",
+          "neon",
+          "night"
+        ],
+        "disambiguation": [
+          "city skyline, not countryside"
+        ],
+        "negative_terms": [
+          "cartoon",
+          "diagram"
+        ]
+      },
+      "sentence_start": 6,
+      "sentence_end": 7,
+      "project_id": "platipus",
+      "scene_id": "scene-106682d7578c",
+      "scene_number": 6,
+      "order": 6,
+      "index": 5,
+      "status": "pending",
+      "content": {
+        "narration": "Through its rise, shift, and rebirth, Platipus mirrored trance music’s journey from underground psychedelia to mainstream anthems, leaving a lasting imprint on electronic sound. The next one is waiting in our playlist The Bigger Picture in 1 Minute.",
+        "voiceover_range": {
+          "start": null,
+          "end": null
+        },
+        "visual_need": "City skyline at night with neon lights",
+        "visual_target": null,
+        "factual_context": null,
+        "visual_queries": [
+          "Abstract visual of sound waves over a dark background",
+          "Nighttime urban street with glowing neon signage"
+        ],
+        "visual_research": {
+          "subject": "city skyline at night",
+          "action": "lights glowing, suggesting a lasting legacy",
+          "environment": "urban nightscape",
+          "alternatives": [
+            "abstract animation of sound waves against a night sky"
+          ],
+          "keywords": [
+            "city skyline",
+            "neon",
+            "night"
+          ],
+          "disambiguation": [
+            "city skyline, not countryside"
+          ],
+          "negative_terms": [
+            "cartoon",
+            "diagram"
+          ]
+        }
+      },
+      "discovery": {
+        "query_plan": [],
+        "providers": [],
+        "candidates": [],
+        "metadata": {},
+        "sources": []
+      },
+      "asset": {
+        "path": null,
+        "hash": null,
+        "duration": null,
+        "resolution": null,
+        "format": null,
+        "license": null,
+        "attribution": null,
+        "source": null,
+        "source_url": "https://en.wikipedia.org/wiki/Platipus_Records"
+      },
+      "verification": {
+        "status": null,
+        "confidence": null,
+        "model": null,
+        "checked_at": null,
+        "evidence": null
+      },
+      "reframing": {
+        "method": null,
+        "crop_trajectory": null,
+        "bounding_boxes": null,
+        "fallback": null,
+        "validation_status": null
+      },
+      "timeline": {
+        "position": null,
+        "in_point": null,
+        "out_point": null,
+        "duration": null,
+        "voiceover_alignment": null,
+        "subtitle_timing": null,
+        "audio_placement": null
+      },
+      "diagnostics": {
+        "production_status": "pending",
+        "attempts": 0,
+        "last_error": null,
+        "recovery": null,
+        "updated_at": "2026-11-30T12:35:47.588584+00:00"
+      },
+      "created_at": "2026-11-30T12:35:47.588587+00:00",
+      "updated_at": "2026-11-30T12:35:47.588584+00:00"
+    }
+  ],
+  "diagnostics": {},
+  "metadata": {}
+}

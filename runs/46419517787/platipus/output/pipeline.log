@@ -1,0 +1,134 @@
+Markdown cleanup: no generated upgrade/validation files found.
+Visual readiness (production start): 5 usable route(s).
+  + Groq key 1 (qwen/qwen3.8-27b): credential and model answered
+  + OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free): credential accepted
+  + Gemini key 1 (gemini-3.8-flash): credential and model answered
+  + Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): token and account answered
+  + Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): token and account answered
+Pipeline stage started: research
+1/8 Researching credible sources for: platipus
+Research warning: Only one source article matched the topic; treat scene-level detail conservatively.
+Research complete: 1 source article(s) stored in research.json.
+Pipeline stage started: documentary_plan_generation
+2/8 Generating documentary plan from the research material...
+Quota-aware routing snapshot:
+  - Groq key 1: 99.8% measured (RPD 999/1000, TPM 7985/8000)
+  - OpenRouter key 1: 100.0% measured ($100 of $100 remaining)
+  - Gemini key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - DeepSeek key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1
+Quota-aware selection: OpenRouter key 1 (best currently known capacity).
+OpenRouter key 1: OpenRouter HTTP 429: {"error":{"message":"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit","code":429,"metadata":{"headers":{"X-RateLimit-Limit":"50","X-RateLimit-Remaining":"0","X-RateLimit-Reset":"1796083200000"},"limit_source":"openrouter_free_tier_daily","remedy_hint":"Wait for the daily reset (see X-RateLimit-Reset), or purchase credits to raise your free-model daily limit.","provider_name":null,"previous_errors":[{"code":429,"message":"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credit
+Rechecking provider availability and ranking the remaining routes...
+Quota-aware routing snapshot:
+  - Groq key 1: 99.8% measured (RPD 999/1000, TPM 7985/8000)
+  - Gemini key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - DeepSeek key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Groq key 1
+Quota-aware selection: Groq key 1 (best currently known capacity).
+Closing CTA added to the final scene: The next one is waiting in our playlist The Bigger Picture in 1 Minute.
+Documentary plan generated successfully by Groq key 1.
+Narration length is decided by the measured voice-over, not by a word count; the script is measured and extended after speech.
+Script ready: 178 words, 6 scenes.
+Pipeline stage started: fact_checking
+3/8 Fact-checking claims against the research material...
+Quota-aware routing snapshot:
+  - Groq key 1: 56.5% measured (RPD 999/1000, TPM 4518/8000)
+  - Gemini key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - DeepSeek key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Groq key 1
+Quota-aware routing snapshot:
+  - Groq key 1: 5.3% measured (RPD 998/1000, TPM 423/8000)
+  - Gemini key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - DeepSeek key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Gemini key 1
+Temporary AI service issue; retrying once in 5s...
+fact check: Gemini key 1: Gemini HTTP 429: {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 19h26m19.329449533s.",     "status": "RESOURCE_EXHAUSTED",     "details": [       {         "@type": "type.googleapis.com/google.rpc.Hel
+Quota-aware routing snapshot:
+  - Groq key 1: 5.3% measured (RPD 998/1000, TPM 423/8000)
+  - DeepSeek key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: DeepSeek key 1
+fact check: DeepSeek key 1: DeepSeek HTTP 402: {"error":{"message":"Insufficient Balance (request_id: 07c9a4bf-ad6e-49d0-b754-23bb406ad47b)","type":"insufficient_balance_error","param":null,"code":"invalid_request_error"}}
+Quota-aware routing snapshot:
+  - Groq key 1: 5.3% measured (RPD 998/1000, TPM 423/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 1
+fact check: Cloudflare AI key pair 1: Cloudflare AI HTTP 429: {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage. (7d901972-2154-4e9c-b90b-6f342e41a2c1)","code":4006}],"success":false,"result":{},"messages":[]}
+Quota-aware routing snapshot:
+  - Groq key 1: 5.3% measured (RPD 998/1000, TPM 423/8000)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 2
+fact check: Cloudflare AI key pair 2: Cloudflare AI HTTP 429: {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage. (d451cb3e-6f18-4db2-a539-69cae33212f5)","code":4006}],"success":false,"result":{},"messages":[]}
+Quota-aware routing snapshot:
+  - Groq key 1: 5.3% measured (RPD 998/1000, TPM 423/8000)
+  Selected next: Groq key 1
+fact check: Groq key 1: Groq HTTP 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6903, Requested 6243. Please try again in 38.595s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing","type":"tokens","code":"rate_limit_exceeded"}} 
+fact check: providers are rate limited for 39s; waiting before one more attempt.
+Claim evidence retrieval found no new passage for 1 rejected claim(s); keeping the original verdicts.
+Fact check: 4 supported (4 with a cited source), 1 unsupported, 0 contradicted (overall revise); sentence coverage 100%.
+Quota-aware routing snapshot:
+  - Groq key 1: 58.1% measured (RPD 997/1000, TPM 4649/8000)
+  Selected next: Groq key 1
+Closing CTA added to the final scene: The next one is waiting in our playlist The Bigger Picture in 1 Minute.
+Quota-aware routing snapshot:
+  - Groq key 1: 11.3% measured (RPD 996/1000, TPM 902/8000)
+  Selected next: Groq key 1
+claim extraction: Groq key 1: Groq HTTP 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7993, Requested 5388. Please try again in 40.3575s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing","type":"tokens","code":"rate_limit_exceeded"}} 
+claim extraction: providers are rate limited for 40s; waiting before one more attempt.
+Quota-aware routing snapshot:
+  - Groq key 1: 15.7% measured (RPD 995/1000, TPM 1255/8000)
+  Selected next: Groq key 1
+fact-check re-verification: Groq key 1: Groq HTTP 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4918, Requested 5111. Please try again in 15.2175s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing","type":"tokens","code":"rate_limit_exceeded"}} 
+fact-check re-verification: providers are rate limited for 15s; waiting before one more attempt.
+Fact check after repair 1: 5 supported, 0 unsupported, 0 contradicted.
+Fact check stored in fact_check.json (overall pass, 5 claim(s) checked).
+Pipeline stage started: voiceover_and_subtitle_generation
+4/8 Generating the verified voice-over and subtitles...
+Speechify catalogue name lookup failed on key slot 1: HTTP 403
+Speechify catalogue name lookup failed on key slot 1: HTTP 403
+Speechify VO sentence 1/8 rendered (3.84s).
+Speechify VO sentence 2/8 rendered (5.58s).
+Speechify VO sentence 3/8 rendered (8.50s).
+Speechify VO sentence 4/8 rendered (11.94s).
+Speechify VO sentence 5/8 rendered (15.93s).
+Speechify VO sentence 6/8 rendered (10.49s).
+Speechify VO sentence 7/8 rendered (12.67s).
+Speechify VO sentence 8/8 rendered (5.47s).
+Voice-over provider: Speechify (model simba-3.5, voice ken, locale en-US).
+VO audio check: 77.97s, mean -17.6 dBFS, peak -3.0 dBFS
+VO timeline ready: 77.97s (minimum 70s; no maximum duration).
+CTA verified in the audio: final spoken sentence ends at 77.67s (playlist The Bigger Picture in 1 Minute).
+Voice-over verified: 77.67s of narration (minimum 70s), ending with the spoken CTA: The next one is waiting in our playlist The Bigger Picture in 1 Minute.
+Pipeline stage started: footage_search_download_and_visual_verification
+5/8 Searching, downloading and visually verifying footage...
+Footage request budget for 6 scene(s): Coverr=30, Internet Archive=240, Wikimedia Commons=200, NASA=240, Web Search=88, Google Search=58. Cached searches do not consume it.
+Footage discovery priority: Coverr native-vertical API -> Internet Archive -> Wikimedia Commons -> NASA -> Google Search direct reusable-video files. Coverr vertical/free/non-AI search is enabled via COVERR_API_KEY. Pexels/Pixabay remain disabled unless explicitly enabled.
+Visual verification enabled with automatic failover: Groq (1 key(s), qwen/qwen3.8-27b) -> OpenRouter (1 key(s), nvidia/nemotron-3.5-super-vl:free) -> OpenRouter backup model (google/gemma-4-31b-it:free) -> Gemini (1 key(s), gemini-3.8-flash) -> Cloudflare Workers AI (2 key pair(s), @cf/meta/llama-3.2-11b-vision-instruct). Minimum confidence=0.72.
+Visual readiness (footage stage): 0 usable route(s), 5 unavailable.
+  - Groq key 1 (qwen/qwen3.8-27b): measured remaining allowance 1.8% is below the 2% floor
+  - OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free): $100 of $100 remaining
+  - Gemini key 1 (gemini-3.8-flash): daily/period quota exhausted; the route stays unavailable until its reset
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): Cloudflare Workers AI daily neuron allocation is exhausted
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): Cloudflare Workers AI daily neuron allocation is exhausted
+Traceback (most recent call last):
+  File "/home/runner/work/auto-documentary-video/auto-documentary-video/main.py", line 11461, in run_with_diagnostics
+    main()
+  File "/home/runner/work/auto-documentary-video/auto-documentary-video/main.py", line 11283, in main
+    fetch_footage(plan)
+  File "/home/runner/work/auto-documentary-video/auto-documentary-video/main.py", line 7994, in fetch_footage
+    visual_readiness_preflight("footage stage")
+  File "/home/runner/work/auto-documentary-video/auto-documentary-video/main.py", line 7901, in visual_readiness_preflight
+    raise RuntimeError(
+RuntimeError: Visual services are unavailable for the footage stage: every configured visual route is disabled, cooling down, or out of quota. The run stops with a resumable status instead of skipping visual verification. Blocked routes: Groq key 1 (qwen/qwen3.8-27b) (measured remaining allowance 1.8% is below the 2% floor); OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) ($100 of $100 remaining); Gemini key 1 (gemini-3.8-flash) (daily/period quota exhausted; the route stays unavailable until its reset); Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) (Cloudflare Workers AI daily neuron allocation is exhausted); Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) (Cloudflare Workers AI daily neuron allocation is exhausted)
+Markdown cleanup: no generated upgrade/validation files found.

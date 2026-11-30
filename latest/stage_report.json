@@ -1,85 +1,218 @@
 {
-  "generated_at": "2026-11-30T12:35:32+00:00",
-  "environment": {
-    "python": "3.11.18",
-    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
-    "machine": "x86_64",
-    "cpu_count": 4,
-    "cwd": "/home/runner/work/auto-documentary-video/auto-documentary-video",
-    "tools": {
-      "ffmpeg": {
-        "available": true,
-        "version": "ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers"
-      },
-      "ffprobe": {
-        "available": true,
-        "version": "ffprobe version 8.0.1-3ubuntu2 Copyright (c) 2007-2025 the FFmpeg developers"
-      }
+  "status": "failed",
+  "current_stage": "footage_search_download_and_visual_verification",
+  "stages": [
+    {
+      "name": "research",
+      "status": "completed",
+      "started_at_epoch": 1796041998.0035977,
+      "finished_at_epoch": 1796041998.887862,
+      "duration_seconds": 0.88
     },
-    "credential_names_present": [
-      "AI_TEXT_TOKEN_CEILING",
-      "COVERR_API_KEY",
-      "DEEPSEEK_API_KEY",
-      "GEMINI_API_KEY",
-      "GROQ_API_KEY",
-      "OPENROUTER_API_KEY",
-      "PIXABAY_API_KEY",
-      "TOKENIZERS_PARALLELISM"
-    ]
-  },
-  "run": {
-    "total_elapsed_seconds": 46.121,
-    "stage_count": 5,
-    "failed_stage": "fact_check",
-    "stages": [
+    {
+      "name": "documentary_plan_generation",
+      "status": "completed",
+      "started_at_epoch": 1796041998.88821,
+      "finished_at_epoch": 1796042009.420477,
+      "duration_seconds": 10.53
+    },
+    {
+      "name": "fact_checking",
+      "status": "completed",
+      "started_at_epoch": 1796042009.4208264,
+      "finished_at_epoch": 1796042147.5876646,
+      "duration_seconds": 138.17
+    },
+    {
+      "name": "voiceover_and_subtitle_generation",
+      "status": "completed",
+      "started_at_epoch": 1796042147.5935082,
+      "finished_at_epoch": 1796042162.8232703,
+      "duration_seconds": 15.23
+    },
+    {
+      "name": "footage_search_download_and_visual_verification",
+      "status": "failed",
+      "started_at_epoch": 1796042162.8237534,
+      "finished_at_epoch": 1796042162.824614,
+      "failure_type": "RuntimeError",
+      "failure_message": "Visual services are unavailable for the footage stage: every configured visual route is disabled, cooling down, or out of quota. The run stops with a resumable status instead of skipping visual verification. Blocked routes: Groq key 1 (qwen/qwen3.8-27b) (measured remaining allowance 1.8% is below the 2% floor); OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) ($100 of $100 remaining); Gemini key 1 (gemini-3.8-flash) (daily/period quota exhausted; the route stays unavailable until its reset); Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) (Cloudflare Workers AI daily neuron allocation is exhausted); Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) (Cloudflare Workers AI daily neuron allocation is exhausted)"
+    }
+  ],
+  "visual_readiness": {
+    "stage": "footage stage",
+    "checked_at": "2026-11-30T12:36:02.824431+00:00",
+    "usable_routes": 0,
+    "usable": [],
+    "blocked": [
       {
-        "stage": "cache_prune",
-        "status": "completed",
-        "started_at": "2026-11-30T12:34:46+00:00",
-        "details": {},
-        "duration_seconds": 0.007
+        "provider": "Groq",
+        "route": "Groq key 1 (qwen/qwen3.8-27b)",
+        "reason": "measured remaining allowance 1.8% is below the 2% floor",
+        "category": "quota_exhausted",
+        "retry_after_seconds": null
       },
       {
-        "stage": "preflight",
-        "status": "completed",
-        "started_at": "2026-11-30T12:34:46+00:00",
-        "details": {
-          "topic": "platipus",
-          "provider_keys": "4"
-        },
-        "duration_seconds": 0.0
+        "provider": "OpenRouter",
+        "route": "OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free)",
+        "reason": "$100 of $100 remaining",
+        "category": null,
+        "circuit": "closed",
+        "retry_after_seconds": null
       },
       {
-        "stage": "source_pool",
-        "status": "completed",
-        "started_at": "2026-11-30T12:34:46+00:00",
-        "details": {
-          "topic": "platipus",
-          "urls": "24",
-          "excerpts": "0"
-        },
-        "duration_seconds": 6.817
+        "provider": "Gemini",
+        "route": "Gemini key 1 (gemini-3.8-flash)",
+        "reason": "daily/period quota exhausted; the route stays unavailable until its reset",
+        "category": "quota_exhausted",
+        "circuit": "open",
+        "retry_after_seconds": 69836.9
       },
       {
-        "stage": "script_generation",
-        "status": "completed",
-        "started_at": "2026-11-30T12:34:53+00:00",
-        "details": {
-          "topic": "platipus",
-          "words": "106"
-        },
-        "duration_seconds": 4.967
+        "provider": "Cloudflare",
+        "route": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)",
+        "reason": "Cloudflare Workers AI daily neuron allocation is exhausted",
+        "category": "quota_exhausted",
+        "circuit": "half_open",
+        "retry_after_seconds": null
       },
       {
-        "stage": "fact_check",
-        "status": "failed",
-        "started_at": "2026-11-30T12:34:58+00:00",
-        "details": {
-          "claims": "8"
-        },
-        "duration_seconds": 34.162,
-        "error": "RuntimeError: The documentary script was blocked because its factual claims were not fully confirmed by fetched trusted sources. No voice-over or video was produced. Details: Narration did not pass evidence validation. C4=insufficient: The provided excerpt discusses bone inner structure in Desmostylia and contains no information about platypus hatchlings or milk secretion.; C6=insufficient: The provided excerpts discuss elderly sports injuries and medical-grade honey for wounds, containing no information regarding male platypus ankle spurs or toxins.; C7=insufficient: The provided excerpt discusses benthic feeding behaviour and vibrissal crypts in the Guiana dolphin, containing no information about platypus fur insulation. Claim repair failed: ValueError: Removing this claim would leave its scene without narration."
+        "provider": "Cloudflare",
+        "route": "Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)",
+        "reason": "Cloudflare Workers AI daily neuron allocation is exhausted",
+        "category": "quota_exhausted",
+        "circuit": "half_open",
+        "retry_after_seconds": null
       }
-    ]
+    ],
+    "recoverable_routes": 0,
+    "capacity": [
+      {
+        "scope": "Cloudflare::8ae813dd6e84",
+        "circuit": "half_open",
+        "category": "quota_exhausted",
+        "retry_after_seconds": 0.0,
+        "reason": "Cloudflare Workers AI daily neuron allocation is exhausted",
+        "exhausted": true,
+        "remaining_ratio": 0.0,
+        "last_status": 429
+      },
+      {
+        "scope": "Cloudflare::a86c256c3a4b",
+        "circuit": "half_open",
+        "category": "quota_exhausted",
+        "retry_after_seconds": 0.0,
+        "reason": "Cloudflare Workers AI daily neuron allocation is exhausted",
+        "exhausted": true,
+        "remaining_ratio": 0.0,
+        "last_status": 429
+      },
+      {
+        "scope": "Gemini::686c1eb68c95",
+        "circuit": "open",
+        "category": "quota_exhausted",
+        "retry_after_seconds": 69836.9,
+        "reason": "daily/period quota exhausted; the route stays unavailable until its reset",
+        "exhausted": true,
+        "remaining_ratio": 0.0,
+        "last_status": 429
+      },
+      {
+        "scope": "Groq::d37dcb776c4a",
+        "circuit": "closed",
+        "category": null,
+        "retry_after_seconds": 0.0,
+        "reason": "RPD 994/1000, TPM 141/8000",
+        "exhausted": false,
+        "remaining_ratio": 0.017625,
+        "last_status": 200
+      },
+      {
+        "scope": "OpenRouterAccount::0baf2d3a933f",
+        "circuit": "half_open",
+        "category": "quota_exhausted",
+        "retry_after_seconds": 0.0,
+        "reason": "OpenRouter free-model daily account quota exhausted",
+        "exhausted": true,
+        "remaining_ratio": 0.0,
+        "last_status": null
+      },
+      {
+        "scope": "OpenRouterKey::d4b3058318bf",
+        "circuit": "closed",
+        "category": null,
+        "retry_after_seconds": 0.0,
+        "reason": "$100 of $100 remaining",
+        "exhausted": false,
+        "remaining_ratio": 1.0,
+        "last_status": 429
+      },
+      {
+        "scope": "OpenRouterModel::3b9040735193",
+        "circuit": "closed",
+        "category": null,
+        "retry_after_seconds": 0.0,
+        "reason": "not yet observed",
+        "exhausted": false,
+        "remaining_ratio": null,
+        "last_status": null
+      },
+      {
+        "scope": "OpenRouterModel::f96f1282cfcb",
+        "circuit": "closed",
+        "category": null,
+        "retry_after_seconds": 0.0,
+        "reason": "not yet observed",
+        "exhausted": false,
+        "remaining_ratio": null,
+        "last_status": null
+      },
+      {
+        "scope": "Speechify::0baf2d3a933f",
+        "circuit": "closed",
+        "category": null,
+        "retry_after_seconds": 0.0,
+        "reason": "not yet observed",
+        "exhausted": false,
+        "remaining_ratio": null,
+        "last_status": 200
+      },
+      {
+        "scope": "deepseek::shared",
+        "circuit": "half_open",
+        "category": "quota_exhausted",
+        "retry_after_seconds": 0.0,
+        "reason": "payment/credit/quota exhausted (HTTP 402)",
+        "exhausted": true,
+        "remaining_ratio": 0.0,
+        "last_status": 402
+      }
+    ],
+    "job_budgets": {
+      "research": 1,
+      "script_generation": 1,
+      "fact_checking": 1,
+      "visual_verification": 3,
+      "crop_planning": 2
+    }
+  },
+  "scene_manifest": "output/scene_manifest.json",
+  "voice_narration_duration": 77.667,
+  "voice_provider": "Speechify",
+  "voice": "ken",
+  "voice_model": "simba-3.5",
+  "language": "en",
+  "voiceover_manifest": "output/voiceover_manifest.json",
+  "cta": "The next one is waiting in our playlist The Bigger Picture in 1 Minute.",
+  "cta_verification": {
+    "text": "The next one is waiting in our playlist The Bigger Picture in 1 Minute.",
+    "end": 77.667,
+    "source": "appended"
+  },
+  "blocked_reason": "visual providers unavailable at footage stage",
+  "failure": {
+    "error_type": "RuntimeError",
+    "error_message": "Visual services are unavailable for the footage stage: every configured visual route is disabled, cooling down, or out of quota. The run stops with a resumable status instead of skipping visual verification. Blocked routes: Groq key 1 (qwen/qwen3.8-27b) (measured remaining allowance 1.8% is below the 2% floor); OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) ($100 of $100 remaining); Gemini key 1 (gemini-3.8-flash) (daily/period quota exhausted; the route stays unavailable until its reset); Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) (Cloudflare Workers AI daily neuron allocation is exhausted); Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) (Cloudflare Workers AI daily neuron allocation is exhausted)",
+    "finished_at_epoch": 1796042162.8264415
   }
 }
