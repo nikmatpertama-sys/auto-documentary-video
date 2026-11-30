@@ -836,9 +836,13 @@ def _draw_before_after(image, draw, spec, progress, geo):
     left_box = [geo["left"], panel_top, geo["width"] - geo["left"], panel_bottom]
     _panel(draw, left_box, scale, fill=(18, 26, 38))
     # The "after" band grows from the top; labels stay anchored to their half.
+    # At progress 0 the divider sits exactly on the panel top, so the band has
+    # no height yet: clamping keeps y1 >= y0 instead of passing an inverted box
+    # to PIL, which raised "y1 must be greater than or equal to y0".
+    band_top = panel_top + _px(3, scale)
+    band_bottom = max(band_top, min(divider, panel_bottom - _px(3, scale)))
     draw.rectangle(
-        [left_box[0] + _px(3, scale), panel_top + _px(3, scale),
-         left_box[2] - _px(3, scale), min(divider, panel_bottom - _px(3, scale))],
+        [left_box[0] + _px(3, scale), band_top, left_box[2] - _px(3, scale), band_bottom],
         fill=(24, 40, 58),
     )
     draw.line(

@@ -235,6 +235,19 @@ class DeterminismTests(unittest.TestCase):
             self.assertEqual(image.size, (code_visuals.DEFAULT_WIDTH, code_visuals.DEFAULT_HEIGHT))
             self.assertGreater(len(image.convert("RGB").tobytes()), 0)
 
+    def test_every_component_renders_its_first_frame(self):
+        # Progress is 0 on the first frame. A band that grows out of nothing
+        # produced an inverted rectangle there, and a real render aborted with
+        # "y1 must be greater than or equal to y0".
+        for visual_type in code_visuals.VISUAL_TYPES:
+            spec = visual_fallback.build_visual_spec(
+                _scene(DATED), duration=3.0, visual_type=visual_type, scene_index=1
+            )
+            image = code_visuals.render_frame(spec, 0)
+            self.assertEqual(
+                image.size, (code_visuals.DEFAULT_WIDTH, code_visuals.DEFAULT_HEIGHT)
+            )
+
     def test_still_and_contact_sheet(self):
         specs = [
             visual_fallback.build_visual_spec(
