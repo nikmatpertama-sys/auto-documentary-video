@@ -418,12 +418,33 @@ def research_topic(topic, languages=SUPPORTED_LANGUAGES, pause_seconds=0.4):
             "conservatively."
         )
 
+    # MM15: the brief the scriptwriter writes from is no longer Wikipedia
+    # only. Web passages join it as a clearly labelled extra section; the
+    # Wikipedia article list (and its credits) is untouched. Any failure in
+    # the web pass degrades to the Wikipedia-only brief, never to no brief.
+    web_evidence = {"brief": "", "sources": [], "warnings": []}
+    try:
+        web_evidence = gather_web_topic_evidence(
+            topic, terms, pause_seconds=pause_seconds
+        )
+    except Exception as exc:  # pragma: no cover - network dependent
+        warnings.append(f"web topic evidence failed: {type(exc).__name__}: {exc}")
+    warnings.extend(web_evidence.get("warnings") or [])
+    brief = build_research_brief(articles, terms)
+    if web_evidence.get("brief"):
+        brief = (
+            brief
+            + "\n\nADDITIONAL WEB SOURCES (non-Wikipedia):\n"
+            + web_evidence["brief"]
+        ).strip()
+
     return {
         "topic": topic,
         "topic_language": topic_language or primary_language or "",
         "topic_terms": terms,
         "articles": articles,
-        "brief": build_research_brief(articles, terms),
+        "brief": brief,
+        "web_sources": web_evidence.get("sources") or [],
         "warnings": warnings,
         "search_diagnostics": diagnostics,
         "verified_source_count": len(articles),
@@ -877,6 +898,65 @@ def gather_web_claim_evidence(
         "warnings": warnings,
         "characters": used,
     }
+
+
+def gather_web_topic_evidence(
+    topic,
+    topic_terms=None,
+    budget=2500,
+    per_page_budget=800,
+    max_pages=3,
+    pause_seconds=0.3,
+):
+    """Non-Wikipedia passages about the topic itself, for the research brief.
+
+    MM14 diversified the evidence used to re-check rejected claims; the
+    scriptwriter's original brief was still Wikipedia-only, so the script
+    itself was written from one source family. This pass searches the open
+    web for the topic (Wikipedia hosts excluded, as in the claim pass) and
+    keeps only passages that share at least two topic terms. Sources are
+    returned separately from the Wikipedia articles: they inform the brief,
+    but they are not encyclopaedia articles and are never credited as such.
+    """
+    terms = [str(term) for term in (topic_terms or []) if str(term).strip()]
+    if not terms:
+        terms = claim_search_terms(str(topic or ""))
+    result = {"brief": "", "sources": [], "warnings": [], "characters": 0}
+    if not terms:
+        return result
+    try:
+        pages = _web_search_pages(str(topic or ""), limit=6)
+    except Exception as exc:  # pragma: no cover - network dependent
+        result["warnings"].append(f"web topic search failed: {type(exc).__name__}: {exc}")
+        return result
+    blocks = []
+    used = 0
+    for page in pages:
+        try:
+            text = _fetch_page_text(page["url"])
+        except Exception as exc:  # pragma: no cover - network dependent
+            result["warnings"].append(
+                f"web topic fetch failed for {page['url']}: {type(exc).__name__}: {exc}"
+            )
+            continue
+        if pause_seconds:
+            _sleep(pause_seconds)
+        if not text:
+            continue
+        passages = _passages_for_claim({"extract": text}, terms, per_page_budget)
+        if not passages:
+            continue
+        block = f"[web] {page['title']} ({page['url']})\n" + "\n".join(passages)
+        if used + len(block) > budget:
+            break
+        blocks.append(block)
+        result["sources"].append({"title": page["title"], "url": page["url"]})
+        used += len(block)
+        if len(result["sources"]) >= max_pages:
+            break
+    result["brief"] = "\n\n".join(blocks)
+    result["characters"] = used
+    return result
 
 
 # ------------------------------------------------------------

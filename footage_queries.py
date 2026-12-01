@@ -752,27 +752,44 @@ def detect_entities(text):
             "disambiguation": list(entry.get("disambiguation") or ()),
             "archive_terms": list(entry.get("archive_terms") or ()),
         })
-    if not found:
-        # Unknown proper nouns: keep capitalised phrases as entities so the plan
-        # still separates "who/what" from "what happens".
-        for phrase in re.findall(r"\b[A-Z][a-zA-Z'-]+(?:\s+[A-Z][a-zA-Z'-]+){0,2}\b", str(text or "")):
-            if phrase.lower() in STOP_WORDS or len(phrase) < 3:
-                continue
-            found.append({
-                "name": phrase,
-                "canonical": phrase.lower(),
-                "type": "entity",
-                "matched": phrase.lower(),
-                "aliases": [phrase],
-                "historic_names": [],
-                "scientific_names": [],
-                "modern_terms": [],
-                "local_names": {},
-                "disambiguation": [],
-                "archive_terms": [],
-            })
-            if len(found) >= 4:
-                break
+    # Unknown proper nouns supplement the lexicon instead of only replacing
+    # it: a scene about a lexicon subject and an unlisted co-subject (a person,
+    # a place, a machine the lexicon never heard of) still gets an entity need
+    # for both. Before MM15 the capitalised-phrase fallback ran only when the
+    # lexicon matched nothing at all, so any topic outside the hand-written
+    # list silently lost its named subjects whenever one known word appeared.
+    claimed_names = {entry["canonical"] for entry in found}
+    for phrase in re.findall(r"\b[A-Z][a-zA-Z'-]+(?:\s+[A-Z][a-zA-Z'-]+){0,2}\b", str(text or "")):
+        words = phrase.split()
+        while words and words[0].lower() in STOP_WORDS:
+            words.pop(0)
+        phrase = " ".join(words)
+        if phrase.lower() in STOP_WORDS or len(phrase) < 3:
+            continue
+        canonical = phrase.lower()
+        if canonical in claimed_names or any(
+            canonical in existing or existing in canonical for existing in claimed
+        ):
+            continue
+        claimed.append(canonical)
+        claimed_names.add(canonical)
+        found.append({
+            "name": phrase,
+            "canonical": canonical,
+            "type": "entity",
+            "matched": canonical,
+            "position": lowered.find(" " + canonical + " ")
+            if (" " + canonical + " ") in lowered else 10 ** 9,
+            "aliases": [phrase],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": [],
+        })
+        if len(found) >= 6:
+            break
     return found[:6]
 
 

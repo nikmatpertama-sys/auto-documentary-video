@@ -689,11 +689,14 @@ def run_qc(
         import timeline as timeline_module
 
         timeline_problems = timeline_module.validate_timeline(timeline)
+        # MM15: an internally inconsistent timeline (scene gaps, a scene with
+        # no visual source, voice-over running past the end) is a defect in
+        # the delivered film, not a style note. It used to be a warning, so a
+        # film whose own timeline did not line up still passed QC.
         add(
             "timeline_is_consistent",
             not timeline_problems,
             "all tracks line up" if not timeline_problems else "; ".join(timeline_problems[:4]),
-            critical=False,
         )
         add(
             "render_matches_timeline_duration",
