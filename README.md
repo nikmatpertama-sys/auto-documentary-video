@@ -68,6 +68,26 @@ merits, so `enforce_code_visual_share` assembles the film anyway and marks it
 report and the run log instead of failing at the last gate with nothing
 delivered. Real footage is still never approved without an AI verdict.
 
+## Plan generation survives a reasoning model
+
+A run aborted in four minutes with "All configured AI providers failed" at plan
+generation. The Groq route (`openai/gpt-oss-120b`) is a reasoning model: its
+private thinking is billed against the same completion budget as the answer, so
+the plan JSON arrived cut off mid-sentence (`finish_reason: "length"`) and every
+fallback route was unavailable at that moment.
+
+- **Short thinking, complete answer.** A reasoning model (`gpt-oss`, `deepseek-r`,
+  `-thinking`, `qwq`, `nemotron`, …) is asked for `reasoning_effort: "low"`, so
+  the 6000-token reply budget is spent on the JSON instead of on the thinking.
+- **A cut-off reply is retried once.** When `finish_reason` is `length`, the same
+  route is asked again with an explicit "return the complete object, shorter"
+  instruction. An answer that was merely bad still fails immediately; only a
+  truncated one is retried.
+- **One odd sentence no longer rejects the plan.** `assign_scene_sentence_ranges`
+  places a scene it cannot match word for word by the sentences that scene
+  actually spells out, instead of aborting with "not an exact consecutive
+  passage from the script".
+
 ## MM7 — production failure fixes
 
 - **Research relevance:** search hits are scored before use. A hit whose *title*

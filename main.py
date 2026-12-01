@@ -1604,6 +1604,22 @@ def transient_retry_after(exc):
     return wait
 
 
+def is_reasoning_model(model):
+    """Whether a model spends part of the completion budget on private thinking.
+
+    That budget is shared with the answer, so a long JSON plan asked of such a
+    model arrives truncated unless the thinking is kept short.
+    """
+    name = str(model or "").lower()
+    return any(
+        marker in name
+        for marker in (
+            "gpt-oss", "reasoning", "deepseek-r", "qwq", "-thinking",
+            "/o1", "/o3", "/o4", "magistral", "nemotron",
+        )
+    )
+
+
 def call_openai_compatible(provider, api_key, model, prompt):
     if provider == "Groq":
         url = (
@@ -1640,62 +1656,91 @@ def call_openai_compatible(provider, api_key, model, prompt):
             "X-Title": "Auto Documentary Video",
         }
 
-    payload = {
-        "model": model,
-        "messages": [
-            {
-                "role": "system",
-                "content": (
-                    "You are an expert documentary writer and visual "
-                    "producer. Follow the requested schema exactly. "
-                    "Return only one valid JSON object, with no markdown."
-                ),
-            },
-            {
-                "role": "user",
-                "content": prompt
-            },
-        ],
-        "temperature": 0.35,
-    }
+    def build_payload(user_prompt):
+        payload = {
+            "model": model,
+            "messages": [
+                {
+                    "role": "system",
+                    "content": (
+                        "You are an expert documentary writer and visual "
+                        "producer. Follow the requested schema exactly. "
+                        "Return only one valid JSON object, with no markdown."
+                    ),
+                },
+                {
+                    "role": "user",
+                    "content": user_prompt
+                },
+            ],
+            "temperature": 0.35,
+        }
 
-    if provider == "Groq":
-        payload["max_completion_tokens"] = 6000
-    elif provider == "DeepSeek":
-        payload["max_tokens"] = 6000
-        payload.pop("temperature", None)
-    else:
-        payload["max_tokens"] = 6000
+        if provider == "Groq":
+            payload["max_completion_tokens"] = 6000
+            if is_reasoning_model(model):
+                # A reasoning model spends this same completion budget on its
+                # private thinking. A long plan then arrives cut off in the
+                # middle of a JSON string (finish_reason "length"), which is how
+                # one run lost its script on every provider in a row.
+                payload["reasoning_effort"] = "low"
+        elif provider == "DeepSeek":
+            payload["max_tokens"] = 6000
+            payload.pop("temperature", None)
+        else:
+            payload["max_tokens"] = 6000
+            if is_reasoning_model(model):
+                payload["reasoning_effort"] = "low"
+        return payload
 
-    response = post_with_transient_retry(
-        url,
-        headers=headers,
-        json=payload,
-        timeout=(20, 180),
-    )
-    _observe_provider_response(provider, response, api_key=api_key, model=model)
+    user_prompt = prompt
 
-    if response.status_code >= 400:
-        detail = response.text[:700].replace("\n", " ")
-
-        raise RuntimeError(
-            f"{provider} HTTP {response.status_code}: {detail}"
+    for attempt in (1, 2):
+        response = post_with_transient_retry(
+            url,
+            headers=headers,
+            json=build_payload(user_prompt),
+            timeout=(20, 180),
         )
+        _observe_provider_response(provider, response, api_key=api_key, model=model)
 
-    data = response.json()
-    if provider == "OpenRouter":
-        QUOTA_ROUTER.invalidate_probe(_quota_credential_id(provider, api_key))
+        if response.status_code >= 400:
+            detail = response.text[:700].replace("\n", " ")
 
-    try:
-        return extract_json_object(
-            data["choices"][0]["message"]["content"]
-        )
+            raise RuntimeError(
+                f"{provider} HTTP {response.status_code}: {detail}"
+            )
 
-    except Exception as exc:
-        raise RuntimeError(
-            f"{provider} returned an unreadable response: {exc}; "
-            f"body={str(data)[:700]}"
-        ) from exc
+        data = response.json()
+        if provider == "OpenRouter":
+            QUOTA_ROUTER.invalidate_probe(_quota_credential_id(provider, api_key))
+
+        choice = (data.get("choices") or [{}])[0] or {}
+        finish_reason = str(choice.get("finish_reason") or "")
+        try:
+            return extract_json_object((choice.get("message") or {}).get("content"))
+        except Exception as exc:
+            if finish_reason == "length" and attempt == 1:
+                # The reply was cut off by the output limit, not answered badly.
+                # One more request with an explicit size instruction recovers the
+                # route instead of losing the whole script.
+                print(
+                    f"{provider}: the reply hit the output limit and was cut off; "
+                    "asking again for one complete, shorter object."
+                )
+                user_prompt = (
+                    prompt
+                    + "\n\nIMPORTANT: your previous reply was cut off by the "
+                    "output token limit and was unusable. Return the complete JSON "
+                    "object this time and keep every narration sentence short."
+                )
+                continue
+            raise RuntimeError(
+                f"{provider} returned an unreadable response: {exc}; "
+                f"finish_reason={finish_reason!r}; body={str(data)[:700]}"
+            ) from exc
+
+    raise RuntimeError(f"{provider} returned no usable response.")
 
 
 def call_gemini(api_key, model, prompt):
@@ -2926,7 +2971,15 @@ def extend_plan_for_duration(plan, research_brief, target_words=None):
 
 
 def assign_scene_sentence_ranges(plan):
-    """Map each scene to exact script sentences."""
+    """Map each scene to exact script sentences.
+
+    The script is these scene narrations joined with a space, so the map is
+    derivable from the narrations themselves. A scene the splitter cannot match
+    word for word (an odd mark, a repair reply that re-punctuated a sentence) is
+    placed by the sentences it actually spells out instead of rejecting a plan
+    that is otherwise ready: one stray character used to end a whole run with
+    "not an exact consecutive passage from the script".
+    """
     sentences = split_sentences(plan["script"])
 
     normalized = [
@@ -2934,6 +2987,7 @@ def assign_scene_sentence_ranges(plan):
         for s in sentences
     ]
 
+    total = len(sentences)
     cursor = 0
 
     for index, scene in enumerate(plan["scenes"]):
@@ -2953,12 +3007,12 @@ def assign_scene_sentence_ranges(plan):
         target_words = target.split()
         found = None
 
-        for start in range(cursor, len(sentences)):
+        for start in range(cursor, total):
             joined = []
 
             for end in range(
                 start,
-                min(len(sentences), start + 5)
+                min(total, start + 5)
             ):
                 joined.extend(
                     normalized[end].split()
@@ -2975,10 +3029,14 @@ def assign_scene_sentence_ranges(plan):
                 break
 
         if not found:
-            raise RuntimeError(
-                f"Scene {index + 1} narration is not an exact "
-                "consecutive passage from the script. "
-                "Regenerate the plan."
+            count = max(1, len(split_sentences(narration)))
+            start = min(cursor, max(0, total - 1))
+            end = min(total - 1, start + count - 1)
+            found = (start, max(start, end))
+            print(
+                f"Scene {index + 1} narration could not be matched word for word "
+                "in the script; it is mapped by its own sentence count instead of "
+                "rejecting the plan."
             )
 
         scene["sentence_start"] = found[0]

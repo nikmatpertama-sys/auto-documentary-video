@@ -443,5 +443,82 @@ class EvidenceRecheckOutageTests(unittest.TestCase):
         self.assertIs(result, verification)
 
 
+class CutOffPlanTests(unittest.TestCase):
+    """A reasoning model spent the plan's output budget on its own thinking.
+
+    Every provider in one run failed at plan generation: the Groq reply arrived
+    with finish_reason "length" and the JSON was cut off mid-sentence, while
+    OpenRouter's small reasoning model did the same. Both are pinned here.
+    """
+
+    def post_with(self, replies):
+        seen = []
+
+        def fake_post(url, headers=None, json=None, timeout=None):
+            seen.append(json)
+            response = mock.Mock(status_code=200, text="")
+            response.json.return_value = replies[min(len(seen) - 1, len(replies) - 1)]
+            return response
+
+        return fake_post, seen
+
+    def test_groq_reasoning_model_is_told_to_think_briefly(self):
+        copies = [{
+            "choices": [{
+                "finish_reason": "stop",
+                "message": {"content": '{"ok": true}'},
+            }],
+        }]
+        fake_post, seen = self.post_with(copies)
+        with mock.patch.object(main, "post_with_transient_retry", side_effect=fake_post), \
+                mock.patch.object(main, "_observe_provider_response"):
+            main.call_openai_compatible(
+                "Groq", "key", "openai/gpt-oss-120b", "prompt"
+            )
+        self.assertEqual(seen[0]["reasoning_effort"], "low")
+        self.assertEqual(seen[0]["max_completion_tokens"], 6000)
+
+    def test_a_cut_off_reply_is_asked_again_instead_of_losing_the_run(self):
+        replies = [
+            {
+                "choices": [{
+                    "finish_reason": "length",
+                    "message": {"content": '{"title": "The gentle giant", "scenes": ['},
+                }],
+            },
+            {
+                "choices": [{
+                    "finish_reason": "stop",
+                    "message": {"content": '{"title": "The gentle giant"}'},
+                }],
+            },
+        ]
+        fake_post, seen = self.post_with(replies)
+        with mock.patch.object(main, "post_with_transient_retry", side_effect=fake_post), \
+                mock.patch.object(main, "_observe_provider_response"), \
+                mock.patch("builtins.print"):
+            result = main.call_openai_compatible(
+                "Groq", "key", "openai/gpt-oss-120b", "prompt"
+            )
+        self.assertEqual(result, {"title": "The gentle giant"})
+        self.assertEqual(len(seen), 2)
+        self.assertIn("cut off", seen[1]["messages"][-1]["content"])
+
+    def test_a_bad_answer_that_was_not_cut_off_still_fails(self):
+        replies = [{
+            "choices": [{
+                "finish_reason": "stop",
+                "message": {"content": "I cannot help with that."},
+            }],
+        }]
+        fake_post, seen = self.post_with(replies)
+        with mock.patch.object(main, "post_with_transient_retry", side_effect=fake_post), \
+                mock.patch.object(main, "_observe_provider_response"), \
+                mock.patch("builtins.print"):
+            with self.assertRaises(RuntimeError):
+                main.call_openai_compatible("Groq", "key", "openai/gpt-oss-120b", "prompt")
+        self.assertEqual(len(seen), 1)
+
+
 if __name__ == "__main__":
     unittest.main()

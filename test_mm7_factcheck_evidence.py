@@ -507,5 +507,47 @@ class SceneNarrationPunctuationTests(unittest.TestCase):
         self.assertEqual(len(validated["scenes"]), 4)
 
 
+class SceneSentenceMapFallbackTests(unittest.TestCase):
+    """One unmatchable scene must not reject an otherwise ready plan.
+
+    A repair reply can re-punctuate a line the map then cannot find verbatim.
+    That used to end the run with "not an exact consecutive passage from the
+    script" even though the plan itself was usable.
+    """
+
+    def test_a_scene_that_differs_from_the_script_is_mapped_by_its_sentences(self):
+        plan = {
+            "script": (
+                "Ants live in colonies. The queen lays eggs. "
+                "Workers feed the brood. The colony grows."
+            ),
+            "scenes": [
+                {"narration": "Ants live in colonies."},
+                {"narration": "The queen lays eggs underground."},
+                {"narration": "Workers feed the brood."},
+                {"narration": "The colony grows."},
+            ],
+        }
+        with patch("builtins.print"):
+            main.assign_scene_sentence_ranges(plan)
+        self.assertEqual(
+            [(scene["sentence_start"], scene["sentence_end"]) for scene in plan["scenes"]],
+            [(0, 0), (1, 1), (2, 2), (3, 3)],
+        )
+
+    def test_a_normal_plan_still_maps_exactly(self):
+        narrations = [
+            "Ants live in colonies and build nests under stones.",
+            "The queen lays eggs and the workers feed the brood.",
+        ]
+        plan = {
+            "script": " ".join(narrations),
+            "scenes": [{"narration": text} for text in narrations],
+        }
+        main.assign_scene_sentence_ranges(plan)
+        self.assertEqual(plan["scenes"][0]["sentence_start"], 0)
+        self.assertEqual(plan["scenes"][1]["sentence_start"], 1)
+
+
 if __name__ == "__main__":
     unittest.main()
