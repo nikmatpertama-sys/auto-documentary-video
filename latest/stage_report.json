@@ -5,56 +5,56 @@
     {
       "name": "research",
       "status": "completed",
-      "started_at_epoch": 1796146455.6412463,
-      "finished_at_epoch": 1796146458.3063354,
-      "duration_seconds": 2.67
+      "started_at_epoch": 1796146351.740061,
+      "finished_at_epoch": 1796146354.9414208,
+      "duration_seconds": 3.2
     },
     {
       "name": "documentary_plan_generation",
       "status": "completed",
-      "started_at_epoch": 1796146458.3065708,
-      "finished_at_epoch": 1796146557.501165,
-      "duration_seconds": 99.19
+      "started_at_epoch": 1796146354.9416883,
+      "finished_at_epoch": 1796146435.2634232,
+      "duration_seconds": 80.32
     },
     {
       "name": "fact_checking",
       "status": "completed",
-      "started_at_epoch": 1796146557.5014904,
-      "finished_at_epoch": 1796147093.4490423,
-      "duration_seconds": 535.95
+      "started_at_epoch": 1796146435.263792,
+      "finished_at_epoch": 1796146701.0292761,
+      "duration_seconds": 265.77
     },
     {
       "name": "voiceover_and_subtitle_generation",
       "status": "completed",
-      "started_at_epoch": 1796147093.4524593,
-      "finished_at_epoch": 1796147692.0704424,
-      "duration_seconds": 598.62
+      "started_at_epoch": 1796146701.0345142,
+      "finished_at_epoch": 1796147042.4712553,
+      "duration_seconds": 341.44
     },
     {
       "name": "footage_search_download_and_visual_verification",
       "status": "completed",
-      "started_at_epoch": 1796147692.0708244,
-      "finished_at_epoch": 1796147911.67787,
-      "duration_seconds": 219.61
+      "started_at_epoch": 1796147042.4716754,
+      "finished_at_epoch": 1796148166.8761582,
+      "duration_seconds": 1124.4
     },
     {
       "name": "video_rendering",
       "status": "completed",
-      "started_at_epoch": 1796147911.6837313,
-      "finished_at_epoch": 1796148191.8561351,
-      "duration_seconds": 280.17
+      "started_at_epoch": 1796148184.2436392,
+      "finished_at_epoch": 1796148555.4364626,
+      "duration_seconds": 371.19
     },
     {
       "name": "quality_control",
       "status": "completed",
-      "started_at_epoch": 1796148191.954348,
-      "finished_at_epoch": 1796148214.0860028,
-      "duration_seconds": 22.13
+      "started_at_epoch": 1796148555.6156619,
+      "finished_at_epoch": 1796148585.66172,
+      "duration_seconds": 30.05
     }
   ],
   "visual_readiness": {
     "stage": "footage stage",
-    "checked_at": "2026-12-01T17:54:52.071332+00:00",
+    "checked_at": "2026-12-01T17:44:02.472261+00:00",
     "usable_routes": 3,
     "usable": [
       {
@@ -91,7 +91,7 @@
         "reason": "daily/period quota exhausted; the route stays unavailable until its reset",
         "category": "quota_exhausted",
         "circuit": "open",
-        "retry_after_seconds": 50707.9
+        "retry_after_seconds": 51357.2
       }
     ],
     "recoverable_routes": 0,
@@ -120,7 +120,7 @@
         "scope": "Gemini::686c1eb68c95",
         "circuit": "open",
         "category": "quota_exhausted",
-        "retry_after_seconds": 50707.9,
+        "retry_after_seconds": 51357.2,
         "reason": "daily/period quota exhausted; the route stays unavailable until its reset",
         "exhausted": true,
         "remaining_ratio": 0.0,
@@ -131,9 +131,9 @@
         "circuit": "closed",
         "category": null,
         "retry_after_seconds": 0.0,
-        "reason": "RPD 999/1000, TPM 3670/8000",
+        "reason": "RPD 999/1000, TPM 3486/8000",
         "exhausted": false,
-        "remaining_ratio": 0.45875,
+        "remaining_ratio": 0.43575,
         "last_status": 200
       },
       {
@@ -206,69 +206,73 @@
     }
   },
   "scene_manifest": "output/scene_manifest.json",
-  "voice_narration_duration": 79.625,
+  "voice_narration_duration": 83.204,
   "voice_provider": "Speechify",
   "voice": "ken",
   "voice_model": "simba-3.5",
   "language": "en",
   "voiceover_manifest": "output/voiceover_manifest.json",
-  "cta": "See the rest of the series in our playlist The Bigger Picture in 1 Minute.",
+  "cta": "Watch the playlist The Bigger Picture in 1 Minute for more of these one minute stories.",
   "cta_verification": {
-    "text": "See the rest of the series in our playlist The Bigger Picture in 1 Minute.",
-    "end": 79.625,
+    "text": "Watch the playlist The Bigger Picture in 1 Minute for more of these one minute stories.",
+    "end": 83.204,
     "source": "appended"
   },
   "footage_discovery": "footage_discovery.json",
   "footage_verification": "footage_verification.json",
   "unverified_scenes": [],
   "visual_plan": {
-    "scenes": 4,
+    "scenes": 7,
     "tiers": {
-      "real_footage": 4
+      "real_footage": 6,
+      "reconstruction_illustration": 1
     },
-    "code_visuals": 0,
-    "footage_scenes": 4
+    "code_visuals": 1,
+    "footage_scenes": 6
   },
   "code_visual_share": {
-    "scenes": 4,
-    "generated": 0,
-    "footage": 4,
-    "share": 0.0,
+    "scenes": 7,
+    "generated": 1,
+    "footage": 6,
+    "share": 0.14285714285714285,
     "max_share": 0.6,
     "outage_scenes": [],
     "degraded": false
   },
   "edit": {
     "version": "mm11",
-    "shots": 20,
-    "scenes": 4,
-    "cuts": 16,
-    "transitions": 3,
-    "crossfades": 3,
+    "shots": 25,
+    "scenes": 7,
+    "cuts": 18,
+    "transitions": 6,
+    "crossfades": 6,
     "slow_motion_shots": 0,
-    "fit_fill_shots": 10,
-    "cover_fill_shots": 10,
-    "reused_sources": [],
+    "fit_fill_shots": 5,
+    "cover_fill_shots": 20,
+    "reused_sources": [
+      "output/footage/scene_05.mp4",
+      "output/footage/scene_06.mp4"
+    ],
     "motions": {
-      "push_in": 4,
-      "pan_right": 4,
-      "pull_out": 4,
-      "pan_left": 4,
-      "drift": 4
+      "push_in": 5,
+      "pan_right": 5,
+      "pull_out": 5,
+      "pan_left": 5,
+      "drift": 5
     }
   },
   "music_bed": true,
   "sound_design": true,
   "timeline": {
-    "duration": 79.925,
+    "duration": 83.504,
     "fps": 30,
     "resolution": "1080x1920",
-    "scenes": 4,
-    "footage_scenes": 4,
-    "code_visual_scenes": 0,
-    "voiceover_sentences": 10,
-    "subtitle_events": 45,
-    "sound_effects": 4,
+    "scenes": 7,
+    "footage_scenes": 6,
+    "code_visual_scenes": 1,
+    "voiceover_sentences": 17,
+    "subtitle_events": 48,
+    "sound_effects": 7,
     "has_music": true,
     "problems": []
   }

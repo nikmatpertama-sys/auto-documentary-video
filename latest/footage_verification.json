@@ -1,6 +1,6 @@
 {
   "schema": "mm7-footage-verification",
-  "generated_at": "2026-12-01T17:58:31+00:00",
+  "generated_at": "2026-12-01T18:02:46+00:00",
   "vision_required": true,
   "vision_providers": [
     "Groq (1 key(s), qwen/qwen3.8-27b)",
@@ -10,14 +10,14 @@
     "Cloudflare Workers AI (2 key pair(s), @cf/meta/llama-3.2-11b-vision-instruct)"
   ],
   "license_required": true,
-  "scene_count": 4,
-  "approved_scenes": 4,
+  "scene_count": 6,
+  "approved_scenes": 6,
   "unverified_scenes": [],
   "scenes": [
     {
       "scene": 1,
-      "narration": "The blue whale, Balaenoptera musculus, is a species of baleen whale and the largest marine mammal in the rorqual family Balaenopteridae. They are filter feeders, and their diet consists almost exclusively of krill.",
-      "visual_query": "blue whale surfacing in open ocean",
+      "narration": "What creature can outsize a blue whale's own shadow?",
+      "visual_query": "Blue whale surfacing near sunrise",
       "accepted": {
         "source": "Wikimedia Commons",
         "id": "46926689",
@@ -60,67 +60,54 @@
       },
       "visual_research": {
         "scene": null,
-        "subject": "blue whale surfacing in open ocean",
+        "subject": "Blue whale surfacing near sunrise",
         "entities": [
           {
-            "name": "The Blue Whale",
-            "canonical": "the blue whale",
-            "type": "entity",
-            "matched": "the blue whale",
+            "name": "Antarctica",
+            "canonical": "antarctica",
+            "type": "place",
+            "matched": "antarctic",
+            "position": 693,
             "aliases": [
-              "The Blue Whale"
+              "antarctica",
+              "Antarctica",
+              "Antarctic"
             ],
-            "historic_names": [],
-            "scientific_names": [],
-            "modern_terms": [],
-            "local_names": {},
-            "disambiguation": [],
-            "archive_terms": []
-          },
-          {
-            "name": "Echoes",
-            "canonical": "echoes",
-            "type": "entity",
-            "matched": "echoes",
-            "aliases": [
-              "Echoes"
+            "historic_names": [
+              "Antarctic expedition 1910s"
             ],
-            "historic_names": [],
             "scientific_names": [],
-            "modern_terms": [],
-            "local_names": {},
-            "disambiguation": [],
-            "archive_terms": []
+            "modern_terms": [
+              "Antarctic ice sheet"
+            ],
+            "local_names": {
+              "id": "Antartika"
+            },
+            "disambiguation": [
+              "southern polar continent"
+            ],
+            "archive_terms": [
+              "Antarctica historical expedition film"
+            ]
           }
         ],
         "action": "migrate hunt",
         "environment": "ocean",
-        "period": "1960s",
-        "period_terms": [
-          "1966",
-          "1960s",
-          "1960s archive footage"
-        ],
+        "period": "",
+        "period_terms": [],
         "shot_types": [
           "wide"
         ],
         "needs": [
           {
-            "id": "entity:the blue whale",
-            "label": "Subject: The Blue Whale",
-            "relation": "the named subject of the scene",
+            "id": "place:antarctica",
+            "label": "Location: Antarctica",
+            "relation": "the place the narration names",
             "queries": [
-              "The Blue Whale close up",
-              "The Blue Whale 1966"
-            ]
-          },
-          {
-            "id": "entity:echoes",
-            "label": "Subject: Echoes",
-            "relation": "the named subject of the scene",
-            "queries": [
-              "Echoes close up",
-              "Echoes 1966"
+              "Antarctic expedition 1910s",
+              "Antarctica aerial view",
+              "Antarctic ice sheet",
+              "Antarctica landscape"
             ]
           },
           {
@@ -130,7 +117,7 @@
             "queries": [
               "animal migration herd",
               "birds flying in formation",
-              "blue whale surfacing in open ocean migrate"
+              "Blue whale surfacing near sunrise migrate"
             ]
           },
           {
@@ -141,27 +128,18 @@
               "ocean wide shot",
               "ocean documentary footage"
             ]
-          },
-          {
-            "id": "period_archive",
-            "label": "Period material: 1960s",
-            "relation": "archival material from the narrated period",
-            "queries": [
-              "blue whale surfacing in open ocean 1960s archive",
-              "1960s archive footage"
-            ]
           }
         ],
         "keywords": [
-          "The Blue Whale",
-          "Echoes",
+          "Antarctica",
           "blue",
           "whale",
           "surfacing",
-          "open",
-          "ocean"
+          "sunrise"
         ],
-        "disambiguation": [],
+        "disambiguation": [
+          "southern polar continent"
+        ],
         "negative_terms": [
           "cartoon",
           "animation",
@@ -172,15 +150,18 @@
           "meme",
           "video game",
           "green screen",
-          "template"
+          "template",
+          "map",
+          "cartoon map"
         ],
         "alternatives": [
-          "blue whale breaching near horizon",
-          "blue whale tail fluke emerging from water"
+          "Blue whale breaching in open ocean",
+          "Blue whale tail fluke emerging from water"
         ],
         "source_preference": [
-          "Wikimedia Commons",
+          "Library of Congress",
           "Internet Archive",
+          "Wikimedia Commons",
           "Openverse"
         ],
         "language": "en"
@@ -210,7 +191,7 @@
         "method": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) Vision",
         "provider": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)",
         "confidence": 0.9,
-        "reason": "a large whale is visible in the water, possibly a blue whale, with a white underside and a long, flat body, and it is surfacing in open ocean",
+        "reason": "The image shows a large whale swimming in the ocean, which is likely a blue whale given its size and the time of day, which appears to be sunrise.",
         "query": "whale",
         "frames": [
           "output/vision/scene_01/frame_01_6.44s.jpg",
@@ -223,28 +204,261 @@
       "rejected_candidates": [],
       "license_rejections": [],
       "queries_tried": [
-        "blue whale surfacing open ocean macro close",
+        "blue whale surfacing sunrise",
         "whale blue surfacing",
-        "whale macro",
-        "humpback blue surfacing",
-        "blue whale surfacing open ocean",
+        "orca blue surfacing",
         "whale",
-        "The Blue Whale close up",
-        "Echoes close up"
+        "blue whale breaching open ocean",
+        "whale blue breaching",
+        "Antarctic expedition 1910s",
+        "animal migration herd"
       ],
       "reused_from_scene": null
     },
     {
       "scene": 2,
-      "narration": "The blue whale's long and slender body can be of various shades of greyish-blue on its upper surface and somewhat lighter underneath. Blue whales are known to migrate between their summer feeding areas near the poles and their winter breeding grounds near the tropics.",
-      "visual_query": "blue whale swimming with visible dorsal and ventral coloration",
+      "narration": "The blue whale, Balaenoptera musculus, is the largest animal ever known. It reaches up to thirty meters and weighs as much as two hundred tonnes.",
+      "visual_query": "Blue whale length comparison with a ship",
+      "accepted": {
+        "source": "Wikimedia Commons",
+        "id": "178360473",
+        "title": "File:Whale Vertebra.webm",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Whale_Vertebra.webm",
+        "file_url": "https://upload.wikimedia.org/wikipedia/commons/0/02/Whale_Vertebra.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "media_file": "output/footage/scene_02.mp4",
+        "license": {
+          "status": "confirmed",
+          "name": "CC0",
+          "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Whale_Vertebra.webm",
+          "provider": "Wikimedia Commons",
+          "provider_host": "commons.wikimedia.org",
+          "evidence": "CC0",
+          "attribution_required": false,
+          "attribution_text": "File:Whale Vertebra.webm, Dev Jadiya, Wikimedia Commons, CC0",
+          "reuse_allowed": true,
+          "commercial_use": true,
+          "modifications_allowed": true,
+          "family": "public_domain",
+          "verification_status": "license_verified",
+          "credit": {
+            "source": "Wikimedia Commons",
+            "creator": "Dev Jadiya",
+            "title": "File:Whale Vertebra.webm",
+            "page_url": "https://commons.wikimedia.org/wiki/File:Whale_Vertebra.webm",
+            "direct_url": "https://upload.wikimedia.org/wikipedia/commons/0/02/Whale_Vertebra.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "license_name": "CC0",
+            "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "attribution": "File:Whale Vertebra.webm, Dev Jadiya, Wikimedia Commons, CC0",
+            "requires_attribution": false,
+            "verification_status": "license_verified",
+            "commercial_use": true,
+            "modifications_allowed": true
+          },
+          "checked": true,
+          "notes": "Explicit reusable licence named by the source."
+        }
+      },
+      "visual_research": {
+        "scene": null,
+        "subject": "Blue whale length comparison with a ship",
+        "entities": [
+          {
+            "name": "Antarctica",
+            "canonical": "antarctica",
+            "type": "place",
+            "matched": "antarctic",
+            "position": 693,
+            "aliases": [
+              "antarctica",
+              "Antarctica",
+              "Antarctic"
+            ],
+            "historic_names": [
+              "Antarctic expedition 1910s"
+            ],
+            "scientific_names": [],
+            "modern_terms": [
+              "Antarctic ice sheet"
+            ],
+            "local_names": {
+              "id": "Antartika"
+            },
+            "disambiguation": [
+              "southern polar continent"
+            ],
+            "archive_terms": [
+              "Antarctica historical expedition film"
+            ]
+          }
+        ],
+        "action": "migrate hunt",
+        "environment": "ocean",
+        "period": "",
+        "period_terms": [],
+        "shot_types": [
+          "wide"
+        ],
+        "needs": [
+          {
+            "id": "place:antarctica",
+            "label": "Location: Antarctica",
+            "relation": "the place the narration names",
+            "queries": [
+              "Antarctic expedition 1910s",
+              "Antarctica aerial view",
+              "Antarctic ice sheet",
+              "Antarctica landscape"
+            ]
+          },
+          {
+            "id": "action:migrate",
+            "label": "Visible action: migrate",
+            "relation": "what is happening in the scene, shown as an action",
+            "queries": [
+              "animal migration herd",
+              "birds flying in formation",
+              "Blue whale length comparison with a ship migrate"
+            ]
+          },
+          {
+            "id": "environment",
+            "label": "Setting: ocean",
+            "relation": "the environment around the scene's subject",
+            "queries": [
+              "ocean wide shot",
+              "ocean documentary footage"
+            ]
+          }
+        ],
+        "keywords": [
+          "Antarctica",
+          "blue",
+          "whale",
+          "length",
+          "comparison",
+          "ship"
+        ],
+        "disambiguation": [
+          "southern polar continent"
+        ],
+        "negative_terms": [
+          "cartoon",
+          "animation",
+          "cgi",
+          "illustration",
+          "slideshow",
+          "logo",
+          "meme",
+          "video game",
+          "green screen",
+          "template",
+          "map",
+          "cartoon map"
+        ],
+        "alternatives": [
+          "Blue whale alongside a cargo vessel",
+          "Blue whale beside a lighthouse"
+        ],
+        "source_preference": [
+          "Library of Congress",
+          "Internet Archive",
+          "Wikimedia Commons",
+          "Openverse"
+        ],
+        "language": "en"
+      },
+      "credit": {
+        "source": "Wikimedia Commons",
+        "creator": "Dev Jadiya",
+        "title": "File:Whale Vertebra.webm",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Whale_Vertebra.webm",
+        "direct_url": "https://upload.wikimedia.org/wikipedia/commons/0/02/Whale_Vertebra.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "license_name": "CC0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "attribution": "File:Whale Vertebra.webm, Dev Jadiya, Wikimedia Commons, CC0",
+        "requires_attribution": false,
+        "verification_status": "license_verified",
+        "commercial_use": true,
+        "modifications_allowed": true,
+        "scene": 2,
+        "selected_file": "output/footage/scene_02.mp4"
+      },
+      "verification": {
+        "status": "approved",
+        "visual_status": "visual_verified",
+        "crop_status": "not_required",
+        "asset_status": "asset_approved",
+        "crop_failure": null,
+        "method": "Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) Vision",
+        "provider": "Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)",
+        "confidence": 0.9,
+        "reason": "a whale vertebrae is shown, not a blue whale length comparison with a ship",
+        "query": "whale",
+        "frames": [
+          "output/vision/scene_02/frame_01_2.07s.jpg",
+          "output/vision/scene_02/frame_02_5.18s.jpg",
+          "output/vision/scene_02/frame_03_8.29s.jpg"
+        ],
+        "frame_count": 3,
+        "rejected_candidates": 3
+      },
+      "rejected_candidates": [
+        {
+          "source": "Wikimedia Commons",
+          "id": "116721064",
+          "title": "File:Fin whale skeleton.webm",
+          "query": "whale",
+          "status": "rejected",
+          "provider": "Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)",
+          "confidence": 0.0,
+          "reason": "no blue whale or ship visible"
+        },
+        {
+          "source": "Pixabay",
+          "id": "244188",
+          "title": null,
+          "query": "whale",
+          "status": "visual_rejected",
+          "provider": "crop planner",
+          "confidence": null,
+          "reason": "Required scene content cannot be kept inside one vertical crop: The blue whale is a discrete subject that is frequently clipped by the frame edges or too wide to fit within a single 9:16 vertical window while maintaining the full body context required for the scene."
+        },
+        {
+          "source": "NASA",
+          "id": "GSFC_20171208_Dolphins_m12700_data",
+          "title": "Can Data from Space Save Dolphins?",
+          "query": "whale",
+          "status": "failed",
+          "provider": "n/a",
+          "confidence": null,
+          "reason": "Downloaded source is neither native 9:16 nor a supported landscape source for content-aware reframing: 640x360 (aspect 1.7778)."
+        }
+      ],
+      "license_rejections": [],
+      "queries_tried": [
+        "blue whale length comparison ship",
+        "whale blue length",
+        "orca blue length",
+        "whale",
+        "blue whale alongside cargo vessel",
+        "whale blue alongside",
+        "Antarctic expedition 1910s",
+        "animal migration herd"
+      ],
+      "reused_from_scene": null
+    },
+    {
+      "scene": 3,
+      "narration": "Its sleek, grey-blue back and lighter belly make it unmistakable as it glides through the world's oceans.",
+      "visual_query": "Blue whale side view showing dorsal and ventral coloration",
       "accepted": {
         "source": "Pixabay",
         "id": "124502",
         "title": null,
         "page_url": "https://pixabay.com/videos/id-124502/",
         "file_url": "https://cdn.pixabay.com/video/2022/07/18/124502-731586183_large.mp4",
-        "media_file": "output/footage/scene_02.mp4",
+        "media_file": "output/footage/scene_03.mp4",
         "license": {
           "status": "confirmed",
           "name": "Pixabay Content License",
@@ -280,67 +494,54 @@
       },
       "visual_research": {
         "scene": null,
-        "subject": "blue whale swimming with visible dorsal and ventral coloration",
+        "subject": "Blue whale side view showing dorsal and ventral coloration",
         "entities": [
           {
-            "name": "The Blue Whale",
-            "canonical": "the blue whale",
-            "type": "entity",
-            "matched": "the blue whale",
+            "name": "Antarctica",
+            "canonical": "antarctica",
+            "type": "place",
+            "matched": "antarctic",
+            "position": 693,
             "aliases": [
-              "The Blue Whale"
+              "antarctica",
+              "Antarctica",
+              "Antarctic"
             ],
-            "historic_names": [],
-            "scientific_names": [],
-            "modern_terms": [],
-            "local_names": {},
-            "disambiguation": [],
-            "archive_terms": []
-          },
-          {
-            "name": "Echoes",
-            "canonical": "echoes",
-            "type": "entity",
-            "matched": "echoes",
-            "aliases": [
-              "Echoes"
+            "historic_names": [
+              "Antarctic expedition 1910s"
             ],
-            "historic_names": [],
             "scientific_names": [],
-            "modern_terms": [],
-            "local_names": {},
-            "disambiguation": [],
-            "archive_terms": []
+            "modern_terms": [
+              "Antarctic ice sheet"
+            ],
+            "local_names": {
+              "id": "Antartika"
+            },
+            "disambiguation": [
+              "southern polar continent"
+            ],
+            "archive_terms": [
+              "Antarctica historical expedition film"
+            ]
           }
         ],
         "action": "migrate hunt illuminate",
         "environment": "ocean",
-        "period": "1960s",
-        "period_terms": [
-          "1966",
-          "1960s",
-          "1960s archive footage"
-        ],
+        "period": "",
+        "period_terms": [],
         "shot_types": [
           "wide"
         ],
         "needs": [
           {
-            "id": "entity:the blue whale",
-            "label": "Subject: The Blue Whale",
-            "relation": "the named subject of the scene",
+            "id": "place:antarctica",
+            "label": "Location: Antarctica",
+            "relation": "the place the narration names",
             "queries": [
-              "The Blue Whale close up",
-              "The Blue Whale 1966"
-            ]
-          },
-          {
-            "id": "entity:echoes",
-            "label": "Subject: Echoes",
-            "relation": "the named subject of the scene",
-            "queries": [
-              "Echoes close up",
-              "Echoes 1966"
+              "Antarctic expedition 1910s",
+              "Antarctica aerial view",
+              "Antarctic ice sheet",
+              "Antarctica landscape"
             ]
           },
           {
@@ -350,7 +551,7 @@
             "queries": [
               "animal migration herd",
               "birds flying in formation",
-              "blue whale swimming with visible dorsal and ventral coloration migrate"
+              "Blue whale side view showing dorsal and ventral coloration migrate"
             ]
           },
           {
@@ -361,29 +562,22 @@
               "ocean wide shot",
               "ocean documentary footage"
             ]
-          },
-          {
-            "id": "period_archive",
-            "label": "Period material: 1960s",
-            "relation": "archival material from the narrated period",
-            "queries": [
-              "blue whale swimming with visible dorsal and ventral coloration 1960s archive",
-              "1960s archive footage"
-            ]
           }
         ],
         "keywords": [
-          "The Blue Whale",
-          "Echoes",
+          "Antarctica",
           "blue",
           "whale",
-          "swimming",
-          "visible",
+          "side",
+          "view",
+          "showing",
           "dorsal",
           "ventral",
           "coloration"
         ],
-        "disambiguation": [],
+        "disambiguation": [
+          "southern polar continent"
+        ],
         "negative_terms": [
           "cartoon",
           "animation",
@@ -394,15 +588,18 @@
           "meme",
           "video game",
           "green screen",
-          "template"
+          "template",
+          "map",
+          "cartoon map"
         ],
         "alternatives": [
-          "blue whale from side showing dark back and light belly",
-          "blue whale in clear water highlighting color contrast"
+          "Blue whale swimming with sunlit back",
+          "Blue whale underside illuminated by light"
         ],
         "source_preference": [
-          "Wikimedia Commons",
+          "Library of Congress",
           "Internet Archive",
+          "Wikimedia Commons",
           "Openverse"
         ],
         "language": "en"
@@ -420,8 +617,8 @@
         "verification_status": "license_verified",
         "commercial_use": true,
         "modifications_allowed": true,
-        "scene": 2,
-        "selected_file": "output/footage/scene_02.mp4"
+        "scene": 3,
+        "selected_file": "output/footage/scene_03.mp4"
       },
       "verification": {
         "status": "approved",
@@ -429,15 +626,15 @@
         "crop_status": "not_required",
         "asset_status": "asset_approved",
         "crop_failure": null,
-        "method": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) Vision",
-        "provider": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)",
+        "method": "Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) Vision",
+        "provider": "Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)",
         "confidence": 0.9,
-        "reason": "The image shows a whale swimming in the ocean, with its dorsal and ventral coloration visible.",
+        "reason": "The image shows a large whale swimming in the ocean, with its back visible above the water's surface. The whale's dorsal fin is prominent, and its ventral side appears to be a lighter color, possibly white or gray. The surrounding water is dark blue, and the sky above is light blue with some clouds.",
         "query": "whale",
         "frames": [
-          "output/vision/scene_02/frame_01_2.42s.jpg",
-          "output/vision/scene_02/frame_02_6.04s.jpg",
-          "output/vision/scene_02/frame_03_9.66s.jpg"
+          "output/vision/scene_03/frame_01_2.42s.jpg",
+          "output/vision/scene_03/frame_02_6.04s.jpg",
+          "output/vision/scene_03/frame_03_9.66s.jpg"
         ],
         "frame_count": 3,
         "rejected_candidates": 1
@@ -449,295 +646,60 @@
           "title": "File:Fin whale skeleton.webm",
           "query": "whale",
           "status": "rejected",
-          "provider": "Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)",
+          "provider": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)",
           "confidence": 0.0,
-          "reason": "no blue whale visible"
+          "reason": "no whale visible"
         }
       ],
       "license_rejections": [],
       "queries_tried": [
-        "blue whale swimming visible dorsal ventral coloration",
-        "whale blue swimming",
-        "humpback blue swimming",
-        "whale",
-        "blue whale side showing dark back light belly",
+        "blue whale side view showing dorsal ventral coloration",
         "whale blue side",
-        "The Blue Whale close up",
-        "Echoes close up"
-      ],
-      "reused_from_scene": null
-    },
-    {
-      "scene": 3,
-      "narration": "There are different subspecies of blue whales, including the pygmy blue whale, which is found in the Indian Ocean and the Southern Pacific Ocean. The pygmy blue whale, Balaenoptera musculus brevicauda, is smaller than other blue whale subspecies, reaching lengths of up to 24 meters.",
-      "visual_query": "pygmy blue whale swimming near surface",
-      "accepted": {
-        "source": "Pixabay",
-        "id": "244188",
-        "title": null,
-        "page_url": "https://pixabay.com/videos/id-244188/",
-        "file_url": "https://cdn.pixabay.com/video/2024/12/01/244188_large.mp4",
-        "media_file": "output/footage/scene_03.mp4",
-        "license": {
-          "status": "confirmed",
-          "name": "Pixabay Content License",
-          "url": "https://pixabay.com/service/license-summary/",
-          "source_url": "https://pixabay.com/videos/id-244188/",
-          "provider": "Pixabay",
-          "provider_host": "pixabay.com",
-          "evidence": "Pixabay Content License",
-          "attribution_required": false,
-          "attribution_text": "LisaOlivia, Pixabay, Pixabay Content License",
-          "reuse_allowed": true,
-          "commercial_use": true,
-          "modifications_allowed": true,
-          "family": "stock_license",
-          "verification_status": "license_verified",
-          "credit": {
-            "source": "Pixabay",
-            "creator": "LisaOlivia",
-            "title": "",
-            "page_url": "https://pixabay.com/videos/id-244188/",
-            "direct_url": "https://cdn.pixabay.com/video/2024/12/01/244188_large.mp4",
-            "license_name": "Pixabay Content License",
-            "license_url": "https://pixabay.com/service/license-summary/",
-            "attribution": "LisaOlivia, Pixabay, Pixabay Content License",
-            "requires_attribution": false,
-            "verification_status": "license_verified",
-            "commercial_use": true,
-            "modifications_allowed": true
-          },
-          "checked": true,
-          "notes": "Explicit reusable licence named by the source."
-        }
-      },
-      "visual_research": {
-        "scene": null,
-        "subject": "pygmy blue whale swimming near surface",
-        "entities": [
-          {
-            "name": "The Blue Whale",
-            "canonical": "the blue whale",
-            "type": "entity",
-            "matched": "the blue whale",
-            "aliases": [
-              "The Blue Whale"
-            ],
-            "historic_names": [],
-            "scientific_names": [],
-            "modern_terms": [],
-            "local_names": {},
-            "disambiguation": [],
-            "archive_terms": []
-          },
-          {
-            "name": "Echoes",
-            "canonical": "echoes",
-            "type": "entity",
-            "matched": "echoes",
-            "aliases": [
-              "Echoes"
-            ],
-            "historic_names": [],
-            "scientific_names": [],
-            "modern_terms": [],
-            "local_names": {},
-            "disambiguation": [],
-            "archive_terms": []
-          }
-        ],
-        "action": "migrate hunt",
-        "environment": "ocean",
-        "period": "1960s",
-        "period_terms": [
-          "1966",
-          "1960s",
-          "1960s archive footage"
-        ],
-        "shot_types": [
-          "wide"
-        ],
-        "needs": [
-          {
-            "id": "entity:the blue whale",
-            "label": "Subject: The Blue Whale",
-            "relation": "the named subject of the scene",
-            "queries": [
-              "The Blue Whale close up",
-              "The Blue Whale 1966"
-            ]
-          },
-          {
-            "id": "entity:echoes",
-            "label": "Subject: Echoes",
-            "relation": "the named subject of the scene",
-            "queries": [
-              "Echoes close up",
-              "Echoes 1966"
-            ]
-          },
-          {
-            "id": "action:migrate",
-            "label": "Visible action: migrate",
-            "relation": "what is happening in the scene, shown as an action",
-            "queries": [
-              "animal migration herd",
-              "birds flying in formation",
-              "pygmy blue whale swimming near surface migrate"
-            ]
-          },
-          {
-            "id": "environment",
-            "label": "Setting: ocean",
-            "relation": "the environment around the scene's subject",
-            "queries": [
-              "ocean wide shot",
-              "ocean documentary footage"
-            ]
-          },
-          {
-            "id": "period_archive",
-            "label": "Period material: 1960s",
-            "relation": "archival material from the narrated period",
-            "queries": [
-              "pygmy blue whale swimming near surface 1960s archive",
-              "1960s archive footage"
-            ]
-          }
-        ],
-        "keywords": [
-          "The Blue Whale",
-          "Echoes",
-          "pygmy",
-          "blue",
-          "whale",
-          "swimming",
-          "surface"
-        ],
-        "disambiguation": [],
-        "negative_terms": [
-          "cartoon",
-          "animation",
-          "cgi",
-          "illustration",
-          "slideshow",
-          "logo",
-          "meme",
-          "video game",
-          "green screen",
-          "template"
-        ],
-        "alternatives": [
-          "pygmy blue whale alongside a larger blue whale for comparison",
-          "pygmy blue whale breaching showing shorter tail"
-        ],
-        "source_preference": [
-          "Wikimedia Commons",
-          "Internet Archive",
-          "Openverse"
-        ],
-        "language": "en"
-      },
-      "credit": {
-        "source": "Pixabay",
-        "creator": "LisaOlivia",
-        "title": "",
-        "page_url": "https://pixabay.com/videos/id-244188/",
-        "direct_url": "https://cdn.pixabay.com/video/2024/12/01/244188_large.mp4",
-        "license_name": "Pixabay Content License",
-        "license_url": "https://pixabay.com/service/license-summary/",
-        "attribution": "LisaOlivia, Pixabay, Pixabay Content License",
-        "requires_attribution": false,
-        "verification_status": "license_verified",
-        "commercial_use": true,
-        "modifications_allowed": true,
-        "scene": 3,
-        "selected_file": "output/footage/scene_03.mp4"
-      },
-      "verification": {
-        "status": "approved",
-        "visual_status": "visual_verified",
-        "crop_status": "reframe_ready",
-        "asset_status": "asset_approved",
-        "crop_failure": {
-          "status": "crop_failed_api",
-          "detail": "No vision provider produced a safe dynamic crop plan. Groq visual verification HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 3818, Requested 6964. Please try again in 32.417142857s. Need more tokens? Upgrade to Dev Tier today at https://cons",
-          "fallback": "whole_frame_fit_9x16"
-        },
-        "method": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) + crop tracker  Vision",
-        "provider": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) + crop tracker ",
-        "confidence": 0.9,
-        "reason": "the whale is clearly visible, swimming near the surface. | Whole-frame 9:16 fit (nothing cropped) verified via whole-frame fit (no crop) (0.90): The complete frame is rendered, so no verified content is cut away.",
-        "query": "whale",
-        "frames": [
-          "output/vision/scene_03/frame_01_1.73s.jpg",
-          "output/vision/scene_03/frame_02_4.33s.jpg",
-          "output/vision/scene_03/frame_03_6.93s.jpg"
-        ],
-        "frame_count": 3,
-        "rejected_candidates": 1
-      },
-      "rejected_candidates": [
-        {
-          "source": "Wikimedia Commons",
-          "id": "116721064",
-          "title": "File:Fin whale skeleton.webm",
-          "query": "whale",
-          "status": "rejected",
-          "provider": "Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)",
-          "confidence": 0.0,
-          "reason": "no whales visible"
-        }
-      ],
-      "license_rejections": [],
-      "queries_tried": [
-        "pygmy blue whale swimming surface",
-        "whale pygmy blue",
-        "humpback pygmy blue",
+        "orca blue side",
         "whale",
-        "pygmy blue whale alongside larger comparison",
-        "pygmy blue whale breaching showing shorter tail",
-        "The Blue Whale close up",
-        "Echoes close up"
+        "blue whale swimming sunlit back",
+        "whale blue swimming",
+        "Antarctic expedition 1910s",
+        "animal migration herd"
       ],
       "reused_from_scene": null
     },
     {
       "scene": 4,
-      "narration": "Historically, blue whales were abundant in all of the world's oceans. However, due to extensive whaling, their numbers were severely depleted, prompting international protection in 1966. Blue whales were once found in large numbers, but their populations have been impacted by human activities. See the rest of the series in our playlist The Bigger Picture in 1 Minute.",
-      "visual_query": "blue whale in its natural habitat",
+      "narration": "Scientists recognize four subspecies: B. m. musculus in the North Atlantic and North Pacific, B. intermedia in the Southern Ocean, B. brevicauda in the Indian and South Pacific, and B. indica in the northern Indian Ocean. A possible fifth group lives off Chile.",
+      "visual_query": "Map illustration of blue whale subspecies distribution",
       "accepted": {
-        "source": "Pixabay",
-        "id": "110312",
-        "title": null,
-        "page_url": "https://pixabay.com/videos/id-110312/",
-        "file_url": "https://cdn.pixabay.com/video/2022/03/09/110312-688187565_large.mp4",
+        "source": "Wikimedia Commons",
+        "id": "139301091",
+        "title": "File:Humpback whale Tail Sailing behaviour.webm",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Humpback_whale_Tail_Sailing_behaviour.webm",
+        "file_url": "https://upload.wikimedia.org/wikipedia/commons/d/df/Humpback_whale_Tail_Sailing_behaviour.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
         "media_file": "output/footage/scene_04.mp4",
         "license": {
           "status": "confirmed",
-          "name": "Pixabay Content License",
-          "url": "https://pixabay.com/service/license-summary/",
-          "source_url": "https://pixabay.com/videos/id-110312/",
-          "provider": "Pixabay",
-          "provider_host": "pixabay.com",
-          "evidence": "Pixabay Content License",
-          "attribution_required": false,
-          "attribution_text": "Eaktas06, Pixabay, Pixabay Content License",
+          "name": "Creative Commons Attribution",
+          "url": "https://creativecommons.org/licenses/by/4.0/",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Humpback_whale_Tail_Sailing_behaviour.webm",
+          "provider": "Wikimedia Commons",
+          "provider_host": "commons.wikimedia.org",
+          "evidence": "CC BY 3.0",
+          "attribution_required": true,
+          "attribution_text": "File:Humpback whale Tail Sailing behaviour.webm, NOAA Sanctuaries, Wikimedia Commons, Creative Commons Attribution",
           "reuse_allowed": true,
           "commercial_use": true,
           "modifications_allowed": true,
-          "family": "stock_license",
+          "family": "creative_commons",
           "verification_status": "license_verified",
           "credit": {
-            "source": "Pixabay",
-            "creator": "Eaktas06",
-            "title": "",
-            "page_url": "https://pixabay.com/videos/id-110312/",
-            "direct_url": "https://cdn.pixabay.com/video/2022/03/09/110312-688187565_large.mp4",
-            "license_name": "Pixabay Content License",
-            "license_url": "https://pixabay.com/service/license-summary/",
-            "attribution": "Eaktas06, Pixabay, Pixabay Content License",
-            "requires_attribution": false,
+            "source": "Wikimedia Commons",
+            "creator": "NOAA Sanctuaries",
+            "title": "File:Humpback whale Tail Sailing behaviour.webm",
+            "page_url": "https://commons.wikimedia.org/wiki/File:Humpback_whale_Tail_Sailing_behaviour.webm",
+            "direct_url": "https://upload.wikimedia.org/wikipedia/commons/d/df/Humpback_whale_Tail_Sailing_behaviour.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "license_name": "Creative Commons Attribution",
+            "license_url": "https://creativecommons.org/licenses/by/4.0/",
+            "attribution": "File:Humpback whale Tail Sailing behaviour.webm, NOAA Sanctuaries, Wikimedia Commons, Creative Commons Attribution",
+            "requires_attribution": true,
             "verification_status": "license_verified",
             "commercial_use": true,
             "modifications_allowed": true
@@ -748,67 +710,54 @@
       },
       "visual_research": {
         "scene": null,
-        "subject": "blue whale in its natural habitat",
+        "subject": "Map illustration of blue whale subspecies distribution",
         "entities": [
           {
-            "name": "The Blue Whale",
-            "canonical": "the blue whale",
-            "type": "entity",
-            "matched": "the blue whale",
+            "name": "Antarctica",
+            "canonical": "antarctica",
+            "type": "place",
+            "matched": "antarctic",
+            "position": 693,
             "aliases": [
-              "The Blue Whale"
+              "antarctica",
+              "Antarctica",
+              "Antarctic"
             ],
-            "historic_names": [],
-            "scientific_names": [],
-            "modern_terms": [],
-            "local_names": {},
-            "disambiguation": [],
-            "archive_terms": []
-          },
-          {
-            "name": "Echoes",
-            "canonical": "echoes",
-            "type": "entity",
-            "matched": "echoes",
-            "aliases": [
-              "Echoes"
+            "historic_names": [
+              "Antarctic expedition 1910s"
             ],
-            "historic_names": [],
             "scientific_names": [],
-            "modern_terms": [],
-            "local_names": {},
-            "disambiguation": [],
-            "archive_terms": []
+            "modern_terms": [
+              "Antarctic ice sheet"
+            ],
+            "local_names": {
+              "id": "Antartika"
+            },
+            "disambiguation": [
+              "southern polar continent"
+            ],
+            "archive_terms": [
+              "Antarctica historical expedition film"
+            ]
           }
         ],
         "action": "migrate hunt",
         "environment": "ocean",
-        "period": "1960s",
-        "period_terms": [
-          "1966",
-          "1960s",
-          "1960s archive footage"
-        ],
+        "period": "",
+        "period_terms": [],
         "shot_types": [
           "wide"
         ],
         "needs": [
           {
-            "id": "entity:the blue whale",
-            "label": "Subject: The Blue Whale",
-            "relation": "the named subject of the scene",
+            "id": "place:antarctica",
+            "label": "Location: Antarctica",
+            "relation": "the place the narration names",
             "queries": [
-              "The Blue Whale close up",
-              "The Blue Whale 1966"
-            ]
-          },
-          {
-            "id": "entity:echoes",
-            "label": "Subject: Echoes",
-            "relation": "the named subject of the scene",
-            "queries": [
-              "Echoes close up",
-              "Echoes 1966"
+              "Antarctic expedition 1910s",
+              "Antarctica aerial view",
+              "Antarctic ice sheet",
+              "Antarctica landscape"
             ]
           },
           {
@@ -818,7 +767,7 @@
             "queries": [
               "animal migration herd",
               "birds flying in formation",
-              "blue whale in its natural habitat migrate"
+              "Map illustration of blue whale subspecies distribution migrate"
             ]
           },
           {
@@ -829,26 +778,20 @@
               "ocean wide shot",
               "ocean documentary footage"
             ]
-          },
-          {
-            "id": "period_archive",
-            "label": "Period material: 1960s",
-            "relation": "archival material from the narrated period",
-            "queries": [
-              "blue whale in its natural habitat 1960s archive",
-              "1960s archive footage"
-            ]
           }
         ],
         "keywords": [
-          "The Blue Whale",
-          "Echoes",
+          "Antarctica",
+          "map",
+          "illustration",
           "blue",
           "whale",
-          "natural",
-          "habitat"
+          "subspecies",
+          "distribution"
         ],
-        "disambiguation": [],
+        "disambiguation": [
+          "southern polar continent"
+        ],
         "negative_terms": [
           "cartoon",
           "animation",
@@ -859,29 +802,32 @@
           "meme",
           "video game",
           "green screen",
-          "template"
+          "template",
+          "map",
+          "cartoon map"
         ],
         "alternatives": [
-          "blue whales swimming together",
-          "blue whale conservation efforts"
+          "World map highlighting blue whale range zones",
+          "Animated globe showing blue whale migration routes"
         ],
         "source_preference": [
-          "Wikimedia Commons",
+          "Library of Congress",
           "Internet Archive",
+          "Wikimedia Commons",
           "Openverse"
         ],
         "language": "en"
       },
       "credit": {
-        "source": "Pixabay",
-        "creator": "Eaktas06",
-        "title": "",
-        "page_url": "https://pixabay.com/videos/id-110312/",
-        "direct_url": "https://cdn.pixabay.com/video/2022/03/09/110312-688187565_large.mp4",
-        "license_name": "Pixabay Content License",
-        "license_url": "https://pixabay.com/service/license-summary/",
-        "attribution": "Eaktas06, Pixabay, Pixabay Content License",
-        "requires_attribution": false,
+        "source": "Wikimedia Commons",
+        "creator": "NOAA Sanctuaries",
+        "title": "File:Humpback whale Tail Sailing behaviour.webm",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Humpback_whale_Tail_Sailing_behaviour.webm",
+        "direct_url": "https://upload.wikimedia.org/wikipedia/commons/d/df/Humpback_whale_Tail_Sailing_behaviour.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "license_name": "Creative Commons Attribution",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "attribution": "File:Humpback whale Tail Sailing behaviour.webm, NOAA Sanctuaries, Wikimedia Commons, Creative Commons Attribution",
+        "requires_attribution": true,
         "verification_status": "license_verified",
         "commercial_use": true,
         "modifications_allowed": true,
@@ -895,21 +841,21 @@
         "asset_status": "asset_approved",
         "crop_failure": {
           "status": "crop_failed_api",
-          "detail": "No vision provider produced a safe dynamic crop plan. ",
+          "detail": "No vision provider produced a safe dynamic crop plan. Groq visual verification HTTP 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Requested 7098, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://cons",
           "fallback": "whole_frame_fit_9x16"
         },
         "method": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) + crop tracker  Vision",
         "provider": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) + crop tracker ",
         "confidence": 0.9,
-        "reason": "the image shows a large whale in the ocean, which is likely a blue whale in its natural habitat. | Whole-frame 9:16 fit (nothing cropped) verified via whole-frame fit (no crop) (0.90): The complete frame is rendered, so no verified content is cut away.",
+        "reason": "a whale is swimming in the ocean | Whole-frame 9:16 fit (nothing cropped) verified via whole-frame fit (no crop) (0.90): The complete frame is rendered, so no verified content is cut away.",
         "query": "whale",
         "frames": [
-          "output/vision/scene_04/frame_01_5.35s.jpg",
-          "output/vision/scene_04/frame_02_13.37s.jpg",
-          "output/vision/scene_04/frame_03_21.38s.jpg"
+          "output/vision/scene_04/frame_01_6.46s.jpg",
+          "output/vision/scene_04/frame_02_16.16s.jpg",
+          "output/vision/scene_04/frame_03_25.86s.jpg"
         ],
         "frame_count": 3,
-        "rejected_candidates": 1
+        "rejected_candidates": 7
       },
       "rejected_candidates": [
         {
@@ -918,23 +864,849 @@
           "title": "File:Fin whale skeleton.webm",
           "query": "whale",
           "status": "rejected",
+          "provider": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)",
+          "confidence": 0.0,
+          "reason": "no map illustration of blue whale subspecies distribution visible"
+        },
+        {
+          "source": "Pixabay",
+          "id": "244188",
+          "title": null,
+          "query": "whale",
+          "status": "rejected",
           "provider": "Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)",
           "confidence": 0.0,
-          "reason": "no blue whale visible"
+          "reason": "no map illustration of blue whale subspecies distribution visible"
+        },
+        {
+          "source": "NASA",
+          "id": "GSFC_20171208_Dolphins_m12700_data",
+          "title": "Can Data from Space Save Dolphins?",
+          "query": "whale",
+          "status": "failed",
+          "provider": "n/a",
+          "confidence": null,
+          "reason": "Downloaded source is neither native 9:16 nor a supported landscape source for content-aware reframing: 640x360 (aspect 1.7778)."
+        },
+        {
+          "source": "Wikimedia Commons",
+          "id": "142993022",
+          "title": "File:032 Humpback whale lobtailing in slow motion Video by Giles Laurent.webm",
+          "query": "whale",
+          "status": "rejected",
+          "provider": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)",
+          "confidence": 0.0,
+          "reason": "no map illustration of blue whale subspecies distribution visible"
+        },
+        {
+          "source": "Pixabay",
+          "id": "387962",
+          "title": null,
+          "query": "whale",
+          "status": "rejected",
+          "provider": "Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)",
+          "confidence": 0.0,
+          "reason": "no map illustration of blue whale subspecies distribution visible"
+        },
+        {
+          "source": "Wikimedia Commons",
+          "id": "127529799",
+          "title": "File:Aerial view of a humpback whale near Gordon's Bay, Sydney, Australia at 24 August 2020.webm",
+          "query": "whale",
+          "status": "rejected",
+          "provider": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)",
+          "confidence": 0.0,
+          "reason": "no map illustration of blue whale subspecies distribution visible"
+        },
+        {
+          "source": "Pixabay",
+          "id": "388021",
+          "title": null,
+          "query": "whale",
+          "status": "rejected",
+          "provider": "Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)",
+          "confidence": 0.0,
+          "reason": "no whales, only orcas"
         }
       ],
       "license_rejections": [],
       "queries_tried": [
-        "blue whale natural habitat",
-        "whale blue natural",
-        "humpback blue natural",
+        "map illustration blue whale subspecies distribution",
+        "whale map illustration",
+        "orca map illustration",
         "whale",
-        "blue whales swimming together",
-        "whales blue swimming",
-        "The Blue Whale close up",
-        "Echoes close up"
+        "world map highlighting blue whale range zones",
+        "whale world map",
+        "Antarctic expedition 1910s",
+        "animal migration herd",
+        "map illustration of blue whale subspecies distribution authentic real world documentary video",
+        "map illustration of blue whale subspecies distribution close detailed natural environment foota"
       ],
       "reused_from_scene": null
+    },
+    {
+      "scene": 5,
+      "narration": "The pygmy blue whale reaches twenty-four meters, smaller than its relatives. It descended from Antarctic blue whales about twenty thousand years ago, during the Last Glacial Maximum.",
+      "visual_query": "whale feeding in ocean",
+      "accepted": {
+        "source": "Wikimedia Commons",
+        "id": "46926689",
+        "title": "File:Baby Humpback Whale in Samaná, Dominican Republic.webm",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Baby_Humpback_Whale_in_Samaná,_Dominican_Republic.webm",
+        "file_url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Baby_Humpback_Whale_in_Saman%C3%A1%2C_Dominican_Republic.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "media_file": "output/footage/scene_05.mp4",
+        "license": {
+          "status": "confirmed",
+          "name": "Creative Commons Attribution",
+          "url": "https://creativecommons.org/licenses/by/4.0/",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Baby_Humpback_Whale_in_Samaná,_Dominican_Republic.webm",
+          "provider": "Wikimedia Commons",
+          "provider_host": "commons.wikimedia.org",
+          "evidence": "CC BY-SA 4.0",
+          "attribution_required": true,
+          "attribution_text": "File:Baby Humpback Whale in Samaná, Dominican Republic.webm, Caballero1967, Wikimedia Commons, Creative Commons Attribution",
+          "reuse_allowed": true,
+          "commercial_use": true,
+          "modifications_allowed": true,
+          "family": "creative_commons",
+          "verification_status": "license_verified",
+          "credit": {
+            "source": "Wikimedia Commons",
+            "creator": "Caballero1967",
+            "title": "File:Baby Humpback Whale in Samaná, Dominican Republic.webm",
+            "page_url": "https://commons.wikimedia.org/wiki/File:Baby_Humpback_Whale_in_Samaná,_Dominican_Republic.webm",
+            "direct_url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Baby_Humpback_Whale_in_Saman%C3%A1%2C_Dominican_Republic.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "license_name": "Creative Commons Attribution",
+            "license_url": "https://creativecommons.org/licenses/by/4.0/",
+            "attribution": "File:Baby Humpback Whale in Samaná, Dominican Republic.webm, Caballero1967, Wikimedia Commons, Creative Commons Attribution",
+            "requires_attribution": true,
+            "verification_status": "license_verified",
+            "commercial_use": true,
+            "modifications_allowed": true
+          },
+          "checked": true,
+          "notes": "Explicit reusable licence named by the source."
+        }
+      },
+      "visual_research": {
+        "scene": null,
+        "subject": "Blue whale mouth open showing baleen filtering water",
+        "entities": [
+          {
+            "name": "Antarctica",
+            "canonical": "antarctica",
+            "type": "place",
+            "matched": "antarctic",
+            "position": 693,
+            "aliases": [
+              "antarctica",
+              "Antarctica",
+              "Antarctic"
+            ],
+            "historic_names": [
+              "Antarctic expedition 1910s"
+            ],
+            "scientific_names": [],
+            "modern_terms": [
+              "Antarctic ice sheet"
+            ],
+            "local_names": {
+              "id": "Antartika"
+            },
+            "disambiguation": [
+              "southern polar continent"
+            ],
+            "archive_terms": [
+              "Antarctica historical expedition film"
+            ]
+          }
+        ],
+        "action": "migrate hunt",
+        "environment": "ocean",
+        "period": "",
+        "period_terms": [],
+        "shot_types": [
+          "close_up"
+        ],
+        "needs": [
+          {
+            "id": "place:antarctica",
+            "label": "Location: Antarctica",
+            "relation": "the place the narration names",
+            "queries": [
+              "Antarctic expedition 1910s",
+              "Antarctica aerial view",
+              "Antarctic ice sheet",
+              "Antarctica landscape"
+            ]
+          },
+          {
+            "id": "action:migrate",
+            "label": "Visible action: migrate",
+            "relation": "what is happening in the scene, shown as an action",
+            "queries": [
+              "animal migration herd",
+              "birds flying in formation",
+              "Blue whale mouth open showing baleen filtering water migrate"
+            ]
+          },
+          {
+            "id": "environment",
+            "label": "Setting: ocean",
+            "relation": "the environment around the scene's subject",
+            "queries": [
+              "ocean wide shot",
+              "ocean documentary footage"
+            ]
+          }
+        ],
+        "keywords": [
+          "Antarctica",
+          "blue",
+          "whale",
+          "mouth",
+          "open",
+          "showing",
+          "baleen",
+          "filtering",
+          "water"
+        ],
+        "disambiguation": [
+          "southern polar continent"
+        ],
+        "negative_terms": [
+          "cartoon",
+          "animation",
+          "cgi",
+          "illustration",
+          "slideshow",
+          "logo",
+          "meme",
+          "video game",
+          "green screen",
+          "template",
+          "map",
+          "cartoon map"
+        ],
+        "alternatives": [
+          "Blue whale feeding on krill swarm",
+          "Close-up of baleen plates with water flow"
+        ],
+        "source_preference": [
+          "Library of Congress",
+          "Internet Archive",
+          "Wikimedia Commons",
+          "Openverse"
+        ],
+        "language": "en"
+      },
+      "credit": {
+        "source": "Wikimedia Commons",
+        "creator": "Caballero1967",
+        "title": "File:Baby Humpback Whale in Samaná, Dominican Republic.webm",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Baby_Humpback_Whale_in_Samaná,_Dominican_Republic.webm",
+        "direct_url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Baby_Humpback_Whale_in_Saman%C3%A1%2C_Dominican_Republic.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "license_name": "Creative Commons Attribution",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "attribution": "File:Baby Humpback Whale in Samaná, Dominican Republic.webm, Caballero1967, Wikimedia Commons, Creative Commons Attribution",
+        "requires_attribution": true,
+        "verification_status": "license_verified",
+        "commercial_use": true,
+        "modifications_allowed": true,
+        "scene": 5,
+        "selected_file": "output/footage/scene_05.mp4"
+      },
+      "verification": {
+        "status": "approved",
+        "visual_status": "unverified",
+        "crop_status": "not_required",
+        "asset_status": "asset_approved",
+        "crop_failure": null,
+        "method": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) Vision",
+        "provider": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)",
+        "confidence": 0.9,
+        "reason": "a whale is visible in the water, possibly feeding",
+        "query": "whale blue mouth",
+        "frames": [
+          "output/vision/scene_05/frame_01_6.44s.jpg",
+          "output/vision/scene_05/frame_02_16.10s.jpg",
+          "output/vision/scene_05/frame_03_25.77s.jpg"
+        ],
+        "frame_count": 3,
+        "rejected_candidates": 14
+      },
+      "rejected_candidates": [
+        {
+          "source": "Wikimedia Commons",
+          "id": "116721064",
+          "title": "File:Fin whale skeleton.webm",
+          "query": "whale",
+          "status": "rejected",
+          "provider": "Groq key 1 (qwen/qwen3.8-27b)",
+          "confidence": 0.0,
+          "reason": "The frames show a museum exhibit featuring a whale skeleton (specifically a jaw) and decorative umbrellas, not live footage of a blue whale. The primary visual query requires a live blue whale with its mouth open, which is absent."
+        },
+        {
+          "source": "Pixabay",
+          "id": "244188",
+          "title": null,
+          "query": "whale",
+          "status": "rejected",
+          "provider": "Groq key 1 (qwen/qwen3.8-27b)",
+          "confidence": 0.95,
+          "reason": "The frames clearly show a gray whale (identified by the tubercles on the head and the lack of baleen), which contradicts the primary visual query for a blue whale and the specific action of showing open mouth with baleen."
+        },
+        {
+          "source": "NASA",
+          "id": "GSFC_20171208_Dolphins_m12700_data",
+          "title": "Can Data from Space Save Dolphins?",
+          "query": "whale",
+          "status": "failed",
+          "provider": "n/a",
+          "confidence": null,
+          "reason": "Downloaded source is neither native 9:16 nor a supported landscape source for content-aware reframing: 640x360 (aspect 1.7778)."
+        },
+        {
+          "source": "Wikimedia Commons",
+          "id": "142993022",
+          "title": "File:032 Humpback whale lobtailing in slow motion Video by Giles Laurent.webm",
+          "query": "whale",
+          "status": "rejected",
+          "provider": "Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)",
+          "confidence": 0.0,
+          "reason": "no whale visible"
+        },
+        {
+          "source": "Pixabay",
+          "id": "110312",
+          "title": null,
+          "query": "whale",
+          "status": "visual_rejected",
+          "provider": "crop planner",
+          "confidence": null,
+          "reason": "Required scene content cannot be kept inside one vertical crop: The requested visual is a blue whale with open mouth showing baleen, but the footage shows an orca in a pool. Additionally, the orca is a wide subject that is frequently clipped by the frame edges, making it impossible to fit the whole anim"
+        },
+        {
+          "source": "Wikimedia Commons",
+          "id": "127529799",
+          "title": "File:Aerial view of a humpback whale near Gordon's Bay, Sydney, Australia at 24 August 2020.webm",
+          "query": "whale",
+          "status": "rejected",
+          "provider": "Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)",
+          "confidence": 0.0,
+          "reason": "no visible subject or action"
+        },
+        {
+          "source": "Pixabay",
+          "id": "161954",
+          "title": null,
+          "query": "whale",
+          "status": "rejected",
+          "provider": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)",
+          "confidence": 0.0,
+          "reason": "no whale visible"
+        },
+        {
+          "source": "Wikimedia Commons",
+          "id": "41062500",
+          "title": "File:Killer whale (Orcinus orca) at Marineland Canada.webm",
+          "query": "whale",
+          "status": "rejected",
+          "provider": "Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)",
+          "confidence": 0.0,
+          "reason": "no baleen visible"
+        },
+        {
+          "source": "Pixabay",
+          "id": "110313",
+          "title": null,
+          "query": "whale",
+          "status": "rejected",
+          "provider": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)",
+          "confidence": 0.0,
+          "reason": "no baleen visible, no mouth open, no whale"
+        },
+        {
+          "source": "Wikimedia Commons",
+          "id": "44587880",
+          "title": "File:Killer whale jumping in slow motion.webm",
+          "query": "whale",
+          "status": "rejected",
+          "provider": "Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)",
+          "confidence": 0.0,
+          "reason": "no baleen visible, no mouth open"
+        },
+        {
+          "source": "Wikimedia Commons",
+          "id": "28921148",
+          "title": "File:Geese migration at FortWhyte.webm",
+          "query": "animal migration herd",
+          "status": "rejected",
+          "provider": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)",
+          "confidence": 0.0,
+          "reason": "no whales, no baleen, no water filtering"
+        },
+        {
+          "source": "Wikimedia Commons",
+          "id": "142043278",
+          "title": "File:Underwater video of melon-headed whales at Palmyra Atoll.webm",
+          "query": "blue whale underwater scene",
+          "status": "rejected",
+          "provider": "Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)",
+          "confidence": 0.0,
+          "reason": "no whales are visible"
+        },
+        {
+          "source": "Wikimedia Commons",
+          "id": "165915453",
+          "title": "File:Great blue heron at Yaquina Head (33033269288).webm",
+          "query": "blue whale underwater scene",
+          "status": "rejected",
+          "provider": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)",
+          "confidence": 0.0,
+          "reason": "no whales visible"
+        },
+        {
+          "source": "Wikimedia Commons",
+          "id": "165177401",
+          "title": "File:Your Earth Is Blue- Happy Halloween!.webm",
+          "query": "blue whale mouth open showing baleen filtering water",
+          "status": "rejected",
+          "provider": "Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)",
+          "confidence": 0.0,
+          "reason": "no whales visible"
+        }
+      ],
+      "license_rejections": [],
+      "queries_tried": [
+        "blue whale mouth open showing baleen filtering water",
+        "whale blue mouth",
+        "orca blue mouth",
+        "whale",
+        "blue whale feeding krill swarm",
+        "whale blue feeding",
+        "Antarctic expedition 1910s",
+        "animal migration herd",
+        "blue whale mouth open showing baleen filtering water authentic real world documentary video",
+        "blue whale mouth open showing baleen filtering water close detailed natural environment footage",
+        "whale feeding in ocean",
+        "blue whale underwater scene",
+        "baleen whale filtering water"
+      ],
+      "reused_from_scene": 1
+    },
+    {
+      "scene": 6,
+      "narration": "Blue whales filter krill through baleen plates, taking in huge mouthfuls of water and trapping the crustaceans. Their low-frequency songs, from eight to twenty-five hertz, travel across ocean basins.",
+      "visual_query": "whales in open ocean",
+      "accepted": {
+        "source": "Wikimedia Commons",
+        "id": "46926689",
+        "title": "File:Baby Humpback Whale in Samaná, Dominican Republic.webm",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Baby_Humpback_Whale_in_Samaná,_Dominican_Republic.webm",
+        "file_url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Baby_Humpback_Whale_in_Saman%C3%A1%2C_Dominican_Republic.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "media_file": "output/footage/scene_06.mp4",
+        "license": {
+          "status": "confirmed",
+          "name": "Creative Commons Attribution",
+          "url": "https://creativecommons.org/licenses/by/4.0/",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Baby_Humpback_Whale_in_Samaná,_Dominican_Republic.webm",
+          "provider": "Wikimedia Commons",
+          "provider_host": "commons.wikimedia.org",
+          "evidence": "CC BY-SA 4.0",
+          "attribution_required": true,
+          "attribution_text": "File:Baby Humpback Whale in Samaná, Dominican Republic.webm, Caballero1967, Wikimedia Commons, Creative Commons Attribution",
+          "reuse_allowed": true,
+          "commercial_use": true,
+          "modifications_allowed": true,
+          "family": "creative_commons",
+          "verification_status": "license_verified",
+          "credit": {
+            "source": "Wikimedia Commons",
+            "creator": "Caballero1967",
+            "title": "File:Baby Humpback Whale in Samaná, Dominican Republic.webm",
+            "page_url": "https://commons.wikimedia.org/wiki/File:Baby_Humpback_Whale_in_Samaná,_Dominican_Republic.webm",
+            "direct_url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Baby_Humpback_Whale_in_Saman%C3%A1%2C_Dominican_Republic.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "license_name": "Creative Commons Attribution",
+            "license_url": "https://creativecommons.org/licenses/by/4.0/",
+            "attribution": "File:Baby Humpback Whale in Samaná, Dominican Republic.webm, Caballero1967, Wikimedia Commons, Creative Commons Attribution",
+            "requires_attribution": true,
+            "verification_status": "license_verified",
+            "commercial_use": true,
+            "modifications_allowed": true
+          },
+          "checked": true,
+          "notes": "Explicit reusable licence named by the source."
+        }
+      },
+      "visual_research": {
+        "scene": null,
+        "subject": "Blue whale surfacing at sunrise with distant horizon",
+        "entities": [
+          {
+            "name": "Antarctica",
+            "canonical": "antarctica",
+            "type": "place",
+            "matched": "antarctic",
+            "position": 693,
+            "aliases": [
+              "antarctica",
+              "Antarctica",
+              "Antarctic"
+            ],
+            "historic_names": [
+              "Antarctic expedition 1910s"
+            ],
+            "scientific_names": [],
+            "modern_terms": [
+              "Antarctic ice sheet"
+            ],
+            "local_names": {
+              "id": "Antartika"
+            },
+            "disambiguation": [
+              "southern polar continent"
+            ],
+            "archive_terms": [
+              "Antarctica historical expedition film"
+            ]
+          }
+        ],
+        "action": "migrate hunt",
+        "environment": "ocean",
+        "period": "",
+        "period_terms": [],
+        "shot_types": [
+          "wide"
+        ],
+        "needs": [
+          {
+            "id": "place:antarctica",
+            "label": "Location: Antarctica",
+            "relation": "the place the narration names",
+            "queries": [
+              "Antarctic expedition 1910s",
+              "Antarctica aerial view",
+              "Antarctic ice sheet",
+              "Antarctica landscape"
+            ]
+          },
+          {
+            "id": "action:migrate",
+            "label": "Visible action: migrate",
+            "relation": "what is happening in the scene, shown as an action",
+            "queries": [
+              "animal migration herd",
+              "birds flying in formation",
+              "Blue whale surfacing at sunrise with distant horizon migrate"
+            ]
+          },
+          {
+            "id": "environment",
+            "label": "Setting: ocean",
+            "relation": "the environment around the scene's subject",
+            "queries": [
+              "ocean wide shot",
+              "ocean documentary footage"
+            ]
+          }
+        ],
+        "keywords": [
+          "Antarctica",
+          "blue",
+          "whale",
+          "surfacing",
+          "sunrise",
+          "distant",
+          "horizon"
+        ],
+        "disambiguation": [
+          "southern polar continent"
+        ],
+        "negative_terms": [
+          "cartoon",
+          "animation",
+          "cgi",
+          "illustration",
+          "slideshow",
+          "logo",
+          "meme",
+          "video game",
+          "green screen",
+          "template",
+          "map",
+          "cartoon map"
+        ],
+        "alternatives": [
+          "Blue whale breaching near tropical island",
+          "Blue whale lone swim in deep water"
+        ],
+        "source_preference": [
+          "Library of Congress",
+          "Internet Archive",
+          "Wikimedia Commons",
+          "Openverse"
+        ],
+        "language": "en"
+      },
+      "credit": {
+        "source": "Wikimedia Commons",
+        "creator": "Caballero1967",
+        "title": "File:Baby Humpback Whale in Samaná, Dominican Republic.webm",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Baby_Humpback_Whale_in_Samaná,_Dominican_Republic.webm",
+        "direct_url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Baby_Humpback_Whale_in_Saman%C3%A1%2C_Dominican_Republic.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "license_name": "Creative Commons Attribution",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "attribution": "File:Baby Humpback Whale in Samaná, Dominican Republic.webm, Caballero1967, Wikimedia Commons, Creative Commons Attribution",
+        "requires_attribution": true,
+        "verification_status": "license_verified",
+        "commercial_use": true,
+        "modifications_allowed": true,
+        "scene": 6,
+        "selected_file": "output/footage/scene_06.mp4"
+      },
+      "verification": {
+        "status": "approved",
+        "visual_status": "unverified",
+        "crop_status": "not_required",
+        "asset_status": "asset_approved",
+        "crop_failure": null,
+        "method": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) Vision",
+        "provider": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)",
+        "confidence": 0.9,
+        "reason": "there are two whales in the water",
+        "query": "whale blue surfacing",
+        "frames": [
+          "output/vision/scene_06/frame_01_6.44s.jpg",
+          "output/vision/scene_06/frame_02_16.10s.jpg",
+          "output/vision/scene_06/frame_03_25.77s.jpg"
+        ],
+        "frame_count": 3,
+        "rejected_candidates": 20
+      },
+      "rejected_candidates": [
+        {
+          "source": "Wikimedia Commons",
+          "id": "116721064",
+          "title": "File:Fin whale skeleton.webm",
+          "query": "whale",
+          "status": "rejected",
+          "provider": "Groq key 1 (qwen/qwen3.8-27b)",
+          "confidence": 1.0,
+          "reason": "The frames show a whale skeleton hanging indoors in a museum setting, not a live blue whale surfacing in the ocean. The source metadata explicitly identifies the subject as a 'Fin whale skeleton'."
+        },
+        {
+          "source": "Pixabay",
+          "id": "387962",
+          "title": null,
+          "query": "whale",
+          "status": "failed",
+          "provider": "n/a",
+          "confidence": null,
+          "reason": "Pixabay reached its local request ceiling (48) for this run."
+        },
+        {
+          "source": "NASA",
+          "id": "GSFC_20171208_Dolphins_m12700_data",
+          "title": "Can Data from Space Save Dolphins?",
+          "query": "whale",
+          "status": "failed",
+          "provider": "n/a",
+          "confidence": null,
+          "reason": "Downloaded source is neither native 9:16 nor a supported landscape source for content-aware reframing: 640x360 (aspect 1.7778)."
+        },
+        {
+          "source": "Wikimedia Commons",
+          "id": "142993022",
+          "title": "File:032 Humpback whale lobtailing in slow motion Video by Giles Laurent.webm",
+          "query": "whale",
+          "status": "rejected",
+          "provider": "Groq key 1 (qwen/qwen3.8-27b)",
+          "confidence": 0.0,
+          "reason": "The primary visual query requires a blue whale, but the source metadata explicitly identifies the footage as a humpback whale. Additionally, the frames show a lobtailing action (tail slap) rather than the surfacing or filter-feeding behavior described in the narration."
+        },
+        {
+          "source": "Pixabay",
+          "id": "388021",
+          "title": null,
+          "query": "whale",
+          "status": "failed",
+          "provider": "n/a",
+          "confidence": null,
+          "reason": "Pixabay reached its local request ceiling (48) for this run."
+        },
+        {
+          "source": "NASA",
+          "id": "GSFC_20181217_GEDI_m13114_Overview",
+          "title": "GEDI Overview",
+          "query": "tropical forest trees",
+          "status": "failed",
+          "provider": "n/a",
+          "confidence": null,
+          "reason": "Downloaded source is neither native 9:16 nor a supported landscape source for content-aware reframing: 640x360 (aspect 1.7778)."
+        },
+        {
+          "source": "Wikimedia Commons",
+          "id": "127529799",
+          "title": "File:Aerial view of a humpback whale near Gordon's Bay, Sydney, Australia at 24 August 2020.webm",
+          "query": "whale",
+          "status": "rejected",
+          "provider": "Groq key 1 (qwen/qwen3.8-27b)",
+          "confidence": 0.0,
+          "reason": "The frames show only open water with no visible whale, contradicting the primary visual query for a blue whale surfacing."
+        },
+        {
+          "source": "Pixabay",
+          "id": "244188",
+          "title": null,
+          "query": "whale",
+          "status": "failed",
+          "provider": "n/a",
+          "confidence": null,
+          "reason": "Pixabay reached its local request ceiling (48) for this run."
+        },
+        {
+          "source": "Internet Archive",
+          "id": "DanzaAereaEnElIAniversarioDelMolinoRojoDeTabacalera",
+          "title": "Danza aérea en el I aniversario del Molino Rojo de Tabacalera",
+          "query": "tropical rainforest aerial",
+          "status": "failed",
+          "provider": "n/a",
+          "confidence": null,
+          "reason": "Downloaded source is neither native 9:16 nor a supported landscape source for content-aware reframing: 600x360 (aspect 1.6667)."
+        },
+        {
+          "source": "Wikimedia Commons",
+          "id": "154279026",
+          "title": "File:How Revolutionary Tech is (or could be) Saving Rainforests.webm",
+          "query": "tropical rainforest aerial",
+          "status": "rejected",
+          "provider": "Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)",
+          "confidence": 0.0,
+          "reason": "the subject is a woman with red hair, not a blue whale"
+        },
+        {
+          "source": "Wikimedia Commons",
+          "id": "150617309",
+          "title": "File:Barron Falls (Din din) 2024.webm",
+          "query": "rainforest landscape aerial",
+          "status": "rejected",
+          "provider": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)",
+          "confidence": 0.0,
+          "reason": "no visible subject"
+        },
+        {
+          "source": "Wikimedia Commons",
+          "id": "46133287",
+          "title": "File:Visualizing Data Illah Nourbakhsh & Matthew C. Hansen.webm",
+          "query": "rainforest landscape aerial",
+          "status": "rejected",
+          "provider": "Groq key 1 (qwen/qwen3.8-27b)",
+          "confidence": 1.0,
+          "reason": "The frames show a man giving a presentation in front of a large screen displaying a world map with data points. This is a conference setting, not footage of a blue whale, a rainforest, or any natural landscape. The visual content completely contradicts the primary query and the narration."
+        },
+        {
+          "source": "Wikimedia Commons",
+          "id": "41062500",
+          "title": "File:Killer whale (Orcinus orca) at Marineland Canada.webm",
+          "query": "whale",
+          "status": "rejected",
+          "provider": "Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)",
+          "confidence": 0.0,
+          "reason": "no whale, no sunrise, no horizon"
+        },
+        {
+          "source": "Pixabay",
+          "id": "110312",
+          "title": null,
+          "query": "whale",
+          "status": "failed",
+          "provider": "n/a",
+          "confidence": null,
+          "reason": "Pixabay reached its local request ceiling (48) for this run."
+        },
+        {
+          "source": "Wikimedia Commons",
+          "id": "44587880",
+          "title": "File:Killer whale jumping in slow motion.webm",
+          "query": "whale",
+          "status": "rejected",
+          "provider": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)",
+          "confidence": 0.0,
+          "reason": "no whale, no sunrise, no horizon"
+        },
+        {
+          "source": "Wikimedia Commons",
+          "id": "106594920",
+          "title": "File:Amazon Rainforest Brazil Google Earth Timelapse 1984-2018.webm",
+          "query": "tropical rainforest aerial",
+          "status": "rejected",
+          "provider": "Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)",
+          "confidence": 0.0,
+          "reason": "no visible subject or action"
+        },
+        {
+          "source": "Wikimedia Commons",
+          "id": "28921148",
+          "title": "File:Geese migration at FortWhyte.webm",
+          "query": "animal migration herd",
+          "status": "rejected",
+          "provider": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)",
+          "confidence": 0.0,
+          "reason": "no whales are visible in the image"
+        },
+        {
+          "source": "Internet Archive",
+          "id": "Flickr-27368671804",
+          "title": "rosette_recovery3_TL",
+          "query": "ocean waves at sunrise",
+          "status": "rejected",
+          "provider": "Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)",
+          "confidence": 0.0,
+          "reason": "no whales visible"
+        },
+        {
+          "source": "Wikimedia Commons",
+          "id": "165935823",
+          "title": "File:Explore Washington Recreation- Turn Point, San Juan Islands (27176879022).webm",
+          "query": "whales in open ocean",
+          "status": "rejected",
+          "provider": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)",
+          "confidence": 0.0,
+          "reason": "no whales visible"
+        },
+        {
+          "source": "Wikimedia Commons",
+          "id": "48911444",
+          "title": "File:Why protecting the Amazon rainforest is so important.webm",
+          "query": "tropical rainforest aerial",
+          "status": "rejected",
+          "provider": "Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)",
+          "confidence": 0.0,
+          "reason": "no whales visible"
+        }
+      ],
+      "license_rejections": [],
+      "queries_tried": [
+        "blue whale surfacing sunrise distant horizon macro close",
+        "whale blue surfacing",
+        "whale macro",
+        "orca blue surfacing",
+        "blue whale surfacing sunrise distant horizon",
+        "whale",
+        "Antarctic expedition 1910s",
+        "animal migration herd",
+        "tropical rainforest aerial",
+        "jungle forest wildlife",
+        "tropical forest trees",
+        "rainforest landscape aerial",
+        "blue whale surfacing at sunrise with distant horizon authentic real world documentary video",
+        "blue whale surfacing at sunrise with distant horizon close detailed natural environment footage",
+        "whales in open ocean",
+        "blue whale feeding behavior",
+        "ocean waves at sunrise"
+      ],
+      "reused_from_scene": 1
     }
   ],
   "license_rejections": [],

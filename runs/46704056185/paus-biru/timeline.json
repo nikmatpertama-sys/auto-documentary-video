@@ -1,0 +1,878 @@
+{
+  "version": "1.0.0",
+  "title": "The Gentle Giants of the Deep",
+  "topic": "",
+  "duration": 83.504,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "output_dir": "output",
+  "tracks": {
+    "video": {
+      "name": "video",
+      "items": [
+        {
+          "track": "video",
+          "scene": 1,
+          "scene_id": null,
+          "start": 0.0,
+          "end": 5.466,
+          "duration": 5.466,
+          "source_type": "footage",
+          "path": "output/footage/scene_01.mp4",
+          "visual_type": "footage",
+          "code_visual_type": null,
+          "illustrative": false,
+          "disclosure": null,
+          "component_version": null,
+          "transition_in": "none",
+          "transition_out": "crossfade"
+        },
+        {
+          "track": "video",
+          "scene": 2,
+          "scene_id": null,
+          "start": 5.466,
+          "end": 16.156,
+          "duration": 10.69,
+          "source_type": "footage",
+          "path": "output/footage/scene_02.mp4",
+          "visual_type": "footage",
+          "code_visual_type": null,
+          "illustrative": false,
+          "disclosure": null,
+          "component_version": null,
+          "transition_in": "crossfade",
+          "transition_out": "crossfade"
+        },
+        {
+          "track": "video",
+          "scene": 3,
+          "scene_id": null,
+          "start": 16.156,
+          "end": 22.774,
+          "duration": 6.617,
+          "source_type": "footage",
+          "path": "output/footage/scene_03.mp4",
+          "visual_type": "footage",
+          "code_visual_type": null,
+          "illustrative": false,
+          "disclosure": null,
+          "component_version": null,
+          "transition_in": "crossfade",
+          "transition_out": "crossfade"
+        },
+        {
+          "track": "video",
+          "scene": 4,
+          "scene_id": null,
+          "start": 22.774,
+          "end": 47.21,
+          "duration": 24.436,
+          "source_type": "footage",
+          "path": "output/footage/scene_04.mp4",
+          "visual_type": "footage",
+          "code_visual_type": null,
+          "illustrative": false,
+          "disclosure": null,
+          "component_version": null,
+          "transition_in": "crossfade",
+          "transition_out": "crossfade"
+        },
+        {
+          "track": "video",
+          "scene": 5,
+          "scene_id": null,
+          "start": 47.21,
+          "end": 58.619,
+          "duration": 11.41,
+          "source_type": "footage",
+          "path": "output/footage/scene_05.mp4",
+          "visual_type": "footage",
+          "code_visual_type": null,
+          "illustrative": false,
+          "disclosure": null,
+          "component_version": null,
+          "transition_in": "crossfade",
+          "transition_out": "crossfade"
+        },
+        {
+          "track": "video",
+          "scene": 6,
+          "scene_id": null,
+          "start": 58.619,
+          "end": 72.041,
+          "duration": 13.422,
+          "source_type": "footage",
+          "path": "output/footage/scene_06.mp4",
+          "visual_type": "footage",
+          "code_visual_type": null,
+          "illustrative": false,
+          "disclosure": null,
+          "component_version": null,
+          "transition_in": "crossfade",
+          "transition_out": "crossfade"
+        },
+        {
+          "track": "video",
+          "scene": 7,
+          "scene_id": null,
+          "start": 72.041,
+          "end": 83.504,
+          "duration": 11.463,
+          "source_type": "code_visual",
+          "path": null,
+          "visual_type": "code_visual",
+          "code_visual_type": "map",
+          "illustrative": true,
+          "disclosure": "Schematic map - illustrative, not a real location",
+          "component_version": "1.0.0",
+          "transition_in": "crossfade",
+          "transition_out": "none"
+        }
+      ]
+    },
+    "voiceover": {
+      "name": "voiceover",
+      "items": [
+        {
+          "track": "voiceover",
+          "sentence": 1,
+          "start": 0.75,
+          "end": 4.766,
+          "duration": 4.016,
+          "text": "What creature can outsize a blue whale's own shadow?"
+        },
+        {
+          "track": "voiceover",
+          "sentence": 2,
+          "start": 5.466,
+          "end": 11.053,
+          "duration": 5.586,
+          "text": "The blue whale, Balaenoptera musculus, is the largest animal ever known."
+        },
+        {
+          "track": "voiceover",
+          "sentence": 3,
+          "start": 11.353,
+          "end": 15.856,
+          "duration": 4.503,
+          "text": "It reaches up to thirty meters and weighs as much as two hundred tonnes."
+        },
+        {
+          "track": "voiceover",
+          "sentence": 4,
+          "start": 16.156,
+          "end": 22.474,
+          "duration": 6.317,
+          "text": "Its sleek, grey-blue back and lighter belly make it unmistakable as it glides through the world's oceans."
+        },
+        {
+          "track": "voiceover",
+          "sentence": 5,
+          "start": 22.774,
+          "end": 26.9,
+          "duration": 4.127,
+          "text": "Scientists recognize four subspecies: B."
+        },
+        {
+          "track": "voiceover",
+          "sentence": 6,
+          "start": 27.2,
+          "end": 27.562,
+          "duration": 0.362,
+          "text": "m."
+        },
+        {
+          "track": "voiceover",
+          "sentence": 7,
+          "start": 27.862,
+          "end": 32.04,
+          "duration": 4.177,
+          "text": "musculus in the North Atlantic and North Pacific, B."
+        },
+        {
+          "track": "voiceover",
+          "sentence": 8,
+          "start": 32.34,
+          "end": 35.763,
+          "duration": 3.423,
+          "text": "intermedia in the Southern Ocean, B."
+        },
+        {
+          "track": "voiceover",
+          "sentence": 9,
+          "start": 36.063,
+          "end": 40.205,
+          "duration": 4.142,
+          "text": "brevicauda in the Indian and South Pacific, and B."
+        },
+        {
+          "track": "voiceover",
+          "sentence": 10,
+          "start": 40.505,
+          "end": 43.19,
+          "duration": 2.686,
+          "text": "indica in the northern Indian Ocean."
+        },
+        {
+          "track": "voiceover",
+          "sentence": 11,
+          "start": 43.49,
+          "end": 46.91,
+          "duration": 3.419,
+          "text": "A possible fifth group lives off Chile."
+        },
+        {
+          "track": "voiceover",
+          "sentence": 12,
+          "start": 47.21,
+          "end": 52.076,
+          "duration": 4.866,
+          "text": "The pygmy blue whale reaches twenty-four meters, smaller than its relatives."
+        },
+        {
+          "track": "voiceover",
+          "sentence": 13,
+          "start": 52.376,
+          "end": 58.319,
+          "duration": 5.944,
+          "text": "It descended from Antarctic blue whales about twenty thousand years ago, during the Last Glacial Maximum."
+        },
+        {
+          "track": "voiceover",
+          "sentence": 14,
+          "start": 58.619,
+          "end": 65.665,
+          "duration": 7.045,
+          "text": "Blue whales filter krill through baleen plates, taking in huge mouthfuls of water and trapping the crustaceans."
+        },
+        {
+          "track": "voiceover",
+          "sentence": 15,
+          "start": 65.965,
+          "end": 71.741,
+          "duration": 5.776,
+          "text": "Their low-frequency songs, from eight to twenty-five hertz, travel across ocean basins."
+        },
+        {
+          "track": "voiceover",
+          "sentence": 16,
+          "start": 72.041,
+          "end": 77.623,
+          "duration": 5.582,
+          "text": "They migrate from polar feeding grounds to tropical breeding areas, though some stay year-round."
+        },
+        {
+          "track": "voiceover",
+          "sentence": 17,
+          "start": 77.923,
+          "end": 83.204,
+          "duration": 5.28,
+          "text": "Watch the playlist The Bigger Picture in 1 Minute for more of these one minute stories."
+        }
+      ]
+    },
+    "subtitles": {
+      "name": "subtitles",
+      "items": [
+        {
+          "start": 0.5,
+          "end": 5.4,
+          "duration": 4.9,
+          "text": "What creature can\\Noutsize a blue whale's\\Nown shadow?",
+          "style": "Hook",
+          "track": "subtitles",
+          "caption": 1
+        },
+        {
+          "start": 0.75,
+          "end": 2.65,
+          "duration": 1.9,
+          "text": "What creature can outsize a",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 2
+        },
+        {
+          "start": 2.65,
+          "end": 4.77,
+          "duration": 2.12,
+          "text": "blue whale's own shadow?",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 3
+        },
+        {
+          "start": 5.47,
+          "end": 7.6,
+          "duration": 2.13,
+          "text": "The blue whale, Balaenoptera",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 4
+        },
+        {
+          "start": 7.6,
+          "end": 10.14,
+          "duration": 2.54,
+          "text": "musculus, is the largest animal",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 5
+        },
+        {
+          "start": 10.14,
+          "end": 11.05,
+          "duration": 0.91,
+          "text": "ever known.",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 6
+        },
+        {
+          "start": 11.35,
+          "end": 12.71,
+          "duration": 1.36,
+          "text": "It reaches up to thirty",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 7
+        },
+        {
+          "start": 12.71,
+          "end": 14.35,
+          "duration": 1.64,
+          "text": "meters and weighs as much",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 8
+        },
+        {
+          "start": 14.35,
+          "end": 15.86,
+          "duration": 1.51,
+          "text": "as two hundred tonnes.",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 9
+        },
+        {
+          "start": 16.16,
+          "end": 18.1,
+          "duration": 1.94,
+          "text": "Its sleek, grey-blue back and",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 10
+        },
+        {
+          "start": 18.1,
+          "end": 19.15,
+          "duration": 1.05,
+          "text": "lighter belly make it",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 11
+        },
+        {
+          "start": 19.15,
+          "end": 20.93,
+          "duration": 1.78,
+          "text": "unmistakable as it glides",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 12
+        },
+        {
+          "start": 20.93,
+          "end": 22.47,
+          "duration": 1.54,
+          "text": "through the world's oceans.",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 13
+        },
+        {
+          "start": 22.77,
+          "end": 24.76,
+          "duration": 1.99,
+          "text": "Scientists recognize four",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 14
+        },
+        {
+          "start": 24.76,
+          "end": 26.9,
+          "duration": 2.14,
+          "text": "subspecies: B.",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 15
+        },
+        {
+          "start": 27.2,
+          "end": 27.9,
+          "duration": 0.7,
+          "text": "m.",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 16
+        },
+        {
+          "start": 27.86,
+          "end": 29.95,
+          "duration": 2.09,
+          "text": "musculus in the North Atlantic",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 17
+        },
+        {
+          "start": 29.95,
+          "end": 32.04,
+          "duration": 2.09,
+          "text": "and North Pacific, B.",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 18
+        },
+        {
+          "start": 32.34,
+          "end": 34.03,
+          "duration": 1.69,
+          "text": "intermedia in the Southern",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 19
+        },
+        {
+          "start": 34.03,
+          "end": 35.76,
+          "duration": 1.73,
+          "text": "Ocean, B.",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 20
+        },
+        {
+          "start": 36.06,
+          "end": 37.79,
+          "duration": 1.73,
+          "text": "brevicauda in the Indian and",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 21
+        },
+        {
+          "start": 37.79,
+          "end": 40.2,
+          "duration": 2.41,
+          "text": "South Pacific, and B.",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 22
+        },
+        {
+          "start": 40.5,
+          "end": 42.19,
+          "duration": 1.69,
+          "text": "indica in the northern",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 23
+        },
+        {
+          "start": 42.19,
+          "end": 43.19,
+          "duration": 1.0,
+          "text": "Indian Ocean.",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 24
+        },
+        {
+          "start": 43.49,
+          "end": 45.54,
+          "duration": 2.05,
+          "text": "A possible fifth group lives",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 25
+        },
+        {
+          "start": 45.54,
+          "end": 46.91,
+          "duration": 1.37,
+          "text": "off Chile.",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 26
+        },
+        {
+          "start": 47.21,
+          "end": 49.02,
+          "duration": 1.81,
+          "text": "The pygmy blue whale reaches",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 27
+        },
+        {
+          "start": 49.02,
+          "end": 50.98,
+          "duration": 1.96,
+          "text": "twenty-four meters, smaller than",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 28
+        },
+        {
+          "start": 50.98,
+          "end": 52.07,
+          "duration": 1.09,
+          "text": "its relatives.",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 29
+        },
+        {
+          "start": 52.38,
+          "end": 54.14,
+          "duration": 1.76,
+          "text": "It descended from Antarctic blue",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 30
+        },
+        {
+          "start": 54.14,
+          "end": 55.59,
+          "duration": 1.45,
+          "text": "whales about twenty thousand",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 31
+        },
+        {
+          "start": 55.59,
+          "end": 57.09,
+          "duration": 1.5,
+          "text": "years ago, during the Last",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 32
+        },
+        {
+          "start": 57.09,
+          "end": 58.32,
+          "duration": 1.23,
+          "text": "Glacial Maximum.",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 33
+        },
+        {
+          "start": 58.62,
+          "end": 60.53,
+          "duration": 1.91,
+          "text": "Blue whales filter krill through",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 34
+        },
+        {
+          "start": 60.53,
+          "end": 62.85,
+          "duration": 2.32,
+          "text": "baleen plates, taking in huge",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 35
+        },
+        {
+          "start": 62.85,
+          "end": 64.62,
+          "duration": 1.77,
+          "text": "mouthfuls of water and trapping",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 36
+        },
+        {
+          "start": 64.62,
+          "end": 65.66,
+          "duration": 1.04,
+          "text": "the crustaceans.",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 37
+        },
+        {
+          "start": 65.96,
+          "end": 67.91,
+          "duration": 1.95,
+          "text": "Their low-frequency songs, from",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 38
+        },
+        {
+          "start": 67.91,
+          "end": 69.6,
+          "duration": 1.69,
+          "text": "eight to twenty-five hertz,",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 39
+        },
+        {
+          "start": 69.6,
+          "end": 71.74,
+          "duration": 2.14,
+          "text": "travel across ocean basins.",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 40
+        },
+        {
+          "start": 72.04,
+          "end": 73.76,
+          "duration": 1.72,
+          "text": "They migrate from polar feeding",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 41
+        },
+        {
+          "start": 73.76,
+          "end": 75.4,
+          "duration": 1.64,
+          "text": "grounds to tropical breeding",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 42
+        },
+        {
+          "start": 75.4,
+          "end": 76.62,
+          "duration": 1.22,
+          "text": "areas, though some",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 43
+        },
+        {
+          "start": 76.62,
+          "end": 77.62,
+          "duration": 1.0,
+          "text": "stay year-round.",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 44
+        },
+        {
+          "start": 77.92,
+          "end": 79.75,
+          "duration": 1.83,
+          "text": "Watch the playlist The Bigger",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 45
+        },
+        {
+          "start": 79.75,
+          "end": 81.36,
+          "duration": 1.61,
+          "text": "Picture in 1 Minute for",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 46
+        },
+        {
+          "start": 81.36,
+          "end": 82.15,
+          "duration": 0.79,
+          "text": "more of these one",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 47
+        },
+        {
+          "start": 82.15,
+          "end": 83.2,
+          "duration": 1.05,
+          "text": "minute stories.",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 48
+        }
+      ]
+    },
+    "music": {
+      "name": "music",
+      "item": {
+        "track": "music",
+        "path": "output/music_bed.wav",
+        "start": 0.0,
+        "end": 83.504,
+        "gain_db": -23.0,
+        "ducked_under_voiceover": true
+      }
+    },
+    "sound_effects": {
+      "name": "sound_effects",
+      "items": [
+        {
+          "track": "sound_effects",
+          "kind": "impact",
+          "at": 0.55,
+          "path": "output/sfx_track.wav"
+        },
+        {
+          "track": "sound_effects",
+          "kind": "whoosh",
+          "at": 5.466,
+          "path": "output/sfx_track.wav"
+        },
+        {
+          "track": "sound_effects",
+          "kind": "whoosh",
+          "at": 16.156,
+          "path": "output/sfx_track.wav"
+        },
+        {
+          "track": "sound_effects",
+          "kind": "whoosh",
+          "at": 22.774,
+          "path": "output/sfx_track.wav"
+        },
+        {
+          "track": "sound_effects",
+          "kind": "whoosh",
+          "at": 47.21,
+          "path": "output/sfx_track.wav"
+        },
+        {
+          "track": "sound_effects",
+          "kind": "whoosh",
+          "at": 58.619,
+          "path": "output/sfx_track.wav"
+        },
+        {
+          "track": "sound_effects",
+          "kind": "whoosh",
+          "at": 72.041,
+          "path": "output/sfx_track.wav"
+        }
+      ]
+    },
+    "transitions": {
+      "name": "transitions",
+      "items": [
+        {
+          "track": "transitions",
+          "after_scene": 1,
+          "at": 5.466,
+          "type": "crossfade"
+        },
+        {
+          "track": "transitions",
+          "after_scene": 2,
+          "at": 16.156,
+          "type": "crossfade"
+        },
+        {
+          "track": "transitions",
+          "after_scene": 3,
+          "at": 22.774,
+          "type": "crossfade"
+        },
+        {
+          "track": "transitions",
+          "after_scene": 4,
+          "at": 47.21,
+          "type": "crossfade"
+        },
+        {
+          "track": "transitions",
+          "after_scene": 5,
+          "at": 58.619,
+          "type": "crossfade"
+        },
+        {
+          "track": "transitions",
+          "after_scene": 6,
+          "at": 72.041,
+          "type": "crossfade"
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "scene": 1,
+      "start": 0.0,
+      "end": 5.466,
+      "duration": 5.466,
+      "source_type": "footage",
+      "path": "output/footage/scene_01.mp4",
+      "visual_type": "footage"
+    },
+    {
+      "scene": 2,
+      "start": 5.466,
+      "end": 16.156,
+      "duration": 10.69,
+      "source_type": "footage",
+      "path": "output/footage/scene_02.mp4",
+      "visual_type": "footage"
+    },
+    {
+      "scene": 3,
+      "start": 16.156,
+      "end": 22.774,
+      "duration": 6.617,
+      "source_type": "footage",
+      "path": "output/footage/scene_03.mp4",
+      "visual_type": "footage"
+    },
+    {
+      "scene": 4,
+      "start": 22.774,
+      "end": 47.21,
+      "duration": 24.436,
+      "source_type": "footage",
+      "path": "output/footage/scene_04.mp4",
+      "visual_type": "footage"
+    },
+    {
+      "scene": 5,
+      "start": 47.21,
+      "end": 58.619,
+      "duration": 11.41,
+      "source_type": "footage",
+      "path": "output/footage/scene_05.mp4",
+      "visual_type": "footage"
+    },
+    {
+      "scene": 6,
+      "start": 58.619,
+      "end": 72.041,
+      "duration": 13.422,
+      "source_type": "footage",
+      "path": "output/footage/scene_06.mp4",
+      "visual_type": "footage"
+    },
+    {
+      "scene": 7,
+      "start": 72.041,
+      "end": 83.504,
+      "duration": 11.463,
+      "source_type": "code_visual",
+      "path": null,
+      "visual_type": "code_visual"
+    }
+  ]
+}
