@@ -26,7 +26,6 @@ _REUSABLE_PATTERNS = (
     ("Creative Commons Attribution-ShareAlike", re.compile(r"cc[\s-]?by[\s-]?sa|attribution[\s-]?share[\s-]?alike", re.I)),
     ("GNU Free Documentation License", re.compile(r"\bgfdl\b|free documentation license", re.I)),
     ("Pixabay Content License", re.compile(r"pixabay content license", re.I)),
-    ("Pexels License", re.compile(r"pexels license", re.I)),
     ("Coverr License", re.compile(r"coverr license", re.I)),
     ("NASA media usage guidelines", re.compile(r"nasa media usage guidelines", re.I)),
 )
@@ -50,7 +49,7 @@ _UNCONFIRMED_HINTS = re.compile(
 )
 
 _ATTRIBUTION_REQUIRED = re.compile(
-    r"cc[\s-]?by|attribution|share[\s-]?alike|gfdl|coverr license|pexels license",
+    r"cc[\s-]?by|attribution|share[\s-]?alike|gfdl|coverr license",
     re.I,
 )
 
@@ -62,7 +61,6 @@ _LICENSE_FAMILIES = {
     "Creative Commons Attribution-ShareAlike": "creative_commons",
     "GNU Free Documentation License": "copyleft",
     "Pixabay Content License": "stock_license",
-    "Pexels License": "stock_license",
     "Coverr License": "stock_license",
     "NASA media usage guidelines": "government",
 }
@@ -80,7 +78,6 @@ _LICENSE_URLS = {
     "Creative Commons Attribution-ShareAlike": "https://creativecommons.org/licenses/by-sa/4.0/",
     "GNU Free Documentation License": "https://www.gnu.org/licenses/fdl-1.3.html",
     "Pixabay Content License": "https://pixabay.com/service/license-summary/",
-    "Pexels License": "https://www.pexels.com/license/",
     "Coverr License": "https://coverr.co/license",
     "NASA media usage guidelines": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
 }

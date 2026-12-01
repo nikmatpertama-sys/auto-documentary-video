@@ -43,7 +43,6 @@ SOURCE_RELIABILITY = {
     "Web Search": 0.62,
     "Google Search": 0.60,
     "Coverr": 0.80,
-    "Pexels": 0.78,
     "Pixabay": 0.75,
 }
 

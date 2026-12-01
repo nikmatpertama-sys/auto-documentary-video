@@ -214,10 +214,7 @@ CLOUDFLARE_CREDENTIALS = _collect_cloudflare_credentials()
 GROQ_KEY = GROQ_KEYS[0] if GROQ_KEYS else ""
 OPENROUTER_KEY = OPENROUTER_KEYS[0] if OPENROUTER_KEYS else ""
 GEMINI_KEY = GEMINI_KEYS[0] if GEMINI_KEYS else ""
-DEEPSEEK_KEYS = _collect_env_values("DEEPSEEK_API_KEY")
-DEEPSEEK_MODEL = os.getenv("DEEPSEEK_MODEL", "deepseek-chat").strip() or "deepseek-chat"
 PIXABAY_KEY = os.getenv("PIXABAY_API_KEY", "").strip()
-PEXELS_KEY = os.getenv("PEXELS_API_KEY", "").strip()
 COVERR_API_KEY = os.getenv("COVERR_API_KEY", "").strip()
 ENABLE_COVERR_SOURCE = bool(COVERR_API_KEY)
 TOPIC = os.getenv("INPUT_TOPIC", "").strip()
@@ -340,7 +337,6 @@ PROVIDER_JOB_CAPABILITIES = {
     # frame with confidence 0.00, so it is a last-resort verifier only. It is not
     # used to plan a crop trajectory.
     "cloudflare": {JOB_VISUAL_VERIFICATION},
-    "deepseek": {JOB_TEXT_GENERATION},
     "speechify": set(),
 }
 
@@ -524,11 +520,10 @@ QC_SAMPLE_INTERVAL_SECONDS = max(
 # Open archives are preferred only when candidates are similarly relevant;
 # a much stronger semantic match can outrank source preference. Stock libraries
 # remain opt-in because their catalogs repeatedly produced poor scene matches.
-ENABLE_PEXELS_FALLBACK = os.getenv("ENABLE_PEXELS_FALLBACK", "false").strip().lower() in ("1", "true", "yes", "on")
 ENABLE_PIXABAY_FALLBACK = os.getenv("ENABLE_PIXABAY_FALLBACK", "false").strip().lower() in ("1", "true", "yes", "on")
 # MM8 Stage 2: open-internet discovery. The Library of Congress and Openverse
 # adapters use documented, key-free JSON APIs and are on by default because they
-# are archives, not stock catalogues. Pexels/Pixabay stay opt-in.
+# are archives, not stock catalogues. Pixabay stays opt-in.
 ENABLE_LOC_SOURCE = os.getenv("ENABLE_LIBRARY_OF_CONGRESS_SOURCE", "true").strip().lower() in ("1", "true", "yes", "on")
 ENABLE_OPENVERSE_SOURCE = os.getenv("ENABLE_OPENVERSE_SOURCE", "true").strip().lower() in ("1", "true", "yes", "on")
 # Google's supported search path. No key is invented: without both values the
@@ -570,7 +565,6 @@ FOOTAGE_SOURCE_PRIORITY = (
     "Openverse",
     "Web Search",
     "Google Search",
-    "Pexels",
     "Pixabay",
 )
 FOOTAGE_SOURCE_CANDIDATE_LIMITS = {
@@ -582,7 +576,6 @@ FOOTAGE_SOURCE_CANDIDATE_LIMITS = {
     "Openverse": 16,
     "Web Search": 10,
     "Google Search": 12,
-    "Pexels": 4,
     "Pixabay": 4,
 }
 
@@ -646,7 +639,6 @@ FOOTAGE_SOURCE_MIN_INTERVAL = {
     "Openverse": 1.5,
     "Web Search": 2.5,
     "Google Search": 5.0,
-    "Pexels": 1.0,
     "Pixabay": 1.0,
 }
 FOOTAGE_SOURCE_MAX_REQUESTS_PER_RUN = {
@@ -663,7 +655,6 @@ FOOTAGE_SOURCE_MAX_REQUESTS_PER_RUN = {
     "NASA": 240,
     "Web Search": 80,
     "Google Search": 36,
-    "Pexels": 48,
     "Pixabay": 48,
 }
 # MM7: the run budget scales with the script's actual scene count instead of a
@@ -724,7 +715,6 @@ FOOTAGE_SOURCE_CACHE_TTL = {
     "Openverse": 6 * 3600,
     "Web Search": 3 * 3600,
     "Google Search": 3 * 3600,
-    "Pexels": 6 * 3600,
     "Pixabay": 6 * 3600,
 }
 FOOTAGE_SOURCE_STALE_CACHE_TTL = 7 * 86400
@@ -1631,16 +1621,6 @@ def call_openai_compatible(provider, api_key, model, prompt):
             "Content-Type": "application/json",
         }
 
-    elif provider == "DeepSeek":
-        # The DEEPSEEK_API_KEY secret was configured but never wired to any
-        # request, so its capacity was invisible to the router. DeepSeek is
-        # OpenAI-compatible, so the same call works with its endpoint.
-        url = "https://api.deepseek.com/chat/completions"
-        headers = {
-            "Authorization": f"Bearer {api_key}",
-            "Content-Type": "application/json",
-        }
-
     else:
         url = (
             "https://openrouter.ai/api/v1/chat/completions"
@@ -1684,9 +1664,6 @@ def call_openai_compatible(provider, api_key, model, prompt):
                 # middle of a JSON string (finish_reason "length"), which is how
                 # one run lost its script on every provider in a row.
                 payload["reasoning_effort"] = "low"
-        elif provider == "DeepSeek":
-            payload["max_tokens"] = 6000
-            payload.pop("temperature", None)
         else:
             payload["max_tokens"] = 6000
             if is_reasoning_model(model):
@@ -1864,12 +1841,6 @@ def call_json_with_providers(prompt, label="auxiliary request"):
             lambda api_key=api_key: call_gemini(api_key, MODEL, prompt),
             route_id=f"Gemini::{QuotaAwareRouter.fingerprint(api_key)}",
         ))
-    for key_index, api_key in enumerate(DEEPSEEK_KEYS, 1):
-        routes.append(_quota_route(
-            "DeepSeek", f"DeepSeek key {key_index}", api_key,
-            lambda api_key=api_key: call_openai_compatible("DeepSeek", api_key, DEEPSEEK_MODEL, prompt),
-            model=DEEPSEEK_MODEL,
-        ))
     for key_index, credentials in enumerate(CLOUDFLARE_CREDENTIALS, 1):
         routes.append(_quota_route(
             "Cloudflare", f"Cloudflare AI key pair {key_index}", credentials["token"],
@@ -1973,12 +1944,6 @@ def gemini_plan(topic, research_brief=None):
             route_id=f"Gemini::{QuotaAwareRouter.fingerprint(api_key)}",
         ))
 
-    for key_index, api_key in enumerate(DEEPSEEK_KEYS, 1):
-        routes.append(_quota_route(
-            "DeepSeek", f"DeepSeek key {key_index}", api_key,
-            lambda api_key=api_key: call_openai_compatible("DeepSeek", api_key, DEEPSEEK_MODEL, prompt),
-            model=DEEPSEEK_MODEL,
-        ))
 
     for key_index, credentials in enumerate(CLOUDFLARE_CREDENTIALS, 1):
         routes.append(_quota_route(
@@ -1992,7 +1957,7 @@ def gemini_plan(topic, research_brief=None):
     if not routes:
         raise RuntimeError(
             "No AI provider API key found. Configure at least one Groq, "
-            "OpenRouter, Gemini, DeepSeek, or Cloudflare AI token/account pair."
+            "OpenRouter, Gemini, or Cloudflare AI token/account pair."
         )
 
     errors = []
@@ -3329,7 +3294,7 @@ def _google_direct_file_search(query):
 _PUBLIC_MEDIA_HOSTS = (
     "nasa.gov", "noaa.gov", "usgs.gov", "nps.gov", "loc.gov", "si.edu",
     "commons.wikimedia.org", "archive.org", "esa.int", "esa.int",
-    "pexels.com", "pixabay.com", "coverr.co", "videvo.net", "mixkit.co",
+    "pixabay.com", "coverr.co", "videvo.net", "mixkit.co",
 )
 _REUSE_SIGNAL = re.compile(
     r"public\s*domain|creative\s*commons|\bcc0\b|\bcc[\s-]?by\b|free\s+to\s+use|"
@@ -3660,79 +3625,6 @@ def pixabay_search(query):
             "creator": hit.get("user", "Unknown"),
             "page_url": hit.get("pageURL", ""),
             "license": "Pixabay Content License",
-        })
-
-    return results
-
-
-def pexels_search(query):
-    if not PEXELS_KEY:
-        return []
-
-    response = _footage_source_get(
-        "Pexels",
-        "https://api.pexels.com/v1/videos/search",
-        headers={
-            "Authorization": PEXELS_KEY
-        },
-        params={
-            "query": query,
-            "per_page": 20,
-            "size": "medium"
-        },
-        timeout=35
-    )
-
-    if response.status_code == 429:
-        raise RuntimeError(
-            "Pexels API rate limit reached."
-        )
-
-    response.raise_for_status()
-
-    results = []
-
-    for video in response.json().get("videos", []):
-        files = sorted(
-            video.get("video_files", []),
-            key=lambda x: (
-                0 if is_native_portrait_916(x.get("width") or 0, x.get("height") or 0) else 1,
-                0 if x.get("quality") == "hd" else 1,
-                -int(x.get("height") or 0),
-            )
-        )
-
-        files = [
-            f for f in files
-            if f.get("link")
-            and int(f.get("width") or 0) >= MIN_CLIP_WIDTH
-        ]
-
-        if not files:
-            continue
-
-        file = files[0]
-
-        slug = re.sub(
-            r"[-_/]+",
-            " ",
-            str(video.get("url", ""))
-        )
-
-        results.append({
-            "source": "Pexels",
-            "id": str(video.get("id")),
-            "url": file["link"],
-            "width": int(file.get("width") or 0),
-            "height": int(file.get("height") or 0),
-            "duration": float(video.get("duration") or 0),
-            "metadata": slug,
-            "tags": slug,
-            "creator": (
-                video.get("user") or {}
-            ).get("name", "Unknown"),
-            "page_url": video.get("url", ""),
-            "license": "Pexels License",
         })
 
     return results
@@ -4583,8 +4475,6 @@ def search_all_footage_sources(query, include_coverr=False, analytics=None):
     # requests on every synonym generated by the general search expansion.
     if include_coverr and ENABLE_COVERR_SOURCE:
         searches.insert(0, ("Coverr", coverr_search))
-    if ENABLE_PEXELS_FALLBACK and PEXELS_KEY:
-        searches.append(("Pexels", pexels_search))
     if ENABLE_PIXABAY_FALLBACK and PIXABAY_KEY:
         searches.append(("Pixabay", pixabay_search))
 
@@ -8109,7 +7999,7 @@ def fetch_footage(plan):
             if ENABLE_COVERR_SOURCE else
             "Coverr is skipped because COVERR_API_KEY is not configured. "
         )
-        + "Pexels/Pixabay remain disabled unless explicitly enabled."
+        + "Pixabay remains disabled unless explicitly enabled."
     )
 
     if not visual_provider_names:
@@ -11433,7 +11323,6 @@ def write_failure_diagnostics(exc):
             "cloudflare_key_pairs_configured": len(CLOUDFLARE_CREDENTIALS),
             "speechify_keys_configured": len(SPEECHIFY_KEYS),
             "pixabay_key_configured": bool(PIXABAY_KEY),
-            "pexels_key_configured": bool(PEXELS_KEY),
             "release": "MM6",
             "source_priority": list(FOOTAGE_SOURCE_PRIORITY),
             "footage_source_requests": dict(FOOTAGE_SOURCE_REQUEST_COUNTS),

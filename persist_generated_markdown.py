@@ -51,7 +51,7 @@ def valid_footage_source_state(path):
         return False
     allowed_sources = {
         "Internet Archive", "Wikimedia Commons", "NASA", "Google Search",
-        "Pexels", "Pixabay",
+        "Pixabay",
     }
     for source, details in sources.items():
         if source not in allowed_sources or not isinstance(details, dict):

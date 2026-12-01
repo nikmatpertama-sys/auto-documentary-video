@@ -77,7 +77,7 @@ class FootageSourcePolicyTests(unittest.TestCase):
         from main import FOOTAGE_SOURCE_PRIORITY
         self.assertLess(
             FOOTAGE_SOURCE_PRIORITY.index("Google Search"),
-            FOOTAGE_SOURCE_PRIORITY.index("Pexels"),
+            FOOTAGE_SOURCE_PRIORITY.index("Pixabay"),
         )
         self.assertLess(
             FOOTAGE_SOURCE_PRIORITY.index("Internet Archive"),

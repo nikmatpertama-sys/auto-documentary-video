@@ -1,9 +1,7 @@
-"""Tests for the capacity fixes: DeepSeek routing and repair length grace.
+"""Tests for the capacity fixes: provider routing and repair length grace.
 
-Two production runs aborted with "All configured AI providers failed" while a
-DEEPSEEK_API_KEY secret sat unused, and a fact-check repair was thrown away
-because the corrected script was shorter than the length gate. Both are pinned
-here.
+A fact-check repair was thrown away because the corrected script was shorter
+than the length gate; the routing and repair behaviours are pinned here.
 """
 
 import contextlib
@@ -31,40 +29,6 @@ def _plan(scenes=6):
     return {"title": "Ants", "hook": "What if a colony thinks?", "script": script, "scenes": scene_list}
 
 
-class DeepSeekRoutingTests(unittest.TestCase):
-    def test_deepseek_uses_its_own_endpoint_and_model(self):
-        captured = {}
-
-        def fake_post(url, headers=None, json=None, timeout=None):
-            captured["url"] = url
-            captured["payload"] = json
-            response = mock.Mock(status_code=200, text="")
-            response.json.return_value = {
-                "choices": [{"message": {"content": '{"ok": true}'}}],
-            }
-            return response
-
-        with mock.patch.object(main, "post_with_transient_retry", side_effect=fake_post), \
-                mock.patch.object(main, "_observe_provider_response"):
-            result = main.call_openai_compatible("DeepSeek", "key", "deepseek-chat", "prompt")
-        self.assertEqual(result, {"ok": True})
-        self.assertEqual(captured["url"], "https://api.deepseek.com/chat/completions")
-        self.assertEqual(captured["payload"]["model"], "deepseek-chat")
-        self.assertEqual(captured["payload"]["max_tokens"], 6000)
-
-    def test_deepseek_is_a_plan_route_when_configured(self):
-        with mock.patch.object(main, "GROQ_KEYS", []), \
-                mock.patch.object(main, "OPENROUTER_KEYS", []), \
-                mock.patch.object(main, "GEMINI_KEYS", []), \
-                mock.patch.object(main, "CLOUDFLARE_CREDENTIALS", []), \
-                mock.patch.object(main, "DEEPSEEK_KEYS", ["deepseek-key"]):
-            plan = _plan()
-            with mock.patch.object(main, "call_openai_compatible", return_value=plan) as caller:
-                result = main.gemini_plan("Ant colony life cycle", research_brief="Ants live in colonies.")
-        self.assertEqual(result["title"], "Ants")
-        self.assertEqual(caller.call_args[0][0], "DeepSeek")
-
-
 class PlanLengthGraceTests(unittest.TestCase):
     def test_short_draft_is_accepted_so_the_duration_expansion_can_extend_it(self):
         draft = _plan(scenes=4)
@@ -79,7 +43,6 @@ class PlanLengthGraceTests(unittest.TestCase):
                 with mock.patch.object(main, "GROQ_KEYS", []), \
                         mock.patch.object(main, "OPENROUTER_KEYS", []), \
                         mock.patch.object(main, "GEMINI_KEYS", []), \
-                        mock.patch.object(main, "DEEPSEEK_KEYS", []), \
                         mock.patch.object(main, "CLOUDFLARE_CREDENTIALS", [{"token": "t", "account_id": "a"}]), \
                         mock.patch.object(main, "call_cloudflare_chat", return_value=draft):
                     result = main.gemini_plan("Ant colony life cycle", research_brief="Ants live in colonies.")
@@ -168,9 +131,9 @@ class ProviderCapabilityTests(unittest.TestCase):
         )
         self.assertFalse(main.provider_supports_job("Cloudflare", main.JOB_CROP_PLANNING))
         self.assertFalse(
-            main.provider_supports_job("DeepSeek", main.JOB_VISUAL_VERIFICATION)
+            main.provider_supports_job("Cloudflare", main.JOB_TEXT_GENERATION)
         )
-        self.assertTrue(main.provider_supports_job("DeepSeek", main.JOB_TEXT_GENERATION))
+        self.assertTrue(main.provider_supports_job("Groq", main.JOB_TEXT_GENERATION))
 
     def test_each_production_job_has_its_own_attempt_budget(self):
         for job in (
@@ -291,7 +254,6 @@ class RateLimitRecoveryTests(unittest.TestCase):
             mock.patch.object(main, "GROQ_KEYS", list(groq)),
             mock.patch.object(main, "OPENROUTER_KEYS", []),
             mock.patch.object(main, "GEMINI_KEYS", list(gemini)),
-            mock.patch.object(main, "DEEPSEEK_KEYS", []),
             mock.patch.object(main, "CLOUDFLARE_CREDENTIALS", []),
             mock.patch.object(main, "QUOTA_ROUTER", router),
         ]

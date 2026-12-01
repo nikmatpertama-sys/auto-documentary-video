@@ -106,9 +106,7 @@ def collect_report() -> dict:
         "cloudflare": _cloudflare_pairs(),
         "speechify": _group("SPVO_API", "SPEECHIFY_API_KEY"),
         "pixabay": _group("PIXABAY_API_KEY"),
-        "pexels": _group("PEXELS_API_KEY"),
         "coverr": _group("COVERR_API_KEY"),
-        "deepseek": _group("DEEPSEEK_API_KEY"),
     }
     text_providers = [name for name in ("groq", "openrouter", "gemini", "cloudflare") if groups[name]["set"]]
     vision_providers = [name for name in ("gemini", "groq", "openrouter", "cloudflare") if groups[name]["set"]]
@@ -226,13 +224,6 @@ def probe(group_name: str, limit: int = 3) -> list[dict]:
                 {},
             )
             results.append({"provider": "pixabay", "env": "PIXABAY_API_KEY", "http_status": code, "note": note})
-    elif group_name == "pexels":
-        if _present("PEXELS_API_KEY"):
-            code, note = _request(
-                "https://api.pexels.com/v1/videos/search?query=test&per_page=1",
-                {"Authorization": os.environ["PEXELS_API_KEY"].strip()},
-            )
-            results.append({"provider": "pexels", "env": "PEXELS_API_KEY", "http_status": code, "note": note})
     elif group_name == "coverr":
         if _present("COVERR_API_KEY"):
             code, note = _request(
@@ -276,7 +267,7 @@ def main(argv: list[str] | None = None) -> int:
         print("Live credential probe (HTTP status only):")
         probes: list[dict] = []
         for name, group in groups.items():
-            if not group["set"] or name == "deepseek":
+            if not group["set"]:
                 continue
             probes.extend(probe(name))
         warnings: list[str] = []
