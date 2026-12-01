@@ -1,140 +1,144 @@
 {
-  "status": "failed",
-  "current_stage": "footage_search_download_and_visual_verification",
+  "status": "completed",
+  "current_stage": "complete",
   "stages": [
     {
       "name": "research",
       "status": "completed",
-      "started_at_epoch": 1796041998.0035977,
-      "finished_at_epoch": 1796041998.887862,
-      "duration_seconds": 0.88
+      "started_at_epoch": 1796130246.168031,
+      "finished_at_epoch": 1796130250.1341267,
+      "duration_seconds": 3.97
     },
     {
       "name": "documentary_plan_generation",
       "status": "completed",
-      "started_at_epoch": 1796041998.88821,
-      "finished_at_epoch": 1796042009.420477,
-      "duration_seconds": 10.53
+      "started_at_epoch": 1796130250.1344364,
+      "finished_at_epoch": 1796130295.937719,
+      "duration_seconds": 45.8
     },
     {
       "name": "fact_checking",
       "status": "completed",
-      "started_at_epoch": 1796042009.4208264,
-      "finished_at_epoch": 1796042147.5876646,
-      "duration_seconds": 138.17
+      "started_at_epoch": 1796130295.9380941,
+      "finished_at_epoch": 1796130558.2631857,
+      "duration_seconds": 262.33
     },
     {
       "name": "voiceover_and_subtitle_generation",
       "status": "completed",
-      "started_at_epoch": 1796042147.5935082,
-      "finished_at_epoch": 1796042162.8232703,
-      "duration_seconds": 15.23
+      "started_at_epoch": 1796130558.2686608,
+      "finished_at_epoch": 1796130577.2912235,
+      "duration_seconds": 19.02
     },
     {
       "name": "footage_search_download_and_visual_verification",
-      "status": "failed",
-      "started_at_epoch": 1796042162.8237534,
-      "finished_at_epoch": 1796042162.824614,
-      "failure_type": "RuntimeError",
-      "failure_message": "Visual services are unavailable for the footage stage: every configured visual route is disabled, cooling down, or out of quota. The run stops with a resumable status instead of skipping visual verification. Blocked routes: Groq key 1 (qwen/qwen3.8-27b) (measured remaining allowance 1.8% is below the 2% floor); OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) ($100 of $100 remaining); Gemini key 1 (gemini-3.8-flash) (daily/period quota exhausted; the route stays unavailable until its reset); Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) (Cloudflare Workers AI daily neuron allocation is exhausted); Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) (Cloudflare Workers AI daily neuron allocation is exhausted)"
+      "status": "completed",
+      "started_at_epoch": 1796130577.2917287,
+      "finished_at_epoch": 1796131264.9289253,
+      "duration_seconds": 687.64
+    },
+    {
+      "name": "video_rendering",
+      "status": "completed",
+      "started_at_epoch": 1796131264.940502,
+      "finished_at_epoch": 1796131479.0926173,
+      "duration_seconds": 214.15
+    },
+    {
+      "name": "quality_control",
+      "status": "completed",
+      "started_at_epoch": 1796131479.35837,
+      "finished_at_epoch": 1796131519.1421194,
+      "duration_seconds": 39.78
     }
   ],
   "visual_readiness": {
     "stage": "footage stage",
-    "checked_at": "2026-11-30T12:36:02.824431+00:00",
-    "usable_routes": 0,
-    "usable": [],
-    "blocked": [
+    "checked_at": "2026-12-01T13:09:37.292378+00:00",
+    "usable_routes": 5,
+    "usable": [
       {
         "provider": "Groq",
         "route": "Groq key 1 (qwen/qwen3.8-27b)",
-        "reason": "measured remaining allowance 1.8% is below the 2% floor",
-        "category": "quota_exhausted",
-        "retry_after_seconds": null
+        "probe": "not_checked",
+        "probe_detail": "used the measurements recorded earlier in this run"
       },
       {
         "provider": "OpenRouter",
         "route": "OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free)",
-        "reason": "$100 of $100 remaining",
-        "category": null,
-        "circuit": "closed",
-        "retry_after_seconds": null
+        "probe": "not_checked",
+        "probe_detail": "used the measurements recorded earlier in this run"
       },
       {
         "provider": "Gemini",
         "route": "Gemini key 1 (gemini-3.8-flash)",
-        "reason": "daily/period quota exhausted; the route stays unavailable until its reset",
-        "category": "quota_exhausted",
-        "circuit": "open",
-        "retry_after_seconds": 69836.9
+        "probe": "not_checked",
+        "probe_detail": "used the measurements recorded earlier in this run"
       },
       {
         "provider": "Cloudflare",
         "route": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)",
-        "reason": "Cloudflare Workers AI daily neuron allocation is exhausted",
-        "category": "quota_exhausted",
-        "circuit": "half_open",
-        "retry_after_seconds": null
+        "probe": "not_checked",
+        "probe_detail": "used the measurements recorded earlier in this run"
       },
       {
         "provider": "Cloudflare",
         "route": "Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)",
-        "reason": "Cloudflare Workers AI daily neuron allocation is exhausted",
-        "category": "quota_exhausted",
-        "circuit": "half_open",
-        "retry_after_seconds": null
+        "probe": "not_checked",
+        "probe_detail": "used the measurements recorded earlier in this run"
       }
     ],
+    "blocked": [],
     "recoverable_routes": 0,
     "capacity": [
       {
         "scope": "Cloudflare::8ae813dd6e84",
-        "circuit": "half_open",
-        "category": "quota_exhausted",
+        "circuit": "closed",
+        "category": null,
         "retry_after_seconds": 0.0,
-        "reason": "Cloudflare Workers AI daily neuron allocation is exhausted",
-        "exhausted": true,
-        "remaining_ratio": 0.0,
-        "last_status": 429
+        "reason": "not yet observed",
+        "exhausted": false,
+        "remaining_ratio": null,
+        "last_status": 200
       },
       {
         "scope": "Cloudflare::a86c256c3a4b",
-        "circuit": "half_open",
-        "category": "quota_exhausted",
+        "circuit": "closed",
+        "category": null,
         "retry_after_seconds": 0.0,
-        "reason": "Cloudflare Workers AI daily neuron allocation is exhausted",
-        "exhausted": true,
-        "remaining_ratio": 0.0,
-        "last_status": 429
+        "reason": "not yet observed",
+        "exhausted": false,
+        "remaining_ratio": null,
+        "last_status": 200
       },
       {
         "scope": "Gemini::686c1eb68c95",
-        "circuit": "open",
-        "category": "quota_exhausted",
-        "retry_after_seconds": 69836.9,
-        "reason": "daily/period quota exhausted; the route stays unavailable until its reset",
-        "exhausted": true,
-        "remaining_ratio": 0.0,
-        "last_status": 429
+        "circuit": "half_open",
+        "category": "rate_limit_temporary",
+        "retry_after_seconds": 0.0,
+        "reason": "temporary provider error HTTP 503",
+        "exhausted": false,
+        "remaining_ratio": null,
+        "last_status": 503
       },
       {
         "scope": "Groq::d37dcb776c4a",
         "circuit": "closed",
         "category": null,
         "retry_after_seconds": 0.0,
-        "reason": "RPD 994/1000, TPM 141/8000",
+        "reason": "RPD 999/1000, TPM 3493/8000",
         "exhausted": false,
-        "remaining_ratio": 0.017625,
+        "remaining_ratio": 0.436625,
         "last_status": 200
       },
       {
         "scope": "OpenRouterAccount::0baf2d3a933f",
-        "circuit": "half_open",
-        "category": "quota_exhausted",
+        "circuit": "closed",
+        "category": null,
         "retry_after_seconds": 0.0,
-        "reason": "OpenRouter free-model daily account quota exhausted",
-        "exhausted": true,
-        "remaining_ratio": 0.0,
+        "reason": "not yet observed",
+        "exhausted": false,
+        "remaining_ratio": null,
         "last_status": null
       },
       {
@@ -145,7 +149,7 @@
         "reason": "$100 of $100 remaining",
         "exhausted": false,
         "remaining_ratio": 1.0,
-        "last_status": 429
+        "last_status": 200
       },
       {
         "scope": "OpenRouterModel::3b9040735193",
@@ -197,22 +201,49 @@
     }
   },
   "scene_manifest": "output/scene_manifest.json",
-  "voice_narration_duration": 77.667,
+  "voice_narration_duration": 103.104,
   "voice_provider": "Speechify",
   "voice": "ken",
   "voice_model": "simba-3.5",
   "language": "en",
   "voiceover_manifest": "output/voiceover_manifest.json",
-  "cta": "The next one is waiting in our playlist The Bigger Picture in 1 Minute.",
+  "cta": "Watch the playlist The Bigger Picture in 1 Minute for more of these one minute stories.",
   "cta_verification": {
-    "text": "The next one is waiting in our playlist The Bigger Picture in 1 Minute.",
-    "end": 77.667,
+    "text": "Watch the playlist The Bigger Picture in 1 Minute for more of these one minute stories.",
+    "end": 103.104,
     "source": "appended"
   },
-  "blocked_reason": "visual providers unavailable at footage stage",
-  "failure": {
-    "error_type": "RuntimeError",
-    "error_message": "Visual services are unavailable for the footage stage: every configured visual route is disabled, cooling down, or out of quota. The run stops with a resumable status instead of skipping visual verification. Blocked routes: Groq key 1 (qwen/qwen3.8-27b) (measured remaining allowance 1.8% is below the 2% floor); OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) ($100 of $100 remaining); Gemini key 1 (gemini-3.8-flash) (daily/period quota exhausted; the route stays unavailable until its reset); Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) (Cloudflare Workers AI daily neuron allocation is exhausted); Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) (Cloudflare Workers AI daily neuron allocation is exhausted)",
-    "finished_at_epoch": 1796042162.8264415
+  "footage_discovery": "footage_discovery.json",
+  "footage_verification": "footage_verification.json",
+  "unverified_scenes": [],
+  "visual_plan": {
+    "scenes": 6,
+    "tiers": {
+      "real_footage": 6
+    },
+    "code_visuals": 0,
+    "footage_scenes": 6
+  },
+  "code_visual_share": {
+    "scenes": 6,
+    "generated": 0,
+    "footage": 6,
+    "share": 0.0,
+    "max_share": 0.6
+  },
+  "music_bed": true,
+  "sound_design": true,
+  "timeline": {
+    "duration": 103.404,
+    "fps": 30,
+    "resolution": "1080x1920",
+    "scenes": 6,
+    "footage_scenes": 6,
+    "code_visual_scenes": 0,
+    "voiceover_sentences": 11,
+    "subtitle_events": 57,
+    "sound_effects": 6,
+    "has_music": true,
+    "problems": []
   }
 }

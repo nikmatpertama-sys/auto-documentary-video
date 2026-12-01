@@ -6,9 +6,8 @@ Visual readiness (production start): 5 usable route(s).
   + Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): token and account answered
   + Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): token and account answered
 Pipeline stage started: research
-1/8 Researching credible sources for: platipus
-Research warning: Only one source article matched the topic; treat scene-level detail conservatively.
-Research complete: 1 source article(s) stored in research.json.
+1/8 Researching credible sources for: leopard
+Research complete: 4 source article(s) stored in research.json.
 Pipeline stage started: documentary_plan_generation
 2/8 Generating documentary plan from the research material...
 Quota-aware routing snapshot:
@@ -20,7 +19,7 @@ Quota-aware routing snapshot:
   - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
   Selected next: OpenRouter key 1
 Quota-aware selection: OpenRouter key 1 (best currently known capacity).
-OpenRouter key 1: OpenRouter HTTP 429: {"error":{"message":"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit","code":429,"metadata":{"headers":{"X-RateLimit-Limit":"50","X-RateLimit-Remaining":"0","X-RateLimit-Reset":"1796083200000"},"limit_source":"openrouter_free_tier_daily","remedy_hint":"Wait for the daily reset (see X-RateLimit-Reset), or purchase credits to raise your free-model daily limit.","provider_name":null,"previous_errors":[{"code":429,"message":"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credit
+OpenRouter key 1: OpenRouter returned an unreadable response: Provider response did not contain a complete JSON object.; body={'id': 'gen-1796130250-cSyczV4nG78WzpPV4UKp', 'object': 'chat.completion', 'created': 1796130250, 'model': 'liquid/lfm-3-1.7b:free', 'provider': 'Liquid', 'system_fingerprint': None, 'service_tier': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': 'We need to write a documentary script about leopard (Panthera pardus). The supplied material includes Wikipedia entries for "Leopard", "Leopard 2", and Indonesian version of Macan tutul? Actually there is duplicate. We\'ll use the English entry.\n\nWe must produce JSON with fields: title, hook, script, scenes
 Rechecking provider availability and ranking the remaining routes...
 Quota-aware routing snapshot:
   - Groq key 1: 99.8% measured (RPD 999/1000, TPM 7985/8000)
@@ -30,105 +29,1136 @@ Quota-aware routing snapshot:
   - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
   Selected next: Groq key 1
 Quota-aware selection: Groq key 1 (best currently known capacity).
-Closing CTA added to the final scene: The next one is waiting in our playlist The Bigger Picture in 1 Minute.
+Closing CTA added to the final scene: Watch the playlist The Bigger Picture in 1 Minute for more of these one minute stories.
 Documentary plan generated successfully by Groq key 1.
 Narration length is decided by the measured voice-over, not by a word count; the script is measured and extended after speech.
-Script ready: 178 words, 6 scenes.
+Script ready: 230 words, 6 scenes.
 Pipeline stage started: fact_checking
 3/8 Fact-checking claims against the research material...
 Quota-aware routing snapshot:
-  - Groq key 1: 56.5% measured (RPD 999/1000, TPM 4518/8000)
+  - Groq key 1: 43.7% measured (RPD 999/1000, TPM 3493/8000)
+  - OpenRouter key 1: 100.0% measured ($100 of $100 remaining)
   - Gemini key 1: UNKNOWN (neutral scheduling; not yet observed)
   - DeepSeek key 1: UNKNOWN (neutral scheduling; not yet observed)
   - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
   - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
-  Selected next: Groq key 1
+  Selected next: OpenRouter key 1
+claim extraction: OpenRouter key 1: OpenRouter returned an unreadable response: Provider response did not contain a complete JSON object.; body={'id': 'gen-1796130296-BFqjjAXXK1hCrvCy6zA3', 'object': 'chat.completion', 'created': 1796130296, 'model': 'nvidia/nemotron-3.5-super-vl:free', 'provider': 'Nvidia', 'system_fingerprint': None, 'service_tier': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': '{"claims":[{"claim":"The leopard, Panthera pardus, prowls from African grasslands to Asian jungles, its pale golden fur patterned with dark rosettes.","kind":"identification"},{"claim":"Born in the early Pleistocene', 'refusal': None, 'reasoning': 'The user wants me to classify every sentence from the narration into two lists: "claim
 Quota-aware routing snapshot:
-  - Groq key 1: 5.3% measured (RPD 998/1000, TPM 423/8000)
+  - Groq key 1: 43.7% measured (RPD 999/1000, TPM 3493/8000)
   - Gemini key 1: UNKNOWN (neutral scheduling; not yet observed)
   - DeepSeek key 1: UNKNOWN (neutral scheduling; not yet observed)
   - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
   - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
   Selected next: Gemini key 1
 Temporary AI service issue; retrying once in 5s...
-fact check: Gemini key 1: Gemini HTTP 429: {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 19h26m19.329449533s.",     "status": "RESOURCE_EXHAUSTED",     "details": [       {         "@type": "type.googleapis.com/google.rpc.Hel
+claim extraction: Gemini key 1: Gemini HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
 Quota-aware routing snapshot:
-  - Groq key 1: 5.3% measured (RPD 998/1000, TPM 423/8000)
+  - Groq key 1: 43.7% measured (RPD 999/1000, TPM 3493/8000)
   - DeepSeek key 1: UNKNOWN (neutral scheduling; not yet observed)
   - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
   - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
   Selected next: DeepSeek key 1
-fact check: DeepSeek key 1: DeepSeek HTTP 402: {"error":{"message":"Insufficient Balance (request_id: 07c9a4bf-ad6e-49d0-b754-23bb406ad47b)","type":"insufficient_balance_error","param":null,"code":"invalid_request_error"}}
+claim extraction: DeepSeek key 1: DeepSeek HTTP 402: {"error":{"message":"Insufficient Balance (request_id: 77e48b12-7cf8-42b4-a4cc-4ae2f8b0dbe5)","type":"insufficient_balance_error","param":null,"code":"insufficient_balance_error"}}
 Quota-aware routing snapshot:
-  - Groq key 1: 5.3% measured (RPD 998/1000, TPM 423/8000)
+  - Groq key 1: 43.7% measured (RPD 999/1000, TPM 3493/8000)
   - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
   - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
   Selected next: Cloudflare AI key pair 1
-fact check: Cloudflare AI key pair 1: Cloudflare AI HTTP 429: {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage. (7d901972-2154-4e9c-b90b-6f342e41a2c1)","code":4006}],"success":false,"result":{},"messages":[]}
 Quota-aware routing snapshot:
-  - Groq key 1: 5.3% measured (RPD 998/1000, TPM 423/8000)
+  - Groq key 1: 43.7% measured (RPD 999/1000, TPM 3493/8000)
+  - OpenRouter key 1: 100.0% measured ($100 of $100 remaining)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1
+fact check: OpenRouter key 1: OpenRouter returned an unreadable response: Provider response did not contain a complete JSON object.; body={'id': 'gen-1796130486-44D9ErUUmWQOK3bKYMtB', 'object': 'chat.completion', 'created': 1796130486, 'model': 'nvidia/nemotron-3.5-super-vl:free', 'provider': 'Nvidia', 'system_fingerprint': None, 'service_tier': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': 'The user wants me to act as a strict documentary fact-checker. I need to verify 8 claims against the provided source material and return exactly one JSON object with no markdown.\n\nLet me analyze each claim against the source material:\n\nSource material available:\n- S1: [en] Leopard (https://en.
+Quota-aware routing snapshot:
+  - Groq key 1: 43.7% measured (RPD 999/1000, TPM 3493/8000)
+  - Gemini key 1: UNKNOWN (neutral scheduling; temporary provider error HTTP 503)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Gemini key 1
+Temporary AI service issue; retrying once in 5s...
+fact check: Gemini key 1: Gemini HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
+Quota-aware routing snapshot:
+  - Groq key 1: 43.7% measured (RPD 999/1000, TPM 3493/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
   - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
   Selected next: Cloudflare AI key pair 2
-fact check: Cloudflare AI key pair 2: Cloudflare AI HTTP 429: {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage. (d451cb3e-6f18-4db2-a539-69cae33212f5)","code":4006}],"success":false,"result":{},"messages":[]}
-Quota-aware routing snapshot:
-  - Groq key 1: 5.3% measured (RPD 998/1000, TPM 423/8000)
-  Selected next: Groq key 1
-fact check: Groq key 1: Groq HTTP 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6903, Requested 6243. Please try again in 38.595s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing","type":"tokens","code":"rate_limit_exceeded"}} 
-fact check: providers are rate limited for 39s; waiting before one more attempt.
-Claim evidence retrieval found no new passage for 1 rejected claim(s); keeping the original verdicts.
-Fact check: 4 supported (4 with a cited source), 1 unsupported, 0 contradicted (overall revise); sentence coverage 100%.
-Quota-aware routing snapshot:
-  - Groq key 1: 58.1% measured (RPD 997/1000, TPM 4649/8000)
-  Selected next: Groq key 1
-Closing CTA added to the final scene: The next one is waiting in our playlist The Bigger Picture in 1 Minute.
-Quota-aware routing snapshot:
-  - Groq key 1: 11.3% measured (RPD 996/1000, TPM 902/8000)
-  Selected next: Groq key 1
-claim extraction: Groq key 1: Groq HTTP 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7993, Requested 5388. Please try again in 40.3575s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing","type":"tokens","code":"rate_limit_exceeded"}} 
-claim extraction: providers are rate limited for 40s; waiting before one more attempt.
-Quota-aware routing snapshot:
-  - Groq key 1: 15.7% measured (RPD 995/1000, TPM 1255/8000)
-  Selected next: Groq key 1
-fact-check re-verification: Groq key 1: Groq HTTP 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4918, Requested 5111. Please try again in 15.2175s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing","type":"tokens","code":"rate_limit_exceeded"}} 
-fact-check re-verification: providers are rate limited for 15s; waiting before one more attempt.
-Fact check after repair 1: 5 supported, 0 unsupported, 0 contradicted.
-Fact check stored in fact_check.json (overall pass, 5 claim(s) checked).
+Fact check: 8 supported (8 with a cited source), 0 unsupported, 0 contradicted (overall pass); sentence coverage 100%.
+Fact check stored in fact_check.json (overall pass, 8 claim(s) checked).
 Pipeline stage started: voiceover_and_subtitle_generation
 4/8 Generating the verified voice-over and subtitles...
 Speechify catalogue name lookup failed on key slot 1: HTTP 403
 Speechify catalogue name lookup failed on key slot 1: HTTP 403
-Speechify VO sentence 1/8 rendered (3.84s).
-Speechify VO sentence 2/8 rendered (5.58s).
-Speechify VO sentence 3/8 rendered (8.50s).
-Speechify VO sentence 4/8 rendered (11.94s).
-Speechify VO sentence 5/8 rendered (15.93s).
-Speechify VO sentence 6/8 rendered (10.49s).
-Speechify VO sentence 7/8 rendered (12.67s).
-Speechify VO sentence 8/8 rendered (5.47s).
+Speechify VO sentence 1/11 rendered (4.35s).
+Speechify VO sentence 2/11 rendered (8.85s).
+Speechify VO sentence 3/11 rendered (12.13s).
+Speechify VO sentence 4/11 rendered (11.39s).
+Speechify VO sentence 5/11 rendered (8.13s).
+Speechify VO sentence 6/11 rendered (11.59s).
+Speechify VO sentence 7/11 rendered (13.21s).
+Speechify VO sentence 8/11 rendered (11.21s).
+Speechify VO sentence 9/11 rendered (8.48s).
+Speechify VO sentence 10/11 rendered (4.31s).
+Speechify VO sentence 11/11 rendered (5.28s).
 Voice-over provider: Speechify (model simba-3.5, voice ken, locale en-US).
-VO audio check: 77.97s, mean -17.6 dBFS, peak -3.0 dBFS
-VO timeline ready: 77.97s (minimum 70s; no maximum duration).
-CTA verified in the audio: final spoken sentence ends at 77.67s (playlist The Bigger Picture in 1 Minute).
-Voice-over verified: 77.67s of narration (minimum 70s), ending with the spoken CTA: The next one is waiting in our playlist The Bigger Picture in 1 Minute.
+VO audio check: 103.40s, mean -17.5 dBFS, peak -3.0 dBFS
+VO timeline ready: 103.40s (minimum 70s; no maximum duration).
+CTA verified in the audio: final spoken sentence ends at 103.10s (playlist The Bigger Picture in 1 Minute).
+Voice-over verified: 103.10s of narration (minimum 70s), ending with the spoken CTA: Watch the playlist The Bigger Picture in 1 Minute for more of these one minute stories.
 Pipeline stage started: footage_search_download_and_visual_verification
 5/8 Searching, downloading and visually verifying footage...
 Footage request budget for 6 scene(s): Coverr=30, Internet Archive=240, Wikimedia Commons=200, NASA=240, Web Search=88, Google Search=58. Cached searches do not consume it.
 Footage discovery priority: Coverr native-vertical API -> Internet Archive -> Wikimedia Commons -> NASA -> Google Search direct reusable-video files. Coverr vertical/free/non-AI search is enabled via COVERR_API_KEY. Pexels/Pixabay remain disabled unless explicitly enabled.
 Visual verification enabled with automatic failover: Groq (1 key(s), qwen/qwen3.8-27b) -> OpenRouter (1 key(s), nvidia/nemotron-3.5-super-vl:free) -> OpenRouter backup model (google/gemma-4-31b-it:free) -> Gemini (1 key(s), gemini-3.8-flash) -> Cloudflare Workers AI (2 key pair(s), @cf/meta/llama-3.2-11b-vision-instruct). Minimum confidence=0.72.
-Visual readiness (footage stage): 0 usable route(s), 5 unavailable.
-  - Groq key 1 (qwen/qwen3.8-27b): measured remaining allowance 1.8% is below the 2% floor
-  - OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free): $100 of $100 remaining
-  - Gemini key 1 (gemini-3.8-flash): daily/period quota exhausted; the route stays unavailable until its reset
-  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): Cloudflare Workers AI daily neuron allocation is exhausted
-  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): Cloudflare Workers AI daily neuron allocation is exhausted
-Traceback (most recent call last):
-  File "/home/runner/work/auto-documentary-video/auto-documentary-video/main.py", line 11461, in run_with_diagnostics
-    main()
-  File "/home/runner/work/auto-documentary-video/auto-documentary-video/main.py", line 11283, in main
-    fetch_footage(plan)
-  File "/home/runner/work/auto-documentary-video/auto-documentary-video/main.py", line 7994, in fetch_footage
-    visual_readiness_preflight("footage stage")
-  File "/home/runner/work/auto-documentary-video/auto-documentary-video/main.py", line 7901, in visual_readiness_preflight
-    raise RuntimeError(
-RuntimeError: Visual services are unavailable for the footage stage: every configured visual route is disabled, cooling down, or out of quota. The run stops with a resumable status instead of skipping visual verification. Blocked routes: Groq key 1 (qwen/qwen3.8-27b) (measured remaining allowance 1.8% is below the 2% floor); OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) ($100 of $100 remaining); Gemini key 1 (gemini-3.8-flash) (daily/period quota exhausted; the route stays unavailable until its reset); Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) (Cloudflare Workers AI daily neuron allocation is exhausted); Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) (Cloudflare Workers AI daily neuron allocation is exhausted)
+Visual readiness (footage stage): 5 usable route(s).
+  + Groq key 1 (qwen/qwen3.8-27b): used the measurements recorded earlier in this run
+  + OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free): used the measurements recorded earlier in this run
+  + Gemini key 1 (gemini-3.8-flash): used the measurements recorded earlier in this run
+  + Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): used the measurements recorded earlier in this run
+  + Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): used the measurements recorded earlier in this run
+Scene 1: semantic research plan (7 visual need(s)) added 3 need-specific query variant(s).
+Scene 1: applying metadata anchors independently to each of 8 search variants.
+  Coverr: 0 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'leopard forest' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'forest' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: relaxed query 'leopard' produced 1 candidate(s).
+  Internet Archive: 1 candidate(s); source result cached.
+  Wikimedia Commons: 3 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: 8 video candidate(s).
+  Library of Congress: 8 candidate(s); source result cached.
+Openverse temporarily unavailable; persisted cooldown for 60s.
+  Openverse search unavailable for 'leopard forest': 404 Client Error: Not Found for url: https://api.openverse.org/v1/videos/?q=leopard+forest&page_size=10&license_type=commercial%2Cmodification
+  DuckDuckGo web discovery returned no usable result page (unknown).
+  Google web discovery returned no usable result page (unknown).
+  Web Search: 0 candidate(s); source result cached.
+  DuckDuckGo web discovery returned no usable result page (unknown).
+  Google web discovery returned no usable result page (unknown).
+  Google Search: 0 candidate(s); source result cached.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'forest leopard' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'forest' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: 3 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+Library of Congress temporarily unavailable; persisted cooldown for 60s.
+Library of Congress temporarily unavailable; persisted cooldown for 60s.
+  Library of Congress search unavailable for 'forest leopard': HTTPSConnectionPool(host='www.loc.gov', port=443): Read timed out. (read timeout=35)
+  Openverse: skipped during persisted cooldown (15s remaining); no stale cache available.
+  DuckDuckGo web discovery returned no usable result page (unknown).
+  Google web discovery returned no usable result page (unknown).
+  Web Search: 0 candidate(s); source result cached.
+  DuckDuckGo web discovery returned no usable result page (unknown).
+Web Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+  Google web discovery unavailable (rate_limited): 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Dforest%2Bleopard%2Bvideo%2B%2528%2522creative%2Bcommons
+  Google Search: 0 candidate(s); source result cached.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'forests leopard' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'forests' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: 3 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (49s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (4s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (87s remaining); no stale cache available.
+Google Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+Google Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+  Google Search search unavailable for 'forests leopard': 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Dforests%2Bleopard%2Bfiletype%253Amp4%2B%2528%2522public%2Bdomain%2522%2BOR%2B%2522Creative%2BCommons%2522%2BOR%2BCC0%2BOR%2B%2522CC%2BBY%2522%2529%26num%3D30%26filter%3D0&q=EgSshCxQGOqOu9gGIjDcWzEL08FtZ75NGeMCMiVU-MUzMLEnAx33Q3cQHruffloX-NcJihmWSaBPY1aa8zoyAnJSWgFDYKzuvvzMo9vTzAE
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'forest' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: 18 candidate(s); source result cached.
+  NASA: 6 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (41s remaining); no stale cache available.
+Openverse temporarily unavailable; persisted cooldown for 60s.
+  Openverse search unavailable for 'forest': 404 Client Error: Not Found for url: https://api.openverse.org/v1/videos/?q=forest&page_size=10&license_type=commercial%2Cmodification
+  Web Search: skipped during persisted cooldown (79s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (82s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'leopard rocky outcrop' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'leopard rocky' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: relaxed query 'leopard' produced 1 candidate(s).
+  Internet Archive: 1 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'leopard' produced 20 candidate(s).
+  Wikimedia Commons: 20 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (34s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (53s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (72s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (75s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 1 candidate(s); source result cached.
+  Wikimedia Commons: 20 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (32s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (51s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (70s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (73s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'leopard close' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: relaxed query 'leopard' produced 1 candidate(s).
+  Internet Archive: 1 candidate(s); source result cached.
+  Wikimedia Commons: 1 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (30s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (49s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (68s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (71s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'leopard habitat wide shot' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'leopard habitat wide' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'leopard habitat' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: 0 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (23s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (42s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (61s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (64s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+Scene 1: footage discovery summary — strict=93, relaxed=0, ranked=18, partial-metadata-for-visual-review=0, visual-check-limit=26; filtered=metadata:193, resolution:4, relevance:12, context:6
+Scene 1: portrait metadata hints=0; orientation deferred to downloaded-file ffprobe=6.
+Scene 1: 43 metadata-qualified candidate(s) across 8 search variants; checking up to 9 candidates.
+  Candidate rank 1: Wikimedia Commons ID=106195527 score=0.97 match=1/1 query='leopard' metadata=File:Leopard (Panthera pardus) female resting in a tree ....webm H1-2 Road near Kruger Plaques, Kruger NP, SOUTH AFRICA 2010 in South Africa Leopards in trees
+  Candidate rank 2: NASA ID=GSFC_20180427_Landsat_m12051_Forest_Dynamics score=0.92 match=1/1 query='forest' metadata=25 Years of Forest Dynamics Forests are living, ever changing ecosystems, affected by aging, natural disasters and human interventions.   Annual maps of the low
+  Candidate rank 3: Pixabay ID=244920 score=0.81 match=2/2 query='leopard forest' metadata=tiger, animal, wildlife, safari, africa, hunting, leopard, wilderness, forest, trees, woods, landscape, path, sunrise, sunlight, nature https://pixabay.com/vide
+  Candidate rank 4: Wikimedia Commons ID=170025890 score=0.90 match=1/1 query='forest' metadata=File:A drive through Kalinzu central forest reserve in Mitooma District.webm A drive through Kalinzu central forest reserve in Mitooma District 
+  Candidate rank 5: NASA ID=GSFC_20140908_Mapping_m11633_Alaska score=0.58 match=1/1 query='forest' metadata=Mapping Alaska's Forests NASA and the U.S. Forest Service are surveying the forests of Interior Alaska. The airborne study using an advanced instrument will cre
+Scene 1: candidate download budget=900 MB (metadata relevance 0.97).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 43.7% measured (RPD 999/1000, TPM 3493/8000)
+  - OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free): 100.0% measured ($100 of $100 remaining)
+  - OpenRouter key 1 (google/gemma-4-31b-it:free): 100.0% measured ($100 of $100 remaining)
+  - Gemini key 1 (gemini-3.8-flash): UNKNOWN (neutral scheduling; temporary provider error HTTP 503)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free)
+Visual verifier: quota-aware selection -> OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) (attempt 1/3)...
+Visual verifier: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) returned PASS (0.94).
+Scene 1: visual check 1/9 via OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) — PASS (0.94): The frames clearly show a leopard resting in a tree, matching the primary visual query and narration; metadata identifies the subject as Panthera pardus in South Africa, supporting the geographic claim.
+Quota-aware routing snapshot:
+  - Groq crop tracker key 1 (qwen/qwen3.8-27b): 43.7% measured (RPD 999/1000, TPM 3493/8000)
+  - OpenRouter crop tracker key 1 (nvidia/nemotron-3.5-super-vl:free): 100.0% measured ($100 of $100 remaining)
+  - OpenRouter crop tracker key 1 (google/gemma-4-31b-it:free): 100.0% measured ($100 of $100 remaining)
+  - Gemini crop tracker key 1 (gemini-3.8-flash): UNKNOWN (neutral scheduling; temporary provider error HTTP 503)
+  Selected next: OpenRouter crop tracker key 1 (nvidia/nemotron-3.5-super-vl:free)
+Crop planner: OpenRouter crop tracker key 1 (nvidia/nemotron-3.5-super-vl:free) receives 6 sampled frame(s) in 2 request(s) of at most 4 image(s).
+Vertical framing: OpenRouter crop tracker key 1 (nvidia/nemotron-3.5-super-vl:free) kept the whole frame for 'leopard resting in a tree'; a 9:16 crop would have cut the subject (Sample 1: the subject spans 55% of the frame width, wider than the 32% a 9:16 crop keeps, so the whole frame is shown instead of cutting the subject.).
+Scene 1: post-crop verification via whole-frame fit (no crop) — PASS (0.94): The complete frame is rendered, so no verified content is cut away.
+Scene 1: accepted Wikimedia Commons metadata=0.97, visual confidence=0.94 — File:Leopard (Panthera pardus) female resting in a tree ....webm H1-2 Road near Kruger Plaques, Kruger NP, SOUTH AFRICA 2010 in South Africa
+Scene 2: semantic research plan (5 visual need(s)) added 3 need-specific query variant(s).
+Scene 2: applying metadata anchors independently to each of 8 search variants.
+  Coverr: 0 candidate(s); source result cached.
+  Internet Archive: 1 candidate(s); source result cached.
+  Wikimedia Commons: 1 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (4s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (23s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (42s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (45s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 1 candidate(s); source result cached.
+  Wikimedia Commons: 19 candidate(s); source result cached.
+  NASA: 6 candidate(s); source result cached.
+  Library of Congress: 8 video candidate(s).
+  Library of Congress: 8 candidate(s); source result cached.
+Openverse temporarily unavailable; persisted cooldown for 60s.
+  Openverse search unavailable for 'african': 404 Client Error: Not Found for url: https://api.openverse.org/v1/videos/?q=african&page_size=10&license_type=commercial%2Cmodification
+  Web Search: skipped during persisted cooldown (0s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (3s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 1 candidate(s); source result cached.
+  Wikimedia Commons: 11 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+Library of Congress temporarily unavailable; persisted cooldown for 60s.
+Library of Congress temporarily unavailable; persisted cooldown for 60s.
+  Library of Congress search unavailable for 'african savanna': HTTPSConnectionPool(host='www.loc.gov', port=443): Read timed out. (read timeout=35)
+  Openverse: skipped during persisted cooldown (23s remaining); no stale cache available.
+  DuckDuckGo web discovery returned no usable result page (unknown).
+  Google web discovery returned no usable result page (unknown).
+  Web Search: 0 candidate(s); source result cached.
+  DuckDuckGo web discovery returned no usable result page (unknown).
+  Google web discovery returned no usable result page (unknown).
+  Google Search: 0 candidate(s); source result cached.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'savanna landscape african' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'savanna landscape' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'savanna' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: 1 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (49s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (12s remaining); no stale cache available.
+  DuckDuckGo web discovery returned no usable result page (unknown).
+  Google web discovery returned no usable result page (unknown).
+  Web Search: 0 candidate(s); source result cached.
+  DuckDuckGo web discovery returned no usable result page (unknown).
+Web Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+  Google web discovery unavailable (rate_limited): 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Dsavanna%2Blandscape%2Bafrican%2Bvideo%2B%2528%2522creat
+  Google Search: 0 candidate(s); source result cached.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'eurasian mountain range' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'eurasian mountain' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'range' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'eurasian mountain' produced 2 candidate(s).
+  Wikimedia Commons: 2 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (35s remaining); no stale cache available.
+Openverse temporarily unavailable; persisted cooldown for 60s.
+  Openverse search unavailable for 'eurasian mountain range': 404 Client Error: Not Found for url: https://api.openverse.org/v1/videos/?q=eurasian+mountain+range&page_size=10&license_type=commercial%2Cmodification
+  Web Search: skipped during persisted cooldown (84s remaining); no stale cache available.
+Google Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+Google Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+  Google Search search unavailable for 'eurasian mountain range': 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Deurasian%2Bmountain%2Brange%2Bfiletype%253Amp4%2B%2528%2522public%2Bdomain%2522%2BOR%2B%2522Creative%2BCommons%2522%2BOR%2BCC0%2BOR%2B%2522CC%2BBY%2522%2529%26num%3D30%26filter%3D0&q=EgSshCxQGP-Pu9gGIjB7sKkHCuDYKvbowKuD2s2qbGOmjDdTq2nLDq1cFI3nTulal_hf_PTqHlnIpGySMgMyAnJSWgFDYN68kf6RhsyluQE
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'range eurasian mountain' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'range eurasian' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'range' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'range eurasian' produced 1 candidate(s).
+  Wikimedia Commons: 1 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (29s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (54s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (78s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (84s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 1 cached candidate(s) (independent source cache, age 2m).
+  Wikimedia Commons: 1 cached candidate(s) (independent source cache, age 2m).
+  NASA: 0 cached candidate(s) (independent source cache, age 2m).
+  Library of Congress: skipped during persisted cooldown (29s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (54s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (78s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (84s remaining); no stale cache available.
+  Pixabay: 25 cached candidate(s) (independent source cache, age 2m).
+  Internet Archive: 30 item(s) matched 'silent shadow close' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'silent shadow' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'silent' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: 1 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (26s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (51s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (75s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (81s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+Scene 2: footage discovery summary — strict=244, relaxed=0, ranked=17, partial-metadata-for-visual-review=1, visual-check-limit=26; filtered=metadata:11, resolution:13, duration:1, relevance:65, context:27, license:7
+Scene 2: portrait metadata hints=1; orientation deferred to downloaded-file ffprobe=5.
+Scene 2: 59 metadata-qualified candidate(s) across 8 search variants; checking up to 8 candidates.
+  Candidate rank 1: Wikimedia Commons ID=188213396 score=0.90 match=1/1 query='african' metadata=File:Large herd of African buffaloes in the Maasai Mara National Reserve.webm A short video clip showing a very large herd of African buffaloes (Syncerus caffer
+  Candidate rank 2: NASA ID=NASA’s SpaceX Crew-1 post-flight presentation from the National Museum of African American History and Culture score=0.90 match=1/1 query='african' metadata=NASA’s SpaceX Crew-1 post-flight presentation from the National Museum of African American History and Culture  Crew-1 National Museum of African American Histo
+  Candidate rank 3: Pixabay ID=292151 score=0.78 match=1/1 query='african' metadata=elephants, sunset, savannah, tanzania, zanzibar, safari, african sunset, elephant, travel, africa https://pixabay.com/videos/id-292151/
+  Candidate rank 4: Wikimedia Commons ID=55147504 score=0.90 match=1/1 query='african' metadata=File:African Rhythm.webm This is an image from Dance of Nigeria Videos from Nigeria
+  Candidate rank 5: NASA ID=BHM_2021_Teams_Event_Dr.Pamela_McCauley score=0.58 match=1/1 query='african' metadata=Black History Month Program 2021 Theme: Representation, Identity, and Diversity: Together We Achieve Honoring MSFC’s African American Leaders and Featuring Keyn
+Scene 2: candidate download budget=900 MB (metadata relevance 0.90).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 43.7% measured (RPD 999/1000, TPM 3493/8000)
+  - OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free): 100.0% measured ($100 of $100 remaining)
+  - OpenRouter key 1 (google/gemma-4-31b-it:free): 100.0% measured ($100 of $100 remaining)
+  - Gemini key 1 (gemini-3.8-flash): UNKNOWN (neutral scheduling; temporary provider error HTTP 503)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1 (google/gemma-4-31b-it:free)
+Visual verifier: quota-aware selection -> OpenRouter key 1 (google/gemma-4-31b-it:free) (attempt 1/3)...
+Visual verifier OpenRouter key 1 (google/gemma-4-31b-it:free) returned HTTP 429; temporary rate limit; retry after provider reset. It will be reconsidered after 45s. Detail: OpenRouter visual verification HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"Google AI Studio","is_byok":false,"provider_error_code":"429","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your ow
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 43.7% measured (RPD 999/1000, TPM 3493/8000)
+  - Gemini key 1 (gemini-3.8-flash): UNKNOWN (neutral scheduling; temporary provider error HTTP 503)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Gemini key 1 (gemini-3.8-flash)
+Visual verifier: quota-aware selection -> Gemini key 1 (gemini-3.8-flash) (attempt 1/3)...
+Temporary AI service issue; retrying once in 5s...
+Visual verifier Gemini key 1 (gemini-3.8-flash) returned HTTP 503; temporary provider HTTP 503. It will be reconsidered after 20s. Detail: Gemini visual verification HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 43.7% measured (RPD 999/1000, TPM 3493/8000)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)
+Visual verifier: quota-aware selection -> Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
+Visual verifier: Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) returned PASS (0.90).
+Scene 2: visual check 1/8 via Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) — PASS (0.90): the image shows a herd of buffalo in a grassy field with a blue sky and white clouds in the background, which is consistent with an African savanna landscape.
+Scene 2: accepted Wikimedia Commons metadata=0.90, visual confidence=0.9 — File:Large herd of African buffaloes in the Maasai Mara National Reserve.webm A short video clip showing a very large herd of African buffal
+Scene 3: semantic research plan (7 visual need(s)) added 3 need-specific query variant(s).
+Scene 3: applying metadata anchors independently to each of 8 search variants.
+  Coverr: 0 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'leopard side view' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'leopard side' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: relaxed query 'leopard' produced 1 candidate(s).
+  Internet Archive: 1 candidate(s); source result cached.
+  Wikimedia Commons: 1 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (3s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (27s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (52s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (58s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 1 cached candidate(s) (independent source cache, age 3m).
+  Wikimedia Commons: 20 cached candidate(s) (independent source cache, age 3m).
+  NASA: 0 cached candidate(s) (independent source cache, age 3m).
+  Library of Congress: skipped during persisted cooldown (2s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (27s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (51s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (58s remaining); no stale cache available.
+  Pixabay: 25 cached candidate(s) (independent source cache, age 3m).
+  Internet Archive: 30 item(s) matched 'leopard side' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: relaxed query 'leopard' produced 1 candidate(s).
+  Internet Archive: 1 candidate(s); source result cached.
+  Wikimedia Commons: 1 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (0s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (25s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (50s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (56s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'side view leopard' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'side view' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'side' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: 1 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: 0 candidate(s); source result cached.
+Openverse temporarily unavailable; persisted cooldown for 60s.
+  Openverse search unavailable for 'side view leopard': 404 Client Error: Not Found for url: https://api.openverse.org/v1/videos/?q=side+view+leopard&page_size=10&license_type=commercial%2Cmodification
+  Web Search: skipped during persisted cooldown (15s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (21s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'leopard profile silhouette' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'leopard profile' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: relaxed query 'leopard' produced 1 candidate(s).
+  Internet Archive: 1 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'leopard' produced 20 candidate(s).
+  Wikimedia Commons: 20 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+Library of Congress rate-limited; persisted cooldown for 1200s (Retry-After respected when supplied).
+Library of Congress rate-limited; persisted cooldown for 1200s (Retry-After respected when supplied).
+  Library of Congress search unavailable for 'leopard profile silhouette': 429 Client Error: Too Many Requests for url: https://www.loc.gov/search/?q=leopard+profile+silhouette&fo=json&fa=online-format%3Avideo&c=8
+  Openverse: skipped during persisted cooldown (53s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (8s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (14s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'leopard profile' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: relaxed query 'leopard' produced 1 candidate(s).
+  Internet Archive: 1 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'leopard' produced 20 candidate(s).
+  Wikimedia Commons: 20 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (1196s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (49s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (4s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (10s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 1 cached candidate(s) (independent source cache, age 4m).
+  Wikimedia Commons: 1 cached candidate(s) (independent source cache, age 4m).
+  NASA: 0 cached candidate(s) (independent source cache, age 4m).
+  Library of Congress: skipped during persisted cooldown (1196s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (49s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (4s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (10s remaining); no stale cache available.
+  Pixabay: 25 cached candidate(s) (independent source cache, age 3m).
+  Internet Archive: 0 cached candidate(s) (independent source cache, age 3m).
+  Wikimedia Commons: 0 cached candidate(s) (independent source cache, age 3m).
+  NASA: 0 cached candidate(s) (independent source cache, age 3m).
+  Library of Congress: skipped during persisted cooldown (1196s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (49s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (4s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (10s remaining); no stale cache available.
+  Pixabay: 25 cached candidate(s) (independent source cache, age 3m).
+Scene 3: strict metadata produced 10 candidates; running a second, AI-gated discovery pass with softer metadata matching.
+  Internet Archive: 1 cached candidate(s) (independent source cache, age 1m).
+  Wikimedia Commons: 1 cached candidate(s) (independent source cache, age 1m).
+  NASA: 0 cached candidate(s) (independent source cache, age 1m).
+  Library of Congress: skipped during persisted cooldown (1196s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (49s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (4s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (10s remaining); no stale cache available.
+  Pixabay: 25 cached candidate(s) (independent source cache, age 1m).
+  Internet Archive: 1 cached candidate(s) (independent source cache, age 4m).
+  Wikimedia Commons: 20 cached candidate(s) (independent source cache, age 4m).
+  NASA: 0 cached candidate(s) (independent source cache, age 4m).
+  Library of Congress: skipped during persisted cooldown (1196s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (49s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (4s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (10s remaining); no stale cache available.
+  Pixabay: 25 cached candidate(s) (independent source cache, age 4m).
+  Internet Archive: 1 cached candidate(s) (independent source cache, age 1m).
+  Wikimedia Commons: 1 cached candidate(s) (independent source cache, age 1m).
+  NASA: 0 cached candidate(s) (independent source cache, age 1m).
+  Library of Congress: skipped during persisted cooldown (1196s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (49s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (4s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (10s remaining); no stale cache available.
+  Pixabay: 25 cached candidate(s) (independent source cache, age 1m).
+  Internet Archive: 0 cached candidate(s) (independent source cache, age 1m).
+  Wikimedia Commons: 1 cached candidate(s) (independent source cache, age 1m).
+  NASA: 0 cached candidate(s) (independent source cache, age 1m).
+  Library of Congress: 0 cached candidate(s) (independent source cache, age 0m).
+  Openverse: skipped during persisted cooldown (49s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (4s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (10s remaining); no stale cache available.
+  Pixabay: 25 cached candidate(s) (independent source cache, age 0m).
+  Internet Archive: 1 cached candidate(s) (independent source cache, age 0m).
+  Wikimedia Commons: 20 cached candidate(s) (independent source cache, age 0m).
+  NASA: 0 cached candidate(s) (independent source cache, age 0m).
+  Library of Congress: skipped during persisted cooldown (1196s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (49s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (4s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (10s remaining); no stale cache available.
+  Pixabay: 25 cached candidate(s) (independent source cache, age 0m).
+  Internet Archive: 1 cached candidate(s) (independent source cache, age 0m).
+  Wikimedia Commons: 20 cached candidate(s) (independent source cache, age 0m).
+  NASA: 0 cached candidate(s) (independent source cache, age 0m).
+  Library of Congress: skipped during persisted cooldown (1196s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (49s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (4s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (10s remaining); no stale cache available.
+  Pixabay: 25 cached candidate(s) (independent source cache, age 0m).
+  Internet Archive: 1 cached candidate(s) (independent source cache, age 4m).
+  Wikimedia Commons: 1 cached candidate(s) (independent source cache, age 4m).
+  NASA: 0 cached candidate(s) (independent source cache, age 4m).
+  Library of Congress: skipped during persisted cooldown (1196s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (49s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (4s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (10s remaining); no stale cache available.
+  Pixabay: 25 cached candidate(s) (independent source cache, age 4m).
+  Internet Archive: 0 cached candidate(s) (independent source cache, age 3m).
+  Wikimedia Commons: 0 cached candidate(s) (independent source cache, age 3m).
+  NASA: 0 cached candidate(s) (independent source cache, age 3m).
+  Library of Congress: skipped during persisted cooldown (1196s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (49s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (4s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (10s remaining); no stale cache available.
+  Pixabay: 25 cached candidate(s) (independent source cache, age 3m).
+Scene 3: footage discovery summary — strict=534, relaxed=0, ranked=10, partial-metadata-for-visual-review=0, visual-check-limit=26; filtered=relevance:202, context:14
+Scene 3: portrait metadata hints=0; orientation deferred to downloaded-file ffprobe=6.
+Scene 3: 33 metadata-qualified candidate(s) across 8 search variants; checking up to 6 candidates.
+  Candidate rank 1: Wikimedia Commons ID=139988166 score=0.90 match=1/1 query='leopard' metadata=File:Day 40 - Leopard (Panthera pardus) male licking its fur, after killing a warthog ....webm S114 Road East of Afsaal, Kruger NP, Mpumalanga, SOUTH AFRICA 
+  Candidate rank 2: Pixabay ID=92327 score=0.76 match=1/1 query='leopard' metadata=leopard, cub, leopard baby, wildcat, dangerous, quickly, predator, zoo, wildlife, zoo hague, slow motion https://pixabay.com/videos/id-92327/
+  Candidate rank 3: Wikimedia Commons ID=42635414 score=0.90 match=1/1 query='leopard' metadata=File:Female leopard (Panthera pardus) with two cubs.webm Female leopard ( Panthera pardus ) with two cubs. Filmed in S125 Road South of Satara, Kruger National 
+  Candidate rank 4: Pixabay ID=216163 score=0.76 match=1/1 query='leopard' metadata=leopard, tree, wild, animal, nature https://pixabay.com/videos/id-216163/
+  Candidate rank 5: Wikimedia Commons ID=197226364 score=0.90 match=1/1 query='leopard' metadata=File:Leopard (Panthera pardus), in Uttarakhand, India.webm Leopard (Panthera pardus), in Rajaji Tiger Reserve, Uttarakhand, India 
+Scene 3: candidate download budget=900 MB (metadata relevance 0.90).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 43.7% measured (RPD 999/1000, TPM 3493/8000)
+  - OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free): 100.0% measured ($100 of $100 remaining)
+  - OpenRouter key 1 (google/gemma-4-31b-it:free): 100.0% measured ($100 of $100 remaining)
+  - Gemini key 1 (gemini-3.8-flash): UNKNOWN (neutral scheduling; temporary provider error HTTP 503)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free)
+Visual verifier: quota-aware selection -> OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) (attempt 1/3)...
+Visual verifier: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) returned PASS (0.94).
+Scene 3: visual check 1/6 via OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) — PASS (0.94): The frames clearly show a leopard in side view lying on dirt and licking its fur, matching the primary visual query and narration; metadata identifies the subject as Panthera pardus in Kruger NP, South Africa.
+Quota-aware routing snapshot:
+  - Groq crop tracker key 1 (qwen/qwen3.8-27b): 43.7% measured (RPD 999/1000, TPM 3493/8000)
+  - OpenRouter crop tracker key 1 (nvidia/nemotron-3.5-super-vl:free): 100.0% measured ($100 of $100 remaining)
+  - OpenRouter crop tracker key 1 (google/gemma-4-31b-it:free): 100.0% measured ($100 of $100 remaining)
+  - Gemini crop tracker key 1 (gemini-3.8-flash): UNKNOWN (neutral scheduling; temporary provider error HTTP 503)
+  Selected next: OpenRouter crop tracker key 1 (google/gemma-4-31b-it:free)
+Crop planner: OpenRouter crop tracker key 1 (google/gemma-4-31b-it:free) receives 6 sampled frame(s) in 2 request(s) of at most 4 image(s).
+Crop planner OpenRouter crop tracker key 1 (google/gemma-4-31b-it:free) failed (rate_limit_temporary): OpenRouter visual verification HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"Google AI Studio","is_byok":false,"provider_error_code":"429","limit_source":"u
+Quota-aware routing snapshot:
+  - Groq crop tracker key 1 (qwen/qwen3.8-27b): 43.7% measured (RPD 999/1000, TPM 3493/8000)
+  - OpenRouter crop tracker key 1 (nvidia/nemotron-3.5-super-vl:free): 100.0% measured ($100 of $100 remaining)
+  - Gemini crop tracker key 1 (gemini-3.8-flash): UNKNOWN (neutral scheduling; temporary provider error HTTP 503)
+  Selected next: OpenRouter crop tracker key 1 (nvidia/nemotron-3.5-super-vl:free)
+Crop planner: OpenRouter crop tracker key 1 (nvidia/nemotron-3.5-super-vl:free) receives 6 sampled frame(s) in 2 request(s) of at most 4 image(s).
+Vertical framing: OpenRouter crop tracker key 1 (nvidia/nemotron-3.5-super-vl:free) kept the whole frame for 'leopard lying on dirt mound licking fur'; a 9:16 crop would have cut the subject (Sample 1: the subject spans 45% of the frame width, wider than the 32% a 9:16 crop keeps, so the whole frame is shown instead of cutting the subject.).
+Scene 3: post-crop verification via whole-frame fit (no crop) — PASS (0.94): The complete frame is rendered, so no verified content is cut away.
+Scene 3: accepted Wikimedia Commons metadata=0.90, visual confidence=0.94 — File:Day 40 - Leopard (Panthera pardus) male licking its fur, after killing a warthog ....webm S114 Road East of Afsaal, Kruger NP, Mpumalan
+Scene 4: semantic research plan (7 visual need(s)) added 3 need-specific query variant(s).
+Scene 4: applying metadata anchors independently to each of 8 search variants.
+  Coverr: 0 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'leopard rainforest' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: relaxed query 'rainforest' produced 3 candidate(s).
+  Internet Archive: 3 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'rainforest' produced 19 candidate(s).
+  Wikimedia Commons: 19 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (1166s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (19s remaining); no stale cache available.
+  DuckDuckGo web discovery returned no usable result page (unknown).
+Web Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+  Google web discovery unavailable (rate_limited): 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Dleopard%2Brainforest%2Bvideo%2B%2528%2522creative%2Bcom
+  Web Search: source entered cooldown mid-search; partial results were not cached.
+Google Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+Google Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+  Google Search search unavailable for 'leopard rainforest': 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Dleopard%2Brainforest%2Bfiletype%253Amp4%2B%2528%2522public%2Bdomain%2522%2BOR%2B%2522Creative%2BCommons%2522%2BOR%2BCC0%2BOR%2B%2522CC%2BBY%2522%2529%26num%3D30%26filter%3D0&q=EgSshCxQGPCQu9gGIjAy8W3DmvmwS-pphVmpn_HUwuoedyeORXK7PtL7keFsqgtv5VOxXeZKdXbEhPZvHq8yAnJSWgFDYKLI5PD-lI_oLQ
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 2 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'rainforest' produced 19 candidate(s).
+  Wikimedia Commons: 19 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (1160s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (12s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (86s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (87s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 0 cached candidate(s) (independent source cache, age 5m).
+  Wikimedia Commons: 3 cached candidate(s) (independent source cache, age 5m).
+  NASA: 0 cached candidate(s) (independent source cache, age 5m).
+  Library of Congress: skipped during persisted cooldown (1159s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (12s remaining); no stale cache available.
+  Web Search: 0 cached candidate(s) (independent source cache, age 5m).
+  Google Search: 0 cached candidate(s) (independent source cache, age 4m).
+  Pixabay: 25 cached candidate(s) (independent source cache, age 4m).
+  Internet Archive: 3 candidate(s); source result cached.
+  Wikimedia Commons: 19 candidate(s); source result cached.
+  NASA: 6 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (1152s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (4s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (78s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (79s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'leopard arid hillside' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: relaxed query 'leopard arid' produced 1 candidate(s).
+  Internet Archive: 1 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'arid' produced 8 candidate(s).
+  Wikimedia Commons: 8 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (1145s remaining); no stale cache available.
+Openverse temporarily unavailable; persisted cooldown for 60s.
+  Openverse search unavailable for 'leopard arid hillside': 404 Client Error: Not Found for url: https://api.openverse.org/v1/videos/?q=leopard+arid+hillside&page_size=10&license_type=commercial%2Cmodification
+  Web Search: skipped during persisted cooldown (71s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (72s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'arid leopard hillside' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'arid leopard' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: relaxed query 'arid' produced 2 candidate(s).
+  Internet Archive: 2 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'arid' produced 8 candidate(s).
+  Wikimedia Commons: 8 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (1136s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (51s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (63s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (63s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 1 cached candidate(s) (independent source cache, age 5m).
+  Wikimedia Commons: 1 cached candidate(s) (independent source cache, age 5m).
+  NASA: 0 cached candidate(s) (independent source cache, age 5m).
+  Library of Congress: skipped during persisted cooldown (1136s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (51s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (62s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (63s remaining); no stale cache available.
+  Pixabay: 25 cached candidate(s) (independent source cache, age 5m).
+  Internet Archive: 0 cached candidate(s) (independent source cache, age 4m).
+  Wikimedia Commons: 0 cached candidate(s) (independent source cache, age 4m).
+  NASA: 0 cached candidate(s) (independent source cache, age 4m).
+  Library of Congress: skipped during persisted cooldown (1136s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (51s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (62s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (63s remaining); no stale cache available.
+  Pixabay: 25 cached candidate(s) (independent source cache, age 4m).
+Scene 4: footage discovery summary — strict=83, relaxed=0, ranked=15, partial-metadata-for-visual-review=12, visual-check-limit=26; filtered=metadata:212, resolution:2, relevance:8, context:10
+Scene 4: portrait metadata hints=2; orientation deferred to downloaded-file ffprobe=5.
+Scene 4: 33 metadata-qualified candidate(s) across 8 search variants; checking up to 9 candidates.
+  Candidate rank 1: Wikimedia Commons ID=195383740 score=0.90 match=1/1 query='rainforest' metadata=File:Amazon River Snakes Through the Rainforest (CIRA 2026-07-08 - labels portrait).webm In the Amazon rainforest, the river of the same name and its many tribu
+  Candidate rank 2: NASA ID=GSFC_20180612_Amazon_m12982_Lidar_2018yr score=0.78 match=1/1 query='rainforest' metadata=Amazon Canopy Comes to Life through Laser Data Flying over the Brazilian Amazon with an instrument firing 300,000 laser pulses per second, NASA scientists have 
+  Candidate rank 3: Pixabay ID=210305 score=0.78 match=1/1 query='rainforest' metadata=mountains, birds, fog, mist, morning, sunrise, dawn, flying, aerial, scenery, island, rainforest, jungle, clouds, sky, peace, tranquility, beauty, jamaica, cari
+  Candidate rank 4: Internet Archive ID=rainforest-cafe-pbs-funding-sponsor-curious-george-2009-2010-hq-dvd-version score=0.62 match=1/1 query='rainforest' metadata=Rainforest Cafe PBS Funding Sponsor Curious George (2009-2010) (HQ DVD Version) 2009 PBS Kids PBS Kids
+  Candidate rank 5: Wikimedia Commons ID=195361402 score=0.90 match=1/1 query='rainforest' metadata=File:Amazon River Snakes Through the Rainforest (CIRA 2026-07-08 - nolabels portrait).webm In the Amazon rainforest, the river of the same name and its many tri
+Scene 4: candidate download budget=900 MB (metadata relevance 0.90).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 43.7% measured (RPD 999/1000, TPM 3493/8000)
+  - OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free): 100.0% measured ($100 of $100 remaining)
+  - Gemini key 1 (gemini-3.8-flash): UNKNOWN (neutral scheduling; temporary provider error HTTP 503)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free)
+Visual verifier: quota-aware selection -> OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) (attempt 1/3)...
+Visual verifier: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) returned REJECT (0.95).
+Scene 4: visual check 1/9 via OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) — REJECT (0.95): The frames show satellite imagery of rainforest canopy and rivers, not a leopard; the main subject required by the primary visual query is absent.
+Scene 4: candidate download budget=650 MB (metadata relevance 0.78).
+Scene 4: candidate rejected/skipped (NASA): Downloaded source is neither native 9:16 nor a supported landscape source for content-aware reframing: 640x360 (aspect 1.7778).
+Scene 4: candidate download budget=650 MB (metadata relevance 0.78).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 43.7% measured (RPD 999/1000, TPM 3493/8000)
+  - OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free): 100.0% measured ($100 of $100 remaining)
+  - OpenRouter key 1 (google/gemma-4-31b-it:free): 100.0% measured ($100 of $100 remaining)
+  - Gemini key 1 (gemini-3.8-flash): UNKNOWN (neutral scheduling; temporary provider error HTTP 503)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1 (google/gemma-4-31b-it:free)
+Visual verifier: quota-aware selection -> OpenRouter key 1 (google/gemma-4-31b-it:free) (attempt 1/3)...
+Visual verifier OpenRouter key 1 (google/gemma-4-31b-it:free) returned HTTP 429; temporary rate limit; retry after provider reset. It will be reconsidered after 45s. Detail: OpenRouter visual verification HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"Google AI Studio","is_byok":false,"provider_error_code":"429","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your ow
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 43.7% measured (RPD 999/1000, TPM 3493/8000)
+  - Gemini key 1 (gemini-3.8-flash): UNKNOWN (neutral scheduling; temporary provider error HTTP 503)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Gemini key 1 (gemini-3.8-flash)
+Visual verifier: quota-aware selection -> Gemini key 1 (gemini-3.8-flash) (attempt 1/3)...
+Temporary AI service issue; retrying once in 5s...
+Visual verifier Gemini key 1 (gemini-3.8-flash) returned HTTP 503; temporary provider HTTP 503. It will be reconsidered after 20s. Detail: Gemini visual verification HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 43.7% measured (RPD 999/1000, TPM 3493/8000)
+  - OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free): 100.0% measured ($100 of $100 remaining)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free)
+Visual verifier: quota-aware selection -> OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) (attempt 1/3)...
+Visual verifier: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) returned REJECT (0.95).
+Scene 4: visual check 3/9 via OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) — REJECT (0.95): The frames show only misty mountain forest canopy and birds; no leopard is visible, and metadata does not support a leopard claim.
+Scene 4: candidate download budget=180 MB (metadata relevance 0.62).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 43.7% measured (RPD 999/1000, TPM 3493/8000)
+  - OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free): 100.0% measured ($100 of $100 remaining)
+  - OpenRouter key 1 (google/gemma-4-31b-it:free): 100.0% measured ($100 of $100 remaining)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1 (google/gemma-4-31b-it:free)
+Visual verifier: quota-aware selection -> OpenRouter key 1 (google/gemma-4-31b-it:free) (attempt 1/3)...
+Visual verifier OpenRouter key 1 (google/gemma-4-31b-it:free) returned HTTP 429; temporary rate limit; retry after provider reset. It will be reconsidered after 45s. Detail: OpenRouter visual verification HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"Google AI Studio","is_byok":false,"provider_error_code":"429","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your ow
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 43.7% measured (RPD 999/1000, TPM 3493/8000)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)
+Visual verifier: quota-aware selection -> Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
+Visual verifier: Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) rejected this candidate (confidence 0.00): no leopard in the image
+Scene 4: visual check 4/9 via Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) — REJECT (0.00): no leopard in the image
+Scene 4: candidate download budget=900 MB (metadata relevance 0.90).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 43.7% measured (RPD 999/1000, TPM 3493/8000)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)
+Visual verifier: quota-aware selection -> Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
+Visual verifier: Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) rejected this candidate (confidence 0.00): no leopard visible
+Scene 4: visual check 5/9 via Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) — REJECT (0.00): no leopard visible
+Scene 4: candidate download budget=180 MB (metadata relevance 0.58).
+Scene 4: candidate rejected/skipped (NASA): Downloaded source is neither native 9:16 nor a supported landscape source for content-aware reframing: 640x360 (aspect 1.7778).
+Scene 4: candidate download budget=650 MB (metadata relevance 0.76).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 43.7% measured (RPD 999/1000, TPM 3493/8000)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)
+Visual verifier: quota-aware selection -> Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
+Visual verifier: Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) rejected this candidate (confidence 0.00): no leopard visible
+Scene 4: visual check 7/9 via Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) — REJECT (0.00): no leopard visible
+Scene 4: candidate download budget=900 MB (metadata relevance 0.90).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 43.7% measured (RPD 999/1000, TPM 3493/8000)
+  - Gemini key 1 (gemini-3.8-flash): UNKNOWN (neutral scheduling; temporary provider error HTTP 503)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Gemini key 1 (gemini-3.8-flash)
+Visual verifier: quota-aware selection -> Gemini key 1 (gemini-3.8-flash) (attempt 1/3)...
+AI connection issue; retrying once in 5s...
+Visual verifier Gemini key 1 (gemini-3.8-flash) returned HTTP 503; temporary provider HTTP 503. It will be reconsidered after 20s. Detail: Gemini visual verification HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 43.7% measured (RPD 999/1000, TPM 3493/8000)
+  - OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free): 100.0% measured ($100 of $100 remaining)
+  - OpenRouter key 1 (google/gemma-4-31b-it:free): 100.0% measured ($100 of $100 remaining)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1 (google/gemma-4-31b-it:free)
+Visual verifier: quota-aware selection -> OpenRouter key 1 (google/gemma-4-31b-it:free) (attempt 1/3)...
+Visual verifier OpenRouter key 1 (google/gemma-4-31b-it:free) returned HTTP 429; temporary rate limit; retry after provider reset. It will be reconsidered after 45s. Detail: OpenRouter visual verification HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"Google AI Studio","is_byok":false,"provider_error_code":"429","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your ow
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 43.7% measured (RPD 999/1000, TPM 3493/8000)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)
+Visual verifier: quota-aware selection -> Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
+Visual verifier: Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) rejected this candidate (confidence 0.00): no leopard visible
+Scene 4: visual check 8/9 via Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) — REJECT (0.00): no leopard visible
+Scene 4: candidate download budget=650 MB (metadata relevance 0.76).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 43.7% measured (RPD 999/1000, TPM 3493/8000)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)
+Visual verifier: quota-aware selection -> Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
+Visual verifier: Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) rejected this candidate (confidence 0.00): no leopard visible
+Scene 4: visual check 9/9 via Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) — REJECT (0.00): no leopard visible
+Scene 4: candidate download budget=650 MB (metadata relevance 0.76).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 43.7% measured (RPD 999/1000, TPM 3493/8000)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)
+Visual verifier: quota-aware selection -> Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
+Visual verifier: Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) returned PASS (0.90).
+Scene 4: visual check 10/9 via Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) — PASS (0.90): the leopard is in the water, and the background is greenery, which is consistent with a rainforest environment.
+Scene 4: accepted Pixabay metadata=0.76, visual confidence=0.9 — leopard, cheetah, animal, predator, zoo, wildlife, forest, trees, water https://pixabay.com/videos/id-172331/
+Scene 5: semantic research plan (7 visual need(s)) added 3 need-specific query variant(s).
+Scene 5: applying metadata anchors independently to each of 8 search variants.
+  Coverr: 0 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'leopard dragging prey tree' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'leopard dragging prey' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'leopard dragging' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: 0 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (954s remaining); no stale cache available.
+Openverse temporarily unavailable; persisted cooldown for 60s.
+  Openverse search unavailable for 'leopard dragging prey tree': 404 Client Error: Not Found for url: https://api.openverse.org/v1/videos/?q=leopard+dragging+prey+tree&page_size=10&license_type=commercial%2Cmodification
+  DuckDuckGo web discovery returned no usable result page (unknown).
+Web Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+  Google web discovery unavailable (rate_limited): 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Dleopard%2Bdragging%2Bprey%2Btree%2Bvideo%2B%2528%2522cr
+  Web Search: source entered cooldown mid-search; partial results were not cached.
+Google Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+Google Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+  Google Search search unavailable for 'leopard dragging prey tree': 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Dleopard%2Bdragging%2Bprey%2Btree%2Bfiletype%253Amp4%2B%2528%2522public%2Bdomain%2522%2BOR%2B%2522Creative%2BCommons%2522%2BOR%2BCC0%2BOR%2B%2522CC%2BBY%2522%2529%26num%3D30%26filter%3D0&q=EgSshCxQGMSSu9gGIjCpPpo7AWLqL1tTacHln8mtQMgLpVToN6wjGiCesFUn1keBS5J4MPPTgsj2TY6uFOsyAnJSWgFDYK_jp4T1hP7kiQE
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'prey leopard dragging' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'prey leopard' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'prey' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'prey leopard' produced 1 candidate(s).
+  Wikimedia Commons: 1 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (945s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (51s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (84s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (85s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'predator leopard dragging' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'predator leopard' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'predator' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'predator' produced 14 candidate(s).
+  Wikimedia Commons: 14 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (936s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (42s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (75s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (76s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'prey' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: 9 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (935s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (41s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (74s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (74s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'leopard perched captured antelope' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'leopard perched captured' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'leopard perched' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: 0 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (928s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (34s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (67s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (67s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'leopard perched captured' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'leopard perched' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: relaxed query 'leopard' produced 1 candidate(s).
+  Internet Archive: 1 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'leopard' produced 20 candidate(s).
+  Wikimedia Commons: 20 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (921s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (27s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (60s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (60s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 1 cached candidate(s) (independent source cache, age 8m).
+  Wikimedia Commons: 1 cached candidate(s) (independent source cache, age 8m).
+  NASA: 0 cached candidate(s) (independent source cache, age 8m).
+  Library of Congress: skipped during persisted cooldown (921s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (27s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (60s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (60s remaining); no stale cache available.
+  Pixabay: 25 cached candidate(s) (independent source cache, age 8m).
+  Internet Archive: 0 cached candidate(s) (independent source cache, age 8m).
+  Wikimedia Commons: 0 cached candidate(s) (independent source cache, age 8m).
+  NASA: 0 cached candidate(s) (independent source cache, age 8m).
+  Library of Congress: skipped during persisted cooldown (921s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (27s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (60s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (60s remaining); no stale cache available.
+  Pixabay: 25 cached candidate(s) (independent source cache, age 8m).
+Scene 5: footage discovery summary — strict=218, relaxed=0, ranked=20, partial-metadata-for-visual-review=5, visual-check-limit=26; filtered=metadata:21, resolution:6, relevance:77, context:3
+Scene 5: portrait metadata hints=0; orientation deferred to downloaded-file ffprobe=6.
+Scene 5: 66 metadata-qualified candidate(s) across 8 search variants; checking up to 6 candidates.
+  Candidate rank 1: Wikimedia Commons ID=108468241 score=0.93 match=1/1 query='prey' metadata=File:Cheetah (Acinonyx jubatus) male dragging its prey, a male springbok ....webm Auob Riverbed, Kgalagadi Transfrontier Park, Northern Cape, SOUTH AFRICA 
+  Candidate rank 2: Pixabay ID=268685 score=0.79 match=1/1 query='prey' metadata=duck, drake, mallard, water bird, catch prey, nature, toad https://pixabay.com/videos/id-268685/
+  Candidate rank 3: Wikimedia Commons ID=108468126 score=0.92 match=1/1 query='prey' metadata=File:Cheetah (Acinonyx jubatus) male eating its prey, a male springbok ....webm Auob Riverbed, Kgalagadi Transfrontier Park, Northern Cape, SOUTH AFRICA 
+  Candidate rank 4: Pixabay ID=216163 score=0.78 match=1/1 query='Leopard close up' metadata=leopard, tree, wild, animal, nature https://pixabay.com/videos/id-216163/
+  Candidate rank 5: Wikimedia Commons ID=109901442 score=0.92 match=1/1 query='prey' metadata=File:Gemsboks near Cheetah (Acinonyx jubatus) male with its prey, a male springbok ....webm Auob Riverbed, Kgalagadi Transfrontier Park, Northern Cape, SOUTH AF
+Scene 5: candidate download budget=900 MB (metadata relevance 0.93).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 43.7% measured (RPD 999/1000, TPM 3493/8000)
+  - OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free): 100.0% measured ($100 of $100 remaining)
+  - OpenRouter key 1 (google/gemma-4-31b-it:free): 100.0% measured ($100 of $100 remaining)
+  - Gemini key 1 (gemini-3.8-flash): UNKNOWN (neutral scheduling; temporary provider error HTTP 503)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free)
+Visual verifier: quota-aware selection -> OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) (attempt 1/3)...
+Visual verifier: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) returned REJECT (0.95).
+Scene 5: visual check 1/6 via OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) — REJECT (0.95): The frames show a cheetah with its prey on the ground, not a leopard dragging prey up a tree; the main subject and defining action from the primary query are absent.
+Scene 5: candidate download budget=650 MB (metadata relevance 0.79).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 43.7% measured (RPD 999/1000, TPM 3493/8000)
+  - OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free): 100.0% measured ($100 of $100 remaining)
+  - OpenRouter key 1 (google/gemma-4-31b-it:free): 100.0% measured ($100 of $100 remaining)
+  - Gemini key 1 (gemini-3.8-flash): UNKNOWN (neutral scheduling; temporary provider error HTTP 503)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1 (google/gemma-4-31b-it:free)
+Visual verifier: quota-aware selection -> OpenRouter key 1 (google/gemma-4-31b-it:free) (attempt 1/3)...
+Visual verifier OpenRouter key 1 (google/gemma-4-31b-it:free) returned HTTP 429; temporary rate limit; retry after provider reset. It will be reconsidered after 45s. Detail: OpenRouter visual verification HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"Google AI Studio","is_byok":false,"provider_error_code":"429","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your ow
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 43.7% measured (RPD 999/1000, TPM 3493/8000)
+  - Gemini key 1 (gemini-3.8-flash): UNKNOWN (neutral scheduling; temporary provider error HTTP 503)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Gemini key 1 (gemini-3.8-flash)
+Visual verifier: quota-aware selection -> Gemini key 1 (gemini-3.8-flash) (attempt 1/3)...
+Temporary AI service issue; retrying once in 5s...
+Visual verifier Gemini key 1 (gemini-3.8-flash) returned HTTP 503; temporary provider HTTP 503. It will be reconsidered after 20s. Detail: Gemini visual verification HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 43.7% measured (RPD 999/1000, TPM 3493/8000)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)
+Visual verifier: quota-aware selection -> Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
+Visual verifier: Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) rejected this candidate (confidence 0.00): no leopard, no dragging, no tree
+Scene 5: visual check 2/6 via Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) — REJECT (0.00): no leopard, no dragging, no tree
+Scene 5: candidate download budget=900 MB (metadata relevance 0.92).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 43.7% measured (RPD 999/1000, TPM 3493/8000)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)
+Visual verifier: quota-aware selection -> Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
+Visual verifier: Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) rejected this candidate (confidence 0.00): no leopard or dragging prey visible
+Scene 5: visual check 3/6 via Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) — REJECT (0.00): no leopard or dragging prey visible
+Scene 5: candidate download budget=650 MB (metadata relevance 0.78).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 43.7% measured (RPD 999/1000, TPM 3493/8000)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)
+Visual verifier: quota-aware selection -> Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
+Visual verifier: Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) returned PASS (0.90).
+Scene 5: visual check 4/6 via Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) — PASS (0.90): the leopard is shown dragging its prey up a tree
+Quota-aware routing snapshot:
+  - Groq crop tracker key 1 (qwen/qwen3.8-27b): 43.7% measured (RPD 999/1000, TPM 3493/8000)
+  - OpenRouter crop tracker key 1 (nvidia/nemotron-3.5-super-vl:free): 100.0% measured ($100 of $100 remaining)
+  Selected next: OpenRouter crop tracker key 1 (nvidia/nemotron-3.5-super-vl:free)
+Crop planner: OpenRouter crop tracker key 1 (nvidia/nemotron-3.5-super-vl:free) receives 6 sampled frame(s) in 2 request(s) of at most 4 image(s).
+Vertical framing: OpenRouter crop tracker key 1 (nvidia/nemotron-3.5-super-vl:free) kept the whole frame for 'leopard resting on a tree branch'; a 9:16 crop would have cut the subject (Sample 1: the subject spans 79% of the frame width, wider than the 32% a 9:16 crop keeps, so the whole frame is shown instead of cutting the subject.).
+Scene 5: post-crop verification via whole-frame fit (no crop) — PASS (0.90): The complete frame is rendered, so no verified content is cut away.
+Scene 5: accepted Pixabay metadata=0.78, visual confidence=0.9 — leopard, tree, wild, animal, nature https://pixabay.com/videos/id-216163/
+Scene 6: semantic research plan (7 visual need(s)) added 3 need-specific query variant(s).
+Scene 6: applying metadata anchors independently to each of 8 search variants.
+  Coverr: 0 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'leopard mother cubs' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'leopard mother' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: relaxed query 'leopard' produced 1 candidate(s).
+  Internet Archive: 1 candidate(s); source result cached.
+  Wikimedia Commons: 1 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (861s remaining); no stale cache available.
+Openverse temporarily unavailable; persisted cooldown for 60s.
+  Openverse search unavailable for 'leopard mother cubs': 404 Client Error: Not Found for url: https://api.openverse.org/v1/videos/?q=leopard+mother+cubs&page_size=10&license_type=commercial%2Cmodification
+  DuckDuckGo web discovery returned no usable result page (unknown).
+Web Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+  Google web discovery unavailable (rate_limited): 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Dleopard%2Bmother%2Bcubs%2Bvideo%2B%2528%2522creative%2B
+  Web Search: source entered cooldown mid-search; partial results were not cached.
+Google Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+Google Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+  Google Search search unavailable for 'leopard mother cubs': 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Dleopard%2Bmother%2Bcubs%2Bfiletype%253Amp4%2B%2528%2522public%2Bdomain%2522%2BOR%2B%2522Creative%2BCommons%2522%2BOR%2BCC0%2BOR%2B%2522CC%2BBY%2522%2529%26num%3D30%26filter%3D0&q=EgSshCxQGKGTu9gGIjAb9ZgS-5n0T0QD7JDnimdkppnnKrvbEpKPosU4ZGZgeuCGgeYTQgT_4pNPgmlEFgMyAnJSWgFDYKSg-7SJqcz88gE
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 1 cached candidate(s) (independent source cache, age 9m).
+  Wikimedia Commons: 20 cached candidate(s) (independent source cache, age 9m).
+  NASA: 0 cached candidate(s) (independent source cache, age 9m).
+  Library of Congress: skipped during persisted cooldown (857s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (56s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (89s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (90s remaining); no stale cache available.
+  Pixabay: 25 cached candidate(s) (independent source cache, age 9m).
+  Internet Archive: 30 item(s) matched 'leopard mother' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: relaxed query 'leopard' produced 1 candidate(s).
+  Internet Archive: 1 candidate(s); source result cached.
+  Wikimedia Commons: 1 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (855s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (54s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (87s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (88s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'mother cubs leopard' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'mother cubs' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'mother' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: 1 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (851s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (51s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (83s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (84s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'leopard cubs playing' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'leopard cubs' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: relaxed query 'leopard' produced 1 candidate(s).
+  Internet Archive: 1 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'leopard cubs' produced 3 candidate(s).
+  Wikimedia Commons: 3 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (846s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (45s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (78s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (79s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'leopard cubs' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: relaxed query 'leopard' produced 1 candidate(s).
+  Internet Archive: 1 candidate(s); source result cached.
+  Wikimedia Commons: 3 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (844s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (43s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (76s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (76s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 1 cached candidate(s) (independent source cache, age 9m).
+  Wikimedia Commons: 1 cached candidate(s) (independent source cache, age 9m).
+  NASA: 0 cached candidate(s) (independent source cache, age 9m).
+  Library of Congress: skipped during persisted cooldown (844s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (43s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (76s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (76s remaining); no stale cache available.
+  Pixabay: 25 cached candidate(s) (independent source cache, age 9m).
+  Internet Archive: 0 cached candidate(s) (independent source cache, age 9m).
+  Wikimedia Commons: 0 cached candidate(s) (independent source cache, age 9m).
+  NASA: 0 cached candidate(s) (independent source cache, age 9m).
+  Library of Congress: skipped during persisted cooldown (844s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (43s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (76s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (76s remaining); no stale cache available.
+  Pixabay: 25 cached candidate(s) (independent source cache, age 9m).
+Scene 6: strict metadata produced 8 candidates; running a second, AI-gated discovery pass with softer metadata matching.
+  Internet Archive: 1 cached candidate(s) (independent source cache, age 0m).
+  Wikimedia Commons: 1 cached candidate(s) (independent source cache, age 0m).
+  NASA: 0 cached candidate(s) (independent source cache, age 0m).
+  Library of Congress: skipped during persisted cooldown (844s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (43s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (76s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (76s remaining); no stale cache available.
+  Pixabay: 25 cached candidate(s) (independent source cache, age 0m).
+  Internet Archive: 1 cached candidate(s) (independent source cache, age 9m).
+  Wikimedia Commons: 20 cached candidate(s) (independent source cache, age 9m).
+  NASA: 0 cached candidate(s) (independent source cache, age 9m).
+  Library of Congress: skipped during persisted cooldown (844s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (43s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (76s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (76s remaining); no stale cache available.
+  Pixabay: 25 cached candidate(s) (independent source cache, age 9m).
+  Internet Archive: 1 cached candidate(s) (independent source cache, age 0m).
+  Wikimedia Commons: 1 cached candidate(s) (independent source cache, age 0m).
+  NASA: 0 cached candidate(s) (independent source cache, age 0m).
+  Library of Congress: skipped during persisted cooldown (844s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (43s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (76s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (76s remaining); no stale cache available.
+  Pixabay: 25 cached candidate(s) (independent source cache, age 0m).
+  Internet Archive: 0 cached candidate(s) (independent source cache, age 0m).
+  Wikimedia Commons: 1 cached candidate(s) (independent source cache, age 0m).
+  NASA: 0 cached candidate(s) (independent source cache, age 0m).
+  Library of Congress: skipped during persisted cooldown (844s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (43s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (76s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (76s remaining); no stale cache available.
+  Pixabay: 25 cached candidate(s) (independent source cache, age 0m).
+  Internet Archive: 1 cached candidate(s) (independent source cache, age 0m).
+  Wikimedia Commons: 3 cached candidate(s) (independent source cache, age 0m).
+  NASA: 0 cached candidate(s) (independent source cache, age 0m).
+  Library of Congress: skipped during persisted cooldown (844s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (43s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (76s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (76s remaining); no stale cache available.
+  Pixabay: 25 cached candidate(s) (independent source cache, age 0m).
+  Internet Archive: 1 cached candidate(s) (independent source cache, age 0m).
+  Wikimedia Commons: 3 cached candidate(s) (independent source cache, age 0m).
+  NASA: 0 cached candidate(s) (independent source cache, age 0m).
+  Library of Congress: skipped during persisted cooldown (844s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (43s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (76s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (76s remaining); no stale cache available.
+  Pixabay: 25 cached candidate(s) (independent source cache, age 0m).
+  Internet Archive: 1 cached candidate(s) (independent source cache, age 9m).
+  Wikimedia Commons: 1 cached candidate(s) (independent source cache, age 9m).
+  NASA: 0 cached candidate(s) (independent source cache, age 9m).
+  Library of Congress: skipped during persisted cooldown (844s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (43s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (76s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (76s remaining); no stale cache available.
+  Pixabay: 25 cached candidate(s) (independent source cache, age 9m).
+  Internet Archive: 0 cached candidate(s) (independent source cache, age 9m).
+  Wikimedia Commons: 0 cached candidate(s) (independent source cache, age 9m).
+  NASA: 0 cached candidate(s) (independent source cache, age 9m).
+  Library of Congress: skipped during persisted cooldown (844s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (43s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (76s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (76s remaining); no stale cache available.
+  Pixabay: 25 cached candidate(s) (independent source cache, age 9m).
+Scene 6: footage discovery summary — strict=438, relaxed=0, ranked=8, partial-metadata-for-visual-review=0, visual-check-limit=26; filtered=resolution:4, relevance:154, context:20
+Scene 6: portrait metadata hints=0; orientation deferred to downloaded-file ffprobe=6.
+Scene 6: 33 metadata-qualified candidate(s) across 8 search variants; checking up to 6 candidates.
+  Candidate rank 1: Wikimedia Commons ID=42635414 score=0.95 match=1/1 query='leopard' metadata=File:Female leopard (Panthera pardus) with two cubs.webm Female leopard ( Panthera pardus ) with two cubs. Filmed in S125 Road South of Satara, Kruger National 
+  Candidate rank 2: Pixabay ID=92327 score=0.78 match=1/1 query='leopard' metadata=leopard, cub, leopard baby, wildcat, dangerous, quickly, predator, zoo, wildlife, zoo hague, slow motion https://pixabay.com/videos/id-92327/
+  Candidate rank 3: Wikimedia Commons ID=197226364 score=0.92 match=1/1 query='leopard' metadata=File:Leopard (Panthera pardus), in Uttarakhand, India.webm Leopard (Panthera pardus), in Rajaji Tiger Reserve, Uttarakhand, India 
+  Candidate rank 4: Pixabay ID=106286 score=0.78 match=1/1 query='leopard' metadata=leopard, cub, small, wildcat, dangerous, wildlife, predator, zoo, slow motion https://pixabay.com/videos/id-106286/
+  Candidate rank 5: Wikimedia Commons ID=106195609 score=0.92 match=1/1 query='leopard' metadata=File:Leopard (Panthera pardus) male ....webm Maroela Loop, S83 Road North of Skukuza, Kruger NP, SOUTH AFRICA 
+Scene 6: candidate download budget=900 MB (metadata relevance 0.95).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 43.7% measured (RPD 999/1000, TPM 3493/8000)
+  - OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free): 100.0% measured ($100 of $100 remaining)
+  - OpenRouter key 1 (google/gemma-4-31b-it:free): 100.0% measured ($100 of $100 remaining)
+  - Gemini key 1 (gemini-3.8-flash): UNKNOWN (neutral scheduling; temporary provider error HTTP 503)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free)
+Visual verifier: quota-aware selection -> OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) (attempt 1/3)...
+Visual verifier: OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) returned PASS (0.95).
+Scene 6: visual check 1/6 via OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) — PASS (0.95): Frames clearly show an adult female leopard with two cubs on a dirt road, matching the primary visual query; metadata confirms Kruger National Park footage of Panthera pardus female and juveniles.
+Quota-aware routing snapshot:
+  - Groq crop tracker key 1 (qwen/qwen3.8-27b): 43.7% measured (RPD 999/1000, TPM 3493/8000)
+  - OpenRouter crop tracker key 1 (nvidia/nemotron-3.5-super-vl:free): 100.0% measured ($100 of $100 remaining)
+  - OpenRouter crop tracker key 1 (google/gemma-4-31b-it:free): 100.0% measured ($100 of $100 remaining)
+  - Gemini crop tracker key 1 (gemini-3.8-flash): UNKNOWN (neutral scheduling; temporary provider error HTTP 503)
+  Selected next: OpenRouter crop tracker key 1 (google/gemma-4-31b-it:free)
+Crop planner: OpenRouter crop tracker key 1 (google/gemma-4-31b-it:free) receives 6 sampled frame(s) in 2 request(s) of at most 4 image(s).
+Crop planner OpenRouter crop tracker key 1 (google/gemma-4-31b-it:free) failed (rate_limit_temporary): OpenRouter visual verification HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"Google AI Studio","is_byok":false,"provider_error_code":"429","limit_source":"u
+Quota-aware routing snapshot:
+  - Groq crop tracker key 1 (qwen/qwen3.8-27b): 43.7% measured (RPD 999/1000, TPM 3493/8000)
+  - OpenRouter crop tracker key 1 (nvidia/nemotron-3.5-super-vl:free): 100.0% measured ($100 of $100 remaining)
+  - Gemini crop tracker key 1 (gemini-3.8-flash): UNKNOWN (neutral scheduling; temporary provider error HTTP 503)
+  Selected next: OpenRouter crop tracker key 1 (nvidia/nemotron-3.5-super-vl:free)
+Crop planner: OpenRouter crop tracker key 1 (nvidia/nemotron-3.5-super-vl:free) receives 6 sampled frame(s) in 2 request(s) of at most 4 image(s).
+Vertical framing: OpenRouter crop tracker key 1 (nvidia/nemotron-3.5-super-vl:free) kept the whole frame for 'female leopard with two cubs on a dirt road'; a 9:16 crop would have cut the subject (Sample 1: the subject spans 43% of the frame width, wider than the 32% a 9:16 crop keeps, so the whole frame is shown instead of cutting the subject.).
+Scene 6: post-crop verification via whole-frame fit (no crop) — PASS (0.95): The complete frame is rendered, so no verified content is cut away.
+Scene 6: accepted Wikimedia Commons metadata=0.95, visual confidence=0.95 — File:Female leopard (Panthera pardus) with two cubs.webm Female leopard ( Panthera pardus ) with two cubs. Filmed in S125 Road South of Sata
+Footage discovery report: 2095 raw candidate(s), 151 unique, 16 downloaded, 6 passed visual review. Flags: duplicate_heavy, provider_down:Google Search,Library of Congress,Openverse, provider_down:Google Search,Openverse,Web Search, provider_down:Library of Congress,Openverse, provider_down:Openverse.
+Visual verifiers that rejected candidates with confidence 0.00: Cloudflare=4, Cloudflare=3.
+Footage verification report: 6/6 approved by AI Vision, 7 candidate(s) rejected for an unconfirmed licence.
+Visual plan: 6 scene(s) covered by footage, 0 documented code visual(s).
+Visual mix: 6 scene(s) with real footage, 0 documented code visual(s) (0% of 6; limit 60%).
+Pipeline stage started: video_rendering
+6/8 Editing scenes, mixing audio and rendering...
+Scene 1/8 rendered: 14.96s
+Scene 2/8 rendered: 12.44s
+Scene 3/8 rendered: 20.13s
+Scene 4/8 rendered: 11.89s
+Scene 5/8 rendered: 13.51s
+Scene 6/8 rendered: 30.48s
+Music bed ready (103.4s, original FFmpeg synthesis, -23 dB under the narration).
+Final video: documentary.mp4; duration 103.41s (complete VO timeline 103.40s; no upper limit).
+Timeline: 103.40s, 6 scene(s) (0 code visual(s)), 57 subtitle event(s).
+Pipeline stage started: quality_control
+7/8 Running final quality control...
+8/8 Production complete: documentary.mp4, plan.json, credits.txt, timing.json, research.json, fact_check.json, copyright_report.json, qc_report.json, scene manifest, timeline.json, visual_plan.json and the QC contact sheets
 Markdown cleanup: no generated upgrade/validation files found.

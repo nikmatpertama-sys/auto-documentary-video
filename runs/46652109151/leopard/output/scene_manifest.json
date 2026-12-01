@@ -1,0 +1,2041 @@
+{
+  "project_id": "leopard",
+  "title": "Leopard: The Silent Shadow of Two Continents",
+  "topic": "",
+  "created_at": "2026-12-01T13:09:18.263591+00:00",
+  "updated_at": "2026-12-01T13:24:39.177251+00:00",
+  "version": 1,
+  "output_dir": "output",
+  "manifest_path": "output/scene_manifest.json",
+  "scenes": [
+    {
+      "narration": "How does a spotted ghost survive across Africa and Asia? The leopard, Panthera pardus, prowls from African grasslands to Asian jungles, its pale golden fur patterned with dark rosettes.",
+      "visual_query": "Leopard in forest",
+      "visual_queries": [
+        "Leopard on rocky outcrop",
+        "Leopard walking through grass"
+      ],
+      "source_label": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Leopard",
+      "visual_research": {
+        "subject": "Leopard",
+        "action": "standing still",
+        "environment": "forest",
+        "alternatives": [
+          "Leopard walking across a clearing"
+        ],
+        "keywords": [
+          "leopard",
+          "spotted cat"
+        ],
+        "disambiguation": [
+          "not tank"
+        ],
+        "negative_terms": [
+          "cartoon",
+          "diagram"
+        ],
+        "entities": [
+          {
+            "name": "Leopard",
+            "canonical": "leopard",
+            "type": "organism",
+            "matched": "leopard",
+            "aliases": [
+              "Leopard"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          }
+        ]
+      },
+      "visual_type": "footage",
+      "sentence_start": 0,
+      "sentence_end": 1,
+      "project_id": "leopard",
+      "scene_id": "scene-450f72a98a0b",
+      "scene_number": 1,
+      "order": 1,
+      "index": 0,
+      "status": "pending",
+      "content": {
+        "narration": "How does a spotted ghost survive across Africa and Asia? The leopard, Panthera pardus, prowls from African grasslands to Asian jungles, its pale golden fur patterned with dark rosettes.",
+        "voiceover_range": {
+          "start": null,
+          "end": null
+        },
+        "visual_need": "Leopard in forest",
+        "visual_target": null,
+        "factual_context": null,
+        "visual_queries": [
+          "Leopard on rocky outcrop",
+          "Leopard walking through grass"
+        ],
+        "visual_research": {
+          "scene": null,
+          "subject": "Leopard",
+          "entities": [
+            {
+              "name": "Leopard",
+              "canonical": "leopard",
+              "type": "organism",
+              "matched": "leopard",
+              "aliases": [
+                "Leopard"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            },
+            {
+              "name": "The Silent Shadow",
+              "canonical": "the silent shadow",
+              "type": "entity",
+              "matched": "the silent shadow",
+              "aliases": [
+                "The Silent Shadow"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            },
+            {
+              "name": "Two Continents How",
+              "canonical": "two continents how",
+              "type": "entity",
+              "matched": "two continents how",
+              "aliases": [
+                "Two Continents How"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            }
+          ],
+          "action": "standing still",
+          "environment": "forest",
+          "period": "",
+          "period_terms": [],
+          "shot_types": [
+            "wide"
+          ],
+          "needs": [
+            {
+              "id": "organism:leopard",
+              "label": "Close view of Leopard",
+              "relation": "the organism itself",
+              "queries": [
+                "Leopard close up",
+                "Leopard in natural habitat"
+              ]
+            },
+            {
+              "id": "habitat:leopard",
+              "label": "Habitat around Leopard",
+              "relation": "the environment the organism lives in",
+              "queries": [
+                "Leopard habitat wide shot",
+                "Leopard colony in nature"
+              ]
+            },
+            {
+              "id": "entity:the silent shadow",
+              "label": "Subject: The Silent Shadow",
+              "relation": "the named subject of the scene",
+              "queries": [
+                "The Silent Shadow close up",
+                "The Silent Shadow"
+              ]
+            },
+            {
+              "id": "entity:two continents how",
+              "label": "Subject: Two Continents How",
+              "relation": "the named subject of the scene",
+              "queries": [
+                "Two Continents How close up",
+                "Two Continents How"
+              ]
+            },
+            {
+              "id": "action:measure",
+              "label": "Visible action: measure",
+              "relation": "what is happening in the scene, shown as an action",
+              "queries": [
+                "researcher measuring instrument field",
+                "digital meter reading close up",
+                "Leopard measure"
+              ]
+            },
+            {
+              "id": "environment",
+              "label": "Setting: forest",
+              "relation": "the environment around the scene's subject",
+              "queries": [
+                "forest wide shot",
+                "forest documentary footage"
+              ]
+            },
+            {
+              "id": "alternatives",
+              "label": "Factually related alternatives",
+              "relation": "different shots that still illustrate the same narration",
+              "queries": [
+                "Leopard walking across a clearing"
+              ]
+            }
+          ],
+          "keywords": [
+            "leopard",
+            "spotted cat",
+            "The Silent Shadow",
+            "Two Continents How",
+            "forest"
+          ],
+          "disambiguation": [
+            "not tank"
+          ],
+          "negative_terms": [
+            "cartoon",
+            "diagram",
+            "animation",
+            "cgi",
+            "illustration",
+            "slideshow",
+            "logo",
+            "meme",
+            "video game",
+            "green screen",
+            "template",
+            "zoo enclosure",
+            "toy"
+          ],
+          "alternatives": [
+            "Leopard on rocky outcrop",
+            "Leopard walking through grass",
+            "Leopard walking across a clearing"
+          ],
+          "source_preference": [
+            "Wikimedia Commons",
+            "Internet Archive",
+            "Openverse"
+          ],
+          "language": "en"
+        }
+      },
+      "discovery": {
+        "query_plan": [],
+        "providers": [],
+        "candidates": [],
+        "metadata": {},
+        "sources": []
+      },
+      "asset": {
+        "path": "output/footage/scene_01.mp4",
+        "hash": "424417f6a87dbde24c7804e50f5bf6e8db93f295a4eca415f2da2f4e7978f13c",
+        "duration": null,
+        "resolution": null,
+        "format": null,
+        "license": {
+          "status": "confirmed",
+          "name": "Creative Commons Attribution",
+          "url": "https://creativecommons.org/licenses/by/4.0/",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Leopard_(Panthera_pardus)_female_resting_in_a_tree_....webm",
+          "provider": "Wikimedia Commons",
+          "provider_host": "commons.wikimedia.org",
+          "evidence": "CC BY-SA 2.0",
+          "attribution_required": true,
+          "attribution_text": "File:Leopard (Panthera pardus) female resting in a tree ....webm, Bernard DUPONT, Wikimedia Commons, Creative Commons Attribution",
+          "reuse_allowed": true,
+          "commercial_use": true,
+          "modifications_allowed": true,
+          "family": "creative_commons",
+          "verification_status": "license_verified",
+          "credit": {
+            "source": "Wikimedia Commons",
+            "creator": "Bernard DUPONT",
+            "title": "File:Leopard (Panthera pardus) female resting in a tree ....webm",
+            "page_url": "https://commons.wikimedia.org/wiki/File:Leopard_(Panthera_pardus)_female_resting_in_a_tree_....webm",
+            "direct_url": "https://upload.wikimedia.org/wikipedia/commons/7/72/Leopard_%28Panthera_pardus%29_female_resting_in_a_tree_....webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "license_name": "Creative Commons Attribution",
+            "license_url": "https://creativecommons.org/licenses/by/4.0/",
+            "attribution": "File:Leopard (Panthera pardus) female resting in a tree ....webm, Bernard DUPONT, Wikimedia Commons, Creative Commons Attribution",
+            "requires_attribution": true,
+            "verification_status": "license_verified",
+            "commercial_use": true,
+            "modifications_allowed": true
+          },
+          "checked": true,
+          "notes": "Explicit reusable licence named by the source."
+        },
+        "attribution": null,
+        "source": "Wikimedia Commons",
+        "source_url": "https://en.wikipedia.org/wiki/Leopard"
+      },
+      "verification": {
+        "status": "visual_verified",
+        "confidence": null,
+        "model": null,
+        "checked_at": null,
+        "evidence": null
+      },
+      "reframing": {
+        "method": null,
+        "crop_trajectory": null,
+        "bounding_boxes": null,
+        "fallback": null,
+        "validation_status": "reframe_ready"
+      },
+      "timeline": {
+        "position": null,
+        "in_point": null,
+        "out_point": null,
+        "duration": null,
+        "voiceover_alignment": null,
+        "subtitle_timing": null,
+        "audio_placement": null
+      },
+      "diagnostics": {
+        "production_status": "pending",
+        "attempts": 0,
+        "last_error": null,
+        "recovery": null,
+        "updated_at": "2026-12-01T13:24:39.177168+00:00"
+      },
+      "created_at": "2026-12-01T13:09:18.263690+00:00",
+      "updated_at": "2026-12-01T13:24:39.177165+00:00",
+      "media_file": "output/footage/scene_01.mp4",
+      "visual_status": "visual_verified",
+      "crop_status": "reframe_ready",
+      "selected_footage_source": "Wikimedia Commons",
+      "license_info": {
+        "status": "confirmed",
+        "name": "Creative Commons Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Leopard_(Panthera_pardus)_female_resting_in_a_tree_....webm",
+        "provider": "Wikimedia Commons",
+        "provider_host": "commons.wikimedia.org",
+        "evidence": "CC BY-SA 2.0",
+        "attribution_required": true,
+        "attribution_text": "File:Leopard (Panthera pardus) female resting in a tree ....webm, Bernard DUPONT, Wikimedia Commons, Creative Commons Attribution",
+        "reuse_allowed": true,
+        "commercial_use": true,
+        "modifications_allowed": true,
+        "family": "creative_commons",
+        "verification_status": "license_verified",
+        "credit": {
+          "source": "Wikimedia Commons",
+          "creator": "Bernard DUPONT",
+          "title": "File:Leopard (Panthera pardus) female resting in a tree ....webm",
+          "page_url": "https://commons.wikimedia.org/wiki/File:Leopard_(Panthera_pardus)_female_resting_in_a_tree_....webm",
+          "direct_url": "https://upload.wikimedia.org/wikipedia/commons/7/72/Leopard_%28Panthera_pardus%29_female_resting_in_a_tree_....webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "license_name": "Creative Commons Attribution",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/",
+          "attribution": "File:Leopard (Panthera pardus) female resting in a tree ....webm, Bernard DUPONT, Wikimedia Commons, Creative Commons Attribution",
+          "requires_attribution": true,
+          "verification_status": "license_verified",
+          "commercial_use": true,
+          "modifications_allowed": true
+        },
+        "checked": true,
+        "notes": "Explicit reusable licence named by the source."
+      }
+    },
+    {
+      "narration": "Born in the early Pleistocene of Africa, the species later crossed into Eurasia during the early‑middle Pleistocene transition, only to disappear from Europe by the end of the Late Pleistocene.",
+      "visual_query": "African savanna landscape",
+      "visual_queries": [
+        "Eurasian mountain range",
+        "Savanna sunrise over plains"
+      ],
+      "source_label": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Leopard",
+      "visual_research": {
+        "subject": "Savanna landscape",
+        "action": "sunrise over plains",
+        "environment": "African savanna",
+        "alternatives": [
+          "Eurasian mountain vista"
+        ],
+        "keywords": [
+          "savanna",
+          "landscape",
+          "Africa",
+          "Eurasia"
+        ],
+        "negative_terms": [
+          "cartoon",
+          "diagram"
+        ]
+      },
+      "sentence_start": 2,
+      "sentence_end": 2,
+      "project_id": "leopard",
+      "scene_id": "scene-6ffd6de4f57e",
+      "scene_number": 2,
+      "order": 2,
+      "index": 1,
+      "status": "rendered",
+      "content": {
+        "narration": "Born in the early Pleistocene of Africa, the species later crossed into Eurasia during the early‑middle Pleistocene transition, only to disappear from Europe by the end of the Late Pleistocene.",
+        "voiceover_range": {
+          "start": null,
+          "end": null
+        },
+        "visual_need": "African savanna landscape",
+        "visual_target": null,
+        "factual_context": null,
+        "visual_queries": [
+          "Eurasian mountain range",
+          "Savanna sunrise over plains"
+        ],
+        "visual_research": {
+          "scene": null,
+          "subject": "Savanna landscape",
+          "entities": [
+            {
+              "name": "Leopard",
+              "canonical": "leopard",
+              "type": "entity",
+              "matched": "leopard",
+              "aliases": [
+                "Leopard"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            },
+            {
+              "name": "The Silent Shadow",
+              "canonical": "the silent shadow",
+              "type": "entity",
+              "matched": "the silent shadow",
+              "aliases": [
+                "The Silent Shadow"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            }
+          ],
+          "action": "sunrise over plains",
+          "environment": "African savanna",
+          "period": "",
+          "period_terms": [],
+          "shot_types": [
+            "wide"
+          ],
+          "needs": [
+            {
+              "id": "entity:leopard",
+              "label": "Subject: Leopard",
+              "relation": "the named subject of the scene",
+              "queries": [
+                "Leopard close up",
+                "Leopard"
+              ]
+            },
+            {
+              "id": "entity:the silent shadow",
+              "label": "Subject: The Silent Shadow",
+              "relation": "the named subject of the scene",
+              "queries": [
+                "The Silent Shadow close up",
+                "The Silent Shadow"
+              ]
+            },
+            {
+              "id": "action:measure",
+              "label": "Visible action: measure",
+              "relation": "what is happening in the scene, shown as an action",
+              "queries": [
+                "researcher measuring instrument field",
+                "digital meter reading close up",
+                "Savanna landscape measure"
+              ]
+            },
+            {
+              "id": "environment",
+              "label": "Setting: African savanna",
+              "relation": "the environment around the scene's subject",
+              "queries": [
+                "African savanna wide shot",
+                "African savanna documentary footage"
+              ]
+            },
+            {
+              "id": "alternatives",
+              "label": "Factually related alternatives",
+              "relation": "different shots that still illustrate the same narration",
+              "queries": [
+                "Eurasian mountain vista"
+              ]
+            }
+          ],
+          "keywords": [
+            "savanna",
+            "landscape",
+            "Africa",
+            "Eurasia",
+            "Leopard",
+            "The Silent Shadow",
+            "african"
+          ],
+          "disambiguation": [],
+          "negative_terms": [
+            "cartoon",
+            "diagram",
+            "animation",
+            "cgi",
+            "illustration",
+            "slideshow",
+            "logo",
+            "meme",
+            "video game",
+            "green screen",
+            "template"
+          ],
+          "alternatives": [
+            "Eurasian mountain range",
+            "Savanna sunrise over plains",
+            "Eurasian mountain vista"
+          ],
+          "source_preference": [
+            "Wikimedia Commons",
+            "Internet Archive",
+            "Openverse"
+          ],
+          "language": "en"
+        }
+      },
+      "discovery": {
+        "query_plan": [],
+        "providers": [],
+        "candidates": [],
+        "metadata": {},
+        "sources": []
+      },
+      "asset": {
+        "path": "output/footage/scene_02.mp4",
+        "hash": "e7b2a2233af4b2705ce98351432434cb1345f80fbe62253d6539bb50bbfd7a30",
+        "duration": null,
+        "resolution": null,
+        "format": null,
+        "license": {
+          "status": "confirmed",
+          "name": "Creative Commons Attribution",
+          "url": "https://creativecommons.org/licenses/by/4.0/",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Large_herd_of_African_buffaloes_in_the_Maasai_Mara_National_Reserve.webm",
+          "provider": "Wikimedia Commons",
+          "provider_host": "commons.wikimedia.org",
+          "evidence": "CC BY 4.0",
+          "attribution_required": true,
+          "attribution_text": "File:Large herd of African buffaloes in the Maasai Mara National Reserve.webm, Lebu Ayiga, Wikimedia Commons, Creative Commons Attribution",
+          "reuse_allowed": true,
+          "commercial_use": true,
+          "modifications_allowed": true,
+          "family": "creative_commons",
+          "verification_status": "license_verified",
+          "credit": {
+            "source": "Wikimedia Commons",
+            "creator": "Lebu Ayiga",
+            "title": "File:Large herd of African buffaloes in the Maasai Mara National Reserve.webm",
+            "page_url": "https://commons.wikimedia.org/wiki/File:Large_herd_of_African_buffaloes_in_the_Maasai_Mara_National_Reserve.webm",
+            "direct_url": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Large_herd_of_African_buffaloes_in_the_Maasai_Mara_National_Reserve.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "license_name": "Creative Commons Attribution",
+            "license_url": "https://creativecommons.org/licenses/by/4.0/",
+            "attribution": "File:Large herd of African buffaloes in the Maasai Mara National Reserve.webm, Lebu Ayiga, Wikimedia Commons, Creative Commons Attribution",
+            "requires_attribution": true,
+            "verification_status": "license_verified",
+            "commercial_use": true,
+            "modifications_allowed": true
+          },
+          "checked": true,
+          "notes": "Explicit reusable licence named by the source."
+        },
+        "attribution": null,
+        "source": "Wikimedia Commons",
+        "source_url": "https://en.wikipedia.org/wiki/Leopard"
+      },
+      "verification": {
+        "status": "visual_verified",
+        "confidence": null,
+        "model": null,
+        "checked_at": null,
+        "evidence": null
+      },
+      "reframing": {
+        "method": null,
+        "crop_trajectory": null,
+        "bounding_boxes": null,
+        "fallback": null,
+        "validation_status": "not_required"
+      },
+      "timeline": {
+        "position": null,
+        "in_point": null,
+        "out_point": null,
+        "duration": null,
+        "voiceover_alignment": null,
+        "subtitle_timing": null,
+        "audio_placement": null
+      },
+      "diagnostics": {
+        "production_status": "rendered",
+        "attempts": 0,
+        "last_error": null,
+        "recovery": null,
+        "updated_at": "2026-12-01T13:24:39.177216+00:00"
+      },
+      "created_at": "2026-12-01T13:09:18.263738+00:00",
+      "updated_at": "2026-12-01T13:24:39.177219+00:00",
+      "media_file": "output/footage/scene_02.mp4",
+      "visual_status": "visual_verified",
+      "crop_status": "not_required",
+      "selected_footage_source": "Wikimedia Commons",
+      "license_info": {
+        "status": "confirmed",
+        "name": "Creative Commons Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Large_herd_of_African_buffaloes_in_the_Maasai_Mara_National_Reserve.webm",
+        "provider": "Wikimedia Commons",
+        "provider_host": "commons.wikimedia.org",
+        "evidence": "CC BY 4.0",
+        "attribution_required": true,
+        "attribution_text": "File:Large herd of African buffaloes in the Maasai Mara National Reserve.webm, Lebu Ayiga, Wikimedia Commons, Creative Commons Attribution",
+        "reuse_allowed": true,
+        "commercial_use": true,
+        "modifications_allowed": true,
+        "family": "creative_commons",
+        "verification_status": "license_verified",
+        "credit": {
+          "source": "Wikimedia Commons",
+          "creator": "Lebu Ayiga",
+          "title": "File:Large herd of African buffaloes in the Maasai Mara National Reserve.webm",
+          "page_url": "https://commons.wikimedia.org/wiki/File:Large_herd_of_African_buffaloes_in_the_Maasai_Mara_National_Reserve.webm",
+          "direct_url": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Large_herd_of_African_buffaloes_in_the_Maasai_Mara_National_Reserve.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "license_name": "Creative Commons Attribution",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/",
+          "attribution": "File:Large herd of African buffaloes in the Maasai Mara National Reserve.webm, Lebu Ayiga, Wikimedia Commons, Creative Commons Attribution",
+          "requires_attribution": true,
+          "verification_status": "license_verified",
+          "commercial_use": true,
+          "modifications_allowed": true
+        },
+        "checked": true,
+        "notes": "Explicit reusable licence named by the source."
+      }
+    },
+    {
+      "narration": "Adults measure between ninety‑two and one‑eighty‑three centimeters in body length, with tails up to one‑hundred two centimeters, and stand sixty to seventy centimeters at the shoulder. Males weigh thirty‑point‑nine to seventy‑two kilograms, while females range from twenty‑point‑five to forty‑three kilograms.",
+      "visual_query": "Leopard side view",
+      "visual_queries": [
+        "Leopard profile silhouette",
+        "Leopard standing on rocky terrain"
+      ],
+      "source_label": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Leopard",
+      "visual_research": {
+        "subject": "Leopard",
+        "action": "standing",
+        "environment": "grassland",
+        "alternatives": [
+          "Leopard walking across rocky terrain"
+        ],
+        "keywords": [
+          "leopard",
+          "size",
+          "weight"
+        ],
+        "disambiguation": [
+          "not tank"
+        ],
+        "negative_terms": [
+          "cartoon",
+          "diagram"
+        ],
+        "entities": [
+          {
+            "name": "Leopard",
+            "canonical": "leopard",
+            "type": "organism",
+            "matched": "leopard",
+            "aliases": [
+              "Leopard"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          }
+        ]
+      },
+      "sentence_start": 3,
+      "sentence_end": 4,
+      "project_id": "leopard",
+      "scene_id": "scene-8c7e3f3f5050",
+      "scene_number": 3,
+      "order": 3,
+      "index": 2,
+      "status": "rendered",
+      "content": {
+        "narration": "Adults measure between ninety‑two and one‑eighty‑three centimeters in body length, with tails up to one‑hundred two centimeters, and stand sixty to seventy centimeters at the shoulder. Males weigh thirty‑point‑nine to seventy‑two kilograms, while females range from twenty‑point‑five to forty‑three kilograms.",
+        "voiceover_range": {
+          "start": null,
+          "end": null
+        },
+        "visual_need": "Leopard side view",
+        "visual_target": null,
+        "factual_context": null,
+        "visual_queries": [
+          "Leopard profile silhouette",
+          "Leopard standing on rocky terrain"
+        ],
+        "visual_research": {
+          "scene": null,
+          "subject": "Leopard",
+          "entities": [
+            {
+              "name": "Leopard",
+              "canonical": "leopard",
+              "type": "organism",
+              "matched": "leopard",
+              "aliases": [
+                "Leopard"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            },
+            {
+              "name": "The Silent Shadow",
+              "canonical": "the silent shadow",
+              "type": "entity",
+              "matched": "the silent shadow",
+              "aliases": [
+                "The Silent Shadow"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            },
+            {
+              "name": "Two Continents How",
+              "canonical": "two continents how",
+              "type": "entity",
+              "matched": "two continents how",
+              "aliases": [
+                "Two Continents How"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            }
+          ],
+          "action": "standing",
+          "environment": "grassland",
+          "period": "",
+          "period_terms": [],
+          "shot_types": [
+            "wide"
+          ],
+          "needs": [
+            {
+              "id": "organism:leopard",
+              "label": "Close view of Leopard",
+              "relation": "the organism itself",
+              "queries": [
+                "Leopard close up",
+                "Leopard in natural habitat"
+              ]
+            },
+            {
+              "id": "habitat:leopard",
+              "label": "Habitat around Leopard",
+              "relation": "the environment the organism lives in",
+              "queries": [
+                "Leopard habitat wide shot",
+                "Leopard colony in nature"
+              ]
+            },
+            {
+              "id": "entity:the silent shadow",
+              "label": "Subject: The Silent Shadow",
+              "relation": "the named subject of the scene",
+              "queries": [
+                "The Silent Shadow close up",
+                "The Silent Shadow"
+              ]
+            },
+            {
+              "id": "entity:two continents how",
+              "label": "Subject: Two Continents How",
+              "relation": "the named subject of the scene",
+              "queries": [
+                "Two Continents How close up",
+                "Two Continents How"
+              ]
+            },
+            {
+              "id": "action:measure",
+              "label": "Visible action: measure",
+              "relation": "what is happening in the scene, shown as an action",
+              "queries": [
+                "researcher measuring instrument field",
+                "digital meter reading close up",
+                "Leopard measure"
+              ]
+            },
+            {
+              "id": "environment",
+              "label": "Setting: grassland",
+              "relation": "the environment around the scene's subject",
+              "queries": [
+                "grassland wide shot",
+                "grassland documentary footage"
+              ]
+            },
+            {
+              "id": "alternatives",
+              "label": "Factually related alternatives",
+              "relation": "different shots that still illustrate the same narration",
+              "queries": [
+                "Leopard walking across rocky terrain"
+              ]
+            }
+          ],
+          "keywords": [
+            "leopard",
+            "size",
+            "weight",
+            "The Silent Shadow",
+            "Two Continents How",
+            "side",
+            "view"
+          ],
+          "disambiguation": [
+            "not tank"
+          ],
+          "negative_terms": [
+            "cartoon",
+            "diagram",
+            "animation",
+            "cgi",
+            "illustration",
+            "slideshow",
+            "logo",
+            "meme",
+            "video game",
+            "green screen",
+            "template",
+            "zoo enclosure",
+            "toy"
+          ],
+          "alternatives": [
+            "Leopard profile silhouette",
+            "Leopard standing on rocky terrain",
+            "Leopard walking across rocky terrain"
+          ],
+          "source_preference": [
+            "Wikimedia Commons",
+            "Internet Archive",
+            "Openverse"
+          ],
+          "language": "en"
+        }
+      },
+      "discovery": {
+        "query_plan": [],
+        "providers": [],
+        "candidates": [],
+        "metadata": {},
+        "sources": []
+      },
+      "asset": {
+        "path": "output/footage/scene_03.mp4",
+        "hash": "0d73afa6f191d41467230efcad31b06adb3d96e8989c58412ba1d74d4ff992dc",
+        "duration": null,
+        "resolution": null,
+        "format": null,
+        "license": {
+          "status": "confirmed",
+          "name": "Creative Commons Attribution",
+          "url": "https://creativecommons.org/licenses/by/4.0/",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Day_40_-_Leopard_(Panthera_pardus)_male_licking_its_fur,_after_killing_a_warthog_....webm",
+          "provider": "Wikimedia Commons",
+          "provider_host": "commons.wikimedia.org",
+          "evidence": "CC BY-SA 2.0",
+          "attribution_required": true,
+          "attribution_text": "File:Day 40 - Leopard (Panthera pardus) male licking its fur, after killing a warthog ....webm, Bernard DUPONT, Wikimedia Commons, Creative Commons Attribution",
+          "reuse_allowed": true,
+          "commercial_use": true,
+          "modifications_allowed": true,
+          "family": "creative_commons",
+          "verification_status": "license_verified",
+          "credit": {
+            "source": "Wikimedia Commons",
+            "creator": "Bernard DUPONT",
+            "title": "File:Day 40 - Leopard (Panthera pardus) male licking its fur, after killing a warthog ....webm",
+            "page_url": "https://commons.wikimedia.org/wiki/File:Day_40_-_Leopard_(Panthera_pardus)_male_licking_its_fur,_after_killing_a_warthog_....webm",
+            "direct_url": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Day_40_-_Leopard_%28Panthera_pardus%29_male_licking_its_fur%2C_after_killing_a_warthog_....webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "license_name": "Creative Commons Attribution",
+            "license_url": "https://creativecommons.org/licenses/by/4.0/",
+            "attribution": "File:Day 40 - Leopard (Panthera pardus) male licking its fur, after killing a warthog ....webm, Bernard DUPONT, Wikimedia Commons, Creative Commons Attribution",
+            "requires_attribution": true,
+            "verification_status": "license_verified",
+            "commercial_use": true,
+            "modifications_allowed": true
+          },
+          "checked": true,
+          "notes": "Explicit reusable licence named by the source."
+        },
+        "attribution": null,
+        "source": "Wikimedia Commons",
+        "source_url": "https://en.wikipedia.org/wiki/Leopard"
+      },
+      "verification": {
+        "status": "visual_verified",
+        "confidence": null,
+        "model": null,
+        "checked_at": null,
+        "evidence": null
+      },
+      "reframing": {
+        "method": null,
+        "crop_trajectory": null,
+        "bounding_boxes": null,
+        "fallback": null,
+        "validation_status": "reframe_ready"
+      },
+      "timeline": {
+        "position": null,
+        "in_point": null,
+        "out_point": null,
+        "duration": null,
+        "voiceover_alignment": null,
+        "subtitle_timing": null,
+        "audio_placement": null
+      },
+      "diagnostics": {
+        "production_status": "rendered",
+        "attempts": 0,
+        "last_error": null,
+        "recovery": null,
+        "updated_at": "2026-12-01T13:24:39.177226+00:00"
+      },
+      "created_at": "2026-12-01T13:09:18.263782+00:00",
+      "updated_at": "2026-12-01T13:24:39.177228+00:00",
+      "media_file": "output/footage/scene_03.mp4",
+      "visual_status": "visual_verified",
+      "crop_status": "reframe_ready",
+      "selected_footage_source": "Wikimedia Commons",
+      "license_info": {
+        "status": "confirmed",
+        "name": "Creative Commons Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Day_40_-_Leopard_(Panthera_pardus)_male_licking_its_fur,_after_killing_a_warthog_....webm",
+        "provider": "Wikimedia Commons",
+        "provider_host": "commons.wikimedia.org",
+        "evidence": "CC BY-SA 2.0",
+        "attribution_required": true,
+        "attribution_text": "File:Day 40 - Leopard (Panthera pardus) male licking its fur, after killing a warthog ....webm, Bernard DUPONT, Wikimedia Commons, Creative Commons Attribution",
+        "reuse_allowed": true,
+        "commercial_use": true,
+        "modifications_allowed": true,
+        "family": "creative_commons",
+        "verification_status": "license_verified",
+        "credit": {
+          "source": "Wikimedia Commons",
+          "creator": "Bernard DUPONT",
+          "title": "File:Day 40 - Leopard (Panthera pardus) male licking its fur, after killing a warthog ....webm",
+          "page_url": "https://commons.wikimedia.org/wiki/File:Day_40_-_Leopard_(Panthera_pardus)_male_licking_its_fur,_after_killing_a_warthog_....webm",
+          "direct_url": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Day_40_-_Leopard_%28Panthera_pardus%29_male_licking_its_fur%2C_after_killing_a_warthog_....webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "license_name": "Creative Commons Attribution",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/",
+          "attribution": "File:Day 40 - Leopard (Panthera pardus) male licking its fur, after killing a warthog ....webm, Bernard DUPONT, Wikimedia Commons, Creative Commons Attribution",
+          "requires_attribution": true,
+          "verification_status": "license_verified",
+          "commercial_use": true,
+          "modifications_allowed": true
+        },
+        "checked": true,
+        "notes": "Explicit reusable licence named by the source."
+      }
+    },
+    {
+      "narration": "Leopards thrive in a mosaic of habitats – from dense rainforests and misty mountains to arid steppes and open savannas – adapting their stealth to every terrain.",
+      "visual_query": "Leopard in rainforest",
+      "visual_queries": [
+        "Leopard on arid hillside",
+        "Leopard crossing dry scrubland"
+      ],
+      "source_label": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Leopard",
+      "visual_research": {
+        "subject": "Leopard",
+        "action": "moving",
+        "environment": "rainforest",
+        "alternatives": [
+          "Leopard on a dry hillside"
+        ],
+        "keywords": [
+          "leopard",
+          "habitat",
+          "rainforest",
+          "arid"
+        ],
+        "disambiguation": [
+          "not tank"
+        ],
+        "negative_terms": [
+          "cartoon",
+          "diagram"
+        ],
+        "entities": [
+          {
+            "name": "Leopard",
+            "canonical": "leopard",
+            "type": "organism",
+            "matched": "leopard",
+            "aliases": [
+              "Leopard"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          }
+        ]
+      },
+      "sentence_start": 5,
+      "sentence_end": 5,
+      "project_id": "leopard",
+      "scene_id": "scene-089bbf4ce192",
+      "scene_number": 4,
+      "order": 4,
+      "index": 3,
+      "status": "rendered",
+      "content": {
+        "narration": "Leopards thrive in a mosaic of habitats – from dense rainforests and misty mountains to arid steppes and open savannas – adapting their stealth to every terrain.",
+        "voiceover_range": {
+          "start": null,
+          "end": null
+        },
+        "visual_need": "Leopard in rainforest",
+        "visual_target": null,
+        "factual_context": null,
+        "visual_queries": [
+          "Leopard on arid hillside",
+          "Leopard crossing dry scrubland"
+        ],
+        "visual_research": {
+          "scene": null,
+          "subject": "Leopard",
+          "entities": [
+            {
+              "name": "Leopard",
+              "canonical": "leopard",
+              "type": "organism",
+              "matched": "leopard",
+              "aliases": [
+                "Leopard"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            },
+            {
+              "name": "The Silent Shadow",
+              "canonical": "the silent shadow",
+              "type": "entity",
+              "matched": "the silent shadow",
+              "aliases": [
+                "The Silent Shadow"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            },
+            {
+              "name": "Two Continents How",
+              "canonical": "two continents how",
+              "type": "entity",
+              "matched": "two continents how",
+              "aliases": [
+                "Two Continents How"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            }
+          ],
+          "action": "moving",
+          "environment": "rainforest",
+          "period": "",
+          "period_terms": [],
+          "shot_types": [
+            "wide"
+          ],
+          "needs": [
+            {
+              "id": "organism:leopard",
+              "label": "Close view of Leopard",
+              "relation": "the organism itself",
+              "queries": [
+                "Leopard close up",
+                "Leopard in natural habitat"
+              ]
+            },
+            {
+              "id": "habitat:leopard",
+              "label": "Habitat around Leopard",
+              "relation": "the environment the organism lives in",
+              "queries": [
+                "Leopard habitat wide shot",
+                "Leopard colony in nature"
+              ]
+            },
+            {
+              "id": "entity:the silent shadow",
+              "label": "Subject: The Silent Shadow",
+              "relation": "the named subject of the scene",
+              "queries": [
+                "The Silent Shadow close up",
+                "The Silent Shadow"
+              ]
+            },
+            {
+              "id": "entity:two continents how",
+              "label": "Subject: Two Continents How",
+              "relation": "the named subject of the scene",
+              "queries": [
+                "Two Continents How close up",
+                "Two Continents How"
+              ]
+            },
+            {
+              "id": "action:measure",
+              "label": "Visible action: measure",
+              "relation": "what is happening in the scene, shown as an action",
+              "queries": [
+                "researcher measuring instrument field",
+                "digital meter reading close up",
+                "Leopard measure"
+              ]
+            },
+            {
+              "id": "environment",
+              "label": "Setting: rainforest",
+              "relation": "the environment around the scene's subject",
+              "queries": [
+                "rainforest wide shot",
+                "rainforest documentary footage"
+              ]
+            },
+            {
+              "id": "alternatives",
+              "label": "Factually related alternatives",
+              "relation": "different shots that still illustrate the same narration",
+              "queries": [
+                "Leopard on a dry hillside"
+              ]
+            }
+          ],
+          "keywords": [
+            "leopard",
+            "habitat",
+            "rainforest",
+            "arid",
+            "The Silent Shadow",
+            "Two Continents How"
+          ],
+          "disambiguation": [
+            "not tank"
+          ],
+          "negative_terms": [
+            "cartoon",
+            "diagram",
+            "animation",
+            "cgi",
+            "illustration",
+            "slideshow",
+            "logo",
+            "meme",
+            "video game",
+            "green screen",
+            "template",
+            "zoo enclosure",
+            "toy"
+          ],
+          "alternatives": [
+            "Leopard on arid hillside",
+            "Leopard crossing dry scrubland",
+            "Leopard on a dry hillside"
+          ],
+          "source_preference": [
+            "Wikimedia Commons",
+            "Internet Archive",
+            "Openverse"
+          ],
+          "language": "en"
+        }
+      },
+      "discovery": {
+        "query_plan": [],
+        "providers": [],
+        "candidates": [],
+        "metadata": {},
+        "sources": []
+      },
+      "asset": {
+        "path": "output/footage/scene_04.mp4",
+        "hash": "51fbaccc4b9e80debbfa3fe6b186aec51b8fe4e2b87b7052db3675e943a1d3ca",
+        "duration": null,
+        "resolution": null,
+        "format": null,
+        "license": {
+          "status": "confirmed",
+          "name": "Pixabay Content License",
+          "url": "https://pixabay.com/service/license-summary/",
+          "source_url": "https://pixabay.com/videos/id-172331/",
+          "provider": "Pixabay",
+          "provider_host": "pixabay.com",
+          "evidence": "Pixabay Content License",
+          "attribution_required": false,
+          "attribution_text": "Mehul_photography_15, Pixabay, Pixabay Content License",
+          "reuse_allowed": true,
+          "commercial_use": true,
+          "modifications_allowed": true,
+          "family": "stock_license",
+          "verification_status": "license_verified",
+          "credit": {
+            "source": "Pixabay",
+            "creator": "Mehul_photography_15",
+            "title": "",
+            "page_url": "https://pixabay.com/videos/id-172331/",
+            "direct_url": "https://cdn.pixabay.com/video/2023/07/20/172331-847111430_large.mp4",
+            "license_name": "Pixabay Content License",
+            "license_url": "https://pixabay.com/service/license-summary/",
+            "attribution": "Mehul_photography_15, Pixabay, Pixabay Content License",
+            "requires_attribution": false,
+            "verification_status": "license_verified",
+            "commercial_use": true,
+            "modifications_allowed": true
+          },
+          "checked": true,
+          "notes": "Explicit reusable licence named by the source."
+        },
+        "attribution": null,
+        "source": "Pixabay",
+        "source_url": "https://en.wikipedia.org/wiki/Leopard"
+      },
+      "verification": {
+        "status": "visual_verified",
+        "confidence": null,
+        "model": null,
+        "checked_at": null,
+        "evidence": null
+      },
+      "reframing": {
+        "method": null,
+        "crop_trajectory": null,
+        "bounding_boxes": null,
+        "fallback": null,
+        "validation_status": "not_required"
+      },
+      "timeline": {
+        "position": null,
+        "in_point": null,
+        "out_point": null,
+        "duration": null,
+        "voiceover_alignment": null,
+        "subtitle_timing": null,
+        "audio_placement": null
+      },
+      "diagnostics": {
+        "production_status": "rendered",
+        "attempts": 0,
+        "last_error": null,
+        "recovery": null,
+        "updated_at": "2026-12-01T13:24:39.177233+00:00"
+      },
+      "created_at": "2026-12-01T13:09:18.263855+00:00",
+      "updated_at": "2026-12-01T13:24:39.177235+00:00",
+      "media_file": "output/footage/scene_04.mp4",
+      "visual_status": "visual_verified",
+      "crop_status": "not_required",
+      "selected_footage_source": "Pixabay",
+      "license_info": {
+        "status": "confirmed",
+        "name": "Pixabay Content License",
+        "url": "https://pixabay.com/service/license-summary/",
+        "source_url": "https://pixabay.com/videos/id-172331/",
+        "provider": "Pixabay",
+        "provider_host": "pixabay.com",
+        "evidence": "Pixabay Content License",
+        "attribution_required": false,
+        "attribution_text": "Mehul_photography_15, Pixabay, Pixabay Content License",
+        "reuse_allowed": true,
+        "commercial_use": true,
+        "modifications_allowed": true,
+        "family": "stock_license",
+        "verification_status": "license_verified",
+        "credit": {
+          "source": "Pixabay",
+          "creator": "Mehul_photography_15",
+          "title": "",
+          "page_url": "https://pixabay.com/videos/id-172331/",
+          "direct_url": "https://cdn.pixabay.com/video/2023/07/20/172331-847111430_large.mp4",
+          "license_name": "Pixabay Content License",
+          "license_url": "https://pixabay.com/service/license-summary/",
+          "attribution": "Mehul_photography_15, Pixabay, Pixabay Content License",
+          "requires_attribution": false,
+          "verification_status": "license_verified",
+          "commercial_use": true,
+          "modifications_allowed": true
+        },
+        "checked": true,
+        "notes": "Explicit reusable licence named by the source."
+      }
+    },
+    {
+      "narration": "An opportunistic predator, it stalks hooved mammals and primates, using its rosettes as camouflage before leaping to seize prey, often dragging the catch up into a tree to avoid scavengers.",
+      "visual_query": "Leopard dragging prey up tree",
+      "visual_queries": [
+        "Leopard perched above captured antelope",
+        "Leopard dragging antelope into branches"
+      ],
+      "source_label": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Leopard",
+      "visual_research": {
+        "subject": "Leopard",
+        "action": "dragging prey up a tree",
+        "environment": "wooded area",
+        "alternatives": [
+          "Leopard perched above captured antelope"
+        ],
+        "keywords": [
+          "leopard",
+          "hunting",
+          "prey",
+          "tree"
+        ],
+        "disambiguation": [
+          "not tank"
+        ],
+        "negative_terms": [
+          "cartoon",
+          "diagram"
+        ],
+        "entities": [
+          {
+            "name": "Leopard",
+            "canonical": "leopard",
+            "type": "organism",
+            "matched": "leopard",
+            "aliases": [
+              "Leopard"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          }
+        ]
+      },
+      "sentence_start": 6,
+      "sentence_end": 6,
+      "project_id": "leopard",
+      "scene_id": "scene-644159e0f309",
+      "scene_number": 5,
+      "order": 5,
+      "index": 4,
+      "status": "rendered",
+      "content": {
+        "narration": "An opportunistic predator, it stalks hooved mammals and primates, using its rosettes as camouflage before leaping to seize prey, often dragging the catch up into a tree to avoid scavengers.",
+        "voiceover_range": {
+          "start": null,
+          "end": null
+        },
+        "visual_need": "Leopard dragging prey up tree",
+        "visual_target": null,
+        "factual_context": null,
+        "visual_queries": [
+          "Leopard perched above captured antelope",
+          "Leopard dragging antelope into branches"
+        ],
+        "visual_research": {
+          "scene": null,
+          "subject": "Leopard",
+          "entities": [
+            {
+              "name": "Leopard",
+              "canonical": "leopard",
+              "type": "organism",
+              "matched": "leopard",
+              "aliases": [
+                "Leopard"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            },
+            {
+              "name": "The Silent Shadow",
+              "canonical": "the silent shadow",
+              "type": "entity",
+              "matched": "the silent shadow",
+              "aliases": [
+                "The Silent Shadow"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            },
+            {
+              "name": "Two Continents How",
+              "canonical": "two continents how",
+              "type": "entity",
+              "matched": "two continents how",
+              "aliases": [
+                "Two Continents How"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            }
+          ],
+          "action": "dragging prey up a tree",
+          "environment": "wooded area",
+          "period": "",
+          "period_terms": [],
+          "shot_types": [
+            "wide"
+          ],
+          "needs": [
+            {
+              "id": "organism:leopard",
+              "label": "Close view of Leopard",
+              "relation": "the organism itself",
+              "queries": [
+                "Leopard close up",
+                "Leopard in natural habitat"
+              ]
+            },
+            {
+              "id": "habitat:leopard",
+              "label": "Habitat around Leopard",
+              "relation": "the environment the organism lives in",
+              "queries": [
+                "Leopard habitat wide shot",
+                "Leopard colony in nature"
+              ]
+            },
+            {
+              "id": "entity:the silent shadow",
+              "label": "Subject: The Silent Shadow",
+              "relation": "the named subject of the scene",
+              "queries": [
+                "The Silent Shadow close up",
+                "The Silent Shadow"
+              ]
+            },
+            {
+              "id": "entity:two continents how",
+              "label": "Subject: Two Continents How",
+              "relation": "the named subject of the scene",
+              "queries": [
+                "Two Continents How close up",
+                "Two Continents How"
+              ]
+            },
+            {
+              "id": "action:measure",
+              "label": "Visible action: measure",
+              "relation": "what is happening in the scene, shown as an action",
+              "queries": [
+                "researcher measuring instrument field",
+                "digital meter reading close up",
+                "Leopard measure"
+              ]
+            },
+            {
+              "id": "environment",
+              "label": "Setting: wooded area",
+              "relation": "the environment around the scene's subject",
+              "queries": [
+                "wooded area wide shot",
+                "wooded area documentary footage"
+              ]
+            },
+            {
+              "id": "alternatives",
+              "label": "Factually related alternatives",
+              "relation": "different shots that still illustrate the same narration",
+              "queries": [
+                "Leopard perched above captured antelope"
+              ]
+            }
+          ],
+          "keywords": [
+            "leopard",
+            "hunting",
+            "prey",
+            "tree",
+            "The Silent Shadow",
+            "Two Continents How",
+            "dragging"
+          ],
+          "disambiguation": [
+            "not tank"
+          ],
+          "negative_terms": [
+            "cartoon",
+            "diagram",
+            "animation",
+            "cgi",
+            "illustration",
+            "slideshow",
+            "logo",
+            "meme",
+            "video game",
+            "green screen",
+            "template",
+            "zoo enclosure",
+            "toy"
+          ],
+          "alternatives": [
+            "Leopard perched above captured antelope",
+            "Leopard dragging antelope into branches"
+          ],
+          "source_preference": [
+            "Wikimedia Commons",
+            "Internet Archive",
+            "Openverse"
+          ],
+          "language": "en"
+        }
+      },
+      "discovery": {
+        "query_plan": [],
+        "providers": [],
+        "candidates": [],
+        "metadata": {},
+        "sources": []
+      },
+      "asset": {
+        "path": "output/footage/scene_05.mp4",
+        "hash": "f1ceaebcc4f5a3d30c2b1557bf789edceb40320969d9758d87b1b8c346309d3c",
+        "duration": null,
+        "resolution": null,
+        "format": null,
+        "license": {
+          "status": "confirmed",
+          "name": "Pixabay Content License",
+          "url": "https://pixabay.com/service/license-summary/",
+          "source_url": "https://pixabay.com/videos/id-216163/",
+          "provider": "Pixabay",
+          "provider_host": "pixabay.com",
+          "evidence": "Pixabay Content License",
+          "attribution_required": false,
+          "attribution_text": "NTbk, Pixabay, Pixabay Content License",
+          "reuse_allowed": true,
+          "commercial_use": true,
+          "modifications_allowed": true,
+          "family": "stock_license",
+          "verification_status": "license_verified",
+          "credit": {
+            "source": "Pixabay",
+            "creator": "NTbk",
+            "title": "",
+            "page_url": "https://pixabay.com/videos/id-216163/",
+            "direct_url": "https://cdn.pixabay.com/video/2024/06/11/216163_large.mp4",
+            "license_name": "Pixabay Content License",
+            "license_url": "https://pixabay.com/service/license-summary/",
+            "attribution": "NTbk, Pixabay, Pixabay Content License",
+            "requires_attribution": false,
+            "verification_status": "license_verified",
+            "commercial_use": true,
+            "modifications_allowed": true
+          },
+          "checked": true,
+          "notes": "Explicit reusable licence named by the source."
+        },
+        "attribution": null,
+        "source": "Pixabay",
+        "source_url": "https://en.wikipedia.org/wiki/Leopard"
+      },
+      "verification": {
+        "status": "visual_verified",
+        "confidence": null,
+        "model": null,
+        "checked_at": null,
+        "evidence": null
+      },
+      "reframing": {
+        "method": null,
+        "crop_trajectory": null,
+        "bounding_boxes": null,
+        "fallback": null,
+        "validation_status": "reframe_ready"
+      },
+      "timeline": {
+        "position": null,
+        "in_point": null,
+        "out_point": null,
+        "duration": null,
+        "voiceover_alignment": null,
+        "subtitle_timing": null,
+        "audio_placement": null
+      },
+      "diagnostics": {
+        "production_status": "rendered",
+        "attempts": 0,
+        "last_error": null,
+        "recovery": null,
+        "updated_at": "2026-12-01T13:24:39.177241+00:00"
+      },
+      "created_at": "2026-12-01T13:09:18.263898+00:00",
+      "updated_at": "2026-12-01T13:24:39.177242+00:00",
+      "media_file": "output/footage/scene_05.mp4",
+      "visual_status": "visual_verified",
+      "crop_status": "reframe_ready",
+      "selected_footage_source": "Pixabay",
+      "license_info": {
+        "status": "confirmed",
+        "name": "Pixabay Content License",
+        "url": "https://pixabay.com/service/license-summary/",
+        "source_url": "https://pixabay.com/videos/id-216163/",
+        "provider": "Pixabay",
+        "provider_host": "pixabay.com",
+        "evidence": "Pixabay Content License",
+        "attribution_required": false,
+        "attribution_text": "NTbk, Pixabay, Pixabay Content License",
+        "reuse_allowed": true,
+        "commercial_use": true,
+        "modifications_allowed": true,
+        "family": "stock_license",
+        "verification_status": "license_verified",
+        "credit": {
+          "source": "Pixabay",
+          "creator": "NTbk",
+          "title": "",
+          "page_url": "https://pixabay.com/videos/id-216163/",
+          "direct_url": "https://cdn.pixabay.com/video/2024/06/11/216163_large.mp4",
+          "license_name": "Pixabay Content License",
+          "license_url": "https://pixabay.com/service/license-summary/",
+          "attribution": "NTbk, Pixabay, Pixabay Content License",
+          "requires_attribution": false,
+          "verification_status": "license_verified",
+          "commercial_use": true,
+          "modifications_allowed": true
+        },
+        "checked": true,
+        "notes": "Explicit reusable licence named by the source."
+      }
+    },
+    {
+      "narration": "Solitary except during mating, a female gives birth to two to four cubs every fifteen to twenty‑four months, and both sexes reach sexual maturity around two years. Today the leopard is listed as Vulnerable on the IUCN Red List, its numbers pressured by habitat loss and poaching. For the next tale, watch The Bigger Picture in 1 Minute. Watch the playlist The Bigger Picture in 1 Minute for more of these one minute stories.",
+      "visual_query": "Leopard mother with cubs",
+      "visual_queries": [
+        "Leopard cubs playing",
+        "Leopard family resting in grass"
+      ],
+      "source_label": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Leopard",
+      "visual_research": {
+        "subject": "Leopard",
+        "action": "caring for cubs",
+        "environment": "forest",
+        "alternatives": [
+          "Leopard cubs playing in grass"
+        ],
+        "keywords": [
+          "leopard",
+          "reproduction",
+          "conservation",
+          "cubs"
+        ],
+        "disambiguation": [
+          "not tank"
+        ],
+        "negative_terms": [
+          "cartoon",
+          "diagram"
+        ],
+        "entities": [
+          {
+            "name": "Leopard",
+            "canonical": "leopard",
+            "type": "organism",
+            "matched": "leopard",
+            "aliases": [
+              "Leopard"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          }
+        ]
+      },
+      "sentence_start": 7,
+      "sentence_end": 10,
+      "project_id": "leopard",
+      "scene_id": "scene-fe04ccc6f46a",
+      "scene_number": 6,
+      "order": 6,
+      "index": 5,
+      "status": "rendered",
+      "content": {
+        "narration": "Solitary except during mating, a female gives birth to two to four cubs every fifteen to twenty‑four months, and both sexes reach sexual maturity around two years. Today the leopard is listed as Vulnerable on the IUCN Red List, its numbers pressured by habitat loss and poaching. For the next tale, watch The Bigger Picture in 1 Minute. Watch the playlist The Bigger Picture in 1 Minute for more of these one minute stories.",
+        "voiceover_range": {
+          "start": null,
+          "end": null
+        },
+        "visual_need": "Leopard mother with cubs",
+        "visual_target": null,
+        "factual_context": null,
+        "visual_queries": [
+          "Leopard cubs playing",
+          "Leopard family resting in grass"
+        ],
+        "visual_research": {
+          "scene": null,
+          "subject": "Leopard",
+          "entities": [
+            {
+              "name": "Leopard",
+              "canonical": "leopard",
+              "type": "organism",
+              "matched": "leopard",
+              "aliases": [
+                "Leopard"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            },
+            {
+              "name": "The Silent Shadow",
+              "canonical": "the silent shadow",
+              "type": "entity",
+              "matched": "the silent shadow",
+              "aliases": [
+                "The Silent Shadow"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            },
+            {
+              "name": "Two Continents How",
+              "canonical": "two continents how",
+              "type": "entity",
+              "matched": "two continents how",
+              "aliases": [
+                "Two Continents How"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            }
+          ],
+          "action": "caring for cubs",
+          "environment": "forest",
+          "period": "",
+          "period_terms": [],
+          "shot_types": [
+            "wide"
+          ],
+          "needs": [
+            {
+              "id": "organism:leopard",
+              "label": "Close view of Leopard",
+              "relation": "the organism itself",
+              "queries": [
+                "Leopard close up",
+                "Leopard in natural habitat"
+              ]
+            },
+            {
+              "id": "habitat:leopard",
+              "label": "Habitat around Leopard",
+              "relation": "the environment the organism lives in",
+              "queries": [
+                "Leopard habitat wide shot",
+                "Leopard colony in nature"
+              ]
+            },
+            {
+              "id": "entity:the silent shadow",
+              "label": "Subject: The Silent Shadow",
+              "relation": "the named subject of the scene",
+              "queries": [
+                "The Silent Shadow close up",
+                "The Silent Shadow"
+              ]
+            },
+            {
+              "id": "entity:two continents how",
+              "label": "Subject: Two Continents How",
+              "relation": "the named subject of the scene",
+              "queries": [
+                "Two Continents How close up",
+                "Two Continents How"
+              ]
+            },
+            {
+              "id": "action:measure",
+              "label": "Visible action: measure",
+              "relation": "what is happening in the scene, shown as an action",
+              "queries": [
+                "researcher measuring instrument field",
+                "digital meter reading close up",
+                "Leopard measure"
+              ]
+            },
+            {
+              "id": "environment",
+              "label": "Setting: forest",
+              "relation": "the environment around the scene's subject",
+              "queries": [
+                "forest wide shot",
+                "forest documentary footage"
+              ]
+            },
+            {
+              "id": "alternatives",
+              "label": "Factually related alternatives",
+              "relation": "different shots that still illustrate the same narration",
+              "queries": [
+                "Leopard cubs playing in grass"
+              ]
+            }
+          ],
+          "keywords": [
+            "leopard",
+            "reproduction",
+            "conservation",
+            "cubs",
+            "The Silent Shadow",
+            "Two Continents How",
+            "mother"
+          ],
+          "disambiguation": [
+            "not tank"
+          ],
+          "negative_terms": [
+            "cartoon",
+            "diagram",
+            "animation",
+            "cgi",
+            "illustration",
+            "slideshow",
+            "logo",
+            "meme",
+            "video game",
+            "green screen",
+            "template",
+            "zoo enclosure",
+            "toy"
+          ],
+          "alternatives": [
+            "Leopard cubs playing",
+            "Leopard family resting in grass",
+            "Leopard cubs playing in grass"
+          ],
+          "source_preference": [
+            "Wikimedia Commons",
+            "Internet Archive",
+            "Openverse"
+          ],
+          "language": "en"
+        }
+      },
+      "discovery": {
+        "query_plan": [],
+        "providers": [],
+        "candidates": [],
+        "metadata": {},
+        "sources": []
+      },
+      "asset": {
+        "path": "output/footage/scene_06.mp4",
+        "hash": "19a834d9500933a5768ed2c7a3e91b6cfde342c8ad2931e77b0223a3f9aa3320",
+        "duration": null,
+        "resolution": null,
+        "format": null,
+        "license": {
+          "status": "confirmed",
+          "name": "Creative Commons Attribution",
+          "url": "https://creativecommons.org/licenses/by/4.0/",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Female_leopard_(Panthera_pardus)_with_two_cubs.webm",
+          "provider": "Wikimedia Commons",
+          "provider_host": "commons.wikimedia.org",
+          "evidence": "CC BY-SA 2.0",
+          "attribution_required": true,
+          "attribution_text": "File:Female leopard (Panthera pardus) with two cubs.webm, Bernard DUPONT, Wikimedia Commons, Creative Commons Attribution",
+          "reuse_allowed": true,
+          "commercial_use": true,
+          "modifications_allowed": true,
+          "family": "creative_commons",
+          "verification_status": "license_verified",
+          "credit": {
+            "source": "Wikimedia Commons",
+            "creator": "Bernard DUPONT",
+            "title": "File:Female leopard (Panthera pardus) with two cubs.webm",
+            "page_url": "https://commons.wikimedia.org/wiki/File:Female_leopard_(Panthera_pardus)_with_two_cubs.webm",
+            "direct_url": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Female_leopard_%28Panthera_pardus%29_with_two_cubs.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "license_name": "Creative Commons Attribution",
+            "license_url": "https://creativecommons.org/licenses/by/4.0/",
+            "attribution": "File:Female leopard (Panthera pardus) with two cubs.webm, Bernard DUPONT, Wikimedia Commons, Creative Commons Attribution",
+            "requires_attribution": true,
+            "verification_status": "license_verified",
+            "commercial_use": true,
+            "modifications_allowed": true
+          },
+          "checked": true,
+          "notes": "Explicit reusable licence named by the source."
+        },
+        "attribution": null,
+        "source": "Wikimedia Commons",
+        "source_url": "https://en.wikipedia.org/wiki/Leopard"
+      },
+      "verification": {
+        "status": "visual_verified",
+        "confidence": null,
+        "model": null,
+        "checked_at": null,
+        "evidence": null
+      },
+      "reframing": {
+        "method": null,
+        "crop_trajectory": null,
+        "bounding_boxes": null,
+        "fallback": null,
+        "validation_status": "reframe_ready"
+      },
+      "timeline": {
+        "position": null,
+        "in_point": null,
+        "out_point": null,
+        "duration": null,
+        "voiceover_alignment": null,
+        "subtitle_timing": null,
+        "audio_placement": null
+      },
+      "diagnostics": {
+        "production_status": "rendered",
+        "attempts": 0,
+        "last_error": null,
+        "recovery": null,
+        "updated_at": "2026-12-01T13:24:39.177248+00:00"
+      },
+      "created_at": "2026-12-01T13:09:18.263937+00:00",
+      "updated_at": "2026-12-01T13:24:39.177250+00:00",
+      "media_file": "output/footage/scene_06.mp4",
+      "visual_status": "visual_verified",
+      "crop_status": "reframe_ready",
+      "selected_footage_source": "Wikimedia Commons",
+      "license_info": {
+        "status": "confirmed",
+        "name": "Creative Commons Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Female_leopard_(Panthera_pardus)_with_two_cubs.webm",
+        "provider": "Wikimedia Commons",
+        "provider_host": "commons.wikimedia.org",
+        "evidence": "CC BY-SA 2.0",
+        "attribution_required": true,
+        "attribution_text": "File:Female leopard (Panthera pardus) with two cubs.webm, Bernard DUPONT, Wikimedia Commons, Creative Commons Attribution",
+        "reuse_allowed": true,
+        "commercial_use": true,
+        "modifications_allowed": true,
+        "family": "creative_commons",
+        "verification_status": "license_verified",
+        "credit": {
+          "source": "Wikimedia Commons",
+          "creator": "Bernard DUPONT",
+          "title": "File:Female leopard (Panthera pardus) with two cubs.webm",
+          "page_url": "https://commons.wikimedia.org/wiki/File:Female_leopard_(Panthera_pardus)_with_two_cubs.webm",
+          "direct_url": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Female_leopard_%28Panthera_pardus%29_with_two_cubs.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "license_name": "Creative Commons Attribution",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/",
+          "attribution": "File:Female leopard (Panthera pardus) with two cubs.webm, Bernard DUPONT, Wikimedia Commons, Creative Commons Attribution",
+          "requires_attribution": true,
+          "verification_status": "license_verified",
+          "commercial_use": true,
+          "modifications_allowed": true
+        },
+        "checked": true,
+        "notes": "Explicit reusable licence named by the source."
+      }
+    }
+  ],
+  "diagnostics": {
+    "stage": "video_rendering"
+  },
+  "metadata": {}
+}

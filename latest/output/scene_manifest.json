@@ -1,37 +1,35 @@
 {
-  "project_id": "platipus",
-  "title": "The Rise of Platipus Records",
+  "project_id": "leopard",
+  "title": "Leopard: The Silent Shadow of Two Continents",
   "topic": "",
-  "created_at": "2026-11-30T12:35:47.588209+00:00",
-  "updated_at": "2026-11-30T12:35:47.588591+00:00",
+  "created_at": "2026-12-01T13:09:18.263591+00:00",
+  "updated_at": "2026-12-01T13:24:39.177251+00:00",
   "version": 1,
   "output_dir": "output",
   "manifest_path": "output/scene_manifest.json",
   "scenes": [
     {
-      "narration": "What if a record label could shape the sound of trance? Platipus Records was born in London in 1993, the brainchild of Simon Berry.",
-      "visual_query": "London street with record label office sign",
+      "narration": "How does a spotted ghost survive across Africa and Asia? The leopard, Panthera pardus, prowls from African grasslands to Asian jungles, its pale golden fur patterned with dark rosettes.",
+      "visual_query": "Leopard in forest",
       "visual_queries": [
-        "London music shop window displaying Platipus Records logo",
-        "London street view with a building bearing the Platipus Records sign"
+        "Leopard on rocky outcrop",
+        "Leopard walking through grass"
       ],
       "source_label": "Wikipedia",
-      "source_url": "https://en.wikipedia.org/wiki/Platipus_Records",
+      "source_url": "https://en.wikipedia.org/wiki/Leopard",
       "visual_research": {
-        "subject": "record label office sign",
-        "action": "sign displayed on building façade",
-        "environment": "London street",
-        "period": "1990s",
+        "subject": "Leopard",
+        "action": "standing still",
+        "environment": "forest",
         "alternatives": [
-          "record shop window with Platipus Records logo"
+          "Leopard walking across a clearing"
         ],
         "keywords": [
-          "record label",
-          "sign",
-          "London"
+          "leopard",
+          "spotted cat"
         ],
         "disambiguation": [
-          "record label, not a music festival"
+          "not tank"
         ],
         "negative_terms": [
           "cartoon",
@@ -39,12 +37,12 @@
         ],
         "entities": [
           {
-            "name": "Simon Berry",
-            "canonical": "simon berry",
-            "type": "person",
-            "matched": "simon berry",
+            "name": "Leopard",
+            "canonical": "leopard",
+            "type": "organism",
+            "matched": "leopard",
             "aliases": [
-              "Simon Berry"
+              "Leopard"
             ],
             "historic_names": [],
             "scientific_names": [],
@@ -58,226 +56,36 @@
       "visual_type": "footage",
       "sentence_start": 0,
       "sentence_end": 1,
-      "project_id": "platipus",
-      "scene_id": "scene-cc4a45d965ca",
+      "project_id": "leopard",
+      "scene_id": "scene-450f72a98a0b",
       "scene_number": 1,
       "order": 1,
       "index": 0,
       "status": "pending",
       "content": {
-        "narration": "What if a record label could shape the sound of trance? Platipus Records was born in London in 1993, the brainchild of Simon Berry.",
+        "narration": "How does a spotted ghost survive across Africa and Asia? The leopard, Panthera pardus, prowls from African grasslands to Asian jungles, its pale golden fur patterned with dark rosettes.",
         "voiceover_range": {
           "start": null,
           "end": null
         },
-        "visual_need": "London street with record label office sign",
+        "visual_need": "Leopard in forest",
         "visual_target": null,
         "factual_context": null,
         "visual_queries": [
-          "London music shop window displaying Platipus Records logo",
-          "London street view with a building bearing the Platipus Records sign"
+          "Leopard on rocky outcrop",
+          "Leopard walking through grass"
         ],
         "visual_research": {
-          "subject": "record label office sign",
-          "action": "sign displayed on building façade",
-          "environment": "London street",
-          "period": "1990s",
-          "alternatives": [
-            "record shop window with Platipus Records logo"
-          ],
-          "keywords": [
-            "record label",
-            "sign",
-            "London"
-          ],
-          "disambiguation": [
-            "record label, not a music festival"
-          ],
-          "negative_terms": [
-            "cartoon",
-            "diagram"
-          ],
+          "scene": null,
+          "subject": "Leopard",
           "entities": [
             {
-              "name": "Simon Berry",
-              "canonical": "simon berry",
-              "type": "person",
-              "matched": "simon berry",
+              "name": "Leopard",
+              "canonical": "leopard",
+              "type": "organism",
+              "matched": "leopard",
               "aliases": [
-                "Simon Berry"
-              ],
-              "historic_names": [],
-              "scientific_names": [],
-              "modern_terms": [],
-              "local_names": {},
-              "disambiguation": [],
-              "archive_terms": []
-            }
-          ]
-        }
-      },
-      "discovery": {
-        "query_plan": [],
-        "providers": [],
-        "candidates": [],
-        "metadata": {},
-        "sources": []
-      },
-      "asset": {
-        "path": null,
-        "hash": null,
-        "duration": null,
-        "resolution": null,
-        "format": null,
-        "license": null,
-        "attribution": null,
-        "source": null,
-        "source_url": "https://en.wikipedia.org/wiki/Platipus_Records"
-      },
-      "verification": {
-        "status": null,
-        "confidence": null,
-        "model": null,
-        "checked_at": null,
-        "evidence": null
-      },
-      "reframing": {
-        "method": null,
-        "crop_trajectory": null,
-        "bounding_boxes": null,
-        "fallback": null,
-        "validation_status": null
-      },
-      "timeline": {
-        "position": null,
-        "in_point": null,
-        "out_point": null,
-        "duration": null,
-        "voiceover_alignment": null,
-        "subtitle_timing": null,
-        "audio_placement": null
-      },
-      "diagnostics": {
-        "production_status": "pending",
-        "attempts": 0,
-        "last_error": null,
-        "recovery": null,
-        "updated_at": "2026-11-30T12:35:47.588326+00:00"
-      },
-      "created_at": "2026-11-30T12:35:47.588332+00:00",
-      "updated_at": "2026-11-30T12:35:47.588326+00:00"
-    },
-    {
-      "narration": "Berry’s first releases were his own projects – Union Jack, Clanger and Art of Trance – setting a psychedelic trance tone.",
-      "visual_query": "Vinyl record sleeve of Union Jack",
-      "visual_queries": [
-        "Album cover of Art of Trance",
-        "Close‑up of Clanger vinyl sleeve"
-      ],
-      "source_label": "Wikipedia",
-      "source_url": "https://en.wikipedia.org/wiki/Platipus_Records",
-      "visual_research": {
-        "subject": "vinyl record sleeve",
-        "action": "sleeve shown on a shelf or table",
-        "environment": "indoor studio or record store",
-        "period": "early 1990s",
-        "alternatives": [
-          "album cover of Clanger"
-        ],
-        "keywords": [
-          "vinyl",
-          "record",
-          "Union Jack",
-          "Art of Trance"
-        ],
-        "disambiguation": [
-          "Union Jack, not the flag"
-        ],
-        "negative_terms": [
-          "cartoon"
-        ],
-        "entities": [
-          {
-            "name": "Union Jack",
-            "canonical": "union jack",
-            "type": "organization",
-            "matched": "union jack",
-            "aliases": [
-              "Union Jack"
-            ],
-            "historic_names": [],
-            "scientific_names": [],
-            "modern_terms": [],
-            "local_names": {},
-            "disambiguation": [],
-            "archive_terms": []
-          },
-          {
-            "name": "Art of Trance",
-            "canonical": "art of trance",
-            "type": "organization",
-            "matched": "art of trance",
-            "aliases": [
-              "Art of Trance"
-            ],
-            "historic_names": [],
-            "scientific_names": [],
-            "modern_terms": [],
-            "local_names": {},
-            "disambiguation": [],
-            "archive_terms": []
-          }
-        ]
-      },
-      "sentence_start": 2,
-      "sentence_end": 2,
-      "project_id": "platipus",
-      "scene_id": "scene-6bdb9de76c60",
-      "scene_number": 2,
-      "order": 2,
-      "index": 1,
-      "status": "pending",
-      "content": {
-        "narration": "Berry’s first releases were his own projects – Union Jack, Clanger and Art of Trance – setting a psychedelic trance tone.",
-        "voiceover_range": {
-          "start": null,
-          "end": null
-        },
-        "visual_need": "Vinyl record sleeve of Union Jack",
-        "visual_target": null,
-        "factual_context": null,
-        "visual_queries": [
-          "Album cover of Art of Trance",
-          "Close‑up of Clanger vinyl sleeve"
-        ],
-        "visual_research": {
-          "subject": "vinyl record sleeve",
-          "action": "sleeve shown on a shelf or table",
-          "environment": "indoor studio or record store",
-          "period": "early 1990s",
-          "alternatives": [
-            "album cover of Clanger"
-          ],
-          "keywords": [
-            "vinyl",
-            "record",
-            "Union Jack",
-            "Art of Trance"
-          ],
-          "disambiguation": [
-            "Union Jack, not the flag"
-          ],
-          "negative_terms": [
-            "cartoon"
-          ],
-          "entities": [
-            {
-              "name": "Union Jack",
-              "canonical": "union jack",
-              "type": "organization",
-              "matched": "union jack",
-              "aliases": [
-                "Union Jack"
+                "Leopard"
               ],
               "historic_names": [],
               "scientific_names": [],
@@ -287,12 +95,27 @@
               "archive_terms": []
             },
             {
-              "name": "Art of Trance",
-              "canonical": "art of trance",
-              "type": "organization",
-              "matched": "art of trance",
+              "name": "The Silent Shadow",
+              "canonical": "the silent shadow",
+              "type": "entity",
+              "matched": "the silent shadow",
               "aliases": [
-                "Art of Trance"
+                "The Silent Shadow"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            },
+            {
+              "name": "Two Continents How",
+              "canonical": "two continents how",
+              "type": "entity",
+              "matched": "two continents how",
+              "aliases": [
+                "Two Continents How"
               ],
               "historic_names": [],
               "scientific_names": [],
@@ -301,7 +124,115 @@
               "disambiguation": [],
               "archive_terms": []
             }
-          ]
+          ],
+          "action": "standing still",
+          "environment": "forest",
+          "period": "",
+          "period_terms": [],
+          "shot_types": [
+            "wide"
+          ],
+          "needs": [
+            {
+              "id": "organism:leopard",
+              "label": "Close view of Leopard",
+              "relation": "the organism itself",
+              "queries": [
+                "Leopard close up",
+                "Leopard in natural habitat"
+              ]
+            },
+            {
+              "id": "habitat:leopard",
+              "label": "Habitat around Leopard",
+              "relation": "the environment the organism lives in",
+              "queries": [
+                "Leopard habitat wide shot",
+                "Leopard colony in nature"
+              ]
+            },
+            {
+              "id": "entity:the silent shadow",
+              "label": "Subject: The Silent Shadow",
+              "relation": "the named subject of the scene",
+              "queries": [
+                "The Silent Shadow close up",
+                "The Silent Shadow"
+              ]
+            },
+            {
+              "id": "entity:two continents how",
+              "label": "Subject: Two Continents How",
+              "relation": "the named subject of the scene",
+              "queries": [
+                "Two Continents How close up",
+                "Two Continents How"
+              ]
+            },
+            {
+              "id": "action:measure",
+              "label": "Visible action: measure",
+              "relation": "what is happening in the scene, shown as an action",
+              "queries": [
+                "researcher measuring instrument field",
+                "digital meter reading close up",
+                "Leopard measure"
+              ]
+            },
+            {
+              "id": "environment",
+              "label": "Setting: forest",
+              "relation": "the environment around the scene's subject",
+              "queries": [
+                "forest wide shot",
+                "forest documentary footage"
+              ]
+            },
+            {
+              "id": "alternatives",
+              "label": "Factually related alternatives",
+              "relation": "different shots that still illustrate the same narration",
+              "queries": [
+                "Leopard walking across a clearing"
+              ]
+            }
+          ],
+          "keywords": [
+            "leopard",
+            "spotted cat",
+            "The Silent Shadow",
+            "Two Continents How",
+            "forest"
+          ],
+          "disambiguation": [
+            "not tank"
+          ],
+          "negative_terms": [
+            "cartoon",
+            "diagram",
+            "animation",
+            "cgi",
+            "illustration",
+            "slideshow",
+            "logo",
+            "meme",
+            "video game",
+            "green screen",
+            "template",
+            "zoo enclosure",
+            "toy"
+          ],
+          "alternatives": [
+            "Leopard on rocky outcrop",
+            "Leopard walking through grass",
+            "Leopard walking across a clearing"
+          ],
+          "source_preference": [
+            "Wikimedia Commons",
+            "Internet Archive",
+            "Openverse"
+          ],
+          "language": "en"
         }
       },
       "discovery": {
@@ -312,18 +243,49 @@
         "sources": []
       },
       "asset": {
-        "path": null,
-        "hash": null,
+        "path": "output/footage/scene_01.mp4",
+        "hash": "424417f6a87dbde24c7804e50f5bf6e8db93f295a4eca415f2da2f4e7978f13c",
         "duration": null,
         "resolution": null,
         "format": null,
-        "license": null,
+        "license": {
+          "status": "confirmed",
+          "name": "Creative Commons Attribution",
+          "url": "https://creativecommons.org/licenses/by/4.0/",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Leopard_(Panthera_pardus)_female_resting_in_a_tree_....webm",
+          "provider": "Wikimedia Commons",
+          "provider_host": "commons.wikimedia.org",
+          "evidence": "CC BY-SA 2.0",
+          "attribution_required": true,
+          "attribution_text": "File:Leopard (Panthera pardus) female resting in a tree ....webm, Bernard DUPONT, Wikimedia Commons, Creative Commons Attribution",
+          "reuse_allowed": true,
+          "commercial_use": true,
+          "modifications_allowed": true,
+          "family": "creative_commons",
+          "verification_status": "license_verified",
+          "credit": {
+            "source": "Wikimedia Commons",
+            "creator": "Bernard DUPONT",
+            "title": "File:Leopard (Panthera pardus) female resting in a tree ....webm",
+            "page_url": "https://commons.wikimedia.org/wiki/File:Leopard_(Panthera_pardus)_female_resting_in_a_tree_....webm",
+            "direct_url": "https://upload.wikimedia.org/wikipedia/commons/7/72/Leopard_%28Panthera_pardus%29_female_resting_in_a_tree_....webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "license_name": "Creative Commons Attribution",
+            "license_url": "https://creativecommons.org/licenses/by/4.0/",
+            "attribution": "File:Leopard (Panthera pardus) female resting in a tree ....webm, Bernard DUPONT, Wikimedia Commons, Creative Commons Attribution",
+            "requires_attribution": true,
+            "verification_status": "license_verified",
+            "commercial_use": true,
+            "modifications_allowed": true
+          },
+          "checked": true,
+          "notes": "Explicit reusable licence named by the source."
+        },
         "attribution": null,
-        "source": null,
-        "source_url": "https://en.wikipedia.org/wiki/Platipus_Records"
+        "source": "Wikimedia Commons",
+        "source_url": "https://en.wikipedia.org/wiki/Leopard"
       },
       "verification": {
-        "status": null,
+        "status": "visual_verified",
         "confidence": null,
         "model": null,
         "checked_at": null,
@@ -334,7 +296,7 @@
         "crop_trajectory": null,
         "bounding_boxes": null,
         "fallback": null,
-        "validation_status": null
+        "validation_status": "reframe_ready"
       },
       "timeline": {
         "position": null,
@@ -350,64 +312,374 @@
         "attempts": 0,
         "last_error": null,
         "recovery": null,
-        "updated_at": "2026-11-30T12:35:47.588386+00:00"
+        "updated_at": "2026-12-01T13:24:39.177168+00:00"
       },
-      "created_at": "2026-11-30T12:35:47.588390+00:00",
-      "updated_at": "2026-11-30T12:35:47.588386+00:00"
+      "created_at": "2026-12-01T13:09:18.263690+00:00",
+      "updated_at": "2026-12-01T13:24:39.177165+00:00",
+      "media_file": "output/footage/scene_01.mp4",
+      "visual_status": "visual_verified",
+      "crop_status": "reframe_ready",
+      "selected_footage_source": "Wikimedia Commons",
+      "license_info": {
+        "status": "confirmed",
+        "name": "Creative Commons Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Leopard_(Panthera_pardus)_female_resting_in_a_tree_....webm",
+        "provider": "Wikimedia Commons",
+        "provider_host": "commons.wikimedia.org",
+        "evidence": "CC BY-SA 2.0",
+        "attribution_required": true,
+        "attribution_text": "File:Leopard (Panthera pardus) female resting in a tree ....webm, Bernard DUPONT, Wikimedia Commons, Creative Commons Attribution",
+        "reuse_allowed": true,
+        "commercial_use": true,
+        "modifications_allowed": true,
+        "family": "creative_commons",
+        "verification_status": "license_verified",
+        "credit": {
+          "source": "Wikimedia Commons",
+          "creator": "Bernard DUPONT",
+          "title": "File:Leopard (Panthera pardus) female resting in a tree ....webm",
+          "page_url": "https://commons.wikimedia.org/wiki/File:Leopard_(Panthera_pardus)_female_resting_in_a_tree_....webm",
+          "direct_url": "https://upload.wikimedia.org/wikipedia/commons/7/72/Leopard_%28Panthera_pardus%29_female_resting_in_a_tree_....webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "license_name": "Creative Commons Attribution",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/",
+          "attribution": "File:Leopard (Panthera pardus) female resting in a tree ....webm, Bernard DUPONT, Wikimedia Commons, Creative Commons Attribution",
+          "requires_attribution": true,
+          "verification_status": "license_verified",
+          "commercial_use": true,
+          "modifications_allowed": true
+        },
+        "checked": true,
+        "notes": "Explicit reusable licence named by the source."
+      }
     },
     {
-      "narration": "As the label grew, artists like Dawnseekers and Quietman joined, and tracks such as BT’s “Anomaly (Calling Your Name)” and Robert Miles’ “Children” were released.",
-      "visual_query": "DJ booth with crowd dancing to trance music",
+      "narration": "Born in the early Pleistocene of Africa, the species later crossed into Eurasia during the early‑middle Pleistocene transition, only to disappear from Europe by the end of the Late Pleistocene.",
+      "visual_query": "African savanna landscape",
       "visual_queries": [
-        "Turntable playing BT “Anomaly (Calling Your Name)” record",
-        "Club dance floor with lights and a DJ mixing"
+        "Eurasian mountain range",
+        "Savanna sunrise over plains"
       ],
       "source_label": "Wikipedia",
-      "source_url": "https://en.wikipedia.org/wiki/Platipus_Records",
+      "source_url": "https://en.wikipedia.org/wiki/Leopard",
       "visual_research": {
-        "subject": "DJ booth",
-        "action": "DJ mixing tracks while crowd dances",
-        "environment": "nightclub interior",
-        "period": "late 1990s",
+        "subject": "Savanna landscape",
+        "action": "sunrise over plains",
+        "environment": "African savanna",
         "alternatives": [
-          "close‑up of a turntable playing the BT record"
+          "Eurasian mountain vista"
         ],
         "keywords": [
-          "DJ",
-          "trance",
-          "club",
-          "BT",
-          "Robert Miles"
-        ],
-        "disambiguation": [
-          "BT, not the abbreviation for British Telecom"
+          "savanna",
+          "landscape",
+          "Africa",
+          "Eurasia"
         ],
         "negative_terms": [
-          "cartoon"
+          "cartoon",
+          "diagram"
+        ]
+      },
+      "sentence_start": 2,
+      "sentence_end": 2,
+      "project_id": "leopard",
+      "scene_id": "scene-6ffd6de4f57e",
+      "scene_number": 2,
+      "order": 2,
+      "index": 1,
+      "status": "rendered",
+      "content": {
+        "narration": "Born in the early Pleistocene of Africa, the species later crossed into Eurasia during the early‑middle Pleistocene transition, only to disappear from Europe by the end of the Late Pleistocene.",
+        "voiceover_range": {
+          "start": null,
+          "end": null
+        },
+        "visual_need": "African savanna landscape",
+        "visual_target": null,
+        "factual_context": null,
+        "visual_queries": [
+          "Eurasian mountain range",
+          "Savanna sunrise over plains"
+        ],
+        "visual_research": {
+          "scene": null,
+          "subject": "Savanna landscape",
+          "entities": [
+            {
+              "name": "Leopard",
+              "canonical": "leopard",
+              "type": "entity",
+              "matched": "leopard",
+              "aliases": [
+                "Leopard"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            },
+            {
+              "name": "The Silent Shadow",
+              "canonical": "the silent shadow",
+              "type": "entity",
+              "matched": "the silent shadow",
+              "aliases": [
+                "The Silent Shadow"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            }
+          ],
+          "action": "sunrise over plains",
+          "environment": "African savanna",
+          "period": "",
+          "period_terms": [],
+          "shot_types": [
+            "wide"
+          ],
+          "needs": [
+            {
+              "id": "entity:leopard",
+              "label": "Subject: Leopard",
+              "relation": "the named subject of the scene",
+              "queries": [
+                "Leopard close up",
+                "Leopard"
+              ]
+            },
+            {
+              "id": "entity:the silent shadow",
+              "label": "Subject: The Silent Shadow",
+              "relation": "the named subject of the scene",
+              "queries": [
+                "The Silent Shadow close up",
+                "The Silent Shadow"
+              ]
+            },
+            {
+              "id": "action:measure",
+              "label": "Visible action: measure",
+              "relation": "what is happening in the scene, shown as an action",
+              "queries": [
+                "researcher measuring instrument field",
+                "digital meter reading close up",
+                "Savanna landscape measure"
+              ]
+            },
+            {
+              "id": "environment",
+              "label": "Setting: African savanna",
+              "relation": "the environment around the scene's subject",
+              "queries": [
+                "African savanna wide shot",
+                "African savanna documentary footage"
+              ]
+            },
+            {
+              "id": "alternatives",
+              "label": "Factually related alternatives",
+              "relation": "different shots that still illustrate the same narration",
+              "queries": [
+                "Eurasian mountain vista"
+              ]
+            }
+          ],
+          "keywords": [
+            "savanna",
+            "landscape",
+            "Africa",
+            "Eurasia",
+            "Leopard",
+            "The Silent Shadow",
+            "african"
+          ],
+          "disambiguation": [],
+          "negative_terms": [
+            "cartoon",
+            "diagram",
+            "animation",
+            "cgi",
+            "illustration",
+            "slideshow",
+            "logo",
+            "meme",
+            "video game",
+            "green screen",
+            "template"
+          ],
+          "alternatives": [
+            "Eurasian mountain range",
+            "Savanna sunrise over plains",
+            "Eurasian mountain vista"
+          ],
+          "source_preference": [
+            "Wikimedia Commons",
+            "Internet Archive",
+            "Openverse"
+          ],
+          "language": "en"
+        }
+      },
+      "discovery": {
+        "query_plan": [],
+        "providers": [],
+        "candidates": [],
+        "metadata": {},
+        "sources": []
+      },
+      "asset": {
+        "path": "output/footage/scene_02.mp4",
+        "hash": "e7b2a2233af4b2705ce98351432434cb1345f80fbe62253d6539bb50bbfd7a30",
+        "duration": null,
+        "resolution": null,
+        "format": null,
+        "license": {
+          "status": "confirmed",
+          "name": "Creative Commons Attribution",
+          "url": "https://creativecommons.org/licenses/by/4.0/",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Large_herd_of_African_buffaloes_in_the_Maasai_Mara_National_Reserve.webm",
+          "provider": "Wikimedia Commons",
+          "provider_host": "commons.wikimedia.org",
+          "evidence": "CC BY 4.0",
+          "attribution_required": true,
+          "attribution_text": "File:Large herd of African buffaloes in the Maasai Mara National Reserve.webm, Lebu Ayiga, Wikimedia Commons, Creative Commons Attribution",
+          "reuse_allowed": true,
+          "commercial_use": true,
+          "modifications_allowed": true,
+          "family": "creative_commons",
+          "verification_status": "license_verified",
+          "credit": {
+            "source": "Wikimedia Commons",
+            "creator": "Lebu Ayiga",
+            "title": "File:Large herd of African buffaloes in the Maasai Mara National Reserve.webm",
+            "page_url": "https://commons.wikimedia.org/wiki/File:Large_herd_of_African_buffaloes_in_the_Maasai_Mara_National_Reserve.webm",
+            "direct_url": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Large_herd_of_African_buffaloes_in_the_Maasai_Mara_National_Reserve.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "license_name": "Creative Commons Attribution",
+            "license_url": "https://creativecommons.org/licenses/by/4.0/",
+            "attribution": "File:Large herd of African buffaloes in the Maasai Mara National Reserve.webm, Lebu Ayiga, Wikimedia Commons, Creative Commons Attribution",
+            "requires_attribution": true,
+            "verification_status": "license_verified",
+            "commercial_use": true,
+            "modifications_allowed": true
+          },
+          "checked": true,
+          "notes": "Explicit reusable licence named by the source."
+        },
+        "attribution": null,
+        "source": "Wikimedia Commons",
+        "source_url": "https://en.wikipedia.org/wiki/Leopard"
+      },
+      "verification": {
+        "status": "visual_verified",
+        "confidence": null,
+        "model": null,
+        "checked_at": null,
+        "evidence": null
+      },
+      "reframing": {
+        "method": null,
+        "crop_trajectory": null,
+        "bounding_boxes": null,
+        "fallback": null,
+        "validation_status": "not_required"
+      },
+      "timeline": {
+        "position": null,
+        "in_point": null,
+        "out_point": null,
+        "duration": null,
+        "voiceover_alignment": null,
+        "subtitle_timing": null,
+        "audio_placement": null
+      },
+      "diagnostics": {
+        "production_status": "rendered",
+        "attempts": 0,
+        "last_error": null,
+        "recovery": null,
+        "updated_at": "2026-12-01T13:24:39.177216+00:00"
+      },
+      "created_at": "2026-12-01T13:09:18.263738+00:00",
+      "updated_at": "2026-12-01T13:24:39.177219+00:00",
+      "media_file": "output/footage/scene_02.mp4",
+      "visual_status": "visual_verified",
+      "crop_status": "not_required",
+      "selected_footage_source": "Wikimedia Commons",
+      "license_info": {
+        "status": "confirmed",
+        "name": "Creative Commons Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Large_herd_of_African_buffaloes_in_the_Maasai_Mara_National_Reserve.webm",
+        "provider": "Wikimedia Commons",
+        "provider_host": "commons.wikimedia.org",
+        "evidence": "CC BY 4.0",
+        "attribution_required": true,
+        "attribution_text": "File:Large herd of African buffaloes in the Maasai Mara National Reserve.webm, Lebu Ayiga, Wikimedia Commons, Creative Commons Attribution",
+        "reuse_allowed": true,
+        "commercial_use": true,
+        "modifications_allowed": true,
+        "family": "creative_commons",
+        "verification_status": "license_verified",
+        "credit": {
+          "source": "Wikimedia Commons",
+          "creator": "Lebu Ayiga",
+          "title": "File:Large herd of African buffaloes in the Maasai Mara National Reserve.webm",
+          "page_url": "https://commons.wikimedia.org/wiki/File:Large_herd_of_African_buffaloes_in_the_Maasai_Mara_National_Reserve.webm",
+          "direct_url": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Large_herd_of_African_buffaloes_in_the_Maasai_Mara_National_Reserve.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "license_name": "Creative Commons Attribution",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/",
+          "attribution": "File:Large herd of African buffaloes in the Maasai Mara National Reserve.webm, Lebu Ayiga, Wikimedia Commons, Creative Commons Attribution",
+          "requires_attribution": true,
+          "verification_status": "license_verified",
+          "commercial_use": true,
+          "modifications_allowed": true
+        },
+        "checked": true,
+        "notes": "Explicit reusable licence named by the source."
+      }
+    },
+    {
+      "narration": "Adults measure between ninety‑two and one‑eighty‑three centimeters in body length, with tails up to one‑hundred two centimeters, and stand sixty to seventy centimeters at the shoulder. Males weigh thirty‑point‑nine to seventy‑two kilograms, while females range from twenty‑point‑five to forty‑three kilograms.",
+      "visual_query": "Leopard side view",
+      "visual_queries": [
+        "Leopard profile silhouette",
+        "Leopard standing on rocky terrain"
+      ],
+      "source_label": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Leopard",
+      "visual_research": {
+        "subject": "Leopard",
+        "action": "standing",
+        "environment": "grassland",
+        "alternatives": [
+          "Leopard walking across rocky terrain"
+        ],
+        "keywords": [
+          "leopard",
+          "size",
+          "weight"
+        ],
+        "disambiguation": [
+          "not tank"
+        ],
+        "negative_terms": [
+          "cartoon",
+          "diagram"
         ],
         "entities": [
           {
-            "name": "BT",
-            "canonical": "bt",
-            "type": "person",
-            "matched": "bt",
+            "name": "Leopard",
+            "canonical": "leopard",
+            "type": "organism",
+            "matched": "leopard",
             "aliases": [
-              "BT"
-            ],
-            "historic_names": [],
-            "scientific_names": [],
-            "modern_terms": [],
-            "local_names": {},
-            "disambiguation": [],
-            "archive_terms": []
-          },
-          {
-            "name": "Robert Miles",
-            "canonical": "robert miles",
-            "type": "person",
-            "matched": "robert miles",
-            "aliases": [
-              "Robert Miles"
+              "Leopard"
             ],
             "historic_names": [],
             "scientific_names": [],
@@ -419,55 +691,37 @@
         ]
       },
       "sentence_start": 3,
-      "sentence_end": 3,
-      "project_id": "platipus",
-      "scene_id": "scene-5d96fd191f37",
+      "sentence_end": 4,
+      "project_id": "leopard",
+      "scene_id": "scene-8c7e3f3f5050",
       "scene_number": 3,
       "order": 3,
       "index": 2,
-      "status": "pending",
+      "status": "rendered",
       "content": {
-        "narration": "As the label grew, artists like Dawnseekers and Quietman joined, and tracks such as BT’s “Anomaly (Calling Your Name)” and Robert Miles’ “Children” were released.",
+        "narration": "Adults measure between ninety‑two and one‑eighty‑three centimeters in body length, with tails up to one‑hundred two centimeters, and stand sixty to seventy centimeters at the shoulder. Males weigh thirty‑point‑nine to seventy‑two kilograms, while females range from twenty‑point‑five to forty‑three kilograms.",
         "voiceover_range": {
           "start": null,
           "end": null
         },
-        "visual_need": "DJ booth with crowd dancing to trance music",
+        "visual_need": "Leopard side view",
         "visual_target": null,
         "factual_context": null,
         "visual_queries": [
-          "Turntable playing BT “Anomaly (Calling Your Name)” record",
-          "Club dance floor with lights and a DJ mixing"
+          "Leopard profile silhouette",
+          "Leopard standing on rocky terrain"
         ],
         "visual_research": {
-          "subject": "DJ booth",
-          "action": "DJ mixing tracks while crowd dances",
-          "environment": "nightclub interior",
-          "period": "late 1990s",
-          "alternatives": [
-            "close‑up of a turntable playing the BT record"
-          ],
-          "keywords": [
-            "DJ",
-            "trance",
-            "club",
-            "BT",
-            "Robert Miles"
-          ],
-          "disambiguation": [
-            "BT, not the abbreviation for British Telecom"
-          ],
-          "negative_terms": [
-            "cartoon"
-          ],
+          "scene": null,
+          "subject": "Leopard",
           "entities": [
             {
-              "name": "BT",
-              "canonical": "bt",
-              "type": "person",
-              "matched": "bt",
+              "name": "Leopard",
+              "canonical": "leopard",
+              "type": "organism",
+              "matched": "leopard",
               "aliases": [
-                "BT"
+                "Leopard"
               ],
               "historic_names": [],
               "scientific_names": [],
@@ -477,12 +731,27 @@
               "archive_terms": []
             },
             {
-              "name": "Robert Miles",
-              "canonical": "robert miles",
-              "type": "person",
-              "matched": "robert miles",
+              "name": "The Silent Shadow",
+              "canonical": "the silent shadow",
+              "type": "entity",
+              "matched": "the silent shadow",
               "aliases": [
-                "Robert Miles"
+                "The Silent Shadow"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            },
+            {
+              "name": "Two Continents How",
+              "canonical": "two continents how",
+              "type": "entity",
+              "matched": "two continents how",
+              "aliases": [
+                "Two Continents How"
               ],
               "historic_names": [],
               "scientific_names": [],
@@ -491,7 +760,117 @@
               "disambiguation": [],
               "archive_terms": []
             }
-          ]
+          ],
+          "action": "standing",
+          "environment": "grassland",
+          "period": "",
+          "period_terms": [],
+          "shot_types": [
+            "wide"
+          ],
+          "needs": [
+            {
+              "id": "organism:leopard",
+              "label": "Close view of Leopard",
+              "relation": "the organism itself",
+              "queries": [
+                "Leopard close up",
+                "Leopard in natural habitat"
+              ]
+            },
+            {
+              "id": "habitat:leopard",
+              "label": "Habitat around Leopard",
+              "relation": "the environment the organism lives in",
+              "queries": [
+                "Leopard habitat wide shot",
+                "Leopard colony in nature"
+              ]
+            },
+            {
+              "id": "entity:the silent shadow",
+              "label": "Subject: The Silent Shadow",
+              "relation": "the named subject of the scene",
+              "queries": [
+                "The Silent Shadow close up",
+                "The Silent Shadow"
+              ]
+            },
+            {
+              "id": "entity:two continents how",
+              "label": "Subject: Two Continents How",
+              "relation": "the named subject of the scene",
+              "queries": [
+                "Two Continents How close up",
+                "Two Continents How"
+              ]
+            },
+            {
+              "id": "action:measure",
+              "label": "Visible action: measure",
+              "relation": "what is happening in the scene, shown as an action",
+              "queries": [
+                "researcher measuring instrument field",
+                "digital meter reading close up",
+                "Leopard measure"
+              ]
+            },
+            {
+              "id": "environment",
+              "label": "Setting: grassland",
+              "relation": "the environment around the scene's subject",
+              "queries": [
+                "grassland wide shot",
+                "grassland documentary footage"
+              ]
+            },
+            {
+              "id": "alternatives",
+              "label": "Factually related alternatives",
+              "relation": "different shots that still illustrate the same narration",
+              "queries": [
+                "Leopard walking across rocky terrain"
+              ]
+            }
+          ],
+          "keywords": [
+            "leopard",
+            "size",
+            "weight",
+            "The Silent Shadow",
+            "Two Continents How",
+            "side",
+            "view"
+          ],
+          "disambiguation": [
+            "not tank"
+          ],
+          "negative_terms": [
+            "cartoon",
+            "diagram",
+            "animation",
+            "cgi",
+            "illustration",
+            "slideshow",
+            "logo",
+            "meme",
+            "video game",
+            "green screen",
+            "template",
+            "zoo enclosure",
+            "toy"
+          ],
+          "alternatives": [
+            "Leopard profile silhouette",
+            "Leopard standing on rocky terrain",
+            "Leopard walking across rocky terrain"
+          ],
+          "source_preference": [
+            "Wikimedia Commons",
+            "Internet Archive",
+            "Openverse"
+          ],
+          "language": "en"
         }
       },
       "discovery": {
@@ -502,206 +881,49 @@
         "sources": []
       },
       "asset": {
-        "path": null,
-        "hash": null,
+        "path": "output/footage/scene_03.mp4",
+        "hash": "0d73afa6f191d41467230efcad31b06adb3d96e8989c58412ba1d74d4ff992dc",
         "duration": null,
         "resolution": null,
         "format": null,
-        "license": null,
-        "attribution": null,
-        "source": null,
-        "source_url": "https://en.wikipedia.org/wiki/Platipus_Records"
-      },
-      "verification": {
-        "status": null,
-        "confidence": null,
-        "model": null,
-        "checked_at": null,
-        "evidence": null
-      },
-      "reframing": {
-        "method": null,
-        "crop_trajectory": null,
-        "bounding_boxes": null,
-        "fallback": null,
-        "validation_status": null
-      },
-      "timeline": {
-        "position": null,
-        "in_point": null,
-        "out_point": null,
-        "duration": null,
-        "voiceover_alignment": null,
-        "subtitle_timing": null,
-        "audio_placement": null
-      },
-      "diagnostics": {
-        "production_status": "pending",
-        "attempts": 0,
-        "last_error": null,
-        "recovery": null,
-        "updated_at": "2026-11-30T12:35:47.588438+00:00"
-      },
-      "created_at": "2026-11-30T12:35:47.588442+00:00",
-      "updated_at": "2026-11-30T12:35:47.588438+00:00"
-    },
-    {
-      "narration": "The 1999 success of Art of Trance’s “Calling Your Name” and “Madagascar” pushed Platipus toward an epic trance sound, while its sub‑labels Gekko and Platipus Euro explored tribal and uplifting styles.",
-      "visual_query": "Club interior with laser lights and trance crowd",
-      "visual_queries": [
-        "DJ screen displaying Gekko label logo during a set",
-        "Dance floor illuminated by colorful lasers with a banner for Platipus Euro"
-      ],
-      "source_label": "Wikipedia",
-      "source_url": "https://en.wikipedia.org/wiki/Platipus_Records",
-      "visual_research": {
-        "subject": "club interior with laser lights",
-        "action": "lights flashing as crowd moves to music",
-        "environment": "nightclub",
-        "period": "1999 onward",
-        "alternatives": [
-          "DJ mixing with Gekko logo projected behind"
-        ],
-        "keywords": [
-          "Gekko",
-          "Platipus Euro",
-          "trance",
-          "club"
-        ],
-        "disambiguation": [
-          "Gekko, not Disco Gekko Records"
-        ],
-        "negative_terms": [
-          "cartoon"
-        ],
-        "entities": [
-          {
-            "name": "Gekko",
-            "canonical": "gekko",
-            "type": "organization",
-            "matched": "gekko",
-            "aliases": [
-              "Gekko"
-            ],
-            "historic_names": [],
-            "scientific_names": [],
-            "modern_terms": [],
-            "local_names": {},
-            "disambiguation": [],
-            "archive_terms": []
+        "license": {
+          "status": "confirmed",
+          "name": "Creative Commons Attribution",
+          "url": "https://creativecommons.org/licenses/by/4.0/",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Day_40_-_Leopard_(Panthera_pardus)_male_licking_its_fur,_after_killing_a_warthog_....webm",
+          "provider": "Wikimedia Commons",
+          "provider_host": "commons.wikimedia.org",
+          "evidence": "CC BY-SA 2.0",
+          "attribution_required": true,
+          "attribution_text": "File:Day 40 - Leopard (Panthera pardus) male licking its fur, after killing a warthog ....webm, Bernard DUPONT, Wikimedia Commons, Creative Commons Attribution",
+          "reuse_allowed": true,
+          "commercial_use": true,
+          "modifications_allowed": true,
+          "family": "creative_commons",
+          "verification_status": "license_verified",
+          "credit": {
+            "source": "Wikimedia Commons",
+            "creator": "Bernard DUPONT",
+            "title": "File:Day 40 - Leopard (Panthera pardus) male licking its fur, after killing a warthog ....webm",
+            "page_url": "https://commons.wikimedia.org/wiki/File:Day_40_-_Leopard_(Panthera_pardus)_male_licking_its_fur,_after_killing_a_warthog_....webm",
+            "direct_url": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Day_40_-_Leopard_%28Panthera_pardus%29_male_licking_its_fur%2C_after_killing_a_warthog_....webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "license_name": "Creative Commons Attribution",
+            "license_url": "https://creativecommons.org/licenses/by/4.0/",
+            "attribution": "File:Day 40 - Leopard (Panthera pardus) male licking its fur, after killing a warthog ....webm, Bernard DUPONT, Wikimedia Commons, Creative Commons Attribution",
+            "requires_attribution": true,
+            "verification_status": "license_verified",
+            "commercial_use": true,
+            "modifications_allowed": true
           },
-          {
-            "name": "Platipus Euro",
-            "canonical": "platipus euro",
-            "type": "organization",
-            "matched": "platipus euro",
-            "aliases": [
-              "Platipus Euro"
-            ],
-            "historic_names": [],
-            "scientific_names": [],
-            "modern_terms": [],
-            "local_names": {},
-            "disambiguation": [],
-            "archive_terms": []
-          }
-        ]
-      },
-      "sentence_start": 4,
-      "sentence_end": 4,
-      "project_id": "platipus",
-      "scene_id": "scene-62895da0d57a",
-      "scene_number": 4,
-      "order": 4,
-      "index": 3,
-      "status": "pending",
-      "content": {
-        "narration": "The 1999 success of Art of Trance’s “Calling Your Name” and “Madagascar” pushed Platipus toward an epic trance sound, while its sub‑labels Gekko and Platipus Euro explored tribal and uplifting styles.",
-        "voiceover_range": {
-          "start": null,
-          "end": null
+          "checked": true,
+          "notes": "Explicit reusable licence named by the source."
         },
-        "visual_need": "Club interior with laser lights and trance crowd",
-        "visual_target": null,
-        "factual_context": null,
-        "visual_queries": [
-          "DJ screen displaying Gekko label logo during a set",
-          "Dance floor illuminated by colorful lasers with a banner for Platipus Euro"
-        ],
-        "visual_research": {
-          "subject": "club interior with laser lights",
-          "action": "lights flashing as crowd moves to music",
-          "environment": "nightclub",
-          "period": "1999 onward",
-          "alternatives": [
-            "DJ mixing with Gekko logo projected behind"
-          ],
-          "keywords": [
-            "Gekko",
-            "Platipus Euro",
-            "trance",
-            "club"
-          ],
-          "disambiguation": [
-            "Gekko, not Disco Gekko Records"
-          ],
-          "negative_terms": [
-            "cartoon"
-          ],
-          "entities": [
-            {
-              "name": "Gekko",
-              "canonical": "gekko",
-              "type": "organization",
-              "matched": "gekko",
-              "aliases": [
-                "Gekko"
-              ],
-              "historic_names": [],
-              "scientific_names": [],
-              "modern_terms": [],
-              "local_names": {},
-              "disambiguation": [],
-              "archive_terms": []
-            },
-            {
-              "name": "Platipus Euro",
-              "canonical": "platipus euro",
-              "type": "organization",
-              "matched": "platipus euro",
-              "aliases": [
-                "Platipus Euro"
-              ],
-              "historic_names": [],
-              "scientific_names": [],
-              "modern_terms": [],
-              "local_names": {},
-              "disambiguation": [],
-              "archive_terms": []
-            }
-          ]
-        }
-      },
-      "discovery": {
-        "query_plan": [],
-        "providers": [],
-        "candidates": [],
-        "metadata": {},
-        "sources": []
-      },
-      "asset": {
-        "path": null,
-        "hash": null,
-        "duration": null,
-        "resolution": null,
-        "format": null,
-        "license": null,
         "attribution": null,
-        "source": null,
-        "source_url": "https://en.wikipedia.org/wiki/Platipus_Records"
+        "source": "Wikimedia Commons",
+        "source_url": "https://en.wikipedia.org/wiki/Leopard"
       },
       "verification": {
-        "status": null,
+        "status": "visual_verified",
         "confidence": null,
         "model": null,
         "checked_at": null,
@@ -712,7 +934,7 @@
         "crop_trajectory": null,
         "bounding_boxes": null,
         "fallback": null,
-        "validation_status": null
+        "validation_status": "reframe_ready"
       },
       "timeline": {
         "position": null,
@@ -724,51 +946,88 @@
         "audio_placement": null
       },
       "diagnostics": {
-        "production_status": "pending",
+        "production_status": "rendered",
         "attempts": 0,
         "last_error": null,
         "recovery": null,
-        "updated_at": "2026-11-30T12:35:47.588487+00:00"
+        "updated_at": "2026-12-01T13:24:39.177226+00:00"
       },
-      "created_at": "2026-11-30T12:35:47.588491+00:00",
-      "updated_at": "2026-11-30T12:35:47.588487+00:00"
+      "created_at": "2026-12-01T13:09:18.263782+00:00",
+      "updated_at": "2026-12-01T13:24:39.177228+00:00",
+      "media_file": "output/footage/scene_03.mp4",
+      "visual_status": "visual_verified",
+      "crop_status": "reframe_ready",
+      "selected_footage_source": "Wikimedia Commons",
+      "license_info": {
+        "status": "confirmed",
+        "name": "Creative Commons Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Day_40_-_Leopard_(Panthera_pardus)_male_licking_its_fur,_after_killing_a_warthog_....webm",
+        "provider": "Wikimedia Commons",
+        "provider_host": "commons.wikimedia.org",
+        "evidence": "CC BY-SA 2.0",
+        "attribution_required": true,
+        "attribution_text": "File:Day 40 - Leopard (Panthera pardus) male licking its fur, after killing a warthog ....webm, Bernard DUPONT, Wikimedia Commons, Creative Commons Attribution",
+        "reuse_allowed": true,
+        "commercial_use": true,
+        "modifications_allowed": true,
+        "family": "creative_commons",
+        "verification_status": "license_verified",
+        "credit": {
+          "source": "Wikimedia Commons",
+          "creator": "Bernard DUPONT",
+          "title": "File:Day 40 - Leopard (Panthera pardus) male licking its fur, after killing a warthog ....webm",
+          "page_url": "https://commons.wikimedia.org/wiki/File:Day_40_-_Leopard_(Panthera_pardus)_male_licking_its_fur,_after_killing_a_warthog_....webm",
+          "direct_url": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Day_40_-_Leopard_%28Panthera_pardus%29_male_licking_its_fur%2C_after_killing_a_warthog_....webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "license_name": "Creative Commons Attribution",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/",
+          "attribution": "File:Day 40 - Leopard (Panthera pardus) male licking its fur, after killing a warthog ....webm, Bernard DUPONT, Wikimedia Commons, Creative Commons Attribution",
+          "requires_attribution": true,
+          "verification_status": "license_verified",
+          "commercial_use": true,
+          "modifications_allowed": true
+        },
+        "checked": true,
+        "notes": "Explicit reusable licence named by the source."
+      }
     },
     {
-      "narration": "After seventeen years, Platipus Records ceased trading in April 2010, only to re‑emerge as Porcupine Records and later as Platipus Music at the end of 2011.",
-      "visual_query": "Closed sign on record label storefront",
+      "narration": "Leopards thrive in a mosaic of habitats – from dense rainforests and misty mountains to arid steppes and open savannas – adapting their stealth to every terrain.",
+      "visual_query": "Leopard in rainforest",
       "visual_queries": [
-        "Website screenshot showing Platipus Music logo",
-        "Empty storefront window with a “Closed” board"
+        "Leopard on arid hillside",
+        "Leopard crossing dry scrubland"
       ],
       "source_label": "Wikipedia",
-      "source_url": "https://en.wikipedia.org/wiki/Platipus_Records",
+      "source_url": "https://en.wikipedia.org/wiki/Leopard",
       "visual_research": {
-        "subject": "closed sign on storefront",
-        "action": "sign indicating the shop is closed",
-        "environment": "street front",
-        "period": "2010",
+        "subject": "Leopard",
+        "action": "moving",
+        "environment": "rainforest",
         "alternatives": [
-          "computer screen displaying the Platipus Music website"
+          "Leopard on a dry hillside"
         ],
         "keywords": [
-          "closed sign",
-          "record label",
-          "storefront"
+          "leopard",
+          "habitat",
+          "rainforest",
+          "arid"
         ],
         "disambiguation": [
-          "Platipus Records, not the animal platypus"
+          "not tank"
         ],
         "negative_terms": [
-          "cartoon"
+          "cartoon",
+          "diagram"
         ],
         "entities": [
           {
-            "name": "Platipus Records",
-            "canonical": "platipus records",
-            "type": "organization",
-            "matched": "platipus records",
+            "name": "Leopard",
+            "canonical": "leopard",
+            "type": "organism",
+            "matched": "leopard",
             "aliases": [
-              "Platipus Records"
+              "Leopard"
             ],
             "historic_names": [],
             "scientific_names": [],
@@ -781,52 +1040,66 @@
       },
       "sentence_start": 5,
       "sentence_end": 5,
-      "project_id": "platipus",
-      "scene_id": "scene-05d5ea8231d0",
-      "scene_number": 5,
-      "order": 5,
-      "index": 4,
-      "status": "pending",
+      "project_id": "leopard",
+      "scene_id": "scene-089bbf4ce192",
+      "scene_number": 4,
+      "order": 4,
+      "index": 3,
+      "status": "rendered",
       "content": {
-        "narration": "After seventeen years, Platipus Records ceased trading in April 2010, only to re‑emerge as Porcupine Records and later as Platipus Music at the end of 2011.",
+        "narration": "Leopards thrive in a mosaic of habitats – from dense rainforests and misty mountains to arid steppes and open savannas – adapting their stealth to every terrain.",
         "voiceover_range": {
           "start": null,
           "end": null
         },
-        "visual_need": "Closed sign on record label storefront",
+        "visual_need": "Leopard in rainforest",
         "visual_target": null,
         "factual_context": null,
         "visual_queries": [
-          "Website screenshot showing Platipus Music logo",
-          "Empty storefront window with a “Closed” board"
+          "Leopard on arid hillside",
+          "Leopard crossing dry scrubland"
         ],
         "visual_research": {
-          "subject": "closed sign on storefront",
-          "action": "sign indicating the shop is closed",
-          "environment": "street front",
-          "period": "2010",
-          "alternatives": [
-            "computer screen displaying the Platipus Music website"
-          ],
-          "keywords": [
-            "closed sign",
-            "record label",
-            "storefront"
-          ],
-          "disambiguation": [
-            "Platipus Records, not the animal platypus"
-          ],
-          "negative_terms": [
-            "cartoon"
-          ],
+          "scene": null,
+          "subject": "Leopard",
           "entities": [
             {
-              "name": "Platipus Records",
-              "canonical": "platipus records",
-              "type": "organization",
-              "matched": "platipus records",
+              "name": "Leopard",
+              "canonical": "leopard",
+              "type": "organism",
+              "matched": "leopard",
               "aliases": [
-                "Platipus Records"
+                "Leopard"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            },
+            {
+              "name": "The Silent Shadow",
+              "canonical": "the silent shadow",
+              "type": "entity",
+              "matched": "the silent shadow",
+              "aliases": [
+                "The Silent Shadow"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            },
+            {
+              "name": "Two Continents How",
+              "canonical": "two continents how",
+              "type": "entity",
+              "matched": "two continents how",
+              "aliases": [
+                "Two Continents How"
               ],
               "historic_names": [],
               "scientific_names": [],
@@ -835,7 +1108,116 @@
               "disambiguation": [],
               "archive_terms": []
             }
-          ]
+          ],
+          "action": "moving",
+          "environment": "rainforest",
+          "period": "",
+          "period_terms": [],
+          "shot_types": [
+            "wide"
+          ],
+          "needs": [
+            {
+              "id": "organism:leopard",
+              "label": "Close view of Leopard",
+              "relation": "the organism itself",
+              "queries": [
+                "Leopard close up",
+                "Leopard in natural habitat"
+              ]
+            },
+            {
+              "id": "habitat:leopard",
+              "label": "Habitat around Leopard",
+              "relation": "the environment the organism lives in",
+              "queries": [
+                "Leopard habitat wide shot",
+                "Leopard colony in nature"
+              ]
+            },
+            {
+              "id": "entity:the silent shadow",
+              "label": "Subject: The Silent Shadow",
+              "relation": "the named subject of the scene",
+              "queries": [
+                "The Silent Shadow close up",
+                "The Silent Shadow"
+              ]
+            },
+            {
+              "id": "entity:two continents how",
+              "label": "Subject: Two Continents How",
+              "relation": "the named subject of the scene",
+              "queries": [
+                "Two Continents How close up",
+                "Two Continents How"
+              ]
+            },
+            {
+              "id": "action:measure",
+              "label": "Visible action: measure",
+              "relation": "what is happening in the scene, shown as an action",
+              "queries": [
+                "researcher measuring instrument field",
+                "digital meter reading close up",
+                "Leopard measure"
+              ]
+            },
+            {
+              "id": "environment",
+              "label": "Setting: rainforest",
+              "relation": "the environment around the scene's subject",
+              "queries": [
+                "rainforest wide shot",
+                "rainforest documentary footage"
+              ]
+            },
+            {
+              "id": "alternatives",
+              "label": "Factually related alternatives",
+              "relation": "different shots that still illustrate the same narration",
+              "queries": [
+                "Leopard on a dry hillside"
+              ]
+            }
+          ],
+          "keywords": [
+            "leopard",
+            "habitat",
+            "rainforest",
+            "arid",
+            "The Silent Shadow",
+            "Two Continents How"
+          ],
+          "disambiguation": [
+            "not tank"
+          ],
+          "negative_terms": [
+            "cartoon",
+            "diagram",
+            "animation",
+            "cgi",
+            "illustration",
+            "slideshow",
+            "logo",
+            "meme",
+            "video game",
+            "green screen",
+            "template",
+            "zoo enclosure",
+            "toy"
+          ],
+          "alternatives": [
+            "Leopard on arid hillside",
+            "Leopard crossing dry scrubland",
+            "Leopard on a dry hillside"
+          ],
+          "source_preference": [
+            "Wikimedia Commons",
+            "Internet Archive",
+            "Openverse"
+          ],
+          "language": "en"
         }
       },
       "discovery": {
@@ -846,18 +1228,49 @@
         "sources": []
       },
       "asset": {
-        "path": null,
-        "hash": null,
+        "path": "output/footage/scene_04.mp4",
+        "hash": "51fbaccc4b9e80debbfa3fe6b186aec51b8fe4e2b87b7052db3675e943a1d3ca",
         "duration": null,
         "resolution": null,
         "format": null,
-        "license": null,
+        "license": {
+          "status": "confirmed",
+          "name": "Pixabay Content License",
+          "url": "https://pixabay.com/service/license-summary/",
+          "source_url": "https://pixabay.com/videos/id-172331/",
+          "provider": "Pixabay",
+          "provider_host": "pixabay.com",
+          "evidence": "Pixabay Content License",
+          "attribution_required": false,
+          "attribution_text": "Mehul_photography_15, Pixabay, Pixabay Content License",
+          "reuse_allowed": true,
+          "commercial_use": true,
+          "modifications_allowed": true,
+          "family": "stock_license",
+          "verification_status": "license_verified",
+          "credit": {
+            "source": "Pixabay",
+            "creator": "Mehul_photography_15",
+            "title": "",
+            "page_url": "https://pixabay.com/videos/id-172331/",
+            "direct_url": "https://cdn.pixabay.com/video/2023/07/20/172331-847111430_large.mp4",
+            "license_name": "Pixabay Content License",
+            "license_url": "https://pixabay.com/service/license-summary/",
+            "attribution": "Mehul_photography_15, Pixabay, Pixabay Content License",
+            "requires_attribution": false,
+            "verification_status": "license_verified",
+            "commercial_use": true,
+            "modifications_allowed": true
+          },
+          "checked": true,
+          "notes": "Explicit reusable licence named by the source."
+        },
         "attribution": null,
-        "source": null,
-        "source_url": "https://en.wikipedia.org/wiki/Platipus_Records"
+        "source": "Pixabay",
+        "source_url": "https://en.wikipedia.org/wiki/Leopard"
       },
       "verification": {
-        "status": null,
+        "status": "visual_verified",
         "confidence": null,
         "model": null,
         "checked_at": null,
@@ -868,7 +1281,7 @@
         "crop_trajectory": null,
         "bounding_boxes": null,
         "fallback": null,
-        "validation_status": null
+        "validation_status": "not_required"
       },
       "timeline": {
         "position": null,
@@ -880,84 +1293,278 @@
         "audio_placement": null
       },
       "diagnostics": {
-        "production_status": "pending",
+        "production_status": "rendered",
         "attempts": 0,
         "last_error": null,
         "recovery": null,
-        "updated_at": "2026-11-30T12:35:47.588556+00:00"
+        "updated_at": "2026-12-01T13:24:39.177233+00:00"
       },
-      "created_at": "2026-11-30T12:35:47.588560+00:00",
-      "updated_at": "2026-11-30T12:35:47.588556+00:00"
+      "created_at": "2026-12-01T13:09:18.263855+00:00",
+      "updated_at": "2026-12-01T13:24:39.177235+00:00",
+      "media_file": "output/footage/scene_04.mp4",
+      "visual_status": "visual_verified",
+      "crop_status": "not_required",
+      "selected_footage_source": "Pixabay",
+      "license_info": {
+        "status": "confirmed",
+        "name": "Pixabay Content License",
+        "url": "https://pixabay.com/service/license-summary/",
+        "source_url": "https://pixabay.com/videos/id-172331/",
+        "provider": "Pixabay",
+        "provider_host": "pixabay.com",
+        "evidence": "Pixabay Content License",
+        "attribution_required": false,
+        "attribution_text": "Mehul_photography_15, Pixabay, Pixabay Content License",
+        "reuse_allowed": true,
+        "commercial_use": true,
+        "modifications_allowed": true,
+        "family": "stock_license",
+        "verification_status": "license_verified",
+        "credit": {
+          "source": "Pixabay",
+          "creator": "Mehul_photography_15",
+          "title": "",
+          "page_url": "https://pixabay.com/videos/id-172331/",
+          "direct_url": "https://cdn.pixabay.com/video/2023/07/20/172331-847111430_large.mp4",
+          "license_name": "Pixabay Content License",
+          "license_url": "https://pixabay.com/service/license-summary/",
+          "attribution": "Mehul_photography_15, Pixabay, Pixabay Content License",
+          "requires_attribution": false,
+          "verification_status": "license_verified",
+          "commercial_use": true,
+          "modifications_allowed": true
+        },
+        "checked": true,
+        "notes": "Explicit reusable licence named by the source."
+      }
     },
     {
-      "narration": "Through its rise, shift, and rebirth, Platipus mirrored trance music’s journey from underground psychedelia to mainstream anthems, leaving a lasting imprint on electronic sound. The next one is waiting in our playlist The Bigger Picture in 1 Minute.",
-      "visual_query": "City skyline at night with neon lights",
+      "narration": "An opportunistic predator, it stalks hooved mammals and primates, using its rosettes as camouflage before leaping to seize prey, often dragging the catch up into a tree to avoid scavengers.",
+      "visual_query": "Leopard dragging prey up tree",
       "visual_queries": [
-        "Abstract visual of sound waves over a dark background",
-        "Nighttime urban street with glowing neon signage"
+        "Leopard perched above captured antelope",
+        "Leopard dragging antelope into branches"
       ],
       "source_label": "Wikipedia",
-      "source_url": "https://en.wikipedia.org/wiki/Platipus_Records",
+      "source_url": "https://en.wikipedia.org/wiki/Leopard",
       "visual_research": {
-        "subject": "city skyline at night",
-        "action": "lights glowing, suggesting a lasting legacy",
-        "environment": "urban nightscape",
+        "subject": "Leopard",
+        "action": "dragging prey up a tree",
+        "environment": "wooded area",
         "alternatives": [
-          "abstract animation of sound waves against a night sky"
+          "Leopard perched above captured antelope"
         ],
         "keywords": [
-          "city skyline",
-          "neon",
-          "night"
+          "leopard",
+          "hunting",
+          "prey",
+          "tree"
         ],
         "disambiguation": [
-          "city skyline, not countryside"
+          "not tank"
         ],
         "negative_terms": [
           "cartoon",
           "diagram"
+        ],
+        "entities": [
+          {
+            "name": "Leopard",
+            "canonical": "leopard",
+            "type": "organism",
+            "matched": "leopard",
+            "aliases": [
+              "Leopard"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          }
         ]
       },
       "sentence_start": 6,
-      "sentence_end": 7,
-      "project_id": "platipus",
-      "scene_id": "scene-106682d7578c",
-      "scene_number": 6,
-      "order": 6,
-      "index": 5,
-      "status": "pending",
+      "sentence_end": 6,
+      "project_id": "leopard",
+      "scene_id": "scene-644159e0f309",
+      "scene_number": 5,
+      "order": 5,
+      "index": 4,
+      "status": "rendered",
       "content": {
-        "narration": "Through its rise, shift, and rebirth, Platipus mirrored trance music’s journey from underground psychedelia to mainstream anthems, leaving a lasting imprint on electronic sound. The next one is waiting in our playlist The Bigger Picture in 1 Minute.",
+        "narration": "An opportunistic predator, it stalks hooved mammals and primates, using its rosettes as camouflage before leaping to seize prey, often dragging the catch up into a tree to avoid scavengers.",
         "voiceover_range": {
           "start": null,
           "end": null
         },
-        "visual_need": "City skyline at night with neon lights",
+        "visual_need": "Leopard dragging prey up tree",
         "visual_target": null,
         "factual_context": null,
         "visual_queries": [
-          "Abstract visual of sound waves over a dark background",
-          "Nighttime urban street with glowing neon signage"
+          "Leopard perched above captured antelope",
+          "Leopard dragging antelope into branches"
         ],
         "visual_research": {
-          "subject": "city skyline at night",
-          "action": "lights glowing, suggesting a lasting legacy",
-          "environment": "urban nightscape",
-          "alternatives": [
-            "abstract animation of sound waves against a night sky"
+          "scene": null,
+          "subject": "Leopard",
+          "entities": [
+            {
+              "name": "Leopard",
+              "canonical": "leopard",
+              "type": "organism",
+              "matched": "leopard",
+              "aliases": [
+                "Leopard"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            },
+            {
+              "name": "The Silent Shadow",
+              "canonical": "the silent shadow",
+              "type": "entity",
+              "matched": "the silent shadow",
+              "aliases": [
+                "The Silent Shadow"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            },
+            {
+              "name": "Two Continents How",
+              "canonical": "two continents how",
+              "type": "entity",
+              "matched": "two continents how",
+              "aliases": [
+                "Two Continents How"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            }
+          ],
+          "action": "dragging prey up a tree",
+          "environment": "wooded area",
+          "period": "",
+          "period_terms": [],
+          "shot_types": [
+            "wide"
+          ],
+          "needs": [
+            {
+              "id": "organism:leopard",
+              "label": "Close view of Leopard",
+              "relation": "the organism itself",
+              "queries": [
+                "Leopard close up",
+                "Leopard in natural habitat"
+              ]
+            },
+            {
+              "id": "habitat:leopard",
+              "label": "Habitat around Leopard",
+              "relation": "the environment the organism lives in",
+              "queries": [
+                "Leopard habitat wide shot",
+                "Leopard colony in nature"
+              ]
+            },
+            {
+              "id": "entity:the silent shadow",
+              "label": "Subject: The Silent Shadow",
+              "relation": "the named subject of the scene",
+              "queries": [
+                "The Silent Shadow close up",
+                "The Silent Shadow"
+              ]
+            },
+            {
+              "id": "entity:two continents how",
+              "label": "Subject: Two Continents How",
+              "relation": "the named subject of the scene",
+              "queries": [
+                "Two Continents How close up",
+                "Two Continents How"
+              ]
+            },
+            {
+              "id": "action:measure",
+              "label": "Visible action: measure",
+              "relation": "what is happening in the scene, shown as an action",
+              "queries": [
+                "researcher measuring instrument field",
+                "digital meter reading close up",
+                "Leopard measure"
+              ]
+            },
+            {
+              "id": "environment",
+              "label": "Setting: wooded area",
+              "relation": "the environment around the scene's subject",
+              "queries": [
+                "wooded area wide shot",
+                "wooded area documentary footage"
+              ]
+            },
+            {
+              "id": "alternatives",
+              "label": "Factually related alternatives",
+              "relation": "different shots that still illustrate the same narration",
+              "queries": [
+                "Leopard perched above captured antelope"
+              ]
+            }
           ],
           "keywords": [
-            "city skyline",
-            "neon",
-            "night"
+            "leopard",
+            "hunting",
+            "prey",
+            "tree",
+            "The Silent Shadow",
+            "Two Continents How",
+            "dragging"
           ],
           "disambiguation": [
-            "city skyline, not countryside"
+            "not tank"
           ],
           "negative_terms": [
             "cartoon",
-            "diagram"
-          ]
+            "diagram",
+            "animation",
+            "cgi",
+            "illustration",
+            "slideshow",
+            "logo",
+            "meme",
+            "video game",
+            "green screen",
+            "template",
+            "zoo enclosure",
+            "toy"
+          ],
+          "alternatives": [
+            "Leopard perched above captured antelope",
+            "Leopard dragging antelope into branches"
+          ],
+          "source_preference": [
+            "Wikimedia Commons",
+            "Internet Archive",
+            "Openverse"
+          ],
+          "language": "en"
         }
       },
       "discovery": {
@@ -968,18 +1575,49 @@
         "sources": []
       },
       "asset": {
-        "path": null,
-        "hash": null,
+        "path": "output/footage/scene_05.mp4",
+        "hash": "f1ceaebcc4f5a3d30c2b1557bf789edceb40320969d9758d87b1b8c346309d3c",
         "duration": null,
         "resolution": null,
         "format": null,
-        "license": null,
+        "license": {
+          "status": "confirmed",
+          "name": "Pixabay Content License",
+          "url": "https://pixabay.com/service/license-summary/",
+          "source_url": "https://pixabay.com/videos/id-216163/",
+          "provider": "Pixabay",
+          "provider_host": "pixabay.com",
+          "evidence": "Pixabay Content License",
+          "attribution_required": false,
+          "attribution_text": "NTbk, Pixabay, Pixabay Content License",
+          "reuse_allowed": true,
+          "commercial_use": true,
+          "modifications_allowed": true,
+          "family": "stock_license",
+          "verification_status": "license_verified",
+          "credit": {
+            "source": "Pixabay",
+            "creator": "NTbk",
+            "title": "",
+            "page_url": "https://pixabay.com/videos/id-216163/",
+            "direct_url": "https://cdn.pixabay.com/video/2024/06/11/216163_large.mp4",
+            "license_name": "Pixabay Content License",
+            "license_url": "https://pixabay.com/service/license-summary/",
+            "attribution": "NTbk, Pixabay, Pixabay Content License",
+            "requires_attribution": false,
+            "verification_status": "license_verified",
+            "commercial_use": true,
+            "modifications_allowed": true
+          },
+          "checked": true,
+          "notes": "Explicit reusable licence named by the source."
+        },
         "attribution": null,
-        "source": null,
-        "source_url": "https://en.wikipedia.org/wiki/Platipus_Records"
+        "source": "Pixabay",
+        "source_url": "https://en.wikipedia.org/wiki/Leopard"
       },
       "verification": {
-        "status": null,
+        "status": "visual_verified",
         "confidence": null,
         "model": null,
         "checked_at": null,
@@ -990,7 +1628,7 @@
         "crop_trajectory": null,
         "bounding_boxes": null,
         "fallback": null,
-        "validation_status": null
+        "validation_status": "reframe_ready"
       },
       "timeline": {
         "position": null,
@@ -1002,16 +1640,402 @@
         "audio_placement": null
       },
       "diagnostics": {
-        "production_status": "pending",
+        "production_status": "rendered",
         "attempts": 0,
         "last_error": null,
         "recovery": null,
-        "updated_at": "2026-11-30T12:35:47.588584+00:00"
+        "updated_at": "2026-12-01T13:24:39.177241+00:00"
       },
-      "created_at": "2026-11-30T12:35:47.588587+00:00",
-      "updated_at": "2026-11-30T12:35:47.588584+00:00"
+      "created_at": "2026-12-01T13:09:18.263898+00:00",
+      "updated_at": "2026-12-01T13:24:39.177242+00:00",
+      "media_file": "output/footage/scene_05.mp4",
+      "visual_status": "visual_verified",
+      "crop_status": "reframe_ready",
+      "selected_footage_source": "Pixabay",
+      "license_info": {
+        "status": "confirmed",
+        "name": "Pixabay Content License",
+        "url": "https://pixabay.com/service/license-summary/",
+        "source_url": "https://pixabay.com/videos/id-216163/",
+        "provider": "Pixabay",
+        "provider_host": "pixabay.com",
+        "evidence": "Pixabay Content License",
+        "attribution_required": false,
+        "attribution_text": "NTbk, Pixabay, Pixabay Content License",
+        "reuse_allowed": true,
+        "commercial_use": true,
+        "modifications_allowed": true,
+        "family": "stock_license",
+        "verification_status": "license_verified",
+        "credit": {
+          "source": "Pixabay",
+          "creator": "NTbk",
+          "title": "",
+          "page_url": "https://pixabay.com/videos/id-216163/",
+          "direct_url": "https://cdn.pixabay.com/video/2024/06/11/216163_large.mp4",
+          "license_name": "Pixabay Content License",
+          "license_url": "https://pixabay.com/service/license-summary/",
+          "attribution": "NTbk, Pixabay, Pixabay Content License",
+          "requires_attribution": false,
+          "verification_status": "license_verified",
+          "commercial_use": true,
+          "modifications_allowed": true
+        },
+        "checked": true,
+        "notes": "Explicit reusable licence named by the source."
+      }
+    },
+    {
+      "narration": "Solitary except during mating, a female gives birth to two to four cubs every fifteen to twenty‑four months, and both sexes reach sexual maturity around two years. Today the leopard is listed as Vulnerable on the IUCN Red List, its numbers pressured by habitat loss and poaching. For the next tale, watch The Bigger Picture in 1 Minute. Watch the playlist The Bigger Picture in 1 Minute for more of these one minute stories.",
+      "visual_query": "Leopard mother with cubs",
+      "visual_queries": [
+        "Leopard cubs playing",
+        "Leopard family resting in grass"
+      ],
+      "source_label": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Leopard",
+      "visual_research": {
+        "subject": "Leopard",
+        "action": "caring for cubs",
+        "environment": "forest",
+        "alternatives": [
+          "Leopard cubs playing in grass"
+        ],
+        "keywords": [
+          "leopard",
+          "reproduction",
+          "conservation",
+          "cubs"
+        ],
+        "disambiguation": [
+          "not tank"
+        ],
+        "negative_terms": [
+          "cartoon",
+          "diagram"
+        ],
+        "entities": [
+          {
+            "name": "Leopard",
+            "canonical": "leopard",
+            "type": "organism",
+            "matched": "leopard",
+            "aliases": [
+              "Leopard"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          }
+        ]
+      },
+      "sentence_start": 7,
+      "sentence_end": 10,
+      "project_id": "leopard",
+      "scene_id": "scene-fe04ccc6f46a",
+      "scene_number": 6,
+      "order": 6,
+      "index": 5,
+      "status": "rendered",
+      "content": {
+        "narration": "Solitary except during mating, a female gives birth to two to four cubs every fifteen to twenty‑four months, and both sexes reach sexual maturity around two years. Today the leopard is listed as Vulnerable on the IUCN Red List, its numbers pressured by habitat loss and poaching. For the next tale, watch The Bigger Picture in 1 Minute. Watch the playlist The Bigger Picture in 1 Minute for more of these one minute stories.",
+        "voiceover_range": {
+          "start": null,
+          "end": null
+        },
+        "visual_need": "Leopard mother with cubs",
+        "visual_target": null,
+        "factual_context": null,
+        "visual_queries": [
+          "Leopard cubs playing",
+          "Leopard family resting in grass"
+        ],
+        "visual_research": {
+          "scene": null,
+          "subject": "Leopard",
+          "entities": [
+            {
+              "name": "Leopard",
+              "canonical": "leopard",
+              "type": "organism",
+              "matched": "leopard",
+              "aliases": [
+                "Leopard"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            },
+            {
+              "name": "The Silent Shadow",
+              "canonical": "the silent shadow",
+              "type": "entity",
+              "matched": "the silent shadow",
+              "aliases": [
+                "The Silent Shadow"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            },
+            {
+              "name": "Two Continents How",
+              "canonical": "two continents how",
+              "type": "entity",
+              "matched": "two continents how",
+              "aliases": [
+                "Two Continents How"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            }
+          ],
+          "action": "caring for cubs",
+          "environment": "forest",
+          "period": "",
+          "period_terms": [],
+          "shot_types": [
+            "wide"
+          ],
+          "needs": [
+            {
+              "id": "organism:leopard",
+              "label": "Close view of Leopard",
+              "relation": "the organism itself",
+              "queries": [
+                "Leopard close up",
+                "Leopard in natural habitat"
+              ]
+            },
+            {
+              "id": "habitat:leopard",
+              "label": "Habitat around Leopard",
+              "relation": "the environment the organism lives in",
+              "queries": [
+                "Leopard habitat wide shot",
+                "Leopard colony in nature"
+              ]
+            },
+            {
+              "id": "entity:the silent shadow",
+              "label": "Subject: The Silent Shadow",
+              "relation": "the named subject of the scene",
+              "queries": [
+                "The Silent Shadow close up",
+                "The Silent Shadow"
+              ]
+            },
+            {
+              "id": "entity:two continents how",
+              "label": "Subject: Two Continents How",
+              "relation": "the named subject of the scene",
+              "queries": [
+                "Two Continents How close up",
+                "Two Continents How"
+              ]
+            },
+            {
+              "id": "action:measure",
+              "label": "Visible action: measure",
+              "relation": "what is happening in the scene, shown as an action",
+              "queries": [
+                "researcher measuring instrument field",
+                "digital meter reading close up",
+                "Leopard measure"
+              ]
+            },
+            {
+              "id": "environment",
+              "label": "Setting: forest",
+              "relation": "the environment around the scene's subject",
+              "queries": [
+                "forest wide shot",
+                "forest documentary footage"
+              ]
+            },
+            {
+              "id": "alternatives",
+              "label": "Factually related alternatives",
+              "relation": "different shots that still illustrate the same narration",
+              "queries": [
+                "Leopard cubs playing in grass"
+              ]
+            }
+          ],
+          "keywords": [
+            "leopard",
+            "reproduction",
+            "conservation",
+            "cubs",
+            "The Silent Shadow",
+            "Two Continents How",
+            "mother"
+          ],
+          "disambiguation": [
+            "not tank"
+          ],
+          "negative_terms": [
+            "cartoon",
+            "diagram",
+            "animation",
+            "cgi",
+            "illustration",
+            "slideshow",
+            "logo",
+            "meme",
+            "video game",
+            "green screen",
+            "template",
+            "zoo enclosure",
+            "toy"
+          ],
+          "alternatives": [
+            "Leopard cubs playing",
+            "Leopard family resting in grass",
+            "Leopard cubs playing in grass"
+          ],
+          "source_preference": [
+            "Wikimedia Commons",
+            "Internet Archive",
+            "Openverse"
+          ],
+          "language": "en"
+        }
+      },
+      "discovery": {
+        "query_plan": [],
+        "providers": [],
+        "candidates": [],
+        "metadata": {},
+        "sources": []
+      },
+      "asset": {
+        "path": "output/footage/scene_06.mp4",
+        "hash": "19a834d9500933a5768ed2c7a3e91b6cfde342c8ad2931e77b0223a3f9aa3320",
+        "duration": null,
+        "resolution": null,
+        "format": null,
+        "license": {
+          "status": "confirmed",
+          "name": "Creative Commons Attribution",
+          "url": "https://creativecommons.org/licenses/by/4.0/",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Female_leopard_(Panthera_pardus)_with_two_cubs.webm",
+          "provider": "Wikimedia Commons",
+          "provider_host": "commons.wikimedia.org",
+          "evidence": "CC BY-SA 2.0",
+          "attribution_required": true,
+          "attribution_text": "File:Female leopard (Panthera pardus) with two cubs.webm, Bernard DUPONT, Wikimedia Commons, Creative Commons Attribution",
+          "reuse_allowed": true,
+          "commercial_use": true,
+          "modifications_allowed": true,
+          "family": "creative_commons",
+          "verification_status": "license_verified",
+          "credit": {
+            "source": "Wikimedia Commons",
+            "creator": "Bernard DUPONT",
+            "title": "File:Female leopard (Panthera pardus) with two cubs.webm",
+            "page_url": "https://commons.wikimedia.org/wiki/File:Female_leopard_(Panthera_pardus)_with_two_cubs.webm",
+            "direct_url": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Female_leopard_%28Panthera_pardus%29_with_two_cubs.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "license_name": "Creative Commons Attribution",
+            "license_url": "https://creativecommons.org/licenses/by/4.0/",
+            "attribution": "File:Female leopard (Panthera pardus) with two cubs.webm, Bernard DUPONT, Wikimedia Commons, Creative Commons Attribution",
+            "requires_attribution": true,
+            "verification_status": "license_verified",
+            "commercial_use": true,
+            "modifications_allowed": true
+          },
+          "checked": true,
+          "notes": "Explicit reusable licence named by the source."
+        },
+        "attribution": null,
+        "source": "Wikimedia Commons",
+        "source_url": "https://en.wikipedia.org/wiki/Leopard"
+      },
+      "verification": {
+        "status": "visual_verified",
+        "confidence": null,
+        "model": null,
+        "checked_at": null,
+        "evidence": null
+      },
+      "reframing": {
+        "method": null,
+        "crop_trajectory": null,
+        "bounding_boxes": null,
+        "fallback": null,
+        "validation_status": "reframe_ready"
+      },
+      "timeline": {
+        "position": null,
+        "in_point": null,
+        "out_point": null,
+        "duration": null,
+        "voiceover_alignment": null,
+        "subtitle_timing": null,
+        "audio_placement": null
+      },
+      "diagnostics": {
+        "production_status": "rendered",
+        "attempts": 0,
+        "last_error": null,
+        "recovery": null,
+        "updated_at": "2026-12-01T13:24:39.177248+00:00"
+      },
+      "created_at": "2026-12-01T13:09:18.263937+00:00",
+      "updated_at": "2026-12-01T13:24:39.177250+00:00",
+      "media_file": "output/footage/scene_06.mp4",
+      "visual_status": "visual_verified",
+      "crop_status": "reframe_ready",
+      "selected_footage_source": "Wikimedia Commons",
+      "license_info": {
+        "status": "confirmed",
+        "name": "Creative Commons Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Female_leopard_(Panthera_pardus)_with_two_cubs.webm",
+        "provider": "Wikimedia Commons",
+        "provider_host": "commons.wikimedia.org",
+        "evidence": "CC BY-SA 2.0",
+        "attribution_required": true,
+        "attribution_text": "File:Female leopard (Panthera pardus) with two cubs.webm, Bernard DUPONT, Wikimedia Commons, Creative Commons Attribution",
+        "reuse_allowed": true,
+        "commercial_use": true,
+        "modifications_allowed": true,
+        "family": "creative_commons",
+        "verification_status": "license_verified",
+        "credit": {
+          "source": "Wikimedia Commons",
+          "creator": "Bernard DUPONT",
+          "title": "File:Female leopard (Panthera pardus) with two cubs.webm",
+          "page_url": "https://commons.wikimedia.org/wiki/File:Female_leopard_(Panthera_pardus)_with_two_cubs.webm",
+          "direct_url": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Female_leopard_%28Panthera_pardus%29_with_two_cubs.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "license_name": "Creative Commons Attribution",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/",
+          "attribution": "File:Female leopard (Panthera pardus) with two cubs.webm, Bernard DUPONT, Wikimedia Commons, Creative Commons Attribution",
+          "requires_attribution": true,
+          "verification_status": "license_verified",
+          "commercial_use": true,
+          "modifications_allowed": true
+        },
+        "checked": true,
+        "notes": "Explicit reusable licence named by the source."
+      }
     }
   ],
-  "diagnostics": {},
+  "diagnostics": {
+    "stage": "video_rendering"
+  },
   "metadata": {}
 }

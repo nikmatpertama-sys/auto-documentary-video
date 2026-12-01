@@ -1,0 +1,249 @@
+{
+  "status": "completed",
+  "current_stage": "complete",
+  "stages": [
+    {
+      "name": "research",
+      "status": "completed",
+      "started_at_epoch": 1796130246.168031,
+      "finished_at_epoch": 1796130250.1341267,
+      "duration_seconds": 3.97
+    },
+    {
+      "name": "documentary_plan_generation",
+      "status": "completed",
+      "started_at_epoch": 1796130250.1344364,
+      "finished_at_epoch": 1796130295.937719,
+      "duration_seconds": 45.8
+    },
+    {
+      "name": "fact_checking",
+      "status": "completed",
+      "started_at_epoch": 1796130295.9380941,
+      "finished_at_epoch": 1796130558.2631857,
+      "duration_seconds": 262.33
+    },
+    {
+      "name": "voiceover_and_subtitle_generation",
+      "status": "completed",
+      "started_at_epoch": 1796130558.2686608,
+      "finished_at_epoch": 1796130577.2912235,
+      "duration_seconds": 19.02
+    },
+    {
+      "name": "footage_search_download_and_visual_verification",
+      "status": "completed",
+      "started_at_epoch": 1796130577.2917287,
+      "finished_at_epoch": 1796131264.9289253,
+      "duration_seconds": 687.64
+    },
+    {
+      "name": "video_rendering",
+      "status": "completed",
+      "started_at_epoch": 1796131264.940502,
+      "finished_at_epoch": 1796131479.0926173,
+      "duration_seconds": 214.15
+    },
+    {
+      "name": "quality_control",
+      "status": "completed",
+      "started_at_epoch": 1796131479.35837,
+      "finished_at_epoch": 1796131519.1421194,
+      "duration_seconds": 39.78
+    }
+  ],
+  "visual_readiness": {
+    "stage": "footage stage",
+    "checked_at": "2026-12-01T13:09:37.292378+00:00",
+    "usable_routes": 5,
+    "usable": [
+      {
+        "provider": "Groq",
+        "route": "Groq key 1 (qwen/qwen3.8-27b)",
+        "probe": "not_checked",
+        "probe_detail": "used the measurements recorded earlier in this run"
+      },
+      {
+        "provider": "OpenRouter",
+        "route": "OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free)",
+        "probe": "not_checked",
+        "probe_detail": "used the measurements recorded earlier in this run"
+      },
+      {
+        "provider": "Gemini",
+        "route": "Gemini key 1 (gemini-3.8-flash)",
+        "probe": "not_checked",
+        "probe_detail": "used the measurements recorded earlier in this run"
+      },
+      {
+        "provider": "Cloudflare",
+        "route": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)",
+        "probe": "not_checked",
+        "probe_detail": "used the measurements recorded earlier in this run"
+      },
+      {
+        "provider": "Cloudflare",
+        "route": "Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)",
+        "probe": "not_checked",
+        "probe_detail": "used the measurements recorded earlier in this run"
+      }
+    ],
+    "blocked": [],
+    "recoverable_routes": 0,
+    "capacity": [
+      {
+        "scope": "Cloudflare::8ae813dd6e84",
+        "circuit": "closed",
+        "category": null,
+        "retry_after_seconds": 0.0,
+        "reason": "not yet observed",
+        "exhausted": false,
+        "remaining_ratio": null,
+        "last_status": 200
+      },
+      {
+        "scope": "Cloudflare::a86c256c3a4b",
+        "circuit": "closed",
+        "category": null,
+        "retry_after_seconds": 0.0,
+        "reason": "not yet observed",
+        "exhausted": false,
+        "remaining_ratio": null,
+        "last_status": 200
+      },
+      {
+        "scope": "Gemini::686c1eb68c95",
+        "circuit": "half_open",
+        "category": "rate_limit_temporary",
+        "retry_after_seconds": 0.0,
+        "reason": "temporary provider error HTTP 503",
+        "exhausted": false,
+        "remaining_ratio": null,
+        "last_status": 503
+      },
+      {
+        "scope": "Groq::d37dcb776c4a",
+        "circuit": "closed",
+        "category": null,
+        "retry_after_seconds": 0.0,
+        "reason": "RPD 999/1000, TPM 3493/8000",
+        "exhausted": false,
+        "remaining_ratio": 0.436625,
+        "last_status": 200
+      },
+      {
+        "scope": "OpenRouterAccount::0baf2d3a933f",
+        "circuit": "closed",
+        "category": null,
+        "retry_after_seconds": 0.0,
+        "reason": "not yet observed",
+        "exhausted": false,
+        "remaining_ratio": null,
+        "last_status": null
+      },
+      {
+        "scope": "OpenRouterKey::d4b3058318bf",
+        "circuit": "closed",
+        "category": null,
+        "retry_after_seconds": 0.0,
+        "reason": "$100 of $100 remaining",
+        "exhausted": false,
+        "remaining_ratio": 1.0,
+        "last_status": 200
+      },
+      {
+        "scope": "OpenRouterModel::3b9040735193",
+        "circuit": "closed",
+        "category": null,
+        "retry_after_seconds": 0.0,
+        "reason": "not yet observed",
+        "exhausted": false,
+        "remaining_ratio": null,
+        "last_status": null
+      },
+      {
+        "scope": "OpenRouterModel::f96f1282cfcb",
+        "circuit": "closed",
+        "category": null,
+        "retry_after_seconds": 0.0,
+        "reason": "not yet observed",
+        "exhausted": false,
+        "remaining_ratio": null,
+        "last_status": null
+      },
+      {
+        "scope": "Speechify::0baf2d3a933f",
+        "circuit": "closed",
+        "category": null,
+        "retry_after_seconds": 0.0,
+        "reason": "not yet observed",
+        "exhausted": false,
+        "remaining_ratio": null,
+        "last_status": 200
+      },
+      {
+        "scope": "deepseek::shared",
+        "circuit": "half_open",
+        "category": "quota_exhausted",
+        "retry_after_seconds": 0.0,
+        "reason": "payment/credit/quota exhausted (HTTP 402)",
+        "exhausted": true,
+        "remaining_ratio": 0.0,
+        "last_status": 402
+      }
+    ],
+    "job_budgets": {
+      "research": 1,
+      "script_generation": 1,
+      "fact_checking": 1,
+      "visual_verification": 3,
+      "crop_planning": 2
+    }
+  },
+  "scene_manifest": "output/scene_manifest.json",
+  "voice_narration_duration": 103.104,
+  "voice_provider": "Speechify",
+  "voice": "ken",
+  "voice_model": "simba-3.5",
+  "language": "en",
+  "voiceover_manifest": "output/voiceover_manifest.json",
+  "cta": "Watch the playlist The Bigger Picture in 1 Minute for more of these one minute stories.",
+  "cta_verification": {
+    "text": "Watch the playlist The Bigger Picture in 1 Minute for more of these one minute stories.",
+    "end": 103.104,
+    "source": "appended"
+  },
+  "footage_discovery": "footage_discovery.json",
+  "footage_verification": "footage_verification.json",
+  "unverified_scenes": [],
+  "visual_plan": {
+    "scenes": 6,
+    "tiers": {
+      "real_footage": 6
+    },
+    "code_visuals": 0,
+    "footage_scenes": 6
+  },
+  "code_visual_share": {
+    "scenes": 6,
+    "generated": 0,
+    "footage": 6,
+    "share": 0.0,
+    "max_share": 0.6
+  },
+  "music_bed": true,
+  "sound_design": true,
+  "timeline": {
+    "duration": 103.404,
+    "fps": 30,
+    "resolution": "1080x1920",
+    "scenes": 6,
+    "footage_scenes": 6,
+    "code_visual_scenes": 0,
+    "voiceover_sentences": 11,
+    "subtitle_events": 57,
+    "sound_effects": 6,
+    "has_music": true,
+    "problems": []
+  }
+}

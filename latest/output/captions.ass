@@ -8,45 +8,63 @@ PlayResY: 1920
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Default,DejaVu Sans,60,&H00FFFFFF,&H000000FF,&H00000000,&H64000000,-1,0,0,0,100,100,1,0,1,3,1,2,70,70,320,1
+Style: Hook,DejaVu Sans,56,&H00FFFFFF,&H000000FF,&H00000000,&H64000000,-1,0,0,0,100,100,1,0,1,4,1,8,60,60,120,1
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 0,0:00:00.75,0:00:02.08,Default,,0,0,0,,What if a record label
-Dialogue: 0,0:00:02.08,0:00:03.31,Default,,0,0,0,,could shape the sound
-Dialogue: 0,0:00:03.31,0:00:04.59,Default,,0,0,0,,of trance?
-Dialogue: 0,0:00:05.29,0:00:06.87,Default,,0,0,0,,Platipus Records was born in
-Dialogue: 0,0:00:06.87,0:00:09.69,Default,,0,0,0,,London in 1993, the brainchild
-Dialogue: 0,0:00:09.69,0:00:10.87,Default,,0,0,0,,of Simon Berry.
-Dialogue: 0,0:00:11.17,0:00:12.85,Default,,0,0,0,,Berry’s first releases were his
-Dialogue: 0,0:00:12.85,0:00:15.35,Default,,0,0,0,,own projects – Union Jack,
-Dialogue: 0,0:00:15.35,0:00:17.31,Default,,0,0,0,,Clanger and Art of Trance
-Dialogue: 0,0:00:17.31,0:00:18.62,Default,,0,0,0,,– setting a psychedelic
-Dialogue: 0,0:00:18.62,0:00:19.67,Default,,0,0,0,,trance tone.
-Dialogue: 0,0:00:19.97,0:00:22.10,Default,,0,0,0,,As the label grew, artists
-Dialogue: 0,0:00:22.10,0:00:24.05,Default,,0,0,0,,like Dawnseekers and Quietman
-Dialogue: 0,0:00:24.05,0:00:26.00,Default,,0,0,0,,joined, and tracks such as
-Dialogue: 0,0:00:26.00,0:00:28.14,Default,,0,0,0,,BT’s “Anomaly Calling Your
-Dialogue: 0,0:00:28.14,0:00:30.09,Default,,0,0,0,,Name)” and Robert Miles’
-Dialogue: 0,0:00:30.09,0:00:31.91,Default,,0,0,0,,“Children” were released.
-Dialogue: 0,0:00:32.21,0:00:34.33,Default,,0,0,0,,The 1999 success of Art
-Dialogue: 0,0:00:34.33,0:00:36.51,Default,,0,0,0,,of Trance’s “Calling Your Name”
-Dialogue: 0,0:00:36.51,0:00:39.42,Default,,0,0,0,,and “Madagascar” pushed Platipus
-Dialogue: 0,0:00:39.42,0:00:41.69,Default,,0,0,0,,toward an epic trance sound,
-Dialogue: 0,0:00:41.69,0:00:44.05,Default,,0,0,0,,while its sub‑labels Gekko and
-Dialogue: 0,0:00:44.05,0:00:46.50,Default,,0,0,0,,Platipus Euro explored tribal
-Dialogue: 0,0:00:46.50,0:00:48.14,Default,,0,0,0,,and uplifting styles.
-Dialogue: 0,0:00:48.44,0:00:50.66,Default,,0,0,0,,After seventeen years, Platipus
-Dialogue: 0,0:00:50.66,0:00:52.34,Default,,0,0,0,,Records ceased trading in April
-Dialogue: 0,0:00:52.34,0:00:54.75,Default,,0,0,0,,2010, only to re‑emerge as
-Dialogue: 0,0:00:54.75,0:00:56.47,Default,,0,0,0,,Porcupine Records and later as
-Dialogue: 0,0:00:56.47,0:00:57.79,Default,,0,0,0,,Platipus Music at the end
-Dialogue: 0,0:00:57.79,0:00:58.93,Default,,0,0,0,,of 2011.
-Dialogue: 0,0:00:59.23,0:01:01.36,Default,,0,0,0,,Through its rise, shift, and
-Dialogue: 0,0:01:01.36,0:01:03.58,Default,,0,0,0,,rebirth, Platipus mirrored
-Dialogue: 0,0:01:03.58,0:01:05.08,Default,,0,0,0,,trance music’s journey from
-Dialogue: 0,0:01:05.08,0:01:06.90,Default,,0,0,0,,underground psychedelia to
-Dialogue: 0,0:01:06.90,0:01:09.22,Default,,0,0,0,,mainstream anthems, leaving a
-Dialogue: 0,0:01:09.22,0:01:10.49,Default,,0,0,0,,lasting imprint on
-Dialogue: 0,0:01:10.49,0:01:11.90,Default,,0,0,0,,electronic sound.
-Dialogue: 0,0:01:12.20,0:01:13.62,Default,,0,0,0,,The next one is waiting
-Dialogue: 0,0:01:13.62,0:01:15.92,Default,,0,0,0,,in our playlist The Bigger
-Dialogue: 0,0:01:15.92,0:01:17.67,Default,,0,0,0,,Picture in 1 Minute.
+Dialogue: 0,0:00:00.75,0:00:02.46,Default,,0,0,0,,How does a spotted ghost
+Dialogue: 0,0:00:02.46,0:00:05.10,Default,,0,0,0,,survive across Africa and Asia?
+Dialogue: 0,0:00:05.80,0:00:08.11,Default,,0,0,0,,The leopard, Panthera pardus,
+Dialogue: 0,0:00:08.11,0:00:09.98,Default,,0,0,0,,prowls from African grasslands
+Dialogue: 0,0:00:09.98,0:00:12.02,Default,,0,0,0,,to Asian jungles, its pale
+Dialogue: 0,0:00:12.02,0:00:13.52,Default,,0,0,0,,golden fur patterned with
+Dialogue: 0,0:00:13.52,0:00:14.66,Default,,0,0,0,,dark rosettes.
+Dialogue: 0,0:00:14.96,0:00:16.51,Default,,0,0,0,,Born in the early Pleistocene
+Dialogue: 0,0:00:16.51,0:00:18.73,Default,,0,0,0,,of Africa, the species later
+Dialogue: 0,0:00:18.73,0:00:20.69,Default,,0,0,0,,crossed into Eurasia during the
+Dialogue: 0,0:00:20.69,0:00:22.05,Default,,0,0,0,,early‑middle Pleistocene
+Dialogue: 0,0:00:22.05,0:00:24.32,Default,,0,0,0,,transition, only to disappear
+Dialogue: 0,0:00:24.32,0:00:25.55,Default,,0,0,0,,from Europe by the end
+Dialogue: 0,0:00:25.55,0:00:27.09,Default,,0,0,0,,of the Late Pleistocene.
+Dialogue: 0,0:00:27.39,0:00:28.70,Default,,0,0,0,,Adults measure between
+Dialogue: 0,0:00:28.70,0:00:30.57,Default,,0,0,0,,ninety‑two and one‑eighty‑three
+Dialogue: 0,0:00:30.57,0:00:32.88,Default,,0,0,0,,centimeters in body length, with
+Dialogue: 0,0:00:32.88,0:00:34.38,Default,,0,0,0,,tails up to one‑hundred two
+Dialogue: 0,0:00:34.38,0:00:36.83,Default,,0,0,0,,centimeters, and stand sixty to
+Dialogue: 0,0:00:36.83,0:00:37.97,Default,,0,0,0,,seventy centimeters at
+Dialogue: 0,0:00:37.97,0:00:38.79,Default,,0,0,0,,the shoulder.
+Dialogue: 0,0:00:39.09,0:00:41.13,Default,,0,0,0,,Males weigh thirty‑point‑nine to
+Dialogue: 0,0:00:41.13,0:00:43.27,Default,,0,0,0,,seventy‑two kilograms, while
+Dialogue: 0,0:00:43.27,0:00:44.40,Default,,0,0,0,,females range from
+Dialogue: 0,0:00:44.40,0:00:46.27,Default,,0,0,0,,twenty‑point‑five to forty‑three
+Dialogue: 0,0:00:46.27,0:00:47.22,Default,,0,0,0,,kilograms.
+Dialogue: 0,0:00:47.52,0:00:49.25,Default,,0,0,0,,Leopards thrive in a mosaic
+Dialogue: 0,0:00:49.25,0:00:51.34,Default,,0,0,0,,of habitats – from dense
+Dialogue: 0,0:00:51.34,0:00:53.70,Default,,0,0,0,,rainforests and misty mountains
+Dialogue: 0,0:00:53.70,0:00:55.29,Default,,0,0,0,,to arid steppes and open
+Dialogue: 0,0:00:55.29,0:00:57.38,Default,,0,0,0,,savannas – adapting their
+Dialogue: 0,0:00:57.38,0:00:59.11,Default,,0,0,0,,stealth to every terrain.
+Dialogue: 0,0:00:59.41,0:01:01.72,Default,,0,0,0,,An opportunistic predator, it
+Dialogue: 0,0:01:01.72,0:01:03.31,Default,,0,0,0,,stalks hooved mammals and
+Dialogue: 0,0:01:03.31,0:01:05.67,Default,,0,0,0,,primates, using its rosettes as
+Dialogue: 0,0:01:05.67,0:01:07.35,Default,,0,0,0,,camouflage before leaping to
+Dialogue: 0,0:01:07.35,0:01:09.71,Default,,0,0,0,,seize prey, often dragging the
+Dialogue: 0,0:01:09.71,0:01:10.98,Default,,0,0,0,,catch up into a tree
+Dialogue: 0,0:01:10.98,0:01:12.62,Default,,0,0,0,,to avoid scavengers.
+Dialogue: 0,0:01:12.92,0:01:15.49,Default,,0,0,0,,Solitary except during mating, a
+Dialogue: 0,0:01:15.49,0:01:16.95,Default,,0,0,0,,female gives birth to two
+Dialogue: 0,0:01:16.95,0:01:18.72,Default,,0,0,0,,to four cubs every fifteen
+Dialogue: 0,0:01:18.72,0:01:20.86,Default,,0,0,0,,to twenty‑four months, and both
+Dialogue: 0,0:01:20.86,0:01:22.81,Default,,0,0,0,,sexes reach sexual maturity
+Dialogue: 0,0:01:22.81,0:01:24.13,Default,,0,0,0,,around two years.
+Dialogue: 0,0:01:24.43,0:01:26.01,Default,,0,0,0,,Today the leopard is listed
+Dialogue: 0,0:01:26.01,0:01:28.60,Default,,0,0,0,,as Vulnerable on the IUCN
+Dialogue: 0,0:01:28.60,0:01:30.82,Default,,0,0,0,,Red List, its numbers pressured
+Dialogue: 0,0:01:30.82,0:01:32.91,Default,,0,0,0,,by habitat loss and poaching.
+Dialogue: 0,0:01:33.21,0:01:35.25,Default,,0,0,0,,For the next tale, watch
+Dialogue: 0,0:01:35.25,0:01:36.61,Default,,0,0,0,,The Bigger Picture in
+Dialogue: 0,0:01:36.61,0:01:37.52,Default,,0,0,0,,1 Minute.
+Dialogue: 0,0:01:37.82,0:01:39.65,Default,,0,0,0,,Watch the playlist The Bigger
+Dialogue: 0,0:01:39.65,0:01:41.26,Default,,0,0,0,,Picture in 1 Minute for
+Dialogue: 0,0:01:41.26,0:01:42.05,Default,,0,0,0,,more of these one
+Dialogue: 0,0:01:42.05,0:01:43.10,Default,,0,0,0,,minute stories.
+Dialogue: 1,0:00:00.50,0:00:05.40,Hook,,0,0,0,,How does a spotted\Nghost survive across\NAfrica and Asia?
