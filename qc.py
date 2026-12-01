@@ -498,10 +498,13 @@ def run_qc(
         else f"missing for scenes {missing_media}",
     )
 
+    # A footage scene with no verification record at all is unverified, not
+    # silently verified: the record is written for every accepted clip, so a
+    # missing one means the check never ran for that scene.
     unverified = [
         index for index, scene in enumerate(plan_scenes, 1)
-        if (scene.get("visual_verification") or {}).get("status") != "approved"
-        and scene.get("visual_verification") is not None
+        if scene.get("media_file") and not scene.get("code_visual")
+        and (scene.get("visual_verification") or {}).get("status") != "approved"
     ]
     add(
         "footage_visually_verified",
@@ -511,9 +514,11 @@ def run_qc(
         critical=False,
     )
 
+    # Same rule for licences: a footage scene without a licence record has an
+    # unconfirmed licence, not a confirmed one.
     unconfirmed_licence = [
         index for index, scene in enumerate(plan_scenes, 1)
-        if scene.get("license_info") is not None
+        if scene.get("media_file") and not scene.get("code_visual")
         and (scene.get("license_info") or {}).get("status") != "confirmed"
     ]
     add(
@@ -717,6 +722,22 @@ def run_qc(
         } if timeline else None,
         "qc_version": "tahap4",
         "status": "fail" if any(c["status"] == "fail" for c in checks) else "pass",
+        # A film can pass every critical gate and still be a weak film:
+        # unverified footage, unconfirmed licences or reused clips are
+        # warnings, and a report that calls that outcome a plain "pass"
+        # hides it. quality_status names it "degraded" instead, mirroring
+        # the degraded-delivery language the pipeline already uses.
+        "quality_status": (
+            "fail" if any(c["status"] == "fail" for c in checks)
+            else "degraded" if any(c["status"] == "warn" for c in checks)
+            else "pass"
+        ),
+        "quality": {
+            "warn_checks": [c["check"] for c in checks if c["status"] == "warn"],
+            "unverified_scenes": unverified,
+            "unconfirmed_licence_scenes": unconfirmed_licence,
+            "reused_scenes": [item["scene"] for item in reused],
+        },
         "checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
     }
 

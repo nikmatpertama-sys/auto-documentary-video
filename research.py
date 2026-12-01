@@ -37,9 +37,9 @@ USER_AGENT = (
     "+https://github.com/nikmatpertama-sys/auto-documentary-video)"
 )
 WIKIPEDIA_API = "https://{lang}.wikipedia.org/w/api.php"
-RESEARCH_TEXT_BUDGET = 6000  # characters injected into the scriptwriter prompt
-CLAIM_EVIDENCE_BUDGET = 5000  # extra characters retrieved for unsupported claims
-MAX_ARTICLES_PER_LANGUAGE = 2
+RESEARCH_TEXT_BUDGET = 9000  # characters injected into the scriptwriter prompt
+CLAIM_EVIDENCE_BUDGET = 7500  # extra characters retrieved for unsupported claims
+MAX_ARTICLES_PER_LANGUAGE = 3
 SEARCH_HITS_PER_QUERY = 12
 # A search hit is only treated as a source when its *title* shares a topic term.
 # Snippet-only matches are the classic false positive (e.g. "Rayap" for ants).
