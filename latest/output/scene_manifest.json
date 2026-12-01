@@ -1,171 +1,45 @@
 {
-  "project_id": "Blue whale migration",
-  "title": "The Epic Journey of the Blue Whale",
+  "project_id": "Pembangunan Menara Eiffel tahun 1889",
+  "title": "Misteri Pembangunan Menara Eiffel 1889",
   "topic": "",
-  "created_at": "2026-12-01T18:44:57.591034+00:00",
-  "updated_at": "2026-12-01T19:09:51.857085+00:00",
+  "created_at": "2026-12-01T21:44:09.988483+00:00",
+  "updated_at": "2026-12-01T21:44:09.988637+00:00",
   "version": 1,
   "output_dir": "output",
   "manifest_path": "output/scene_manifest.json",
   "scenes": [
     {
-      "narration": "Blue whales, the largest mammals on Earth, spend their summers feeding in the cold, krill-rich waters near the poles.",
-      "visual_query": "Blue whale feeding near polar ice",
+      "narration": "Bagaimana menara besi setinggi tiga ratus meter muncul dalam satu tahun?",
+      "visual_query": "Gustave Eiffel portrait",
       "visual_queries": [
-        "Blue whale swimming among krill in Antarctic waters",
-        "Blue whale surfacing near Arctic sea ice"
+        "Gustave Eiffel portrait",
+        "Gustave Eiffel statue"
       ],
-      "source_label": "",
-      "source_url": "",
+      "source_label": "Wikipedia",
+      "source_url": "https://id.wikipedia.org/wiki/Gustave_Eiffel",
       "visual_type": "footage",
       "sentence_start": 0,
       "sentence_end": 0,
-      "project_id": "Blue whale migration",
-      "scene_id": "scene-41824373b489",
+      "project_id": "Pembangunan Menara Eiffel tahun 1889",
+      "scene_id": "scene-534c32608a9f",
       "scene_number": 1,
       "order": 1,
       "index": 0,
       "status": "pending",
       "content": {
-        "narration": "Blue whales are the largest marine mammals in the rorqual family Balaenopteridae, reaching lengths of up to 29. 9-30. 5 meters and weighing up to 190-200 tons.",
+        "narration": "Bagaimana menara besi setinggi tiga ratus meter muncul dalam satu tahun?",
         "voiceover_range": {
           "start": null,
           "end": null
         },
-        "visual_need": "Blue whale feeding near polar ice",
+        "visual_need": "Gustave Eiffel portrait",
         "visual_target": null,
         "factual_context": null,
         "visual_queries": [
-          "Blue whale surfacing in calm water",
-          "Blue whale diving into deep blue sea"
+          "Gustave Eiffel portrait",
+          "Gustave Eiffel statue"
         ],
-        "visual_research": {
-          "scene": null,
-          "subject": "Blue whale swimming in open ocean",
-          "entities": [
-            {
-              "name": "The Epic Journey",
-              "canonical": "the epic journey",
-              "type": "entity",
-              "matched": "the epic journey",
-              "aliases": [
-                "The Epic Journey"
-              ],
-              "historic_names": [],
-              "scientific_names": [],
-              "modern_terms": [],
-              "local_names": {},
-              "disambiguation": [],
-              "archive_terms": []
-            },
-            {
-              "name": "Blue Whale Blue",
-              "canonical": "blue whale blue",
-              "type": "entity",
-              "matched": "blue whale blue",
-              "aliases": [
-                "Blue Whale Blue"
-              ],
-              "historic_names": [],
-              "scientific_names": [],
-              "modern_terms": [],
-              "local_names": {},
-              "disambiguation": [],
-              "archive_terms": []
-            }
-          ],
-          "action": "migrate hunt",
-          "environment": "ocean",
-          "period": "1960s",
-          "period_terms": [
-            "1966",
-            "1960s",
-            "1960s archive footage"
-          ],
-          "shot_types": [
-            "portrait"
-          ],
-          "needs": [
-            {
-              "id": "entity:the epic journey",
-              "label": "Subject: The Epic Journey",
-              "relation": "the named subject of the scene",
-              "queries": [
-                "The Epic Journey close up",
-                "The Epic Journey 1966"
-              ]
-            },
-            {
-              "id": "entity:blue whale blue",
-              "label": "Subject: Blue Whale Blue",
-              "relation": "the named subject of the scene",
-              "queries": [
-                "Blue Whale Blue close up",
-                "Blue Whale Blue 1966"
-              ]
-            },
-            {
-              "id": "action:migrate",
-              "label": "Visible action: migrate",
-              "relation": "what is happening in the scene, shown as an action",
-              "queries": [
-                "animal migration herd",
-                "birds flying in formation",
-                "Blue whale swimming in open ocean migrate"
-              ]
-            },
-            {
-              "id": "environment",
-              "label": "Setting: ocean",
-              "relation": "the environment around the scene's subject",
-              "queries": [
-                "ocean wide shot",
-                "ocean documentary footage"
-              ]
-            },
-            {
-              "id": "period_archive",
-              "label": "Period material: 1960s",
-              "relation": "archival material from the narrated period",
-              "queries": [
-                "Blue whale swimming in open ocean 1960s archive",
-                "1960s archive footage"
-              ]
-            }
-          ],
-          "keywords": [
-            "The Epic Journey",
-            "Blue Whale Blue",
-            "blue",
-            "whale",
-            "swimming",
-            "open",
-            "ocean"
-          ],
-          "disambiguation": [],
-          "negative_terms": [
-            "cartoon",
-            "animation",
-            "cgi",
-            "illustration",
-            "slideshow",
-            "logo",
-            "meme",
-            "video game",
-            "green screen",
-            "template"
-          ],
-          "alternatives": [
-            "Blue whale surfacing in calm water",
-            "Blue whale diving into deep blue sea"
-          ],
-          "source_preference": [
-            "Wikimedia Commons",
-            "Internet Archive",
-            "Openverse"
-          ],
-          "language": "en"
-        }
+        "visual_research": null
       },
       "discovery": {
         "query_plan": [],
@@ -175,49 +49,18 @@
         "sources": []
       },
       "asset": {
-        "path": "output/footage/scene_01.mp4",
-        "hash": "a06ba56e3b60fd98f771b83f3a7a9c4bec33ea50e586e33dd2c9befae9c438de",
+        "path": null,
+        "hash": null,
         "duration": null,
         "resolution": null,
         "format": null,
-        "license": {
-          "status": "confirmed",
-          "name": "Creative Commons Attribution",
-          "url": "https://creativecommons.org/licenses/by/4.0/",
-          "source_url": "https://commons.wikimedia.org/wiki/File:Baby_Humpback_Whale_in_Samaná,_Dominican_Republic.webm",
-          "provider": "Wikimedia Commons",
-          "provider_host": "commons.wikimedia.org",
-          "evidence": "CC BY-SA 4.0",
-          "attribution_required": true,
-          "attribution_text": "File:Baby Humpback Whale in Samaná, Dominican Republic.webm, Caballero1967, Wikimedia Commons, Creative Commons Attribution",
-          "reuse_allowed": true,
-          "commercial_use": true,
-          "modifications_allowed": true,
-          "family": "creative_commons",
-          "verification_status": "license_verified",
-          "credit": {
-            "source": "Wikimedia Commons",
-            "creator": "Caballero1967",
-            "title": "File:Baby Humpback Whale in Samaná, Dominican Republic.webm",
-            "page_url": "https://commons.wikimedia.org/wiki/File:Baby_Humpback_Whale_in_Samaná,_Dominican_Republic.webm",
-            "direct_url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Baby_Humpback_Whale_in_Saman%C3%A1%2C_Dominican_Republic.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-            "license_name": "Creative Commons Attribution",
-            "license_url": "https://creativecommons.org/licenses/by/4.0/",
-            "attribution": "File:Baby Humpback Whale in Samaná, Dominican Republic.webm, Caballero1967, Wikimedia Commons, Creative Commons Attribution",
-            "requires_attribution": true,
-            "verification_status": "license_verified",
-            "commercial_use": true,
-            "modifications_allowed": true
-          },
-          "checked": true,
-          "notes": "Explicit reusable licence named by the source."
-        },
+        "license": null,
         "attribution": null,
-        "source": "Wikimedia Commons",
-        "source_url": ""
+        "source": null,
+        "source_url": "https://id.wikipedia.org/wiki/Gustave_Eiffel"
       },
       "verification": {
-        "status": "visual_verified",
+        "status": null,
         "confidence": null,
         "model": null,
         "checked_at": null,
@@ -228,7 +71,7 @@
         "crop_trajectory": null,
         "bounding_boxes": null,
         "fallback": null,
-        "validation_status": "not_required"
+        "validation_status": null
       },
       "timeline": {
         "position": null,
@@ -244,204 +87,42 @@
         "attempts": 0,
         "last_error": null,
         "recovery": null,
-        "updated_at": "2026-12-01T19:09:51.856993+00:00"
+        "updated_at": "2026-12-01T21:44:09.988550+00:00"
       },
-      "created_at": "2026-12-01T18:44:57.591136+00:00",
-      "updated_at": "2026-12-01T19:09:51.856990+00:00",
-      "media_file": "output/footage/scene_01.mp4",
-      "visual_status": "visual_verified",
-      "crop_status": "not_required",
-      "selected_footage_source": "Wikimedia Commons",
-      "license_info": {
-        "status": "confirmed",
-        "name": "Creative Commons Attribution",
-        "url": "https://creativecommons.org/licenses/by/4.0/",
-        "source_url": "https://commons.wikimedia.org/wiki/File:Baby_Humpback_Whale_in_Samaná,_Dominican_Republic.webm",
-        "provider": "Wikimedia Commons",
-        "provider_host": "commons.wikimedia.org",
-        "evidence": "CC BY-SA 4.0",
-        "attribution_required": true,
-        "attribution_text": "File:Baby Humpback Whale in Samaná, Dominican Republic.webm, Caballero1967, Wikimedia Commons, Creative Commons Attribution",
-        "reuse_allowed": true,
-        "commercial_use": true,
-        "modifications_allowed": true,
-        "family": "creative_commons",
-        "verification_status": "license_verified",
-        "credit": {
-          "source": "Wikimedia Commons",
-          "creator": "Caballero1967",
-          "title": "File:Baby Humpback Whale in Samaná, Dominican Republic.webm",
-          "page_url": "https://commons.wikimedia.org/wiki/File:Baby_Humpback_Whale_in_Samaná,_Dominican_Republic.webm",
-          "direct_url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Baby_Humpback_Whale_in_Saman%C3%A1%2C_Dominican_Republic.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-          "license_name": "Creative Commons Attribution",
-          "license_url": "https://creativecommons.org/licenses/by/4.0/",
-          "attribution": "File:Baby Humpback Whale in Samaná, Dominican Republic.webm, Caballero1967, Wikimedia Commons, Creative Commons Attribution",
-          "requires_attribution": true,
-          "verification_status": "license_verified",
-          "commercial_use": true,
-          "modifications_allowed": true
-        },
-        "checked": true,
-        "notes": "Explicit reusable licence named by the source."
-      }
+      "created_at": "2026-12-01T21:44:09.988554+00:00",
+      "updated_at": "2026-12-01T21:44:09.988550+00:00"
     },
     {
-      "narration": "When winter approaches, they embark on a massive migration toward warmer tropical seas to breed and give birth.",
-      "visual_query": "Blue whale migrating across open ocean",
+      "narration": "Pada tahun 1887, insinyur Gustave Eiffel dan perusahaannya mulai merancang struktur besi yang akan menjadi pusat Exposition Universelle 1889 di Champ de Mars, Paris.",
+      "visual_query": "Exposition Universelle 1889 poster",
       "visual_queries": [
-        "Blue whale traveling through deep blue water",
-        "Blue whale moving toward equatorial waters"
+        "Exposition Universelle 1889 poster",
+        "Exposition Universelle 1889 illustration"
       ],
-      "source_label": "",
-      "source_url": "",
+      "source_label": "Wikipedia",
+      "source_url": "https://id.wikipedia.org/wiki/Menara_Eiffel",
       "sentence_start": 1,
       "sentence_end": 1,
-      "project_id": "Blue whale migration",
-      "scene_id": "scene-e5e6e9d5f3b6",
+      "project_id": "Pembangunan Menara Eiffel tahun 1889",
+      "scene_id": "scene-0edcfe95b4a7",
       "scene_number": 2,
       "order": 2,
       "index": 1,
-      "status": "rendered",
+      "status": "pending",
       "content": {
-        "narration": "They have a long and slender body that can be of various shades of greyish-blue on its upper surface and somewhat lighter underneath.",
+        "narration": "Pada tahun 1887, insinyur Gustave Eiffel dan perusahaannya mulai merancang struktur besi yang akan menjadi pusat Exposition Universelle 1889 di Champ de Mars, Paris.",
         "voiceover_range": {
           "start": null,
           "end": null
         },
-        "visual_need": "Blue whale migrating across open ocean",
+        "visual_need": "Exposition Universelle 1889 poster",
         "visual_target": null,
         "factual_context": null,
         "visual_queries": [
-          "grey whale swimming",
-          "blue dolphin body"
+          "Exposition Universelle 1889 poster",
+          "Exposition Universelle 1889 illustration"
         ],
-        "visual_research": {
-          "scene": null,
-          "subject": "Close-up of blue whale's body",
-          "entities": [
-            {
-              "name": "The Epic Journey",
-              "canonical": "the epic journey",
-              "type": "entity",
-              "matched": "the epic journey",
-              "aliases": [
-                "The Epic Journey"
-              ],
-              "historic_names": [],
-              "scientific_names": [],
-              "modern_terms": [],
-              "local_names": {},
-              "disambiguation": [],
-              "archive_terms": []
-            },
-            {
-              "name": "Blue Whale Blue",
-              "canonical": "blue whale blue",
-              "type": "entity",
-              "matched": "blue whale blue",
-              "aliases": [
-                "Blue Whale Blue"
-              ],
-              "historic_names": [],
-              "scientific_names": [],
-              "modern_terms": [],
-              "local_names": {},
-              "disambiguation": [],
-              "archive_terms": []
-            }
-          ],
-          "action": "migrate hunt",
-          "environment": "ocean",
-          "period": "1960s",
-          "period_terms": [
-            "1966",
-            "1960s",
-            "1960s archive footage"
-          ],
-          "shot_types": [
-            "portrait",
-            "close_up"
-          ],
-          "needs": [
-            {
-              "id": "entity:the epic journey",
-              "label": "Subject: The Epic Journey",
-              "relation": "the named subject of the scene",
-              "queries": [
-                "The Epic Journey close up",
-                "The Epic Journey 1966"
-              ]
-            },
-            {
-              "id": "entity:blue whale blue",
-              "label": "Subject: Blue Whale Blue",
-              "relation": "the named subject of the scene",
-              "queries": [
-                "Blue Whale Blue close up",
-                "Blue Whale Blue 1966"
-              ]
-            },
-            {
-              "id": "action:migrate",
-              "label": "Visible action: migrate",
-              "relation": "what is happening in the scene, shown as an action",
-              "queries": [
-                "animal migration herd",
-                "birds flying in formation",
-                "Close-up of blue whale's body migrate"
-              ]
-            },
-            {
-              "id": "environment",
-              "label": "Setting: ocean",
-              "relation": "the environment around the scene's subject",
-              "queries": [
-                "ocean wide shot",
-                "ocean documentary footage"
-              ]
-            },
-            {
-              "id": "period_archive",
-              "label": "Period material: 1960s",
-              "relation": "archival material from the narrated period",
-              "queries": [
-                "Close-up of blue whale's body 1960s archive",
-                "1960s archive footage"
-              ]
-            }
-          ],
-          "keywords": [
-            "The Epic Journey",
-            "Blue Whale Blue",
-            "close",
-            "blue",
-            "whale's",
-            "body"
-          ],
-          "disambiguation": [],
-          "negative_terms": [
-            "cartoon",
-            "animation",
-            "cgi",
-            "illustration",
-            "slideshow",
-            "logo",
-            "meme",
-            "video game",
-            "green screen",
-            "template"
-          ],
-          "alternatives": [
-            "Blue whale's greyish-blue upper surface",
-            "Blue whale's lighter underside"
-          ],
-          "source_preference": [
-            "Wikimedia Commons",
-            "Internet Archive",
-            "Openverse"
-          ],
-          "language": "en"
-        }
+        "visual_research": null
       },
       "discovery": {
         "query_plan": [],
@@ -451,49 +132,18 @@
         "sources": []
       },
       "asset": {
-        "path": "output/footage/scene_02.mp4",
-        "hash": "a06ba56e3b60fd98f771b83f3a7a9c4bec33ea50e586e33dd2c9befae9c438de",
+        "path": null,
+        "hash": null,
         "duration": null,
         "resolution": null,
         "format": null,
-        "license": {
-          "status": "confirmed",
-          "name": "Creative Commons Attribution",
-          "url": "https://creativecommons.org/licenses/by/4.0/",
-          "source_url": "https://commons.wikimedia.org/wiki/File:Baby_Humpback_Whale_in_Samaná,_Dominican_Republic.webm",
-          "provider": "Wikimedia Commons",
-          "provider_host": "commons.wikimedia.org",
-          "evidence": "CC BY-SA 4.0",
-          "attribution_required": true,
-          "attribution_text": "File:Baby Humpback Whale in Samaná, Dominican Republic.webm, Caballero1967, Wikimedia Commons, Creative Commons Attribution",
-          "reuse_allowed": true,
-          "commercial_use": true,
-          "modifications_allowed": true,
-          "family": "creative_commons",
-          "verification_status": "license_verified",
-          "credit": {
-            "source": "Wikimedia Commons",
-            "creator": "Caballero1967",
-            "title": "File:Baby Humpback Whale in Samaná, Dominican Republic.webm",
-            "page_url": "https://commons.wikimedia.org/wiki/File:Baby_Humpback_Whale_in_Samaná,_Dominican_Republic.webm",
-            "direct_url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Baby_Humpback_Whale_in_Saman%C3%A1%2C_Dominican_Republic.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-            "license_name": "Creative Commons Attribution",
-            "license_url": "https://creativecommons.org/licenses/by/4.0/",
-            "attribution": "File:Baby Humpback Whale in Samaná, Dominican Republic.webm, Caballero1967, Wikimedia Commons, Creative Commons Attribution",
-            "requires_attribution": true,
-            "verification_status": "license_verified",
-            "commercial_use": true,
-            "modifications_allowed": true
-          },
-          "checked": true,
-          "notes": "Explicit reusable licence named by the source."
-        },
+        "license": null,
         "attribution": null,
-        "source": "Wikimedia Commons",
-        "source_url": ""
+        "source": null,
+        "source_url": "https://id.wikipedia.org/wiki/Menara_Eiffel"
       },
       "verification": {
-        "status": "unverified",
+        "status": null,
         "confidence": null,
         "model": null,
         "checked_at": null,
@@ -504,7 +154,7 @@
         "crop_trajectory": null,
         "bounding_boxes": null,
         "fallback": null,
-        "validation_status": "not_required"
+        "validation_status": null
       },
       "timeline": {
         "position": null,
@@ -516,208 +166,46 @@
         "audio_placement": null
       },
       "diagnostics": {
-        "production_status": "rendered",
+        "production_status": "pending",
         "attempts": 0,
         "last_error": null,
         "recovery": null,
-        "updated_at": "2026-12-01T19:09:51.857045+00:00"
+        "updated_at": "2026-12-01T21:44:09.988572+00:00"
       },
-      "created_at": "2026-12-01T18:44:57.591165+00:00",
-      "updated_at": "2026-12-01T19:09:51.857048+00:00",
-      "media_file": "output/footage/scene_02.mp4",
-      "visual_status": "unverified",
-      "crop_status": "not_required",
-      "selected_footage_source": "Wikimedia Commons",
-      "license_info": {
-        "status": "confirmed",
-        "name": "Creative Commons Attribution",
-        "url": "https://creativecommons.org/licenses/by/4.0/",
-        "source_url": "https://commons.wikimedia.org/wiki/File:Baby_Humpback_Whale_in_Samaná,_Dominican_Republic.webm",
-        "provider": "Wikimedia Commons",
-        "provider_host": "commons.wikimedia.org",
-        "evidence": "CC BY-SA 4.0",
-        "attribution_required": true,
-        "attribution_text": "File:Baby Humpback Whale in Samaná, Dominican Republic.webm, Caballero1967, Wikimedia Commons, Creative Commons Attribution",
-        "reuse_allowed": true,
-        "commercial_use": true,
-        "modifications_allowed": true,
-        "family": "creative_commons",
-        "verification_status": "license_verified",
-        "credit": {
-          "source": "Wikimedia Commons",
-          "creator": "Caballero1967",
-          "title": "File:Baby Humpback Whale in Samaná, Dominican Republic.webm",
-          "page_url": "https://commons.wikimedia.org/wiki/File:Baby_Humpback_Whale_in_Samaná,_Dominican_Republic.webm",
-          "direct_url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Baby_Humpback_Whale_in_Saman%C3%A1%2C_Dominican_Republic.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-          "license_name": "Creative Commons Attribution",
-          "license_url": "https://creativecommons.org/licenses/by/4.0/",
-          "attribution": "File:Baby Humpback Whale in Samaná, Dominican Republic.webm, Caballero1967, Wikimedia Commons, Creative Commons Attribution",
-          "requires_attribution": true,
-          "verification_status": "license_verified",
-          "commercial_use": true,
-          "modifications_allowed": true
-        },
-        "checked": true,
-        "notes": "Explicit reusable licence named by the source."
-      }
+      "created_at": "2026-12-01T21:44:09.988574+00:00",
+      "updated_at": "2026-12-01T21:44:09.988572+00:00"
     },
     {
-      "narration": "Their diet is almost entirely tiny krill, which they filter through baleen plates as they glide silently through the deep.",
-      "visual_query": "Blue whale filtering water with baleen",
+      "narration": "Pekerjaan konstruksi berlangsung selama dua tahun, menghasilkan menara setinggi 325 meter, tinggi yang setara dengan gedung 81 lantai.",
+      "visual_query": "Construction of Eiffel Tower iron pieces",
       "visual_queries": [
-        "Close view of blue whale mouth showing baleen while swimming",
-        "Blue whale exhaling with water spray revealing baleen"
+        "Construction of Eiffel Tower iron pieces",
+        "Workers assembling Eiffel Tower framework"
       ],
-      "source_label": "",
-      "source_url": "",
+      "source_label": "Wikipedia",
+      "source_url": "https://id.wikipedia.org/wiki/Menara_Eiffel",
       "sentence_start": 2,
       "sentence_end": 2,
-      "project_id": "Blue whale migration",
-      "scene_id": "scene-308ef1f99503",
+      "project_id": "Pembangunan Menara Eiffel tahun 1889",
+      "scene_id": "scene-42685ae7a0de",
       "scene_number": 3,
       "order": 3,
       "index": 2,
-      "status": "rendered",
+      "status": "pending",
       "content": {
-        "narration": "Blue whales are found in all the Earth's oceans and live in all habitats from polar waters to the tropics.",
+        "narration": "Pekerjaan konstruksi berlangsung selama dua tahun, menghasilkan menara setinggi 325 meter, tinggi yang setara dengan gedung 81 lantai.",
         "voiceover_range": {
           "start": null,
           "end": null
         },
-        "visual_need": "Blue whale filtering water with baleen",
+        "visual_need": "Construction of Eiffel Tower iron pieces",
         "visual_target": null,
         "factual_context": null,
         "visual_queries": [
-          "World map highlighting blue whale habitats",
-          "Graphic showing blue whale migration routes"
+          "Construction of Eiffel Tower iron pieces",
+          "Workers assembling Eiffel Tower framework"
         ],
-        "visual_research": {
-          "scene": null,
-          "subject": "Map illustration of blue whale distribution",
-          "entities": [
-            {
-              "name": "The Epic Journey",
-              "canonical": "the epic journey",
-              "type": "entity",
-              "matched": "the epic journey",
-              "aliases": [
-                "The Epic Journey"
-              ],
-              "historic_names": [],
-              "scientific_names": [],
-              "modern_terms": [],
-              "local_names": {},
-              "disambiguation": [],
-              "archive_terms": []
-            },
-            {
-              "name": "Blue Whale Blue",
-              "canonical": "blue whale blue",
-              "type": "entity",
-              "matched": "blue whale blue",
-              "aliases": [
-                "Blue Whale Blue"
-              ],
-              "historic_names": [],
-              "scientific_names": [],
-              "modern_terms": [],
-              "local_names": {},
-              "disambiguation": [],
-              "archive_terms": []
-            }
-          ],
-          "action": "migrate hunt",
-          "environment": "ocean",
-          "period": "1960s",
-          "period_terms": [
-            "1966",
-            "1960s",
-            "1960s archive footage"
-          ],
-          "shot_types": [
-            "portrait"
-          ],
-          "needs": [
-            {
-              "id": "entity:the epic journey",
-              "label": "Subject: The Epic Journey",
-              "relation": "the named subject of the scene",
-              "queries": [
-                "The Epic Journey close up",
-                "The Epic Journey 1966"
-              ]
-            },
-            {
-              "id": "entity:blue whale blue",
-              "label": "Subject: Blue Whale Blue",
-              "relation": "the named subject of the scene",
-              "queries": [
-                "Blue Whale Blue close up",
-                "Blue Whale Blue 1966"
-              ]
-            },
-            {
-              "id": "action:migrate",
-              "label": "Visible action: migrate",
-              "relation": "what is happening in the scene, shown as an action",
-              "queries": [
-                "animal migration herd",
-                "birds flying in formation",
-                "Map illustration of blue whale distribution migrate"
-              ]
-            },
-            {
-              "id": "environment",
-              "label": "Setting: ocean",
-              "relation": "the environment around the scene's subject",
-              "queries": [
-                "ocean wide shot",
-                "ocean documentary footage"
-              ]
-            },
-            {
-              "id": "period_archive",
-              "label": "Period material: 1960s",
-              "relation": "archival material from the narrated period",
-              "queries": [
-                "Map illustration of blue whale distribution 1960s archive",
-                "1960s archive footage"
-              ]
-            }
-          ],
-          "keywords": [
-            "The Epic Journey",
-            "Blue Whale Blue",
-            "map",
-            "illustration",
-            "blue",
-            "whale",
-            "distribution"
-          ],
-          "disambiguation": [],
-          "negative_terms": [
-            "cartoon",
-            "animation",
-            "cgi",
-            "illustration",
-            "slideshow",
-            "logo",
-            "meme",
-            "video game",
-            "green screen",
-            "template"
-          ],
-          "alternatives": [
-            "World map highlighting blue whale habitats",
-            "Graphic showing blue whale migration routes"
-          ],
-          "source_preference": [
-            "Wikimedia Commons",
-            "Internet Archive",
-            "Openverse"
-          ],
-          "language": "en"
-        }
+        "visual_research": null
       },
       "discovery": {
         "query_plan": [],
@@ -727,49 +215,18 @@
         "sources": []
       },
       "asset": {
-        "path": "output/footage/scene_03.mp4",
-        "hash": "bccc212faefe82461917b218f9528fd65ceb8de8fdae6aed9042893b971f48d9",
+        "path": null,
+        "hash": null,
         "duration": null,
         "resolution": null,
         "format": null,
-        "license": {
-          "status": "confirmed",
-          "name": "Pixabay Content License",
-          "url": "https://pixabay.com/service/license-summary/",
-          "source_url": "https://pixabay.com/videos/id-124502/",
-          "provider": "Pixabay",
-          "provider_host": "pixabay.com",
-          "evidence": "Pixabay Content License",
-          "attribution_required": false,
-          "attribution_text": "hrns, Pixabay, Pixabay Content License",
-          "reuse_allowed": true,
-          "commercial_use": true,
-          "modifications_allowed": true,
-          "family": "stock_license",
-          "verification_status": "license_verified",
-          "credit": {
-            "source": "Pixabay",
-            "creator": "hrns",
-            "title": "",
-            "page_url": "https://pixabay.com/videos/id-124502/",
-            "direct_url": "https://cdn.pixabay.com/video/2022/07/18/124502-731586183_large.mp4",
-            "license_name": "Pixabay Content License",
-            "license_url": "https://pixabay.com/service/license-summary/",
-            "attribution": "hrns, Pixabay, Pixabay Content License",
-            "requires_attribution": false,
-            "verification_status": "license_verified",
-            "commercial_use": true,
-            "modifications_allowed": true
-          },
-          "checked": true,
-          "notes": "Explicit reusable licence named by the source."
-        },
+        "license": null,
         "attribution": null,
-        "source": "Pixabay",
-        "source_url": ""
+        "source": null,
+        "source_url": "https://id.wikipedia.org/wiki/Menara_Eiffel"
       },
       "verification": {
-        "status": "visual_verified",
+        "status": null,
         "confidence": null,
         "model": null,
         "checked_at": null,
@@ -780,7 +237,7 @@
         "crop_trajectory": null,
         "bounding_boxes": null,
         "fallback": null,
-        "validation_status": "not_required"
+        "validation_status": null
       },
       "timeline": {
         "position": null,
@@ -792,208 +249,46 @@
         "audio_placement": null
       },
       "diagnostics": {
-        "production_status": "rendered",
+        "production_status": "pending",
         "attempts": 0,
         "last_error": null,
         "recovery": null,
-        "updated_at": "2026-12-01T19:09:51.857054+00:00"
+        "updated_at": "2026-12-01T21:44:09.988589+00:00"
       },
-      "created_at": "2026-12-01T18:44:57.591187+00:00",
-      "updated_at": "2026-12-01T19:09:51.857056+00:00",
-      "media_file": "output/footage/scene_03.mp4",
-      "visual_status": "visual_verified",
-      "crop_status": "not_required",
-      "selected_footage_source": "Pixabay",
-      "license_info": {
-        "status": "confirmed",
-        "name": "Pixabay Content License",
-        "url": "https://pixabay.com/service/license-summary/",
-        "source_url": "https://pixabay.com/videos/id-124502/",
-        "provider": "Pixabay",
-        "provider_host": "pixabay.com",
-        "evidence": "Pixabay Content License",
-        "attribution_required": false,
-        "attribution_text": "hrns, Pixabay, Pixabay Content License",
-        "reuse_allowed": true,
-        "commercial_use": true,
-        "modifications_allowed": true,
-        "family": "stock_license",
-        "verification_status": "license_verified",
-        "credit": {
-          "source": "Pixabay",
-          "creator": "hrns",
-          "title": "",
-          "page_url": "https://pixabay.com/videos/id-124502/",
-          "direct_url": "https://cdn.pixabay.com/video/2022/07/18/124502-731586183_large.mp4",
-          "license_name": "Pixabay Content License",
-          "license_url": "https://pixabay.com/service/license-summary/",
-          "attribution": "hrns, Pixabay, Pixabay Content License",
-          "requires_attribution": false,
-          "verification_status": "license_verified",
-          "commercial_use": true,
-          "modifications_allowed": true
-        },
-        "checked": true,
-        "notes": "Explicit reusable licence named by the source."
-      }
+      "created_at": "2026-12-01T21:44:09.988591+00:00",
+      "updated_at": "2026-12-01T21:44:09.988589+00:00"
     },
     {
-      "narration": "Blue whales are generally solitary or gather in small groups, and have no well-defined social structure other than mother-calf bonds.",
-      "visual_query": "Blue whale calf swimming beside mother",
+      "narration": "Struktur besi menara memiliki berat sekitar 7 300 ton, sementara total berat termasuk komponen non‑besi mencapai 10 000 ton.",
+      "visual_query": "Eiffel Tower weight diagram",
       "visual_queries": [
-        "Blue whale mother and calf surfacing together",
-        "Blue whale calf following adult in warm water"
+        "Eiffel Tower weight diagram",
+        "Eiffel Tower steel components close-up"
       ],
-      "source_label": "",
-      "source_url": "",
+      "source_label": "Wikipedia",
+      "source_url": "https://id.wikipedia.org/wiki/Menara_Eiffel",
       "sentence_start": 3,
       "sentence_end": 3,
-      "project_id": "Blue whale migration",
-      "scene_id": "scene-85fd7d22c2af",
+      "project_id": "Pembangunan Menara Eiffel tahun 1889",
+      "scene_id": "scene-bacfcc4d96af",
       "scene_number": 4,
       "order": 4,
       "index": 3,
-      "status": "rendered",
+      "status": "pending",
       "content": {
-        "narration": "In general, blue whale populations migrate between their summer feeding areas near the poles and their winter breeding grounds near the tropics.",
+        "narration": "Struktur besi menara memiliki berat sekitar 7 300 ton, sementara total berat termasuk komponen non‑besi mencapai 10 000 ton.",
         "voiceover_range": {
           "start": null,
           "end": null
         },
-        "visual_need": "Blue whale calf swimming beside mother",
+        "visual_need": "Eiffel Tower weight diagram",
         "visual_target": null,
         "factual_context": null,
         "visual_queries": [
-          "Blue whale swimming near Arctic sea ice",
-          "Blue whale surfacing in warm tropical waters"
+          "Eiffel Tower weight diagram",
+          "Eiffel Tower steel components close-up"
         ],
-        "visual_research": {
-          "scene": null,
-          "subject": "Blue whale migrating in open ocean",
-          "entities": [
-            {
-              "name": "The Epic Journey",
-              "canonical": "the epic journey",
-              "type": "entity",
-              "matched": "the epic journey",
-              "aliases": [
-                "The Epic Journey"
-              ],
-              "historic_names": [],
-              "scientific_names": [],
-              "modern_terms": [],
-              "local_names": {},
-              "disambiguation": [],
-              "archive_terms": []
-            },
-            {
-              "name": "Blue Whale Blue",
-              "canonical": "blue whale blue",
-              "type": "entity",
-              "matched": "blue whale blue",
-              "aliases": [
-                "Blue Whale Blue"
-              ],
-              "historic_names": [],
-              "scientific_names": [],
-              "modern_terms": [],
-              "local_names": {},
-              "disambiguation": [],
-              "archive_terms": []
-            }
-          ],
-          "action": "migrate hunt",
-          "environment": "ocean",
-          "period": "1960s",
-          "period_terms": [
-            "1966",
-            "1960s",
-            "1960s archive footage"
-          ],
-          "shot_types": [
-            "portrait"
-          ],
-          "needs": [
-            {
-              "id": "entity:the epic journey",
-              "label": "Subject: The Epic Journey",
-              "relation": "the named subject of the scene",
-              "queries": [
-                "The Epic Journey close up",
-                "The Epic Journey 1966"
-              ]
-            },
-            {
-              "id": "entity:blue whale blue",
-              "label": "Subject: Blue Whale Blue",
-              "relation": "the named subject of the scene",
-              "queries": [
-                "Blue Whale Blue close up",
-                "Blue Whale Blue 1966"
-              ]
-            },
-            {
-              "id": "action:migrate",
-              "label": "Visible action: migrate",
-              "relation": "what is happening in the scene, shown as an action",
-              "queries": [
-                "animal migration herd",
-                "birds flying in formation",
-                "Blue whale migrating in open ocean migrate"
-              ]
-            },
-            {
-              "id": "environment",
-              "label": "Setting: ocean",
-              "relation": "the environment around the scene's subject",
-              "queries": [
-                "ocean wide shot",
-                "ocean documentary footage"
-              ]
-            },
-            {
-              "id": "period_archive",
-              "label": "Period material: 1960s",
-              "relation": "archival material from the narrated period",
-              "queries": [
-                "Blue whale migrating in open ocean 1960s archive",
-                "1960s archive footage"
-              ]
-            }
-          ],
-          "keywords": [
-            "The Epic Journey",
-            "Blue Whale Blue",
-            "blue",
-            "whale",
-            "migrating",
-            "open",
-            "ocean"
-          ],
-          "disambiguation": [],
-          "negative_terms": [
-            "cartoon",
-            "animation",
-            "cgi",
-            "illustration",
-            "slideshow",
-            "logo",
-            "meme",
-            "video game",
-            "green screen",
-            "template"
-          ],
-          "alternatives": [
-            "Blue whale swimming near Arctic sea ice",
-            "Blue whale surfacing in warm tropical waters"
-          ],
-          "source_preference": [
-            "Wikimedia Commons",
-            "Internet Archive",
-            "Openverse"
-          ],
-          "language": "en"
-        }
+        "visual_research": null
       },
       "discovery": {
         "query_plan": [],
@@ -1003,49 +298,18 @@
         "sources": []
       },
       "asset": {
-        "path": "output/footage/scene_04.mp4",
-        "hash": "c8ec0734488dadec05b1d54356c912bd0eed957101822f24607e90631c21b365",
+        "path": null,
+        "hash": null,
         "duration": null,
         "resolution": null,
         "format": null,
-        "license": {
-          "status": "confirmed",
-          "name": "Pixabay Content License",
-          "url": "https://pixabay.com/service/license-summary/",
-          "source_url": "https://pixabay.com/videos/id-110312/",
-          "provider": "Pixabay",
-          "provider_host": "pixabay.com",
-          "evidence": "Pixabay Content License",
-          "attribution_required": false,
-          "attribution_text": "Eaktas06, Pixabay, Pixabay Content License",
-          "reuse_allowed": true,
-          "commercial_use": true,
-          "modifications_allowed": true,
-          "family": "stock_license",
-          "verification_status": "license_verified",
-          "credit": {
-            "source": "Pixabay",
-            "creator": "Eaktas06",
-            "title": "",
-            "page_url": "https://pixabay.com/videos/id-110312/",
-            "direct_url": "https://cdn.pixabay.com/video/2022/03/09/110312-688187565_large.mp4",
-            "license_name": "Pixabay Content License",
-            "license_url": "https://pixabay.com/service/license-summary/",
-            "attribution": "Eaktas06, Pixabay, Pixabay Content License",
-            "requires_attribution": false,
-            "verification_status": "license_verified",
-            "commercial_use": true,
-            "modifications_allowed": true
-          },
-          "checked": true,
-          "notes": "Explicit reusable licence named by the source."
-        },
+        "license": null,
         "attribution": null,
-        "source": "Pixabay",
-        "source_url": ""
+        "source": null,
+        "source_url": "https://id.wikipedia.org/wiki/Menara_Eiffel"
       },
       "verification": {
-        "status": "visual_verified",
+        "status": null,
         "confidence": null,
         "model": null,
         "checked_at": null,
@@ -1056,7 +320,7 @@
         "crop_trajectory": null,
         "bounding_boxes": null,
         "fallback": null,
-        "validation_status": "reframe_ready"
+        "validation_status": null
       },
       "timeline": {
         "position": null,
@@ -1068,207 +332,46 @@
         "audio_placement": null
       },
       "diagnostics": {
-        "production_status": "rendered",
+        "production_status": "pending",
         "attempts": 0,
         "last_error": null,
         "recovery": null,
-        "updated_at": "2026-12-01T19:09:51.857062+00:00"
+        "updated_at": "2026-12-01T21:44:09.988605+00:00"
       },
-      "created_at": "2026-12-01T18:44:57.591212+00:00",
-      "updated_at": "2026-12-01T19:09:51.857063+00:00",
-      "media_file": "output/footage/scene_04.mp4",
-      "visual_status": "visual_verified",
-      "crop_status": "reframe_ready",
-      "selected_footage_source": "Pixabay",
-      "license_info": {
-        "status": "confirmed",
-        "name": "Pixabay Content License",
-        "url": "https://pixabay.com/service/license-summary/",
-        "source_url": "https://pixabay.com/videos/id-110312/",
-        "provider": "Pixabay",
-        "provider_host": "pixabay.com",
-        "evidence": "Pixabay Content License",
-        "attribution_required": false,
-        "attribution_text": "Eaktas06, Pixabay, Pixabay Content License",
-        "reuse_allowed": true,
-        "commercial_use": true,
-        "modifications_allowed": true,
-        "family": "stock_license",
-        "verification_status": "license_verified",
-        "credit": {
-          "source": "Pixabay",
-          "creator": "Eaktas06",
-          "title": "",
-          "page_url": "https://pixabay.com/videos/id-110312/",
-          "direct_url": "https://cdn.pixabay.com/video/2022/03/09/110312-688187565_large.mp4",
-          "license_name": "Pixabay Content License",
-          "license_url": "https://pixabay.com/service/license-summary/",
-          "attribution": "Eaktas06, Pixabay, Pixabay Content License",
-          "requires_attribution": false,
-          "verification_status": "license_verified",
-          "commercial_use": true,
-          "modifications_allowed": true
-        },
-        "checked": true,
-        "notes": "Explicit reusable licence named by the source."
-      }
+      "created_at": "2026-12-01T21:44:09.988607+00:00",
+      "updated_at": "2026-12-01T21:44:09.988605+00:00"
     },
     {
-      "narration": "Though once hunted to the brink, blue whales now face modern threats such as ship strikes, noise pollution, and climate change, making every migration a fragile hope for survival.",
-      "visual_query": "Blue whale near a large ship",
+      "narration": "Karena sifat besi, puncak menara dapat memanjang hingga 18 centimeter pada siang hari dan berayun beberapa sentimeter, memberi kesan “hidup” pada menara.",
+      "visual_query": "Eiffel Tower thermal expansion illustration",
       "visual_queries": [
-        "Blue whale swimming alongside cargo vessel",
-        "Blue whale surfacing near marine traffic"
+        "Eiffel Tower thermal expansion illustration",
+        "Eiffel Tower sway animation"
       ],
-      "source_label": "",
-      "source_url": "",
+      "source_label": "Wikipedia",
+      "source_url": "https://id.wikipedia.org/wiki/Menara_Eiffel",
       "sentence_start": 4,
       "sentence_end": 4,
-      "project_id": "Blue whale migration",
-      "scene_id": "scene-7564b582fc15",
+      "project_id": "Pembangunan Menara Eiffel tahun 1889",
+      "scene_id": "scene-a6b8d2e6cd0d",
       "scene_number": 5,
       "order": 5,
       "index": 4,
-      "status": "rendered",
+      "status": "pending",
       "content": {
-        "narration": "There is also evidence of year-round residencies, and partial or age- and sex-based migration.",
+        "narration": "Karena sifat besi, puncak menara dapat memanjang hingga 18 centimeter pada siang hari dan berayun beberapa sentimeter, memberi kesan “hidup” pada menara.",
         "voiceover_range": {
           "start": null,
           "end": null
         },
-        "visual_need": "Blue whale near a large ship",
+        "visual_need": "Eiffel Tower thermal expansion illustration",
         "visual_target": null,
         "factual_context": null,
         "visual_queries": [
-          "Blue whale swimming in coastal waters",
-          "Blue whale resting in a bay"
+          "Eiffel Tower thermal expansion illustration",
+          "Eiffel Tower sway animation"
         ],
-        "visual_research": {
-          "scene": null,
-          "subject": "Blue whale in its natural habitat",
-          "entities": [
-            {
-              "name": "The Epic Journey",
-              "canonical": "the epic journey",
-              "type": "entity",
-              "matched": "the epic journey",
-              "aliases": [
-                "The Epic Journey"
-              ],
-              "historic_names": [],
-              "scientific_names": [],
-              "modern_terms": [],
-              "local_names": {},
-              "disambiguation": [],
-              "archive_terms": []
-            },
-            {
-              "name": "Blue Whale Blue",
-              "canonical": "blue whale blue",
-              "type": "entity",
-              "matched": "blue whale blue",
-              "aliases": [
-                "Blue Whale Blue"
-              ],
-              "historic_names": [],
-              "scientific_names": [],
-              "modern_terms": [],
-              "local_names": {},
-              "disambiguation": [],
-              "archive_terms": []
-            }
-          ],
-          "action": "migrate hunt",
-          "environment": "ocean",
-          "period": "1960s",
-          "period_terms": [
-            "1966",
-            "1960s",
-            "1960s archive footage"
-          ],
-          "shot_types": [
-            "portrait"
-          ],
-          "needs": [
-            {
-              "id": "entity:the epic journey",
-              "label": "Subject: The Epic Journey",
-              "relation": "the named subject of the scene",
-              "queries": [
-                "The Epic Journey close up",
-                "The Epic Journey 1966"
-              ]
-            },
-            {
-              "id": "entity:blue whale blue",
-              "label": "Subject: Blue Whale Blue",
-              "relation": "the named subject of the scene",
-              "queries": [
-                "Blue Whale Blue close up",
-                "Blue Whale Blue 1966"
-              ]
-            },
-            {
-              "id": "action:migrate",
-              "label": "Visible action: migrate",
-              "relation": "what is happening in the scene, shown as an action",
-              "queries": [
-                "animal migration herd",
-                "birds flying in formation",
-                "Blue whale in its natural habitat migrate"
-              ]
-            },
-            {
-              "id": "environment",
-              "label": "Setting: ocean",
-              "relation": "the environment around the scene's subject",
-              "queries": [
-                "ocean wide shot",
-                "ocean documentary footage"
-              ]
-            },
-            {
-              "id": "period_archive",
-              "label": "Period material: 1960s",
-              "relation": "archival material from the narrated period",
-              "queries": [
-                "Blue whale in its natural habitat 1960s archive",
-                "1960s archive footage"
-              ]
-            }
-          ],
-          "keywords": [
-            "The Epic Journey",
-            "Blue Whale Blue",
-            "blue",
-            "whale",
-            "natural",
-            "habitat"
-          ],
-          "disambiguation": [],
-          "negative_terms": [
-            "cartoon",
-            "animation",
-            "cgi",
-            "illustration",
-            "slideshow",
-            "logo",
-            "meme",
-            "video game",
-            "green screen",
-            "template"
-          ],
-          "alternatives": [
-            "Blue whale swimming in coastal waters",
-            "Blue whale resting in a bay"
-          ],
-          "source_preference": [
-            "Wikimedia Commons",
-            "Internet Archive",
-            "Openverse"
-          ],
-          "language": "en"
-        }
+        "visual_research": null
       },
       "discovery": {
         "query_plan": [],
@@ -1278,49 +381,18 @@
         "sources": []
       },
       "asset": {
-        "path": "output/footage/scene_05.mp4",
-        "hash": "db720e6661cb307f7b4525e11cfa361d39290a9d68e552556f85879d5482a38f",
+        "path": null,
+        "hash": null,
         "duration": null,
         "resolution": null,
         "format": null,
-        "license": {
-          "status": "confirmed",
-          "name": "Pixabay Content License",
-          "url": "https://pixabay.com/service/license-summary/",
-          "source_url": "https://pixabay.com/videos/id-244188/",
-          "provider": "Pixabay",
-          "provider_host": "pixabay.com",
-          "evidence": "Pixabay Content License",
-          "attribution_required": false,
-          "attribution_text": "LisaOlivia, Pixabay, Pixabay Content License",
-          "reuse_allowed": true,
-          "commercial_use": true,
-          "modifications_allowed": true,
-          "family": "stock_license",
-          "verification_status": "license_verified",
-          "credit": {
-            "source": "Pixabay",
-            "creator": "LisaOlivia",
-            "title": "",
-            "page_url": "https://pixabay.com/videos/id-244188/",
-            "direct_url": "https://cdn.pixabay.com/video/2024/12/01/244188_large.mp4",
-            "license_name": "Pixabay Content License",
-            "license_url": "https://pixabay.com/service/license-summary/",
-            "attribution": "LisaOlivia, Pixabay, Pixabay Content License",
-            "requires_attribution": false,
-            "verification_status": "license_verified",
-            "commercial_use": true,
-            "modifications_allowed": true
-          },
-          "checked": true,
-          "notes": "Explicit reusable licence named by the source."
-        },
+        "license": null,
         "attribution": null,
-        "source": "Pixabay",
-        "source_url": ""
+        "source": null,
+        "source_url": "https://id.wikipedia.org/wiki/Menara_Eiffel"
       },
       "verification": {
-        "status": "visual_verified",
+        "status": null,
         "confidence": null,
         "model": null,
         "checked_at": null,
@@ -1331,7 +403,7 @@
         "crop_trajectory": null,
         "bounding_boxes": null,
         "fallback": null,
-        "validation_status": "reframe_ready"
+        "validation_status": null
       },
       "timeline": {
         "position": null,
@@ -1343,207 +415,46 @@
         "audio_placement": null
       },
       "diagnostics": {
-        "production_status": "rendered",
+        "production_status": "pending",
         "attempts": 0,
         "last_error": null,
         "recovery": null,
-        "updated_at": "2026-12-01T19:09:51.857068+00:00"
+        "updated_at": "2026-12-01T21:44:09.988619+00:00"
       },
-      "created_at": "2026-12-01T18:44:57.591231+00:00",
-      "updated_at": "2026-12-01T19:09:51.857070+00:00",
-      "media_file": "output/footage/scene_05.mp4",
-      "visual_status": "visual_verified",
-      "crop_status": "reframe_ready",
-      "selected_footage_source": "Pixabay",
-      "license_info": {
-        "status": "confirmed",
-        "name": "Pixabay Content License",
-        "url": "https://pixabay.com/service/license-summary/",
-        "source_url": "https://pixabay.com/videos/id-244188/",
-        "provider": "Pixabay",
-        "provider_host": "pixabay.com",
-        "evidence": "Pixabay Content License",
-        "attribution_required": false,
-        "attribution_text": "LisaOlivia, Pixabay, Pixabay Content License",
-        "reuse_allowed": true,
-        "commercial_use": true,
-        "modifications_allowed": true,
-        "family": "stock_license",
-        "verification_status": "license_verified",
-        "credit": {
-          "source": "Pixabay",
-          "creator": "LisaOlivia",
-          "title": "",
-          "page_url": "https://pixabay.com/videos/id-244188/",
-          "direct_url": "https://cdn.pixabay.com/video/2024/12/01/244188_large.mp4",
-          "license_name": "Pixabay Content License",
-          "license_url": "https://pixabay.com/service/license-summary/",
-          "attribution": "LisaOlivia, Pixabay, Pixabay Content License",
-          "requires_attribution": false,
-          "verification_status": "license_verified",
-          "commercial_use": true,
-          "modifications_allowed": true
-        },
-        "checked": true,
-        "notes": "Explicit reusable licence named by the source."
-      }
+      "created_at": "2026-12-01T21:44:09.988621+00:00",
+      "updated_at": "2026-12-01T21:44:09.988619+00:00"
     },
     {
-      "narration": "The International Union for Conservation of Nature has listed blue whales as endangered. See the rest of the series in our playlist The Bigger Picture in 1 Minute.",
-      "visual_query": "Map illustration of blue whale subspecies distribution",
+      "narration": "Lebih dari 200 juta orang telah mengunjungi menara sejak 1889, menjadikannya ikon global. Lanjutkan ke playlist The Bigger Picture in 1 Minute untuk kisah satu menit lainnya.",
+      "visual_query": "Eiffel Tower at sunset with tourists",
       "visual_queries": [
-        "World map highlighting blue whale subspecies regions",
-        "Graphic showing blue whale migration routes by subspecies"
+        "Eiffel Tower at sunset with tourists",
+        "Eiffel Tower illuminated at night with visitors"
       ],
-      "source_label": "",
-      "source_url": "",
+      "source_label": "Wikipedia",
+      "source_url": "https://id.wikipedia.org/wiki/Menara_Eiffel",
       "sentence_start": 5,
       "sentence_end": 6,
-      "project_id": "Blue whale migration",
-      "scene_id": "scene-96a4a9d9e177",
+      "project_id": "Pembangunan Menara Eiffel tahun 1889",
+      "scene_id": "scene-8c64fa962f56",
       "scene_number": 6,
       "order": 6,
       "index": 5,
-      "status": "rendered",
+      "status": "pending",
       "content": {
-        "narration": "The blue whale was abundant in nearly all the Earth's oceans until the end of the 19th century. It was hunted almost to the point of extinction by whalers until the International Whaling Commission banned all blue whale hunting in 1966.",
+        "narration": "Lebih dari 200 juta orang telah mengunjungi menara sejak 1889, menjadikannya ikon global. Lanjutkan ke playlist The Bigger Picture in 1 Minute untuk kisah satu menit lainnya.",
         "voiceover_range": {
           "start": null,
           "end": null
         },
-        "visual_need": "Map illustration of blue whale subspecies distribution",
+        "visual_need": "Eiffel Tower at sunset with tourists",
         "visual_target": null,
         "factual_context": null,
         "visual_queries": [
-          "Old whaling ship",
-          "Whalers harpooning a blue whale"
+          "Eiffel Tower at sunset with tourists",
+          "Eiffel Tower illuminated at night with visitors"
         ],
-        "visual_research": {
-          "scene": null,
-          "subject": "Historical illustration of whaling",
-          "entities": [
-            {
-              "name": "The Epic Journey",
-              "canonical": "the epic journey",
-              "type": "entity",
-              "matched": "the epic journey",
-              "aliases": [
-                "The Epic Journey"
-              ],
-              "historic_names": [],
-              "scientific_names": [],
-              "modern_terms": [],
-              "local_names": {},
-              "disambiguation": [],
-              "archive_terms": []
-            },
-            {
-              "name": "Blue Whale Blue",
-              "canonical": "blue whale blue",
-              "type": "entity",
-              "matched": "blue whale blue",
-              "aliases": [
-                "Blue Whale Blue"
-              ],
-              "historic_names": [],
-              "scientific_names": [],
-              "modern_terms": [],
-              "local_names": {},
-              "disambiguation": [],
-              "archive_terms": []
-            }
-          ],
-          "action": "migrate hunt",
-          "environment": "ocean",
-          "period": "1960s",
-          "period_terms": [
-            "1966",
-            "1960s",
-            "1960s archive footage"
-          ],
-          "shot_types": [
-            "portrait",
-            "archive"
-          ],
-          "needs": [
-            {
-              "id": "entity:the epic journey",
-              "label": "Subject: The Epic Journey",
-              "relation": "the named subject of the scene",
-              "queries": [
-                "The Epic Journey close up",
-                "The Epic Journey 1966"
-              ]
-            },
-            {
-              "id": "entity:blue whale blue",
-              "label": "Subject: Blue Whale Blue",
-              "relation": "the named subject of the scene",
-              "queries": [
-                "Blue Whale Blue close up",
-                "Blue Whale Blue 1966"
-              ]
-            },
-            {
-              "id": "action:migrate",
-              "label": "Visible action: migrate",
-              "relation": "what is happening in the scene, shown as an action",
-              "queries": [
-                "animal migration herd",
-                "birds flying in formation",
-                "Historical illustration of whaling migrate"
-              ]
-            },
-            {
-              "id": "environment",
-              "label": "Setting: ocean",
-              "relation": "the environment around the scene's subject",
-              "queries": [
-                "ocean wide shot",
-                "ocean documentary footage"
-              ]
-            },
-            {
-              "id": "period_archive",
-              "label": "Period material: 1960s",
-              "relation": "archival material from the narrated period",
-              "queries": [
-                "Historical illustration of whaling 1960s archive",
-                "1960s archive footage"
-              ]
-            }
-          ],
-          "keywords": [
-            "The Epic Journey",
-            "Blue Whale Blue",
-            "historical",
-            "illustration",
-            "whaling"
-          ],
-          "disambiguation": [],
-          "negative_terms": [
-            "cartoon",
-            "animation",
-            "cgi",
-            "illustration",
-            "slideshow",
-            "logo",
-            "meme",
-            "video game",
-            "green screen",
-            "template"
-          ],
-          "alternatives": [
-            "Old whaling ship",
-            "Whalers harpooning a blue whale"
-          ],
-          "source_preference": [
-            "Wikimedia Commons",
-            "Internet Archive",
-            "Openverse"
-          ],
-          "language": "en"
-        }
+        "visual_research": null
       },
       "discovery": {
         "query_plan": [],
@@ -1553,49 +464,18 @@
         "sources": []
       },
       "asset": {
-        "path": "output/footage/scene_06.mp4",
-        "hash": "5de37c595db7668028ca6a0d704d4d0e4ee85d0b4d16b8aa1046f88da6ad5df3",
+        "path": null,
+        "hash": null,
         "duration": null,
         "resolution": null,
         "format": null,
-        "license": {
-          "status": "confirmed",
-          "name": "CC0",
-          "url": "https://creativecommons.org/publicdomain/zero/1.0/",
-          "source_url": "https://commons.wikimedia.org/wiki/File:Illustration_of_principal_curvatures_on_an_oblate_spheroid_(ellipsoid_of_revolution).webm",
-          "provider": "Wikimedia Commons",
-          "provider_host": "commons.wikimedia.org",
-          "evidence": "CC0",
-          "attribution_required": false,
-          "attribution_text": "File:Illustration of principal curvatures on an oblate spheroid (ellipsoid of revolution).webm, Cmuelle8, Wikimedia Commons, CC0",
-          "reuse_allowed": true,
-          "commercial_use": true,
-          "modifications_allowed": true,
-          "family": "public_domain",
-          "verification_status": "license_verified",
-          "credit": {
-            "source": "Wikimedia Commons",
-            "creator": "Cmuelle8",
-            "title": "File:Illustration of principal curvatures on an oblate spheroid (ellipsoid of revolution).webm",
-            "page_url": "https://commons.wikimedia.org/wiki/File:Illustration_of_principal_curvatures_on_an_oblate_spheroid_(ellipsoid_of_revolution).webm",
-            "direct_url": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Illustration_of_principal_curvatures_on_an_oblate_spheroid_%28ellipsoid_of_revolution%29.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-            "license_name": "CC0",
-            "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-            "attribution": "File:Illustration of principal curvatures on an oblate spheroid (ellipsoid of revolution).webm, Cmuelle8, Wikimedia Commons, CC0",
-            "requires_attribution": false,
-            "verification_status": "license_verified",
-            "commercial_use": true,
-            "modifications_allowed": true
-          },
-          "checked": true,
-          "notes": "Explicit reusable licence named by the source."
-        },
+        "license": null,
         "attribution": null,
-        "source": "Wikimedia Commons",
-        "source_url": ""
+        "source": null,
+        "source_url": "https://id.wikipedia.org/wiki/Menara_Eiffel"
       },
       "verification": {
-        "status": "visual_verified",
+        "status": null,
         "confidence": null,
         "model": null,
         "checked_at": null,
@@ -1606,7 +486,7 @@
         "crop_trajectory": null,
         "bounding_boxes": null,
         "fallback": null,
-        "validation_status": "reframe_ready"
+        "validation_status": null
       },
       "timeline": {
         "position": null,
@@ -1618,329 +498,16 @@
         "audio_placement": null
       },
       "diagnostics": {
-        "production_status": "rendered",
+        "production_status": "pending",
         "attempts": 0,
         "last_error": null,
         "recovery": null,
-        "updated_at": "2026-12-01T19:09:51.857076+00:00"
+        "updated_at": "2026-12-01T21:44:09.988633+00:00"
       },
-      "created_at": "2026-12-01T18:44:57.591250+00:00",
-      "updated_at": "2026-12-01T19:09:51.857077+00:00",
-      "media_file": "output/footage/scene_06.mp4",
-      "visual_status": "visual_verified",
-      "crop_status": "reframe_ready",
-      "selected_footage_source": "Wikimedia Commons",
-      "license_info": {
-        "status": "confirmed",
-        "name": "CC0",
-        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
-        "source_url": "https://commons.wikimedia.org/wiki/File:Illustration_of_principal_curvatures_on_an_oblate_spheroid_(ellipsoid_of_revolution).webm",
-        "provider": "Wikimedia Commons",
-        "provider_host": "commons.wikimedia.org",
-        "evidence": "CC0",
-        "attribution_required": false,
-        "attribution_text": "File:Illustration of principal curvatures on an oblate spheroid (ellipsoid of revolution).webm, Cmuelle8, Wikimedia Commons, CC0",
-        "reuse_allowed": true,
-        "commercial_use": true,
-        "modifications_allowed": true,
-        "family": "public_domain",
-        "verification_status": "license_verified",
-        "credit": {
-          "source": "Wikimedia Commons",
-          "creator": "Cmuelle8",
-          "title": "File:Illustration of principal curvatures on an oblate spheroid (ellipsoid of revolution).webm",
-          "page_url": "https://commons.wikimedia.org/wiki/File:Illustration_of_principal_curvatures_on_an_oblate_spheroid_(ellipsoid_of_revolution).webm",
-          "direct_url": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Illustration_of_principal_curvatures_on_an_oblate_spheroid_%28ellipsoid_of_revolution%29.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-          "license_name": "CC0",
-          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-          "attribution": "File:Illustration of principal curvatures on an oblate spheroid (ellipsoid of revolution).webm, Cmuelle8, Wikimedia Commons, CC0",
-          "requires_attribution": false,
-          "verification_status": "license_verified",
-          "commercial_use": true,
-          "modifications_allowed": true
-        },
-        "checked": true,
-        "notes": "Explicit reusable licence named by the source."
-      }
-    },
-    {
-      "narration": "To learn more about these incredible creatures and their struggles, follow our channel and comment below with your thoughts on how we can help protect them.",
-      "visual_query": "Sunset over calm ocean horizon",
-      "visual_queries": [
-        "Golden sunset reflecting on sea surface",
-        "Calm ocean with pastel sky at dusk"
-      ],
-      "source_label": "",
-      "source_url": "",
-      "sentence_start": 6,
-      "sentence_end": 6,
-      "project_id": "Blue whale migration",
-      "scene_id": "scene-8acb0b51839a",
-      "scene_number": 7,
-      "order": 7,
-      "index": 6,
-      "status": "rendered",
-      "content": {
-        "narration": "Today, blue whales continue to face numerous man-made threats such as ship strikes, pollution, ocean noise, and climate change. According to the International Union for Conservation of Nature, blue whales are listed as endangered, with only around 5,000 to 12,000 individuals remaining in the wild. See the rest of the series in our playlist The Bigger Picture in 1 Minute.",
-        "voiceover_range": {
-          "start": null,
-          "end": null
-        },
-        "visual_need": "Sunset over calm ocean horizon",
-        "visual_target": null,
-        "factual_context": null,
-        "visual_queries": [
-          "ocean at sunset",
-          "calm sea at dusk"
-        ],
-        "visual_research": {
-          "scene": null,
-          "subject": "Sunset over calm ocean horizon",
-          "entities": [
-            {
-              "name": "The Epic Journey",
-              "canonical": "the epic journey",
-              "type": "entity",
-              "matched": "the epic journey",
-              "aliases": [
-                "The Epic Journey"
-              ],
-              "historic_names": [],
-              "scientific_names": [],
-              "modern_terms": [],
-              "local_names": {},
-              "disambiguation": [],
-              "archive_terms": []
-            },
-            {
-              "name": "Blue Whale Blue",
-              "canonical": "blue whale blue",
-              "type": "entity",
-              "matched": "blue whale blue",
-              "aliases": [
-                "Blue Whale Blue"
-              ],
-              "historic_names": [],
-              "scientific_names": [],
-              "modern_terms": [],
-              "local_names": {},
-              "disambiguation": [],
-              "archive_terms": []
-            }
-          ],
-          "action": "migrate hunt",
-          "environment": "ocean",
-          "period": "1960s",
-          "period_terms": [
-            "1966",
-            "1960s",
-            "1960s archive footage"
-          ],
-          "shot_types": [
-            "portrait"
-          ],
-          "needs": [
-            {
-              "id": "entity:the epic journey",
-              "label": "Subject: The Epic Journey",
-              "relation": "the named subject of the scene",
-              "queries": [
-                "The Epic Journey close up",
-                "The Epic Journey 1966"
-              ]
-            },
-            {
-              "id": "entity:blue whale blue",
-              "label": "Subject: Blue Whale Blue",
-              "relation": "the named subject of the scene",
-              "queries": [
-                "Blue Whale Blue close up",
-                "Blue Whale Blue 1966"
-              ]
-            },
-            {
-              "id": "action:migrate",
-              "label": "Visible action: migrate",
-              "relation": "what is happening in the scene, shown as an action",
-              "queries": [
-                "animal migration herd",
-                "birds flying in formation",
-                "Sunset over calm ocean horizon migrate"
-              ]
-            },
-            {
-              "id": "environment",
-              "label": "Setting: ocean",
-              "relation": "the environment around the scene's subject",
-              "queries": [
-                "ocean wide shot",
-                "ocean documentary footage"
-              ]
-            },
-            {
-              "id": "period_archive",
-              "label": "Period material: 1960s",
-              "relation": "archival material from the narrated period",
-              "queries": [
-                "Sunset over calm ocean horizon 1960s archive",
-                "1960s archive footage"
-              ]
-            }
-          ],
-          "keywords": [
-            "The Epic Journey",
-            "Blue Whale Blue",
-            "sunset",
-            "calm",
-            "ocean",
-            "horizon"
-          ],
-          "disambiguation": [],
-          "negative_terms": [
-            "cartoon",
-            "animation",
-            "cgi",
-            "illustration",
-            "slideshow",
-            "logo",
-            "meme",
-            "video game",
-            "green screen",
-            "template"
-          ],
-          "alternatives": [
-            "Golden sunset reflecting on sea surface",
-            "Calm ocean with pastel sky at dusk"
-          ],
-          "source_preference": [
-            "Wikimedia Commons",
-            "Internet Archive",
-            "Openverse"
-          ],
-          "language": "en"
-        }
-      },
-      "discovery": {
-        "query_plan": [],
-        "providers": [],
-        "candidates": [],
-        "metadata": {},
-        "sources": []
-      },
-      "asset": {
-        "path": "output/footage/scene_07.mp4",
-        "hash": "f8174eeb8d160cf7b8bdf00fee8985255d5778c22b02439e69c8bbeb3521c6fc",
-        "duration": null,
-        "resolution": null,
-        "format": null,
-        "license": {
-          "status": "confirmed",
-          "name": "Public domain",
-          "url": "https://creativecommons.org/publicdomain/mark/1.0/",
-          "source_url": "https://commons.wikimedia.org/wiki/File:Global_Southern_Ocean_Mooring_Recovery.webm",
-          "provider": "Wikimedia Commons",
-          "provider_host": "commons.wikimedia.org",
-          "evidence": "Public domain",
-          "attribution_required": false,
-          "attribution_text": "File:Global Southern Ocean Mooring Recovery.webm, Ocean Observatories Initiative, Wikimedia Commons, Public domain",
-          "reuse_allowed": true,
-          "commercial_use": true,
-          "modifications_allowed": true,
-          "family": "public_domain",
-          "verification_status": "license_verified",
-          "credit": {
-            "source": "Wikimedia Commons",
-            "creator": "Ocean Observatories Initiative",
-            "title": "File:Global Southern Ocean Mooring Recovery.webm",
-            "page_url": "https://commons.wikimedia.org/wiki/File:Global_Southern_Ocean_Mooring_Recovery.webm",
-            "direct_url": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Global_Southern_Ocean_Mooring_Recovery.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-            "license_name": "Public domain",
-            "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-            "attribution": "File:Global Southern Ocean Mooring Recovery.webm, Ocean Observatories Initiative, Wikimedia Commons, Public domain",
-            "requires_attribution": false,
-            "verification_status": "license_verified",
-            "commercial_use": true,
-            "modifications_allowed": true
-          },
-          "checked": true,
-          "notes": "Explicit reusable licence named by the source."
-        },
-        "attribution": null,
-        "source": "Wikimedia Commons",
-        "source_url": ""
-      },
-      "verification": {
-        "status": "visual_verified",
-        "confidence": null,
-        "model": null,
-        "checked_at": null,
-        "evidence": null
-      },
-      "reframing": {
-        "method": null,
-        "crop_trajectory": null,
-        "bounding_boxes": null,
-        "fallback": null,
-        "validation_status": "reframe_ready"
-      },
-      "timeline": {
-        "position": null,
-        "in_point": null,
-        "out_point": null,
-        "duration": null,
-        "voiceover_alignment": null,
-        "subtitle_timing": null,
-        "audio_placement": null
-      },
-      "diagnostics": {
-        "production_status": "rendered",
-        "attempts": 0,
-        "last_error": null,
-        "recovery": null,
-        "updated_at": "2026-12-01T19:09:51.857082+00:00"
-      },
-      "created_at": "2026-12-01T18:44:57.591269+00:00",
-      "updated_at": "2026-12-01T19:09:51.857084+00:00",
-      "media_file": "output/footage/scene_07.mp4",
-      "visual_status": "visual_verified",
-      "crop_status": "reframe_ready",
-      "selected_footage_source": "Wikimedia Commons",
-      "license_info": {
-        "status": "confirmed",
-        "name": "Public domain",
-        "url": "https://creativecommons.org/publicdomain/mark/1.0/",
-        "source_url": "https://commons.wikimedia.org/wiki/File:Global_Southern_Ocean_Mooring_Recovery.webm",
-        "provider": "Wikimedia Commons",
-        "provider_host": "commons.wikimedia.org",
-        "evidence": "Public domain",
-        "attribution_required": false,
-        "attribution_text": "File:Global Southern Ocean Mooring Recovery.webm, Ocean Observatories Initiative, Wikimedia Commons, Public domain",
-        "reuse_allowed": true,
-        "commercial_use": true,
-        "modifications_allowed": true,
-        "family": "public_domain",
-        "verification_status": "license_verified",
-        "credit": {
-          "source": "Wikimedia Commons",
-          "creator": "Ocean Observatories Initiative",
-          "title": "File:Global Southern Ocean Mooring Recovery.webm",
-          "page_url": "https://commons.wikimedia.org/wiki/File:Global_Southern_Ocean_Mooring_Recovery.webm",
-          "direct_url": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Global_Southern_Ocean_Mooring_Recovery.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-          "license_name": "Public domain",
-          "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-          "attribution": "File:Global Southern Ocean Mooring Recovery.webm, Ocean Observatories Initiative, Wikimedia Commons, Public domain",
-          "requires_attribution": false,
-          "verification_status": "license_verified",
-          "commercial_use": true,
-          "modifications_allowed": true
-        },
-        "checked": true,
-        "notes": "Explicit reusable licence named by the source."
-      }
+      "created_at": "2026-12-01T21:44:09.988635+00:00",
+      "updated_at": "2026-12-01T21:44:09.988633+00:00"
     }
   ],
-  "diagnostics": {
-    "stage": "video_rendering"
-  },
+  "diagnostics": {},
   "metadata": {}
 }
