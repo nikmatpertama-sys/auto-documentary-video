@@ -1,0 +1,156 @@
+{
+  "claims": [
+    {
+      "claim": "Ant colonies are eusocial superorganisms, where individuals cooperate to survive as one.",
+      "kind": "",
+      "verdict": "supported",
+      "evidence": "Ant colonies are described as superorganisms",
+      "quote": "The colonies are described as superorganisms because the ants appear to operate as a unified entity, collectively working together to support the colony.",
+      "source": {
+        "id": "S2",
+        "title": "Ant",
+        "url": "https://en.wikipedia.org/wiki/Ant"
+      },
+      "evidence_type": "source_quote"
+    },
+    {
+      "claim": "At the heart of every colony is the queen, the fertile female who lays eggs, ensuring a steady stream of brood.",
+      "kind": "",
+      "verdict": "supported",
+      "evidence": "Typical colony consists of one or more egg-laying queens",
+      "quote": "The typical colony consists of one or more egg-laying queens, numerous sterile females (workers, soldiers) and, seasonally, many winged sexual males and females.",
+      "source": {
+        "id": "S1",
+        "title": "Ant colony",
+        "url": "https://en.wikipedia.org/wiki/Ant_colony"
+      },
+      "evidence_type": "source_quote"
+    },
+    {
+      "claim": "Sterile female workers tend the eggs, feeding the larvae and protecting them until they pupate, while specialized soldiers stand guard against intruders.",
+      "kind": "",
+      "verdict": "supported",
+      "evidence": "Workers and soldiers in ant colonies",
+      "quote": "Typical colonies consist of various castes of sterile, wingless females, most of which are workers (ergates), as well as soldiers (dinergates) and other specialised groups.",
+      "source": {
+        "id": "S2",
+        "title": "Ant",
+        "url": "https://en.wikipedia.org/wiki/Ant"
+      },
+      "evidence_type": "source_quote"
+    },
+    {
+      "claim": "When the colony matures, some larvae develop into winged sexuals called alates; at a species-specific moment they swarm from the nest in a spectacular nuptial flight.",
+      "kind": "",
+      "verdict": "supported",
+      "evidence": "Swarms of winged sexuals depart the nest",
+      "quote": "In order to establish new colonies, ants undertake flights that occur at species-characteristic times of the day. Swarms of the winged sexuals (known as alates) depart the nest in search of other nests.",
+      "source": {
+        "id": "S1",
+        "title": "Ant colony",
+        "url": "https://en.wikipedia.org/wiki/Ant_colony"
+      },
+      "evidence_type": "source_quote"
+    },
+    {
+      "claim": "Males die shortly after mating, and some fertilized queens survive to initiate new nests.",
+      "kind": "",
+      "verdict": "supported",
+      "evidence": "Males die shortly after mating",
+      "quote": "The males die shortly thereafter, along with most of the females. A small percentage of the females survive to initiate new nests.",
+      "source": {
+        "id": "S1",
+        "title": "Ant colony",
+        "url": "https://en.wikipedia.org/wiki/Ant_colony"
+      },
+      "evidence_type": "source_quote"
+    },
+    {
+      "claim": "Ants have colonised almost every landmass, forming colonies that can number millions.",
+      "kind": "",
+      "verdict": "supported",
+      "evidence": "Ants have colonised almost every landmass",
+      "quote": "Ants have colonised almost every landmass on Earth.",
+      "source": {
+        "id": "S2",
+        "title": "Ant",
+        "url": "https://en.wikipedia.org/wiki/Ant"
+      },
+      "evidence_type": "source_quote"
+    },
+    {
+      "claim": "With over 13,800 described species, ants exhibit a wide range of social structures and behaviors, from small colonies to massive supercolonies.",
+      "kind": "",
+      "verdict": "supported",
+      "evidence": "Number of described ant species",
+      "quote": "More than 13,800 of an estimated total of 22,000 species have been described.",
+      "source": {
+        "id": "S2",
+        "title": "Ant",
+        "url": "https://en.wikipedia.org/wiki/Ant"
+      },
+      "evidence_type": "source_quote"
+    }
+  ],
+  "checked": 7,
+  "supported": 7,
+  "unsupported": 0,
+  "contradicted": 0,
+  "sourced_supports": 7,
+  "general_knowledge_supports": 0,
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Ant colony",
+      "url": "https://en.wikipedia.org/wiki/Ant_colony"
+    },
+    {
+      "id": "S2",
+      "title": "Ant",
+      "url": "https://en.wikipedia.org/wiki/Ant"
+    },
+    {
+      "id": "S3",
+      "title": "Koloni semut",
+      "url": "https://id.wikipedia.org/wiki/Koloni_semut"
+    },
+    {
+      "id": "S4",
+      "title": "Semut",
+      "url": "https://id.wikipedia.org/wiki/Semut"
+    }
+  ],
+  "overall": "pass",
+  "checked_at": "2026-12-01T17:26:47+00:00",
+  "provider": "Cloudflare AI key pair 1",
+  "research_articles": [
+    {
+      "title": "Ant colony",
+      "url": "https://en.wikipedia.org/wiki/Ant_colony"
+    },
+    {
+      "title": "Ant",
+      "url": "https://en.wikipedia.org/wiki/Ant"
+    },
+    {
+      "title": "Koloni semut",
+      "url": "https://id.wikipedia.org/wiki/Koloni_semut"
+    },
+    {
+      "title": "Semut",
+      "url": "https://id.wikipedia.org/wiki/Semut"
+    }
+  ],
+  "claim_source": "semantic:OpenRouter key 1",
+  "coverage": {
+    "script_sentences": 8,
+    "claimed_sentences": 7,
+    "non_factual_sentences": 1,
+    "uncovered_sentences": [],
+    "coverage": 1.0
+  },
+  "skipped_sentences": [],
+  "repair_provider": "Cloudflare AI key pair 2",
+  "repair_attempt": 2,
+  "status": "checked"
+}

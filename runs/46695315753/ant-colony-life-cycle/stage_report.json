@@ -1,0 +1,165 @@
+{
+  "status": "failed",
+  "current_stage": "voiceover_and_subtitle_generation",
+  "stages": [
+    {
+      "name": "research",
+      "status": "completed",
+      "started_at_epoch": 1796143984.8247478,
+      "finished_at_epoch": 1796143988.0406249,
+      "duration_seconds": 3.22
+    },
+    {
+      "name": "documentary_plan_generation",
+      "status": "completed",
+      "started_at_epoch": 1796143988.0408492,
+      "finished_at_epoch": 1796144078.3953092,
+      "duration_seconds": 90.35
+    },
+    {
+      "name": "fact_checking",
+      "status": "completed",
+      "started_at_epoch": 1796144078.3957012,
+      "finished_at_epoch": 1796144832.5237222,
+      "duration_seconds": 754.13
+    },
+    {
+      "name": "voiceover_and_subtitle_generation",
+      "status": "failed",
+      "started_at_epoch": 1796144832.526422,
+      "finished_at_epoch": 1796146117.3864806,
+      "failure_type": "RuntimeError",
+      "failure_message": "Voice-over speaks 64.48s after script extension and a natural slower delivery; the format requires at least 70s of narration. The run is stopped rather than padding the timeline with silence or empty footage."
+    }
+  ],
+  "visual_readiness": {
+    "stage": "production start",
+    "checked_at": "2026-12-01T16:53:04.824577+00:00",
+    "usable_routes": 5,
+    "usable": [
+      {
+        "provider": "Groq",
+        "route": "Groq key 1 (qwen/qwen3.8-27b)",
+        "probe": "ok",
+        "probe_detail": "credential and model answered"
+      },
+      {
+        "provider": "OpenRouter",
+        "route": "OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free)",
+        "probe": "ok",
+        "probe_detail": "credential accepted"
+      },
+      {
+        "provider": "Gemini",
+        "route": "Gemini key 1 (gemini-3.8-flash)",
+        "probe": "ok",
+        "probe_detail": "credential and model answered"
+      },
+      {
+        "provider": "Cloudflare",
+        "route": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)",
+        "probe": "ok",
+        "probe_detail": "token and account answered"
+      },
+      {
+        "provider": "Cloudflare",
+        "route": "Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)",
+        "probe": "ok",
+        "probe_detail": "token and account answered"
+      }
+    ],
+    "blocked": [],
+    "recoverable_routes": 0,
+    "capacity": [
+      {
+        "scope": "Cloudflare::8ae813dd6e84",
+        "circuit": "closed",
+        "category": null,
+        "retry_after_seconds": 0.0,
+        "reason": "not yet observed",
+        "exhausted": false,
+        "remaining_ratio": null,
+        "last_status": 200
+      },
+      {
+        "scope": "Cloudflare::a86c256c3a4b",
+        "circuit": "closed",
+        "category": null,
+        "retry_after_seconds": 0.0,
+        "reason": "not yet observed",
+        "exhausted": false,
+        "remaining_ratio": null,
+        "last_status": 200
+      },
+      {
+        "scope": "Gemini::686c1eb68c95",
+        "circuit": "closed",
+        "category": null,
+        "retry_after_seconds": 0.0,
+        "reason": "not yet observed",
+        "exhausted": false,
+        "remaining_ratio": null,
+        "last_status": 200
+      },
+      {
+        "scope": "Groq::d37dcb776c4a",
+        "circuit": "closed",
+        "category": null,
+        "retry_after_seconds": 0.0,
+        "reason": "RPD 999/1000, TPM 7985/8000",
+        "exhausted": false,
+        "remaining_ratio": 0.998125,
+        "last_status": 200
+      },
+      {
+        "scope": "OpenRouterAccount::0baf2d3a933f",
+        "circuit": "closed",
+        "category": null,
+        "retry_after_seconds": 0.0,
+        "reason": "not yet observed",
+        "exhausted": false,
+        "remaining_ratio": null,
+        "last_status": null
+      },
+      {
+        "scope": "OpenRouterKey::d4b3058318bf",
+        "circuit": "closed",
+        "category": null,
+        "retry_after_seconds": 0.0,
+        "reason": "not yet observed",
+        "exhausted": false,
+        "remaining_ratio": null,
+        "last_status": 200
+      },
+      {
+        "scope": "OpenRouterModel::f96f1282cfcb",
+        "circuit": "closed",
+        "category": null,
+        "retry_after_seconds": 0.0,
+        "reason": "not yet observed",
+        "exhausted": false,
+        "remaining_ratio": null,
+        "last_status": null
+      }
+    ],
+    "job_budgets": {
+      "research": 1,
+      "script_generation": 1,
+      "fact_checking": 1,
+      "visual_verification": 3,
+      "crop_planning": 2
+    }
+  },
+  "scene_manifest": "output/scene_manifest.json",
+  "voice_narration_duration": 64.482,
+  "voice_provider": "Speechify",
+  "voice": "ken",
+  "voice_model": "simba-3.5",
+  "language": "en",
+  "voiceover_manifest": "output/voiceover_manifest.json",
+  "failure": {
+    "error_type": "RuntimeError",
+    "error_message": "Voice-over speaks 64.48s after script extension and a natural slower delivery; the format requires at least 70s of narration. The run is stopped rather than padding the timeline with silence or empty footage.",
+    "finished_at_epoch": 1796146117.387606
+  }
+}

@@ -6,7 +6,7 @@ Visual readiness (production start): 5 usable route(s).
   + Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): token and account answered
   + Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): token and account answered
 Pipeline stage started: research
-1/8 Researching credible sources for: paus biru
+1/8 Researching credible sources for: Ant colony life cycle
 Research complete: 4 source article(s) stored in research.json.
 Pipeline stage started: documentary_plan_generation
 2/8 Generating documentary plan from the research material...
@@ -19,7 +19,7 @@ Quota-aware routing snapshot:
   - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
   Selected next: OpenRouter key 1
 Quota-aware selection: OpenRouter key 1 (best currently known capacity).
-OpenRouter key 1: OpenRouter returned an unreadable response: Provider response did not contain a complete JSON object.; body={'id': 'gen-1796137834-szKt2wsnwdD8lTEFQBOL', 'object': 'chat.completion', 'created': 1796137834, 'model': 'liquid/lfm-3-1.7b:free', 'provider': 'Liquid', 'system_fingerprint': None, 'service_tier': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': 'We need to write a single JSON object per the specification. The user gave a massive prompt about "MASTER PROMPT — PROFESSIONAL DOCUMENTARY SCRIPTWRITER". We must produce exactly one valid JSON object with fields: title, hook, script, scenes (array). Each scene has narration, visual_query, visual_queries (arr
+OpenRouter key 1: OpenRouter returned an unreadable response: Provider response did not contain a complete JSON object.; body={'id': 'gen-1796143988-xfxonsNrNQi07GmnCgFM', 'object': 'chat.completion', 'created': 1796143988, 'model': 'nvidia/nemotron-3.5-lightning:free', 'provider': 'Nvidia', 'system_fingerprint': None, 'service_tier': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': 'Here\'s a thinking process:\n\n1.  **Analyze the User\'s Request:**\n   - **Role:** Senior professional documentary scriptwriter.\n   - **Task:** Create an original English-language mini-documentary for a vertical 9:16 video (Facebook Reels).\n   - **Topic:** Ant colony life cycle.\n   - **Narrati
 Rechecking provider availability and ranking the remaining routes...
 Quota-aware routing snapshot:
   - Groq key 1: 99.8% measured (RPD 999/1000, TPM 7985/8000)
@@ -29,52 +29,285 @@ Quota-aware routing snapshot:
   - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
   Selected next: Groq key 1
 Quota-aware selection: Groq key 1 (best currently known capacity).
-Groq key 1: Groq returned an unreadable response: Provider response did not contain a complete JSON object.; body={'id': 'chatcmpl-03c640fa-bf25-4edc-8fac-4b3defed181e', 'object': 'chat.completion', 'created': 1796137886, 'model': 'openai/gpt-oss-120b', 'choices': [{'index': 0, 'message': {'role': 'assistant', 'content': '{\n  "title": "The Gentle Giant of the Ocean",\n  "hook": "What creature can outsize a school bus and still whisper?",\n  "script": "What creature can outsize a school bus and still whisper? The blue whale, Balaenoptera musculus, stretches over thirty meters and can weigh more than one hundred eighty tons, making it the largest animal ever known. Its sleek, grey‑blue back contrasts with a lighter belly, a pattern that helps it blend in the deep ocean. Scientists recognize at least thre
-Rechecking provider availability and ranking the remaining routes...
+Closing CTA added to the final scene: See the rest of the series in our playlist The Bigger Picture in 1 Minute.
+Documentary plan generated successfully by Groq key 1.
+Narration length is decided by the measured voice-over, not by a word count; the script is measured and extended after speech.
+Script ready: 167 words, 6 scenes.
+Pipeline stage started: fact_checking
+3/8 Fact-checking claims against the research material...
 Quota-aware routing snapshot:
+  - Groq key 1: 48.8% measured (RPD 999/1000, TPM 3901/8000)
+  - OpenRouter key 1: 100.0% measured ($100 of $100 remaining)
+  - Gemini key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - DeepSeek key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1
+claim extraction: OpenRouter key 1: OpenRouter returned an unreadable response: Provider response did not contain a complete JSON object.; body={'id': 'gen-1796144078-sPpNdjq7UUmJh1BR8Qqx', 'object': 'chat.completion', 'created': 1796144078, 'model': 'nvidia/nemotron-3.5-lightning:free', 'provider': 'Nvidia', 'system_fingerprint': None, 'service_tier': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': 'Here\'s a thinking process:\n\n1.  **Analyze the User\'s Request:**\n   - **Role:** Documentary fact-checking editor.\n   - **Task:** Read the complete narration and classify every sentence into exactly one of two lists: `claims` or `non_factual`.\n   - **Schema:** Return ONLY one valid JSON objec
+Quota-aware routing snapshot:
+  - Groq key 1: 48.8% measured (RPD 999/1000, TPM 3901/8000)
   - Gemini key 1: UNKNOWN (neutral scheduling; not yet observed)
   - DeepSeek key 1: UNKNOWN (neutral scheduling; not yet observed)
   - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
   - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
   Selected next: Gemini key 1
-Quota-aware selection: Gemini key 1 (best currently known capacity).
 Temporary AI service issue; retrying once in 5s...
-Gemini key 1: Gemini HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
-Rechecking provider availability and ranking the remaining routes...
+claim extraction: Gemini key 1: Gemini HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
 Quota-aware routing snapshot:
+  - Groq key 1: 48.8% measured (RPD 999/1000, TPM 3901/8000)
   - DeepSeek key 1: UNKNOWN (neutral scheduling; not yet observed)
   - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
   - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
   Selected next: DeepSeek key 1
-Quota-aware selection: DeepSeek key 1 (best currently known capacity).
-DeepSeek key 1: DeepSeek HTTP 402: {"error":{"message":"Insufficient Balance (request_id: 34fe105b-ba8b-4eb9-b47f-6dd48b6ede61)","type":"insufficient_balance_error","param":null,"code":"insufficient_balance_error"}}
-Rechecking provider availability and ranking the remaining routes...
+claim extraction: DeepSeek key 1: DeepSeek HTTP 402: {"error":{"message":"Insufficient Balance (request_id: 5efa234b-bfa8-4870-8e59-60868e2b984c)","type":"insufficient_balance_error","param":null,"code":"insufficient_balance_error"}}
 Quota-aware routing snapshot:
+  - Groq key 1: 48.8% measured (RPD 999/1000, TPM 3901/8000)
   - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
   - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
   Selected next: Cloudflare AI key pair 1
-Quota-aware selection: Cloudflare AI key pair 1 (best currently known capacity).
-Cloudflare AI key pair 1: Scene 4 narration is not an exact consecutive passage from the script. Regenerate the plan.
-Rechecking provider availability and ranking the remaining routes...
 Quota-aware routing snapshot:
+  - Groq key 1: 48.8% measured (RPD 999/1000, TPM 3901/8000)
+  - OpenRouter key 1: 100.0% measured ($100 of $100 remaining)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1
+fact check: OpenRouter key 1: OpenRouter returned an unreadable response: Provider response did not contain a complete JSON object.; body={'id': 'gen-1796144148-YkQ5z86XHhXKgrBOnZkZ', 'object': 'chat.completion', 'created': 1796144148, 'model': 'nvidia/nemotron-3.5-lightning:free', 'provider': 'Nvidia', 'system_fingerprint': None, 'service_tier': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': 'Here\'s a thinking process:\n\n1.  **Analyze User Request:**\n   - Role: strict documentary fact-checker\n   - Rules: Only use SOURCE MATERIAL + SOURCE LIST + universally established knowledge\n   - Cannot invent sources, numbers, dates, or quotations\n   - Must return exactly one valid JSON objec
+Quota-aware routing snapshot:
+  - Groq key 1: 48.8% measured (RPD 999/1000, TPM 3901/8000)
+  - Gemini key 1: UNKNOWN (neutral scheduling; temporary provider error HTTP 503)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Gemini key 1
+Temporary AI service issue; retrying once in 5s...
+fact check: Gemini key 1: Gemini HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
+Quota-aware routing snapshot:
+  - Groq key 1: 48.8% measured (RPD 999/1000, TPM 3901/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
   - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
   Selected next: Cloudflare AI key pair 2
-Quota-aware selection: Cloudflare AI key pair 2 (best currently known capacity).
-Closing CTA added to the final scene: Keep going with the playlist The Bigger Picture in 1 Minute.
-Cloudflare AI key pair 2: Scene 4 narration is not an exact consecutive passage from the script. Regenerate the plan.
+Claim evidence retrieval found no new passage for 1 rejected claim(s); keeping the original verdicts.
+Fact check: 6 supported (6 with a cited source), 1 unsupported, 0 contradicted (overall revise); sentence coverage 100%.
+Quota-aware routing snapshot:
+  - Groq key 1: 48.8% measured (RPD 999/1000, TPM 3901/8000)
+  - OpenRouter key 1: 100.0% measured ($100 of $100 remaining)
+  - Gemini key 1: UNKNOWN (neutral scheduling; temporary provider error HTTP 503)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1
+fact-check repair: OpenRouter key 1: OpenRouter returned an unreadable response: Provider response did not contain a complete JSON object.; body={'id': 'gen-1796144258-51jTP984irEKr6WYxm32', 'object': 'chat.completion', 'created': 1796144258, 'model': 'recursive/flint-v1.0:free', 'provider': 'Recursive', 'system_fingerprint': None, 'service_tier': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': '{\n  "title": "The Hidden Life Cycle of Ant Colonies",\n  "hook": "What tiny creatures beneath our feet can form a superorganism.",\n  "script": "What tiny creatures beneath our feet can form a superorganism. Ant colonies are eusocial superorganisms, where individuals cooperate to survive as one. At the heart of a colony is the queen, a f
+Quota-aware routing snapshot:
+  - Groq key 1: 48.8% measured (RPD 999/1000, TPM 3901/8000)
+  - Gemini key 1: UNKNOWN (neutral scheduling; temporary provider error HTTP 503)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Gemini key 1
+Temporary AI service issue; retrying once in 5s...
+fact-check repair: Gemini key 1: Gemini HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
+Quota-aware routing snapshot:
+  - Groq key 1: 48.8% measured (RPD 999/1000, TPM 3901/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 1
+Closing CTA added to the final scene: Check out our playlist The Bigger Picture in 1 Minute for the next story.
+Quota-aware routing snapshot:
+  - Groq key 1: 48.8% measured (RPD 999/1000, TPM 3901/8000)
+  - OpenRouter key 1: 100.0% measured ($100 of $100 remaining)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1
+Quota-aware routing snapshot:
+  - Groq key 1: 48.8% measured (RPD 999/1000, TPM 3901/8000)
+  - OpenRouter key 1: 100.0% measured ($100 of $100 remaining)
+  - Gemini key 1: UNKNOWN (neutral scheduling; temporary provider error HTTP 503)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1
+fact-check re-verification: OpenRouter key 1: OpenRouter returned an unreadable response: Provider response did not contain a complete JSON object.; body={'id': 'gen-1796144617-4QfeRkoeydO98evqjycM', 'object': 'chat.completion', 'created': 1796144617, 'model': 'recursive/flint-v1.0:free', 'provider': 'Recursive', 'system_fingerprint': None, 'service_tier': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': 'We need answer only JSON object. Need process claims. Must follow schema exactly. Need be strict fact-checker. We need inspect source material.\n\nWe need return one valid JSON object no markdown. Claims list same order. Each claim object: claim, verdict, evidence, quote, source_id.\n\nNeed determine ve
+Quota-aware routing snapshot:
+  - Groq key 1: 48.8% measured (RPD 999/1000, TPM 3901/8000)
+  - Gemini key 1: UNKNOWN (neutral scheduling; temporary provider error HTTP 503)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Gemini key 1
+fact-check re-verification: Gemini key 1: Gemini HTTP 429: {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 14h52m58.914974374s.",     "status": "RESOURCE_EXHAUSTED",     "details": [       {         "@type": "type.googleapis.com/google.rpc.Hel
+Quota-aware routing snapshot:
+  - Groq key 1: 48.8% measured (RPD 999/1000, TPM 3901/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 2
+Fact check after repair 1: 6 supported, 0 unsupported, 0 contradicted.
+Fact check stored in fact_check.json (overall pass, 6 claim(s) checked).
+Pipeline stage started: voiceover_and_subtitle_generation
+4/8 Generating the verified voice-over and subtitles...
+Speechify catalogue name lookup failed on key slot 1: HTTP 403
+Speechify catalogue name lookup failed on key slot 1: HTTP 403
+Speechify VO sentence 1/8 rendered (5.94s).
+Speechify VO sentence 2/8 rendered (7.22s).
+Speechify VO sentence 3/8 rendered (9.38s).
+Speechify VO sentence 4/8 rendered (11.39s).
+Speechify VO sentence 5/8 rendered (6.32s).
+Speechify VO sentence 6/8 rendered (9.04s).
+Speechify VO sentence 7/8 rendered (5.40s).
+Speechify VO sentence 8/8 rendered (4.92s).
+Voice-over provider: Speechify (model simba-3.5, voice ken, locale en-US).
+VO speaks 62.86s of narration, below the 70s format minimum. No silence padding is added; the script/delivery must be adjusted and the VO regenerated.
+VO audio check: 63.16s, mean -17.4 dBFS, peak -3.0 dBFS
+VO timeline ready: 63.16s (minimum 70s; no maximum duration).
+Voice-over speaks 62.86s of narration; extending the script (attempt 1/4) instead of padding with silence.
+Duration planning: 62.86s for 142 words (2.26 words/s); about 171 words are needed at this rate (no word limit is enforced).
+Quota-aware routing snapshot:
+  - Groq key 1: 48.8% measured (RPD 999/1000, TPM 3901/8000)
+  - OpenRouter key 1: 100.0% measured ($100 of $100 remaining)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1
+duration extension: OpenRouter key 1: OpenRouter returned an unreadable response: Provider response did not contain a complete JSON object.; body={'id': 'gen-1796144843-boMAlrXPNCNh4h8c7MXP', 'object': 'chat.completion', 'created': 1796144843, 'model': 'nvidia/nemotron-3.5-lightning:free', 'provider': 'Nvidia', 'system_fingerprint': None, 'service_tier': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': 'Here\'s a thinking process:\n\n1.  **Analyze User Request:**\n   - **Goal:** Deepen the narration so the spoken voice-over reaches at least 70 seconds.\n   - **Current measured rate:** ~171 words for 70 seconds (estimate, not limit).\n   - **Constraints:**\n     - Write as much as the story honest
+Quota-aware routing snapshot:
+  - Groq key 1: 48.8% measured (RPD 999/1000, TPM 3901/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 1
+Closing CTA added to the final scene: See the rest of the series in our playlist The Bigger Picture in 1 Minute.
+Duration recovery: script expanded to 188 words by Cloudflare AI key pair 1 (length is not judged by a word rule; the next voice-over is measured).
+Quota-aware routing snapshot:
+  - Groq key 1: 48.8% measured (RPD 999/1000, TPM 3901/8000)
+  - OpenRouter key 1: 100.0% measured ($100 of $100 remaining)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1
+Quota-aware routing snapshot:
+  - Groq key 1: 48.8% measured (RPD 999/1000, TPM 3901/8000)
+  - OpenRouter key 1: 100.0% measured ($100 of $100 remaining)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1
+fact check: OpenRouter key 1: OpenRouter returned an unreadable response: Provider response did not contain a complete JSON object.; body={'id': 'gen-1796144985-q85YYK3a4ftsjygtKxml', 'object': 'chat.completion', 'created': 1796144985, 'model': 'recursive/flint-v1.0:free', 'provider': 'Recursive', 'system_fingerprint': None, 'service_tier': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': 'We need answer only JSON object. Need follow instructions. We need verify claims against source material. Need be strict. We need produce exactly one JSON object no markdown. Claims 1-8 same order.\n\nWe need assess each.\n\nSource material includes en Ant colony, en Ant, id Koloni semut, id Semut. Scri
+Quota-aware routing snapshot:
+  - Groq key 1: 48.8% measured (RPD 999/1000, TPM 3901/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 2
+Claim evidence retrieval found no new passage for 1 rejected claim(s); keeping the original verdicts.
+Fact check: 7 supported (7 with a cited source), 1 unsupported, 0 contradicted (overall revise); sentence coverage 100%.
+Quota-aware routing snapshot:
+  - Groq key 1: 48.8% measured (RPD 999/1000, TPM 3901/8000)
+  - OpenRouter key 1: 100.0% measured ($100 of $100 remaining)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1
+fact-check repair: OpenRouter key 1: OpenRouter returned an unreadable response: Provider response did not contain a complete JSON object.; body={'id': 'gen-1796145236-xk2iZewEiqZIKcvzhg9W', 'object': 'chat.completion', 'created': 1796145236, 'model': 'recursive/flint-v1.0:free', 'provider': 'Recursive', 'system_fingerprint': None, 'service_tier': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': 'We need answer only valid JSON object, no markdown. Need follow instructions. We need correct script. We need parse. We must return same JSON object schema: title, hook, script, and exactly 6 scenes each with narration, visual_query, visual_queries, source_label, source_url. Write narration in English a
+Quota-aware routing snapshot:
+  - Groq key 1: 48.8% measured (RPD 999/1000, TPM 3901/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 1
+Closing CTA added to the final scene: See the rest of the series in our playlist The Bigger Picture in 1 Minute.
+Quota-aware routing snapshot:
+  - Groq key 1: 48.8% measured (RPD 999/1000, TPM 3901/8000)
+  - OpenRouter key 1: 100.0% measured ($100 of $100 remaining)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1
+claim extraction: OpenRouter key 1: OpenRouter returned an unreadable response: Provider response did not contain a complete JSON object.; body={'id': 'gen-1796145419-Ps9GEprCkq9Ti0gNJGB6', 'object': 'chat.completion', 'created': 1796145419, 'model': 'liquid/lfm-3-1.7b:free', 'provider': 'Liquid', 'system_fingerprint': None, 'service_tier': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': 'We need to read the narration and split it into two lists: "claims" and "non_factual". The schema says:\n\nReturn ONLY this JSON object:\n{"claims": [{"claim": "sentence copied verbatim", "kind": "behaviour|quantity|date|place|cause|identification|comparison|other"}], "non_factual": ["sentence copied verbatim
+Quota-aware routing snapshot:
+  - Groq key 1: 48.8% measured (RPD 999/1000, TPM 3901/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 2
+Quota-aware routing snapshot:
+  - Groq key 1: 48.8% measured (RPD 999/1000, TPM 3901/8000)
+  - OpenRouter key 1: 100.0% measured ($100 of $100 remaining)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1
+fact-check re-verification: OpenRouter key 1: OpenRouter returned an unreadable response: Provider response did not contain a complete JSON object.; body={'id': 'gen-1796145466-GjFHGuz1FyNcfgHIeLI2', 'object': 'chat.completion', 'created': 1796145466, 'model': 'liquid/lfm-3-1.7b:free', 'provider': 'Liquid', 'system_fingerprint': None, 'service_tier': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': 'We need to verify each claim against the source material. The source list includes S1, S2, S3, S4 (English and Indonesian). Also there is "SCRIPT" which seems like a summary but not necessarily a source? We must only use SOURCE MATERIAL and SOURCE LIST plus universally established knowledge. The script appear
+Quota-aware routing snapshot:
+  - Groq key 1: 48.8% measured (RPD 999/1000, TPM 3901/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 1
+Fact check after repair 1: 7 supported, 1 unsupported, 0 contradicted.
+Quota-aware routing snapshot:
+  - Groq key 1: 48.8% measured (RPD 999/1000, TPM 3901/8000)
+  - OpenRouter key 1: 100.0% measured ($100 of $100 remaining)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1
+fact-check repair: OpenRouter key 1: OpenRouter returned an unreadable response: Provider response did not contain a complete JSON object.; body={'id': 'gen-1796145500-MINI4PfWAcs6quijeb44', 'object': 'chat.completion', 'created': 1796145500, 'model': 'recursive/flint-v1.0:free', 'provider': 'Recursive', 'system_fingerprint': None, 'service_tier': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': 'We need answer only valid JSON object, no markdown. Need parse task. We need correct documentary script factual claims supported. We have source material. Current plan JSON. Problems only listed: unsupported CTA-ish sentence. But likely need rewrite only necessary, keep same story and visual queries. Re
+Quota-aware routing snapshot:
+  - Groq key 1: 48.8% measured (RPD 999/1000, TPM 3901/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 2
+Closing CTA added to the final scene: See the rest of the series in our playlist The Bigger Picture in 1 Minute.
+Quota-aware routing snapshot:
+  - Groq key 1: 48.8% measured (RPD 999/1000, TPM 3901/8000)
+  - OpenRouter key 1: 100.0% measured ($100 of $100 remaining)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1
+Quota-aware routing snapshot:
+  - Groq key 1: 48.8% measured (RPD 999/1000, TPM 3901/8000)
+  - OpenRouter key 1: 100.0% measured ($100 of $100 remaining)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1
+fact-check re-verification: OpenRouter key 1: OpenRouter returned an unreadable response: Provider response did not contain a complete JSON object.; body={'id': 'gen-1796145774-PTgpBTGqyCtTfZJqT1dg', 'object': 'chat.completion', 'created': 1796145774, 'model': 'recursive/flint-v1.0:free', 'provider': 'Recursive', 'system_fingerprint': None, 'service_tier': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': 'We need answer only JSON object. Need follow schema exactly. Need fact-check claims against source material. Need be strict. We need produce one valid JSON object no markdown.\n\nWe need parse claims and sources.\n\nWe need decide verdicts. Source material includes en Ant colony, en Ant, id Koloni semut
+Quota-aware routing snapshot:
+  - Groq key 1: 48.8% measured (RPD 999/1000, TPM 3901/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 1
+Fact check after repair 2: 7 supported, 0 unsupported, 0 contradicted.
+Speechify catalogue name lookup failed on key slot 1: HTTP 403
+Speechify catalogue name lookup failed on key slot 1: HTTP 403
+Speechify VO sentence 1/8 rendered (5.94s).
+Speechify VO sentence 2/8 rendered (7.22s).
+Speechify VO sentence 3/8 rendered (9.38s).
+Speechify VO sentence 4/8 rendered (11.39s).
+Speechify VO sentence 5/8 rendered (6.32s).
+Speechify VO sentence 6/8 rendered (5.22s).
+Speechify VO sentence 7/8 rendered (11.23s).
+Speechify VO sentence 8/8 rendered (4.53s).
+Voice-over provider: Speechify (model simba-3.5, voice ken, locale en-US).
+VO speaks 64.48s of narration, below the 70s format minimum. No silence padding is added; the script/delivery must be adjusted and the VO regenerated.
+VO audio check: 64.78s, mean -17.3 dBFS, peak -3.0 dBFS
+VO timeline ready: 64.78s (minimum 70s; no maximum duration).
+Voice-over speaks 64.48s of narration; extending the script (attempt 2/4) instead of padding with silence.
+Duration planning: 64.48s for 143 words (2.22 words/s); about 168 words are needed at this rate (no word limit is enforced).
+Quota-aware routing snapshot:
+  - Groq key 1: 48.8% measured (RPD 999/1000, TPM 3901/8000)
+  - OpenRouter key 1: 100.0% measured ($100 of $100 remaining)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1
+duration extension: OpenRouter key 1: OpenRouter returned an unreadable response: Provider response did not contain a complete JSON object.; body={'id': 'gen-1796146018-nv3vGNDQ8Ef36Uew5fHg', 'object': 'chat.completion', 'created': 1796146018, 'model': 'nvidia/nemotron-3.5-lightning:free', 'provider': 'Nvidia', 'system_fingerprint': None, 'service_tier': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': 'Here\'s a thinking process:\n\n1.  **Analyze User Request:**\n   - **Goal:** Deepen the narration so the spoken voice-over reaches at least 70 seconds.\n   - **Current measured:** Shorter than 70 seconds.\n   - **Speaking rate estimate:** ~168 words for 70 seconds, but not a strict limit; write as
+Quota-aware routing snapshot:
+  - Groq key 1: 48.8% measured (RPD 999/1000, TPM 3901/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 2
+Closing CTA added to the final scene: See the rest of the series in our playlist The Bigger Picture in 1 Minute.
+Script extension unavailable: Scene 6 narration is not an exact consecutive passage from the script. Regenerate the plan.
+Duration recovery: trying a slower but still natural delivery pace (-12%).
+Speechify catalogue name lookup failed on key slot 1: HTTP 403
+Speechify catalogue name lookup failed on key slot 1: HTTP 403
+Speechify VO sentence 1/8 rendered (5.94s).
+Speechify VO sentence 2/8 rendered (7.22s).
+Speechify VO sentence 3/8 rendered (9.38s).
+Speechify VO sentence 4/8 rendered (11.39s).
+Speechify VO sentence 5/8 rendered (6.32s).
+Speechify VO sentence 6/8 rendered (5.22s).
+Speechify VO sentence 7/8 rendered (11.23s).
+Speechify VO sentence 8/8 rendered (4.53s).
+Voice-over provider: Speechify (model simba-3.5, voice ken, locale en-US).
+VO speaks 64.48s of narration, below the 70s format minimum. No silence padding is added; the script/delivery must be adjusted and the VO regenerated.
+VO audio check: 64.78s, mean -17.3 dBFS, peak -3.0 dBFS
+VO timeline ready: 64.78s (minimum 70s; no maximum duration).
 Traceback (most recent call last):
-  File "/home/runner/work/auto-documentary-video/auto-documentary-video/main.py", line 11461, in run_with_diagnostics
+  File "/home/runner/work/auto-documentary-video/auto-documentary-video/main.py", line 11705, in run_with_diagnostics
     main()
-  File "/home/runner/work/auto-documentary-video/auto-documentary-video/main.py", line 11157, in main
-    plan = gemini_plan(TOPIC, research_brief=research_data.get("brief"))
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/auto-documentary-video/auto-documentary-video/main.py", line 1966, in gemini_plan
-    raise RuntimeError("All configured AI providers failed:\n- " + "\n- ".join(errors))
-RuntimeError: All configured AI providers failed:
-- OpenRouter key 1: OpenRouter returned an unreadable response: Provider response did not contain a complete JSON object.; body={'id': 'gen-1796137834-szKt2wsnwdD8lTEFQBOL', 'object': 'chat.completion', 'created': 1796137834, 'model': 'liquid/lfm-3-1.7b:free', 'provider': 'Liquid', 'system_fingerprint': None, 'service_tier': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': 'We need to write a single JSON object per the specification. The user gave a massive prompt about "MASTER PROMPT — PROFESSIONAL DOCUMENTARY SCRIPTWRITER". We must produce exactly one valid JSON object with fields: title, hook, script, scenes (array). Each scene has narration, visual_query, visual_queries (arr
-- Groq key 1: Groq returned an unreadable response: Provider response did not contain a complete JSON object.; body={'id': 'chatcmpl-03c640fa-bf25-4edc-8fac-4b3defed181e', 'object': 'chat.completion', 'created': 1796137886, 'model': 'openai/gpt-oss-120b', 'choices': [{'index': 0, 'message': {'role': 'assistant', 'content': '{\n  "title": "The Gentle Giant of the Ocean",\n  "hook": "What creature can outsize a school bus and still whisper?",\n  "script": "What creature can outsize a school bus and still whisper? The blue whale, Balaenoptera musculus, stretches over thirty meters and can weigh more than one hundred eighty tons, making it the largest animal ever known. Its sleek, grey‑blue back contrasts with a lighter belly, a pattern that helps it blend in the deep ocean. Scientists recognize at least thre
-- Gemini key 1: Gemini HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
-- DeepSeek key 1: DeepSeek HTTP 402: {"error":{"message":"Insufficient Balance (request_id: 34fe105b-ba8b-4eb9-b47f-6dd48b6ede61)","type":"insufficient_balance_error","param":null,"code":"insufficient_balance_error"}}
-- Cloudflare AI key pair 1: Scene 4 narration is not an exact consecutive passage from the script. Regenerate the plan.
-- Cloudflare AI key pair 2: Scene 4 narration is not an exact consecutive passage from the script. Regenerate the plan.
+  File "/home/runner/work/auto-documentary-video/auto-documentary-video/main.py", line 11509, in main
+    raise RuntimeError(
+RuntimeError: Voice-over speaks 64.48s after script extension and a natural slower delivery; the format requires at least 70s of narration. The run is stopped rather than padding the timeline with silence or empty footage.
 Markdown cleanup: no generated upgrade/validation files found.
