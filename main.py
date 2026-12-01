@@ -7470,6 +7470,37 @@ def adaptive_visual_retry_queries(scene, rejection_feedback=None):
     return queries[:MAX_ADAPTIVE_FOOTAGE_QUERIES]
 
 
+# A verified clip may stand in for at most one other scene, and only when it is
+# long enough to show a genuinely different shot. The old fallback reused one
+# clip in as many scenes as needed, which is why a finished film repeated the
+# same footage scene after scene.
+MAX_FOOTAGE_REUSE_PER_CLIP = 1
+MIN_REUSE_CLIP_SECONDS = 5.0
+
+
+def footage_asset_identity(asset):
+    """``source:id`` of a verified asset, for cross-scene reuse accounting."""
+    hit = (asset or {}).get("hit") or {}
+    return f"{hit.get('source')}:{hit.get('id')}"
+
+
+def footage_reuse_allowed(asset, reuse_counts, min_clip_seconds=MIN_REUSE_CLIP_SECONDS):
+    """Whether an already verified clip may cover one more scene."""
+    if not asset or not asset.get("path"):
+        return False
+    if reuse_counts.get(footage_asset_identity(asset), 0) >= MAX_FOOTAGE_REUSE_PER_CLIP:
+        return False
+    try:
+        duration = float((asset.get("hit") or {}).get("duration") or 0.0)
+    except (TypeError, ValueError):
+        duration = 0.0
+    # An unknown duration is allowed: the reuse cap still limits repetition,
+    # and the edit engine picks a different segment of the clip.
+    if duration and duration < float(min_clip_seconds):
+        return False
+    return True
+
+
 def footage_identity_signature(hit):
     """Stable clip identity for cross-scene duplicate detection."""
     url = str(hit.get("url") or "")
@@ -7995,6 +8026,7 @@ def fetch_footage(plan):
     VISION_OUTAGE_STATE.update({"streak": 0, "scenes": [], "detail": ""})
     credits = []
     used_ids = set()
+    reuse_counts = {}
     selected_tag_sets = []
     verified_assets = []
     footage_audit = []
@@ -8976,7 +9008,16 @@ def fetch_footage(plan):
                 "verified footage as a last-resort related-scene fallback."
             )
 
-            for previous_asset in verified_assets:
+            # Prefer a clip that has not stood in for another scene yet, and
+            # refuse one that already did: a film that repeats the same shot is
+            # the defect this fallback used to cause.
+            reuse_candidates = sorted(
+                verified_assets,
+                key=lambda asset: reuse_counts.get(footage_asset_identity(asset), 0),
+            )
+            for previous_asset in reuse_candidates:
+                if not footage_reuse_allowed(previous_asset, reuse_counts):
+                    continue
                 previous_hit = previous_asset["hit"]
                 previous_path = Path(previous_asset["path"])
                 if not previous_path.is_file():
@@ -9056,6 +9097,8 @@ def fetch_footage(plan):
                         reuse_provider,
                     )
                     reused_from_scene = previous_asset["scene"]
+                    reuse_identity = footage_asset_identity(previous_asset)
+                    reuse_counts[reuse_identity] = reuse_counts.get(reuse_identity, 0) + 1
                     print(
                         f"Scene {i}: reusing the already verified clip from "
                         f"Scene {reused_from_scene}; visual re-check passed."
@@ -9814,6 +9857,42 @@ def _fallback_sentence_word_marks(sentence, duration):
     return marks
 
 
+def caption_words_for_sentence(sentence, marks, duration):
+    """Timed caption words that always spell the spoken sentence exactly.
+
+    Provider word marks are used for timing only. Their text is not a reliable
+    caption source: it can drop the closing punctuation, change casing, or
+    split/merge a word, which made the burned-in subtitles read differently
+    from the narration. The sentence's own words are the caption text; when the
+    mark count does not match the sentence, timing is redistributed word by
+    word so the subtitle still follows the audio.
+
+    Returns a list of ``{"text", "start", "duration"}`` relative to the
+    sentence's own audio start.
+    """
+    words = re.findall(r"\S+", str(sentence or ""))
+    if not words:
+        return []
+    duration = max(0.05, float(duration or 0.0))
+    usable = [mark for mark in (marks or []) if isinstance(mark, dict)]
+    if len(usable) != len(words):
+        return _fallback_sentence_word_marks(sentence, duration)
+    aligned = []
+    for word, mark in zip(words, usable):
+        try:
+            start = float(mark.get("start") or 0.0)
+        except (TypeError, ValueError):
+            start = 0.0
+        try:
+            span = float(mark.get("duration") or 0.0)
+        except (TypeError, ValueError):
+            span = 0.0
+        start = min(max(0.0, start), max(0.0, duration - 0.02))
+        span = min(max(0.035, span), max(0.035, duration - start))
+        aligned.append({"text": word, "start": start, "duration": span})
+    return aligned
+
+
 def _request_speechify_audio(sentence, sentence_index, sentence_total, voice_id, api_keys, active_key_index):
     """Try the current Speechify key, then rotate through remaining keys on quota/auth failures."""
     body = {
@@ -9947,22 +10026,16 @@ def _generate_speechify_parts(sentences):
         if duration <= 0.05:
             raise RuntimeError(f"Speechify returned an empty audio segment for sentence {index + 1}.")
         sentence_start = cursor
-        local_marks = word_marks or _fallback_sentence_word_marks(sentence, duration)
-        timed_sentence_words = []
-        for mark in local_marks:
-            local_start = min(max(0.0, mark["start"]), max(0.0, duration - 0.02))
-            local_duration = min(max(0.035, mark["duration"]), max(0.035, duration - local_start))
-            timed = {
+        # Caption text always comes from the narration sentence itself; the
+        # provider's word marks only say when each word is spoken.
+        timed_sentence_words = [
+            {
                 "text": mark["text"],
-                "offset": cursor + local_start,
-                "duration": local_duration,
+                "offset": cursor + mark["start"],
+                "duration": mark["duration"],
             }
-            timed_sentence_words.append(timed)
-        terminal = re.search(r"([.!?][\"']?)$", sentence.strip())
-        if timed_sentence_words and terminal:
-            last_text = str(timed_sentence_words[-1].get("text") or "")
-            if not re.search(r"[.!?][\"']?$", last_text):
-                timed_sentence_words[-1]["text"] = last_text + terminal.group(1)
+            for mark in caption_words_for_sentence(sentence, word_marks, duration)
+        ]
         sentence_word_events.append(timed_sentence_words)
         wav_parts.append(wav_path)
         cursor += duration
@@ -10023,17 +10096,22 @@ def _generate_edge_parts(sentences):
             ])
             duration = ffprobe_duration(wav_path)
             sentence_start = cursor
-            timed_sentence_words = []
-            for event in boundaries:
-                timed_sentence_words.append({
-                    **event,
-                    "offset": cursor + event["offset"],
-                })
-            terminal = re.search(r"([.!?][\"']?)$", sentence.strip())
-            if timed_sentence_words and terminal:
-                last_text = str(timed_sentence_words[-1].get("text") or "")
-                if not re.search(r"[.!?][\"']?$", last_text):
-                    timed_sentence_words[-1]["text"] = last_text + terminal.group(1)
+            relative_marks = [
+                {
+                    "text": str(event.get("text") or ""),
+                    "start": float(event.get("offset") or 0.0),
+                    "duration": float(event.get("duration") or 0.0),
+                }
+                for event in boundaries
+            ]
+            timed_sentence_words = [
+                {
+                    "text": mark["text"],
+                    "offset": cursor + mark["start"],
+                    "duration": mark["duration"],
+                }
+                for mark in caption_words_for_sentence(sentence, relative_marks, duration)
+            ]
             sentence_word_events.append(timed_sentence_words)
             wav_parts.append(wav_path)
             cursor += duration

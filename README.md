@@ -68,6 +68,31 @@ merits, so `enforce_code_visual_share` assembles the film anyway and marks it
 report and the run log instead of failing at the last gate with nothing
 delivered. Real footage is still never approved without an AI verdict.
 
+## MM12 — captions spell the narration, footage never repeats
+
+A delivered film still had two defects: the same footage appeared scene after
+scene, and burned-in subtitles read differently from the words being spoken.
+
+- **Captions are the script.** Subtitle text used to be assembled from the TTS
+  provider's word marks, and that text is not reliable: it can drop the closing
+  punctuation, change casing, or split/merge a word. `caption_words_for_sentence`
+  now keeps the narration sentence's own words and uses the marks for timing
+  only; when the mark count does not match the sentence, the timing is
+  redistributed word by word over the sentence's measured audio length. The
+  caption therefore always reads exactly what was said, punctuation included.
+- **A verified clip may cover at most one other scene**
+  (`MAX_FOOTAGE_REUSE_PER_CLIP`), and only when it is at least
+  `MIN_REUSE_CLIP_SECONDS` (5s) long. `footage_reuse_allowed` refuses the same
+  clip a second time, and unused clips are preferred, so the related-scene
+  fallback can no longer turn one archive clip into half the film.
+- **A reused clip starts in its back half.** `plan_shots` gives a scene marked
+  `reused_footage_from_scene` shot in-points past the middle of the clip, and its
+  in-point de-duplication no longer wraps back to the clip's first frames. Even
+  the one permitted repeat is a genuinely different shot.
+
+`qc_report.json` still lists every reused scene under
+`no_reused_footage_between_scenes` for audit.
+
 ## Plan generation survives a reasoning model
 
 A run aborted in four minutes with "All configured AI providers failed" at plan

@@ -221,6 +221,11 @@ def plan_shots(
                 if usable >= needed * 1.02:
                     free = usable - needed
                     offset = free * (local - 1) / max(1, count - 1)
+                    if scene.get("reused_footage_from_scene") is not None:
+                        # A clip standing in for a second scene must not replay
+                        # the frames it already showed there: its shots start in
+                        # the back half of the clip.
+                        offset = min(free, free * (0.55 + 0.15 * (local - 1)))
                     reuses = used_starts.get(source, 0)
                     if reuses:
                         # The same clip appears in another scene: start at a
@@ -242,12 +247,20 @@ def plan_shots(
                 points = used_points.setdefault(source, [])
                 free = max(0.0, usable - shot_duration * speed)
                 if free > 0.001:
+                    # A clip standing in for a second scene keeps its shots in
+                    # the back half, so it never replays the frames its first
+                    # scene already showed.
+                    floor = (
+                        free * 0.5
+                        if scene.get("reused_footage_from_scene") is not None
+                        else 0.0
+                    )
+                    span = max(0.1, free - floor + 0.1)
                     for _ in range(12):
                         if not any(abs(in_point - other) < 0.75 for other in points):
                             break
-                        in_point = window_start + (
-                            (in_point - window_start) + free * 0.11
-                        ) % free
+                        offset = (in_point - window_start - floor) % span
+                        in_point = window_start + max(floor, min(free, floor + offset))
                 points.append(in_point)
             used_starts[source] = used_starts.get(source, 0) + 1
 
