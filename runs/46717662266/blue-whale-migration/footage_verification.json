@@ -1,0 +1,2062 @@
+{
+  "schema": "mm7-footage-verification",
+  "generated_at": "2026-12-01T19:01:43+00:00",
+  "vision_required": true,
+  "vision_providers": [
+    "Groq (1 key(s), qwen/qwen3.8-27b)",
+    "OpenRouter (1 key(s), nvidia/nemotron-3.5-super-vl:free)",
+    "OpenRouter backup model (google/gemma-4-31b-it:free)",
+    "Gemini (1 key(s), gemini-3.8-flash)",
+    "Cloudflare Workers AI (2 key pair(s), @cf/meta/llama-3.2-11b-vision-instruct)"
+  ],
+  "license_required": true,
+  "scene_count": 7,
+  "approved_scenes": 7,
+  "unverified_scenes": [],
+  "scenes": [
+    {
+      "scene": 1,
+      "narration": "Blue whales are the largest marine mammals in the rorqual family Balaenopteridae, reaching lengths of up to 29. 9-30. 5 meters and weighing up to 190-200 tons.",
+      "visual_query": "Blue whale swimming in open ocean",
+      "accepted": {
+        "source": "Wikimedia Commons",
+        "id": "46926689",
+        "title": "File:Baby Humpback Whale in Samaná, Dominican Republic.webm",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Baby_Humpback_Whale_in_Samaná,_Dominican_Republic.webm",
+        "file_url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Baby_Humpback_Whale_in_Saman%C3%A1%2C_Dominican_Republic.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "media_file": "output/footage/scene_01.mp4",
+        "license": {
+          "status": "confirmed",
+          "name": "Creative Commons Attribution",
+          "url": "https://creativecommons.org/licenses/by/4.0/",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Baby_Humpback_Whale_in_Samaná,_Dominican_Republic.webm",
+          "provider": "Wikimedia Commons",
+          "provider_host": "commons.wikimedia.org",
+          "evidence": "CC BY-SA 4.0",
+          "attribution_required": true,
+          "attribution_text": "File:Baby Humpback Whale in Samaná, Dominican Republic.webm, Caballero1967, Wikimedia Commons, Creative Commons Attribution",
+          "reuse_allowed": true,
+          "commercial_use": true,
+          "modifications_allowed": true,
+          "family": "creative_commons",
+          "verification_status": "license_verified",
+          "credit": {
+            "source": "Wikimedia Commons",
+            "creator": "Caballero1967",
+            "title": "File:Baby Humpback Whale in Samaná, Dominican Republic.webm",
+            "page_url": "https://commons.wikimedia.org/wiki/File:Baby_Humpback_Whale_in_Samaná,_Dominican_Republic.webm",
+            "direct_url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Baby_Humpback_Whale_in_Saman%C3%A1%2C_Dominican_Republic.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "license_name": "Creative Commons Attribution",
+            "license_url": "https://creativecommons.org/licenses/by/4.0/",
+            "attribution": "File:Baby Humpback Whale in Samaná, Dominican Republic.webm, Caballero1967, Wikimedia Commons, Creative Commons Attribution",
+            "requires_attribution": true,
+            "verification_status": "license_verified",
+            "commercial_use": true,
+            "modifications_allowed": true
+          },
+          "checked": true,
+          "notes": "Explicit reusable licence named by the source."
+        }
+      },
+      "visual_research": {
+        "scene": null,
+        "subject": "Blue whale swimming in open ocean",
+        "entities": [
+          {
+            "name": "The Epic Journey",
+            "canonical": "the epic journey",
+            "type": "entity",
+            "matched": "the epic journey",
+            "aliases": [
+              "The Epic Journey"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          },
+          {
+            "name": "Blue Whale Blue",
+            "canonical": "blue whale blue",
+            "type": "entity",
+            "matched": "blue whale blue",
+            "aliases": [
+              "Blue Whale Blue"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          }
+        ],
+        "action": "migrate hunt",
+        "environment": "ocean",
+        "period": "1960s",
+        "period_terms": [
+          "1966",
+          "1960s",
+          "1960s archive footage"
+        ],
+        "shot_types": [
+          "portrait"
+        ],
+        "needs": [
+          {
+            "id": "entity:the epic journey",
+            "label": "Subject: The Epic Journey",
+            "relation": "the named subject of the scene",
+            "queries": [
+              "The Epic Journey close up",
+              "The Epic Journey 1966"
+            ]
+          },
+          {
+            "id": "entity:blue whale blue",
+            "label": "Subject: Blue Whale Blue",
+            "relation": "the named subject of the scene",
+            "queries": [
+              "Blue Whale Blue close up",
+              "Blue Whale Blue 1966"
+            ]
+          },
+          {
+            "id": "action:migrate",
+            "label": "Visible action: migrate",
+            "relation": "what is happening in the scene, shown as an action",
+            "queries": [
+              "animal migration herd",
+              "birds flying in formation",
+              "Blue whale swimming in open ocean migrate"
+            ]
+          },
+          {
+            "id": "environment",
+            "label": "Setting: ocean",
+            "relation": "the environment around the scene's subject",
+            "queries": [
+              "ocean wide shot",
+              "ocean documentary footage"
+            ]
+          },
+          {
+            "id": "period_archive",
+            "label": "Period material: 1960s",
+            "relation": "archival material from the narrated period",
+            "queries": [
+              "Blue whale swimming in open ocean 1960s archive",
+              "1960s archive footage"
+            ]
+          }
+        ],
+        "keywords": [
+          "The Epic Journey",
+          "Blue Whale Blue",
+          "blue",
+          "whale",
+          "swimming",
+          "open",
+          "ocean"
+        ],
+        "disambiguation": [],
+        "negative_terms": [
+          "cartoon",
+          "animation",
+          "cgi",
+          "illustration",
+          "slideshow",
+          "logo",
+          "meme",
+          "video game",
+          "green screen",
+          "template"
+        ],
+        "alternatives": [
+          "Blue whale surfacing in calm water",
+          "Blue whale diving into deep blue sea"
+        ],
+        "source_preference": [
+          "Wikimedia Commons",
+          "Internet Archive",
+          "Openverse"
+        ],
+        "language": "en"
+      },
+      "credit": {
+        "source": "Wikimedia Commons",
+        "creator": "Caballero1967",
+        "title": "File:Baby Humpback Whale in Samaná, Dominican Republic.webm",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Baby_Humpback_Whale_in_Samaná,_Dominican_Republic.webm",
+        "direct_url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Baby_Humpback_Whale_in_Saman%C3%A1%2C_Dominican_Republic.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "license_name": "Creative Commons Attribution",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "attribution": "File:Baby Humpback Whale in Samaná, Dominican Republic.webm, Caballero1967, Wikimedia Commons, Creative Commons Attribution",
+        "requires_attribution": true,
+        "verification_status": "license_verified",
+        "commercial_use": true,
+        "modifications_allowed": true,
+        "scene": 1,
+        "selected_file": "output/footage/scene_01.mp4"
+      },
+      "verification": {
+        "status": "approved",
+        "visual_status": "visual_verified",
+        "crop_status": "not_required",
+        "asset_status": "asset_approved",
+        "crop_failure": null,
+        "method": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) Vision",
+        "provider": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)",
+        "confidence": 0.9,
+        "reason": "the image shows a large whale swimming in the open ocean, likely a blue whale given its size and the location.",
+        "query": "whale",
+        "frames": [
+          "output/vision/scene_01/frame_01_6.44s.jpg",
+          "output/vision/scene_01/frame_02_16.10s.jpg",
+          "output/vision/scene_01/frame_03_25.77s.jpg"
+        ],
+        "frame_count": 3,
+        "rejected_candidates": 0
+      },
+      "rejected_candidates": [],
+      "license_rejections": [],
+      "queries_tried": [
+        "blue whale swimming open ocean",
+        "whale blue swimming",
+        "whales blue swimming",
+        "whale",
+        "blue whale surfacing calm water",
+        "whale blue surfacing",
+        "The Epic Journey close up",
+        "Blue Whale Blue close up"
+      ],
+      "reused_from_scene": null
+    },
+    {
+      "scene": 2,
+      "narration": "They have a long and slender body that can be of various shades of greyish-blue on its upper surface and somewhat lighter underneath.",
+      "visual_query": "grey whale swimming",
+      "accepted": {
+        "source": "Wikimedia Commons",
+        "id": "46926689",
+        "title": "File:Baby Humpback Whale in Samaná, Dominican Republic.webm",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Baby_Humpback_Whale_in_Samaná,_Dominican_Republic.webm",
+        "file_url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Baby_Humpback_Whale_in_Saman%C3%A1%2C_Dominican_Republic.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "media_file": "output/footage/scene_02.mp4",
+        "license": {
+          "status": "confirmed",
+          "name": "Creative Commons Attribution",
+          "url": "https://creativecommons.org/licenses/by/4.0/",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Baby_Humpback_Whale_in_Samaná,_Dominican_Republic.webm",
+          "provider": "Wikimedia Commons",
+          "provider_host": "commons.wikimedia.org",
+          "evidence": "CC BY-SA 4.0",
+          "attribution_required": true,
+          "attribution_text": "File:Baby Humpback Whale in Samaná, Dominican Republic.webm, Caballero1967, Wikimedia Commons, Creative Commons Attribution",
+          "reuse_allowed": true,
+          "commercial_use": true,
+          "modifications_allowed": true,
+          "family": "creative_commons",
+          "verification_status": "license_verified",
+          "credit": {
+            "source": "Wikimedia Commons",
+            "creator": "Caballero1967",
+            "title": "File:Baby Humpback Whale in Samaná, Dominican Republic.webm",
+            "page_url": "https://commons.wikimedia.org/wiki/File:Baby_Humpback_Whale_in_Samaná,_Dominican_Republic.webm",
+            "direct_url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Baby_Humpback_Whale_in_Saman%C3%A1%2C_Dominican_Republic.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "license_name": "Creative Commons Attribution",
+            "license_url": "https://creativecommons.org/licenses/by/4.0/",
+            "attribution": "File:Baby Humpback Whale in Samaná, Dominican Republic.webm, Caballero1967, Wikimedia Commons, Creative Commons Attribution",
+            "requires_attribution": true,
+            "verification_status": "license_verified",
+            "commercial_use": true,
+            "modifications_allowed": true
+          },
+          "checked": true,
+          "notes": "Explicit reusable licence named by the source."
+        }
+      },
+      "visual_research": {
+        "scene": null,
+        "subject": "Close-up of blue whale's body",
+        "entities": [
+          {
+            "name": "The Epic Journey",
+            "canonical": "the epic journey",
+            "type": "entity",
+            "matched": "the epic journey",
+            "aliases": [
+              "The Epic Journey"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          },
+          {
+            "name": "Blue Whale Blue",
+            "canonical": "blue whale blue",
+            "type": "entity",
+            "matched": "blue whale blue",
+            "aliases": [
+              "Blue Whale Blue"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          }
+        ],
+        "action": "migrate hunt",
+        "environment": "ocean",
+        "period": "1960s",
+        "period_terms": [
+          "1966",
+          "1960s",
+          "1960s archive footage"
+        ],
+        "shot_types": [
+          "portrait",
+          "close_up"
+        ],
+        "needs": [
+          {
+            "id": "entity:the epic journey",
+            "label": "Subject: The Epic Journey",
+            "relation": "the named subject of the scene",
+            "queries": [
+              "The Epic Journey close up",
+              "The Epic Journey 1966"
+            ]
+          },
+          {
+            "id": "entity:blue whale blue",
+            "label": "Subject: Blue Whale Blue",
+            "relation": "the named subject of the scene",
+            "queries": [
+              "Blue Whale Blue close up",
+              "Blue Whale Blue 1966"
+            ]
+          },
+          {
+            "id": "action:migrate",
+            "label": "Visible action: migrate",
+            "relation": "what is happening in the scene, shown as an action",
+            "queries": [
+              "animal migration herd",
+              "birds flying in formation",
+              "Close-up of blue whale's body migrate"
+            ]
+          },
+          {
+            "id": "environment",
+            "label": "Setting: ocean",
+            "relation": "the environment around the scene's subject",
+            "queries": [
+              "ocean wide shot",
+              "ocean documentary footage"
+            ]
+          },
+          {
+            "id": "period_archive",
+            "label": "Period material: 1960s",
+            "relation": "archival material from the narrated period",
+            "queries": [
+              "Close-up of blue whale's body 1960s archive",
+              "1960s archive footage"
+            ]
+          }
+        ],
+        "keywords": [
+          "The Epic Journey",
+          "Blue Whale Blue",
+          "close",
+          "blue",
+          "whale's",
+          "body"
+        ],
+        "disambiguation": [],
+        "negative_terms": [
+          "cartoon",
+          "animation",
+          "cgi",
+          "illustration",
+          "slideshow",
+          "logo",
+          "meme",
+          "video game",
+          "green screen",
+          "template"
+        ],
+        "alternatives": [
+          "Blue whale's greyish-blue upper surface",
+          "Blue whale's lighter underside"
+        ],
+        "source_preference": [
+          "Wikimedia Commons",
+          "Internet Archive",
+          "Openverse"
+        ],
+        "language": "en"
+      },
+      "credit": {
+        "source": "Wikimedia Commons",
+        "creator": "Caballero1967",
+        "title": "File:Baby Humpback Whale in Samaná, Dominican Republic.webm",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Baby_Humpback_Whale_in_Samaná,_Dominican_Republic.webm",
+        "direct_url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Baby_Humpback_Whale_in_Saman%C3%A1%2C_Dominican_Republic.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "license_name": "Creative Commons Attribution",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "attribution": "File:Baby Humpback Whale in Samaná, Dominican Republic.webm, Caballero1967, Wikimedia Commons, Creative Commons Attribution",
+        "requires_attribution": true,
+        "verification_status": "license_verified",
+        "commercial_use": true,
+        "modifications_allowed": true,
+        "scene": 2,
+        "selected_file": "output/footage/scene_02.mp4"
+      },
+      "verification": {
+        "status": "approved",
+        "visual_status": "unverified",
+        "crop_status": "not_required",
+        "asset_status": "asset_approved",
+        "crop_failure": null,
+        "method": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) Vision",
+        "provider": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)",
+        "confidence": 0.9,
+        "reason": "The image shows a large body of water with a whale swimming in the distance, suggesting that it is a grey whale.",
+        "query": "close blue whale s body",
+        "frames": [
+          "output/vision/scene_02/frame_01_6.44s.jpg",
+          "output/vision/scene_02/frame_02_16.10s.jpg",
+          "output/vision/scene_02/frame_03_25.77s.jpg"
+        ],
+        "frame_count": 3,
+        "rejected_candidates": 15
+      },
+      "rejected_candidates": [
+        {
+          "source": "Wikimedia Commons",
+          "id": "64316127",
+          "title": "File:Blue and yellow macaw eating a peanut.webm",
+          "query": "blue",
+          "status": "rejected",
+          "provider": "Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)",
+          "confidence": 0.0,
+          "reason": "no blue whale's body visible"
+        },
+        {
+          "source": "NASA",
+          "id": "Updated Blue Origin Acceleration video",
+          "title": "Blue Origin Video from NASA Artemis Acceleration Update",
+          "query": "blue",
+          "status": "failed",
+          "provider": "n/a",
+          "confidence": null,
+          "reason": "Downloaded source is neither native 9:16 nor a supported landscape source for content-aware reframing: 640x360 (aspect 1.7778)."
+        },
+        {
+          "source": "Pixabay",
+          "id": "112667",
+          "title": null,
+          "query": "blue close",
+          "status": "rejected",
+          "provider": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)",
+          "confidence": 0.0,
+          "reason": "no blue whale's body visible"
+        },
+        {
+          "source": "Wikimedia Commons",
+          "id": "62033796",
+          "title": "File:Blue fire, Kawah Ijen.webm",
+          "query": "blue",
+          "status": "rejected",
+          "provider": "Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)",
+          "confidence": 0.0,
+          "reason": "no whale's body visible"
+        },
+        {
+          "source": "Pixabay",
+          "id": "11066",
+          "title": null,
+          "query": "blue",
+          "status": "rejected",
+          "provider": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)",
+          "confidence": 0.0,
+          "reason": "no blue whale's body visible"
+        },
+        {
+          "source": "Wikimedia Commons",
+          "id": "176008331",
+          "title": "File:Blue Shafts - Aurora Borealis close to Berlin on Oktober 01, 2025.webm",
+          "query": "blue close",
+          "status": "rejected",
+          "provider": "Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)",
+          "confidence": 0.0,
+          "reason": "no blue whale's body visible"
+        },
+        {
+          "source": "Pixabay",
+          "id": "367126",
+          "title": null,
+          "query": "blue close",
+          "status": "rejected",
+          "provider": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)",
+          "confidence": 0.0,
+          "reason": "no blue whale's body is visible"
+        },
+        {
+          "source": "Wikimedia Commons",
+          "id": "72369306",
+          "title": "File:Close-up View Of Blue Flowers.webm",
+          "query": "blue close",
+          "status": "rejected",
+          "provider": "Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)",
+          "confidence": 0.0,
+          "reason": "no blue whale's body visible"
+        },
+        {
+          "source": "Pixabay",
+          "id": "9219",
+          "title": null,
+          "query": "blue close",
+          "status": "rejected",
+          "provider": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)",
+          "confidence": 0.0,
+          "reason": "no blue whale's body visible"
+        },
+        {
+          "source": "Wikimedia Commons",
+          "id": "147953188",
+          "title": "File:USAF Blue Angels in close formation.webm",
+          "query": "blue close",
+          "status": "rejected",
+          "provider": "Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)",
+          "confidence": 0.0,
+          "reason": "the image shows four fighter jets flying in formation, not a blue whale's body"
+        },
+        {
+          "source": "Wikimedia Commons",
+          "id": "184817728",
+          "title": "File:Blue Angels US Navy 2025.webm",
+          "query": "blue",
+          "status": "rejected",
+          "provider": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)",
+          "confidence": 0.0,
+          "reason": "no blue whale's body visible"
+        },
+        {
+          "source": "Wikimedia Commons",
+          "id": "79778348",
+          "title": "File:Blue Bottle with Manometer.webm",
+          "query": "blue",
+          "status": "failed",
+          "provider": "n/a",
+          "confidence": null,
+          "reason": "Downloaded source is neither native 9:16 nor a supported landscape source for content-aware reframing: 2160x2880 (aspect 0.7500)."
+        },
+        {
+          "source": "Internet Archive",
+          "id": "dolphin-emulator-2022-07-25-09-53-55",
+          "title": "Dolphin Emulator 2022 07 25 09 53 55",
+          "query": "blue dolphin body",
+          "status": "rejected",
+          "provider": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)",
+          "confidence": 0.0,
+          "reason": "the image shows the title screen of the video game 'The Sims'"
+        },
+        {
+          "source": "Wikimedia Commons",
+          "id": "33655532",
+          "title": "File:Malta - Cominotto + Small Blue Lagoon Rock + Blue Lagoon (Comino) 01 (0) ies.webm",
+          "query": "blue",
+          "status": "rejected",
+          "provider": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)",
+          "confidence": 0.0,
+          "reason": "no whales visible"
+        },
+        {
+          "source": "Wikimedia Commons",
+          "id": "134850340",
+          "title": "File:The Blue Angels flyover Lake Michigan July 23, 2023.mpg",
+          "query": "blue",
+          "status": "rejected",
+          "provider": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)",
+          "confidence": 0.0,
+          "reason": "no whales visible"
+        }
+      ],
+      "license_rejections": [],
+      "queries_tried": [
+        "close blue whale s body",
+        "blue whale s body",
+        "blue close",
+        "blue",
+        "blue whale s greyish upper surface",
+        "blue whale s greyish",
+        "The Epic Journey close up",
+        "Blue Whale Blue close up",
+        "close up of blue whale s body authentic real world documentary video",
+        "close up of blue whale s body detailed natural environment footage",
+        "grey whale swimming",
+        "blue dolphin body",
+        "whale underwater footage"
+      ],
+      "reused_from_scene": 1
+    },
+    {
+      "scene": 3,
+      "narration": "Blue whales are found in all the Earth's oceans and live in all habitats from polar waters to the tropics.",
+      "visual_query": "Map illustration of blue whale distribution",
+      "accepted": {
+        "source": "Pixabay",
+        "id": "124502",
+        "title": null,
+        "page_url": "https://pixabay.com/videos/id-124502/",
+        "file_url": "https://cdn.pixabay.com/video/2022/07/18/124502-731586183_large.mp4",
+        "media_file": "output/footage/scene_03.mp4",
+        "license": {
+          "status": "confirmed",
+          "name": "Pixabay Content License",
+          "url": "https://pixabay.com/service/license-summary/",
+          "source_url": "https://pixabay.com/videos/id-124502/",
+          "provider": "Pixabay",
+          "provider_host": "pixabay.com",
+          "evidence": "Pixabay Content License",
+          "attribution_required": false,
+          "attribution_text": "hrns, Pixabay, Pixabay Content License",
+          "reuse_allowed": true,
+          "commercial_use": true,
+          "modifications_allowed": true,
+          "family": "stock_license",
+          "verification_status": "license_verified",
+          "credit": {
+            "source": "Pixabay",
+            "creator": "hrns",
+            "title": "",
+            "page_url": "https://pixabay.com/videos/id-124502/",
+            "direct_url": "https://cdn.pixabay.com/video/2022/07/18/124502-731586183_large.mp4",
+            "license_name": "Pixabay Content License",
+            "license_url": "https://pixabay.com/service/license-summary/",
+            "attribution": "hrns, Pixabay, Pixabay Content License",
+            "requires_attribution": false,
+            "verification_status": "license_verified",
+            "commercial_use": true,
+            "modifications_allowed": true
+          },
+          "checked": true,
+          "notes": "Explicit reusable licence named by the source."
+        }
+      },
+      "visual_research": {
+        "scene": null,
+        "subject": "Map illustration of blue whale distribution",
+        "entities": [
+          {
+            "name": "The Epic Journey",
+            "canonical": "the epic journey",
+            "type": "entity",
+            "matched": "the epic journey",
+            "aliases": [
+              "The Epic Journey"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          },
+          {
+            "name": "Blue Whale Blue",
+            "canonical": "blue whale blue",
+            "type": "entity",
+            "matched": "blue whale blue",
+            "aliases": [
+              "Blue Whale Blue"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          }
+        ],
+        "action": "migrate hunt",
+        "environment": "ocean",
+        "period": "1960s",
+        "period_terms": [
+          "1966",
+          "1960s",
+          "1960s archive footage"
+        ],
+        "shot_types": [
+          "portrait"
+        ],
+        "needs": [
+          {
+            "id": "entity:the epic journey",
+            "label": "Subject: The Epic Journey",
+            "relation": "the named subject of the scene",
+            "queries": [
+              "The Epic Journey close up",
+              "The Epic Journey 1966"
+            ]
+          },
+          {
+            "id": "entity:blue whale blue",
+            "label": "Subject: Blue Whale Blue",
+            "relation": "the named subject of the scene",
+            "queries": [
+              "Blue Whale Blue close up",
+              "Blue Whale Blue 1966"
+            ]
+          },
+          {
+            "id": "action:migrate",
+            "label": "Visible action: migrate",
+            "relation": "what is happening in the scene, shown as an action",
+            "queries": [
+              "animal migration herd",
+              "birds flying in formation",
+              "Map illustration of blue whale distribution migrate"
+            ]
+          },
+          {
+            "id": "environment",
+            "label": "Setting: ocean",
+            "relation": "the environment around the scene's subject",
+            "queries": [
+              "ocean wide shot",
+              "ocean documentary footage"
+            ]
+          },
+          {
+            "id": "period_archive",
+            "label": "Period material: 1960s",
+            "relation": "archival material from the narrated period",
+            "queries": [
+              "Map illustration of blue whale distribution 1960s archive",
+              "1960s archive footage"
+            ]
+          }
+        ],
+        "keywords": [
+          "The Epic Journey",
+          "Blue Whale Blue",
+          "map",
+          "illustration",
+          "blue",
+          "whale",
+          "distribution"
+        ],
+        "disambiguation": [],
+        "negative_terms": [
+          "cartoon",
+          "animation",
+          "cgi",
+          "illustration",
+          "slideshow",
+          "logo",
+          "meme",
+          "video game",
+          "green screen",
+          "template"
+        ],
+        "alternatives": [
+          "World map highlighting blue whale habitats",
+          "Graphic showing blue whale migration routes"
+        ],
+        "source_preference": [
+          "Wikimedia Commons",
+          "Internet Archive",
+          "Openverse"
+        ],
+        "language": "en"
+      },
+      "credit": {
+        "source": "Pixabay",
+        "creator": "hrns",
+        "title": "",
+        "page_url": "https://pixabay.com/videos/id-124502/",
+        "direct_url": "https://cdn.pixabay.com/video/2022/07/18/124502-731586183_large.mp4",
+        "license_name": "Pixabay Content License",
+        "license_url": "https://pixabay.com/service/license-summary/",
+        "attribution": "hrns, Pixabay, Pixabay Content License",
+        "requires_attribution": false,
+        "verification_status": "license_verified",
+        "commercial_use": true,
+        "modifications_allowed": true,
+        "scene": 3,
+        "selected_file": "output/footage/scene_03.mp4"
+      },
+      "verification": {
+        "status": "approved",
+        "visual_status": "visual_verified",
+        "crop_status": "not_required",
+        "asset_status": "asset_approved",
+        "crop_failure": null,
+        "method": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) Vision",
+        "provider": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)",
+        "confidence": 0.9,
+        "reason": "a whale is swimming in the ocean",
+        "query": "whale",
+        "frames": [
+          "output/vision/scene_03/frame_01_2.42s.jpg",
+          "output/vision/scene_03/frame_02_6.04s.jpg",
+          "output/vision/scene_03/frame_03_9.66s.jpg"
+        ],
+        "frame_count": 3,
+        "rejected_candidates": 1
+      },
+      "rejected_candidates": [
+        {
+          "source": "Wikimedia Commons",
+          "id": "116721064",
+          "title": "File:Fin whale skeleton.webm",
+          "query": "whale",
+          "status": "rejected",
+          "provider": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)",
+          "confidence": 0.0,
+          "reason": "no map illustration of blue whale distribution visible"
+        }
+      ],
+      "license_rejections": [],
+      "queries_tried": [
+        "map illustration blue whale distribution",
+        "whale map illustration",
+        "whales map illustration",
+        "whale",
+        "world map highlighting blue whale habitats",
+        "whale world map",
+        "The Epic Journey close up",
+        "Blue Whale Blue close up"
+      ],
+      "reused_from_scene": null
+    },
+    {
+      "scene": 4,
+      "narration": "In general, blue whale populations migrate between their summer feeding areas near the poles and their winter breeding grounds near the tropics.",
+      "visual_query": "Blue whale migrating in open ocean",
+      "accepted": {
+        "source": "Pixabay",
+        "id": "110312",
+        "title": null,
+        "page_url": "https://pixabay.com/videos/id-110312/",
+        "file_url": "https://cdn.pixabay.com/video/2022/03/09/110312-688187565_large.mp4",
+        "media_file": "output/footage/scene_04.mp4",
+        "license": {
+          "status": "confirmed",
+          "name": "Pixabay Content License",
+          "url": "https://pixabay.com/service/license-summary/",
+          "source_url": "https://pixabay.com/videos/id-110312/",
+          "provider": "Pixabay",
+          "provider_host": "pixabay.com",
+          "evidence": "Pixabay Content License",
+          "attribution_required": false,
+          "attribution_text": "Eaktas06, Pixabay, Pixabay Content License",
+          "reuse_allowed": true,
+          "commercial_use": true,
+          "modifications_allowed": true,
+          "family": "stock_license",
+          "verification_status": "license_verified",
+          "credit": {
+            "source": "Pixabay",
+            "creator": "Eaktas06",
+            "title": "",
+            "page_url": "https://pixabay.com/videos/id-110312/",
+            "direct_url": "https://cdn.pixabay.com/video/2022/03/09/110312-688187565_large.mp4",
+            "license_name": "Pixabay Content License",
+            "license_url": "https://pixabay.com/service/license-summary/",
+            "attribution": "Eaktas06, Pixabay, Pixabay Content License",
+            "requires_attribution": false,
+            "verification_status": "license_verified",
+            "commercial_use": true,
+            "modifications_allowed": true
+          },
+          "checked": true,
+          "notes": "Explicit reusable licence named by the source."
+        }
+      },
+      "visual_research": {
+        "scene": null,
+        "subject": "Blue whale migrating in open ocean",
+        "entities": [
+          {
+            "name": "The Epic Journey",
+            "canonical": "the epic journey",
+            "type": "entity",
+            "matched": "the epic journey",
+            "aliases": [
+              "The Epic Journey"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          },
+          {
+            "name": "Blue Whale Blue",
+            "canonical": "blue whale blue",
+            "type": "entity",
+            "matched": "blue whale blue",
+            "aliases": [
+              "Blue Whale Blue"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          }
+        ],
+        "action": "migrate hunt",
+        "environment": "ocean",
+        "period": "1960s",
+        "period_terms": [
+          "1966",
+          "1960s",
+          "1960s archive footage"
+        ],
+        "shot_types": [
+          "portrait"
+        ],
+        "needs": [
+          {
+            "id": "entity:the epic journey",
+            "label": "Subject: The Epic Journey",
+            "relation": "the named subject of the scene",
+            "queries": [
+              "The Epic Journey close up",
+              "The Epic Journey 1966"
+            ]
+          },
+          {
+            "id": "entity:blue whale blue",
+            "label": "Subject: Blue Whale Blue",
+            "relation": "the named subject of the scene",
+            "queries": [
+              "Blue Whale Blue close up",
+              "Blue Whale Blue 1966"
+            ]
+          },
+          {
+            "id": "action:migrate",
+            "label": "Visible action: migrate",
+            "relation": "what is happening in the scene, shown as an action",
+            "queries": [
+              "animal migration herd",
+              "birds flying in formation",
+              "Blue whale migrating in open ocean migrate"
+            ]
+          },
+          {
+            "id": "environment",
+            "label": "Setting: ocean",
+            "relation": "the environment around the scene's subject",
+            "queries": [
+              "ocean wide shot",
+              "ocean documentary footage"
+            ]
+          },
+          {
+            "id": "period_archive",
+            "label": "Period material: 1960s",
+            "relation": "archival material from the narrated period",
+            "queries": [
+              "Blue whale migrating in open ocean 1960s archive",
+              "1960s archive footage"
+            ]
+          }
+        ],
+        "keywords": [
+          "The Epic Journey",
+          "Blue Whale Blue",
+          "blue",
+          "whale",
+          "migrating",
+          "open",
+          "ocean"
+        ],
+        "disambiguation": [],
+        "negative_terms": [
+          "cartoon",
+          "animation",
+          "cgi",
+          "illustration",
+          "slideshow",
+          "logo",
+          "meme",
+          "video game",
+          "green screen",
+          "template"
+        ],
+        "alternatives": [
+          "Blue whale swimming near Arctic sea ice",
+          "Blue whale surfacing in warm tropical waters"
+        ],
+        "source_preference": [
+          "Wikimedia Commons",
+          "Internet Archive",
+          "Openverse"
+        ],
+        "language": "en"
+      },
+      "credit": {
+        "source": "Pixabay",
+        "creator": "Eaktas06",
+        "title": "",
+        "page_url": "https://pixabay.com/videos/id-110312/",
+        "direct_url": "https://cdn.pixabay.com/video/2022/03/09/110312-688187565_large.mp4",
+        "license_name": "Pixabay Content License",
+        "license_url": "https://pixabay.com/service/license-summary/",
+        "attribution": "Eaktas06, Pixabay, Pixabay Content License",
+        "requires_attribution": false,
+        "verification_status": "license_verified",
+        "commercial_use": true,
+        "modifications_allowed": true,
+        "scene": 4,
+        "selected_file": "output/footage/scene_04.mp4"
+      },
+      "verification": {
+        "status": "approved",
+        "visual_status": "visual_verified",
+        "crop_status": "reframe_ready",
+        "asset_status": "asset_approved",
+        "crop_failure": {
+          "status": "crop_failed_api",
+          "detail": "No vision provider produced a safe dynamic crop plan. Groq visual verification HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 5713, Requested 6917. Please try again in 48.257142857s. Need more tokens? Upgrade to Dev Tier today at https://cons",
+          "fallback": "whole_frame_fit_9x16"
+        },
+        "method": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) + crop tracker  Vision",
+        "provider": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) + crop tracker ",
+        "confidence": 0.9,
+        "reason": "the image shows a large whale swimming in the ocean, which is consistent with blue whales migrating in open ocean. | Whole-frame 9:16 fit (nothing cropped) verified via whole-frame fit (no crop) (0.90): The complete frame is rendered, so no verified content is cut away.",
+        "query": "whale",
+        "frames": [
+          "output/vision/scene_04/frame_01_5.35s.jpg",
+          "output/vision/scene_04/frame_02_13.37s.jpg",
+          "output/vision/scene_04/frame_03_21.38s.jpg"
+        ],
+        "frame_count": 3,
+        "rejected_candidates": 4
+      },
+      "rejected_candidates": [
+        {
+          "source": "Wikimedia Commons",
+          "id": "116721064",
+          "title": "File:Fin whale skeleton.webm",
+          "query": "whale",
+          "status": "rejected",
+          "provider": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)",
+          "confidence": 0.0,
+          "reason": "no whales visible"
+        },
+        {
+          "source": "Pixabay",
+          "id": "244188",
+          "title": null,
+          "query": "whale",
+          "status": "visual_rejected",
+          "provider": "crop planner",
+          "confidence": null,
+          "reason": "Required scene content cannot be kept inside one vertical crop: The whale is a discrete subject that is partially cropped at the right edge in the later frames, making it impossible to fit the entire animal within a single 9:16 vertical window."
+        },
+        {
+          "source": "NASA",
+          "id": "GSFC_20171208_Dolphins_m12700_data",
+          "title": "Can Data from Space Save Dolphins?",
+          "query": "whale",
+          "status": "failed",
+          "provider": "n/a",
+          "confidence": null,
+          "reason": "Downloaded source is neither native 9:16 nor a supported landscape source for content-aware reframing: 640x360 (aspect 1.7778)."
+        },
+        {
+          "source": "Wikimedia Commons",
+          "id": "178360473",
+          "title": "File:Whale Vertebra.webm",
+          "query": "whale",
+          "status": "rejected",
+          "provider": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)",
+          "confidence": 0.0,
+          "reason": "no whales visible"
+        }
+      ],
+      "license_rejections": [],
+      "queries_tried": [
+        "blue whale migrating open ocean",
+        "whale blue migrating",
+        "whales blue migrating",
+        "whale",
+        "blue whale swimming arctic sea ice",
+        "whale blue swimming",
+        "The Epic Journey close up",
+        "Blue Whale Blue close up"
+      ],
+      "reused_from_scene": null
+    },
+    {
+      "scene": 5,
+      "narration": "There is also evidence of year-round residencies, and partial or age- and sex-based migration.",
+      "visual_query": "Blue whale in its natural habitat",
+      "accepted": {
+        "source": "Pixabay",
+        "id": "244188",
+        "title": null,
+        "page_url": "https://pixabay.com/videos/id-244188/",
+        "file_url": "https://cdn.pixabay.com/video/2024/12/01/244188_large.mp4",
+        "media_file": "output/footage/scene_05.mp4",
+        "license": {
+          "status": "confirmed",
+          "name": "Pixabay Content License",
+          "url": "https://pixabay.com/service/license-summary/",
+          "source_url": "https://pixabay.com/videos/id-244188/",
+          "provider": "Pixabay",
+          "provider_host": "pixabay.com",
+          "evidence": "Pixabay Content License",
+          "attribution_required": false,
+          "attribution_text": "LisaOlivia, Pixabay, Pixabay Content License",
+          "reuse_allowed": true,
+          "commercial_use": true,
+          "modifications_allowed": true,
+          "family": "stock_license",
+          "verification_status": "license_verified",
+          "credit": {
+            "source": "Pixabay",
+            "creator": "LisaOlivia",
+            "title": "",
+            "page_url": "https://pixabay.com/videos/id-244188/",
+            "direct_url": "https://cdn.pixabay.com/video/2024/12/01/244188_large.mp4",
+            "license_name": "Pixabay Content License",
+            "license_url": "https://pixabay.com/service/license-summary/",
+            "attribution": "LisaOlivia, Pixabay, Pixabay Content License",
+            "requires_attribution": false,
+            "verification_status": "license_verified",
+            "commercial_use": true,
+            "modifications_allowed": true
+          },
+          "checked": true,
+          "notes": "Explicit reusable licence named by the source."
+        }
+      },
+      "visual_research": {
+        "scene": null,
+        "subject": "Blue whale in its natural habitat",
+        "entities": [
+          {
+            "name": "The Epic Journey",
+            "canonical": "the epic journey",
+            "type": "entity",
+            "matched": "the epic journey",
+            "aliases": [
+              "The Epic Journey"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          },
+          {
+            "name": "Blue Whale Blue",
+            "canonical": "blue whale blue",
+            "type": "entity",
+            "matched": "blue whale blue",
+            "aliases": [
+              "Blue Whale Blue"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          }
+        ],
+        "action": "migrate hunt",
+        "environment": "ocean",
+        "period": "1960s",
+        "period_terms": [
+          "1966",
+          "1960s",
+          "1960s archive footage"
+        ],
+        "shot_types": [
+          "portrait"
+        ],
+        "needs": [
+          {
+            "id": "entity:the epic journey",
+            "label": "Subject: The Epic Journey",
+            "relation": "the named subject of the scene",
+            "queries": [
+              "The Epic Journey close up",
+              "The Epic Journey 1966"
+            ]
+          },
+          {
+            "id": "entity:blue whale blue",
+            "label": "Subject: Blue Whale Blue",
+            "relation": "the named subject of the scene",
+            "queries": [
+              "Blue Whale Blue close up",
+              "Blue Whale Blue 1966"
+            ]
+          },
+          {
+            "id": "action:migrate",
+            "label": "Visible action: migrate",
+            "relation": "what is happening in the scene, shown as an action",
+            "queries": [
+              "animal migration herd",
+              "birds flying in formation",
+              "Blue whale in its natural habitat migrate"
+            ]
+          },
+          {
+            "id": "environment",
+            "label": "Setting: ocean",
+            "relation": "the environment around the scene's subject",
+            "queries": [
+              "ocean wide shot",
+              "ocean documentary footage"
+            ]
+          },
+          {
+            "id": "period_archive",
+            "label": "Period material: 1960s",
+            "relation": "archival material from the narrated period",
+            "queries": [
+              "Blue whale in its natural habitat 1960s archive",
+              "1960s archive footage"
+            ]
+          }
+        ],
+        "keywords": [
+          "The Epic Journey",
+          "Blue Whale Blue",
+          "blue",
+          "whale",
+          "natural",
+          "habitat"
+        ],
+        "disambiguation": [],
+        "negative_terms": [
+          "cartoon",
+          "animation",
+          "cgi",
+          "illustration",
+          "slideshow",
+          "logo",
+          "meme",
+          "video game",
+          "green screen",
+          "template"
+        ],
+        "alternatives": [
+          "Blue whale swimming in coastal waters",
+          "Blue whale resting in a bay"
+        ],
+        "source_preference": [
+          "Wikimedia Commons",
+          "Internet Archive",
+          "Openverse"
+        ],
+        "language": "en"
+      },
+      "credit": {
+        "source": "Pixabay",
+        "creator": "LisaOlivia",
+        "title": "",
+        "page_url": "https://pixabay.com/videos/id-244188/",
+        "direct_url": "https://cdn.pixabay.com/video/2024/12/01/244188_large.mp4",
+        "license_name": "Pixabay Content License",
+        "license_url": "https://pixabay.com/service/license-summary/",
+        "attribution": "LisaOlivia, Pixabay, Pixabay Content License",
+        "requires_attribution": false,
+        "verification_status": "license_verified",
+        "commercial_use": true,
+        "modifications_allowed": true,
+        "scene": 5,
+        "selected_file": "output/footage/scene_05.mp4"
+      },
+      "verification": {
+        "status": "approved",
+        "visual_status": "visual_verified",
+        "crop_status": "reframe_ready",
+        "asset_status": "asset_approved",
+        "crop_failure": {
+          "status": "crop_failed_api",
+          "detail": "No vision provider produced a safe dynamic crop plan. ",
+          "fallback": "whole_frame_fit_9x16"
+        },
+        "method": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) + crop tracker  Vision",
+        "provider": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) + crop tracker ",
+        "confidence": 0.9,
+        "reason": "the whale is swimming in the ocean, which is its natural habitat. | Whole-frame 9:16 fit (nothing cropped) verified via whole-frame fit (no crop) (0.90): The complete frame is rendered, so no verified content is cut away.",
+        "query": "whale",
+        "frames": [
+          "output/vision/scene_05/frame_01_1.73s.jpg",
+          "output/vision/scene_05/frame_02_4.33s.jpg",
+          "output/vision/scene_05/frame_03_6.93s.jpg"
+        ],
+        "frame_count": 3,
+        "rejected_candidates": 1
+      },
+      "rejected_candidates": [
+        {
+          "source": "Wikimedia Commons",
+          "id": "116721064",
+          "title": "File:Fin whale skeleton.webm",
+          "query": "whale",
+          "status": "rejected",
+          "provider": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)",
+          "confidence": 0.0,
+          "reason": "no blue whale visible"
+        }
+      ],
+      "license_rejections": [],
+      "queries_tried": [
+        "blue whale natural habitat",
+        "whale blue natural",
+        "whales blue natural",
+        "whale",
+        "blue whale swimming coastal waters",
+        "whale blue swimming",
+        "The Epic Journey close up",
+        "Blue Whale Blue close up"
+      ],
+      "reused_from_scene": null
+    },
+    {
+      "scene": 6,
+      "narration": "The blue whale was abundant in nearly all the Earth's oceans until the end of the 19th century. It was hunted almost to the point of extinction by whalers until the International Whaling Commission banned all blue whale hunting in 1966.",
+      "visual_query": "Historical illustration of whaling",
+      "accepted": {
+        "source": "Wikimedia Commons",
+        "id": "46767677",
+        "title": "File:Illustration of principal curvatures on an oblate spheroid (ellipsoid of revolution).webm",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Illustration_of_principal_curvatures_on_an_oblate_spheroid_(ellipsoid_of_revolution).webm",
+        "file_url": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Illustration_of_principal_curvatures_on_an_oblate_spheroid_%28ellipsoid_of_revolution%29.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "media_file": "output/footage/scene_06.mp4",
+        "license": {
+          "status": "confirmed",
+          "name": "CC0",
+          "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Illustration_of_principal_curvatures_on_an_oblate_spheroid_(ellipsoid_of_revolution).webm",
+          "provider": "Wikimedia Commons",
+          "provider_host": "commons.wikimedia.org",
+          "evidence": "CC0",
+          "attribution_required": false,
+          "attribution_text": "File:Illustration of principal curvatures on an oblate spheroid (ellipsoid of revolution).webm, Cmuelle8, Wikimedia Commons, CC0",
+          "reuse_allowed": true,
+          "commercial_use": true,
+          "modifications_allowed": true,
+          "family": "public_domain",
+          "verification_status": "license_verified",
+          "credit": {
+            "source": "Wikimedia Commons",
+            "creator": "Cmuelle8",
+            "title": "File:Illustration of principal curvatures on an oblate spheroid (ellipsoid of revolution).webm",
+            "page_url": "https://commons.wikimedia.org/wiki/File:Illustration_of_principal_curvatures_on_an_oblate_spheroid_(ellipsoid_of_revolution).webm",
+            "direct_url": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Illustration_of_principal_curvatures_on_an_oblate_spheroid_%28ellipsoid_of_revolution%29.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "license_name": "CC0",
+            "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "attribution": "File:Illustration of principal curvatures on an oblate spheroid (ellipsoid of revolution).webm, Cmuelle8, Wikimedia Commons, CC0",
+            "requires_attribution": false,
+            "verification_status": "license_verified",
+            "commercial_use": true,
+            "modifications_allowed": true
+          },
+          "checked": true,
+          "notes": "Explicit reusable licence named by the source."
+        }
+      },
+      "visual_research": {
+        "scene": null,
+        "subject": "Historical illustration of whaling",
+        "entities": [
+          {
+            "name": "The Epic Journey",
+            "canonical": "the epic journey",
+            "type": "entity",
+            "matched": "the epic journey",
+            "aliases": [
+              "The Epic Journey"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          },
+          {
+            "name": "Blue Whale Blue",
+            "canonical": "blue whale blue",
+            "type": "entity",
+            "matched": "blue whale blue",
+            "aliases": [
+              "Blue Whale Blue"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          }
+        ],
+        "action": "migrate hunt",
+        "environment": "ocean",
+        "period": "1960s",
+        "period_terms": [
+          "1966",
+          "1960s",
+          "1960s archive footage"
+        ],
+        "shot_types": [
+          "portrait",
+          "archive"
+        ],
+        "needs": [
+          {
+            "id": "entity:the epic journey",
+            "label": "Subject: The Epic Journey",
+            "relation": "the named subject of the scene",
+            "queries": [
+              "The Epic Journey close up",
+              "The Epic Journey 1966"
+            ]
+          },
+          {
+            "id": "entity:blue whale blue",
+            "label": "Subject: Blue Whale Blue",
+            "relation": "the named subject of the scene",
+            "queries": [
+              "Blue Whale Blue close up",
+              "Blue Whale Blue 1966"
+            ]
+          },
+          {
+            "id": "action:migrate",
+            "label": "Visible action: migrate",
+            "relation": "what is happening in the scene, shown as an action",
+            "queries": [
+              "animal migration herd",
+              "birds flying in formation",
+              "Historical illustration of whaling migrate"
+            ]
+          },
+          {
+            "id": "environment",
+            "label": "Setting: ocean",
+            "relation": "the environment around the scene's subject",
+            "queries": [
+              "ocean wide shot",
+              "ocean documentary footage"
+            ]
+          },
+          {
+            "id": "period_archive",
+            "label": "Period material: 1960s",
+            "relation": "archival material from the narrated period",
+            "queries": [
+              "Historical illustration of whaling 1960s archive",
+              "1960s archive footage"
+            ]
+          }
+        ],
+        "keywords": [
+          "The Epic Journey",
+          "Blue Whale Blue",
+          "historical",
+          "illustration",
+          "whaling"
+        ],
+        "disambiguation": [],
+        "negative_terms": [
+          "cartoon",
+          "animation",
+          "cgi",
+          "illustration",
+          "slideshow",
+          "logo",
+          "meme",
+          "video game",
+          "green screen",
+          "template"
+        ],
+        "alternatives": [
+          "Old whaling ship",
+          "Whalers harpooning a blue whale"
+        ],
+        "source_preference": [
+          "Wikimedia Commons",
+          "Internet Archive",
+          "Openverse"
+        ],
+        "language": "en"
+      },
+      "credit": {
+        "source": "Wikimedia Commons",
+        "creator": "Cmuelle8",
+        "title": "File:Illustration of principal curvatures on an oblate spheroid (ellipsoid of revolution).webm",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Illustration_of_principal_curvatures_on_an_oblate_spheroid_(ellipsoid_of_revolution).webm",
+        "direct_url": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Illustration_of_principal_curvatures_on_an_oblate_spheroid_%28ellipsoid_of_revolution%29.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "license_name": "CC0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "attribution": "File:Illustration of principal curvatures on an oblate spheroid (ellipsoid of revolution).webm, Cmuelle8, Wikimedia Commons, CC0",
+        "requires_attribution": false,
+        "verification_status": "license_verified",
+        "commercial_use": true,
+        "modifications_allowed": true,
+        "scene": 6,
+        "selected_file": "output/footage/scene_06.mp4"
+      },
+      "verification": {
+        "status": "approved",
+        "visual_status": "visual_verified",
+        "crop_status": "reframe_ready",
+        "asset_status": "asset_approved",
+        "crop_failure": {
+          "status": "crop_failed_api",
+          "detail": "No vision provider produced a safe dynamic crop plan. Groq visual verification HTTP 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Requested 7116, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://cons",
+          "fallback": "whole_frame_fit_9x16"
+        },
+        "method": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) + crop tracker  Vision",
+        "provider": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) + crop tracker ",
+        "confidence": 0.9,
+        "reason": "the image shows a whale, which is a type of mammal that has been hunted for its oil and meat throughout history. | Whole-frame 9:16 fit (nothing cropped) verified via whole-frame fit (no crop) (0.90): The complete frame is rendered, so no verified content is cut away.",
+        "query": "illustration whaling historical",
+        "frames": [
+          "output/vision/scene_06/frame_01_35.99s.jpg",
+          "output/vision/scene_06/frame_02_89.97s.jpg",
+          "output/vision/scene_06/frame_03_143.96s.jpg"
+        ],
+        "frame_count": 3,
+        "rejected_candidates": 8
+      },
+      "rejected_candidates": [
+        {
+          "source": "Wikimedia Commons",
+          "id": "68762977",
+          "title": "File:Historical Museum, Botevgrad.webm",
+          "query": "historical",
+          "status": "rejected",
+          "provider": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)",
+          "confidence": 0.0,
+          "reason": "no whaling illustration visible"
+        },
+        {
+          "source": "Pixabay",
+          "id": "89833",
+          "title": null,
+          "query": "historical",
+          "status": "rejected",
+          "provider": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)",
+          "confidence": 0.0,
+          "reason": "no whaling activity visible"
+        },
+        {
+          "source": "Internet Archive",
+          "id": "beers-historic-drives-2026-08-26",
+          "title": "Beers Historic Drives: August 26, 2026 - Bethera, Jamestown, Cherry Hill, Andrews",
+          "query": "old whaling ship",
+          "status": "rejected",
+          "provider": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)",
+          "confidence": 0.0,
+          "reason": "no whaling illustration present"
+        },
+        {
+          "source": "Wikimedia Commons",
+          "id": "164073342",
+          "title": "File:Historical and archaeological sites of the world (photo exhibition).webm",
+          "query": "historical",
+          "status": "rejected",
+          "provider": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)",
+          "confidence": 0.0,
+          "reason": "no whaling activity visible"
+        },
+        {
+          "source": "Pixabay",
+          "id": "202537",
+          "title": null,
+          "query": "historical",
+          "status": "rejected",
+          "provider": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)",
+          "confidence": 0.0,
+          "reason": "no whaling activity visible"
+        },
+        {
+          "source": "Wikimedia Commons",
+          "id": "90079402",
+          "title": "File:Seth Ellis - Sound as historical material-Hh8J4z0pu0E.webm",
+          "query": "historical",
+          "status": "visual_rejected",
+          "provider": "crop planner",
+          "confidence": null,
+          "reason": "Required scene content cannot be kept inside one vertical crop: The provided frames show a lecture presentation with text slides and a speaker, not a historical illustration of whaling. The requested visual content is not present in the footage."
+        },
+        {
+          "source": "Pixabay",
+          "id": "202813",
+          "title": null,
+          "query": "historical",
+          "status": "rejected",
+          "provider": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)",
+          "confidence": 0.0,
+          "reason": "no whaling activity visible"
+        },
+        {
+          "source": "Pixabay",
+          "id": "130554",
+          "title": null,
+          "query": "historical",
+          "status": "rejected",
+          "provider": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)",
+          "confidence": 0.0,
+          "reason": "no whaling illustration"
+        }
+      ],
+      "license_rejections": [],
+      "queries_tried": [
+        "historical illustration whaling",
+        "historical",
+        "historical illustration",
+        "illustration whaling historical",
+        "old whaling ship",
+        "ship old whaling",
+        "The Epic Journey close up",
+        "Blue Whale Blue close up",
+        "historical illustration of whaling authentic real world documentary video",
+        "historical illustration of whaling close detailed natural environment footage"
+      ],
+      "reused_from_scene": null
+    },
+    {
+      "scene": 7,
+      "narration": "Today, blue whales continue to face numerous man-made threats such as ship strikes, pollution, ocean noise, and climate change. According to the International Union for Conservation of Nature, blue whales are listed as endangered, with only around 5,000 to 12,000 individuals remaining in the wild. See the rest of the series in our playlist The Bigger Picture in 1 Minute.",
+      "visual_query": "ocean at sunset",
+      "accepted": {
+        "source": "Wikimedia Commons",
+        "id": "194197941",
+        "title": "File:Global Southern Ocean Mooring Recovery.webm",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Global_Southern_Ocean_Mooring_Recovery.webm",
+        "file_url": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Global_Southern_Ocean_Mooring_Recovery.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "media_file": "output/footage/scene_07.mp4",
+        "license": {
+          "status": "confirmed",
+          "name": "Public domain",
+          "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Global_Southern_Ocean_Mooring_Recovery.webm",
+          "provider": "Wikimedia Commons",
+          "provider_host": "commons.wikimedia.org",
+          "evidence": "Public domain",
+          "attribution_required": false,
+          "attribution_text": "File:Global Southern Ocean Mooring Recovery.webm, Ocean Observatories Initiative, Wikimedia Commons, Public domain",
+          "reuse_allowed": true,
+          "commercial_use": true,
+          "modifications_allowed": true,
+          "family": "public_domain",
+          "verification_status": "license_verified",
+          "credit": {
+            "source": "Wikimedia Commons",
+            "creator": "Ocean Observatories Initiative",
+            "title": "File:Global Southern Ocean Mooring Recovery.webm",
+            "page_url": "https://commons.wikimedia.org/wiki/File:Global_Southern_Ocean_Mooring_Recovery.webm",
+            "direct_url": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Global_Southern_Ocean_Mooring_Recovery.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "license_name": "Public domain",
+            "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+            "attribution": "File:Global Southern Ocean Mooring Recovery.webm, Ocean Observatories Initiative, Wikimedia Commons, Public domain",
+            "requires_attribution": false,
+            "verification_status": "license_verified",
+            "commercial_use": true,
+            "modifications_allowed": true
+          },
+          "checked": true,
+          "notes": "Explicit reusable licence named by the source."
+        }
+      },
+      "visual_research": {
+        "scene": null,
+        "subject": "Sunset over calm ocean horizon",
+        "entities": [
+          {
+            "name": "The Epic Journey",
+            "canonical": "the epic journey",
+            "type": "entity",
+            "matched": "the epic journey",
+            "aliases": [
+              "The Epic Journey"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          },
+          {
+            "name": "Blue Whale Blue",
+            "canonical": "blue whale blue",
+            "type": "entity",
+            "matched": "blue whale blue",
+            "aliases": [
+              "Blue Whale Blue"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          }
+        ],
+        "action": "migrate hunt",
+        "environment": "ocean",
+        "period": "1960s",
+        "period_terms": [
+          "1966",
+          "1960s",
+          "1960s archive footage"
+        ],
+        "shot_types": [
+          "portrait"
+        ],
+        "needs": [
+          {
+            "id": "entity:the epic journey",
+            "label": "Subject: The Epic Journey",
+            "relation": "the named subject of the scene",
+            "queries": [
+              "The Epic Journey close up",
+              "The Epic Journey 1966"
+            ]
+          },
+          {
+            "id": "entity:blue whale blue",
+            "label": "Subject: Blue Whale Blue",
+            "relation": "the named subject of the scene",
+            "queries": [
+              "Blue Whale Blue close up",
+              "Blue Whale Blue 1966"
+            ]
+          },
+          {
+            "id": "action:migrate",
+            "label": "Visible action: migrate",
+            "relation": "what is happening in the scene, shown as an action",
+            "queries": [
+              "animal migration herd",
+              "birds flying in formation",
+              "Sunset over calm ocean horizon migrate"
+            ]
+          },
+          {
+            "id": "environment",
+            "label": "Setting: ocean",
+            "relation": "the environment around the scene's subject",
+            "queries": [
+              "ocean wide shot",
+              "ocean documentary footage"
+            ]
+          },
+          {
+            "id": "period_archive",
+            "label": "Period material: 1960s",
+            "relation": "archival material from the narrated period",
+            "queries": [
+              "Sunset over calm ocean horizon 1960s archive",
+              "1960s archive footage"
+            ]
+          }
+        ],
+        "keywords": [
+          "The Epic Journey",
+          "Blue Whale Blue",
+          "sunset",
+          "calm",
+          "ocean",
+          "horizon"
+        ],
+        "disambiguation": [],
+        "negative_terms": [
+          "cartoon",
+          "animation",
+          "cgi",
+          "illustration",
+          "slideshow",
+          "logo",
+          "meme",
+          "video game",
+          "green screen",
+          "template"
+        ],
+        "alternatives": [
+          "Golden sunset reflecting on sea surface",
+          "Calm ocean with pastel sky at dusk"
+        ],
+        "source_preference": [
+          "Wikimedia Commons",
+          "Internet Archive",
+          "Openverse"
+        ],
+        "language": "en"
+      },
+      "credit": {
+        "source": "Wikimedia Commons",
+        "creator": "Ocean Observatories Initiative",
+        "title": "File:Global Southern Ocean Mooring Recovery.webm",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Global_Southern_Ocean_Mooring_Recovery.webm",
+        "direct_url": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Global_Southern_Ocean_Mooring_Recovery.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "license_name": "Public domain",
+        "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "attribution": "File:Global Southern Ocean Mooring Recovery.webm, Ocean Observatories Initiative, Wikimedia Commons, Public domain",
+        "requires_attribution": false,
+        "verification_status": "license_verified",
+        "commercial_use": true,
+        "modifications_allowed": true,
+        "scene": 7,
+        "selected_file": "output/footage/scene_07.mp4"
+      },
+      "verification": {
+        "status": "approved",
+        "visual_status": "visual_verified",
+        "crop_status": "reframe_ready",
+        "asset_status": "asset_approved",
+        "crop_failure": {
+          "status": "crop_failed_api",
+          "detail": "No vision provider produced a safe dynamic crop plan. Groq visual verification HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 6965, Requested 6971. Please try again in 59.451428571s. Need more tokens? Upgrade to Dev Tier today at https://cons",
+          "fallback": "whole_frame_fit_9x16"
+        },
+        "method": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) + crop tracker  Vision",
+        "provider": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) + crop tracker ",
+        "confidence": 0.9,
+        "reason": "the image shows a person in a red jacket and blue hard hat standing on a boat, looking out at the ocean, which is a deep blue color, indicating that it is likely daytime rather than sunset. | Whole-frame 9:16 fit (nothing cropped) verified via whole-frame fit (no crop) (0.90): The complete frame is rendered, so no verified content is cut away.",
+        "query": "ocean",
+        "frames": [
+          "output/vision/scene_07/frame_01_2.39s.jpg",
+          "output/vision/scene_07/frame_02_5.98s.jpg",
+          "output/vision/scene_07/frame_03_9.57s.jpg"
+        ],
+        "frame_count": 3,
+        "rejected_candidates": 18
+      },
+      "rejected_candidates": [
+        {
+          "source": "Wikimedia Commons",
+          "id": "151547996",
+          "title": "File:An Ocean in Bloom (SVS14648 - NHQ 2024 0724 AnOceanInBloom PROMO3 Vertical).webm",
+          "query": "ocean",
+          "status": "rejected",
+          "provider": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)",
+          "confidence": 0.0,
+          "reason": "no sunset visible"
+        },
+        {
+          "source": "NASA",
+          "id": "GSFC_20150305_Mars_m11796_Ocean",
+          "title": "Mars' Ancient Ocean",
+          "query": "ocean",
+          "status": "failed",
+          "provider": "n/a",
+          "confidence": null,
+          "reason": "Downloaded source is neither native 9:16 nor a supported landscape source for content-aware reframing: 640x360 (aspect 1.7778)."
+        },
+        {
+          "source": "Pixabay",
+          "id": "286272",
+          "title": null,
+          "query": "sunset calm ocean horizon",
+          "status": "failed",
+          "provider": "n/a",
+          "confidence": null,
+          "reason": "Pixabay reached its local request ceiling (48) for this run."
+        },
+        {
+          "source": "Internet Archive",
+          "id": "Flickr-27368671804",
+          "title": "rosette_recovery3_TL",
+          "query": "ocean",
+          "status": "rejected",
+          "provider": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)",
+          "confidence": 0.0,
+          "reason": "no sunset, no calm ocean horizon"
+        },
+        {
+          "source": "Wikimedia Commons",
+          "id": "146189041",
+          "title": "File:Chemical Pollution of the Ocean.webm",
+          "query": "ocean",
+          "status": "rejected",
+          "provider": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)",
+          "confidence": 0.0,
+          "reason": "no ocean visible"
+        },
+        {
+          "source": "NASA",
+          "id": "GSFC_20161212_Tidal_m12450_Magnetic",
+          "title": "Ocean Tides and Magnetic Fields",
+          "query": "ocean",
+          "status": "failed",
+          "provider": "n/a",
+          "confidence": null,
+          "reason": "Downloaded source is neither native 9:16 nor a supported landscape source for content-aware reframing: 640x360 (aspect 1.7778)."
+        },
+        {
+          "source": "Pixabay",
+          "id": "21209",
+          "title": null,
+          "query": "sunset calm ocean horizon",
+          "status": "failed",
+          "provider": "n/a",
+          "confidence": null,
+          "reason": "Pixabay reached its local request ceiling (48) for this run."
+        },
+        {
+          "source": "Wikimedia Commons",
+          "id": "180016404",
+          "title": "File:053 Pod of Spinner dolphins swimming in the Indian ocean Video by Giles Laurent.webm",
+          "query": "ocean",
+          "status": "rejected",
+          "provider": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)",
+          "confidence": 0.0,
+          "reason": "no sunset, no ocean horizon"
+        },
+        {
+          "source": "NASA",
+          "id": "GSFC_20161212_Ocean_m12456_Heat",
+          "title": "Tracking Ocean Heat With Magnetic Fields",
+          "query": "ocean",
+          "status": "failed",
+          "provider": "n/a",
+          "confidence": null,
+          "reason": "Downloaded source is neither native 9:16 nor a supported landscape source for content-aware reframing: 640x360 (aspect 1.7778)."
+        },
+        {
+          "source": "Pixabay",
+          "id": "222039",
+          "title": null,
+          "query": "sunset calm ocean horizon",
+          "status": "failed",
+          "provider": "n/a",
+          "confidence": null,
+          "reason": "Pixabay reached its local request ceiling (48) for this run."
+        },
+        {
+          "source": "Wikimedia Commons",
+          "id": "133636184",
+          "title": "File:A Farewell to Shanghai Ocean University.webm",
+          "query": "ocean",
+          "status": "rejected",
+          "provider": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)",
+          "confidence": 0.0,
+          "reason": "no ocean horizon visible"
+        },
+        {
+          "source": "NASA",
+          "id": "Anthony Mackie_SharkBeach_NatGeoSocial_NASA_007",
+          "title": "Anthony Mackie Asks NASA About Ocean Science",
+          "query": "ocean",
+          "status": "failed",
+          "provider": "n/a",
+          "confidence": null,
+          "reason": "Downloaded source is neither native 9:16 nor a supported landscape source for content-aware reframing: 640x360 (aspect 1.7778)."
+        },
+        {
+          "source": "Pixabay",
+          "id": "248385",
+          "title": null,
+          "query": "sunset calm ocean horizon",
+          "status": "failed",
+          "provider": "n/a",
+          "confidence": null,
+          "reason": "Pixabay reached its local request ceiling (48) for this run."
+        },
+        {
+          "source": "Wikimedia Commons",
+          "id": "194197899",
+          "title": "File:A Window into the Changing Planet Ocean Observatories Initiative.webm",
+          "query": "ocean",
+          "status": "rejected",
+          "provider": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)",
+          "confidence": 0.0,
+          "reason": "no sunset or ocean horizon visible"
+        },
+        {
+          "source": "NASA",
+          "id": "GSFC_20170609_Carbon_m12629_AMOCcarbon",
+          "title": "Ocean Circulation Plays an Important Role in Absorbing Carbon from the Atmosphere",
+          "query": "ocean",
+          "status": "failed",
+          "provider": "n/a",
+          "confidence": null,
+          "reason": "Downloaded source is neither native 9:16 nor a supported landscape source for content-aware reframing: 640x360 (aspect 1.7778)."
+        },
+        {
+          "source": "Wikimedia Commons",
+          "id": "151548475",
+          "title": "File:An Ocean in Bloom (SVS14648 - NHQ 2024 0724 AnOceanInBloom PROMO3).webm",
+          "query": "ocean",
+          "status": "rejected",
+          "provider": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)",
+          "confidence": 0.0,
+          "reason": "no horizon visible"
+        },
+        {
+          "source": "Wikimedia Commons",
+          "id": "78731473",
+          "title": "File:♥♥ Relaxing 3 Hour Video of a Waterfall on an Ocean Beach at Sunset.webm",
+          "query": "ocean at sunset",
+          "status": "failed",
+          "provider": "n/a",
+          "confidence": null,
+          "reason": "Clip is 3582.1 MB, above the 900 MB relevance-based limit."
+        },
+        {
+          "source": "Wikimedia Commons",
+          "id": "127746756",
+          "title": "File:Aerial views of Los Cabo, San Lucas, Mexico at sunset including El Arco, Lands End and ocean views.webm",
+          "query": "ocean at sunset",
+          "status": "failed",
+          "provider": "n/a",
+          "confidence": null,
+          "reason": "Clip is 1122.0 MB, above the 900 MB relevance-based limit."
+        }
+      ],
+      "license_rejections": [],
+      "queries_tried": [
+        "sunset calm ocean horizon",
+        "ocean sunset calm",
+        "marine sunset calm",
+        "ocean",
+        "golden sunset reflecting sea surface",
+        "sea golden sunset",
+        "The Epic Journey close up",
+        "Blue Whale Blue close up",
+        "sunset over calm ocean horizon authentic real world documentary video",
+        "sunset over calm ocean horizon close detailed natural environment footage",
+        "ocean at sunset",
+        "calm sea at dusk",
+        "serene marine twilight"
+      ],
+      "reused_from_scene": null
+    }
+  ],
+  "license_rejections": [],
+  "discovery_report": "footage_discovery.json",
+  "credits_manifest": "credits.json"
+}

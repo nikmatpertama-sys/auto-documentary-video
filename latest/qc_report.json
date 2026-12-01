@@ -3,17 +3,17 @@
     "width": 1080,
     "height": 1920,
     "fps": 30.0,
-    "duration": 83.533,
+    "duration": 88.733,
     "has_audio": true
   },
-  "voice_duration": 83.504,
+  "voice_duration": 88.719,
   "audio": {
-    "mean_db": -17.6,
-    "peak_db": -1.1
+    "mean_db": -17.4,
+    "peak_db": -0.9
   },
   "black_frames": [],
-  "caption_events": 48,
-  "script_words": 180,
+  "caption_events": 50,
+  "script_words": 207,
   "scenes": 7,
   "checks": [
     {
@@ -24,12 +24,12 @@
     {
       "check": "duration_minimum_70s",
       "status": "pass",
-      "detail": "83.53s (minimum 70s)"
+      "detail": "88.73s (minimum 70s)"
     },
     {
       "check": "duration_follows_voice_over",
       "status": "pass",
-      "detail": "video 83.53s vs VO 83.50s"
+      "detail": "video 88.73s vs VO 88.72s"
     },
     {
       "check": "has_audio_track",
@@ -39,12 +39,12 @@
     {
       "check": "script_ends_with_cta",
       "status": "pass",
-      "detail": "Watch the playlist The Bigger Picture in 1 Minute for more of these one minute stories."
+      "detail": "See the rest of the series in our playlist The Bigger Picture in 1 Minute."
     },
     {
       "check": "captions_present",
       "status": "pass",
-      "detail": "48 caption events"
+      "detail": "50 caption events"
     },
     {
       "check": "no_black_gap_over_0.5s",
@@ -54,12 +54,12 @@
     {
       "check": "audio_not_silent",
       "status": "pass",
-      "detail": "mean -17.6 dBFS"
+      "detail": "mean -17.4 dBFS"
     },
     {
       "check": "audio_not_clipping",
       "status": "pass",
-      "detail": "peak -1.1 dBFS"
+      "detail": "peak -0.9 dBFS"
     },
     {
       "check": "scene_count_follows_story",
@@ -84,22 +84,22 @@
     {
       "check": "no_reused_footage_between_scenes",
       "status": "warn",
-      "detail": "reused in [{'scene': 5, 'reused_from_scene': 1}, {'scene': 6, 'reused_from_scene': 1}]"
+      "detail": "reused in [{'scene': 2, 'reused_from_scene': 1}]"
     },
     {
       "check": "no_black_or_empty_frames",
       "status": "pass",
-      "detail": "every sampled frame has picture content (1 frame(s) inside the intentional fade bookends)"
+      "detail": "every sampled frame has picture content"
     },
     {
       "check": "picture_changes_across_the_cut",
       "status": "pass",
-      "detail": "11% of sampled frames repeat the previous one"
+      "detail": "7% of sampled frames repeat the previous one"
     },
     {
       "check": "frames_readable_on_phones",
       "status": "pass",
-      "detail": "2% of sampled frames are dim (mean Y < 12)"
+      "detail": "0% of sampled frames are dim (mean Y < 12)"
     },
     {
       "check": "pixel_aspect_ratio_square",
@@ -124,7 +124,7 @@
     {
       "check": "audio_track_matches_video_length",
       "status": "pass",
-      "detail": "audio 83.504s vs video 83.533s"
+      "detail": "audio 88.719s vs video 88.733s"
     },
     {
       "check": "no_unplanned_audio_silence",
@@ -134,7 +134,7 @@
     {
       "check": "code_visuals_documented_and_disclosed",
       "status": "pass",
-      "detail": "every generated visual is documented and labelled"
+      "detail": "no code visuals in this cut"
     },
     {
       "check": "timeline_is_consistent",
@@ -144,7 +144,7 @@
     {
       "check": "render_matches_timeline_duration",
       "status": "pass",
-      "detail": "render 83.53s vs timeline 83.50s"
+      "detail": "render 88.73s vs timeline 88.72s"
     },
     {
       "check": "contact_sheet_review_available",
@@ -158,76 +158,64 @@
     "pix_fmt": "yuv420p",
     "sample_aspect_ratio": "1:1",
     "fps": 30.0,
-    "video_duration": 83.533,
-    "audio_duration": 83.504,
+    "video_duration": 88.733,
+    "audio_duration": 88.719,
     "container": "mov,mp4,m4a,3gp,3g2,mj2",
-    "bit_rate": 9630743.0
+    "bit_rate": 9204093.0
   },
   "decode_errors": [],
   "silence_windows": [],
   "frame_review": {
-    "samples": 56,
+    "samples": 59,
     "dark_frames": [],
-    "bookend_frames": [
-      82.5
-    ],
-    "low_light_frames": [
-      82.5
-    ],
+    "bookend_frames": [],
+    "low_light_frames": [],
     "duplicate_pairs": [
       [
-        72.0,
-        73.5
+        27.0,
+        28.5
       ],
       [
-        73.5,
-        75.0
+        42.0,
+        43.5
       ],
       [
-        75.0,
-        76.5
+        46.5,
+        48.0
       ],
       [
-        76.5,
-        78.0
-      ],
-      [
-        78.0,
-        79.5
-      ],
-      [
-        79.5,
-        81.0
+        49.5,
+        51.0
       ]
     ],
-    "duplicate_ratio": 0.109,
-    "min_mean_luma": 0.64,
-    "mean_luma": 88.19,
-    "mean_spread": 49.85,
+    "duplicate_ratio": 0.069,
+    "min_mean_luma": 28.08,
+    "mean_luma": 99.81,
+    "mean_spread": 50.62,
     "contact_sheet": "output/qc_contact_sheet.jpg",
     "key_frame_sheet": "output/qc_key_frames.jpg",
     "key_timestamps": [
       0.2,
-      5.166,
-      5.666,
-      15.856,
-      16.356,
-      22.474,
-      22.974,
-      46.91,
-      47.41,
-      58.319,
-      58.819,
-      71.741
+      14.712,
+      15.212,
+      22.962,
+      23.462,
+      30.314,
+      30.814,
+      39.458,
+      39.958,
+      45.884,
+      46.384,
+      61.837
     ],
     "sample_interval": 1.5
   },
   "timeline": {
-    "duration": 83.504,
+    "duration": 88.719,
     "scenes": 7,
     "problems": []
   },
   "qc_version": "tahap4",
   "status": "pass",
-  "checked_at": "2026-12-01T18:09:45+00:00"
+  "checked_at": "2026-12-01T19:10:29+00:00"
 }
