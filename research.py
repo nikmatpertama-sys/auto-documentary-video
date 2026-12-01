@@ -25,10 +25,11 @@ Design rules:
 
 from __future__ import annotations
 
+import html as _html
 import json
 import re
 from datetime import datetime, timezone
-from urllib.parse import quote
+from urllib.parse import parse_qs, quote, urlparse
 
 import requests
 
@@ -670,6 +671,197 @@ def gather_claim_evidence(
 
         block = (
             f"[{found['language']}] {found['title']} ({found['url']})\n"
+            "CLAIM ADDRESSED: " + found["claim"] + "\n"
+            + "\n".join(found["passages"])
+        )
+        if used + len(block) > total_budget:
+            break
+        blocks.append(block)
+        used += len(block)
+
+    return {
+        "brief": "\n\n".join(blocks),
+        "articles": articles,
+        "queries": queries,
+        "warnings": warnings,
+        "characters": used,
+    }
+
+
+# ------------------------------------------------------------
+# WEB CLAIM EVIDENCE (non-Wikipedia fallback)
+# ------------------------------------------------------------
+
+# Until MM14 every evidence passage came from one source family: Wikipedia.
+# A claim Wikipedia does not discuss could therefore never be supported, and
+# a Wikipedia error had no second source to be checked against. This fallback
+# searches the open web through DuckDuckGo's keyless HTML endpoint (the same
+# endpoint the footage web-search stage already relies on), fetches the
+# result pages themselves and keeps only passages that discuss the claim.
+# Wikipedia hosts are excluded on purpose: this pass exists to diversify the
+# evidence, not to fetch the same encyclopaedia through a second door.
+_DDG_HTML_ENDPOINT = "https://html.duckduckgo.com/html/"
+_WEB_EVIDENCE_EXCLUDED_HOSTS = (
+    "wikipedia.org", "wikimedia.org", "duckduckgo.com", "google.",
+    "bing.com", "youtube.com", "youtu.be", "facebook.com", "instagram.com",
+    "tiktok.com", "twitter.com", "x.com", "pinterest.", "reddit.com",
+)
+_DDG_RESULT_RE = re.compile(
+    r'class="result__a"[^>]*href="([^"]+)"[^>]*>(.*?)</a>',
+    re.IGNORECASE | re.DOTALL,
+)
+_SCRIPT_STYLE_RE = re.compile(
+    r"<(script|style|noscript)[^>]*>.*?</\1>", re.IGNORECASE | re.DOTALL
+)
+_TAG_RE = re.compile(r"<[^>]+>")
+
+
+def _decode_ddg_href(href):
+    """Resolve a DuckDuckGo redirect href to the real result URL."""
+    href = _html.unescape(str(href or "").strip())
+    if href.startswith("//"):
+        href = "https:" + href
+    parsed = urlparse(href)
+    target = parse_qs(parsed.query).get("uddg", [None])[0]
+    return target or href
+
+
+def _web_search_pages(query, limit=6):
+    """Result pages for one query from DuckDuckGo's HTML endpoint."""
+    response = requests.get(
+        _DDG_HTML_ENDPOINT,
+        params={"q": query},
+        headers={"User-Agent": USER_AGENT, "Accept-Language": "en-US,en;q=0.9"},
+        timeout=25,
+    )
+    response.raise_for_status()
+    pages = []
+    seen = set()
+    for href, raw_title in _DDG_RESULT_RE.findall(response.text or ""):
+        url = _decode_ddg_href(href)
+        if not url.startswith("https://") or url in seen:
+            continue
+        host = (urlparse(url).hostname or "").lower()
+        if not host or any(blocked in host for blocked in _WEB_EVIDENCE_EXCLUDED_HOSTS):
+            continue
+        seen.add(url)
+        title = re.sub(r"\s+", " ", _TAG_RE.sub(" ", _html.unescape(raw_title))).strip()
+        pages.append({"title": title or host, "url": url})
+        if len(pages) >= limit:
+            break
+    return pages
+
+
+def _fetch_page_text(url, limit=20000):
+    """Readable text of one web page, or an empty string when unusable."""
+    response = requests.get(
+        url,
+        headers={"User-Agent": USER_AGENT, "Accept-Language": "en-US,en;q=0.9"},
+        timeout=25,
+    )
+    response.raise_for_status()
+    content_type = str(response.headers.get("Content-Type") or "").lower()
+    if content_type and "html" not in content_type and "text" not in content_type:
+        return ""
+    text = _SCRIPT_STYLE_RE.sub(" ", response.text or "")
+    text = _TAG_RE.sub(" ", text)
+    return re.sub(r"\s+", " ", _html.unescape(text)).strip()[:limit]
+
+
+def gather_web_claim_evidence(
+    claims,
+    per_claim_budget=900,
+    total_budget=CLAIM_EVIDENCE_BUDGET,
+    max_claims=4,
+    pause_seconds=0.3,
+    topic_terms=None,
+):
+    """Retrieve non-Wikipedia passages that specifically address each claim.
+
+    Same contract and same honesty rules as :func:`gather_claim_evidence`:
+    every passage comes from a fetched page and keeps its URL, a passage must
+    share at least two claim terms, and an off-topic page (no topic term in
+    its title and almost none in the passage) is rejected. Returns the same
+    dict shape, with articles marked ``language == "web"``.
+    """
+    wanted = []
+    for claim in claims or []:
+        claim = re.sub(r"\s+", " ", str(claim or "")).strip()
+        if claim and claim not in wanted:
+            wanted.append(claim)
+    wanted = wanted[:max_claims]
+
+    topic_set = {str(term).lower() for term in (topic_terms or []) if str(term).strip()}
+    blocks = []
+    articles = []
+    queries = []
+    warnings = []
+    used = 0
+    seen_urls = set()
+
+    for claim in wanted:
+        terms = claim_search_terms(claim)
+        if not terms:
+            continue
+        found = None
+        for variant in claim_query_variants(terms, topic_terms=topic_terms)[:2]:
+            queries.append(variant)
+            try:
+                pages = _web_search_pages(variant)
+            except Exception as exc:  # pragma: no cover - network dependent
+                warnings.append(f"web search failed: {type(exc).__name__}: {exc}")
+                pages = []
+            for page in pages[:3]:
+                if page["url"] in seen_urls:
+                    continue
+                try:
+                    text = _fetch_page_text(page["url"])
+                except Exception as exc:  # pragma: no cover - network dependent
+                    warnings.append(
+                        f"web fetch failed for {page['url']}: {type(exc).__name__}: {exc}"
+                    )
+                    continue
+                if pause_seconds:
+                    _sleep(pause_seconds)
+                if not text:
+                    continue
+                passages = _passages_for_claim(
+                    {"extract": text}, terms, per_claim_budget
+                )
+                if not passages:
+                    continue
+                passage_tokens = _tokens(" ".join(passages))
+                topic_mentions = sum(1 for token in passage_tokens if token in topic_set)
+                if topic_set and not (
+                    topic_set & set(_tokens(page["title"]))
+                    or topic_mentions >= 3
+                ):
+                    warnings.append(f"ignored off-topic web source for claim: {page['title']}")
+                    continue
+                seen_urls.add(page["url"])
+                found = {
+                    "claim": claim,
+                    "title": page["title"],
+                    "url": page["url"],
+                    "passages": passages,
+                }
+                articles.append({
+                    "language": "web",
+                    "title": page["title"],
+                    "url": page["url"],
+                    "extract": " ".join(passages),
+                    "license": "web page (fact-check evidence only, not republished)",
+                })
+                break
+            if found:
+                break
+
+        if not found:
+            warnings.append(f"no web passage found for claim: {claim[:120]}")
+            continue
+
+        block = (
+            f"[web] {found['title']} ({found['url']})\n"
             "CLAIM ADDRESSED: " + found["claim"] + "\n"
             + "\n".join(found["passages"])
         )

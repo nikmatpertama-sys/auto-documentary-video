@@ -952,7 +952,12 @@ def _action_need(subject, action):
         "launch": ["rocket launch pad ignition", "spacecraft lift off"],
         "illuminate": ["electric lights switching on", "glowing filament bulb close up"],
     }
-    queries = _unique([*templates.get(action, []), f"{subject} {action}"])[:3]
+    # The subject-anchored query leads: queries_from_visual_plan takes the
+    # first query of a need as its representative, so a generic stock phrase
+    # ("construction site workers") must never outrank the query that names
+    # what this scene is actually about. The stock phrases stay as fallbacks.
+    anchored = f"{subject} {action}".strip() if subject else ""
+    queries = _unique([anchored, *templates.get(action, [])])[:3]
     return {
         "id": "action:" + action,
         "label": f"Visible action: {action}",

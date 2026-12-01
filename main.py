@@ -2403,6 +2403,29 @@ def _retrieve_evidence_for_rejected_claims(plan, verification, research_data, cl
         return verification
 
     if not retrieval.get("brief"):
+        # MM14: Wikipedia is one source family. When it has no passage for a
+        # rejected claim, look for the same claim on the open web before
+        # giving up on it, so the re-verification judges the claim against a
+        # genuinely different source instead of the same encyclopaedia.
+        try:
+            web_retrieval = research_module.gather_web_claim_evidence(
+                rejected,
+                topic_terms=research_data.get("topic_terms") or [],
+            )
+        except Exception as exc:
+            print(f"Web claim evidence retrieval failed: {str(exc)[:300]}")
+            web_retrieval = None
+        if web_retrieval and web_retrieval.get("brief"):
+            print(
+                "Wikipedia had no passage for "
+                f"{len(rejected)} rejected claim(s); using "
+                f"{len(web_retrieval.get('articles') or [])} non-Wikipedia "
+                "web source(s) as the evidence instead."
+            )
+            retrieval = web_retrieval
+            research_data["claim_evidence_from_web"] = True
+
+    if not retrieval.get("brief"):
         print(
             "Claim evidence retrieval found no new passage for "
             f"{len(rejected)} rejected claim(s); keeping the original verdicts."
@@ -2413,6 +2436,7 @@ def _retrieve_evidence_for_rejected_claims(plan, verification, research_data, cl
     research_data["brief"] = (existing + "\n\n" + retrieval["brief"]).strip()
     research_data.setdefault("articles", []).extend(retrieval.get("articles") or [])
     research_data["claim_evidence"] = {
+        "from_web": bool(research_data.get("claim_evidence_from_web")),
         "queries": retrieval.get("queries") or [],
         "characters": retrieval.get("characters") or 0,
         "sources": [
@@ -8206,6 +8230,13 @@ def fetch_footage(plan):
         existing_query_keys = {
             " ".join(footage_queries.content_terms(value)) for value in queries
         }
+        # MM14: the semantic plan's need-specific queries are inserted near
+        # the front of the expanded list, ahead of the generic lexicon and
+        # context expansion. Appending them after the expansion let the
+        # expansion and the per-scene cap push the entity queries out of the
+        # searched set, so the queries that name the scene's actual subject
+        # went last or never ran at all.
+        insert_at = len(raw_queries)
         added_research_queries = 0
         for research_entry in research_queries:
             cleaned_query = str(research_entry.get("query") or "")
@@ -8213,7 +8244,8 @@ def fetch_footage(plan):
             if not key or key in existing_query_keys:
                 continue
             existing_query_keys.add(key)
-            queries.append(cleaned_query)
+            queries.insert(insert_at, cleaned_query)
+            insert_at += 1
             added_research_queries += 1
         if added_research_queries:
             print(

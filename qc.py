@@ -541,6 +541,30 @@ def run_qc(
         critical=False,
     )
 
+    # An "approved" verdict without a numeric confidence is a verdict with no
+    # recorded strength: the film may be fine, but the report cannot show how
+    # strongly the verifier actually matched the footage to the narration.
+    verified_confidences = [
+        (scene.get("visual_verification") or {}).get("confidence")
+        for scene in plan_scenes
+        if scene.get("media_file") and not scene.get("code_visual")
+        and (scene.get("visual_verification") or {}).get("status") == "approved"
+    ]
+    numeric_confidences = [
+        float(value) for value in verified_confidences
+        if isinstance(value, (int, float))
+    ]
+    add(
+        "visual_verification_confidence_recorded",
+        len(numeric_confidences) == len(verified_confidences),
+        "confidence recorded for every approved scene"
+        if len(numeric_confidences) == len(verified_confidences)
+        else "{} of {} approved scene(s) carry no numeric confidence".format(
+            len(verified_confidences) - len(numeric_confidences),
+            len(verified_confidences)),
+        critical=False,
+    )
+
     # ---- Tahap 4: periodic frame review, container integrity, disclosure ----
     add(
         "no_black_or_empty_frames",
@@ -737,6 +761,14 @@ def run_qc(
             "unverified_scenes": unverified,
             "unconfirmed_licence_scenes": unconfirmed_licence,
             "reused_scenes": [item["scene"] for item in reused],
+            "vision_confidence": {
+                "verified_scenes": len(verified_confidences),
+                "mean": (
+                    round(sum(numeric_confidences) / len(numeric_confidences), 3)
+                    if numeric_confidences else None
+                ),
+                "min": round(min(numeric_confidences), 3) if numeric_confidences else None,
+            },
         },
         "checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
     }
