@@ -1,91 +1,57 @@
 {
-  "status": "completed",
-  "current_stage": "complete",
+  "status": "failed",
+  "current_stage": "documentary_plan_generation",
   "stages": [
     {
       "name": "research",
       "status": "completed",
-      "started_at_epoch": 1796130246.168031,
-      "finished_at_epoch": 1796130250.1341267,
-      "duration_seconds": 3.97
+      "started_at_epoch": 1796137831.4838874,
+      "finished_at_epoch": 1796137834.006907,
+      "duration_seconds": 2.52
     },
     {
       "name": "documentary_plan_generation",
-      "status": "completed",
-      "started_at_epoch": 1796130250.1344364,
-      "finished_at_epoch": 1796130295.937719,
-      "duration_seconds": 45.8
-    },
-    {
-      "name": "fact_checking",
-      "status": "completed",
-      "started_at_epoch": 1796130295.9380941,
-      "finished_at_epoch": 1796130558.2631857,
-      "duration_seconds": 262.33
-    },
-    {
-      "name": "voiceover_and_subtitle_generation",
-      "status": "completed",
-      "started_at_epoch": 1796130558.2686608,
-      "finished_at_epoch": 1796130577.2912235,
-      "duration_seconds": 19.02
-    },
-    {
-      "name": "footage_search_download_and_visual_verification",
-      "status": "completed",
-      "started_at_epoch": 1796130577.2917287,
-      "finished_at_epoch": 1796131264.9289253,
-      "duration_seconds": 687.64
-    },
-    {
-      "name": "video_rendering",
-      "status": "completed",
-      "started_at_epoch": 1796131264.940502,
-      "finished_at_epoch": 1796131479.0926173,
-      "duration_seconds": 214.15
-    },
-    {
-      "name": "quality_control",
-      "status": "completed",
-      "started_at_epoch": 1796131479.35837,
-      "finished_at_epoch": 1796131519.1421194,
-      "duration_seconds": 39.78
+      "status": "failed",
+      "started_at_epoch": 1796137834.007227,
+      "finished_at_epoch": 1796137950.6413403,
+      "failure_type": "RuntimeError",
+      "failure_message": "All configured AI providers failed:\n- OpenRouter key 1: OpenRouter returned an unreadable response: Provider response did not contain a complete JSON object.; body={'id': 'gen-1796137834-szKt2wsnwdD8lTEFQBOL', 'object': 'chat.completion', 'created': 1796137834, 'model': 'liquid/lfm-3-1.7b:free', 'provider': 'Liquid', 'system_fingerprint': None, 'service_tier': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': 'We need to write a single JSON object per the specification. The user gave a massive prompt about \"MASTER PROMPT — PROFESSIONAL DOCUMENTARY SCRIPTWRITER\". We must produce exactly one valid JSON object with fields: title, hook, script, scenes (array). Each scene has narration, visual_query, visual_queries (arr\n- Groq key 1: Groq returned an unreadable response: Provider response did not contain a complete JSON object.; body={'id': 'chatcmpl-03c640fa-bf25-4edc-8fac-4b3defed181e', 'object': 'chat.completion', 'created': 1796137886, 'model': 'openai/gpt-oss-120b', 'choices': [{'index': 0, 'message': {'role': 'assistant', 'content': '{\\n  \"title\": \"The Gentle Giant of the Ocean\",\\n  \"hook\": \"What creature can outsize a school bus and still whisper?\",\\n  \"script\": \"What creature can outsize a school bus and still whisper? The blue whale, Balaenoptera musculus, stretches over thirty meters and can weigh more than one hundred eighty tons, making it the largest animal ever known. Its sleek, grey‑blue back contrasts with a lighter belly, a pattern that helps it blend in the deep ocean. Scientists recognize at least thre\n- Gemini key 1: Gemini HTTP 503: {   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",     \"status\": \"UNAVAILABLE\"   } } \n- DeepSeek key 1: DeepSeek HTTP 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: 34fe105b-ba8b-4eb9-b47f-6dd48b6ede61)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"insufficient_balance_error\"}}\n- Cloudflare AI key pair 1: Scene 4 narration is not an exact consecutive passage from the script. Regenerate the plan.\n- Cloudflare AI key pair 2: Scene 4 narration is not an exact consecutive passage from the script. Regenerate the plan."
     }
   ],
   "visual_readiness": {
-    "stage": "footage stage",
-    "checked_at": "2026-12-01T13:09:37.292378+00:00",
+    "stage": "production start",
+    "checked_at": "2026-12-01T15:10:31.483736+00:00",
     "usable_routes": 5,
     "usable": [
       {
         "provider": "Groq",
         "route": "Groq key 1 (qwen/qwen3.8-27b)",
-        "probe": "not_checked",
-        "probe_detail": "used the measurements recorded earlier in this run"
+        "probe": "ok",
+        "probe_detail": "credential and model answered"
       },
       {
         "provider": "OpenRouter",
         "route": "OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free)",
-        "probe": "not_checked",
-        "probe_detail": "used the measurements recorded earlier in this run"
+        "probe": "ok",
+        "probe_detail": "credential accepted"
       },
       {
         "provider": "Gemini",
         "route": "Gemini key 1 (gemini-3.8-flash)",
-        "probe": "not_checked",
-        "probe_detail": "used the measurements recorded earlier in this run"
+        "probe": "ok",
+        "probe_detail": "credential and model answered"
       },
       {
         "provider": "Cloudflare",
         "route": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)",
-        "probe": "not_checked",
-        "probe_detail": "used the measurements recorded earlier in this run"
+        "probe": "ok",
+        "probe_detail": "token and account answered"
       },
       {
         "provider": "Cloudflare",
         "route": "Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)",
-        "probe": "not_checked",
-        "probe_detail": "used the measurements recorded earlier in this run"
+        "probe": "ok",
+        "probe_detail": "token and account answered"
       }
     ],
     "blocked": [],
@@ -113,22 +79,22 @@
       },
       {
         "scope": "Gemini::686c1eb68c95",
-        "circuit": "half_open",
-        "category": "rate_limit_temporary",
+        "circuit": "closed",
+        "category": null,
         "retry_after_seconds": 0.0,
-        "reason": "temporary provider error HTTP 503",
+        "reason": "not yet observed",
         "exhausted": false,
         "remaining_ratio": null,
-        "last_status": 503
+        "last_status": 200
       },
       {
         "scope": "Groq::d37dcb776c4a",
         "circuit": "closed",
         "category": null,
         "retry_after_seconds": 0.0,
-        "reason": "RPD 999/1000, TPM 3493/8000",
+        "reason": "RPD 999/1000, TPM 7985/8000",
         "exhausted": false,
-        "remaining_ratio": 0.436625,
+        "remaining_ratio": 0.998125,
         "last_status": 200
       },
       {
@@ -146,20 +112,10 @@
         "circuit": "closed",
         "category": null,
         "retry_after_seconds": 0.0,
-        "reason": "$100 of $100 remaining",
-        "exhausted": false,
-        "remaining_ratio": 1.0,
-        "last_status": 200
-      },
-      {
-        "scope": "OpenRouterModel::3b9040735193",
-        "circuit": "closed",
-        "category": null,
-        "retry_after_seconds": 0.0,
         "reason": "not yet observed",
         "exhausted": false,
         "remaining_ratio": null,
-        "last_status": null
+        "last_status": 200
       },
       {
         "scope": "OpenRouterModel::f96f1282cfcb",
@@ -170,26 +126,6 @@
         "exhausted": false,
         "remaining_ratio": null,
         "last_status": null
-      },
-      {
-        "scope": "Speechify::0baf2d3a933f",
-        "circuit": "closed",
-        "category": null,
-        "retry_after_seconds": 0.0,
-        "reason": "not yet observed",
-        "exhausted": false,
-        "remaining_ratio": null,
-        "last_status": 200
-      },
-      {
-        "scope": "deepseek::shared",
-        "circuit": "half_open",
-        "category": "quota_exhausted",
-        "retry_after_seconds": 0.0,
-        "reason": "payment/credit/quota exhausted (HTTP 402)",
-        "exhausted": true,
-        "remaining_ratio": 0.0,
-        "last_status": 402
       }
     ],
     "job_budgets": {
@@ -200,50 +136,9 @@
       "crop_planning": 2
     }
   },
-  "scene_manifest": "output/scene_manifest.json",
-  "voice_narration_duration": 103.104,
-  "voice_provider": "Speechify",
-  "voice": "ken",
-  "voice_model": "simba-3.5",
-  "language": "en",
-  "voiceover_manifest": "output/voiceover_manifest.json",
-  "cta": "Watch the playlist The Bigger Picture in 1 Minute for more of these one minute stories.",
-  "cta_verification": {
-    "text": "Watch the playlist The Bigger Picture in 1 Minute for more of these one minute stories.",
-    "end": 103.104,
-    "source": "appended"
-  },
-  "footage_discovery": "footage_discovery.json",
-  "footage_verification": "footage_verification.json",
-  "unverified_scenes": [],
-  "visual_plan": {
-    "scenes": 6,
-    "tiers": {
-      "real_footage": 6
-    },
-    "code_visuals": 0,
-    "footage_scenes": 6
-  },
-  "code_visual_share": {
-    "scenes": 6,
-    "generated": 0,
-    "footage": 6,
-    "share": 0.0,
-    "max_share": 0.6
-  },
-  "music_bed": true,
-  "sound_design": true,
-  "timeline": {
-    "duration": 103.404,
-    "fps": 30,
-    "resolution": "1080x1920",
-    "scenes": 6,
-    "footage_scenes": 6,
-    "code_visual_scenes": 0,
-    "voiceover_sentences": 11,
-    "subtitle_events": 57,
-    "sound_effects": 6,
-    "has_music": true,
-    "problems": []
+  "failure": {
+    "error_type": "RuntimeError",
+    "error_message": "All configured AI providers failed:\n- OpenRouter key 1: OpenRouter returned an unreadable response: Provider response did not contain a complete JSON object.; body={'id': 'gen-1796137834-szKt2wsnwdD8lTEFQBOL', 'object': 'chat.completion', 'created': 1796137834, 'model': 'liquid/lfm-3-1.7b:free', 'provider': 'Liquid', 'system_fingerprint': None, 'service_tier': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': 'We need to write a single JSON object per the specification. The user gave a massive prompt about \"MASTER PROMPT — PROFESSIONAL DOCUMENTARY SCRIPTWRITER\". We must produce exactly one valid JSON object with fields: title, hook, script, scenes (array). Each scene has narration, visual_query, visual_queries (arr\n- Groq key 1: Groq returned an unreadable response: Provider response did not contain a complete JSON object.; body={'id': 'chatcmpl-03c640fa-bf25-4edc-8fac-4b3defed181e', 'object': 'chat.completion', 'created': 1796137886, 'model': 'openai/gpt-oss-120b', 'choices': [{'index': 0, 'message': {'role': 'assistant', 'content': '{\\n  \"title\": \"The Gentle Giant of the Ocean\",\\n  \"hook\": \"What creature can outsize a school bus and still whisper?\",\\n  \"script\": \"What creature can outsize a school bus and still whisper? The blue whale, Balaenoptera musculus, stretches over thirty meters and can weigh more than one hundred eighty tons, making it the largest animal ever known. Its sleek, grey‑blue back contrasts with a lighter belly, a pattern that helps it blend in the deep ocean. Scientists recognize at least thre\n- Gemini key 1: Gemini HTTP 503: {   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",     \"status\": \"UNAVAILABLE\"   } } \n- DeepSeek key 1: DeepSeek HTTP 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: 34fe105b-ba8b-4eb9-b47f-6dd48b6ede61)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"insufficient_balance_error\"}}\n- Cloudflare AI key pair 1: Scene 4 narration is not an exact consecutive passage from the script. Regenerate the plan.\n- Cloudflare AI key pair 2: Scene 4 narration is not an exact consecutive passage from the script. Regenerate the plan.",
+    "finished_at_epoch": 1796137950.6427548
   }
 }

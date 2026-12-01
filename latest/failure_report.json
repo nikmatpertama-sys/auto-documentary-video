@@ -1,0 +1,327 @@
+{
+  "status": "failed",
+  "current_stage": "documentary_plan_generation",
+  "error_type": "RuntimeError",
+  "error_message": "All configured AI providers failed:\n- OpenRouter key 1: OpenRouter returned an unreadable response: Provider response did not contain a complete JSON object.; body={'id': 'gen-1796137834-szKt2wsnwdD8lTEFQBOL', 'object': 'chat.completion', 'created': 1796137834, 'model': 'liquid/lfm-3-1.7b:free', 'provider': 'Liquid', 'system_fingerprint': None, 'service_tier': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': 'We need to write a single JSON object per the specification. The user gave a massive prompt about \"MASTER PROMPT — PROFESSIONAL DOCUMENTARY SCRIPTWRITER\". We must produce exactly one valid JSON object with fields: title, hook, script, scenes (array). Each scene has narration, visual_query, visual_queries (arr\n- Groq key 1: Groq returned an unreadable response: Provider response did not contain a complete JSON object.; body={'id': 'chatcmpl-03c640fa-bf25-4edc-8fac-4b3defed181e', 'object': 'chat.completion', 'created': 1796137886, 'model': 'openai/gpt-oss-120b', 'choices': [{'index': 0, 'message': {'role': 'assistant', 'content': '{\\n  \"title\": \"The Gentle Giant of the Ocean\",\\n  \"hook\": \"What creature can outsize a school bus and still whisper?\",\\n  \"script\": \"What creature can outsize a school bus and still whisper? The blue whale, Balaenoptera musculus, stretches over thirty meters and can weigh more than one hundred eighty tons, making it the largest animal ever known. Its sleek, grey‑blue back contrasts with a lighter belly, a pattern that helps it blend in the deep ocean. Scientists recognize at least thre\n- Gemini key 1: Gemini HTTP 503: {   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",     \"status\": \"UNAVAILABLE\"   } } \n- DeepSeek key 1: DeepSeek HTTP 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: 34fe105b-ba8b-4eb9-b47f-6dd48b6ede61)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"insufficient_balance_error\"}}\n- Cloudflare AI key pair 1: Scene 4 narration is not an exact consecutive passage from the script. Regenerate the plan.\n- Cloudflare AI key pair 2: Scene 4 narration is not an exact consecutive passage from the script. Regenerate the plan.",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/main.py\", line 11461, in run_with_diagnostics\n    main()\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/main.py\", line 11157, in main\n    plan = gemini_plan(TOPIC, research_brief=research_data.get(\"brief\"))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/main.py\", line 1966, in gemini_plan\n    raise RuntimeError(\"All configured AI providers failed:\\n- \" + \"\\n- \".join(errors))\nRuntimeError: All configured AI providers failed:\n- OpenRouter key 1: OpenRouter returned an unreadable response: Provider response did not contain a complete JSON object.; body={'id': 'gen-1796137834-szKt2wsnwdD8lTEFQBOL', 'object': 'chat.completion', 'created': 1796137834, 'model': 'liquid/lfm-3-1.7b:free', 'provider': 'Liquid', 'system_fingerprint': None, 'service_tier': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': 'We need to write a single JSON object per the specification. The user gave a massive prompt about \"MASTER PROMPT — PROFESSIONAL DOCUMENTARY SCRIPTWRITER\". We must produce exactly one valid JSON object with fields: title, hook, script, scenes (array). Each scene has narration, visual_query, visual_queries (arr\n- Groq key 1: Groq returned an unreadable response: Provider response did not contain a complete JSON object.; body={'id': 'chatcmpl-03c640fa-bf25-4edc-8fac-4b3defed181e', 'object': 'chat.completion', 'created': 1796137886, 'model': 'openai/gpt-oss-120b', 'choices': [{'index': 0, 'message': {'role': 'assistant', 'content': '{\\n  \"title\": \"The Gentle Giant of the Ocean\",\\n  \"hook\": \"What creature can outsize a school bus and still whisper?\",\\n  \"script\": \"What creature can outsize a school bus and still whisper? The blue whale, Balaenoptera musculus, stretches over thirty meters and can weigh more than one hundred eighty tons, making it the largest animal ever known. Its sleek, grey‑blue back contrasts with a lighter belly, a pattern that helps it blend in the deep ocean. Scientists recognize at least thre\n- Gemini key 1: Gemini HTTP 503: {   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",     \"status\": \"UNAVAILABLE\"   } } \n- DeepSeek key 1: DeepSeek HTTP 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: 34fe105b-ba8b-4eb9-b47f-6dd48b6ede61)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"insufficient_balance_error\"}}\n- Cloudflare AI key pair 1: Scene 4 narration is not an exact consecutive passage from the script. Regenerate the plan.\n- Cloudflare AI key pair 2: Scene 4 narration is not an exact consecutive passage from the script. Regenerate the plan.\n",
+  "finished_at_epoch": 1796137950.6427548,
+  "configuration": {
+    "project_release": "MM6",
+    "visual_verification_required": true,
+    "groq_keys_configured": 1,
+    "openrouter_keys_configured": 1,
+    "gemini_keys_configured": 1,
+    "cloudflare_key_pairs_configured": 2,
+    "speechify_keys_configured": 1,
+    "pixabay_key_configured": true,
+    "pexels_key_configured": false,
+    "release": "MM6",
+    "source_priority": [
+      "Coverr",
+      "Internet Archive",
+      "Library of Congress",
+      "Wikimedia Commons",
+      "NASA",
+      "Openverse",
+      "Web Search",
+      "Google Search",
+      "Pexels",
+      "Pixabay"
+    ],
+    "footage_source_requests": {},
+    "footage_source_cooldowns_seconds": {},
+    "quota_capacity": [
+      {
+        "scope": "Cloudflare::8ae813dd6e84",
+        "circuit": "closed",
+        "category": null,
+        "retry_after_seconds": 0.0,
+        "reason": "not yet observed",
+        "exhausted": false,
+        "remaining_ratio": null,
+        "last_status": 200
+      },
+      {
+        "scope": "Cloudflare::a86c256c3a4b",
+        "circuit": "closed",
+        "category": null,
+        "retry_after_seconds": 0.0,
+        "reason": "not yet observed",
+        "exhausted": false,
+        "remaining_ratio": null,
+        "last_status": 200
+      },
+      {
+        "scope": "Gemini::686c1eb68c95",
+        "circuit": "half_open",
+        "category": "rate_limit_temporary",
+        "retry_after_seconds": 0.0,
+        "reason": "temporary provider error HTTP 503",
+        "exhausted": false,
+        "remaining_ratio": null,
+        "last_status": 503
+      },
+      {
+        "scope": "Groq::d37dcb776c4a",
+        "circuit": "closed",
+        "category": null,
+        "retry_after_seconds": 0.0,
+        "reason": "RPD 999/1000, TPM 3710/8000",
+        "exhausted": false,
+        "remaining_ratio": 0.46375,
+        "last_status": 200
+      },
+      {
+        "scope": "OpenRouterAccount::0baf2d3a933f",
+        "circuit": "closed",
+        "category": null,
+        "retry_after_seconds": 0.0,
+        "reason": "not yet observed",
+        "exhausted": false,
+        "remaining_ratio": null,
+        "last_status": null
+      },
+      {
+        "scope": "OpenRouterKey::d4b3058318bf",
+        "circuit": "closed",
+        "category": null,
+        "retry_after_seconds": 0.0,
+        "reason": "$100 of $100 remaining",
+        "exhausted": false,
+        "remaining_ratio": 1.0,
+        "last_status": 200
+      },
+      {
+        "scope": "OpenRouterModel::3b9040735193",
+        "circuit": "closed",
+        "category": null,
+        "retry_after_seconds": 0.0,
+        "reason": "not yet observed",
+        "exhausted": false,
+        "remaining_ratio": null,
+        "last_status": null
+      },
+      {
+        "scope": "OpenRouterModel::f96f1282cfcb",
+        "circuit": "closed",
+        "category": null,
+        "retry_after_seconds": 0.0,
+        "reason": "not yet observed",
+        "exhausted": false,
+        "remaining_ratio": null,
+        "last_status": null
+      },
+      {
+        "scope": "deepseek::shared",
+        "circuit": "half_open",
+        "category": "quota_exhausted",
+        "retry_after_seconds": 0.0,
+        "reason": "payment/credit/quota exhausted (HTTP 402)",
+        "exhausted": true,
+        "remaining_ratio": 0.0,
+        "last_status": 402
+      }
+    ],
+    "quota_circuits": [
+      {
+        "scope": "Cloudflare::8ae813dd6e84",
+        "state": "closed",
+        "category": null,
+        "reason": "not yet observed",
+        "retry_after_seconds": 0.0
+      },
+      {
+        "scope": "Cloudflare::a86c256c3a4b",
+        "state": "closed",
+        "category": null,
+        "reason": "not yet observed",
+        "retry_after_seconds": 0.0
+      },
+      {
+        "scope": "Gemini::686c1eb68c95",
+        "state": "half_open",
+        "category": "rate_limit_temporary",
+        "reason": "temporary provider error HTTP 503",
+        "retry_after_seconds": 0.0
+      },
+      {
+        "scope": "Groq::d37dcb776c4a",
+        "state": "closed",
+        "category": null,
+        "reason": "RPD 999/1000, TPM 3710/8000",
+        "retry_after_seconds": 0.0
+      },
+      {
+        "scope": "OpenRouterAccount::0baf2d3a933f",
+        "state": "closed",
+        "category": null,
+        "reason": "not yet observed",
+        "retry_after_seconds": 0.0
+      },
+      {
+        "scope": "OpenRouterKey::d4b3058318bf",
+        "state": "closed",
+        "category": null,
+        "reason": "$100 of $100 remaining",
+        "retry_after_seconds": 0.0
+      },
+      {
+        "scope": "OpenRouterModel::3b9040735193",
+        "state": "closed",
+        "category": null,
+        "reason": "not yet observed",
+        "retry_after_seconds": 0.0
+      },
+      {
+        "scope": "OpenRouterModel::f96f1282cfcb",
+        "state": "closed",
+        "category": null,
+        "reason": "not yet observed",
+        "retry_after_seconds": 0.0
+      },
+      {
+        "scope": "deepseek::shared",
+        "state": "half_open",
+        "category": "quota_exhausted",
+        "reason": "payment/credit/quota exhausted (HTTP 402)",
+        "retry_after_seconds": 0.0
+      }
+    ],
+    "visual_readiness": {
+      "stage": "production start",
+      "checked_at": "2026-12-01T15:10:31.483736+00:00",
+      "usable_routes": 5,
+      "usable": [
+        {
+          "provider": "Groq",
+          "route": "Groq key 1 (qwen/qwen3.8-27b)",
+          "probe": "ok",
+          "probe_detail": "credential and model answered"
+        },
+        {
+          "provider": "OpenRouter",
+          "route": "OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free)",
+          "probe": "ok",
+          "probe_detail": "credential accepted"
+        },
+        {
+          "provider": "Gemini",
+          "route": "Gemini key 1 (gemini-3.8-flash)",
+          "probe": "ok",
+          "probe_detail": "credential and model answered"
+        },
+        {
+          "provider": "Cloudflare",
+          "route": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)",
+          "probe": "ok",
+          "probe_detail": "token and account answered"
+        },
+        {
+          "provider": "Cloudflare",
+          "route": "Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)",
+          "probe": "ok",
+          "probe_detail": "token and account answered"
+        }
+      ],
+      "blocked": [],
+      "recoverable_routes": 0,
+      "capacity": [
+        {
+          "scope": "Cloudflare::8ae813dd6e84",
+          "circuit": "closed",
+          "category": null,
+          "retry_after_seconds": 0.0,
+          "reason": "not yet observed",
+          "exhausted": false,
+          "remaining_ratio": null,
+          "last_status": 200
+        },
+        {
+          "scope": "Cloudflare::a86c256c3a4b",
+          "circuit": "closed",
+          "category": null,
+          "retry_after_seconds": 0.0,
+          "reason": "not yet observed",
+          "exhausted": false,
+          "remaining_ratio": null,
+          "last_status": 200
+        },
+        {
+          "scope": "Gemini::686c1eb68c95",
+          "circuit": "closed",
+          "category": null,
+          "retry_after_seconds": 0.0,
+          "reason": "not yet observed",
+          "exhausted": false,
+          "remaining_ratio": null,
+          "last_status": 200
+        },
+        {
+          "scope": "Groq::d37dcb776c4a",
+          "circuit": "closed",
+          "category": null,
+          "retry_after_seconds": 0.0,
+          "reason": "RPD 999/1000, TPM 7985/8000",
+          "exhausted": false,
+          "remaining_ratio": 0.998125,
+          "last_status": 200
+        },
+        {
+          "scope": "OpenRouterAccount::0baf2d3a933f",
+          "circuit": "closed",
+          "category": null,
+          "retry_after_seconds": 0.0,
+          "reason": "not yet observed",
+          "exhausted": false,
+          "remaining_ratio": null,
+          "last_status": null
+        },
+        {
+          "scope": "OpenRouterKey::d4b3058318bf",
+          "circuit": "closed",
+          "category": null,
+          "retry_after_seconds": 0.0,
+          "reason": "not yet observed",
+          "exhausted": false,
+          "remaining_ratio": null,
+          "last_status": 200
+        },
+        {
+          "scope": "OpenRouterModel::f96f1282cfcb",
+          "circuit": "closed",
+          "category": null,
+          "retry_after_seconds": 0.0,
+          "reason": "not yet observed",
+          "exhausted": false,
+          "remaining_ratio": null,
+          "last_status": null
+        }
+      ],
+      "job_budgets": {
+        "research": 1,
+        "script_generation": 1,
+        "fact_checking": 1,
+        "visual_verification": 3,
+        "crop_planning": 2
+      }
+    },
+    "visual_outage": null,
+    "visual_outage_policy": "isolate_scene",
+    "max_code_visual_share": 0.6,
+    "code_visual_share": null,
+    "visual_zero_verdicts": {},
+    "frame_image_limits": {
+      "groq": 3,
+      "openrouter": 4,
+      "gemini": 6,
+      "cloudflare": 1
+    },
+    "job_route_budgets": {
+      "research": 1,
+      "script_generation": 1,
+      "fact_checking": 1,
+      "visual_verification": 3,
+      "crop_planning": 2
+    }
+  }
+}

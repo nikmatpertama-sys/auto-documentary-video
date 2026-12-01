@@ -1,0 +1,80 @@
+Markdown cleanup: no generated upgrade/validation files found.
+Visual readiness (production start): 5 usable route(s).
+  + Groq key 1 (qwen/qwen3.8-27b): credential and model answered
+  + OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free): credential accepted
+  + Gemini key 1 (gemini-3.8-flash): credential and model answered
+  + Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): token and account answered
+  + Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): token and account answered
+Pipeline stage started: research
+1/8 Researching credible sources for: paus biru
+Research complete: 4 source article(s) stored in research.json.
+Pipeline stage started: documentary_plan_generation
+2/8 Generating documentary plan from the research material...
+Quota-aware routing snapshot:
+  - Groq key 1: 99.8% measured (RPD 999/1000, TPM 7985/8000)
+  - OpenRouter key 1: 100.0% measured ($100 of $100 remaining)
+  - Gemini key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - DeepSeek key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1
+Quota-aware selection: OpenRouter key 1 (best currently known capacity).
+OpenRouter key 1: OpenRouter returned an unreadable response: Provider response did not contain a complete JSON object.; body={'id': 'gen-1796137834-szKt2wsnwdD8lTEFQBOL', 'object': 'chat.completion', 'created': 1796137834, 'model': 'liquid/lfm-3-1.7b:free', 'provider': 'Liquid', 'system_fingerprint': None, 'service_tier': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': 'We need to write a single JSON object per the specification. The user gave a massive prompt about "MASTER PROMPT — PROFESSIONAL DOCUMENTARY SCRIPTWRITER". We must produce exactly one valid JSON object with fields: title, hook, script, scenes (array). Each scene has narration, visual_query, visual_queries (arr
+Rechecking provider availability and ranking the remaining routes...
+Quota-aware routing snapshot:
+  - Groq key 1: 99.8% measured (RPD 999/1000, TPM 7985/8000)
+  - Gemini key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - DeepSeek key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Groq key 1
+Quota-aware selection: Groq key 1 (best currently known capacity).
+Groq key 1: Groq returned an unreadable response: Provider response did not contain a complete JSON object.; body={'id': 'chatcmpl-03c640fa-bf25-4edc-8fac-4b3defed181e', 'object': 'chat.completion', 'created': 1796137886, 'model': 'openai/gpt-oss-120b', 'choices': [{'index': 0, 'message': {'role': 'assistant', 'content': '{\n  "title": "The Gentle Giant of the Ocean",\n  "hook": "What creature can outsize a school bus and still whisper?",\n  "script": "What creature can outsize a school bus and still whisper? The blue whale, Balaenoptera musculus, stretches over thirty meters and can weigh more than one hundred eighty tons, making it the largest animal ever known. Its sleek, grey‑blue back contrasts with a lighter belly, a pattern that helps it blend in the deep ocean. Scientists recognize at least thre
+Rechecking provider availability and ranking the remaining routes...
+Quota-aware routing snapshot:
+  - Gemini key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - DeepSeek key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Gemini key 1
+Quota-aware selection: Gemini key 1 (best currently known capacity).
+Temporary AI service issue; retrying once in 5s...
+Gemini key 1: Gemini HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
+Rechecking provider availability and ranking the remaining routes...
+Quota-aware routing snapshot:
+  - DeepSeek key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: DeepSeek key 1
+Quota-aware selection: DeepSeek key 1 (best currently known capacity).
+DeepSeek key 1: DeepSeek HTTP 402: {"error":{"message":"Insufficient Balance (request_id: 34fe105b-ba8b-4eb9-b47f-6dd48b6ede61)","type":"insufficient_balance_error","param":null,"code":"insufficient_balance_error"}}
+Rechecking provider availability and ranking the remaining routes...
+Quota-aware routing snapshot:
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 1
+Quota-aware selection: Cloudflare AI key pair 1 (best currently known capacity).
+Cloudflare AI key pair 1: Scene 4 narration is not an exact consecutive passage from the script. Regenerate the plan.
+Rechecking provider availability and ranking the remaining routes...
+Quota-aware routing snapshot:
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 2
+Quota-aware selection: Cloudflare AI key pair 2 (best currently known capacity).
+Closing CTA added to the final scene: Keep going with the playlist The Bigger Picture in 1 Minute.
+Cloudflare AI key pair 2: Scene 4 narration is not an exact consecutive passage from the script. Regenerate the plan.
+Traceback (most recent call last):
+  File "/home/runner/work/auto-documentary-video/auto-documentary-video/main.py", line 11461, in run_with_diagnostics
+    main()
+  File "/home/runner/work/auto-documentary-video/auto-documentary-video/main.py", line 11157, in main
+    plan = gemini_plan(TOPIC, research_brief=research_data.get("brief"))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/auto-documentary-video/auto-documentary-video/main.py", line 1966, in gemini_plan
+    raise RuntimeError("All configured AI providers failed:\n- " + "\n- ".join(errors))
+RuntimeError: All configured AI providers failed:
+- OpenRouter key 1: OpenRouter returned an unreadable response: Provider response did not contain a complete JSON object.; body={'id': 'gen-1796137834-szKt2wsnwdD8lTEFQBOL', 'object': 'chat.completion', 'created': 1796137834, 'model': 'liquid/lfm-3-1.7b:free', 'provider': 'Liquid', 'system_fingerprint': None, 'service_tier': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': 'We need to write a single JSON object per the specification. The user gave a massive prompt about "MASTER PROMPT — PROFESSIONAL DOCUMENTARY SCRIPTWRITER". We must produce exactly one valid JSON object with fields: title, hook, script, scenes (array). Each scene has narration, visual_query, visual_queries (arr
+- Groq key 1: Groq returned an unreadable response: Provider response did not contain a complete JSON object.; body={'id': 'chatcmpl-03c640fa-bf25-4edc-8fac-4b3defed181e', 'object': 'chat.completion', 'created': 1796137886, 'model': 'openai/gpt-oss-120b', 'choices': [{'index': 0, 'message': {'role': 'assistant', 'content': '{\n  "title": "The Gentle Giant of the Ocean",\n  "hook": "What creature can outsize a school bus and still whisper?",\n  "script": "What creature can outsize a school bus and still whisper? The blue whale, Balaenoptera musculus, stretches over thirty meters and can weigh more than one hundred eighty tons, making it the largest animal ever known. Its sleek, grey‑blue back contrasts with a lighter belly, a pattern that helps it blend in the deep ocean. Scientists recognize at least thre
+- Gemini key 1: Gemini HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
+- DeepSeek key 1: DeepSeek HTTP 402: {"error":{"message":"Insufficient Balance (request_id: 34fe105b-ba8b-4eb9-b47f-6dd48b6ede61)","type":"insufficient_balance_error","param":null,"code":"insufficient_balance_error"}}
+- Cloudflare AI key pair 1: Scene 4 narration is not an exact consecutive passage from the script. Regenerate the plan.
+- Cloudflare AI key pair 2: Scene 4 narration is not an exact consecutive passage from the script. Regenerate the plan.
+Markdown cleanup: no generated upgrade/validation files found.
