@@ -74,6 +74,79 @@ def last_sentence(script):
     return sentences[-1] if sentences else ""
 
 
+def sentence_key(text):
+    """Comparison key for a spoken line: case, punctuation and spacing ignored."""
+    return " ".join(
+        re.sub(r"[^0-9a-z\u00c0-\u024f]+", " ", str(text or "").lower()).split()
+    )
+
+
+def repeated_sentences(sentences):
+    """Lines that appear more than once, longest first.
+
+    A line spoken twice is the audio defect this guards against: the narration
+    is generated sentence by sentence, so a duplicated sentence is literally
+    recorded twice.
+    """
+    counts = {}
+    for sentence in sentences:
+        key = sentence_key(sentence)
+        if len(key.split()) < 3:
+            continue
+        counts[key] = counts.get(key, 0) + 1
+    repeated = [key for key, count in counts.items() if count > 1]
+    return sorted(repeated, key=len, reverse=True)
+
+
+def playlist_cta_count(script):
+    """How many sentences of the narration point at the playlist."""
+    return sum(1 for sentence in split_sentences(script) if is_cta_sentence(sentence))
+
+
+def dedupe_narration(narrations):
+    """Remove sentences that would be spoken more than once.
+
+    Returns ``(narrations, removed_sentences, scenes_with_kept_duplicates)``.
+    A scene whose entire narration repeats is kept as-is (its timing and its
+    visual depend on it) and reported, because dropping it would leave an empty
+    scene that the renderer cannot time.
+    """
+    narrations = [str(item or "").strip() for item in narrations]
+    seen = set()
+    cleaned = []
+    removed = []
+    kept_duplicate_scenes = []
+    for index, narration in enumerate(narrations):
+        kept = []
+        for sentence in split_sentences(narration):
+            key = sentence_key(sentence)
+            if key and key in seen:
+                removed.append(sentence)
+                continue
+            if key:
+                seen.add(key)
+            kept.append(sentence)
+        text = " ".join(kept).strip()
+        if not text:
+            text = narration
+            if narration:
+                kept_duplicate_scenes.append(index + 1)
+                key = sentence_key(narration)
+                if key:
+                    seen.add(key)
+        cleaned.append(text)
+    return cleaned, removed, kept_duplicate_scenes
+
+
+def _cta_info(text, source, removed_duplicates, kept_duplicate_scenes):
+    return {
+        "text": text,
+        "source": source,
+        "removed_duplicate_sentences": list(removed_duplicates or []),
+        "scenes_with_kept_duplicates": list(kept_duplicate_scenes or []),
+    }
+
+
 def build_cta(language, topic=None, seed=None):
     """Pick a natural, varied CTA in the narration's language.
 
@@ -122,6 +195,25 @@ def enforce_cta(narrations, language, topic=None, seed=None):
     if not narrations:
         return narrations, {"text": "", "source": "missing"}
 
+    # A repeated sentence is spoken twice because the voice-over is generated
+    # sentence by sentence, and a repeated closing line is the worst case: the
+    # CTA is heard again over the end of the film. De-duplicate first, then
+    # apply the one-CTA rule to the remaining narration.
+    narrations, removed_duplicates, kept_duplicate_scenes = dedupe_narration(narrations)
+    if removed_duplicates:
+        print(
+            "Narration de-duplication removed "
+            f"{len(removed_duplicates)} repeated sentence(s): "
+            + " | ".join(item[:80] for item in removed_duplicates[:3])
+        )
+    if kept_duplicate_scenes:
+        print(
+            "Narration warning: scene(s) "
+            + ", ".join(str(item) for item in kept_duplicate_scenes)
+            + " repeated themselves completely; one line was kept so the scene "
+            "still has narration, and the visual will not repeat the same clip. "
+        )
+
     script = " ".join(narrations).strip()
     if ends_with_cta(script):
         final = last_sentence(script)
@@ -137,10 +229,14 @@ def enforce_cta(narrations, language, topic=None, seed=None):
             cleaned.append(" ".join(kept).strip() or narration)
         if cleaned and final not in split_sentences(cleaned[-1]):
             cleaned[-1] = f"{cleaned[-1].rstrip()} {final}".strip()
-        return cleaned, {"text": final, "source": "script"}
+        return cleaned, _cta_info(
+            final, "script", removed_duplicates, kept_duplicate_scenes
+        )
 
     cleaned = [strip_cta_sentences(item) for item in narrations]
     cleaned = [item for item in cleaned if item] or narrations
     cta = build_cta(language, topic=topic, seed=seed)
     cleaned[-1] = f"{cleaned[-1].rstrip()} {cta}".strip()
-    return cleaned, {"text": cta, "source": "appended"}
+    return cleaned, _cta_info(
+        cta, "appended", removed_duplicates, kept_duplicate_scenes
+    )

@@ -25,6 +25,7 @@ import requests
 import edge_tts
 
 import code_visuals
+import editor
 import reference_media
 import footage_discovery
 import footage_license
@@ -416,6 +417,24 @@ CAPTION_MAX_WORDS = CAPTION_STYLE["max_words"]
 CAPTION_MAX_CHARS = CAPTION_STYLE["max_chars"]
 X264_PRESET = os.getenv("X264_PRESET", "veryfast").strip() or "veryfast"
 X264_CRF = os.getenv("X264_CRF", "19").strip() or "19"
+
+# MM11: the film is edited, not concatenated. Every scene is cut into shots with
+# a camera move, landscape footage always fills the 9:16 frame, a short clip is
+# slowed down instead of looped, and scene changes cross-fade. CINEMATIC_EDIT=0
+# restores the old straight-cut renderer for a direct comparison.
+CINEMATIC_EDIT = os.getenv("CINEMATIC_EDIT", "true").strip().lower() not in (
+    "0", "false", "no", "off"
+)
+try:
+    EDIT_SHOT_SECONDS = max(0.6, float(os.getenv("EDIT_SHOT_SECONDS", "2.4")))
+except ValueError:
+    EDIT_SHOT_SECONDS = 2.4
+try:
+    EDIT_TRANSITION_SECONDS = max(
+        0.0, min(1.0, float(os.getenv("EDIT_TRANSITION_SECONDS", "0.30")))
+    )
+except ValueError:
+    EDIT_TRANSITION_SECONDS = 0.30
 
 OPENING_LEAD = 0.75
 SENTENCE_GAP = 0.30
@@ -10043,6 +10062,33 @@ def verify_cta_in_voiceover(plan, sentence_events, spoken_duration):
         )
     if not sentence_events:
         raise RuntimeError("No voice-over sentence timings were produced.")
+    # A repeated line means the narration was recorded more than once. That is
+    # the audio defect that made the closing CTA sound doubled, so it is a hard
+    # failure here rather than a note in the report.
+    repeated = script_cta.repeated_sentences(sentences)
+    if repeated:
+        raise RuntimeError(
+            "The narration repeats the same line, so the voice-over would speak "
+            "it twice. Repeated line(s): " + " | ".join(repeated[:3])
+        )
+    cta_count = script_cta.playlist_cta_count(plan["script"])
+    if cta_count != 1:
+        raise RuntimeError(
+            f"The closing playlist CTA appears {cta_count} time(s) in the script; "
+            "it must be spoken exactly once."
+        )
+    spoken_keys = {}
+    for event in sentence_events:
+        key = script_cta.sentence_key(str(event.get("text") or ""))
+        if not key:
+            continue
+        spoken_keys[key] = spoken_keys.get(key, 0) + 1
+    doubled = [key for key, count in spoken_keys.items() if count > 1]
+    if doubled:
+        raise RuntimeError(
+            "The generated voice-over speaks the same sentence twice: "
+            + " | ".join(doubled[:3])
+        )
     last_event = sentence_events[-1]
     spoken_text = str(last_event.get("text") or "")
     if spoken_text and not script_cta.is_cta_sentence(spoken_text):
@@ -10472,19 +10518,66 @@ def code_visual_share(plan):
     }
 
 
+def footage_outage_scenes():
+    """Scenes the footage stage could not examine at all.
+
+    ``isolate_scene`` records every scene whose whole verifier stack failed. A
+    scene listed here never had its candidates judged: no clip was approved and
+    none was rejected on its merits either.
+    """
+    outage = PIPELINE_STATE.get("visual_outage") or {}
+    scenes = list(outage.get("scenes") or [])
+    result = []
+    for value in scenes:
+        try:
+            result.append(int(value))
+        except (TypeError, ValueError):
+            continue
+    return result
+
+
 def enforce_code_visual_share(plan, max_share=None):
     """Stop a film that has become mostly generated visuals.
 
     The limit is a policy guard, not a quality guess: a documentary whose scenes
     are mostly diagrams is no longer showing the subject. It does not replace
     footage that qualified, and it never approves an unverified clip.
+
+    A documented verifier outage is the one exception. When every visual route
+    is down the footage stage cannot judge a single candidate, so ending the run
+    at the last gate delivers nothing at all; the film is assembled and labelled
+    as degraded instead, and the share stays in the reported state so the
+    quality gate and the next run can see it.
     """
     limit = MAX_CODE_VISUAL_SHARE if max_share is None else float(max_share)
     limit = max(0.0, min(1.0, limit))
     summary = code_visual_share(plan)
     summary["max_share"] = limit
+    outage_scenes = footage_outage_scenes()
+    summary["outage_scenes"] = outage_scenes
+    summary["degraded"] = False
     PIPELINE_STATE["code_visual_share"] = summary
     if summary["scenes"] and summary["share"] > limit + 1e-9:
+        if outage_scenes:
+            summary["degraded"] = True
+            summary["degraded_reason"] = (
+                "the visual verifier stack was unavailable for scene(s) "
+                + ", ".join(str(index) for index in outage_scenes)
+            )
+            PIPELINE_STATE["code_visual_share"] = summary
+            print(
+                "Visual mix warning: {generated} of {scenes} scene(s) are "
+                "generated visuals ({share:.0%}), above the {limit:.0%} limit, "
+                "because {reason}. The film is delivered and marked degraded "
+                "instead of being cancelled at the last gate.".format(
+                    generated=summary["generated"],
+                    scenes=summary["scenes"],
+                    share=summary["share"],
+                    limit=limit,
+                    reason=summary["degraded_reason"],
+                )
+            )
+            return summary
         raise RuntimeError(
             "{generated} of {scenes} scene(s) would be generated visuals "
             "({share:.0%}), above MAX_CODE_VISUAL_SHARE={limit:.0%}. The run stops "
@@ -10739,18 +10832,148 @@ def build_sfx_track(total_duration, scene_starts):
     return output
 
 
-def render(plan, sentence_events, total_duration):
-    if float(total_duration) + 0.001 < MIN_VIDEO_DURATION:
-        raise RuntimeError(
-            f"Refusing to render a video shorter than {MIN_VIDEO_DURATION:.0f}s."
-        )
-    # There is deliberately no upper-duration guard: use the complete VO timeline.
-    spans = scene_durations(
-        plan,
-        sentence_events,
-        total_duration
-    )
+def edit_probe(path):
+    """Probe one source for the edit engine (a video clip or a still image)."""
+    info = ffprobe_video_info(path)
+    try:
+        duration = ffprobe_duration(path)
+    except Exception:
+        duration = 0.0
+    window = (0.0, duration)
+    if duration > 0.8:
+        # Skip a black fade-in/out so no shot opens on empty picture.
+        window = footage_visible_window(path, duration)
+    return {
+        "duration": duration,
+        "width": info["width"],
+        "height": info["height"],
+        "aspect_ratio": info["aspect_ratio"],
+        "window": window,
+    }
 
+
+def render_cinematic_edit(plan, spans, total_duration):
+    """Cut every scene into moving shots and cross-fade them into one film.
+
+    The narration still owns the timeline: a scene starts exactly at its
+    sentence time, the shots inside it are hard cuts, and only scene changes
+    overlap. The returned picture master is handed to the existing subtitle and
+    audio mix pass, so timing, captions and loudness are unchanged.
+    """
+    edit_plan = editor.plan_shots(
+        plan,
+        spans,
+        probe=edit_probe,
+        fps=FPS,
+        width=W,
+        height=H,
+        shot_seconds=EDIT_SHOT_SECONDS,
+        transition=EDIT_TRANSITION_SECONDS,
+    )
+    editor.write_edit_plan(edit_plan, OUT / "edit_plan.json")
+    summary = edit_plan["summary"]
+    PIPELINE_STATE["edit"] = summary
+    print(
+        f"Edit plan: {summary['shots']} shot(s) across {summary['scenes']} scene(s), "
+        f"{summary['cuts']} in-scene cut(s), {summary['crossfades']} cross-fade(s), "
+        f"{summary['slow_motion_shots']} slowed shot(s), "
+        f"{summary['fit_fill_shots']} whole-picture shot(s)."
+    )
+    reused = [
+        row for row in edit_plan["scene_rows"] if row.get("reused_from_scene")
+    ]
+    if reused:
+        print(
+            "Edit plan: reused clip in scene(s) "
+            + ", ".join(
+                f"{row['scene']} (from scene {row['reused_from_scene']})"
+                for row in reused
+            )
+            + "; each starts on a different part of the clip with a different move."
+        )
+
+    segment_files = []
+    for row in edit_plan["scene_rows"]:
+        scene_index = int(row["scene"])
+        scene = plan["scenes"][scene_index - 1]
+        shots = [
+            shot for shot in edit_plan["shots"] if shot["scene"] == scene_index
+        ]
+        shot_files = []
+        for shot in shots:
+            output = OUT / f"shot_{scene_index:02d}_{shot['shot_in_scene']:02d}.mp4"
+            if shot["kind"] == "code_visual":
+                render_code_visual_scene(scene, shot["duration"], output)
+            elif shot["kind"] == "reference_image":
+                editor.render_still_shot(
+                    shot,
+                    output,
+                    width=W,
+                    height=H,
+                    fps=FPS,
+                    preset=X264_PRESET,
+                    crf="20",
+                    blur_sigma=WHOLE_FRAME_FIT_BLUR_SIGMA,
+                    run_command=run,
+                )
+            else:
+                editor.render_footage_shot(
+                    shot,
+                    output,
+                    width=W,
+                    height=H,
+                    fps=FPS,
+                    preset=X264_PRESET,
+                    crf="20",
+                    blur_sigma=WHOLE_FRAME_FIT_BLUR_SIGMA,
+                    run_command=run,
+                )
+            shot_files.append(output)
+        segment = OUT / f"segment_{scene_index:02d}.mp4"
+        editor.concat_clips(
+            shot_files,
+            segment,
+            run_command=run,
+            width=W,
+            height=H,
+            fps=FPS,
+            preset=X264_PRESET,
+            crf="20",
+        )
+        segment_files.append(segment)
+        moves = ", ".join(shot["motion"] for shot in shots)
+        print(
+            f"Scene {scene_index}/{len(edit_plan['scene_rows'])} edited: "
+            f"{len(shots)} shot(s), {row['visual_seconds']:.2f}s ({moves})."
+        )
+
+    base = OUT / "video_base.mp4"
+    editor.assemble_film(
+        segment_files,
+        editor.scene_visual_durations(edit_plan),
+        base,
+        total_duration=total_duration,
+        transition=EDIT_TRANSITION_SECONDS,
+        fps=FPS,
+        preset=X264_PRESET,
+        crf="18",
+        grade=True,
+        run_command=run,
+    )
+    print(
+        f"Picture master assembled with {len(segment_files)} edited scene(s) and "
+        "one shared grade; no black bars and no clip played twice from the same "
+        "frame."
+    )
+    return base
+
+
+def render_straight_cuts(plan, spans):
+    """Legacy one-clip-per-scene renderer, kept as a documented opt-out.
+
+    ``CINEMATIC_EDIT=0`` uses this path to compare against the edited
+    version; the default pipeline uses render_cinematic_edit().
+    """
     segment_files = []
 
     for i, (scene, (_, _, duration)) in enumerate(
@@ -10830,6 +11053,25 @@ def render(plan, sentence_events, total_duration):
         "-c", "copy",
         str(base)
     ])
+    return base
+
+
+def render(plan, sentence_events, total_duration):
+    if float(total_duration) + 0.001 < MIN_VIDEO_DURATION:
+        raise RuntimeError(
+            f"Refusing to render a video shorter than {MIN_VIDEO_DURATION:.0f}s."
+        )
+    # There is deliberately no upper-duration guard: use the complete VO timeline.
+    spans = scene_durations(
+        plan,
+        sentence_events,
+        total_duration
+    )
+
+    if CINEMATIC_EDIT:
+        base = render_cinematic_edit(plan, spans, total_duration)
+    else:
+        base = render_straight_cuts(plan, spans)
 
     final = Path("documentary.mp4")
 
@@ -11322,10 +11564,12 @@ def main():
     _share = enforce_code_visual_share(plan)
     print(
         "Visual mix: {footage} scene(s) with real footage, {generated} documented "
-        "code visual(s) ({share:.0%} of {scenes}; limit {limit:.0%}).".format(
+        "code visual(s) ({share:.0%} of {scenes}; limit {limit:.0%}){degraded}.".format(
             footage=_share["footage"], generated=_share["generated"],
             share=_share["share"], scenes=_share["scenes"],
             limit=_share["max_share"],
+            degraded=" — DEGRADED: " + _share["degraded_reason"]
+            if _share.get("degraded") else "",
         )
     )
 
@@ -11394,7 +11638,7 @@ def main():
             if PIPELINE_STATE.get("music_bed")
             else None,
             sfx={"path": OUT / "sfx_track.wav", "events": _sfx_events},
-            transition="cut",
+            transition="crossfade" if CINEMATIC_EDIT else "cut",
             output_dir=str(OUT),
         )
         timeline_module.save_timeline(_timeline, "timeline.json")

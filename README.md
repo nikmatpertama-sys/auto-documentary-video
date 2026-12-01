@@ -19,6 +19,55 @@ MM6 details are documented in [`MM6_RELEASE_NOTES.md`](MM6_RELEASE_NOTES.md);
 the MM7 production-failure fixes are in
 [`MM7_RELEASE_NOTES.md`](MM7_RELEASE_NOTES.md).
 
+## MM11 — the film is edited, not concatenated
+
+A delivered run looked like raw footage with narration on top: one static clip
+per scene, hard joins between clips of different aspect ratios, a clip that
+restarted from its first frame, and a closing CTA that could be heard twice.
+`editor.py` replaces that concatenation with an edit.
+
+- **Shot planning** (`editor.plan_shots`, `edit_plan.json`): a scene is cut into
+  1–5 shots of about 2.4 s (`EDIT_SHOT_SECONDS`), each starting at a different
+  point of its clip. Consecutive shots alternate shot size (a 6 % punch-in) and
+  a camera move — push in, pull out, pan left/right, drift — so the picture is
+  never a frozen frame for six seconds. The first shot of the film is always a
+  push in, and a reused clip starts on a different frame with a different move.
+- **A short clip is slowed, never looped.** When the approved clip is shorter
+  than its shot, its playback is ramped down (to 0.35x at most) instead of being
+  restarted from its first frame inside the shot.
+- **One aspect treatment per film.** Every shot fills 1080x1920: landscape
+  footage is covered (subject-biased when a verified crop plan exists), and a
+  picture genuinely wider than 9:16 — or a credited still, which the old code
+  shadowed from its own render branch — is shown whole on a soft blurred fill of
+  itself. No black bars, no 16:9/9:16 mix. The legacy straight-cut renderer
+  keeps the dark plate documented in MM10; `CINEMATIC_EDIT=0` selects it.
+- **Real cutting grammar.** Shots inside a scene are hard cuts; scene changes
+  are a 0.30 s cross-fade (`EDIT_TRANSITION_SECONDS`) whose overlap is added to
+  the picture, so scene *k* still starts exactly at its narration time. One
+  grade (`eq` + gentle unsharp) is applied to the assembled master so every
+  source looks like it belongs to the same film.
+- **The CTA is spoken once.** `script_cta.dedupe_narration` removes sentences
+  that would be recorded twice before the CTA rule runs, and
+  `verify_cta_in_voiceover` now fails the run when the script repeats a line,
+  when the playlist CTA appears more than once, or when the generated
+  voice-over speaks the same sentence twice. This is the audio defect that made
+  the closing line sound doubled.
+
+Switches: `CINEMATIC_EDIT` (default `true`; `false` restores the old renderer),
+`EDIT_SHOT_SECONDS` (default `2.4`), `EDIT_TRANSITION_SECONDS` (default `0.30`).
+`edit_plan.json` records every shot, its source, in-point, speed, camera move,
+fill mode and transition for audit and re-render.
+
+**A verifier outage no longer cancels the film.** `MAX_CODE_VISUAL_SHARE` (60 %)
+still stops a film that is mostly diagrams when the footage stage *could* judge
+candidates, because a documentary without its subject is not a documentary. The
+one exception is a documented outage: when `isolate_scene` recorded that every
+visual route failed for a scene, no clip was approved *or* rejected on its
+merits, so `enforce_code_visual_share` assembles the film anyway and marks it
+`degraded` (with the scene list and the reason) in `code_visual_share`, the stage
+report and the run log instead of failing at the last gate with nothing
+delivered. Real footage is still never approved without an AI verdict.
+
 ## MM7 — production failure fixes
 
 - **Research relevance:** search hits are scored before use. A hit whose *title*

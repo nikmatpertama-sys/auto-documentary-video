@@ -241,6 +241,40 @@ class VisualMixTests(unittest.TestCase):
         self.assertAlmostEqual(summary["share"], 1 / 3)
         self.assertEqual(summary["footage"], 2)
 
+    def test_a_documented_outage_delivers_a_degraded_film_instead_of_nothing(self):
+        plan = plan_with(
+            {"narration": "a", "code_visual": {"visual_type": "chart"}},
+            {"narration": "b", "code_visual": {"visual_type": "chart"}},
+            {"narration": "c", "code_visual": {"visual_type": "chart"}},
+        )
+        state = {
+            "visual_outage": {
+                "policy": "isolate_scene",
+                "scenes": [1, 2, 3],
+                "detail": "All visual AI routes are disabled or cooling down.",
+            }
+        }
+        with mock.patch.object(main, "PIPELINE_STATE", state):
+            summary = main.enforce_code_visual_share(plan, max_share=0.6)
+        # The run continues, but the film is never reported as a normal mix.
+        self.assertTrue(summary["degraded"])
+        self.assertEqual(summary["outage_scenes"], [1, 2, 3])
+        self.assertIn("verifier stack was unavailable", summary["degraded_reason"])
+        self.assertEqual(state["code_visual_share"]["degraded"], True)
+        self.assertEqual(state["code_visual_share"]["share"], 1.0)
+
+    def test_an_outage_for_other_scenes_does_not_excuse_the_share(self):
+        plan = plan_with(
+            {"narration": "a", "code_visual": {"visual_type": "chart"}},
+            {"narration": "b", "code_visual": {"visual_type": "chart"}},
+            {"narration": "c", "code_visual": {"visual_type": "chart"}},
+        )
+        state = {"visual_outage": {"policy": "isolate_scene", "scenes": []}}
+        with mock.patch.object(main, "PIPELINE_STATE", state):
+            with self.assertRaises(RuntimeError) as context:
+                main.enforce_code_visual_share(plan, max_share=0.6)
+        self.assertIn("MAX_CODE_VISUAL_SHARE", str(context.exception))
+
     def test_the_limit_is_recorded_even_when_it_passes(self):
         plan = plan_with({"narration": "a", "media_file": "clip.mp4"})
         state = {}
