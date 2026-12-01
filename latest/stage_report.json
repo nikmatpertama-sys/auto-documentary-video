@@ -1,74 +1,99 @@
 {
-  "status": "failed",
-  "current_stage": "voiceover_and_subtitle_generation",
+  "status": "completed",
+  "current_stage": "complete",
   "stages": [
     {
       "name": "research",
       "status": "completed",
-      "started_at_epoch": 1796143984.8247478,
-      "finished_at_epoch": 1796143988.0406249,
-      "duration_seconds": 3.22
+      "started_at_epoch": 1796146455.6412463,
+      "finished_at_epoch": 1796146458.3063354,
+      "duration_seconds": 2.67
     },
     {
       "name": "documentary_plan_generation",
       "status": "completed",
-      "started_at_epoch": 1796143988.0408492,
-      "finished_at_epoch": 1796144078.3953092,
-      "duration_seconds": 90.35
+      "started_at_epoch": 1796146458.3065708,
+      "finished_at_epoch": 1796146557.501165,
+      "duration_seconds": 99.19
     },
     {
       "name": "fact_checking",
       "status": "completed",
-      "started_at_epoch": 1796144078.3957012,
-      "finished_at_epoch": 1796144832.5237222,
-      "duration_seconds": 754.13
+      "started_at_epoch": 1796146557.5014904,
+      "finished_at_epoch": 1796147093.4490423,
+      "duration_seconds": 535.95
     },
     {
       "name": "voiceover_and_subtitle_generation",
-      "status": "failed",
-      "started_at_epoch": 1796144832.526422,
-      "finished_at_epoch": 1796146117.3864806,
-      "failure_type": "RuntimeError",
-      "failure_message": "Voice-over speaks 64.48s after script extension and a natural slower delivery; the format requires at least 70s of narration. The run is stopped rather than padding the timeline with silence or empty footage."
+      "status": "completed",
+      "started_at_epoch": 1796147093.4524593,
+      "finished_at_epoch": 1796147692.0704424,
+      "duration_seconds": 598.62
+    },
+    {
+      "name": "footage_search_download_and_visual_verification",
+      "status": "completed",
+      "started_at_epoch": 1796147692.0708244,
+      "finished_at_epoch": 1796147911.67787,
+      "duration_seconds": 219.61
+    },
+    {
+      "name": "video_rendering",
+      "status": "completed",
+      "started_at_epoch": 1796147911.6837313,
+      "finished_at_epoch": 1796148191.8561351,
+      "duration_seconds": 280.17
+    },
+    {
+      "name": "quality_control",
+      "status": "completed",
+      "started_at_epoch": 1796148191.954348,
+      "finished_at_epoch": 1796148214.0860028,
+      "duration_seconds": 22.13
     }
   ],
   "visual_readiness": {
-    "stage": "production start",
-    "checked_at": "2026-12-01T16:53:04.824577+00:00",
-    "usable_routes": 5,
+    "stage": "footage stage",
+    "checked_at": "2026-12-01T17:54:52.071332+00:00",
+    "usable_routes": 3,
     "usable": [
       {
         "provider": "Groq",
         "route": "Groq key 1 (qwen/qwen3.8-27b)",
-        "probe": "ok",
-        "probe_detail": "credential and model answered"
-      },
-      {
-        "provider": "OpenRouter",
-        "route": "OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free)",
-        "probe": "ok",
-        "probe_detail": "credential accepted"
-      },
-      {
-        "provider": "Gemini",
-        "route": "Gemini key 1 (gemini-3.8-flash)",
-        "probe": "ok",
-        "probe_detail": "credential and model answered"
+        "probe": "not_checked",
+        "probe_detail": "used the measurements recorded earlier in this run"
       },
       {
         "provider": "Cloudflare",
         "route": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)",
-        "probe": "ok",
-        "probe_detail": "token and account answered"
+        "probe": "not_checked",
+        "probe_detail": "used the measurements recorded earlier in this run"
       },
       {
         "provider": "Cloudflare",
         "route": "Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)",
-        "probe": "ok",
-        "probe_detail": "token and account answered"
+        "probe": "not_checked",
+        "probe_detail": "used the measurements recorded earlier in this run"
       }
     ],
-    "blocked": [],
+    "blocked": [
+      {
+        "provider": "OpenRouter",
+        "route": "OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free)",
+        "reason": "$100 of $100 remaining",
+        "category": null,
+        "circuit": "closed",
+        "retry_after_seconds": null
+      },
+      {
+        "provider": "Gemini",
+        "route": "Gemini key 1 (gemini-3.8-flash)",
+        "reason": "daily/period quota exhausted; the route stays unavailable until its reset",
+        "category": "quota_exhausted",
+        "circuit": "open",
+        "retry_after_seconds": 50707.9
+      }
+    ],
     "recoverable_routes": 0,
     "capacity": [
       {
@@ -93,32 +118,32 @@
       },
       {
         "scope": "Gemini::686c1eb68c95",
-        "circuit": "closed",
-        "category": null,
-        "retry_after_seconds": 0.0,
-        "reason": "not yet observed",
-        "exhausted": false,
-        "remaining_ratio": null,
-        "last_status": 200
+        "circuit": "open",
+        "category": "quota_exhausted",
+        "retry_after_seconds": 50707.9,
+        "reason": "daily/period quota exhausted; the route stays unavailable until its reset",
+        "exhausted": true,
+        "remaining_ratio": 0.0,
+        "last_status": 429
       },
       {
         "scope": "Groq::d37dcb776c4a",
         "circuit": "closed",
         "category": null,
         "retry_after_seconds": 0.0,
-        "reason": "RPD 999/1000, TPM 7985/8000",
+        "reason": "RPD 999/1000, TPM 3670/8000",
         "exhausted": false,
-        "remaining_ratio": 0.998125,
+        "remaining_ratio": 0.45875,
         "last_status": 200
       },
       {
         "scope": "OpenRouterAccount::0baf2d3a933f",
-        "circuit": "closed",
-        "category": null,
+        "circuit": "half_open",
+        "category": "quota_exhausted",
         "retry_after_seconds": 0.0,
-        "reason": "not yet observed",
-        "exhausted": false,
-        "remaining_ratio": null,
+        "reason": "OpenRouter free-model daily account quota exhausted",
+        "exhausted": true,
+        "remaining_ratio": 0.0,
         "last_status": null
       },
       {
@@ -126,10 +151,20 @@
         "circuit": "closed",
         "category": null,
         "retry_after_seconds": 0.0,
+        "reason": "$100 of $100 remaining",
+        "exhausted": false,
+        "remaining_ratio": 1.0,
+        "last_status": 429
+      },
+      {
+        "scope": "OpenRouterModel::3b9040735193",
+        "circuit": "closed",
+        "category": null,
+        "retry_after_seconds": 0.0,
         "reason": "not yet observed",
         "exhausted": false,
         "remaining_ratio": null,
-        "last_status": 200
+        "last_status": null
       },
       {
         "scope": "OpenRouterModel::f96f1282cfcb",
@@ -140,6 +175,26 @@
         "exhausted": false,
         "remaining_ratio": null,
         "last_status": null
+      },
+      {
+        "scope": "Speechify::0baf2d3a933f",
+        "circuit": "closed",
+        "category": null,
+        "retry_after_seconds": 0.0,
+        "reason": "not yet observed",
+        "exhausted": false,
+        "remaining_ratio": null,
+        "last_status": 200
+      },
+      {
+        "scope": "deepseek::shared",
+        "circuit": "half_open",
+        "category": "quota_exhausted",
+        "retry_after_seconds": 0.0,
+        "reason": "payment/credit/quota exhausted (HTTP 402)",
+        "exhausted": true,
+        "remaining_ratio": 0.0,
+        "last_status": 402
       }
     ],
     "job_budgets": {
@@ -151,15 +206,70 @@
     }
   },
   "scene_manifest": "output/scene_manifest.json",
-  "voice_narration_duration": 64.482,
+  "voice_narration_duration": 79.625,
   "voice_provider": "Speechify",
   "voice": "ken",
   "voice_model": "simba-3.5",
   "language": "en",
   "voiceover_manifest": "output/voiceover_manifest.json",
-  "failure": {
-    "error_type": "RuntimeError",
-    "error_message": "Voice-over speaks 64.48s after script extension and a natural slower delivery; the format requires at least 70s of narration. The run is stopped rather than padding the timeline with silence or empty footage.",
-    "finished_at_epoch": 1796146117.387606
+  "cta": "See the rest of the series in our playlist The Bigger Picture in 1 Minute.",
+  "cta_verification": {
+    "text": "See the rest of the series in our playlist The Bigger Picture in 1 Minute.",
+    "end": 79.625,
+    "source": "appended"
+  },
+  "footage_discovery": "footage_discovery.json",
+  "footage_verification": "footage_verification.json",
+  "unverified_scenes": [],
+  "visual_plan": {
+    "scenes": 4,
+    "tiers": {
+      "real_footage": 4
+    },
+    "code_visuals": 0,
+    "footage_scenes": 4
+  },
+  "code_visual_share": {
+    "scenes": 4,
+    "generated": 0,
+    "footage": 4,
+    "share": 0.0,
+    "max_share": 0.6,
+    "outage_scenes": [],
+    "degraded": false
+  },
+  "edit": {
+    "version": "mm11",
+    "shots": 20,
+    "scenes": 4,
+    "cuts": 16,
+    "transitions": 3,
+    "crossfades": 3,
+    "slow_motion_shots": 0,
+    "fit_fill_shots": 10,
+    "cover_fill_shots": 10,
+    "reused_sources": [],
+    "motions": {
+      "push_in": 4,
+      "pan_right": 4,
+      "pull_out": 4,
+      "pan_left": 4,
+      "drift": 4
+    }
+  },
+  "music_bed": true,
+  "sound_design": true,
+  "timeline": {
+    "duration": 79.925,
+    "fps": 30,
+    "resolution": "1080x1920",
+    "scenes": 4,
+    "footage_scenes": 4,
+    "code_visual_scenes": 0,
+    "voiceover_sentences": 10,
+    "subtitle_events": 45,
+    "sound_effects": 4,
+    "has_music": true,
+    "problems": []
   }
 }

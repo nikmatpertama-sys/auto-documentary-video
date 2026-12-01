@@ -1,0 +1,1288 @@
+{
+  "project_id": "paus biru",
+  "title": "The Blue Whale: Echoes of the Ocean’s Giant",
+  "topic": "",
+  "created_at": "2026-12-01T17:44:53.449868+00:00",
+  "updated_at": "2026-12-01T18:03:11.887323+00:00",
+  "version": 1,
+  "output_dir": "output",
+  "manifest_path": "output/scene_manifest.json",
+  "scenes": [
+    {
+      "narration": "The blue whale, Balaenoptera musculus, is a species of baleen whale and the largest marine mammal in the rorqual family Balaenopteridae.",
+      "visual_query": "blue whale surfacing in open ocean",
+      "visual_queries": [
+        "blue whale breaching near horizon",
+        "blue whale tail fluke emerging from water"
+      ],
+      "source_label": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Blue_whale",
+      "visual_type": "footage",
+      "sentence_start": 0,
+      "sentence_end": 0,
+      "project_id": "paus biru",
+      "scene_id": "scene-e3d730afce4a",
+      "scene_number": 1,
+      "order": 1,
+      "index": 0,
+      "status": "pending",
+      "content": {
+        "narration": "The blue whale, Balaenoptera musculus, is a species of baleen whale and the largest marine mammal in the rorqual family Balaenopteridae. They are filter feeders, and their diet consists almost exclusively of krill.",
+        "voiceover_range": {
+          "start": null,
+          "end": null
+        },
+        "visual_need": "blue whale surfacing in open ocean",
+        "visual_target": null,
+        "factual_context": null,
+        "visual_queries": [
+          "blue whale breaching near horizon",
+          "blue whale tail fluke emerging from water"
+        ],
+        "visual_research": {
+          "scene": null,
+          "subject": "blue whale surfacing in open ocean",
+          "entities": [
+            {
+              "name": "The Blue Whale",
+              "canonical": "the blue whale",
+              "type": "entity",
+              "matched": "the blue whale",
+              "aliases": [
+                "The Blue Whale"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            },
+            {
+              "name": "Echoes",
+              "canonical": "echoes",
+              "type": "entity",
+              "matched": "echoes",
+              "aliases": [
+                "Echoes"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            }
+          ],
+          "action": "migrate hunt",
+          "environment": "ocean",
+          "period": "1960s",
+          "period_terms": [
+            "1966",
+            "1960s",
+            "1960s archive footage"
+          ],
+          "shot_types": [
+            "wide"
+          ],
+          "needs": [
+            {
+              "id": "entity:the blue whale",
+              "label": "Subject: The Blue Whale",
+              "relation": "the named subject of the scene",
+              "queries": [
+                "The Blue Whale close up",
+                "The Blue Whale 1966"
+              ]
+            },
+            {
+              "id": "entity:echoes",
+              "label": "Subject: Echoes",
+              "relation": "the named subject of the scene",
+              "queries": [
+                "Echoes close up",
+                "Echoes 1966"
+              ]
+            },
+            {
+              "id": "action:migrate",
+              "label": "Visible action: migrate",
+              "relation": "what is happening in the scene, shown as an action",
+              "queries": [
+                "animal migration herd",
+                "birds flying in formation",
+                "blue whale surfacing in open ocean migrate"
+              ]
+            },
+            {
+              "id": "environment",
+              "label": "Setting: ocean",
+              "relation": "the environment around the scene's subject",
+              "queries": [
+                "ocean wide shot",
+                "ocean documentary footage"
+              ]
+            },
+            {
+              "id": "period_archive",
+              "label": "Period material: 1960s",
+              "relation": "archival material from the narrated period",
+              "queries": [
+                "blue whale surfacing in open ocean 1960s archive",
+                "1960s archive footage"
+              ]
+            }
+          ],
+          "keywords": [
+            "The Blue Whale",
+            "Echoes",
+            "blue",
+            "whale",
+            "surfacing",
+            "open",
+            "ocean"
+          ],
+          "disambiguation": [],
+          "negative_terms": [
+            "cartoon",
+            "animation",
+            "cgi",
+            "illustration",
+            "slideshow",
+            "logo",
+            "meme",
+            "video game",
+            "green screen",
+            "template"
+          ],
+          "alternatives": [
+            "blue whale breaching near horizon",
+            "blue whale tail fluke emerging from water"
+          ],
+          "source_preference": [
+            "Wikimedia Commons",
+            "Internet Archive",
+            "Openverse"
+          ],
+          "language": "en"
+        }
+      },
+      "discovery": {
+        "query_plan": [],
+        "providers": [],
+        "candidates": [],
+        "metadata": {},
+        "sources": []
+      },
+      "asset": {
+        "path": "output/footage/scene_01.mp4",
+        "hash": "a06ba56e3b60fd98f771b83f3a7a9c4bec33ea50e586e33dd2c9befae9c438de",
+        "duration": null,
+        "resolution": null,
+        "format": null,
+        "license": {
+          "status": "confirmed",
+          "name": "Creative Commons Attribution",
+          "url": "https://creativecommons.org/licenses/by/4.0/",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Baby_Humpback_Whale_in_Samaná,_Dominican_Republic.webm",
+          "provider": "Wikimedia Commons",
+          "provider_host": "commons.wikimedia.org",
+          "evidence": "CC BY-SA 4.0",
+          "attribution_required": true,
+          "attribution_text": "File:Baby Humpback Whale in Samaná, Dominican Republic.webm, Caballero1967, Wikimedia Commons, Creative Commons Attribution",
+          "reuse_allowed": true,
+          "commercial_use": true,
+          "modifications_allowed": true,
+          "family": "creative_commons",
+          "verification_status": "license_verified",
+          "credit": {
+            "source": "Wikimedia Commons",
+            "creator": "Caballero1967",
+            "title": "File:Baby Humpback Whale in Samaná, Dominican Republic.webm",
+            "page_url": "https://commons.wikimedia.org/wiki/File:Baby_Humpback_Whale_in_Samaná,_Dominican_Republic.webm",
+            "direct_url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Baby_Humpback_Whale_in_Saman%C3%A1%2C_Dominican_Republic.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "license_name": "Creative Commons Attribution",
+            "license_url": "https://creativecommons.org/licenses/by/4.0/",
+            "attribution": "File:Baby Humpback Whale in Samaná, Dominican Republic.webm, Caballero1967, Wikimedia Commons, Creative Commons Attribution",
+            "requires_attribution": true,
+            "verification_status": "license_verified",
+            "commercial_use": true,
+            "modifications_allowed": true
+          },
+          "checked": true,
+          "notes": "Explicit reusable licence named by the source."
+        },
+        "attribution": null,
+        "source": "Wikimedia Commons",
+        "source_url": "https://en.wikipedia.org/wiki/Blue_whale"
+      },
+      "verification": {
+        "status": "visual_verified",
+        "confidence": null,
+        "model": null,
+        "checked_at": null,
+        "evidence": null
+      },
+      "reframing": {
+        "method": null,
+        "crop_trajectory": null,
+        "bounding_boxes": null,
+        "fallback": null,
+        "validation_status": "not_required"
+      },
+      "timeline": {
+        "position": null,
+        "in_point": null,
+        "out_point": null,
+        "duration": null,
+        "voiceover_alignment": null,
+        "subtitle_timing": null,
+        "audio_placement": null
+      },
+      "diagnostics": {
+        "production_status": "pending",
+        "attempts": 0,
+        "last_error": null,
+        "recovery": null,
+        "updated_at": "2026-12-01T18:03:11.887281+00:00"
+      },
+      "created_at": "2026-12-01T17:44:53.449935+00:00",
+      "updated_at": "2026-12-01T18:03:11.887279+00:00",
+      "media_file": "output/footage/scene_01.mp4",
+      "visual_status": "visual_verified",
+      "crop_status": "not_required",
+      "selected_footage_source": "Wikimedia Commons",
+      "license_info": {
+        "status": "confirmed",
+        "name": "Creative Commons Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Baby_Humpback_Whale_in_Samaná,_Dominican_Republic.webm",
+        "provider": "Wikimedia Commons",
+        "provider_host": "commons.wikimedia.org",
+        "evidence": "CC BY-SA 4.0",
+        "attribution_required": true,
+        "attribution_text": "File:Baby Humpback Whale in Samaná, Dominican Republic.webm, Caballero1967, Wikimedia Commons, Creative Commons Attribution",
+        "reuse_allowed": true,
+        "commercial_use": true,
+        "modifications_allowed": true,
+        "family": "creative_commons",
+        "verification_status": "license_verified",
+        "credit": {
+          "source": "Wikimedia Commons",
+          "creator": "Caballero1967",
+          "title": "File:Baby Humpback Whale in Samaná, Dominican Republic.webm",
+          "page_url": "https://commons.wikimedia.org/wiki/File:Baby_Humpback_Whale_in_Samaná,_Dominican_Republic.webm",
+          "direct_url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Baby_Humpback_Whale_in_Saman%C3%A1%2C_Dominican_Republic.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "license_name": "Creative Commons Attribution",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/",
+          "attribution": "File:Baby Humpback Whale in Samaná, Dominican Republic.webm, Caballero1967, Wikimedia Commons, Creative Commons Attribution",
+          "requires_attribution": true,
+          "verification_status": "license_verified",
+          "commercial_use": true,
+          "modifications_allowed": true
+        },
+        "checked": true,
+        "notes": "Explicit reusable licence named by the source."
+      }
+    },
+    {
+      "narration": "Its sleek body glides in shades of grey-blue above and a lighter hue below, and four subspecies roam the world’s seas, from the North Atlantic to the Southern Ocean.",
+      "visual_query": "blue whale swimming with visible dorsal and ventral coloration",
+      "visual_queries": [
+        "blue whale from side showing dark back and light belly",
+        "blue whale in clear water highlighting color contrast"
+      ],
+      "source_label": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Blue_whale",
+      "sentence_start": 1,
+      "sentence_end": 1,
+      "project_id": "paus biru",
+      "scene_id": "scene-95562997ec4b",
+      "scene_number": 2,
+      "order": 2,
+      "index": 1,
+      "status": "rendered",
+      "content": {
+        "narration": "The blue whale's long and slender body can be of various shades of greyish-blue on its upper surface and somewhat lighter underneath. Blue whales are known to migrate between their summer feeding areas near the poles and their winter breeding grounds near the tropics.",
+        "voiceover_range": {
+          "start": null,
+          "end": null
+        },
+        "visual_need": "blue whale swimming with visible dorsal and ventral coloration",
+        "visual_target": null,
+        "factual_context": null,
+        "visual_queries": [
+          "blue whale from side showing dark back and light belly",
+          "blue whale in clear water highlighting color contrast"
+        ],
+        "visual_research": {
+          "scene": null,
+          "subject": "blue whale swimming with visible dorsal and ventral coloration",
+          "entities": [
+            {
+              "name": "The Blue Whale",
+              "canonical": "the blue whale",
+              "type": "entity",
+              "matched": "the blue whale",
+              "aliases": [
+                "The Blue Whale"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            },
+            {
+              "name": "Echoes",
+              "canonical": "echoes",
+              "type": "entity",
+              "matched": "echoes",
+              "aliases": [
+                "Echoes"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            }
+          ],
+          "action": "migrate hunt illuminate",
+          "environment": "ocean",
+          "period": "1960s",
+          "period_terms": [
+            "1966",
+            "1960s",
+            "1960s archive footage"
+          ],
+          "shot_types": [
+            "wide"
+          ],
+          "needs": [
+            {
+              "id": "entity:the blue whale",
+              "label": "Subject: The Blue Whale",
+              "relation": "the named subject of the scene",
+              "queries": [
+                "The Blue Whale close up",
+                "The Blue Whale 1966"
+              ]
+            },
+            {
+              "id": "entity:echoes",
+              "label": "Subject: Echoes",
+              "relation": "the named subject of the scene",
+              "queries": [
+                "Echoes close up",
+                "Echoes 1966"
+              ]
+            },
+            {
+              "id": "action:migrate",
+              "label": "Visible action: migrate",
+              "relation": "what is happening in the scene, shown as an action",
+              "queries": [
+                "animal migration herd",
+                "birds flying in formation",
+                "blue whale swimming with visible dorsal and ventral coloration migrate"
+              ]
+            },
+            {
+              "id": "environment",
+              "label": "Setting: ocean",
+              "relation": "the environment around the scene's subject",
+              "queries": [
+                "ocean wide shot",
+                "ocean documentary footage"
+              ]
+            },
+            {
+              "id": "period_archive",
+              "label": "Period material: 1960s",
+              "relation": "archival material from the narrated period",
+              "queries": [
+                "blue whale swimming with visible dorsal and ventral coloration 1960s archive",
+                "1960s archive footage"
+              ]
+            }
+          ],
+          "keywords": [
+            "The Blue Whale",
+            "Echoes",
+            "blue",
+            "whale",
+            "swimming",
+            "visible",
+            "dorsal",
+            "ventral",
+            "coloration"
+          ],
+          "disambiguation": [],
+          "negative_terms": [
+            "cartoon",
+            "animation",
+            "cgi",
+            "illustration",
+            "slideshow",
+            "logo",
+            "meme",
+            "video game",
+            "green screen",
+            "template"
+          ],
+          "alternatives": [
+            "blue whale from side showing dark back and light belly",
+            "blue whale in clear water highlighting color contrast"
+          ],
+          "source_preference": [
+            "Wikimedia Commons",
+            "Internet Archive",
+            "Openverse"
+          ],
+          "language": "en"
+        }
+      },
+      "discovery": {
+        "query_plan": [],
+        "providers": [],
+        "candidates": [],
+        "metadata": {},
+        "sources": []
+      },
+      "asset": {
+        "path": "output/footage/scene_02.mp4",
+        "hash": "bccc212faefe82461917b218f9528fd65ceb8de8fdae6aed9042893b971f48d9",
+        "duration": null,
+        "resolution": null,
+        "format": null,
+        "license": {
+          "status": "confirmed",
+          "name": "Pixabay Content License",
+          "url": "https://pixabay.com/service/license-summary/",
+          "source_url": "https://pixabay.com/videos/id-124502/",
+          "provider": "Pixabay",
+          "provider_host": "pixabay.com",
+          "evidence": "Pixabay Content License",
+          "attribution_required": false,
+          "attribution_text": "hrns, Pixabay, Pixabay Content License",
+          "reuse_allowed": true,
+          "commercial_use": true,
+          "modifications_allowed": true,
+          "family": "stock_license",
+          "verification_status": "license_verified",
+          "credit": {
+            "source": "Pixabay",
+            "creator": "hrns",
+            "title": "",
+            "page_url": "https://pixabay.com/videos/id-124502/",
+            "direct_url": "https://cdn.pixabay.com/video/2022/07/18/124502-731586183_large.mp4",
+            "license_name": "Pixabay Content License",
+            "license_url": "https://pixabay.com/service/license-summary/",
+            "attribution": "hrns, Pixabay, Pixabay Content License",
+            "requires_attribution": false,
+            "verification_status": "license_verified",
+            "commercial_use": true,
+            "modifications_allowed": true
+          },
+          "checked": true,
+          "notes": "Explicit reusable licence named by the source."
+        },
+        "attribution": null,
+        "source": "Pixabay",
+        "source_url": "https://en.wikipedia.org/wiki/Blue_whale"
+      },
+      "verification": {
+        "status": "visual_verified",
+        "confidence": null,
+        "model": null,
+        "checked_at": null,
+        "evidence": null
+      },
+      "reframing": {
+        "method": null,
+        "crop_trajectory": null,
+        "bounding_boxes": null,
+        "fallback": null,
+        "validation_status": "not_required"
+      },
+      "timeline": {
+        "position": null,
+        "in_point": null,
+        "out_point": null,
+        "duration": null,
+        "voiceover_alignment": null,
+        "subtitle_timing": null,
+        "audio_placement": null
+      },
+      "diagnostics": {
+        "production_status": "rendered",
+        "attempts": 0,
+        "last_error": null,
+        "recovery": null,
+        "updated_at": "2026-12-01T18:03:11.887306+00:00"
+      },
+      "created_at": "2026-12-01T17:44:53.449952+00:00",
+      "updated_at": "2026-12-01T18:03:11.887308+00:00",
+      "media_file": "output/footage/scene_02.mp4",
+      "visual_status": "visual_verified",
+      "crop_status": "not_required",
+      "selected_footage_source": "Pixabay",
+      "license_info": {
+        "status": "confirmed",
+        "name": "Pixabay Content License",
+        "url": "https://pixabay.com/service/license-summary/",
+        "source_url": "https://pixabay.com/videos/id-124502/",
+        "provider": "Pixabay",
+        "provider_host": "pixabay.com",
+        "evidence": "Pixabay Content License",
+        "attribution_required": false,
+        "attribution_text": "hrns, Pixabay, Pixabay Content License",
+        "reuse_allowed": true,
+        "commercial_use": true,
+        "modifications_allowed": true,
+        "family": "stock_license",
+        "verification_status": "license_verified",
+        "credit": {
+          "source": "Pixabay",
+          "creator": "hrns",
+          "title": "",
+          "page_url": "https://pixabay.com/videos/id-124502/",
+          "direct_url": "https://cdn.pixabay.com/video/2022/07/18/124502-731586183_large.mp4",
+          "license_name": "Pixabay Content License",
+          "license_url": "https://pixabay.com/service/license-summary/",
+          "attribution": "hrns, Pixabay, Pixabay Content License",
+          "requires_attribution": false,
+          "verification_status": "license_verified",
+          "commercial_use": true,
+          "modifications_allowed": true
+        },
+        "checked": true,
+        "notes": "Explicit reusable licence named by the source."
+      }
+    },
+    {
+      "narration": "These giants survive by filtering tiny krill through massive baleen plates.",
+      "visual_query": "blue whale feeding on krill swarm",
+      "visual_queries": [
+        "blue whale mouth open with krill cloud",
+        "blue whale lunge feeding with visible bubbles"
+      ],
+      "source_label": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Blue_whale",
+      "sentence_start": 2,
+      "sentence_end": 2,
+      "project_id": "paus biru",
+      "scene_id": "scene-f95994437aba",
+      "scene_number": 3,
+      "order": 3,
+      "index": 2,
+      "status": "rendered",
+      "content": {
+        "narration": "There are different subspecies of blue whales, including the pygmy blue whale, which is found in the Indian Ocean and the Southern Pacific Ocean. The pygmy blue whale, Balaenoptera musculus brevicauda, is smaller than other blue whale subspecies, reaching lengths of up to 24 meters.",
+        "voiceover_range": {
+          "start": null,
+          "end": null
+        },
+        "visual_need": "blue whale feeding on krill swarm",
+        "visual_target": null,
+        "factual_context": null,
+        "visual_queries": [
+          "pygmy blue whale alongside a larger blue whale for comparison",
+          "pygmy blue whale breaching showing shorter tail"
+        ],
+        "visual_research": {
+          "scene": null,
+          "subject": "pygmy blue whale swimming near surface",
+          "entities": [
+            {
+              "name": "The Blue Whale",
+              "canonical": "the blue whale",
+              "type": "entity",
+              "matched": "the blue whale",
+              "aliases": [
+                "The Blue Whale"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            },
+            {
+              "name": "Echoes",
+              "canonical": "echoes",
+              "type": "entity",
+              "matched": "echoes",
+              "aliases": [
+                "Echoes"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            }
+          ],
+          "action": "migrate hunt",
+          "environment": "ocean",
+          "period": "1960s",
+          "period_terms": [
+            "1966",
+            "1960s",
+            "1960s archive footage"
+          ],
+          "shot_types": [
+            "wide"
+          ],
+          "needs": [
+            {
+              "id": "entity:the blue whale",
+              "label": "Subject: The Blue Whale",
+              "relation": "the named subject of the scene",
+              "queries": [
+                "The Blue Whale close up",
+                "The Blue Whale 1966"
+              ]
+            },
+            {
+              "id": "entity:echoes",
+              "label": "Subject: Echoes",
+              "relation": "the named subject of the scene",
+              "queries": [
+                "Echoes close up",
+                "Echoes 1966"
+              ]
+            },
+            {
+              "id": "action:migrate",
+              "label": "Visible action: migrate",
+              "relation": "what is happening in the scene, shown as an action",
+              "queries": [
+                "animal migration herd",
+                "birds flying in formation",
+                "pygmy blue whale swimming near surface migrate"
+              ]
+            },
+            {
+              "id": "environment",
+              "label": "Setting: ocean",
+              "relation": "the environment around the scene's subject",
+              "queries": [
+                "ocean wide shot",
+                "ocean documentary footage"
+              ]
+            },
+            {
+              "id": "period_archive",
+              "label": "Period material: 1960s",
+              "relation": "archival material from the narrated period",
+              "queries": [
+                "pygmy blue whale swimming near surface 1960s archive",
+                "1960s archive footage"
+              ]
+            }
+          ],
+          "keywords": [
+            "The Blue Whale",
+            "Echoes",
+            "pygmy",
+            "blue",
+            "whale",
+            "swimming",
+            "surface"
+          ],
+          "disambiguation": [],
+          "negative_terms": [
+            "cartoon",
+            "animation",
+            "cgi",
+            "illustration",
+            "slideshow",
+            "logo",
+            "meme",
+            "video game",
+            "green screen",
+            "template"
+          ],
+          "alternatives": [
+            "pygmy blue whale alongside a larger blue whale for comparison",
+            "pygmy blue whale breaching showing shorter tail"
+          ],
+          "source_preference": [
+            "Wikimedia Commons",
+            "Internet Archive",
+            "Openverse"
+          ],
+          "language": "en"
+        }
+      },
+      "discovery": {
+        "query_plan": [],
+        "providers": [],
+        "candidates": [],
+        "metadata": {},
+        "sources": []
+      },
+      "asset": {
+        "path": "output/footage/scene_03.mp4",
+        "hash": "db720e6661cb307f7b4525e11cfa361d39290a9d68e552556f85879d5482a38f",
+        "duration": null,
+        "resolution": null,
+        "format": null,
+        "license": {
+          "status": "confirmed",
+          "name": "Pixabay Content License",
+          "url": "https://pixabay.com/service/license-summary/",
+          "source_url": "https://pixabay.com/videos/id-244188/",
+          "provider": "Pixabay",
+          "provider_host": "pixabay.com",
+          "evidence": "Pixabay Content License",
+          "attribution_required": false,
+          "attribution_text": "LisaOlivia, Pixabay, Pixabay Content License",
+          "reuse_allowed": true,
+          "commercial_use": true,
+          "modifications_allowed": true,
+          "family": "stock_license",
+          "verification_status": "license_verified",
+          "credit": {
+            "source": "Pixabay",
+            "creator": "LisaOlivia",
+            "title": "",
+            "page_url": "https://pixabay.com/videos/id-244188/",
+            "direct_url": "https://cdn.pixabay.com/video/2024/12/01/244188_large.mp4",
+            "license_name": "Pixabay Content License",
+            "license_url": "https://pixabay.com/service/license-summary/",
+            "attribution": "LisaOlivia, Pixabay, Pixabay Content License",
+            "requires_attribution": false,
+            "verification_status": "license_verified",
+            "commercial_use": true,
+            "modifications_allowed": true
+          },
+          "checked": true,
+          "notes": "Explicit reusable licence named by the source."
+        },
+        "attribution": null,
+        "source": "Pixabay",
+        "source_url": "https://en.wikipedia.org/wiki/Blue_whale"
+      },
+      "verification": {
+        "status": "visual_verified",
+        "confidence": null,
+        "model": null,
+        "checked_at": null,
+        "evidence": null
+      },
+      "reframing": {
+        "method": null,
+        "crop_trajectory": null,
+        "bounding_boxes": null,
+        "fallback": null,
+        "validation_status": "reframe_ready"
+      },
+      "timeline": {
+        "position": null,
+        "in_point": null,
+        "out_point": null,
+        "duration": null,
+        "voiceover_alignment": null,
+        "subtitle_timing": null,
+        "audio_placement": null
+      },
+      "diagnostics": {
+        "production_status": "rendered",
+        "attempts": 0,
+        "last_error": null,
+        "recovery": null,
+        "updated_at": "2026-12-01T18:03:11.887312+00:00"
+      },
+      "created_at": "2026-12-01T17:44:53.449966+00:00",
+      "updated_at": "2026-12-01T18:03:11.887313+00:00",
+      "media_file": "output/footage/scene_03.mp4",
+      "visual_status": "visual_verified",
+      "crop_status": "reframe_ready",
+      "selected_footage_source": "Pixabay",
+      "license_info": {
+        "status": "confirmed",
+        "name": "Pixabay Content License",
+        "url": "https://pixabay.com/service/license-summary/",
+        "source_url": "https://pixabay.com/videos/id-244188/",
+        "provider": "Pixabay",
+        "provider_host": "pixabay.com",
+        "evidence": "Pixabay Content License",
+        "attribution_required": false,
+        "attribution_text": "LisaOlivia, Pixabay, Pixabay Content License",
+        "reuse_allowed": true,
+        "commercial_use": true,
+        "modifications_allowed": true,
+        "family": "stock_license",
+        "verification_status": "license_verified",
+        "credit": {
+          "source": "Pixabay",
+          "creator": "LisaOlivia",
+          "title": "",
+          "page_url": "https://pixabay.com/videos/id-244188/",
+          "direct_url": "https://cdn.pixabay.com/video/2024/12/01/244188_large.mp4",
+          "license_name": "Pixabay Content License",
+          "license_url": "https://pixabay.com/service/license-summary/",
+          "attribution": "LisaOlivia, Pixabay, Pixabay Content License",
+          "requires_attribution": false,
+          "verification_status": "license_verified",
+          "commercial_use": true,
+          "modifications_allowed": true
+        },
+        "checked": true,
+        "notes": "Explicit reusable licence named by the source."
+      }
+    },
+    {
+      "narration": "Until the late nineteenth century, they filled every ocean, but relentless whaling drove them to the brink of extinction, prompting international protection in 1966.",
+      "visual_query": "historic whaling ship with blue whale harpooned",
+      "visual_queries": [
+        "old black-and-white footage of whalers hunting a blue whale",
+        "museum exhibit showing a blue whale skeleton and whaling tools"
+      ],
+      "source_label": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Blue_whale",
+      "sentence_start": 3,
+      "sentence_end": 3,
+      "project_id": "paus biru",
+      "scene_id": "scene-e58a8e8905ee",
+      "scene_number": 4,
+      "order": 4,
+      "index": 3,
+      "status": "rendered",
+      "content": {
+        "narration": "Historically, blue whales were abundant in all of the world's oceans. However, due to extensive whaling, their numbers were severely depleted, prompting international protection in 1966. Blue whales were once found in large numbers, but their populations have been impacted by human activities. See the rest of the series in our playlist The Bigger Picture in 1 Minute.",
+        "voiceover_range": {
+          "start": null,
+          "end": null
+        },
+        "visual_need": "historic whaling ship with blue whale harpooned",
+        "visual_target": null,
+        "factual_context": null,
+        "visual_queries": [
+          "blue whales swimming together",
+          "blue whale conservation efforts"
+        ],
+        "visual_research": {
+          "scene": null,
+          "subject": "blue whale in its natural habitat",
+          "entities": [
+            {
+              "name": "The Blue Whale",
+              "canonical": "the blue whale",
+              "type": "entity",
+              "matched": "the blue whale",
+              "aliases": [
+                "The Blue Whale"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            },
+            {
+              "name": "Echoes",
+              "canonical": "echoes",
+              "type": "entity",
+              "matched": "echoes",
+              "aliases": [
+                "Echoes"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            }
+          ],
+          "action": "migrate hunt",
+          "environment": "ocean",
+          "period": "1960s",
+          "period_terms": [
+            "1966",
+            "1960s",
+            "1960s archive footage"
+          ],
+          "shot_types": [
+            "wide"
+          ],
+          "needs": [
+            {
+              "id": "entity:the blue whale",
+              "label": "Subject: The Blue Whale",
+              "relation": "the named subject of the scene",
+              "queries": [
+                "The Blue Whale close up",
+                "The Blue Whale 1966"
+              ]
+            },
+            {
+              "id": "entity:echoes",
+              "label": "Subject: Echoes",
+              "relation": "the named subject of the scene",
+              "queries": [
+                "Echoes close up",
+                "Echoes 1966"
+              ]
+            },
+            {
+              "id": "action:migrate",
+              "label": "Visible action: migrate",
+              "relation": "what is happening in the scene, shown as an action",
+              "queries": [
+                "animal migration herd",
+                "birds flying in formation",
+                "blue whale in its natural habitat migrate"
+              ]
+            },
+            {
+              "id": "environment",
+              "label": "Setting: ocean",
+              "relation": "the environment around the scene's subject",
+              "queries": [
+                "ocean wide shot",
+                "ocean documentary footage"
+              ]
+            },
+            {
+              "id": "period_archive",
+              "label": "Period material: 1960s",
+              "relation": "archival material from the narrated period",
+              "queries": [
+                "blue whale in its natural habitat 1960s archive",
+                "1960s archive footage"
+              ]
+            }
+          ],
+          "keywords": [
+            "The Blue Whale",
+            "Echoes",
+            "blue",
+            "whale",
+            "natural",
+            "habitat"
+          ],
+          "disambiguation": [],
+          "negative_terms": [
+            "cartoon",
+            "animation",
+            "cgi",
+            "illustration",
+            "slideshow",
+            "logo",
+            "meme",
+            "video game",
+            "green screen",
+            "template"
+          ],
+          "alternatives": [
+            "blue whales swimming together",
+            "blue whale conservation efforts"
+          ],
+          "source_preference": [
+            "Wikimedia Commons",
+            "Internet Archive",
+            "Openverse"
+          ],
+          "language": "en"
+        }
+      },
+      "discovery": {
+        "query_plan": [],
+        "providers": [],
+        "candidates": [],
+        "metadata": {},
+        "sources": []
+      },
+      "asset": {
+        "path": "output/footage/scene_04.mp4",
+        "hash": "c8ec0734488dadec05b1d54356c912bd0eed957101822f24607e90631c21b365",
+        "duration": null,
+        "resolution": null,
+        "format": null,
+        "license": {
+          "status": "confirmed",
+          "name": "Pixabay Content License",
+          "url": "https://pixabay.com/service/license-summary/",
+          "source_url": "https://pixabay.com/videos/id-110312/",
+          "provider": "Pixabay",
+          "provider_host": "pixabay.com",
+          "evidence": "Pixabay Content License",
+          "attribution_required": false,
+          "attribution_text": "Eaktas06, Pixabay, Pixabay Content License",
+          "reuse_allowed": true,
+          "commercial_use": true,
+          "modifications_allowed": true,
+          "family": "stock_license",
+          "verification_status": "license_verified",
+          "credit": {
+            "source": "Pixabay",
+            "creator": "Eaktas06",
+            "title": "",
+            "page_url": "https://pixabay.com/videos/id-110312/",
+            "direct_url": "https://cdn.pixabay.com/video/2022/03/09/110312-688187565_large.mp4",
+            "license_name": "Pixabay Content License",
+            "license_url": "https://pixabay.com/service/license-summary/",
+            "attribution": "Eaktas06, Pixabay, Pixabay Content License",
+            "requires_attribution": false,
+            "verification_status": "license_verified",
+            "commercial_use": true,
+            "modifications_allowed": true
+          },
+          "checked": true,
+          "notes": "Explicit reusable licence named by the source."
+        },
+        "attribution": null,
+        "source": "Pixabay",
+        "source_url": "https://en.wikipedia.org/wiki/Blue_whale"
+      },
+      "verification": {
+        "status": "visual_verified",
+        "confidence": null,
+        "model": null,
+        "checked_at": null,
+        "evidence": null
+      },
+      "reframing": {
+        "method": null,
+        "crop_trajectory": null,
+        "bounding_boxes": null,
+        "fallback": null,
+        "validation_status": "reframe_ready"
+      },
+      "timeline": {
+        "position": null,
+        "in_point": null,
+        "out_point": null,
+        "duration": null,
+        "voiceover_alignment": null,
+        "subtitle_timing": null,
+        "audio_placement": null
+      },
+      "diagnostics": {
+        "production_status": "rendered",
+        "attempts": 0,
+        "last_error": null,
+        "recovery": null,
+        "updated_at": "2026-12-01T18:03:11.887317+00:00"
+      },
+      "created_at": "2026-12-01T17:44:53.449979+00:00",
+      "updated_at": "2026-12-01T18:03:11.887318+00:00",
+      "media_file": "output/footage/scene_04.mp4",
+      "visual_status": "visual_verified",
+      "crop_status": "reframe_ready",
+      "selected_footage_source": "Pixabay",
+      "license_info": {
+        "status": "confirmed",
+        "name": "Pixabay Content License",
+        "url": "https://pixabay.com/service/license-summary/",
+        "source_url": "https://pixabay.com/videos/id-110312/",
+        "provider": "Pixabay",
+        "provider_host": "pixabay.com",
+        "evidence": "Pixabay Content License",
+        "attribution_required": false,
+        "attribution_text": "Eaktas06, Pixabay, Pixabay Content License",
+        "reuse_allowed": true,
+        "commercial_use": true,
+        "modifications_allowed": true,
+        "family": "stock_license",
+        "verification_status": "license_verified",
+        "credit": {
+          "source": "Pixabay",
+          "creator": "Eaktas06",
+          "title": "",
+          "page_url": "https://pixabay.com/videos/id-110312/",
+          "direct_url": "https://cdn.pixabay.com/video/2022/03/09/110312-688187565_large.mp4",
+          "license_name": "Pixabay Content License",
+          "license_url": "https://pixabay.com/service/license-summary/",
+          "attribution": "Eaktas06, Pixabay, Pixabay Content License",
+          "requires_attribution": false,
+          "verification_status": "license_verified",
+          "commercial_use": true,
+          "modifications_allowed": true
+        },
+        "checked": true,
+        "notes": "Explicit reusable licence named by the source."
+      }
+    },
+    {
+      "narration": "The pygmy blue whale, a distinct subspecies, reaches about twenty-four metres and shows subtle differences in head shape and fin size.",
+      "visual_query": "pygmy blue whale swimming near surface",
+      "visual_queries": [
+        "pygmy blue whale alongside a larger blue whale for comparison",
+        "pygmy blue whale breaching showing shorter tail"
+      ],
+      "source_label": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Pygmy_blue_whale",
+      "sentence_start": 4,
+      "sentence_end": 4,
+      "project_id": "paus biru",
+      "scene_id": "scene-4dd46ec71dee",
+      "scene_number": 5,
+      "order": 5,
+      "index": 4,
+      "status": "rendered",
+      "content": {
+        "narration": "The pygmy blue whale, a distinct subspecies, reaches about twenty-four metres and shows subtle differences in head shape and fin size.",
+        "voiceover_range": {
+          "start": null,
+          "end": null
+        },
+        "visual_need": "pygmy blue whale swimming near surface",
+        "visual_target": null,
+        "factual_context": null,
+        "visual_queries": [
+          "pygmy blue whale alongside a larger blue whale for comparison",
+          "pygmy blue whale breaching showing shorter tail"
+        ],
+        "visual_research": null
+      },
+      "discovery": {
+        "query_plan": [],
+        "providers": [],
+        "candidates": [],
+        "metadata": {},
+        "sources": []
+      },
+      "asset": {
+        "path": null,
+        "hash": null,
+        "duration": null,
+        "resolution": null,
+        "format": null,
+        "license": null,
+        "attribution": null,
+        "source": null,
+        "source_url": "https://en.wikipedia.org/wiki/Pygmy_blue_whale"
+      },
+      "verification": {
+        "status": null,
+        "confidence": null,
+        "model": null,
+        "checked_at": null,
+        "evidence": null
+      },
+      "reframing": {
+        "method": null,
+        "crop_trajectory": null,
+        "bounding_boxes": null,
+        "fallback": null,
+        "validation_status": null
+      },
+      "timeline": {
+        "position": null,
+        "in_point": null,
+        "out_point": null,
+        "duration": null,
+        "voiceover_alignment": null,
+        "subtitle_timing": null,
+        "audio_placement": null
+      },
+      "diagnostics": {
+        "production_status": "rendered",
+        "attempts": 0,
+        "last_error": null,
+        "recovery": null,
+        "updated_at": "2026-12-01T18:03:11.887321+00:00"
+      },
+      "created_at": "2026-12-01T17:44:53.449997+00:00",
+      "updated_at": "2026-12-01T18:03:11.887322+00:00"
+    },
+    {
+      "narration": "Blue whales are filter feeders, and their diet consists almost exclusively of krill. They are generally solitary or gather in small groups, and have no well-defined social structure other than mother–calf bonds. See the rest of the series in our playlist The Bigger Picture in 1 Minute.",
+      "visual_query": "blue whale pod swimming together",
+      "visual_queries": [
+        "blue whales in different ocean environments",
+        "researchers studying blue whale behavior"
+      ],
+      "source_label": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Blue_whale",
+      "sentence_start": 5,
+      "sentence_end": 7,
+      "project_id": "paus biru",
+      "scene_id": "scene-5184bc2ef76b",
+      "scene_number": 6,
+      "order": 6,
+      "index": 5,
+      "status": "pending",
+      "content": {
+        "narration": "Blue whales are filter feeders, and their diet consists almost exclusively of krill. They are generally solitary or gather in small groups, and have no well-defined social structure other than mother–calf bonds. See the rest of the series in our playlist The Bigger Picture in 1 Minute.",
+        "voiceover_range": {
+          "start": null,
+          "end": null
+        },
+        "visual_need": "blue whale pod swimming together",
+        "visual_target": null,
+        "factual_context": null,
+        "visual_queries": [
+          "blue whales in different ocean environments",
+          "researchers studying blue whale behavior"
+        ],
+        "visual_research": null
+      },
+      "discovery": {
+        "query_plan": [],
+        "providers": [],
+        "candidates": [],
+        "metadata": {},
+        "sources": []
+      },
+      "asset": {
+        "path": null,
+        "hash": null,
+        "duration": null,
+        "resolution": null,
+        "format": null,
+        "license": null,
+        "attribution": null,
+        "source": null,
+        "source_url": "https://en.wikipedia.org/wiki/Blue_whale"
+      },
+      "verification": {
+        "status": null,
+        "confidence": null,
+        "model": null,
+        "checked_at": null,
+        "evidence": null
+      },
+      "reframing": {
+        "method": null,
+        "crop_trajectory": null,
+        "bounding_boxes": null,
+        "fallback": null,
+        "validation_status": null
+      },
+      "timeline": {
+        "position": null,
+        "in_point": null,
+        "out_point": null,
+        "duration": null,
+        "voiceover_alignment": null,
+        "subtitle_timing": null,
+        "audio_placement": null
+      },
+      "diagnostics": {
+        "production_status": "pending",
+        "attempts": 0,
+        "last_error": null,
+        "recovery": null,
+        "updated_at": "2026-12-01T17:44:53.450007+00:00"
+      },
+      "created_at": "2026-12-01T17:44:53.450009+00:00",
+      "updated_at": "2026-12-01T17:44:53.450007+00:00"
+    }
+  ],
+  "diagnostics": {
+    "stage": "video_rendering"
+  },
+  "metadata": {}
+}

@@ -1,0 +1,954 @@
+Markdown cleanup: no generated upgrade/validation files found.
+Visual readiness (production start): 5 usable route(s).
+  + Groq key 1 (qwen/qwen3.8-27b): credential and model answered
+  + OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free): credential accepted
+  + Gemini key 1 (gemini-3.8-flash): credential and model answered
+  + Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): token and account answered
+  + Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): token and account answered
+Pipeline stage started: research
+1/8 Researching credible sources for: paus biru
+Research complete: 4 source article(s) stored in research.json.
+Pipeline stage started: documentary_plan_generation
+2/8 Generating documentary plan from the research material...
+Quota-aware routing snapshot:
+  - Groq key 1: 99.8% measured (RPD 999/1000, TPM 7985/8000)
+  - OpenRouter key 1: 100.0% measured ($100 of $100 remaining)
+  - Gemini key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - DeepSeek key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1
+Quota-aware selection: OpenRouter key 1 (best currently known capacity).
+OpenRouter: the reply hit the output limit and was cut off; asking again for one complete, shorter object.
+OpenRouter key 1: OpenRouter returned an unreadable response: Provider response did not contain a complete JSON object.; finish_reason='length'; body={'id': 'gen-1796146505-UtRmUiBZFhdnjAUvyDAA', 'object': 'chat.completion', 'created': 1796146505, 'model': 'nvidia/nemotron-3.5-super-vl:free', 'provider': 'Nvidia', 'system_fingerprint': None, 'service_tier': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': 'The user wants a complete JSON object for a documentary script about "paus biru" (blue whale). Let me carefully follow all constraints.\n\nKey constraints:\n1. Role: senior professional documentary scriptwriter only.\n2. Topic: paus biru (blue whale).\n3. Language: English narration only. No code-s
+Rechecking provider availability and ranking the remaining routes...
+Quota-aware routing snapshot:
+  - Groq key 1: 99.8% measured (RPD 999/1000, TPM 7985/8000)
+  - Gemini key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - DeepSeek key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Groq key 1
+Quota-aware selection: Groq key 1 (best currently known capacity).
+Closing CTA added to the final scene: See the rest of the series in our playlist The Bigger Picture in 1 Minute.
+Documentary plan generated successfully by Groq key 1.
+Narration length is decided by the measured voice-over, not by a word count; the script is measured and extended after speech.
+Script ready: 196 words, 6 scenes.
+Pipeline stage started: fact_checking
+3/8 Fact-checking claims against the research material...
+Quota-aware routing snapshot:
+  - Groq key 1: 45.9% measured (RPD 999/1000, TPM 3670/8000)
+  - OpenRouter key 1: 100.0% measured ($100 of $100 remaining)
+  - Gemini key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - DeepSeek key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1
+OpenRouter: the reply hit the output limit and was cut off; asking again for one complete, shorter object.
+Quota-aware routing snapshot:
+  - Groq key 1: 45.9% measured (RPD 999/1000, TPM 3670/8000)
+  - OpenRouter key 1: 100.0% measured ($100 of $100 remaining)
+  - Gemini key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - DeepSeek key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1
+OpenRouter: the reply hit the output limit and was cut off; asking again for one complete, shorter object.
+fact check: OpenRouter key 1: OpenRouter returned an unreadable response: Provider response did not contain a complete JSON object.; finish_reason='length'; body={'id': 'gen-1796146720-yBvQR53QeGjNIiT1viqK', 'object': 'chat.completion', 'created': 1796146720, 'model': 'recursive/flint-v1.0:free', 'provider': 'Recursive', 'system_fingerprint': None, 'service_tier': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': 'We need answer only JSON object. Need parse. We need produce complete JSON exactly schema. Must follow rules. Need verify claims against source material. Need be careful.\n\nWe need return one valid JSON object no markdown. Claims list same order. Each claim object: claim, verdict, evidence, quote, sour
+Quota-aware routing snapshot:
+  - Groq key 1: 45.9% measured (RPD 999/1000, TPM 3670/8000)
+  - Gemini key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - DeepSeek key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Gemini key 1
+Temporary AI service issue; retrying once in 5s...
+fact check: Gemini key 1: Gemini HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
+Quota-aware routing snapshot:
+  - Groq key 1: 45.9% measured (RPD 999/1000, TPM 3670/8000)
+  - DeepSeek key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: DeepSeek key 1
+fact check: DeepSeek key 1: DeepSeek HTTP 402: {"error":{"message":"Insufficient Balance (request_id: 006f43b0-635b-4657-b242-304ae1c200bf)","type":"insufficient_balance_error","param":null,"code":"insufficient_balance_error"}}
+Quota-aware routing snapshot:
+  - Groq key 1: 45.9% measured (RPD 999/1000, TPM 3670/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 1
+Claim evidence retrieval found no new passage for 2 rejected claim(s); keeping the original verdicts.
+Fact check: 4 supported (4 with a cited source), 2 unsupported, 0 contradicted (overall revise); sentence coverage 100%.
+Quota-aware routing snapshot:
+  - Groq key 1: 45.9% measured (RPD 999/1000, TPM 3670/8000)
+  - OpenRouter key 1: 100.0% measured ($100 of $100 remaining)
+  - Gemini key 1: UNKNOWN (neutral scheduling; temporary provider error HTTP 503)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1
+fact-check repair: OpenRouter key 1: OpenRouter HTTP 429: {"error":{"message":"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit","code":429,"metadata":{"headers":{"X-RateLimit-Limit":"50","X-RateLimit-Remaining":"0","X-RateLimit-Reset":"1796169600000"},"limit_source":"openrouter_free_tier_daily","remedy_hint":"Wait for the daily reset (see X-RateLimit-Reset), or purchase credits to raise your free-model daily limit.","provider_name":null,"previous_errors":[{"code":429,"message":"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credit
+Quota-aware routing snapshot:
+  - Groq key 1: 45.9% measured (RPD 999/1000, TPM 3670/8000)
+  - Gemini key 1: UNKNOWN (neutral scheduling; temporary provider error HTTP 503)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Gemini key 1
+fact-check repair: Gemini key 1: Gemini HTTP 429: {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 14h16m19.04108485s.",     "status": "RESOURCE_EXHAUSTED",     "details": [       {         "@type": "type.googleapis.com/google.rpc.Help
+Quota-aware routing snapshot:
+  - Groq key 1: 45.9% measured (RPD 999/1000, TPM 3670/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 2
+Closing CTA added to the final scene: See the rest of the series in our playlist The Bigger Picture in 1 Minute.
+Quota-aware routing snapshot:
+  - Groq key 1: 45.9% measured (RPD 999/1000, TPM 3670/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 1
+Quota-aware routing snapshot:
+  - Groq key 1: 45.9% measured (RPD 999/1000, TPM 3670/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 2
+Fact check after repair 1: 5 supported, 1 unsupported, 0 contradicted.
+Quota-aware routing snapshot:
+  - Groq key 1: 45.9% measured (RPD 999/1000, TPM 3670/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 1
+Closing CTA added to the final scene: See the rest of the series in our playlist The Bigger Picture in 1 Minute.
+Quota-aware routing snapshot:
+  - Groq key 1: 45.9% measured (RPD 999/1000, TPM 3670/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 2
+Quota-aware routing snapshot:
+  - Groq key 1: 45.9% measured (RPD 999/1000, TPM 3670/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 1
+Fact check after repair 2: 7 supported, 0 unsupported, 0 contradicted.
+Fact check stored in fact_check.json (overall pass, 7 claim(s) checked).
+Pipeline stage started: voiceover_and_subtitle_generation
+4/8 Generating the verified voice-over and subtitles...
+Speechify catalogue name lookup failed on key slot 1: HTTP 403
+Speechify catalogue name lookup failed on key slot 1: HTTP 403
+Speechify VO sentence 1/8 rendered (9.10s).
+Speechify VO sentence 2/8 rendered (11.75s).
+Speechify VO sentence 3/8 rendered (5.41s).
+Speechify VO sentence 4/8 rendered (10.85s).
+Speechify VO sentence 5/8 rendered (9.94s).
+Speechify VO sentence 6/8 rendered (5.60s).
+Speechify VO sentence 7/8 rendered (8.32s).
+Speechify VO sentence 8/8 rendered (4.53s).
+Voice-over provider: Speechify (model simba-3.5, voice ken, locale en-US).
+VO speaks 68.75s of narration, below the 70s format minimum. No silence padding is added; the script/delivery must be adjusted and the VO regenerated.
+VO audio check: 69.05s, mean -17.3 dBFS, peak -3.0 dBFS
+VO timeline ready: 69.05s (minimum 70s; no maximum duration).
+Voice-over speaks 68.75s of narration; extending the script (attempt 1/4) instead of padding with silence.
+Duration planning: 68.75s for 153 words (2.23 words/s); about 169 words are needed at this rate (no word limit is enforced).
+Quota-aware routing snapshot:
+  - Groq key 1: 45.9% measured (RPD 999/1000, TPM 3670/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 2
+Closing CTA added to the final scene: See the rest of the series in our playlist The Bigger Picture in 1 Minute.
+Duration recovery: script expanded to 190 words by Cloudflare AI key pair 2 (length is not judged by a word rule; the next voice-over is measured).
+Quota-aware routing snapshot:
+  - Groq key 1: 45.9% measured (RPD 999/1000, TPM 3670/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 1
+Quota-aware routing snapshot:
+  - Groq key 1: 45.9% measured (RPD 999/1000, TPM 3670/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 2
+Retrieved 1 additional source(s) for 4 rejected claim(s); re-verifying against the enriched brief.
+Quota-aware routing snapshot:
+  - Groq key 1: 45.9% measured (RPD 999/1000, TPM 3670/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 1
+Fact check: 5 supported (5 with a cited source), 3 unsupported, 0 contradicted (overall revise); sentence coverage 100%.
+Quota-aware routing snapshot:
+  - Groq key 1: 45.9% measured (RPD 999/1000, TPM 3670/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 2
+Closing CTA added to the final scene: See the rest of the series in our playlist The Bigger Picture in 1 Minute.
+Quota-aware routing snapshot:
+  - Groq key 1: 45.9% measured (RPD 999/1000, TPM 3670/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 1
+Quota-aware routing snapshot:
+  - Groq key 1: 45.9% measured (RPD 999/1000, TPM 3670/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 2
+Fact check after repair 1: 4 supported, 2 unsupported, 0 contradicted.
+Quota-aware routing snapshot:
+  - Groq key 1: 45.9% measured (RPD 999/1000, TPM 3670/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 1
+Closing CTA added to the final scene: See the rest of the series in our playlist The Bigger Picture in 1 Minute.
+Quota-aware routing snapshot:
+  - Groq key 1: 45.9% measured (RPD 999/1000, TPM 3670/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 2
+Quota-aware routing snapshot:
+  - Groq key 1: 45.9% measured (RPD 999/1000, TPM 3670/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 1
+Fact check after repair 2: 4 supported, 2 unsupported, 0 contradicted.
+Fact check: dropped a scene whose only narration was an unsupported claim instead of speaking it: Blue whales are filter feeders, and their diet consists almost exclusively of krill.
+Fact check: dropped a scene whose only narration was an unsupported claim instead of speaking it: They were abundant in nearly all the Earth's oceans until the end of the 19th century.
+Fact check: removed 2 unsupported sentence(s) from the narration instead of speaking an unverified claim: Blue whales are filter feeders, and their diet consists almost exclusively of krill. | They were abundant in nearly all the Earth's oceans until the end of the 19th century.
+Quota-aware routing snapshot:
+  - Groq key 1: 45.9% measured (RPD 999/1000, TPM 3670/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 2
+Quota-aware routing snapshot:
+  - Groq key 1: 45.9% measured (RPD 999/1000, TPM 3670/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 1
+Fact check after removing 2 sentence(s): 4 supported, 0 unsupported, 0 contradicted.
+Speechify catalogue name lookup failed on key slot 1: HTTP 403
+Speechify catalogue name lookup failed on key slot 1: HTTP 403
+Speechify VO sentence 1/5 rendered (9.10s).
+Speechify VO sentence 2/5 rendered (11.75s).
+Speechify VO sentence 3/5 rendered (9.94s).
+Speechify VO sentence 4/5 rendered (6.14s).
+Speechify VO sentence 5/5 rendered (4.53s).
+Voice-over provider: Speechify (model simba-3.5, voice ken, locale en-US).
+VO speaks 43.81s of narration, below the 70s format minimum. No silence padding is added; the script/delivery must be adjusted and the VO regenerated.
+VO audio check: 44.11s, mean -17.1 dBFS, peak -3.0 dBFS
+VO timeline ready: 44.11s (minimum 70s; no maximum duration).
+Voice-over speaks 43.81s of narration; extending the script (attempt 2/4) instead of padding with silence.
+Duration planning: 43.81s for 102 words (2.33 words/s); about 176 words are needed at this rate (no word limit is enforced).
+Quota-aware routing snapshot:
+  - Groq key 1: 45.9% measured (RPD 999/1000, TPM 3670/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 2
+Closing CTA added to the final scene: See the rest of the series in our playlist The Bigger Picture in 1 Minute.
+Scene 4 narration could not be matched word for word in the script; it is mapped by its own sentence count instead of rejecting the plan.
+Duration recovery: the provider returned 168 words (attempt 1/3, about 176 estimated); asking for more sourced detail.
+Quota-aware routing snapshot:
+  - Groq key 1: 45.9% measured (RPD 999/1000, TPM 3670/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 1
+Narration de-duplication removed 3 repeated sentence(s): m. | m. | m.
+Closing CTA added to the final scene: See the rest of the series in our playlist The Bigger Picture in 1 Minute.
+Scene 2 narration could not be matched word for word in the script; it is mapped by its own sentence count instead of rejecting the plan.
+Duration recovery: script expanded to 203 words by Cloudflare AI key pair 1 (length is not judged by a word rule; the next voice-over is measured).
+Quota-aware routing snapshot:
+  - Groq key 1: 45.9% measured (RPD 999/1000, TPM 3670/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 2
+Claim extraction skipped 9 sentence(s); 4 were recovered as claims for verification.
+Quota-aware routing snapshot:
+  - Groq key 1: 45.9% measured (RPD 999/1000, TPM 3670/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 1
+Claim evidence retrieval found no new passage for 3 rejected claim(s); keeping the original verdicts.
+Fact check: 9 supported (9 with a cited source), 3 unsupported, 0 contradicted (overall revise); sentence coverage 69%.
+Quota-aware routing snapshot:
+  - Groq key 1: 45.9% measured (RPD 999/1000, TPM 3670/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 2
+Narration de-duplication removed 3 repeated sentence(s): m. | m. | m.
+Closing CTA added to the final scene: See the rest of the series in our playlist The Bigger Picture in 1 Minute.
+Scene 2 narration could not be matched word for word in the script; it is mapped by its own sentence count instead of rejecting the plan.
+Quota-aware routing snapshot:
+  - Groq key 1: 45.9% measured (RPD 999/1000, TPM 3670/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 1
+Claim extraction skipped 6 sentence(s); 5 were recovered as claims for verification.
+Quota-aware routing snapshot:
+  - Groq key 1: 45.9% measured (RPD 999/1000, TPM 3670/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 2
+Fact check after repair 1: 8 supported, 4 unsupported, 0 contradicted.
+Quota-aware routing snapshot:
+  - Groq key 1: 45.9% measured (RPD 999/1000, TPM 3670/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 1
+Closing CTA added to the final scene: See the rest of the series in our playlist The Bigger Picture in 1 Minute.
+Quota-aware routing snapshot:
+  - Groq key 1: 45.9% measured (RPD 999/1000, TPM 3670/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 2
+claim extraction: Cloudflare AI key pair 2: Cloudflare AI returned an unreadable response: Provider response did not contain a complete JSON object.; body={"id":"id-1796147412119","object":"chat.completion","created":1796147412,"model":"@cf/meta/llama-3.3-70b-instruct-fp8-fast","choices":[{"index":0,"message":{"role":"assistant","content":"{\"claims\": [\n{\"claim\": \"The blue whale, Balaenoptera musculus, is a species of baleen whale and the largest marine mammal in the rorqual family Balaenopteridae.\", \"kind\": \"identification\"},\n{\"claim\": \"They are filter feeders, and their diet consists almost exclusively of krill.\", \"kind\": \"behaviour\"},\n{\"claim\": \"The blue whale's long and slender body can be of various shades of greyish-blue on its upper surface and somewhat lighter underneath.\", \"kind\": \"identification\"},\n{\"cla
+Quota-aware routing snapshot:
+  - Groq key 1: 45.9% measured (RPD 999/1000, TPM 3670/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 1
+Quota-aware routing snapshot:
+  - Groq key 1: 45.9% measured (RPD 999/1000, TPM 3670/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 2
+Fact check after repair 2: 6 supported, 1 unsupported, 0 contradicted.
+Fact check: removed 1 unsupported sentence(s) from the narration instead of speaking an unverified claim: The pygmy blue whale is a distinct subspecies that shows subtle differences in head shape and fin size.
+Quota-aware routing snapshot:
+  - Groq key 1: 45.9% measured (RPD 999/1000, TPM 3670/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 1
+Quota-aware routing snapshot:
+  - Groq key 1: 45.9% measured (RPD 999/1000, TPM 3670/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 2
+Fact check after removing 1 sentence(s): 6 supported, 0 unsupported, 0 contradicted.
+Speechify catalogue name lookup failed on key slot 1: HTTP 403
+Speechify catalogue name lookup failed on key slot 1: HTTP 403
+Speechify VO sentence 1/7 rendered (9.10s).
+Speechify VO sentence 2/7 rendered (5.41s).
+Speechify VO sentence 3/7 rendered (8.86s).
+Speechify VO sentence 4/7 rendered (7.77s).
+Speechify VO sentence 5/7 rendered (9.04s).
+Speechify VO sentence 6/7 rendered (6.14s).
+Speechify VO sentence 7/7 rendered (4.53s).
+Voice-over provider: Speechify (model simba-3.5, voice ken, locale en-US).
+VO speaks 53.81s of narration, below the 70s format minimum. No silence padding is added; the script/delivery must be adjusted and the VO regenerated.
+VO audio check: 54.11s, mean -17.1 dBFS, peak -3.0 dBFS
+VO timeline ready: 54.11s (minimum 70s; no maximum duration).
+Voice-over speaks 53.81s of narration; extending the script (attempt 3/4) instead of padding with silence.
+Duration planning: 53.81s for 132 words (2.45 words/s); about 186 words are needed at this rate (no word limit is enforced).
+Quota-aware routing snapshot:
+  - Groq key 1: 45.9% measured (RPD 999/1000, TPM 3670/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 1
+Closing CTA added to the final scene: See the rest of the series in our playlist The Bigger Picture in 1 Minute.
+Duration recovery: the provider returned 172 words (attempt 1/3, about 186 estimated); asking for more sourced detail.
+Quota-aware routing snapshot:
+  - Groq key 1: 45.9% measured (RPD 999/1000, TPM 3670/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 2
+Closing CTA added to the final scene: See the rest of the series in our playlist The Bigger Picture in 1 Minute.
+Duration recovery: script expanded to 246 words by Cloudflare AI key pair 2 (length is not judged by a word rule; the next voice-over is measured).
+Quota-aware routing snapshot:
+  - Groq key 1: 45.9% measured (RPD 999/1000, TPM 3670/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 1
+Quota-aware routing snapshot:
+  - Groq key 1: 45.9% measured (RPD 999/1000, TPM 3670/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 2
+Claim evidence retrieval found no new passage for 4 rejected claim(s); keeping the original verdicts.
+Fact check: 8 supported (8 with a cited source), 4 unsupported, 0 contradicted (overall revise); sentence coverage 100%.
+Quota-aware routing snapshot:
+  - Groq key 1: 45.9% measured (RPD 999/1000, TPM 3670/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 1
+Closing CTA added to the final scene: See the rest of the series in our playlist The Bigger Picture in 1 Minute.
+Quota-aware routing snapshot:
+  - Groq key 1: 45.9% measured (RPD 999/1000, TPM 3670/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 2
+Quota-aware routing snapshot:
+  - Groq key 1: 45.9% measured (RPD 999/1000, TPM 3670/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 1
+Fact check after repair 1: 7 supported, 0 unsupported, 0 contradicted.
+Speechify catalogue name lookup failed on key slot 1: HTTP 403
+Speechify catalogue name lookup failed on key slot 1: HTTP 403
+Speechify VO sentence 1/8 rendered (9.10s).
+Speechify VO sentence 2/8 rendered (5.41s).
+Speechify VO sentence 3/8 rendered (8.86s).
+Speechify VO sentence 4/8 rendered (7.77s).
+Speechify VO sentence 5/8 rendered (9.04s).
+Speechify VO sentence 6/8 rendered (10.31s).
+Speechify VO sentence 7/8 rendered (6.14s).
+Speechify VO sentence 8/8 rendered (4.53s).
+Voice-over provider: Speechify (model simba-3.5, voice ken, locale en-US).
+VO speaks 64.42s of narration, below the 70s format minimum. No silence padding is added; the script/delivery must be adjusted and the VO regenerated.
+VO audio check: 64.72s, mean -17.1 dBFS, peak -3.0 dBFS
+VO timeline ready: 64.72s (minimum 70s; no maximum duration).
+Voice-over speaks 64.42s of narration; extending the script (attempt 4/4) instead of padding with silence.
+Duration planning: 64.42s for 153 words (2.38 words/s); about 180 words are needed at this rate (no word limit is enforced).
+Quota-aware routing snapshot:
+  - Groq key 1: 45.9% measured (RPD 999/1000, TPM 3670/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 2
+Closing CTA added to the final scene: See the rest of the series in our playlist The Bigger Picture in 1 Minute.
+Duration recovery: script expanded to 205 words by Cloudflare AI key pair 2 (length is not judged by a word rule; the next voice-over is measured).
+Quota-aware routing snapshot:
+  - Groq key 1: 45.9% measured (RPD 999/1000, TPM 3670/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 1
+Quota-aware routing snapshot:
+  - Groq key 1: 45.9% measured (RPD 999/1000, TPM 3670/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 2
+Claim evidence retrieval found no new passage for 1 rejected claim(s); keeping the original verdicts.
+Fact check: 8 supported (8 with a cited source), 1 unsupported, 0 contradicted (overall revise); sentence coverage 100%.
+Quota-aware routing snapshot:
+  - Groq key 1: 45.9% measured (RPD 999/1000, TPM 3670/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 1
+Closing CTA added to the final scene: See the rest of the series in our playlist The Bigger Picture in 1 Minute.
+Quota-aware routing snapshot:
+  - Groq key 1: 45.9% measured (RPD 999/1000, TPM 3670/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 2
+Quota-aware routing snapshot:
+  - Groq key 1: 45.9% measured (RPD 999/1000, TPM 3670/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 1
+Fact check after repair 1: 9 supported, 0 unsupported, 0 contradicted.
+Speechify catalogue name lookup failed on key slot 1: HTTP 403
+Speechify catalogue name lookup failed on key slot 1: HTTP 403
+Speechify VO sentence 1/10 rendered (9.10s).
+Speechify VO sentence 2/10 rendered (5.41s).
+Speechify VO sentence 3/10 rendered (8.86s).
+Speechify VO sentence 4/10 rendered (7.76s).
+Speechify VO sentence 5/10 rendered (9.04s).
+Speechify VO sentence 6/10 rendered (10.31s).
+Speechify VO sentence 7/10 rendered (4.86s).
+Speechify VO sentence 8/10 rendered (9.39s).
+Speechify VO sentence 9/10 rendered (6.51s).
+Speechify VO sentence 10/10 rendered (4.53s).
+Voice-over provider: Speechify (model simba-3.5, voice ken, locale en-US).
+VO audio check: 79.92s, mean -17.1 dBFS, peak -3.0 dBFS
+VO timeline ready: 79.92s (minimum 70s; no maximum duration).
+CTA verified in the audio: final spoken sentence ends at 79.62s (playlist The Bigger Picture in 1 Minute).
+Voice-over verified: 79.62s of narration (minimum 70s), ending with the spoken CTA: See the rest of the series in our playlist The Bigger Picture in 1 Minute.
+Pipeline stage started: footage_search_download_and_visual_verification
+5/8 Searching, downloading and visually verifying footage...
+Footage request budget for 4 scene(s): Coverr=30, Internet Archive=240, Wikimedia Commons=200, NASA=240, Web Search=80, Google Search=52. Cached searches do not consume it.
+Footage discovery priority: Coverr native-vertical API -> Internet Archive -> Wikimedia Commons -> NASA -> Google Search direct reusable-video files. Coverr vertical/free/non-AI search is enabled via COVERR_API_KEY. Pexels/Pixabay remain disabled unless explicitly enabled.
+Visual verification enabled with automatic failover: Groq (1 key(s), qwen/qwen3.8-27b) -> OpenRouter (1 key(s), nvidia/nemotron-3.5-super-vl:free) -> OpenRouter backup model (google/gemma-4-31b-it:free) -> Gemini (1 key(s), gemini-3.8-flash) -> Cloudflare Workers AI (2 key pair(s), @cf/meta/llama-3.2-11b-vision-instruct). Minimum confidence=0.72.
+Visual readiness (footage stage): 3 usable route(s), 2 unavailable.
+  - OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free): $100 of $100 remaining
+  - Gemini key 1 (gemini-3.8-flash): daily/period quota exhausted; the route stays unavailable until its reset
+  + Groq key 1 (qwen/qwen3.8-27b): used the measurements recorded earlier in this run
+  + Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): used the measurements recorded earlier in this run
+  + Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): used the measurements recorded earlier in this run
+Scene 1: small-subject topic; searching a macro variant first (blue whale surfacing in open ocean macro close up).
+Scene 1: semantic research plan (5 visual need(s)) added 3 need-specific query variant(s).
+Scene 1: applying metadata anchors independently to each of 8 search variants.
+  Coverr: 0 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'blue whale surfacing open ocean macro close' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'blue whale surfacing' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'blue whale' but none had a reusable licence and a usable video file (15 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'blue whale surfacing' produced 1 candidate(s).
+  Wikimedia Commons: 1 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: 1 video candidate(s).
+  Library of Congress: 1 candidate(s); source result cached.
+Openverse temporarily unavailable; persisted cooldown for 60s.
+  Openverse search unavailable for 'blue whale surfacing open ocean macro close': 404 Client Error: Not Found for url: https://api.openverse.org/v1/videos/?q=blue+whale+surfacing+open+ocean+macro+close&page_size=10&license_type=commercial%2Cmodification
+  DuckDuckGo web discovery returned no usable result page (unknown).
+  Google web discovery returned no usable result page (unknown).
+  Web Search: 0 candidate(s); source result cached.
+  DuckDuckGo web discovery returned no usable result page (unknown).
+  Google web discovery returned no usable result page (unknown).
+  Google Search: 0 candidate(s); source result cached.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'whale blue surfacing' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'whale blue' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'whale' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: 1 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+Library of Congress rate-limited; persisted cooldown for 1200s (Retry-After respected when supplied).
+Library of Congress rate-limited; persisted cooldown for 1200s (Retry-After respected when supplied).
+  Library of Congress search unavailable for 'whale blue surfacing': 429 Client Error: Too Many Requests for url: https://www.loc.gov/search/?q=whale+blue+surfacing&fo=json&fa=online-format%3Avideo&c=8
+  Openverse: skipped during persisted cooldown (49s remaining); no stale cache available.
+  DuckDuckGo web discovery returned no usable result page (unknown).
+Web Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+  Google web discovery unavailable (rate_limited): 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Dwhale%2Bblue%2Bsurfacing%2Bvideo%2B%2528%2522creative%2
+  Web Search: source entered cooldown mid-search; partial results were not cached.
+Google Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+Google Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+  Google Search search unavailable for 'whale blue surfacing': 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Dwhale%2Bblue%2Bsurfacing%2Bfiletype%253Amp4%2B%2528%2522public%2Bdomain%2522%2BOR%2B%2522Creative%2BCommons%2522%2BOR%2BCC0%2BOR%2B%2522CC%2BBY%2522%2529%26num%3D30%26filter%3D0&q=EgSCg8_lGJ-UvNgGIjDfuFi88W_Fd5lXkBvdAapzAIUKZuyuD8iTUUbuVQWJJFfkuumgxQzYCHn8L7RexIcyAnJSWgFDYN-brIGtzMWwvAE
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'whale macro' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'whale' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'whale' produced 15 candidate(s).
+  Wikimedia Commons: 15 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (1192s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (42s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (85s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (86s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'humpback blue surfacing' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'humpback blue' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: relaxed query 'humpback' produced 2 candidate(s).
+  Internet Archive: 2 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'humpback blue' produced 1 candidate(s).
+  Wikimedia Commons: 1 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (1183s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (33s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (76s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (77s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'blue whale surfacing open ocean' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'blue whale surfacing' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'blue whale' but none had a reusable licence and a usable video file (15 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'blue whale surfacing' produced 1 candidate(s).
+  Wikimedia Commons: 1 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (1178s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (27s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (71s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (71s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'whale' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: 15 candidate(s); source result cached.
+  NASA: 1 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (1175s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (24s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (68s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (68s remaining); no stale cache available.
+  Pixabay: 21 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'blue whale close' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'blue whale' but none had a reusable licence and a usable video file (15 rejected for licence).
+  Internet Archive: 30 item(s) matched 'whale' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: 2 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (1172s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (22s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (65s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (66s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'echoes close' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'echoes' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: 14 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (1169s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (18s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (62s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (62s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+Scene 1: footage discovery summary — strict=107, relaxed=0, ranked=13, partial-metadata-for-visual-review=24, visual-check-limit=26; filtered=metadata:143, resolution:11, relevance:46, context:20
+Scene 1: portrait metadata hints=4; orientation deferred to downloaded-file ffprobe=2.
+Scene 1: 17 metadata-qualified candidate(s) across 8 search variants; checking up to 7 candidates.
+  Candidate rank 1: Wikimedia Commons ID=46926689 score=1.00 match=1/1 query='whale' metadata=File:Baby Humpback Whale in Samaná, Dominican Republic.webm Baby Humpback Whale in Samaná, Dominican Republic. I took this short video while on a trip with stud
+  Candidate rank 2: Pixabay ID=124502 score=0.91 match=1/1 query='whale' metadata=whale, sea, humpback whale https://pixabay.com/videos/id-124502/
+  Candidate rank 3: NASA ID=GSFC_20171208_Dolphins_m12700_data score=0.74 match=1/1 query='whale' metadata=Can Data from Space Save Dolphins? The age-old mystery of why otherwise healthy dolphins, whales and porpoises get stranded along coasts worldwide deepens: Afte
+  Candidate rank 4: Wikimedia Commons ID=116721064 score=1.00 match=1/1 query='whale' metadata=File:Fin whale skeleton.webm Fin whale skeleton, Museum of Zoology Cambridge 
+  Candidate rank 5: Pixabay ID=244188 score=0.91 match=1/1 query='whale' metadata=whale, animal, ocean, wildlife, sea, safari, nature https://pixabay.com/videos/id-244188/
+Scene 1: candidate download budget=900 MB (metadata relevance 1.00).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 45.9% measured (RPD 999/1000, TPM 3670/8000)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)
+Visual verifier: quota-aware selection -> Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
+Visual verifier: Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) returned PASS (0.90).
+Scene 1: visual check 1/7 via Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) — PASS (0.90): a large whale is visible in the water, possibly a blue whale, with a white underside and a long, flat body, and it is surfacing in open ocean
+Scene 1: accepted Wikimedia Commons metadata=1.00, visual confidence=0.9 — File:Baby Humpback Whale in Samaná, Dominican Republic.webm Baby Humpback Whale in Samaná, Dominican Republic. I took this short video while
+Scene 2: semantic research plan (5 visual need(s)) added 3 need-specific query variant(s).
+Scene 2: applying metadata anchors independently to each of 8 search variants.
+  Coverr: 0 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'blue whale swimming visible dorsal ventral coloration' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'blue whale swimming' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'blue whale' but none had a reusable licence and a usable video file (15 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'blue whale swimming' produced 1 candidate(s).
+  Wikimedia Commons: 1 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (1155s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (4s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (48s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (48s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'whale blue swimming' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'whale blue' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'whale' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: 1 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (1152s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (1s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (45s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (45s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'humpback blue swimming' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'humpback blue' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: relaxed query 'humpback' produced 2 candidate(s).
+  Internet Archive: 2 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'humpback blue' produced 1 candidate(s).
+  Wikimedia Commons: 1 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (1147s remaining); no stale cache available.
+Openverse temporarily unavailable; persisted cooldown for 60s.
+  Openverse search unavailable for 'humpback blue swimming': 404 Client Error: Not Found for url: https://api.openverse.org/v1/videos/?q=humpback+blue+swimming&page_size=10&license_type=commercial%2Cmodification
+  Web Search: skipped during persisted cooldown (39s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (40s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 0 cached candidate(s) (independent source cache, age 1m).
+  Wikimedia Commons: 15 cached candidate(s) (independent source cache, age 1m).
+  NASA: 1 cached candidate(s) (independent source cache, age 0m).
+  Library of Congress: skipped during persisted cooldown (1146s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (60s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (39s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (40s remaining); no stale cache available.
+  Pixabay: 21 cached candidate(s) (independent source cache, age 0m).
+  Internet Archive: 30 item(s) matched 'blue whale side showing dark back light belly' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'blue whale side' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'blue whale' but none had a reusable licence and a usable video file (15 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'blue whale side' produced 1 candidate(s).
+  Wikimedia Commons: 1 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (1141s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (54s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (34s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (34s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'whale blue side' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'whale blue' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'whale' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: 1 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (1138s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (51s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (31s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (31s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 0 cached candidate(s) (independent source cache, age 1m).
+  Wikimedia Commons: 2 cached candidate(s) (independent source cache, age 1m).
+  NASA: 0 cached candidate(s) (independent source cache, age 1m).
+  Library of Congress: skipped during persisted cooldown (1138s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (51s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (31s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (31s remaining); no stale cache available.
+  Pixabay: 25 cached candidate(s) (independent source cache, age 1m).
+  Internet Archive: 0 cached candidate(s) (independent source cache, age 1m).
+  Wikimedia Commons: 14 cached candidate(s) (independent source cache, age 1m).
+  NASA: 0 cached candidate(s) (independent source cache, age 1m).
+  Library of Congress: skipped during persisted cooldown (1138s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (51s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (31s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (31s remaining); no stale cache available.
+  Pixabay: 25 cached candidate(s) (independent source cache, age 1m).
+Scene 2: footage discovery summary — strict=89, relaxed=0, ranked=13, partial-metadata-for-visual-review=0, visual-check-limit=26; filtered=metadata:145, resolution:8, relevance:43, context:16
+Scene 2: portrait metadata hints=3; orientation deferred to downloaded-file ffprobe=3.
+Scene 2: 17 metadata-qualified candidate(s) across 8 search variants; checking up to 7 candidates.
+  Candidate rank 1: Wikimedia Commons ID=116721064 score=1.00 match=1/1 query='whale' metadata=File:Fin whale skeleton.webm Fin whale skeleton, Museum of Zoology Cambridge 
+  Candidate rank 2: Pixabay ID=124502 score=0.88 match=1/1 query='whale' metadata=whale, sea, humpback whale https://pixabay.com/videos/id-124502/
+  Candidate rank 3: NASA ID=GSFC_20171208_Dolphins_m12700_data score=0.77 match=1/1 query='whale' metadata=Can Data from Space Save Dolphins? The age-old mystery of why otherwise healthy dolphins, whales and porpoises get stranded along coasts worldwide deepens: Afte
+  Candidate rank 4: Wikimedia Commons ID=178360473 score=1.00 match=1/1 query='whale' metadata=File:Whale Vertebra.webm Chai cups (Hot Milk Tea) 
+  Candidate rank 5: Pixabay ID=244188 score=0.88 match=1/1 query='whale' metadata=whale, animal, ocean, wildlife, sea, safari, nature https://pixabay.com/videos/id-244188/
+Scene 2: candidate download budget=900 MB (metadata relevance 1.00).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 45.9% measured (RPD 999/1000, TPM 3670/8000)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)
+Visual verifier: quota-aware selection -> Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
+Visual verifier: Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) rejected this candidate (confidence 0.00): no blue whale visible
+Scene 2: visual check 1/7 via Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) — REJECT (0.00): no blue whale visible
+Scene 2: candidate download budget=900 MB (metadata relevance 0.88).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 45.9% measured (RPD 999/1000, TPM 3670/8000)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)
+Visual verifier: quota-aware selection -> Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
+Visual verifier: Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) returned PASS (0.90).
+Scene 2: visual check 2/7 via Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) — PASS (0.90): The image shows a whale swimming in the ocean, with its dorsal and ventral coloration visible.
+Scene 2: accepted Pixabay metadata=0.88, visual confidence=0.9 — whale, sea, humpback whale https://pixabay.com/videos/id-124502/
+Scene 3: semantic research plan (5 visual need(s)) added 3 need-specific query variant(s).
+Scene 3: applying metadata anchors independently to each of 8 search variants.
+  Coverr: 0 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'pygmy blue whale swimming surface' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'pygmy blue whale' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: relaxed query 'pygmy blue' produced 1 candidate(s).
+  Internet Archive: 1 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'pygmy blue whale' produced 1 candidate(s).
+  Wikimedia Commons: 1 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (1123s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (37s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (16s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (16s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'whale pygmy blue' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'whale pygmy' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'whale' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: 3 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (1120s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (33s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (13s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (13s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'humpback pygmy blue' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: relaxed query 'humpback pygmy' produced 1 candidate(s).
+  Internet Archive: 1 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'humpback' produced 19 candidate(s).
+  Wikimedia Commons: 19 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (1113s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (26s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (6s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (6s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 0 cached candidate(s) (independent source cache, age 1m).
+  Wikimedia Commons: 15 cached candidate(s) (independent source cache, age 1m).
+  NASA: 1 cached candidate(s) (independent source cache, age 1m).
+  Library of Congress: skipped during persisted cooldown (1113s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (26s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (5s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (6s remaining); no stale cache available.
+  Pixabay: 21 cached candidate(s) (independent source cache, age 1m).
+  Internet Archive: 30 item(s) matched 'pygmy blue whale alongside larger comparison' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'pygmy blue whale' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: relaxed query 'pygmy blue' produced 1 candidate(s).
+  Internet Archive: 1 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'pygmy blue whale' produced 1 candidate(s).
+  Wikimedia Commons: 1 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (1108s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (22s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (1s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (2s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'pygmy blue whale breaching showing shorter tail' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'pygmy blue whale' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: relaxed query 'pygmy blue' produced 1 candidate(s).
+  Internet Archive: 1 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'pygmy blue whale' produced 1 candidate(s).
+  Wikimedia Commons: 1 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (1103s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (17s remaining); no stale cache available.
+  DuckDuckGo web discovery returned no usable result page (unknown).
+  Google web discovery returned no usable result page (unknown).
+  Web Search: 0 candidate(s); source result cached.
+  DuckDuckGo web discovery returned no usable result page (unknown).
+  Google web discovery returned no usable result page (unknown).
+  Google Search: 0 candidate(s); source result cached.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 0 cached candidate(s) (independent source cache, age 1m).
+  Wikimedia Commons: 2 cached candidate(s) (independent source cache, age 1m).
+  NASA: 0 cached candidate(s) (independent source cache, age 1m).
+  Library of Congress: skipped during persisted cooldown (1095s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (9s remaining); no stale cache available.
+  DuckDuckGo web discovery returned no usable result page (unknown).
+  Google web discovery returned no usable result page (unknown).
+  Web Search: 0 candidate(s); source result cached.
+  DuckDuckGo web discovery returned no usable result page (unknown).
+Web Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+  Google web discovery unavailable (rate_limited): 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3DThe%2BBlue%2BWhale%2Bclose%2Bup%2Bvideo%2B%2528%2522cre
+  Google Search: 0 candidate(s); source result cached.
+  Pixabay: 25 cached candidate(s) (independent source cache, age 1m).
+  Internet Archive: 0 cached candidate(s) (independent source cache, age 1m).
+  Wikimedia Commons: 14 cached candidate(s) (independent source cache, age 1m).
+  NASA: 0 cached candidate(s) (independent source cache, age 1m).
+  Library of Congress: skipped during persisted cooldown (1085s remaining); no stale cache available.
+Openverse temporarily unavailable; persisted cooldown for 60s.
+  Openverse search unavailable for 'Echoes close up': 404 Client Error: Not Found for url: https://api.openverse.org/v1/videos/?q=Echoes+close+up&page_size=10&license_type=commercial%2Cmodification
+  Web Search: skipped during persisted cooldown (90s remaining); no stale cache available.
+Google Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+Google Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+  Google Search search unavailable for 'Echoes close up': 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3DEchoes%2Bclose%2Bup%2Bfiletype%253Amp4%2B%2528%2522public%2Bdomain%2522%2BOR%2B%2522Creative%2BCommons%2522%2BOR%2BCC0%2BOR%2B%2522CC%2BBY%2522%2529%26num%3D30%26filter%3D0&q=EgSCg8_lGJCVvNgGIjCkGWkxm1TiMci-WCHXS88ppYqlGJhapx22c5Vaq_QXfmzy57dTktJx7RcXJrz_GGgyAnJSWgFDYPa3nI7HusCo7wE
+  Pixabay: 25 cached candidate(s) (independent source cache, age 1m).
+Scene 3: footage discovery summary — strict=106, relaxed=0, ranked=17, partial-metadata-for-visual-review=0, visual-check-limit=26; filtered=metadata:148, resolution:14, relevance:45, context:19
+Scene 3: portrait metadata hints=2; orientation deferred to downloaded-file ffprobe=4.
+Scene 3: 20 metadata-qualified candidate(s) across 8 search variants; checking up to 7 candidates.
+  Candidate rank 1: Wikimedia Commons ID=116721064 score=1.00 match=1/1 query='whale' metadata=File:Fin whale skeleton.webm Fin whale skeleton, Museum of Zoology Cambridge 
+  Candidate rank 2: Pixabay ID=244188 score=0.91 match=1/1 query='whale' metadata=whale, animal, ocean, wildlife, sea, safari, nature https://pixabay.com/videos/id-244188/
+  Candidate rank 3: NASA ID=GSFC_20171208_Dolphins_m12700_data score=0.77 match=1/1 query='whale' metadata=Can Data from Space Save Dolphins? The age-old mystery of why otherwise healthy dolphins, whales and porpoises get stranded along coasts worldwide deepens: Afte
+  Candidate rank 4: Wikimedia Commons ID=178360473 score=1.00 match=1/1 query='whale' metadata=File:Whale Vertebra.webm Chai cups (Hot Milk Tea) 
+  Candidate rank 5: Pixabay ID=387962 score=0.91 match=1/1 query='whale' metadata=humpback whale, whale, breach, splash, ocean, wildlife, water, horizon https://pixabay.com/videos/id-387962/
+Scene 3: candidate download budget=900 MB (metadata relevance 1.00).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 45.9% measured (RPD 999/1000, TPM 3670/8000)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)
+Visual verifier: quota-aware selection -> Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
+Visual verifier: Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) rejected this candidate (confidence 0.00): no whales visible
+Scene 3: visual check 1/7 via Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) — REJECT (0.00): no whales visible
+Scene 3: candidate download budget=900 MB (metadata relevance 0.91).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 45.9% measured (RPD 999/1000, TPM 3670/8000)
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)
+Visual verifier: quota-aware selection -> Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
+Visual verifier: Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) returned PASS (0.90).
+Scene 3: visual check 2/7 via Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) — PASS (0.90): the whale is clearly visible, swimming near the surface.
+Quota-aware routing snapshot:
+  - Groq crop tracker key 1 (qwen/qwen3.8-27b): 45.9% measured (RPD 999/1000, TPM 3670/8000)
+  Selected next: Groq crop tracker key 1 (qwen/qwen3.8-27b)
+Crop planner: Groq crop tracker key 1 (qwen/qwen3.8-27b) receives 6 sampled frame(s) in 2 request(s) of at most 3 image(s).
+Crop planner Groq crop tracker key 1 (qwen/qwen3.8-27b) failed (rate_limit_temporary): Groq visual verification HTTP 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 3818, Requested 6964. Please try again in 32.417142857s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing","type":"tokens","code":
+Scene 3: framing failed (crop_failed_api) after the clip had already passed visual verification; keeping the verified clip and rendering the whole frame. Detail: No vision provider produced a safe dynamic crop plan. Groq visual verification HTTP 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 3818, Requested 
+Scene 3: post-crop verification via whole-frame fit (no crop) — PASS (0.90): The complete frame is rendered, so no verified content is cut away.
+Scene 3: accepted Pixabay metadata=0.91, visual confidence=0.9 — whale, animal, ocean, wildlife, sea, safari, nature https://pixabay.com/videos/id-244188/
+Scene 4: semantic research plan (5 visual need(s)) added 3 need-specific query variant(s).
+Scene 4: applying metadata anchors independently to each of 8 search variants.
+  Coverr: 0 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'blue whale natural habitat' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'blue whale natural' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'blue whale' but none had a reusable licence and a usable video file (15 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'blue whale natural' produced 19 candidate(s).
+  Wikimedia Commons: 19 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (1062s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (37s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (67s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (68s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'whale blue natural' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'whale blue' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'whale' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: 19 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (1059s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (34s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (64s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (65s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'humpback blue natural' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'humpback blue' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: relaxed query 'humpback' produced 2 candidate(s).
+  Internet Archive: 2 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'humpback blue' produced 1 candidate(s).
+  Wikimedia Commons: 1 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (1054s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (29s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (59s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (60s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 0 cached candidate(s) (independent source cache, age 2m).
+  Wikimedia Commons: 15 cached candidate(s) (independent source cache, age 2m).
+  NASA: 1 cached candidate(s) (independent source cache, age 2m).
+  Library of Congress: skipped during persisted cooldown (1054s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (29s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (59s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (59s remaining); no stale cache available.
+  Pixabay: 21 cached candidate(s) (independent source cache, age 2m).
+  Internet Archive: 30 item(s) matched 'blue whales swimming together' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'blue whales swimming' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: relaxed query 'blue whales' produced 1 candidate(s).
+  Internet Archive: 1 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'blue whales swimming' produced 1 candidate(s).
+  Wikimedia Commons: 1 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (1048s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (23s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (53s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (53s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'whales blue swimming' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'whales blue' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: relaxed query 'whales' produced 4 candidate(s).
+  Internet Archive: 4 candidate(s); source result cached.
+  Wikimedia Commons: 1 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (1041s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (16s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (45s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (46s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 0 cached candidate(s) (independent source cache, age 2m).
+  Wikimedia Commons: 2 cached candidate(s) (independent source cache, age 2m).
+  NASA: 0 cached candidate(s) (independent source cache, age 2m).
+  Library of Congress: skipped during persisted cooldown (1040s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (15s remaining); no stale cache available.
+  Web Search: 0 cached candidate(s) (independent source cache, age 1m).
+  Google Search: 0 cached candidate(s) (independent source cache, age 1m).
+  Pixabay: 25 cached candidate(s) (independent source cache, age 2m).
+  Internet Archive: 0 cached candidate(s) (independent source cache, age 2m).
+  Wikimedia Commons: 14 cached candidate(s) (independent source cache, age 2m).
+  NASA: 0 cached candidate(s) (independent source cache, age 2m).
+  Library of Congress: skipped during persisted cooldown (1040s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (15s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (45s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (46s remaining); no stale cache available.
+  Pixabay: 25 cached candidate(s) (independent source cache, age 2m).
+Scene 4: footage discovery summary — strict=92, relaxed=0, ranked=12, partial-metadata-for-visual-review=0, visual-check-limit=26; filtered=metadata:176, resolution:14, relevance:42, context:22
+Scene 4: portrait metadata hints=2; orientation deferred to downloaded-file ffprobe=4.
+Scene 4: 14 metadata-qualified candidate(s) across 8 search variants; checking up to 7 candidates.
+  Candidate rank 1: Wikimedia Commons ID=116721064 score=1.00 match=1/1 query='whale' metadata=File:Fin whale skeleton.webm Fin whale skeleton, Museum of Zoology Cambridge 
+  Candidate rank 2: Pixabay ID=110312 score=0.90 match=1/1 query='whale' metadata=dolphin, pool, water, animal, whale, shark https://pixabay.com/videos/id-110312/
+  Candidate rank 3: NASA ID=GSFC_20171208_Dolphins_m12700_data score=0.77 match=1/1 query='whale' metadata=Can Data from Space Save Dolphins? The age-old mystery of why otherwise healthy dolphins, whales and porpoises get stranded along coasts worldwide deepens: Afte
+  Candidate rank 4: Wikimedia Commons ID=178360473 score=1.00 match=1/1 query='whale' metadata=File:Whale Vertebra.webm Chai cups (Hot Milk Tea) 
+  Candidate rank 5: Pixabay ID=161954 score=0.90 match=1/1 query='whale' metadata=whale, water, animal https://pixabay.com/videos/id-161954/
+Scene 4: candidate download budget=900 MB (metadata relevance 1.00).
+Quota-aware routing snapshot:
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)
+Visual verifier: quota-aware selection -> Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
+Visual verifier: Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) rejected this candidate (confidence 0.00): no blue whale visible
+Scene 4: visual check 1/7 via Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct) — REJECT (0.00): no blue whale visible
+Scene 4: candidate download budget=900 MB (metadata relevance 0.90).
+Quota-aware routing snapshot:
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)
+Visual verifier: quota-aware selection -> Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) (attempt 1/3)...
+Visual verifier: Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) returned PASS (0.90).
+Scene 4: visual check 2/7 via Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct) — PASS (0.90): the image shows a large whale in the ocean, which is likely a blue whale in its natural habitat.
+Scene 4: framing failed (crop_failed_api) after the clip had already passed visual verification; keeping the verified clip and rendering the whole frame. Detail: No vision provider produced a safe dynamic crop plan. 
+Scene 4: post-crop verification via whole-frame fit (no crop) — PASS (0.90): The complete frame is rendered, so no verified content is cut away.
+Scene 4: accepted Pixabay metadata=0.90, visual confidence=0.9 — dolphin, pool, water, animal, whale, shark https://pixabay.com/videos/id-110312/
+Footage discovery report: 1018 raw candidate(s), 156 unique, 7 downloaded, 4 passed visual review. Flags: duplicate_heavy, provider_down:Google Search,Library of Congress,Openverse,Web Search, provider_down:Library of Congress,Openverse, provider_down:Openverse.
+Visual verifiers that rejected candidates with confidence 0.00: Cloudflare=3.
+Footage verification report: 4/4 approved by AI Vision, 0 candidate(s) rejected for an unconfirmed licence.
+Visual plan: 4 scene(s) covered by footage, 0 documented code visual(s).
+Visual mix: 4 scene(s) with real footage, 0 documented code visual(s) (0% of 4; limit 60%).
+Pipeline stage started: video_rendering
+6/8 Editing scenes, mixing audio and rendering...
+Edit plan: 20 shot(s) across 4 scene(s), 16 in-scene cut(s), 3 cross-fade(s), 0 slowed shot(s), 10 whole-picture shot(s).
+Scene 1/4 edited: 5 shot(s), 16.57s (push_in, pan_right, pull_out, pan_left, drift).
+Scene 2/4 edited: 5 shot(s), 17.53s (push_in, pan_right, pull_out, pan_left, drift).
+Scene 3/4 edited: 5 shot(s), 20.23s (push_in, pan_right, pull_out, pan_left, drift).
+Scene 4/4 edited: 5 shot(s), 26.80s (push_in, pan_right, pull_out, pan_left, drift).
+Picture master assembled with 4 edited scene(s) and one shared grade; no black bars and no clip played twice from the same frame.
+Music bed ready (79.9s, original FFmpeg synthesis, -23 dB under the narration).
+Final video: documentary.mp4; duration 79.93s (complete VO timeline 79.92s; no upper limit).
+Timeline: 79.92s, 4 scene(s) (0 code visual(s)), 45 subtitle event(s).
+Pipeline stage started: quality_control
+7/8 Running final quality control...
+8/8 Production complete: documentary.mp4, plan.json, credits.txt, timing.json, research.json, fact_check.json, copyright_report.json, qc_report.json, scene manifest, timeline.json, visual_plan.json and the QC contact sheets
+Markdown cleanup: no generated upgrade/validation files found.

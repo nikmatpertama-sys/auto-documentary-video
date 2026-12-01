@@ -1,0 +1,681 @@
+{
+  "version": "1.0.0",
+  "title": "The Blue Whale: Echoes of the Ocean’s Giant",
+  "topic": "",
+  "duration": 79.925,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "output_dir": "output",
+  "tracks": {
+    "video": {
+      "name": "video",
+      "items": [
+        {
+          "track": "video",
+          "scene": 1,
+          "scene_id": null,
+          "start": 0.0,
+          "end": 16.262,
+          "duration": 16.262,
+          "source_type": "footage",
+          "path": "output/footage/scene_01.mp4",
+          "visual_type": "footage",
+          "code_visual_type": null,
+          "illustrative": false,
+          "disclosure": null,
+          "component_version": null,
+          "transition_in": "none",
+          "transition_out": "crossfade"
+        },
+        {
+          "track": "video",
+          "scene": 2,
+          "scene_id": null,
+          "start": 16.262,
+          "end": 33.489,
+          "duration": 17.227,
+          "source_type": "footage",
+          "path": "output/footage/scene_02.mp4",
+          "visual_type": "footage",
+          "code_visual_type": null,
+          "illustrative": false,
+          "disclosure": null,
+          "component_version": null,
+          "transition_in": "crossfade",
+          "transition_out": "crossfade"
+        },
+        {
+          "track": "video",
+          "scene": 3,
+          "scene_id": null,
+          "start": 33.489,
+          "end": 53.437,
+          "duration": 19.947,
+          "source_type": "footage",
+          "path": "output/footage/scene_03.mp4",
+          "visual_type": "footage",
+          "code_visual_type": null,
+          "illustrative": false,
+          "disclosure": null,
+          "component_version": null,
+          "transition_in": "crossfade",
+          "transition_out": "crossfade"
+        },
+        {
+          "track": "video",
+          "scene": 4,
+          "scene_id": null,
+          "start": 53.437,
+          "end": 79.925,
+          "duration": 26.488,
+          "source_type": "footage",
+          "path": "output/footage/scene_04.mp4",
+          "visual_type": "footage",
+          "code_visual_type": null,
+          "illustrative": false,
+          "disclosure": null,
+          "component_version": null,
+          "transition_in": "crossfade",
+          "transition_out": "none"
+        }
+      ]
+    },
+    "voiceover": {
+      "name": "voiceover",
+      "items": [
+        {
+          "track": "voiceover",
+          "sentence": 1,
+          "start": 0.75,
+          "end": 9.849,
+          "duration": 9.099,
+          "text": "The blue whale, Balaenoptera musculus, is a species of baleen whale and the largest marine mammal in the rorqual family Balaenopteridae."
+        },
+        {
+          "track": "voiceover",
+          "sentence": 2,
+          "start": 10.549,
+          "end": 15.962,
+          "duration": 5.413,
+          "text": "They are filter feeders, and their diet consists almost exclusively of krill."
+        },
+        {
+          "track": "voiceover",
+          "sentence": 3,
+          "start": 16.262,
+          "end": 25.125,
+          "duration": 8.863,
+          "text": "The blue whale's long and slender body can be of various shades of greyish-blue on its upper surface and somewhat lighter underneath."
+        },
+        {
+          "track": "voiceover",
+          "sentence": 4,
+          "start": 25.425,
+          "end": 33.189,
+          "duration": 7.765,
+          "text": "Blue whales are known to migrate between their summer feeding areas near the poles and their winter breeding grounds near the tropics."
+        },
+        {
+          "track": "voiceover",
+          "sentence": 5,
+          "start": 33.489,
+          "end": 42.53,
+          "duration": 9.04,
+          "text": "There are different subspecies of blue whales, including the pygmy blue whale, which is found in the Indian Ocean and the Southern Pacific Ocean."
+        },
+        {
+          "track": "voiceover",
+          "sentence": 6,
+          "start": 42.83,
+          "end": 53.137,
+          "duration": 10.307,
+          "text": "The pygmy blue whale, Balaenoptera musculus brevicauda, is smaller than other blue whale subspecies, reaching lengths of up to 24 meters."
+        },
+        {
+          "track": "voiceover",
+          "sentence": 7,
+          "start": 53.437,
+          "end": 58.293,
+          "duration": 4.856,
+          "text": "Historically, blue whales were abundant in all of the world's oceans."
+        },
+        {
+          "track": "voiceover",
+          "sentence": 8,
+          "start": 58.593,
+          "end": 67.984,
+          "duration": 9.391,
+          "text": "However, due to extensive whaling, their numbers were severely depleted, prompting international protection in 1966."
+        },
+        {
+          "track": "voiceover",
+          "sentence": 9,
+          "start": 68.284,
+          "end": 74.791,
+          "duration": 6.508,
+          "text": "Blue whales were once found in large numbers, but their populations have been impacted by human activities."
+        },
+        {
+          "track": "voiceover",
+          "sentence": 10,
+          "start": 75.091,
+          "end": 79.625,
+          "duration": 4.533,
+          "text": "See the rest of the series in our playlist The Bigger Picture in 1 Minute."
+        }
+      ]
+    },
+    "subtitles": {
+      "name": "subtitles",
+      "items": [
+        {
+          "start": 0.5,
+          "end": 5.4,
+          "duration": 4.9,
+          "text": "What creature once\\Nruled the oceans, now\\Nwhispers through the\\Ndeep?",
+          "style": "Hook",
+          "track": "subtitles",
+          "caption": 1
+        },
+        {
+          "start": 0.75,
+          "end": 2.55,
+          "duration": 1.8,
+          "text": "The blue whale, Balaenoptera",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 2
+        },
+        {
+          "start": 2.55,
+          "end": 4.39,
+          "duration": 1.84,
+          "text": "musculus, is a species of",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 3
+        },
+        {
+          "start": 4.39,
+          "end": 6.2,
+          "duration": 1.81,
+          "text": "baleen whale and the largest",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 4
+        },
+        {
+          "start": 6.2,
+          "end": 8.0,
+          "duration": 1.8,
+          "text": "marine mammal in the rorqual",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 5
+        },
+        {
+          "start": 8.0,
+          "end": 9.85,
+          "duration": 1.85,
+          "text": "family Balaenopteridae.",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 6
+        },
+        {
+          "start": 10.55,
+          "end": 12.46,
+          "duration": 1.91,
+          "text": "They are filter feeders, and",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 7
+        },
+        {
+          "start": 12.46,
+          "end": 14.1,
+          "duration": 1.64,
+          "text": "their diet consists almost",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 8
+        },
+        {
+          "start": 14.1,
+          "end": 15.96,
+          "duration": 1.86,
+          "text": "exclusively of krill.",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 9
+        },
+        {
+          "start": 16.26,
+          "end": 17.8,
+          "duration": 1.54,
+          "text": "The blue whale's long and",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 10
+        },
+        {
+          "start": 17.8,
+          "end": 19.44,
+          "duration": 1.64,
+          "text": "slender body can be of",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 11
+        },
+        {
+          "start": 19.44,
+          "end": 21.71,
+          "duration": 2.27,
+          "text": "various shades of greyish-blue",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 12
+        },
+        {
+          "start": 21.71,
+          "end": 23.49,
+          "duration": 1.78,
+          "text": "on its upper surface and",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 13
+        },
+        {
+          "start": 23.49,
+          "end": 25.12,
+          "duration": 1.63,
+          "text": "somewhat lighter underneath.",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 14
+        },
+        {
+          "start": 25.42,
+          "end": 26.79,
+          "duration": 1.37,
+          "text": "Blue whales are known to",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 15
+        },
+        {
+          "start": 26.79,
+          "end": 28.47,
+          "duration": 1.68,
+          "text": "migrate between their summer",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 16
+        },
+        {
+          "start": 28.47,
+          "end": 30.65,
+          "duration": 2.18,
+          "text": "feeding areas near the poles",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 17
+        },
+        {
+          "start": 30.65,
+          "end": 31.69,
+          "duration": 1.04,
+          "text": "and their winter breeding",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 18
+        },
+        {
+          "start": 31.69,
+          "end": 33.19,
+          "duration": 1.5,
+          "text": "grounds near the tropics.",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 19
+        },
+        {
+          "start": 33.49,
+          "end": 35.07,
+          "duration": 1.58,
+          "text": "There are different subspecies",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 20
+        },
+        {
+          "start": 35.07,
+          "end": 37.12,
+          "duration": 2.05,
+          "text": "of blue whales, including the",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 21
+        },
+        {
+          "start": 37.12,
+          "end": 38.98,
+          "duration": 1.86,
+          "text": "pygmy blue whale, which is",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 22
+        },
+        {
+          "start": 38.98,
+          "end": 40.62,
+          "duration": 1.64,
+          "text": "found in the Indian Ocean",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 23
+        },
+        {
+          "start": 40.62,
+          "end": 42.53,
+          "duration": 1.91,
+          "text": "and the Southern Pacific Ocean.",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 24
+        },
+        {
+          "start": 42.83,
+          "end": 44.59,
+          "duration": 1.76,
+          "text": "The pygmy blue whale,",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 25
+        },
+        {
+          "start": 44.59,
+          "end": 46.18,
+          "duration": 1.59,
+          "text": "Balaenoptera musculus",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 26
+        },
+        {
+          "start": 46.18,
+          "end": 48.41,
+          "duration": 2.23,
+          "text": "brevicauda, is smaller than",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 27
+        },
+        {
+          "start": 48.41,
+          "end": 50.55,
+          "duration": 2.14,
+          "text": "other blue whale subspecies,",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 28
+        },
+        {
+          "start": 50.55,
+          "end": 51.77,
+          "duration": 1.22,
+          "text": "reaching lengths of up to",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 29
+        },
+        {
+          "start": 51.77,
+          "end": 53.14,
+          "duration": 1.37,
+          "text": "24 meters.",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 30
+        },
+        {
+          "start": 53.44,
+          "end": 55.74,
+          "duration": 2.3,
+          "text": "Historically, blue whales were",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 31
+        },
+        {
+          "start": 55.74,
+          "end": 56.97,
+          "duration": 1.23,
+          "text": "abundant in all of the",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 32
+        },
+        {
+          "start": 56.97,
+          "end": 58.29,
+          "duration": 1.32,
+          "text": "world's oceans.",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 33
+        },
+        {
+          "start": 58.59,
+          "end": 60.72,
+          "duration": 2.13,
+          "text": "However, due to extensive",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 34
+        },
+        {
+          "start": 60.72,
+          "end": 62.54,
+          "duration": 1.82,
+          "text": "whaling, their numbers were",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 35
+        },
+        {
+          "start": 62.54,
+          "end": 64.9,
+          "duration": 2.36,
+          "text": "severely depleted, prompting",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 36
+        },
+        {
+          "start": 64.9,
+          "end": 66.35,
+          "duration": 1.45,
+          "text": "international protection in",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 37
+        },
+        {
+          "start": 66.35,
+          "end": 67.98,
+          "duration": 1.63,
+          "text": "1966.",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 38
+        },
+        {
+          "start": 68.28,
+          "end": 69.83,
+          "duration": 1.55,
+          "text": "Blue whales were once found",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 39
+        },
+        {
+          "start": 69.83,
+          "end": 71.79,
+          "duration": 1.96,
+          "text": "in large numbers, but their",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 40
+        },
+        {
+          "start": 71.79,
+          "end": 73.38,
+          "duration": 1.59,
+          "text": "populations have been impacted",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 41
+        },
+        {
+          "start": 73.38,
+          "end": 74.79,
+          "duration": 1.41,
+          "text": "by human activities.",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 42
+        },
+        {
+          "start": 75.09,
+          "end": 76.04,
+          "duration": 0.95,
+          "text": "See the rest of the",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 43
+        },
+        {
+          "start": 76.04,
+          "end": 77.79,
+          "duration": 1.75,
+          "text": "series in our playlist The",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 44
+        },
+        {
+          "start": 77.79,
+          "end": 79.62,
+          "duration": 1.83,
+          "text": "Bigger Picture in 1 Minute.",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 45
+        }
+      ]
+    },
+    "music": {
+      "name": "music",
+      "item": {
+        "track": "music",
+        "path": "output/music_bed.wav",
+        "start": 0.0,
+        "end": 79.925,
+        "gain_db": -23.0,
+        "ducked_under_voiceover": true
+      }
+    },
+    "sound_effects": {
+      "name": "sound_effects",
+      "items": [
+        {
+          "track": "sound_effects",
+          "kind": "impact",
+          "at": 0.55,
+          "path": "output/sfx_track.wav"
+        },
+        {
+          "track": "sound_effects",
+          "kind": "whoosh",
+          "at": 16.262,
+          "path": "output/sfx_track.wav"
+        },
+        {
+          "track": "sound_effects",
+          "kind": "whoosh",
+          "at": 33.489,
+          "path": "output/sfx_track.wav"
+        },
+        {
+          "track": "sound_effects",
+          "kind": "whoosh",
+          "at": 53.437,
+          "path": "output/sfx_track.wav"
+        }
+      ]
+    },
+    "transitions": {
+      "name": "transitions",
+      "items": [
+        {
+          "track": "transitions",
+          "after_scene": 1,
+          "at": 16.262,
+          "type": "crossfade"
+        },
+        {
+          "track": "transitions",
+          "after_scene": 2,
+          "at": 33.489,
+          "type": "crossfade"
+        },
+        {
+          "track": "transitions",
+          "after_scene": 3,
+          "at": 53.437,
+          "type": "crossfade"
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "scene": 1,
+      "start": 0.0,
+      "end": 16.262,
+      "duration": 16.262,
+      "source_type": "footage",
+      "path": "output/footage/scene_01.mp4",
+      "visual_type": "footage"
+    },
+    {
+      "scene": 2,
+      "start": 16.262,
+      "end": 33.489,
+      "duration": 17.227,
+      "source_type": "footage",
+      "path": "output/footage/scene_02.mp4",
+      "visual_type": "footage"
+    },
+    {
+      "scene": 3,
+      "start": 33.489,
+      "end": 53.437,
+      "duration": 19.947,
+      "source_type": "footage",
+      "path": "output/footage/scene_03.mp4",
+      "visual_type": "footage"
+    },
+    {
+      "scene": 4,
+      "start": 53.437,
+      "end": 79.925,
+      "duration": 26.488,
+      "source_type": "footage",
+      "path": "output/footage/scene_04.mp4",
+      "visual_type": "footage"
+    }
+  ]
+}
