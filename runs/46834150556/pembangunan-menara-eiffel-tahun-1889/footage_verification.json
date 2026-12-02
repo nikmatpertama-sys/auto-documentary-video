@@ -1,0 +1,534 @@
+{
+  "schema": "mm7-footage-verification",
+  "generated_at": "2026-12-02T08:24:42+00:00",
+  "vision_required": true,
+  "vision_providers": [
+    "Groq (1 key(s), qwen/qwen3.8-27b)",
+    "OpenRouter (1 key(s), nvidia/nemotron-3.5-super-vl:free)",
+    "OpenRouter backup model (google/gemma-4-31b-it:free)",
+    "Gemini (1 key(s), gemini-3.8-flash)",
+    "Cloudflare Workers AI (2 key pair(s), @cf/meta/llama-3.2-11b-vision-instruct)"
+  ],
+  "license_required": true,
+  "scene_count": 1,
+  "approved_scenes": 1,
+  "unverified_scenes": [],
+  "scenes": [
+    {
+      "scene": 1,
+      "narration": "What if a tower once threatened Paris’s skyline?",
+      "visual_query": "Paris skyline with construction scaffolding",
+      "accepted": {
+        "source": "Pixabay",
+        "id": "282813",
+        "title": null,
+        "page_url": "https://pixabay.com/videos/id-282813/",
+        "file_url": "https://cdn.pixabay.com/video/2025/05/31/282813_large.mp4",
+        "media_file": "output/footage/scene_01.mp4",
+        "license": {
+          "status": "confirmed",
+          "name": "Pixabay Content License",
+          "url": "https://pixabay.com/service/license-summary/",
+          "source_url": "https://pixabay.com/videos/id-282813/",
+          "provider": "Pixabay",
+          "provider_host": "pixabay.com",
+          "evidence": "Pixabay Content License",
+          "attribution_required": false,
+          "attribution_text": "zephylwer0, Pixabay, Pixabay Content License",
+          "reuse_allowed": true,
+          "commercial_use": true,
+          "modifications_allowed": true,
+          "family": "stock_license",
+          "verification_status": "license_verified",
+          "credit": {
+            "source": "Pixabay",
+            "creator": "zephylwer0",
+            "title": "",
+            "page_url": "https://pixabay.com/videos/id-282813/",
+            "direct_url": "https://cdn.pixabay.com/video/2025/05/31/282813_large.mp4",
+            "license_name": "Pixabay Content License",
+            "license_url": "https://pixabay.com/service/license-summary/",
+            "attribution": "zephylwer0, Pixabay, Pixabay Content License",
+            "requires_attribution": false,
+            "verification_status": "license_verified",
+            "commercial_use": true,
+            "modifications_allowed": true
+          },
+          "checked": true,
+          "notes": "Explicit reusable licence named by the source."
+        }
+      },
+      "visual_research": {
+        "scene": null,
+        "subject": "Paris skyline with construction scaffolding",
+        "entities": [
+          {
+            "name": "How",
+            "canonical": "how",
+            "type": "entity",
+            "matched": "how",
+            "position": 0,
+            "aliases": [
+              "How"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          },
+          {
+            "name": "Eiffel Tower Rose",
+            "canonical": "eiffel tower rose",
+            "type": "entity",
+            "matched": "eiffel tower rose",
+            "position": 8,
+            "aliases": [
+              "Eiffel Tower Rose"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          }
+        ],
+        "action": "measure",
+        "environment": "",
+        "period": "1880s",
+        "period_terms": [
+          "1887",
+          "1880s",
+          "1880s archive footage"
+        ],
+        "shot_types": [
+          "archive"
+        ],
+        "needs": [
+          {
+            "id": "entity:how",
+            "label": "Subject: How",
+            "relation": "the named subject of the scene",
+            "queries": [
+              "How close up",
+              "How 1887"
+            ]
+          },
+          {
+            "id": "entity:eiffel tower rose",
+            "label": "Subject: Eiffel Tower Rose",
+            "relation": "the named subject of the scene",
+            "queries": [
+              "Eiffel Tower Rose close up",
+              "Eiffel Tower Rose 1887"
+            ]
+          },
+          {
+            "id": "action:measure",
+            "label": "Visible action: measure",
+            "relation": "what is happening in the scene, shown as an action",
+            "queries": [
+              "Paris skyline with construction scaffolding measure",
+              "researcher measuring instrument field",
+              "digital meter reading close up"
+            ]
+          },
+          {
+            "id": "period_archive",
+            "label": "Period material: 1880s",
+            "relation": "archival material from the narrated period",
+            "queries": [
+              "Paris skyline with construction scaffolding 1880s archive",
+              "1880s archive footage"
+            ]
+          }
+        ],
+        "keywords": [
+          "How",
+          "Eiffel Tower Rose",
+          "paris",
+          "skyline",
+          "construction",
+          "scaffolding"
+        ],
+        "disambiguation": [],
+        "negative_terms": [
+          "cartoon",
+          "animation",
+          "cgi",
+          "illustration",
+          "slideshow",
+          "logo",
+          "meme",
+          "video game",
+          "green screen",
+          "template"
+        ],
+        "alternatives": [
+          "Paris skyline with iron framework under construction",
+          "Historic Paris streets with early Eiffel Tower skeleton"
+        ],
+        "source_preference": [
+          "Wikimedia Commons",
+          "Internet Archive",
+          "Openverse"
+        ],
+        "language": "en"
+      },
+      "credit": {
+        "source": "Pixabay",
+        "creator": "zephylwer0",
+        "title": "",
+        "page_url": "https://pixabay.com/videos/id-282813/",
+        "direct_url": "https://cdn.pixabay.com/video/2025/05/31/282813_large.mp4",
+        "license_name": "Pixabay Content License",
+        "license_url": "https://pixabay.com/service/license-summary/",
+        "attribution": "zephylwer0, Pixabay, Pixabay Content License",
+        "requires_attribution": false,
+        "verification_status": "license_verified",
+        "commercial_use": true,
+        "modifications_allowed": true,
+        "scene": 1,
+        "selected_file": "output/footage/scene_01.mp4"
+      },
+      "verification": {
+        "status": "approved",
+        "visual_status": "visual_verified",
+        "crop_status": "reframe_ready",
+        "asset_status": "asset_approved",
+        "crop_failure": {
+          "status": "crop_failed_api",
+          "detail": "No vision provider produced a safe dynamic crop plan. Groq visual verification HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 5310, Requested 6935. Please try again in 44.957142857s. Need more tokens? Upgrade to Dev Tier today at https://cons",
+          "fallback": "whole_frame_fit_9x16"
+        },
+        "method": "Groq key 1 (qwen/qwen3.8-27b) + crop tracker  Vision",
+        "provider": "Groq key 1 (qwen/qwen3.8-27b) + crop tracker ",
+        "confidence": 0.85,
+        "reason": "The frames clearly show a yellow construction elevator (hoist) enclosed in metal safety mesh, which directly matches the 'construction scaffolding' and 'elevator' elements in the metadata. The source metadata explicitly identifies the location as Paris and the subject as the Eiffel Tower, supporting the geographic claim in the primary query. | Whole-frame 9:16 fit (nothing cropped) verified via whole-frame fit (no crop) (0.85): The complete frame is rendered, so no verified content is cut away.",
+        "query": "city paris construction",
+        "frames": [
+          "output/vision/scene_01/frame_01_2.41s.jpg",
+          "output/vision/scene_01/frame_02_6.02s.jpg",
+          "output/vision/scene_01/frame_03_9.63s.jpg"
+        ],
+        "frame_count": 3,
+        "rejected_candidates": 7
+      },
+      "rejected_candidates": [
+        {
+          "source": "Wikimedia Commons",
+          "id": "35834523",
+          "title": "File:How To Make Handmade Beaded Earrings.webm",
+          "query": "How close up",
+          "status": "rejected",
+          "provider": "Groq key 1 (qwen/qwen3.8-27b)",
+          "confidence": 0.0,
+          "reason": "The frames show a close-up of hands crafting beaded earrings with pliers, which completely contradicts the primary visual query for a Paris skyline with construction scaffolding. The source metadata confirms the content is a jewelry making tutorial."
+        },
+        {
+          "source": "Pixabay",
+          "id": "282814",
+          "title": null,
+          "query": "city paris construction",
+          "status": "rejected",
+          "provider": "Groq key 1 (qwen/qwen3.8-27b)",
+          "confidence": 0.95,
+          "reason": "The frames clearly show the Eiffel Tower and the Seine river in Paris, but there is no construction scaffolding visible on the tower or in the surrounding skyline. The primary visual query specifically requires 'construction scaffolding', which is absent."
+        },
+        {
+          "source": "NASA",
+          "id": "JPL-20190601-WHATSUf-0001-Whats Up June 2019",
+          "title": "What's Up: June 2019 Skywatching Tips from NASA",
+          "query": "How close up",
+          "status": "failed",
+          "provider": "n/a",
+          "confidence": null,
+          "reason": "Downloaded source is neither native 9:16 nor a supported landscape source for content-aware reframing: 640x360 (aspect 1.7778)."
+        },
+        {
+          "source": "Wikimedia Commons",
+          "id": "79071250",
+          "title": "File:Chicago Skyline Timelapse from Lake Michigan Shore.webm",
+          "query": "skyline",
+          "status": "rejected",
+          "provider": "Groq key 1 (qwen/qwen3.8-27b)",
+          "confidence": 0.0,
+          "reason": "The frames show the Chicago skyline (confirmed by metadata) viewed from a beach, which contradicts the primary visual query for the Paris skyline. Additionally, there is no visible construction scaffolding."
+        },
+        {
+          "source": "Pixabay",
+          "id": "282812",
+          "title": null,
+          "query": "city paris construction",
+          "status": "rejected",
+          "provider": "Groq key 1 (qwen/qwen3.8-27b)",
+          "confidence": 0.95,
+          "reason": "The frames show a view from inside the Eiffel Tower looking out at the Paris skyline, but there is no construction scaffolding visible in the foreground or on the tower structure itself. The primary visual query specifically requires 'construction scaffolding', which is absent."
+        },
+        {
+          "source": "NASA",
+          "id": "JPL-20250801-WHATSUf-0001-Whats_Up_August_2025",
+          "title": "What's Up: August 2025 Skywatching Tips from NASA",
+          "query": "How close up",
+          "status": "failed",
+          "provider": "n/a",
+          "confidence": null,
+          "reason": "Downloaded source is neither native 9:16 nor a supported landscape source for content-aware reframing: 640x360 (aspect 1.7778)."
+        },
+        {
+          "source": "Wikimedia Commons",
+          "id": "58545783",
+          "title": "File:Chicago Skyline fron Edison Park.webm",
+          "query": "skyline",
+          "status": "rejected",
+          "provider": "Groq key 1 (qwen/qwen3.8-27b)",
+          "confidence": 0.95,
+          "reason": "The frames show an aerial view of a park and suburban area with a distant skyline, which the metadata explicitly identifies as Chicago. This contradicts the primary visual query for a Paris skyline and the specific condition of construction scaffolding."
+        }
+      ],
+      "license_rejections": [
+        {
+          "source": "Library of Congress",
+          "id": "http://www.loc.gov/item/2021690209/",
+          "title": "The Ruins of Paris, 1871",
+          "page_url": "http://www.loc.gov/item/2021690209/",
+          "status": "unconfirmed",
+          "evidence": "(no licence metadata supplied by the provider)"
+        },
+        {
+          "source": "Library of Congress",
+          "id": "http://www.loc.gov/item/2021690209/",
+          "title": "The Ruins of Paris, 1871",
+          "page_url": "http://www.loc.gov/item/2021690209/",
+          "status": "unconfirmed",
+          "evidence": "(no licence metadata supplied by the provider)"
+        },
+        {
+          "source": "Library of Congress",
+          "id": "http://www.loc.gov/item/2021687997/",
+          "title": "Poster Mania in Turn-of-the-Century Paris",
+          "page_url": "http://www.loc.gov/item/2021687997/",
+          "status": "unconfirmed",
+          "evidence": "(no licence metadata supplied by the provider)"
+        },
+        {
+          "source": "Library of Congress",
+          "id": "http://www.loc.gov/item/2021689809/",
+          "title": "The Ancient City of Tyre: Symposium",
+          "page_url": "http://www.loc.gov/item/2021689809/",
+          "status": "unconfirmed",
+          "evidence": "(no licence metadata supplied by the provider)"
+        },
+        {
+          "source": "Library of Congress",
+          "id": "http://www.loc.gov/item/2021689102/",
+          "title": "How to View an Exhibition from a Hot Air Balloon: Nadar at the Paris Salon",
+          "page_url": "http://www.loc.gov/item/2021689102/",
+          "status": "unconfirmed",
+          "evidence": "(no licence metadata supplied by the provider)"
+        },
+        {
+          "source": "Library of Congress",
+          "id": "http://www.loc.gov/item/2021688037/",
+          "title": "Model City: Buildings and Projects by Paul Rudolph for Yale and New Haven",
+          "page_url": "http://www.loc.gov/item/2021688037/",
+          "status": "unconfirmed",
+          "evidence": "(no licence metadata supplied by the provider)"
+        },
+        {
+          "source": "Library of Congress",
+          "id": "http://www.loc.gov/item/2021690199/",
+          "title": "The City of the Jews: Segregated Space & the Admission of Strangers in the Jewish Ghetto of Venice",
+          "page_url": "http://www.loc.gov/item/2021690199/",
+          "status": "unconfirmed",
+          "evidence": "(no licence metadata supplied by the provider)"
+        }
+      ],
+      "queries_tried": [
+        "paris skyline construction scaffolding",
+        "skyline paris construction",
+        "city paris construction",
+        "How close up",
+        "Eiffel Tower Rose close up",
+        "Paris skyline with construction scaffolding measure",
+        "skyline",
+        "paris skyline iron framework construction"
+      ],
+      "reused_from_scene": null
+    }
+  ],
+  "license_rejections": [
+    {
+      "scene": 1,
+      "source": "Library of Congress",
+      "title": "The Ruins of Paris, 1871",
+      "status": "unconfirmed",
+      "evidence": "(no licence metadata supplied by the provider)"
+    },
+    {
+      "scene": 1,
+      "source": "Library of Congress",
+      "title": "The Ruins of Paris, 1871",
+      "status": "unconfirmed",
+      "evidence": "(no licence metadata supplied by the provider)"
+    },
+    {
+      "scene": 1,
+      "source": "Library of Congress",
+      "title": "Poster Mania in Turn-of-the-Century Paris",
+      "status": "unconfirmed",
+      "evidence": "(no licence metadata supplied by the provider)"
+    },
+    {
+      "scene": 1,
+      "source": "Library of Congress",
+      "title": "The Ancient City of Tyre: Symposium",
+      "status": "unconfirmed",
+      "evidence": "(no licence metadata supplied by the provider)"
+    },
+    {
+      "scene": 1,
+      "source": "Library of Congress",
+      "title": "How to View an Exhibition from a Hot Air Balloon: Nadar at the Paris Salon",
+      "status": "unconfirmed",
+      "evidence": "(no licence metadata supplied by the provider)"
+    },
+    {
+      "scene": 1,
+      "source": "Library of Congress",
+      "title": "Model City: Buildings and Projects by Paul Rudolph for Yale and New Haven",
+      "status": "unconfirmed",
+      "evidence": "(no licence metadata supplied by the provider)"
+    },
+    {
+      "scene": 1,
+      "source": "Library of Congress",
+      "title": "The City of the Jews: Segregated Space & the Admission of Strangers in the Jewish Ghetto of Venice",
+      "status": "unconfirmed",
+      "evidence": "(no licence metadata supplied by the provider)"
+    },
+    {
+      "scene": 2,
+      "source": "Library of Congress",
+      "title": "Panorama of Eiffel Tower",
+      "status": "unconfirmed",
+      "evidence": "(no licence metadata supplied by the provider)"
+    },
+    {
+      "scene": 2,
+      "source": "Library of Congress",
+      "title": "Palace of Electricity",
+      "status": "unconfirmed",
+      "evidence": "(no licence metadata supplied by the provider)"
+    },
+    {
+      "scene": 3,
+      "source": "Library of Congress",
+      "title": "Newspaper Navigator Data Jam",
+      "status": "unconfirmed",
+      "evidence": "(no licence metadata supplied by the provider)"
+    },
+    {
+      "scene": 3,
+      "source": "Library of Congress",
+      "title": "Newspaper Titan: The Infamous Life and Monumental Times of Cissy Patterson",
+      "status": "unconfirmed",
+      "evidence": "(no licence metadata supplied by the provider)"
+    },
+    {
+      "scene": 3,
+      "source": "Library of Congress",
+      "title": "Innovations with Digitized Newspapers - Newspaper Navigator",
+      "status": "unconfirmed",
+      "evidence": "(no licence metadata supplied by the provider)"
+    },
+    {
+      "scene": 3,
+      "source": "Library of Congress",
+      "title": "Newspaper Navigator Data Jam",
+      "status": "unconfirmed",
+      "evidence": "(no licence metadata supplied by the provider)"
+    },
+    {
+      "scene": 3,
+      "source": "Library of Congress",
+      "title": "Chronicling America: Newspaper Title Information",
+      "status": "unconfirmed",
+      "evidence": "(no licence metadata supplied by the provider)"
+    },
+    {
+      "scene": 3,
+      "source": "Library of Congress",
+      "title": "Chronicling America: Newspaper Image Toolbar",
+      "status": "unconfirmed",
+      "evidence": "(no licence metadata supplied by the provider)"
+    },
+    {
+      "scene": 3,
+      "source": "Library of Congress",
+      "title": "Write a Newspaper Headline",
+      "status": "unconfirmed",
+      "evidence": "(no licence metadata supplied by the provider)"
+    },
+    {
+      "scene": 3,
+      "source": "Library of Congress",
+      "title": "Newspaper Navigator Data Jam",
+      "status": "unconfirmed",
+      "evidence": "(no licence metadata supplied by the provider)"
+    },
+    {
+      "scene": 4,
+      "source": "Library of Congress",
+      "title": "2023 National Book Festival: Get Close-Up With History: Explore, Transcribe, Learn",
+      "status": "unconfirmed",
+      "evidence": "(no licence metadata supplied by the provider)"
+    },
+    {
+      "scene": 4,
+      "source": "Library of Congress",
+      "title": "Looking Closely: Visual Literacy with Prints and Photographs",
+      "status": "unconfirmed",
+      "evidence": "(no licence metadata supplied by the provider)"
+    },
+    {
+      "scene": 4,
+      "source": "Library of Congress",
+      "title": "Panorama of Eiffel Tower",
+      "status": "unconfirmed",
+      "evidence": "(no licence metadata supplied by the provider)"
+    },
+    {
+      "scene": 4,
+      "source": "Library of Congress",
+      "title": "Palace of Electricity",
+      "status": "unconfirmed",
+      "evidence": "(no licence metadata supplied by the provider)"
+    },
+    {
+      "scene": 5,
+      "source": "Library of Congress",
+      "title": "Panorama of Eiffel Tower",
+      "status": "unconfirmed",
+      "evidence": "(no licence metadata supplied by the provider)"
+    },
+    {
+      "scene": 5,
+      "source": "Library of Congress",
+      "title": "Palace of Electricity",
+      "status": "unconfirmed",
+      "evidence": "(no licence metadata supplied by the provider)"
+    },
+    {
+      "scene": 6,
+      "source": "Library of Congress",
+      "title": "2023 National Book Festival: Get Close-Up With History: Explore, Transcribe, Learn",
+      "status": "unconfirmed",
+      "evidence": "(no licence metadata supplied by the provider)"
+    }
+  ],
+  "discovery_report": "footage_discovery.json",
+  "credits_manifest": "credits.json"
+}

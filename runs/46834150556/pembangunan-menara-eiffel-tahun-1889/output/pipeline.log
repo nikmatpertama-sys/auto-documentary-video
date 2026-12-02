@@ -1,0 +1,1262 @@
+Markdown cleanup: no generated upgrade/validation files found.
+Visual readiness (production start): 5 usable route(s).
+  + Groq key 1 (qwen/qwen3.8-27b): credential and model answered
+  + OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free): credential accepted
+  + Gemini key 1 (gemini-3.8-flash): credential and model answered
+  + Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): token and account answered
+  + Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): token and account answered
+Pipeline stage started: research
+1/8 Researching credible sources for: Pembangunan Menara Eiffel tahun 1889
+Research warning: web topic fetch failed for https://rri.co.id/berita-lain/2298699/menara-eiffel-salah-satu-ikon-dunia-rampung-dibangun-pada-31-maret-1889: HTTPError: 403 Client Error: Forbidden for url: https://rri.co.id/berita-lain/2298699/menara-eiffel-salah-satu-ikon-dunia-rampung-dibangun-pada-31-maret-1889
+Research complete: 6 source article(s) stored in research.json.
+Pipeline stage started: documentary_plan_generation
+2/8 Generating documentary plan from the research material...
+Quota-aware routing snapshot:
+  - Groq key 1: 99.8% measured (RPD 999/1000, TPM 7985/8000)
+  - OpenRouter key 1: 100.0% measured ($100 of $100 remaining)
+  - Gemini key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: OpenRouter key 1
+Quota-aware selection: OpenRouter key 1 (best currently known capacity).
+OpenRouter key 1: OpenRouter HTTP 429: {"error":{"message":"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit","code":429,"metadata":{"headers":{"X-RateLimit-Limit":"50","X-RateLimit-Remaining":"0","X-RateLimit-Reset":"1796256000000"},"limit_source":"openrouter_free_tier_daily","remedy_hint":"Wait for the daily reset (see X-RateLimit-Reset), or purchase credits to raise your free-model daily limit.","provider_name":null,"previous_errors":[{"code":429,"message":"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credit
+Rechecking provider availability and ranking the remaining routes...
+Quota-aware routing snapshot:
+  - Groq key 1: 99.8% measured (RPD 999/1000, TPM 7985/8000)
+  - Gemini key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Groq key 1
+Quota-aware selection: Groq key 1 (best currently known capacity).
+Closing CTA added to the final scene: Keep going with the playlist The Bigger Picture in 1 Minute.
+Documentary plan generated successfully by Groq key 1.
+Narration length is decided by the measured voice-over, not by a word count; the script is measured and extended after speech.
+Script ready: 185 words, 6 scenes.
+Pipeline stage started: fact_checking
+3/8 Fact-checking claims against the research material...
+Quota-aware routing snapshot:
+  - Groq key 1: 26.2% measured (RPD 999/1000, TPM 2100/8000)
+  - Gemini key 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Gemini key 1
+Temporary AI service issue; retrying once in 5s...
+claim extraction: Gemini key 1: Gemini HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
+Quota-aware routing snapshot:
+  - Groq key 1: 26.2% measured (RPD 999/1000, TPM 2100/8000)
+  - Cloudflare AI key pair 1: UNKNOWN (neutral scheduling; not yet observed)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 1
+claim extraction: Cloudflare AI key pair 1: Cloudflare AI HTTP 429: {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage. (378be3fa-5a54-42ba-9dd4-0f73e670d59a)","code":4006}],"success":false,"result":{},"messages":[]}
+Quota-aware routing snapshot:
+  - Groq key 1: 26.2% measured (RPD 999/1000, TPM 2100/8000)
+  - Cloudflare AI key pair 2: UNKNOWN (neutral scheduling; not yet observed)
+  Selected next: Cloudflare AI key pair 2
+claim extraction: Cloudflare AI key pair 2: Cloudflare AI HTTP 429: {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage. (68df1bab-fa76-45c1-a15b-bf900d1ffd69)","code":4006}],"success":false,"result":{},"messages":[]}
+Quota-aware routing snapshot:
+  - Groq key 1: 26.2% measured (RPD 999/1000, TPM 2100/8000)
+  Selected next: Groq key 1
+Quota-aware routing snapshot:
+  - Groq key 1: 17.7% measured (RPD 998/1000, TPM 1413/8000)
+  Selected next: Groq key 1
+fact check: Groq key 1: Groq HTTP 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6779, Requested 5595. Please try again in 32.805s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing","type":"tokens","code":"rate_limit_exceeded"}} 
+fact check: every provider route is cooling down; waiting 18s for Gemini key 1.
+Quota-aware routing snapshot:
+  - Gemini key 1: UNKNOWN (neutral scheduling; temporary provider error HTTP 503)
+  Selected next: Gemini key 1
+Temporary AI service issue; retrying once in 5s...
+fact check: Gemini key 1: Gemini HTTP 429: {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 18m57.329477948s.",     "status": "RESOURCE_EXHAUSTED",     "details": [       {         "@type": "type.googleapis.com/google.rpc.Help",
+fact check: providers are rate limited for 33s; waiting before one more attempt.
+Retrieved 1 additional source(s) for 3 rejected claim(s); re-verifying against the enriched brief.
+Quota-aware routing snapshot:
+  - Groq key 1: 49.6% measured (RPD 998/1000, TPM 3970/8000)
+  Selected next: Groq key 1
+Fact check: 4 supported (4 with a cited source), 2 unsupported, 0 contradicted (overall revise); sentence coverage 100%.
+Quota-aware routing snapshot:
+  - Groq key 1: 13.6% measured (RPD 997/1000, TPM 1090/8000)
+  Selected next: Groq key 1
+fact-check repair: Groq key 1: Groq HTTP 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6610, Requested 7257. Please try again in 44.0025s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing","type":"tokens","code":"rate_limit_exceeded"}} 
+fact-check repair: providers are rate limited for 44s; waiting before one more attempt.
+Closing CTA added to the final scene: Keep going with the playlist The Bigger Picture in 1 Minute.
+Quota-aware routing snapshot:
+  - Groq key 1: 12.3% measured (RPD 996/1000, TPM 982/8000)
+  Selected next: Groq key 1
+claim extraction: Groq key 1: Groq HTTP 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6965, Requested 2450. Please try again in 10.6125s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing","type":"tokens","code":"rate_limit_exceeded"}} 
+claim extraction: providers are rate limited for 11s; waiting before one more attempt.
+Quota-aware routing snapshot:
+  - Groq key 1: 1.8% measured (RPD 995/1000, TPM 140/8000)
+  Selected next: Groq key 1
+fact-check re-verification: Groq key 1: Groq HTTP 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6359, Requested 5831. Please try again in 31.425s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing","type":"tokens","code":"rate_limit_exceeded"}} 
+fact-check re-verification: providers are rate limited for 31s; waiting before one more attempt.
+Fact check after repair 1: 4 supported, 2 unsupported, 0 contradicted.
+Quota-aware routing snapshot:
+  - Groq key 1: 1.8% measured (RPD 994/1000, TPM 140/8000)
+  Selected next: Groq key 1
+fact-check repair: Groq key 1: Groq HTTP 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6706, Requested 6373. Please try again in 38.0925s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing","type":"tokens","code":"rate_limit_exceeded"}} 
+fact-check repair: providers are rate limited for 38s; waiting before one more attempt.
+Closing CTA added to the final scene: Keep going with the playlist The Bigger Picture in 1 Minute.
+Quota-aware routing snapshot:
+  - Groq key 1: 1.8% measured (RPD 993/1000, TPM 147/8000)
+  Selected next: Groq key 1
+claim extraction: Groq key 1: Groq HTTP 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6782, Requested 2366. Please try again in 8.61s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing","type":"tokens","code":"rate_limit_exceeded"}} 
+claim extraction: providers are rate limited for 9s; waiting before one more attempt.
+Quota-aware routing snapshot:
+  - Groq key 1: 1.7% measured (RPD 992/1000, TPM 139/8000)
+  Selected next: Groq key 1
+fact-check re-verification: Groq key 1: Groq HTTP 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6343, Requested 5786. Please try again in 30.967499999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing","type":"tokens","code":"rate_limit_exceeded"}} 
+fact-check re-verification: providers are rate limited for 31s; waiting before one more attempt.
+Fact check after repair 2: 5 supported, 0 unsupported, 0 contradicted.
+Fact check stored in fact_check.json (overall pass, 5 claim(s) checked).
+Pipeline stage started: voiceover_and_subtitle_generation
+4/8 Generating the verified voice-over and subtitles...
+Speechify catalogue name lookup failed on key slot 1: HTTP 403
+Speechify catalogue name lookup failed on key slot 1: HTTP 403
+Speechify VO sentence 1/7 rendered (3.48s).
+Speechify VO sentence 2/7 rendered (11.94s).
+Speechify VO sentence 3/7 rendered (8.86s).
+Speechify VO sentence 4/7 rendered (12.66s).
+Speechify VO sentence 5/7 rendered (9.02s).
+Speechify VO sentence 6/7 rendered (7.37s).
+Speechify VO sentence 7/7 rendered (3.63s).
+Voice-over provider: Speechify (model simba-3.5, voice ken, locale en-US).
+VO speaks 59.92s of narration, below the 70s format minimum. No silence padding is added; the script/delivery must be adjusted and the VO regenerated.
+VO audio check: 60.22s, mean -17.3 dBFS, peak -3.0 dBFS
+VO timeline ready: 60.22s (minimum 70s; no maximum duration).
+Voice-over speaks 59.92s of narration; extending the script (attempt 1/4) instead of padding with silence.
+Duration planning: 59.92s for 131 words (2.19 words/s); about 166 words are needed at this rate (no word limit is enforced).
+Quota-aware routing snapshot:
+  - Groq key 1: 2.4% measured (RPD 991/1000, TPM 188/8000)
+  Selected next: Groq key 1
+duration extension: Groq key 1: Groq HTTP 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 5151, Requested 6176. Please try again in 24.9525s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing","type":"tokens","code":"rate_limit_exceeded"}} 
+duration extension: providers are rate limited for 25s; waiting before one more attempt.
+Closing CTA added to the final scene: Keep going with the playlist The Bigger Picture in 1 Minute.
+Duration recovery: script expanded to 202 words by Groq key 1 (length is not judged by a word rule; the next voice-over is measured).
+Quota-aware routing snapshot:
+  - Groq key 1: 2.4% measured (RPD 990/1000, TPM 188/8000)
+  Selected next: Groq key 1
+claim extraction: Groq key 1: Groq HTTP 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6746, Requested 2457. Please try again in 9.0225s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing","type":"tokens","code":"rate_limit_exceeded"}} 
+claim extraction: providers are rate limited for 9s; waiting before one more attempt.
+Quota-aware routing snapshot:
+  - Groq key 1: 1.1% measured (RPD 989/1000, TPM 91/8000)
+  Selected next: Groq key 1
+fact check: Groq key 1: Groq HTTP 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6600, Requested 5970. Please try again in 34.275s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing","type":"tokens","code":"rate_limit_exceeded"}} 
+fact check: providers are rate limited for 34s; waiting before one more attempt.
+Fact check: 6 supported (6 with a cited source), 0 unsupported, 0 contradicted (overall pass); sentence coverage 100%.
+Speechify catalogue name lookup failed on key slot 1: HTTP 403
+Speechify catalogue name lookup failed on key slot 1: HTTP 403
+Speechify VO sentence 1/8 rendered (3.48s).
+Speechify VO sentence 2/8 rendered (16.66s).
+Speechify VO sentence 3/8 rendered (14.48s).
+Speechify VO sentence 4/8 rendered (14.84s).
+Speechify VO sentence 5/8 rendered (13.74s).
+Speechify VO sentence 6/8 rendered (9.05s).
+Speechify VO sentence 7/8 rendered (13.40s).
+Speechify VO sentence 8/8 rendered (3.63s).
+Voice-over provider: Speechify (model simba-3.5, voice ken, locale en-US).
+VO audio check: 92.83s, mean -17.3 dBFS, peak -3.0 dBFS
+VO timeline ready: 92.83s (minimum 70s; no maximum duration).
+CTA verified in the audio: final spoken sentence ends at 92.53s (playlist The Bigger Picture in 1 Minute).
+Voice-over verified: 92.53s of narration (minimum 70s), ending with the spoken CTA: Keep going with the playlist The Bigger Picture in 1 Minute.
+Pipeline stage started: footage_search_download_and_visual_verification
+5/8 Searching, downloading and visually verifying footage...
+Footage request budget for 6 scene(s): Coverr=30, Internet Archive=240, Wikimedia Commons=200, NASA=240, Web Search=88, Google Search=58. Cached searches do not consume it.
+Footage discovery priority: Coverr native-vertical API -> Internet Archive -> Wikimedia Commons -> NASA -> Google Search direct reusable-video files. Coverr vertical/free/non-AI search is enabled via COVERR_API_KEY. Pixabay remains disabled unless explicitly enabled.
+Visual verification enabled with automatic failover: Groq (1 key(s), qwen/qwen3.8-27b) -> OpenRouter (1 key(s), nvidia/nemotron-3.5-super-vl:free) -> OpenRouter backup model (google/gemma-4-31b-it:free) -> Gemini (1 key(s), gemini-3.8-flash) -> Cloudflare Workers AI (2 key pair(s), @cf/meta/llama-3.2-11b-vision-instruct). Minimum confidence=0.72.
+Visual readiness (footage stage): 1 usable route(s), 4 unavailable.
+  - OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free): $100 of $100 remaining
+  - Gemini key 1 (gemini-3.8-flash): daily/period quota exhausted; the route stays unavailable until its reset
+  - Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct): Cloudflare Workers AI daily neuron allocation is exhausted
+  - Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct): Cloudflare Workers AI daily neuron allocation is exhausted
+  + Groq key 1 (qwen/qwen3.8-27b): used the measurements recorded earlier in this run
+Scene 1: semantic research plan (4 visual need(s)) added 3 need-specific query variant(s).
+Scene 1: applying metadata anchors independently to each of 8 search variants.
+  Coverr: 0 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'paris skyline construction scaffolding' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'paris skyline construction' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'paris skyline' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'paris skyline' produced 4 candidate(s).
+  Wikimedia Commons: 4 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: 0 candidate(s); source result cached.
+Openverse temporarily unavailable; persisted cooldown for 60s.
+  Openverse search unavailable for 'paris skyline construction scaffolding': 404 Client Error: Not Found for url: https://api.openverse.org/v1/videos/?q=paris+skyline+construction+scaffolding&page_size=10&license_type=commercial%2Cmodification
+  DuckDuckGo web discovery returned no usable result page (unknown).
+  Google web discovery returned no usable result page (unknown).
+  Web Search: 0 candidate(s); source result cached.
+  DuckDuckGo web discovery returned no usable result page (unknown).
+Web Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+  Google web discovery unavailable (rate_limited): 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Dparis%2Bskyline%2Bconstruction%2Bscaffolding%2Bvideo%2B
+  Google Search: 0 candidate(s); source result cached.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'skyline paris construction' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'skyline paris' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'skyline' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'skyline paris' produced 18 candidate(s).
+  Wikimedia Commons: 18 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: 5 video candidate(s).
+  Library of Congress: 5 candidate(s); source result cached.
+  Openverse: skipped during persisted cooldown (33s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (71s remaining); no stale cache available.
+  Google Search: 0 candidate(s); source result cached.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'city paris construction' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'city paris' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'city' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: 19 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: 8 video candidate(s).
+  Library of Congress: 8 candidate(s); source result cached.
+Openverse temporarily unavailable; persisted cooldown for 60s.
+  Openverse search unavailable for 'city paris construction': 404 Client Error: Not Found for url: https://api.openverse.org/v1/videos/?q=city+paris+construction&page_size=10&license_type=commercial%2Cmodification
+  Web Search: skipped during persisted cooldown (36s remaining); no stale cache available.
+  Google Search: 0 candidate(s); source result cached.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'how close' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'how' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: 16 candidate(s); source result cached.
+  NASA: 6 candidate(s); source result cached.
+  Library of Congress: 8 video candidate(s).
+  Library of Congress: 8 candidate(s); source result cached.
+  Openverse: skipped during persisted cooldown (19s remaining); no stale cache available.
+  DuckDuckGo web discovery returned no usable result page (unknown).
+  Google web discovery returned no usable result page (unknown).
+  Web Search: 0 candidate(s); source result cached.
+  DuckDuckGo web discovery returned no usable result page (unknown).
+Web Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+  Google web discovery unavailable (rate_limited): 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3DHow%2Bclose%2Bup%2Bvideo%2B%2528%2522creative%2Bcommons
+  Google Search: 0 candidate(s); source result cached.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'eiffel tower rose close' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'eiffel tower rose' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'eiffel tower' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'eiffel tower rose' produced 20 candidate(s).
+  Wikimedia Commons: 20 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: 7 video candidate(s).
+  Library of Congress: 7 candidate(s); source result cached.
+Openverse temporarily unavailable; persisted cooldown for 60s.
+  Openverse search unavailable for 'Eiffel Tower Rose close up': 404 Client Error: Not Found for url: https://api.openverse.org/v1/videos/?q=Eiffel+Tower+Rose+close+up&page_size=10&license_type=commercial%2Cmodification
+  Web Search: skipped during persisted cooldown (54s remaining); no stale cache available.
+  Google Search: 0 candidate(s); source result cached.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'paris skyline construction scaffolding measure' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'paris skyline construction' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'paris skyline' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'paris skyline' produced 4 candidate(s).
+  Wikimedia Commons: 4 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: 0 candidate(s); source result cached.
+  Openverse: skipped during persisted cooldown (45s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (39s remaining); no stale cache available.
+Google Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+Google Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+  Google Search search unavailable for 'Paris skyline with construction scaffolding measure': 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3DParis%2Bskyline%2Bwith%2Bconstruction%2Bscaffolding%2Bmeasure%2Bfiletype%253Amp4%2B%2528%2522public%2Bdomain%2522%2BOR%2B%2522Creative%2BCommons%2522%2BOR%2BCC0%2BOR%2B%2522CC%2BBY%2522%2529%26num%3D30%26filter%3D0&q=EgQEle3sGL6bv9gGIjD3UjplA4t3UYdlpGOHwdPJ60QEYraXocZY4tyLrU2fixOy44zmM44kmYfEOR8wQ_oyAnJSWgFDYPWEv-Gpyb3gIA
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'skyline' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: 14 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: 0 candidate(s); source result cached.
+  Openverse: skipped during persisted cooldown (43s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (36s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (88s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'paris skyline iron framework construction' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'paris skyline iron' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'paris skyline' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'paris skyline' produced 4 candidate(s).
+  Wikimedia Commons: 4 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: 0 candidate(s); source result cached.
+  Openverse: skipped during persisted cooldown (29s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (23s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (74s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+Scene 1: footage discovery summary — strict=333, relaxed=0, ranked=23, partial-metadata-for-visual-review=0, visual-check-limit=26; filtered=resolution:21, duration:6, relevance:170, context:40, license:7
+Scene 1: portrait metadata hints=0; orientation deferred to downloaded-file ffprobe=6.
+Scene 1: 66 metadata-qualified candidate(s) across 8 search variants; checking up to 9 candidates.
+  Candidate rank 1: Wikimedia Commons ID=35834523 score=0.92 match=1/1 query='How close up' metadata=File:How To Make Handmade Beaded Earrings.webm Learn how to make gorgeous beaded earrings in this jewelry making tutorial. The O'Neil Sisters show you what tool
+  Candidate rank 2: Pixabay ID=282814 score=0.80 match=3/3 query='city paris construction' metadata=france, paris, capital city, city, sightseeing, tourism, to travel, architecture, eiffel tower, construction, its https://pixabay.com/videos/id-282814/
+  Candidate rank 3: NASA ID=JPL-20190601-WHATSUf-0001-Whats Up June 2019 score=0.58 match=1/1 query='How close up' metadata=What's Up: June 2019 Skywatching Tips from NASA What's up in the June sky? Jupiter is at its biggest and brightest, Mercury and Mars appear ultra-close and how 
+  Candidate rank 4: Wikimedia Commons ID=79071250 score=0.92 match=1/1 query='skyline' metadata=File:Chicago Skyline Timelapse from Lake Michigan Shore.webm Music: "Compliments" by Band of Horses 
+  Candidate rank 5: Pixabay ID=282812 score=0.80 match=3/3 query='city paris construction' metadata=france, paris, capital city, city, sightseeing, tourism, to travel, architecture, eiffel tower, construction, elevator https://pixabay.com/videos/id-282812/
+Scene 1: candidate download budget=900 MB (metadata relevance 0.92).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 12.5% measured (RPD 988/1000, TPM 1001/8000)
+  Selected next: Groq key 1 (qwen/qwen3.8-27b)
+Visual verifier: quota-aware selection -> Groq key 1 (qwen/qwen3.8-27b) (attempt 1/3)...
+Visual verifier: Groq key 1 (qwen/qwen3.8-27b) rejected this candidate (confidence 0.00): The frames show a close-up of hands crafting beaded earrings with pliers, which completely contradicts the primary visual query for a Paris skyline with construction scaffolding. The source metadata c
+Scene 1: visual check 1/9 via Groq key 1 (qwen/qwen3.8-27b) — REJECT (0.00): The frames show a close-up of hands crafting beaded earrings with pliers, which completely contradicts the primary visual query for a Paris skyline with construction scaffolding. The source metadata confirms the content 
+Scene 1: candidate download budget=650 MB (metadata relevance 0.80).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 55.7% measured (RPD 999/1000, TPM 4456/8000)
+  Selected next: Groq key 1 (qwen/qwen3.8-27b)
+Visual verifier: quota-aware selection -> Groq key 1 (qwen/qwen3.8-27b) (attempt 1/3)...
+Visual verifier: Groq key 1 (qwen/qwen3.8-27b) returned REJECT (0.95).
+Scene 1: visual check 2/9 via Groq key 1 (qwen/qwen3.8-27b) — REJECT (0.95): The frames clearly show the Eiffel Tower and the Seine river in Paris, but there is no construction scaffolding visible on the tower or in the surrounding skyline. The primary visual query specifically requires 'construc
+Scene 1: candidate download budget=180 MB (metadata relevance 0.58).
+Scene 1: candidate rejected/skipped (NASA): Downloaded source is neither native 9:16 nor a supported landscape source for content-aware reframing: 640x360 (aspect 1.7778).
+Scene 1: candidate download budget=900 MB (metadata relevance 0.92).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 25.9% measured (RPD 998/1000, TPM 2076/8000)
+  Selected next: Groq key 1 (qwen/qwen3.8-27b)
+Visual verifier: quota-aware selection -> Groq key 1 (qwen/qwen3.8-27b) (attempt 1/3)...
+Visual verifier Groq key 1 (qwen/qwen3.8-27b) returned HTTP 429; temporary rate limit; retry after provider reset. It will be reconsidered after 30s. Detail: Groq visual verification HTTP 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 6017, Requested 3076. Please try again in 17.939999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing","type":"tokens","code":"rate_limit_exceeded"}} 
+All remaining visual routes are temporarily cooling down; waiting 173.0s for quota/service recovery (budget remaining 600.0s).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 24.6% measured (Groq rate limit reached; retry after about 173s)
+  Selected next: Groq key 1 (qwen/qwen3.8-27b)
+Visual verifier: quota-aware selection -> Groq key 1 (qwen/qwen3.8-27b) (attempt 2/3)...
+Visual verifier: Groq key 1 (qwen/qwen3.8-27b) rejected this candidate (confidence 0.00): The frames show the Chicago skyline (confirmed by metadata) viewed from a beach, which contradicts the primary visual query for the Paris skyline. Additionally, there is no visible construction scaffo
+Scene 1: visual check 4/9 via Groq key 1 (qwen/qwen3.8-27b) — REJECT (0.00): The frames show the Chicago skyline (confirmed by metadata) viewed from a beach, which contradicts the primary visual query for the Paris skyline. Additionally, there is no visible construction scaffolding.
+Scene 1: candidate download budget=650 MB (metadata relevance 0.80).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 56.8% measured (RPD 999/1000, TPM 4540/8000)
+  Selected next: Groq key 1 (qwen/qwen3.8-27b)
+Visual verifier: quota-aware selection -> Groq key 1 (qwen/qwen3.8-27b) (attempt 1/3)...
+Visual verifier: Groq key 1 (qwen/qwen3.8-27b) returned REJECT (0.95).
+Scene 1: visual check 5/9 via Groq key 1 (qwen/qwen3.8-27b) — REJECT (0.95): The frames show a view from inside the Eiffel Tower looking out at the Paris skyline, but there is no construction scaffolding visible in the foreground or on the tower structure itself. The primary visual query specific
+Scene 1: candidate download budget=180 MB (metadata relevance 0.58).
+Scene 1: candidate rejected/skipped (NASA): Downloaded source is neither native 9:16 nor a supported landscape source for content-aware reframing: 640x360 (aspect 1.7778).
+Scene 1: candidate download budget=900 MB (metadata relevance 0.92).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 31.5% measured (RPD 998/1000, TPM 2522/8000)
+  Selected next: Groq key 1 (qwen/qwen3.8-27b)
+Visual verifier: quota-aware selection -> Groq key 1 (qwen/qwen3.8-27b) (attempt 1/3)...
+Visual verifier: Groq key 1 (qwen/qwen3.8-27b) returned REJECT (0.95).
+Scene 1: visual check 7/9 via Groq key 1 (qwen/qwen3.8-27b) — REJECT (0.95): The frames show an aerial view of a park and suburban area with a distant skyline, which the metadata explicitly identifies as Chicago. This contradicts the primary visual query for a Paris skyline and the specific condi
+Scene 1: candidate download budget=650 MB (metadata relevance 0.80).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 60.3% measured (RPD 997/1000, TPM 4826/8000)
+  Selected next: Groq key 1 (qwen/qwen3.8-27b)
+Visual verifier: quota-aware selection -> Groq key 1 (qwen/qwen3.8-27b) (attempt 1/3)...
+Visual verifier: Groq key 1 (qwen/qwen3.8-27b) returned PASS (0.85).
+Scene 1: visual check 8/9 via Groq key 1 (qwen/qwen3.8-27b) — PASS (0.85): The frames clearly show a yellow construction elevator (hoist) enclosed in metal safety mesh, which directly matches the 'construction scaffolding' and 'elevator' elements in the metadata. The source metadata explicitly 
+Quota-aware routing snapshot:
+  - Groq crop tracker key 1 (qwen/qwen3.8-27b): 30.9% measured (RPD 996/1000, TPM 2468/8000)
+  Selected next: Groq crop tracker key 1 (qwen/qwen3.8-27b)
+Crop planner: Groq crop tracker key 1 (qwen/qwen3.8-27b) receives 6 sampled frame(s) in 2 request(s) of at most 3 image(s).
+Crop planner Groq crop tracker key 1 (qwen/qwen3.8-27b) failed (rate_limit_temporary): Groq visual verification HTTP 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 5310, Requested 6935. Please try again in 44.957142857s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing","type":"tokens","code":
+Scene 1: framing failed (crop_failed_api) after the clip had already passed visual verification; keeping the verified clip and rendering the whole frame. Detail: No vision provider produced a safe dynamic crop plan. Groq visual verification HTTP 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 5310, Requested 
+Scene 1: post-crop verification via whole-frame fit (no crop) — PASS (0.85): The complete frame is rendered, so no verified content is cut away.
+Scene 1: accepted Pixabay metadata=0.80, visual confidence=0.85 — france, paris, capital city, city, sightseeing, tourism, to travel, architecture, eiffel tower, construction, elevator https://pixabay.com/v
+Scene 2: semantic research plan (4 visual need(s)) added 3 need-specific query variant(s).
+Scene 2: applying metadata anchors independently to each of 8 search variants.
+  Coverr: 0 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'eiffel tower construction 1889' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'eiffel tower construction' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'eiffel tower' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: 15 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: 1 video candidate(s).
+  Library of Congress: 1 candidate(s); source result cached.
+Openverse temporarily unavailable; persisted cooldown for 60s.
+  Openverse search unavailable for 'eiffel tower construction 1889': 404 Client Error: Not Found for url: https://api.openverse.org/v1/videos/?q=eiffel+tower+construction+1889&page_size=10&license_type=commercial%2Cmodification
+  DuckDuckGo web discovery returned no usable result page (unknown).
+Web Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+  Google web discovery unavailable (rate_limited): 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Deiffel%2Btower%2Bconstruction%2B1889%2Bvideo%2B%2528%25
+  Web Search: source entered cooldown mid-search; partial results were not cached.
+Google Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+Google Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+  Google Search search unavailable for 'eiffel tower construction 1889': 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Deiffel%2Btower%2Bconstruction%2B1889%2Bfiletype%253Amp4%2B%2528%2522public%2Bdomain%2522%2BOR%2B%2522Creative%2BCommons%2522%2BOR%2BCC0%2BOR%2B%2522CC%2BBY%2522%2529%26num%3D30%26filter%3D0&q=EgQEle3sGLCev9gGIjDmMIIu9ZFH7UrWeakZRFSoXJebHQD6HxoGU2EDUB-1TvFSJIb8Df-hrOrvtcXpWnAyAnJSWgFDYOSP5NTYyJeSJQ
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'eiffel tower construction' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'eiffel tower' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'eiffel' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: 15 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: 8 video candidate(s).
+  Library of Congress: 8 candidate(s); source result cached.
+  Openverse: skipped during persisted cooldown (25s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (57s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (58s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'eiffel' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: 15 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: 8 video candidate(s).
+  Library of Congress: 8 candidate(s); source result cached.
+  Openverse: skipped during persisted cooldown (8s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (40s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (41s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 0 cached candidate(s) (independent source cache, age 9m).
+  Wikimedia Commons: 16 cached candidate(s) (independent source cache, age 9m).
+  NASA: 6 cached candidate(s) (independent source cache, age 9m).
+  Library of Congress: 8 cached candidate(s) (independent source cache, age 8m).
+  Openverse: skipped during persisted cooldown (7s remaining); no stale cache available.
+  Web Search: 0 cached candidate(s) (independent source cache, age 8m).
+  Google Search: 0 cached candidate(s) (independent source cache, age 8m).
+  Pixabay: 25 cached candidate(s) (independent source cache, age 8m).
+  Internet Archive: 0 cached candidate(s) (independent source cache, age 8m).
+  Wikimedia Commons: 20 cached candidate(s) (independent source cache, age 8m).
+  NASA: 0 cached candidate(s) (independent source cache, age 8m).
+  Library of Congress: 7 cached candidate(s) (independent source cache, age 7m).
+  Openverse: skipped during persisted cooldown (7s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (40s remaining); no stale cache available.
+  Google Search: 0 cached candidate(s) (independent source cache, age 7m).
+  Pixabay: 25 cached candidate(s) (independent source cache, age 7m).
+  Internet Archive: 30 item(s) matched 'eiffel tower construction 1889 measure' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'eiffel tower construction' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'eiffel tower' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'eiffel tower construction' produced 15 candidate(s).
+  Wikimedia Commons: 15 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+Library of Congress temporarily unavailable; persisted cooldown for 60s.
+Library of Congress temporarily unavailable; persisted cooldown for 60s.
+  Library of Congress search unavailable for 'Eiffel Tower under construction in 1889 measure': HTTPSConnectionPool(host='www.loc.gov', port=443): Read timed out. (read timeout=35)
+Openverse temporarily unavailable; persisted cooldown for 60s.
+  Openverse search unavailable for 'Eiffel Tower under construction in 1889 measure': 404 Client Error: Not Found for url: https://api.openverse.org/v1/videos/?q=Eiffel+Tower+under+construction+in+1889+measure&page_size=10&license_type=commercial%2Cmodification
+  Web Search: skipped during persisted cooldown (0s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (1s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'eiffel tower' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'eiffel' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: 14 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (57s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (58s remaining); no stale cache available.
+  DuckDuckGo web discovery returned no usable result page (unknown).
+Web Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+  Google web discovery unavailable (rate_limited): 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Deiffel%2Btower%2Bvideo%2B%2528%2522creative%2Bcommons%2
+  Web Search: source entered cooldown mid-search; partial results were not cached.
+Google Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+Google Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+  Google Search search unavailable for 'eiffel tower': 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Deiffel%2Btower%2Bfiletype%253Amp4%2B%2528%2522public%2Bdomain%2522%2BOR%2B%2522Creative%2BCommons%2522%2BOR%2BCC0%2BOR%2B%2522CC%2BBY%2522%2529%26num%3D30%26filter%3D0&q=EgQEle3sGI-fv9gGIjDflsu63Vzuizeu0KXBQkVhqPPDpLJgf_6tICTiZT-GyuHbdbxnyIErc_6W_AEHWeoyAnJSWgFDYJjYmeaWo7vlSw
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'historic illustration eiffel tower 1889 fair' but none had a reusable licence and a usable video file (15 rejected for licence).
+  Internet Archive: 30 item(s) matched 'historic illustration eiffel' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'historic illustration' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'historic illustration' produced 2 candidate(s).
+  Wikimedia Commons: 2 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (45s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (46s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (81s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (81s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+Scene 2: footage discovery summary — strict=349, relaxed=0, ranked=23, partial-metadata-for-visual-review=0, visual-check-limit=26; filtered=resolution:12, duration:1, relevance:151, context:65, license:2
+Scene 2: portrait metadata hints=3; orientation deferred to downloaded-file ffprobe=3.
+Scene 2: 48 metadata-qualified candidate(s) across 8 search variants; checking up to 9 candidates.
+  Candidate rank 1: Wikimedia Commons ID=98085158 score=0.92 match=1/1 query='eiffel' metadata=File:Eiffel-turo nokte 2.webm Eiffel-turo nokte. Parizo, Francio. 
+  Candidate rank 2: Pixabay ID=203402 score=0.79 match=3/3 query='eiffel tower construction' metadata=eiffel tower, eiffel, paris, france, architecture, sunset, travel, europe, construction, french, landscape, tourism https://pixabay.com/videos/id-203402/
+  Candidate rank 3: NASA ID=JPL-20190601-WHATSUf-0001-Whats Up June 2019 score=0.60 match=1/1 query='How close up' metadata=What's Up: June 2019 Skywatching Tips from NASA What's up in the June sky? Jupiter is at its biggest and brightest, Mercury and Mars appear ultra-close and how 
+  Candidate rank 4: Wikimedia Commons ID=37668863 score=0.92 match=1/1 query='eiffel' metadata=File:Eiffel Tower shortly before the New Year.webm Eiffel Tower shortly before the New Year (23:08). Eiffel Tower illuminated yellow Eiffel Tower in 2014 New Ye
+  Candidate rank 5: Pixabay ID=21800 score=0.78 match=1/1 query='eiffel' metadata=tour eiffel, paris, tower, tourists, tourist destination, travel https://pixabay.com/videos/id-21800/
+Scene 2: candidate download budget=900 MB (metadata relevance 0.92).
+All remaining visual routes are temporarily cooling down; waiting 100.5s for quota/service recovery (budget remaining 600.0s).
+Quota-aware routing snapshot:
+  - Gemini key 1 (gemini-3.8-flash): 0.0% measured (daily/period quota exhausted; the route stays unavailable until its reset (reset in 1137s))
+  Selected next: Gemini key 1 (gemini-3.8-flash)
+Visual verifier: quota-aware selection -> Gemini key 1 (gemini-3.8-flash) (attempt 1/3)...
+Temporary AI service issue; retrying once in 5s...
+Visual verifier Gemini key 1 (gemini-3.8-flash) returned HTTP 503; temporary provider HTTP 503. It will be reconsidered after 20s. Detail: Gemini visual verification HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
+All remaining visual routes are temporarily cooling down; waiting 20.2s for quota/service recovery (budget remaining 499.5s).
+Quota-aware routing snapshot:
+  - Gemini key 1 (gemini-3.8-flash): 0.0% measured (temporary provider error HTTP 503)
+  Selected next: Gemini key 1 (gemini-3.8-flash)
+Visual verifier: quota-aware selection -> Gemini key 1 (gemini-3.8-flash) (attempt 2/3)...
+AI connection issue; retrying once in 5s...
+Visual verifier Gemini key 1 (gemini-3.8-flash) returned HTTP 503; temporary provider HTTP 503. It will be reconsidered after 20s. Detail: Gemini visual verification HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 33.6% measured (Groq rate limit reached; retry after about 346s)
+  Selected next: Groq key 1 (qwen/qwen3.8-27b)
+Visual verifier: quota-aware selection -> Groq key 1 (qwen/qwen3.8-27b) (attempt 1/3)...
+Visual verifier: Groq key 1 (qwen/qwen3.8-27b) rejected this candidate (confidence 0.00): The frames show the Eiffel Tower fully completed and illuminated at night, which contradicts the primary visual query for the tower 'under construction' in 1889. The metadata confirms the location is 
+Scene 2: visual check 1/9 via Groq key 1 (qwen/qwen3.8-27b) — REJECT (0.00): The frames show the Eiffel Tower fully completed and illuminated at night, which contradicts the primary visual query for the tower 'under construction' in 1889. The metadata confirms the location is Paris, but the visua
+Scene 2: candidate download budget=650 MB (metadata relevance 0.79).
+Scene 2: candidate rejected by the black-segment gate (only 5.3s of black-free material for a ~14.0s scene).
+Scene 2: candidate download budget=180 MB (metadata relevance 0.60).
+Scene 2: candidate rejected/skipped (NASA): Downloaded source is neither native 9:16 nor a supported landscape source for content-aware reframing: 640x360 (aspect 1.7778).
+Scene 2: candidate download budget=900 MB (metadata relevance 0.92).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 56.2% measured (RPD 999/1000, TPM 4493/8000)
+  Selected next: Groq key 1 (qwen/qwen3.8-27b)
+Visual verifier: quota-aware selection -> Groq key 1 (qwen/qwen3.8-27b) (attempt 1/3)...
+Visual verifier: Groq key 1 (qwen/qwen3.8-27b) rejected this candidate (confidence 0.00): The frames show the Eiffel Tower fully completed and illuminated at night, which contradicts the primary visual query for the tower 'under construction in 1889'. The source metadata explicitly identif
+Scene 2: visual check 4/9 via Groq key 1 (qwen/qwen3.8-27b) — REJECT (0.00): The frames show the Eiffel Tower fully completed and illuminated at night, which contradicts the primary visual query for the tower 'under construction in 1889'. The source metadata explicitly identifies the footage as b
+Scene 2: candidate download budget=650 MB (metadata relevance 0.78).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 16.5% measured (RPD 998/1000, TPM 1323/8000)
+  Selected next: Groq key 1 (qwen/qwen3.8-27b)
+Visual verifier: quota-aware selection -> Groq key 1 (qwen/qwen3.8-27b) (attempt 1/3)...
+Visual verifier Groq key 1 (qwen/qwen3.8-27b) returned HTTP 429; temporary rate limit; retry after provider reset. It will be reconsidered after 30s. Detail: Groq visual verification HTTP 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 6721, Requested 3118. Please try again in 24.334285714s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing","type":"tokens","code":"rate_limit_exceeded"}} 
+All remaining visual routes are temporarily cooling down; waiting 10.4s for quota/service recovery (budget remaining 600.0s).
+Quota-aware routing snapshot:
+  - Gemini key 1 (gemini-3.8-flash): 0.0% measured (temporary provider error HTTP 503)
+  Selected next: Gemini key 1 (gemini-3.8-flash)
+Visual verifier: quota-aware selection -> Gemini key 1 (gemini-3.8-flash) (attempt 1/3)...
+Temporary AI service issue; retrying once in 5s...
+Visual verifier Gemini key 1 (gemini-3.8-flash) returned HTTP 503; temporary provider HTTP 503. It will be reconsidered after 20s. Detail: Gemini visual verification HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
+All remaining visual routes are temporarily cooling down; waiting 20.2s for quota/service recovery (budget remaining 589.6s).
+Quota-aware routing snapshot:
+  - Gemini key 1 (gemini-3.8-flash): 0.0% measured (temporary provider error HTTP 503)
+  Selected next: Gemini key 1 (gemini-3.8-flash)
+Visual verifier: quota-aware selection -> Gemini key 1 (gemini-3.8-flash) (attempt 2/3)...
+Temporary AI service issue; retrying once in 5s...
+Visual verifier Gemini key 1 (gemini-3.8-flash) returned HTTP 503; temporary provider HTTP 503. It will be reconsidered after 20s. Detail: Gemini visual verification HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
+All remaining visual routes are temporarily cooling down; waiting 20.1s for quota/service recovery (budget remaining 569.4s).
+Quota-aware routing snapshot:
+  - Gemini key 1 (gemini-3.8-flash): 0.0% measured (temporary provider error HTTP 503)
+  Selected next: Gemini key 1 (gemini-3.8-flash)
+Visual verifier: quota-aware selection -> Gemini key 1 (gemini-3.8-flash) (attempt 3/3)...
+Temporary AI service issue; retrying once in 5s...
+Visual verifier Gemini key 1 (gemini-3.8-flash) will not be retried (HTTP 503; provider retry budget exhausted (3/3 attempts)). Detail: Gemini visual verification HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
+All remaining visual routes are temporarily cooling down; waiting 88.7s for quota/service recovery (budget remaining 549.2s).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 15.4% measured (Groq rate limit reached; retry after about 173s)
+  Selected next: Groq key 1 (qwen/qwen3.8-27b)
+Visual verifier: quota-aware selection -> Groq key 1 (qwen/qwen3.8-27b) (attempt 2/3)...
+Visual verifier: Groq key 1 (qwen/qwen3.8-27b) returned REJECT (0.95).
+Scene 2: visual check 5/9 via Groq key 1 (qwen/qwen3.8-27b) — REJECT (0.95): The frames show the Eiffel Tower in its completed state with modern tourists and manicured gardens, which directly contradicts the primary visual query for the tower 'under construction in 1889'.
+Scene 2: candidate download budget=180 MB (metadata relevance 0.60).
+Scene 2: candidate rejected/skipped (NASA): Downloaded source is neither native 9:16 nor a supported landscape source for content-aware reframing: 640x360 (aspect 1.7778).
+Scene 2: candidate download budget=900 MB (metadata relevance 0.92).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 59.9% measured (RPD 999/1000, TPM 4793/8000)
+  - Gemini key 1 (gemini-3.8-flash): 0.0% measured (temporary provider error HTTP 503)
+  Selected next: Groq key 1 (qwen/qwen3.8-27b)
+Visual verifier: quota-aware selection -> Groq key 1 (qwen/qwen3.8-27b) (attempt 1/3)...
+Visual verifier: Groq key 1 (qwen/qwen3.8-27b) rejected this candidate (confidence 0.00): The frames show the Eiffel Tower fully completed and illuminated at night, which directly contradicts the primary visual query for the tower 'under construction in 1889'.
+Scene 2: visual check 7/9 via Groq key 1 (qwen/qwen3.8-27b) — REJECT (0.00): The frames show the Eiffel Tower fully completed and illuminated at night, which directly contradicts the primary visual query for the tower 'under construction in 1889'.
+Scene 2: candidate download budget=650 MB (metadata relevance 0.78).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 13.9% measured (RPD 998/1000, TPM 1113/8000)
+  - Gemini key 1 (gemini-3.8-flash): 0.0% measured (temporary provider error HTTP 503)
+  Selected next: Groq key 1 (qwen/qwen3.8-27b)
+Visual verifier: quota-aware selection -> Groq key 1 (qwen/qwen3.8-27b) (attempt 1/3)...
+Visual verifier Groq key 1 (qwen/qwen3.8-27b) returned HTTP 429; temporary rate limit; retry after provider reset. It will be reconsidered after 30s. Detail: Groq visual verification HTTP 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 6499, Requested 3124. Please try again in 22.482857142s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing","type":"tokens","code":"rate_limit_exceeded"}} 
+Quota-aware routing snapshot:
+  - Gemini key 1 (gemini-3.8-flash): 0.0% measured (temporary provider error HTTP 503)
+  Selected next: Gemini key 1 (gemini-3.8-flash)
+Visual verifier: quota-aware selection -> Gemini key 1 (gemini-3.8-flash) (attempt 1/3)...
+Temporary AI service issue; retrying once in 5s...
+Visual verifier Gemini key 1 (gemini-3.8-flash) returned HTTP 503; temporary provider HTTP 503. It will be reconsidered after 20s. Detail: Gemini visual verification HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
+All remaining visual routes are temporarily cooling down; waiting 20.2s for quota/service recovery (budget remaining 600.0s).
+Quota-aware routing snapshot:
+  - Gemini key 1 (gemini-3.8-flash): 0.0% measured (temporary provider error HTTP 503)
+  Selected next: Gemini key 1 (gemini-3.8-flash)
+Visual verifier: quota-aware selection -> Gemini key 1 (gemini-3.8-flash) (attempt 2/3)...
+Temporary AI service issue; retrying once in 5s...
+Visual verifier Gemini key 1 (gemini-3.8-flash) returned HTTP 503; temporary provider HTTP 503. It will be reconsidered after 20s. Detail: Gemini visual verification HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
+All remaining visual routes are temporarily cooling down; waiting 20.1s for quota/service recovery (budget remaining 579.8s).
+Quota-aware routing snapshot:
+  - Gemini key 1 (gemini-3.8-flash): 0.0% measured (temporary provider error HTTP 503)
+  Selected next: Gemini key 1 (gemini-3.8-flash)
+Visual verifier: quota-aware selection -> Gemini key 1 (gemini-3.8-flash) (attempt 3/3)...
+Temporary AI service issue; retrying once in 5s...
+Visual verifier Gemini key 1 (gemini-3.8-flash) timed out and exhausted its retry budget.
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 16.2% measured (Groq rate limit reached; retry after about 173s)
+  Selected next: Groq key 1 (qwen/qwen3.8-27b)
+Visual verifier: quota-aware selection -> Groq key 1 (qwen/qwen3.8-27b) (attempt 2/3)...
+Visual verifier: Groq key 1 (qwen/qwen3.8-27b) returned REJECT (0.05).
+Scene 2: visual check 8/9 via Groq key 1 (qwen/qwen3.8-27b) — REJECT (0.05): The frames show a modern view of the Seine river in Paris at sunset with the Eiffel Tower visible in the distance as a completed structure. The primary visual query specifically requires the Eiffel Tower 'under construct
+Scene 2: candidate download budget=180 MB (metadata relevance 0.58).
+Scene 2: candidate rejected/skipped (NASA): Downloaded source is neither native 9:16 nor a supported landscape source for content-aware reframing: 640x360 (aspect 1.7778).
+Scene 2: initial candidates exhausted; starting one rejection-guided search retry with 2 targeted query variant(s).
+  Coverr: 0 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'eiffel tower construction 1889 authentic real world documentary video' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'eiffel tower construction' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'eiffel tower' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'eiffel tower construction' produced 15 candidate(s).
+  Wikimedia Commons: 15 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: 0 candidate(s); source result cached.
+Openverse temporarily unavailable; persisted cooldown for 60s.
+  Openverse search unavailable for 'eiffel tower under construction in 1889 authentic real world documentary video': 404 Client Error: Not Found for url: https://api.openverse.org/v1/videos/?q=eiffel+tower+under+construction+in+1889+authentic+real+world+documentary+video&page_size=10&license_type=commercial%2Cmodification
+  DuckDuckGo web discovery returned no usable result page (unknown).
+Web Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+  Google web discovery unavailable (rate_limited): 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Deiffel%2Btower%2Bunder%2Bconstruction%2Bin%2B1889%2Baut
+  Web Search: source entered cooldown mid-search; partial results were not cached.
+Google Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+Google Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+  Google Search search unavailable for 'eiffel tower under construction in 1889 authentic real world documentary video': 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Deiffel%2Btower%2Bunder%2Bconstruction%2Bin%2B1889%2Bauthentic%2Breal%2Bworld%2Bdocumentary%2Bvideo%2Bfiletype%253Amp4%2B%2528%2522public%2Bdomain%2522%2BOR%2B%2522Creative%2BCommons%2522%2BOR%2BCC0%2BOR%2B%2522CC%2BBY%2522%2529%26num%3D30%26filter%3D0&q=EgQEle3sGLikv9gGIjCq1Lol2Y5kRrH-lsbW-34v1Zxi4hh80Fw5h4F6qpZshEDolqHccQKVDMoz8bYFBJ4yAnJSWgFDYIWnhdi52K6EJg
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 1 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'eiffel tower construction' produced 15 candidate(s).
+  Wikimedia Commons: 15 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: 0 candidate(s); source result cached.
+  Openverse: skipped during persisted cooldown (23s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (56s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (56s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+Scene 2: adaptive retry found 14 untried candidate(s); checking up to 4 of them.
+Scene 2: candidate download budget=900 MB (metadata relevance 0.92).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 60.2% measured (RPD 999/1000, TPM 4813/8000)
+  - Gemini key 1 (gemini-3.8-flash): 0.0% measured (temporary provider error HTTP 503)
+  Selected next: Groq key 1 (qwen/qwen3.8-27b)
+Visual verifier: quota-aware selection -> Groq key 1 (qwen/qwen3.8-27b) (attempt 1/3)...
+Visual verifier: Groq key 1 (qwen/qwen3.8-27b) returned REJECT (0.95).
+Scene 2: visual check 10/23 via Groq key 1 (qwen/qwen3.8-27b) — REJECT (0.95): The frames show the Eiffel Tower fully completed and illuminated at night, which directly contradicts the primary visual query for the tower 'under construction in 1889'.
+Scene 2: candidate download budget=650 MB (metadata relevance 0.78).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 56.0% measured (RPD 998/1000, TPM 4482/8000)
+  - Gemini key 1 (gemini-3.8-flash): 0.0% measured (temporary provider error HTTP 503)
+  Selected next: Groq key 1 (qwen/qwen3.8-27b)
+Visual verifier: quota-aware selection -> Groq key 1 (qwen/qwen3.8-27b) (attempt 1/3)...
+Visual verifier: Groq key 1 (qwen/qwen3.8-27b) rejected this candidate (confidence 0.00): The frames show a modern train crossing a bridge over water, which does not match the primary visual query for the Eiffel Tower under construction. The visible subject is completely unrelated to the s
+Scene 2: visual check 11/23 via Groq key 1 (qwen/qwen3.8-27b) — REJECT (0.00): The frames show a modern train crossing a bridge over water, which does not match the primary visual query for the Eiffel Tower under construction. The visible subject is completely unrelated to the scene narration.
+Scene 2: candidate download budget=900 MB (metadata relevance 0.92).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 21.6% measured (RPD 997/1000, TPM 1727/8000)
+  - Gemini key 1 (gemini-3.8-flash): 0.0% measured (temporary provider error HTTP 503)
+  Selected next: Groq key 1 (qwen/qwen3.8-27b)
+Visual verifier: quota-aware selection -> Groq key 1 (qwen/qwen3.8-27b) (attempt 1/3)...
+Visual verifier Groq key 1 (qwen/qwen3.8-27b) returned HTTP 429; temporary rate limit; retry after provider reset. It will be reconsidered after 30s. Detail: Groq visual verification HTTP 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 6662, Requested 3134. Please try again in 23.965714285s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing","type":"tokens","code":"rate_limit_exceeded"}} 
+Quota-aware routing snapshot:
+  - Gemini key 1 (gemini-3.8-flash): 0.0% measured (temporary provider error HTTP 503)
+  Selected next: Gemini key 1 (gemini-3.8-flash)
+Visual verifier: quota-aware selection -> Gemini key 1 (gemini-3.8-flash) (attempt 1/3)...
+AI connection issue; retrying once in 5s...
+Visual verifier Gemini key 1 (gemini-3.8-flash) returned HTTP 503; temporary provider HTTP 503. It will be reconsidered after 20s. Detail: Gemini visual verification HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
+All remaining visual routes are temporarily cooling down; waiting 20.1s for quota/service recovery (budget remaining 600.0s).
+Quota-aware routing snapshot:
+  - Gemini key 1 (gemini-3.8-flash): 0.0% measured (temporary provider error HTTP 503)
+  Selected next: Gemini key 1 (gemini-3.8-flash)
+Visual verifier: quota-aware selection -> Gemini key 1 (gemini-3.8-flash) (attempt 2/3)...
+Visual verifier Gemini key 1 (gemini-3.8-flash) has no quota left (daily/period quota exhausted; the route stays unavailable until its reset); parking this route. Detail: Gemini visual verification HTTP 429: {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per
+All remaining visual routes are temporarily cooling down; waiting 178.2s for quota/service recovery (budget remaining 579.9s).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 16.4% measured (Groq rate limit reached; retry after about 259s)
+  Selected next: Groq key 1 (qwen/qwen3.8-27b)
+Visual verifier: quota-aware selection -> Groq key 1 (qwen/qwen3.8-27b) (attempt 2/3)...
+Visual verifier: Groq key 1 (qwen/qwen3.8-27b) returned REJECT (0.95).
+Scene 2: visual check 12/23 via Groq key 1 (qwen/qwen3.8-27b) — REJECT (0.95): The frames show the Eiffel Tower fully completed and illuminated at night, which directly contradicts the primary visual query for the tower 'under construction' in 1889.
+Scene 2: candidate download budget=900 MB (metadata relevance 0.95).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 59.7% measured (RPD 999/1000, TPM 4777/8000)
+  Selected next: Groq key 1 (qwen/qwen3.8-27b)
+Visual verifier: quota-aware selection -> Groq key 1 (qwen/qwen3.8-27b) (attempt 1/3)...
+Visual verifier: Groq key 1 (qwen/qwen3.8-27b) returned REJECT (0.95).
+Scene 2: visual check 13/23 via Groq key 1 (qwen/qwen3.8-27b) — REJECT (0.95): The frames show the Eiffel Tower in its completed state with a fully developed, manicured park environment (Champ de Mars) and modern infrastructure. The primary visual query specifically requests the tower 'under constr
+Quota-aware routing snapshot:
+  - Groq key 1: 20.3% measured (RPD 998/1000, TPM 1628/8000)
+  Selected next: Groq key 1
+Scene 2: no stock footage matches the written shot; re-described the scene visual as ['historic Paris construction site', '19th century ironworkers assembling', 'exposition fair crowd 1889'].
+  Coverr: 0 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'historic paris construction site' but none had a reusable licence and a usable video file (15 rejected for licence).
+  Internet Archive: 30 item(s) matched 'historic paris construction' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'historic paris' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'historic paris' produced 12 candidate(s).
+  Wikimedia Commons: 12 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: 8 video candidate(s).
+  Library of Congress: 8 candidate(s); source result cached.
+Openverse temporarily unavailable; persisted cooldown for 60s.
+  Openverse search unavailable for 'historic Paris construction site': 404 Client Error: Not Found for url: https://api.openverse.org/v1/videos/?q=historic+Paris+construction+site&page_size=10&license_type=commercial%2Cmodification
+  DuckDuckGo web discovery returned no usable result page (unknown).
+Web Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+  Google web discovery unavailable (rate_limited): 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Dhistoric%2BParis%2Bconstruction%2Bsite%2Bvideo%2B%2528%
+  Web Search: source entered cooldown mid-search; partial results were not cached.
+Google Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+Google Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+  Google Search search unavailable for 'historic Paris construction site': 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Dhistoric%2BParis%2Bconstruction%2Bsite%2Bfiletype%253Amp4%2B%2528%2522public%2Bdomain%2522%2BOR%2B%2522Creative%2BCommons%2522%2BOR%2BCC0%2BOR%2B%2522CC%2BBY%2522%2529%26num%3D30%26filter%3D0&q=EgQEle3sGJ-nv9gGIjD597o6FgetgnKwL9wQnWsfdgu4l0bcmE3Z4i-AWeyDX6r7wq_-_TRwoMoJXTXEh4syAnJSWgFDYM33hJiCvdrn7AE
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched '19th century ironworkers assembling' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched '19th century ironworkers' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: relaxed query '19th century' produced 1 candidate(s).
+  Internet Archive: 1 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query '19th century ironworkers' produced 1 candidate(s).
+  Wikimedia Commons: 1 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: 3 video candidate(s).
+  Library of Congress: 3 candidate(s); source result cached.
+  Openverse: skipped during persisted cooldown (20s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (53s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (53s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 1 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'exposition fair' produced 18 candidate(s).
+  Wikimedia Commons: 18 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: 1 video candidate(s).
+  Library of Congress: 1 candidate(s); source result cached.
+Openverse temporarily unavailable; persisted cooldown for 60s.
+  Openverse search unavailable for 'exposition fair crowd 1889': 404 Client Error: Not Found for url: https://api.openverse.org/v1/videos/?q=exposition+fair+crowd+1889&page_size=10&license_type=commercial%2Cmodification
+  Web Search: skipped during persisted cooldown (12s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (13s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+Scene 2: rescued query found 10 candidate(s); checking up to 3.
+Scene 2: candidate download budget=900 MB (metadata relevance 0.93).
+Scene 2: candidate rejected/skipped (Wikimedia Commons): Clip is 1789.8 MB, above the 900 MB relevance-based limit.
+Scene 2: candidate download budget=900 MB (metadata relevance 0.93).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 89.3% measured (RPD 999/1000, TPM 7145/8000)
+  Selected next: Groq key 1 (qwen/qwen3.8-27b)
+Visual verifier: quota-aware selection -> Groq key 1 (qwen/qwen3.8-27b) (attempt 1/3)...
+Visual verifier: Groq key 1 (qwen/qwen3.8-27b) returned REJECT (0.10).
+Scene 2: visual check 15/23 via Groq key 1 (qwen/qwen3.8-27b) — REJECT (0.10): The frames show a dark, indistinct close-up of a person's clothing or face with subtitles, not a historic construction site or the Eiffel Tower. The visible footage does not match the primary visual query.
+Scene 2: candidate download budget=900 MB (metadata relevance 0.93).
+Scene 2: candidate rejected/skipped (Wikimedia Commons): Downloaded source is neither native 9:16 nor a supported landscape source for content-aware reframing: 1080x1080 (aspect 1.0000).
+Scene 2: no unique candidate passed; checking previously verified footage as a last-resort related-scene fallback.
+Scene 2: no verified relevant footage (No candidate could be downloaded and visually verified. 2 candidate(s) rejected because their reuse licence could not be confirmed. Details: NASA JPL-20190601-WHATSUf-0001-Whats Up June 2019: Download). The scene is left for the documented code-visual fallback; available real footage is never replaced.
+Scene 3: semantic research plan (4 visual need(s)) added 3 need-specific query variant(s).
+Scene 3: applying metadata anchors independently to each of 8 search variants.
+  Coverr: 0 candidate(s); source result cached.
+  Internet Archive: 1 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'newspaper headlines' produced 3 candidate(s).
+  Wikimedia Commons: 3 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: 0 candidate(s); source result cached.
+  Openverse: skipped during persisted cooldown (23s remaining); no stale cache available.
+  DuckDuckGo web discovery returned no usable result page (unknown).
+Web Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+  Google web discovery unavailable (rate_limited): 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Dnewspaper%2Bheadlines%2Bannouncing%2Btower%2Bheight%2Br
+  Web Search: source entered cooldown mid-search; partial results were not cached.
+Google Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+Google Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+  Google Search search unavailable for 'newspaper headlines announcing tower height record': 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Dnewspaper%2Bheadlines%2Bannouncing%2Btower%2Bheight%2Brecord%2Bfiletype%253Amp4%2B%2528%2522public%2Bdomain%2522%2BOR%2B%2522Creative%2BCommons%2522%2BOR%2BCC0%2BOR%2B%2522CC%2BBY%2522%2529%26num%3D30%26filter%3D0&q=EgQEle3sGJSov9gGIjDIe6ifeAq3ZPuxKFbdHw79BRNC0nxOOF5CK6x13mJe0T0tRnuEtYv7ROiuB4Zj2GAyAnJSWgFDYLao9eXKu5fywAE
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 1 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'newspaper headlines' produced 3 candidate(s).
+  Wikimedia Commons: 3 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: 8 video candidate(s).
+  Library of Congress: 8 candidate(s); source result cached.
+  Openverse: skipped during persisted cooldown (4s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (74s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (75s remaining); no stale cache available.
+  Pixabay: 6 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'newspaper' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: 19 candidate(s); source result cached.
+  NASA: 5 candidate(s); source result cached.
+  Library of Congress: 8 video candidate(s).
+  Library of Congress: 8 candidate(s); source result cached.
+Openverse temporarily unavailable; persisted cooldown for 60s.
+  Openverse search unavailable for 'newspaper': 404 Client Error: Not Found for url: https://api.openverse.org/v1/videos/?q=newspaper&page_size=10&license_type=commercial%2Cmodification
+  Web Search: skipped during persisted cooldown (50s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (51s remaining); no stale cache available.
+  Pixabay: 5 candidate(s); source result cached.
+  Internet Archive: 0 cached candidate(s) (independent source cache, age 29m).
+  Wikimedia Commons: 16 cached candidate(s) (independent source cache, age 29m).
+  NASA: 6 cached candidate(s) (independent source cache, age 29m).
+  Library of Congress: 8 cached candidate(s) (independent source cache, age 29m).
+  Openverse: skipped during persisted cooldown (60s remaining); no stale cache available.
+  Web Search: 0 cached candidate(s) (independent source cache, age 29m).
+  Google Search: 0 cached candidate(s) (independent source cache, age 29m).
+  Pixabay: 25 cached candidate(s) (independent source cache, age 29m).
+  Internet Archive: 0 cached candidate(s) (independent source cache, age 29m).
+  Wikimedia Commons: 20 cached candidate(s) (independent source cache, age 28m).
+  NASA: 0 cached candidate(s) (independent source cache, age 28m).
+  Library of Congress: 7 cached candidate(s) (independent source cache, age 28m).
+  Openverse: skipped during persisted cooldown (60s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (50s remaining); no stale cache available.
+  Google Search: 0 cached candidate(s) (independent source cache, age 28m).
+  Pixabay: 25 cached candidate(s) (independent source cache, age 28m).
+  Internet Archive: 30 item(s) matched 'newspaper headlines announcing tower height record measure' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: relaxed query 'newspaper headlines announcing' produced 1 candidate(s).
+  Internet Archive: 1 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'newspaper headlines' produced 3 candidate(s).
+  Wikimedia Commons: 3 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: 1 video candidate(s).
+  Library of Congress: 1 candidate(s); source result cached.
+  Openverse: skipped during persisted cooldown (24s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (14s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (14s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'newspaper headlines' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'newspaper' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: 3 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: 8 video candidate(s).
+  Library of Congress: 8 candidate(s); source result cached.
+Openverse temporarily unavailable; persisted cooldown for 60s.
+  Openverse search unavailable for 'newspaper headlines': 404 Client Error: Not Found for url: https://api.openverse.org/v1/videos/?q=newspaper+headlines&page_size=10&license_type=commercial%2Cmodification
+  DuckDuckGo web discovery returned no usable result page (unknown).
+Web Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+  Google web discovery unavailable (rate_limited): 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Dnewspaper%2Bheadlines%2Bvideo%2B%2528%2522creative%2Bco
+  Web Search: source entered cooldown mid-search; partial results were not cached.
+Google Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+Google Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+  Google Search search unavailable for 'newspaper headlines': 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Dnewspaper%2Bheadlines%2Bfiletype%253Amp4%2B%2528%2522public%2Bdomain%2522%2BOR%2B%2522Creative%2BCommons%2522%2BOR%2BCC0%2BOR%2B%2522CC%2BBY%2522%2529%26num%3D30%26filter%3D0&q=EgQEle3sGISpv9gGIjCa3OPRZKQ-RWcIY9_AcO_9Iq6Te1AkKbQH6aERzVX-lJ_fIV8DfqBO8KqkGocQ9t8yAnJSWgFDYNKryeG49OS3AQ
+  Pixabay: 5 candidate(s); source result cached.
+  Internet Archive: 1 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'vintage newspaper page' produced 17 candidate(s).
+  Wikimedia Commons: 17 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: 0 candidate(s); source result cached.
+  Openverse: skipped during persisted cooldown (20s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (53s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (54s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+Scene 3: footage discovery summary — strict=280, relaxed=0, ranked=24, partial-metadata-for-visual-review=0, visual-check-limit=26; filtered=resolution:22, relevance:198, context:8, duplicate:1, license:8
+Scene 3: portrait metadata hints=0; orientation deferred to downloaded-file ffprobe=6.
+Scene 3: 37 metadata-qualified candidate(s) across 8 search variants; checking up to 9 candidates.
+  Candidate rank 1: Wikimedia Commons ID=106396069 score=0.90 match=1/1 query='newspaper' metadata=File:"Folha de São Paulo" - Stop Motion Newspaper Ad.webm I've Directed and Animated this Stop-Motion AD with "Horda" Studio
+Tive o prazer de assinar a DIREÇÃO 
+  Candidate rank 2: Pixabay ID=159169 score=0.78 match=1/1 query='newspaper' metadata=dogs, neighbours, street, to walk, city, old man, old woman, loneliness, newspaper, walking stick, old age, people, barcelona https://pixabay.com/videos/id-1591
+  Candidate rank 3: NASA ID=JPL-20230929-PSYCHEf-0004-Hype score=0.60 match=1/1 query='How close up' metadata=NASA’s Psyche Mission to a Metal-Rich Asteroid (Teaser Trailer) There are millions of asteroids in our solar system, so why is NASA going to the asteroid Psyche
+  Candidate rank 4: Wikimedia Commons ID=99583978 score=0.90 match=1/1 query='newspaper' metadata=File:National Newspaper Publishers Association Roundtable, 2021-02-04.webm National Newspaper Publishers Association Roundtable 
+  Candidate rank 5: Pixabay ID=24527 score=0.76 match=1/1 query='newspaper' metadata=keyboard, mechanical, writer, blogger, secretary, newspaper, journalist, writing, author, typing, type https://pixabay.com/videos/id-24527/
+Scene 3: candidate download budget=900 MB (metadata relevance 0.90).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 59.5% measured (RPD 998/1000, TPM 4758/8000)
+  Selected next: Groq key 1 (qwen/qwen3.8-27b)
+Visual verifier: quota-aware selection -> Groq key 1 (qwen/qwen3.8-27b) (attempt 1/3)...
+Visual verifier: Groq key 1 (qwen/qwen3.8-27b) returned REJECT (1.00).
+Scene 3: visual check 1/9 via Groq key 1 (qwen/qwen3.8-27b) — REJECT (1.00): The frames show a stop-motion animation featuring paper cutout figures and speech bubbles, which is explicitly excluded by the rules against cartoons and animations. Additionally, the primary visual query requires newspa
+Scene 3: candidate download budget=650 MB (metadata relevance 0.78).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 58.7% measured (RPD 999/1000, TPM 4697/8000)
+  Selected next: Groq key 1 (qwen/qwen3.8-27b)
+Visual verifier: quota-aware selection -> Groq key 1 (qwen/qwen3.8-27b) (attempt 1/3)...
+Visual verifier: Groq key 1 (qwen/qwen3.8-27b) rejected this candidate (confidence 0.00): The frames show people walking dogs on a city street, which completely contradicts the primary visual query for newspaper headlines announcing a tower's height record. While the metadata mentions 'new
+Scene 3: visual check 2/9 via Groq key 1 (qwen/qwen3.8-27b) — REJECT (0.00): The frames show people walking dogs on a city street, which completely contradicts the primary visual query for newspaper headlines announcing a tower's height record. While the metadata mentions 'newspaper', the visible
+Scene 3: candidate download budget=180 MB (metadata relevance 0.60).
+Scene 3: candidate rejected/skipped (NASA): Downloaded source is neither native 9:16 nor a supported landscape source for content-aware reframing: 640x360 (aspect 1.7778).
+Scene 3: candidate download budget=900 MB (metadata relevance 0.90).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 10.4% measured (RPD 998/1000, TPM 834/8000)
+  Selected next: Groq key 1 (qwen/qwen3.8-27b)
+Visual verifier: quota-aware selection -> Groq key 1 (qwen/qwen3.8-27b) (attempt 1/3)...
+Visual verifier: Groq key 1 (qwen/qwen3.8-27b) rejected this candidate (confidence 0.00): The frames show a man in a suit standing in front of a US flag and bookshelves, which is completely unrelated to the query for newspaper headlines announcing a tower's height record.
+Scene 3: visual check 4/9 via Groq key 1 (qwen/qwen3.8-27b) — REJECT (0.00): The frames show a man in a suit standing in front of a US flag and bookshelves, which is completely unrelated to the query for newspaper headlines announcing a tower's height record.
+Scene 3: candidate download budget=650 MB (metadata relevance 0.76).
+Quota-aware routing snapshot:
+  - Groq key 1 (qwen/qwen3.8-27b): 48.2% measured (RPD 997/1000, TPM 3857/8000)
+  Selected next: Groq key 1 (qwen/qwen3.8-27b)
+Visual verifier: quota-aware selection -> Groq key 1 (qwen/qwen3.8-27b) (attempt 1/3)...
+Visual verifier Groq key 1 (qwen/qwen3.8-27b) has no quota left (daily/period quota exhausted; the route stays unavailable until its reset); parking this route. Detail: Groq visual verification HTTP 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199199, Requested 3192. Please try again in 17m12.912s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing","type":"tokens","code":"rate_limit_exceeded"}} 
+Scene 3: candidate rejected/skipped (Pixabay): All visual verification routes failed for this candidate. Groq visual verification HTTP 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199199, Requested 3192. Please try again in 17m12.912s. Need more toke
+Scene 3: every visual verifier failed for this candidate (policy isolate_scene); the scene is isolated instead of ending the run. An outage never turns an unchecked clip into approved footage.
+Scene 3: no verified relevant footage (Visual verification was unavailable for this scene: All visual verification routes failed for this candidate. Groq visual verification HTTP 429: {"error":{"message":"Rate limit reached for model `qwen). The scene is left for the documented code-visual fallback; available real footage is never replaced.
+Scene 4: semantic research plan (4 visual need(s)) added 3 need-specific query variant(s).
+Scene 4: applying metadata anchors independently to each of 8 search variants.
+  Coverr: 0 candidate(s); source result cached.
+  Internet Archive: 1 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'close eiffel tower' produced 2 candidate(s).
+  Wikimedia Commons: 2 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: 0 candidate(s); source result cached.
+Openverse temporarily unavailable; persisted cooldown for 60s.
+  Openverse search unavailable for 'close eiffel tower iron lattice': 404 Client Error: Not Found for url: https://api.openverse.org/v1/videos/?q=close+eiffel+tower+iron+lattice&page_size=10&license_type=commercial%2Cmodification
+  DuckDuckGo web discovery returned no usable result page (unknown).
+Web Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+  Google web discovery unavailable (rate_limited): 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Dclose%2Beiffel%2Btower%2Biron%2Blattice%2Bvideo%2B%2528
+  Web Search: source entered cooldown mid-search; partial results were not cached.
+Google Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+Google Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+  Google Search search unavailable for 'close eiffel tower iron lattice': 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Dclose%2Beiffel%2Btower%2Biron%2Blattice%2Bfiletype%253Amp4%2B%2528%2522public%2Bdomain%2522%2BOR%2B%2522Creative%2BCommons%2522%2BOR%2BCC0%2BOR%2B%2522CC%2BBY%2522%2529%26num%3D30%26filter%3D0&q=EgQEle3sGI6qv9gGIjD2tnRGr9mJE3fyJKTgGwiRlyXdDUUiYEx8U10NR4w8O-dApCAJ2Pe-r0_TEEvB1d4yAnJSWgFDYLn3wp_hgtSsLQ
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 1 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'eiffel tower' produced 14 candidate(s).
+  Wikimedia Commons: 14 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+Library of Congress temporarily unavailable; persisted cooldown for 60s.
+Library of Congress temporarily unavailable; persisted cooldown for 60s.
+  Library of Congress search unavailable for 'eiffel tower iron': HTTPSConnectionPool(host='www.loc.gov', port=443): Read timed out. (read timeout=35)
+  Openverse: skipped during persisted cooldown (17s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (50s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (51s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'eiffel close' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'eiffel' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: 2 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (58s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (15s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (48s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (49s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 0 cached candidate(s) (independent source cache, age 34m).
+  Wikimedia Commons: 16 cached candidate(s) (independent source cache, age 34m).
+  NASA: 6 cached candidate(s) (independent source cache, age 33m).
+  Library of Congress: 8 cached candidate(s) (independent source cache, age 33m).
+  Openverse: skipped during persisted cooldown (15s remaining); no stale cache available.
+  Web Search: 0 cached candidate(s) (independent source cache, age 33m).
+  Google Search: 0 cached candidate(s) (independent source cache, age 33m).
+  Pixabay: 25 cached candidate(s) (independent source cache, age 33m).
+  Internet Archive: 0 cached candidate(s) (independent source cache, age 33m).
+  Wikimedia Commons: 20 cached candidate(s) (independent source cache, age 33m).
+  NASA: 0 cached candidate(s) (independent source cache, age 33m).
+  Library of Congress: 7 cached candidate(s) (independent source cache, age 32m).
+  Openverse: skipped during persisted cooldown (15s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (48s remaining); no stale cache available.
+  Google Search: 0 cached candidate(s) (independent source cache, age 32m).
+  Pixabay: 25 cached candidate(s) (independent source cache, age 32m).
+  Internet Archive: 30 item(s) matched 'close eiffel tower iron lattice measure' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'close eiffel tower' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'close eiffel' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'close eiffel tower' produced 2 candidate(s).
+  Wikimedia Commons: 2 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (53s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (10s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (43s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (43s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 0 cached candidate(s) (independent source cache, age 25m).
+  Wikimedia Commons: 15 cached candidate(s) (independent source cache, age 25m).
+  NASA: 0 cached candidate(s) (independent source cache, age 25m).
+  Library of Congress: 8 cached candidate(s) (independent source cache, age 25m).
+  Openverse: skipped during persisted cooldown (10s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (43s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (43s remaining); no stale cache available.
+  Pixabay: 25 cached candidate(s) (independent source cache, age 25m).
+  Internet Archive: 30 item(s) matched 'detailed shot tower iron girders' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: relaxed query 'detailed shot tower' produced 2 candidate(s).
+  Internet Archive: 2 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'detailed shot tower' produced 18 candidate(s).
+  Wikimedia Commons: 18 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (47s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (5s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (38s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (38s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+Scene 4: footage discovery summary — strict=322, relaxed=0, ranked=23, partial-metadata-for-visual-review=0, visual-check-limit=26; filtered=resolution:11, relevance:183, context:42, license:4
+Scene 4: portrait metadata hints=1; orientation deferred to downloaded-file ffprobe=5.
+Scene 4: 52 metadata-qualified candidate(s) across 8 search variants; checking up to 9 candidates.
+  Candidate rank 1: Wikimedia Commons ID=37668863 score=0.90 match=1/1 query='eiffel' metadata=File:Eiffel Tower shortly before the New Year.webm Eiffel Tower shortly before the New Year (23:08). Eiffel Tower illuminated yellow Eiffel Tower in 2014 New Ye
+  Candidate rank 2: Pixabay ID=203402 score=0.76 match=1/1 query='eiffel close' metadata=eiffel tower, eiffel, paris, france, architecture, sunset, travel, europe, construction, french, landscape, tourism https://pixabay.com/videos/id-203402/
+  Candidate rank 3: NASA ID=JPL-20190601-WHATSUf-0001-Whats Up June 2019 score=0.58 match=1/1 query='How close up' metadata=What's Up: June 2019 Skywatching Tips from NASA What's up in the June sky? Jupiter is at its biggest and brightest, Mercury and Mars appear ultra-close and how 
+  Candidate rank 4: Wikimedia Commons ID=203158592 score=0.92 match=1/1 query='How close up' metadata=File:How Gravitational Waves Can Reveal New Worlds (SVS15117 LISA GW Exoplanet HORIZ Final 10mbps).webm Watch to learn how the presence of a planet modifies the
+  Candidate rank 5: Pixabay ID=21800 score=0.76 match=1/1 query='eiffel close' metadata=tour eiffel, paris, tower, tourists, tourist destination, travel https://pixabay.com/videos/id-21800/
+Scene 4: candidate download budget=900 MB (metadata relevance 0.90).
+Scene 4: candidate rejected/skipped (Wikimedia Commons): All visual verification routes failed for this candidate. All visual AI routes are disabled or cooling down.
+Scene 4: every visual verifier failed for this candidate (policy isolate_scene); the scene is isolated instead of ending the run. An outage never turns an unchecked clip into approved footage.
+Scene 4: no verified relevant footage (Visual verification was unavailable for this scene: All visual verification routes failed for this candidate. All visual AI routes are disabled or cooling down.). The scene is left for the documented code-visual fallback; available real footage is never replaced.
+Scene 5: semantic research plan (4 visual need(s)) added 3 need-specific query variant(s).
+Scene 5: applying metadata anchors independently to each of 8 search variants.
+  Coverr: 0 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'eiffel tower tip moving wind' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'eiffel tower tip' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'eiffel tower' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'eiffel tower' produced 14 candidate(s).
+  Wikimedia Commons: 14 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (38s remaining); no stale cache available.
+Openverse temporarily unavailable; persisted cooldown for 60s.
+  Openverse search unavailable for 'eiffel tower tip moving wind': 404 Client Error: Not Found for url: https://api.openverse.org/v1/videos/?q=eiffel+tower+tip+moving+wind&page_size=10&license_type=commercial%2Cmodification
+  Web Search: skipped during persisted cooldown (28s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (28s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'eiffel tower tip' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'eiffel tower' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'eiffel' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'eiffel tower' produced 14 candidate(s).
+  Wikimedia Commons: 14 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (33s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (55s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (23s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (23s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 0 cached candidate(s) (independent source cache, age 26m).
+  Wikimedia Commons: 15 cached candidate(s) (independent source cache, age 26m).
+  NASA: 0 cached candidate(s) (independent source cache, age 26m).
+  Library of Congress: 8 cached candidate(s) (independent source cache, age 25m).
+  Openverse: skipped during persisted cooldown (55s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (23s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (23s remaining); no stale cache available.
+  Pixabay: 25 cached candidate(s) (independent source cache, age 25m).
+  Internet Archive: 0 cached candidate(s) (independent source cache, age 34m).
+  Wikimedia Commons: 16 cached candidate(s) (independent source cache, age 34m).
+  NASA: 6 cached candidate(s) (independent source cache, age 34m).
+  Library of Congress: 8 cached candidate(s) (independent source cache, age 33m).
+  Openverse: skipped during persisted cooldown (55s remaining); no stale cache available.
+  Web Search: 0 cached candidate(s) (independent source cache, age 33m).
+  Google Search: 0 cached candidate(s) (independent source cache, age 33m).
+  Pixabay: 25 cached candidate(s) (independent source cache, age 33m).
+  Internet Archive: 0 cached candidate(s) (independent source cache, age 33m).
+  Wikimedia Commons: 20 cached candidate(s) (independent source cache, age 33m).
+  NASA: 0 cached candidate(s) (independent source cache, age 33m).
+  Library of Congress: 7 cached candidate(s) (independent source cache, age 33m).
+  Openverse: skipped during persisted cooldown (55s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (23s remaining); no stale cache available.
+  Google Search: 0 cached candidate(s) (independent source cache, age 33m).
+  Pixabay: 25 cached candidate(s) (independent source cache, age 33m).
+  Internet Archive: 30 item(s) matched 'eiffel tower tip moving wind measure' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'eiffel tower tip' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'eiffel tower' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'eiffel tower' produced 14 candidate(s).
+  Wikimedia Commons: 14 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (26s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (48s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (16s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (17s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 0 cached candidate(s) (independent source cache, age 25m).
+  Wikimedia Commons: 14 cached candidate(s) (independent source cache, age 25m).
+  NASA: 0 cached candidate(s) (independent source cache, age 25m).
+  Library of Congress: skipped during persisted cooldown (26s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (48s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (16s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (17s remaining); no stale cache available.
+  Pixabay: 25 cached candidate(s) (independent source cache, age 25m).
+  Internet Archive: 30 item(s) matched 'time lapse tower tip shifting slightly' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'time lapse tower' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'time lapse' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'time lapse tower' produced 16 candidate(s).
+  Wikimedia Commons: 16 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (20s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (42s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (10s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (10s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+Scene 5: footage discovery summary — strict=352, relaxed=0, ranked=23, partial-metadata-for-visual-review=0, visual-check-limit=26; filtered=resolution:12, relevance:146, context:55, license:2
+Scene 5: portrait metadata hints=2; orientation deferred to downloaded-file ffprobe=4.
+Scene 5: 76 metadata-qualified candidate(s) across 8 search variants; checking up to 9 candidates.
+  Candidate rank 1: Wikimedia Commons ID=37668863 score=0.90 match=1/1 query='eiffel' metadata=File:Eiffel Tower shortly before the New Year.webm Eiffel Tower shortly before the New Year (23:08). Eiffel Tower illuminated yellow Eiffel Tower in 2014 New Ye
+  Candidate rank 2: Pixabay ID=203402 score=0.76 match=1/1 query='eiffel' metadata=eiffel tower, eiffel, paris, france, architecture, sunset, travel, europe, construction, french, landscape, tourism https://pixabay.com/videos/id-203402/
+  Candidate rank 3: NASA ID=JPL-20250801-WHATSUf-0001-Whats_Up_August_2025 score=0.62 match=1/1 query='How close up' metadata=What's Up: August 2025 Skywatching Tips from NASA What are some skywatching highlights in August 2025?  A close conjunction of Jupiter and Venus peaks on the 11
+  Candidate rank 4: Wikimedia Commons ID=98085158 score=0.90 match=1/1 query='eiffel' metadata=File:Eiffel-turo nokte 2.webm Eiffel-turo nokte. Parizo, Francio. 
+  Candidate rank 5: Pixabay ID=21800 score=0.76 match=1/1 query='eiffel' metadata=tour eiffel, paris, tower, tourists, tourist destination, travel https://pixabay.com/videos/id-21800/
+Scene 5: candidate download budget=900 MB (metadata relevance 0.90).
+Scene 5: candidate rejected/skipped (Wikimedia Commons): All visual verification routes failed for this candidate. All visual AI routes are disabled or cooling down.
+Scene 5: every visual verifier failed for this candidate (policy isolate_scene); the scene is isolated instead of ending the run. An outage never turns an unchecked clip into approved footage.
+Scene 5: no verified relevant footage (Visual verification was unavailable for this scene: All visual verification routes failed for this candidate. All visual AI routes are disabled or cooling down.). The scene is left for the documented code-visual fallback; available real footage is never replaced.
+Scene 6: semantic research plan (4 visual need(s)) added 3 need-specific query variant(s).
+Scene 6: applying metadata anchors independently to each of 8 search variants.
+  Coverr: 0 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'visitors ascending eiffel tower stairs' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'visitors ascending eiffel' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'visitors ascending' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'visitors ascending' produced 1 candidate(s).
+  Wikimedia Commons: 1 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (10s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (32s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (0s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (1s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'visitors ascending eiffel' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'visitors ascending' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'visitors' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'visitors ascending' produced 1 candidate(s).
+  Wikimedia Commons: 1 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (5s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (27s remaining); no stale cache available.
+  DuckDuckGo web discovery returned no usable result page (unknown).
+Web Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+  Google web discovery unavailable (rate_limited): 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Dvisitors%2Bascending%2Beiffel%2Bvideo%2B%2528%2522creat
+  Web Search: source entered cooldown mid-search; partial results were not cached.
+Google Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+Google Search rate-limited; persisted cooldown for 90s (Retry-After respected when supplied).
+  Google Search search unavailable for 'visitors ascending eiffel': 429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Dvisitors%2Bascending%2Beiffel%2Bfiletype%253Amp4%2B%2528%2522public%2Bdomain%2522%2BOR%2B%2522Creative%2BCommons%2522%2BOR%2BCC0%2BOR%2B%2522CC%2BBY%2522%2529%26num%3D30%26filter%3D0&q=EgQEle3sGPCqv9gGIjDbflFy3G_pSNgLH_KcarVGAjC4lS8wReDJDxquxfrKzZxDJ3-9nyq5p2YHKZChz7syAnJSWgFDYLC4-4Khx-WZxQE
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'visitors' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: 20 candidate(s); source result cached.
+  NASA: 6 candidate(s); source result cached.
+Library of Congress temporarily unavailable; persisted cooldown for 60s.
+Library of Congress temporarily unavailable; persisted cooldown for 60s.
+  Library of Congress search unavailable for 'visitors': HTTPSConnectionPool(host='www.loc.gov', port=443): Read timed out.
+Openverse temporarily unavailable; persisted cooldown for 60s.
+  Openverse search unavailable for 'visitors': 404 Client Error: Not Found for url: https://api.openverse.org/v1/videos/?q=visitors&page_size=10&license_type=commercial%2Cmodification
+  Web Search: skipped during persisted cooldown (21s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (21s remaining); no stale cache available.
+  Pixabay: 7 candidate(s); source result cached.
+  Internet Archive: 0 cached candidate(s) (independent source cache, age 36m).
+  Wikimedia Commons: 16 cached candidate(s) (independent source cache, age 36m).
+  NASA: 6 cached candidate(s) (independent source cache, age 36m).
+  Library of Congress: 8 cached candidate(s) (independent source cache, age 35m).
+  Openverse: skipped during persisted cooldown (59s remaining); no stale cache available.
+  Web Search: 0 cached candidate(s) (independent source cache, age 35m).
+  Google Search: 0 cached candidate(s) (independent source cache, age 35m).
+  Pixabay: 25 cached candidate(s) (independent source cache, age 35m).
+  Internet Archive: 0 cached candidate(s) (independent source cache, age 35m).
+  Wikimedia Commons: 20 cached candidate(s) (independent source cache, age 35m).
+  NASA: 0 cached candidate(s) (independent source cache, age 35m).
+  Library of Congress: 7 cached candidate(s) (independent source cache, age 34m).
+  Openverse: skipped during persisted cooldown (59s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (20s remaining); no stale cache available.
+  Google Search: 0 cached candidate(s) (independent source cache, age 34m).
+  Pixabay: 25 cached candidate(s) (independent source cache, age 34m).
+  Internet Archive: 30 item(s) matched 'visitors ascending eiffel tower stairs measure' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'visitors ascending eiffel' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'visitors ascending' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'visitors ascending' produced 1 candidate(s).
+  Wikimedia Commons: 1 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (53s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (53s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (14s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (14s remaining); no stale cache available.
+  Pixabay: 25 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'visitors ascending' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'visitors' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: 1 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (51s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (51s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (12s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (12s remaining); no stale cache available.
+  Pixabay: 12 candidate(s); source result cached.
+  Internet Archive: 30 item(s) matched 'crowd tourists tower observation decks' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'crowd tourists tower' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 30 item(s) matched 'crowd tourists' but none had a reusable licence and a usable video file (16 rejected for licence).
+  Internet Archive: 0 candidate(s); source result cached.
+  Wikimedia Commons: relaxed query 'crowd tourists tower' produced 18 candidate(s).
+  Wikimedia Commons: 18 candidate(s); source result cached.
+  NASA: 0 candidate(s); source result cached.
+  Library of Congress: skipped during persisted cooldown (44s remaining); no stale cache available.
+  Openverse: skipped during persisted cooldown (45s remaining); no stale cache available.
+  Web Search: skipped during persisted cooldown (5s remaining); no stale cache available.
+  Google Search: skipped during persisted cooldown (6s remaining); no stale cache available.
+  Pixabay: Pixabay reached its local request ceiling (48) for this run.
+Scene 6: footage discovery summary — strict=249, relaxed=0, ranked=23, partial-metadata-for-visual-review=0, visual-check-limit=26; filtered=resolution:2, relevance:173, context:11, license:1
+Scene 6: portrait metadata hints=0; orientation deferred to downloaded-file ffprobe=6.
+Scene 6: 47 metadata-qualified candidate(s) across 8 search variants; checking up to 9 candidates.
+  Candidate rank 1: Wikimedia Commons ID=133220923 score=0.93 match=1/1 query='visitors' metadata=File:Penguins attract visitors to Harbin Polar park in northeast China.webm  Three penguins from Antarctica attract visitors in Harbin Polar park on Wednesday.
+
+  Candidate rank 2: Pixabay ID=215832 score=0.78 match=1/1 query='visitors' metadata=waterfall, tourists, rheinfall, switzerland, touristic, rhine, landscape, nature, river, water, stream, visitors https://pixabay.com/videos/id-215832/
+  Candidate rank 3: NASA ID=GSFC_20121127_TRMM_m11154_15yrs score=0.60 match=1/1 query='How close up' metadata=TRMM at 15: The Reign of Rain When it rains it pours, goes the saying, and for the last 15 years, the data on tropical rainfall have poured in. NASA's Tropical 
+  Candidate rank 4: Wikimedia Commons ID=203158592 score=0.93 match=1/1 query='How close up' metadata=File:How Gravitational Waves Can Reveal New Worlds (SVS15117 LISA GW Exoplanet HORIZ Final 10mbps).webm Watch to learn how the presence of a planet modifies the
+  Candidate rank 5: Pixabay ID=111289 score=0.78 match=1/1 query='visitors' metadata=crocodile, zoo, basel, visitors, dangerous, write, swim https://pixabay.com/videos/id-111289/
+Scene 6: candidate download budget=900 MB (metadata relevance 0.93).
+Scene 6: candidate rejected/skipped (Wikimedia Commons): All visual verification routes failed for this candidate. All visual AI routes are disabled or cooling down.
+Scene 6: every visual verifier failed for this candidate (policy isolate_scene); the scene is isolated instead of ending the run. An outage never turns an unchecked clip into approved footage.
+Scene 6: no verified relevant footage (Visual verification was unavailable for this scene: All visual verification routes failed for this candidate. All visual AI routes are disabled or cooling down.). The scene is left for the documented code-visual fallback; available real footage is never replaced.
+Footage discovery report: 2087 raw candidate(s), 221 unique, 24 downloaded, 1 passed visual review. Flags: duplicate_heavy, provider_down:Openverse, visual_selection_too_strict.
+Visual verifiers that rejected candidates with confidence 0.00: Groq=8.
+Visual verification outage: scene(s) 3, 4, 5, 6 could not be verified because no visual route answered. Those scenes are left to the documented fallback; no clip was approved without a verdict. Policy: isolate_scene.
+Footage verification report: 1/1 approved by AI Vision, 24 candidate(s) rejected for an unconfirmed licence.
+Visual plan: 1 scene(s) covered by footage, 5 documented code visual(s).
+Scene 2: reference image verification unavailable (All visual verification routes failed for this candidate. All visual AI routes are disabled or cooling down.); keeping the generated visual.
+Scene 3: no licensed reference image matched; keeping the generated visual.
+Scene 4: reference image verification unavailable (All visual verification routes failed for this candidate. All visual AI routes are disabled or cooling down.); keeping the generated visual.
+Scene 5: no licensed reference image matched; keeping the generated visual.
+Scene 6: reference image verification unavailable (All visual verification routes failed for this candidate. All visual AI routes are disabled or cooling down.); keeping the generated visual.
+Visual mix warning: 5 of 6 scene(s) are generated visuals (83%), above the 60% limit, because the visual verifier stack was unavailable for scene(s) 3, 4, 5, 6. The film is delivered and marked degraded instead of being cancelled at the last gate.
+Visual mix: 1 scene(s) with real footage, 5 documented code visual(s) (83% of 6; limit 60%) — DEGRADED: the visual verifier stack was unavailable for scene(s) 3, 4, 5, 6.
+Pipeline stage started: video_rendering
+6/8 Editing scenes, mixing audio and rendering...
+Edit plan: 7 shot(s) across 6 scene(s), 1 in-scene cut(s), 5 cross-fade(s), 0 slowed shot(s), 2 whole-picture shot(s).
+Scene 1/6 edited: 2 shot(s), 5.23s (push_in, pan_right).
+Code visual timeline: 1s/17s
+Code visual timeline: 2s/17s
+Code visual timeline: 3s/17s
+Code visual timeline: 4s/17s
+Code visual timeline: 5s/17s
+Code visual timeline: 6s/17s
+Code visual timeline: 7s/17s
+Code visual timeline: 8s/17s
+Code visual timeline: 9s/17s
+Code visual timeline: 10s/17s
+Code visual timeline: 11s/17s
+Code visual timeline: 12s/17s
+Code visual timeline: 13s/17s
+Code visual timeline: 14s/17s
+Code visual timeline: 15s/17s
+Code visual timeline: 16s/17s
+Code visual timeline: 17s/17s
+Scene 2/6 edited: 1 shot(s), 17.27s (pan_right).
+Code visual timeline: 1s/15s
+Code visual timeline: 2s/15s
+Code visual timeline: 3s/15s
+Code visual timeline: 4s/15s
+Code visual timeline: 5s/15s
+Code visual timeline: 6s/15s
+Code visual timeline: 7s/15s
+Code visual timeline: 8s/15s
+Code visual timeline: 9s/15s
+Code visual timeline: 10s/15s
+Code visual timeline: 11s/15s
+Code visual timeline: 12s/15s
+Code visual timeline: 13s/15s
+Code visual timeline: 14s/15s
+Code visual timeline: 15s/15s
+Scene 3/6 edited: 1 shot(s), 15.07s (pull_out).
+Code visual stat_chart: 1s/15s
+Code visual stat_chart: 2s/15s
+Code visual stat_chart: 3s/15s
+Code visual stat_chart: 4s/15s
+Code visual stat_chart: 5s/15s
+Code visual stat_chart: 6s/15s
+Code visual stat_chart: 7s/15s
+Code visual stat_chart: 8s/15s
+Code visual stat_chart: 9s/15s
+Code visual stat_chart: 10s/15s
+Code visual stat_chart: 11s/15s
+Code visual stat_chart: 12s/15s
+Code visual stat_chart: 13s/15s
+Code visual stat_chart: 14s/15s
+Code visual stat_chart: 15s/15s
+Scene 4/6 edited: 1 shot(s), 15.43s (pan_left).
+Code visual mechanism: 1s/14s
+Code visual mechanism: 2s/14s
+Code visual mechanism: 3s/14s
+Code visual mechanism: 4s/14s
+Code visual mechanism: 5s/14s
+Code visual mechanism: 6s/14s
+Code visual mechanism: 7s/14s
+Code visual mechanism: 8s/14s
+Code visual mechanism: 9s/14s
+Code visual mechanism: 10s/14s
+Code visual mechanism: 11s/14s
+Code visual mechanism: 12s/14s
+Code visual mechanism: 13s/14s
+Code visual mechanism: 14s/14s
+Scene 5/6 edited: 1 shot(s), 14.33s (drift).
+Code visual stat_chart: 1s/27s
+Code visual stat_chart: 2s/27s
+Code visual stat_chart: 3s/27s
+Code visual stat_chart: 4s/27s
+Code visual stat_chart: 5s/27s
+Code visual stat_chart: 6s/27s
+Code visual stat_chart: 7s/27s
+Code visual stat_chart: 8s/27s
+Code visual stat_chart: 9s/27s
+Code visual stat_chart: 10s/27s
+Code visual stat_chart: 11s/27s
+Code visual stat_chart: 12s/27s
+Code visual stat_chart: 13s/27s
+Code visual stat_chart: 14s/27s
+Code visual stat_chart: 15s/27s
+Code visual stat_chart: 16s/27s
+Code visual stat_chart: 17s/27s
+Code visual stat_chart: 18s/27s
+Code visual stat_chart: 19s/27s
+Code visual stat_chart: 20s/27s
+Code visual stat_chart: 21s/27s
+Code visual stat_chart: 22s/27s
+Code visual stat_chart: 23s/27s
+Code visual stat_chart: 24s/27s
+Code visual stat_chart: 25s/27s
+Code visual stat_chart: 26s/27s
+Code visual stat_chart: 27s/27s
+Scene 6/6 edited: 1 shot(s), 27.27s (push_in).
+Picture master assembled with 6 edited scene(s) and one shared grade; no black bars and no clip played twice from the same frame.
+Music bed ready (92.8s, original FFmpeg synthesis, -23 dB under the narration).
+Final video: documentary.mp4; duration 92.83s (complete VO timeline 92.83s; no upper limit).
+Timeline: 92.83s, 6 scene(s) (5 code visual(s)), 49 subtitle event(s).
+Pipeline stage started: quality_control
+7/8 Running final quality control...
+8/8 Production complete: documentary.mp4, plan.json, credits.txt, timing.json, research.json, fact_check.json, copyright_report.json, qc_report.json, scene manifest, timeline.json, visual_plan.json and the QC contact sheets
+Markdown cleanup: no generated upgrade/validation files found.
