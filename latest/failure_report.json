@@ -1,10 +1,10 @@
 {
   "status": "failed",
-  "current_stage": "quality_control",
+  "current_stage": "video_rendering",
   "error_type": "RuntimeError",
-  "error_message": "Final quality control failed: no_black_gap_over_0.5s (2 black stretch(es)); no_black_or_empty_frames (empty/black frames at [49.5, 51.0])",
-  "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/main.py\", line 11762, in run_with_diagnostics\n    main()\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/main.py\", line 11720, in main\n    qc_report = qc_module.run_qc(\n                ^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/qc.py\", line 781, in run_qc\n    raise RuntimeError(\nRuntimeError: Final quality control failed: no_black_gap_over_0.5s (2 black stretch(es)); no_black_or_empty_frames (empty/black frames at [49.5, 51.0])\n",
-  "finished_at_epoch": 1796173058.3552861,
+  "error_message": "Picture master contains black stretch(es) over 0.5s: 5.77-7.23s. Failing now instead of at the final quality gate.",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/main.py\", line 12029, in run_with_diagnostics\n    main()\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/main.py\", line 11923, in main\n    render(plan, sentence_events, total_duration)\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/main.py\", line 11393, in render\n    base = render_cinematic_edit(\n           ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/main.py\", line 11278, in render_cinematic_edit\n    _assert_no_black_gap(base, \"Picture master\")\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/main.py\", line 11147, in _assert_no_black_gap\n    raise RuntimeError(\nRuntimeError: Picture master contains black stretch(es) over 0.5s: 5.77-7.23s. Failing now instead of at the final quality gate.\n",
+  "finished_at_epoch": 1796195869.1054342,
   "configuration": {
     "project_release": "MM6",
     "visual_verification_required": true,
@@ -27,14 +27,14 @@
       "Pixabay"
     ],
     "footage_source_requests": {
-      "Coverr": 13,
-      "Internet Archive": 136,
-      "Wikimedia Commons": 141,
-      "NASA": 51,
-      "Library of Congress": 36,
-      "Openverse": 19,
-      "Web Search": 34,
-      "Google Search": 18,
+      "Coverr": 16,
+      "Internet Archive": 159,
+      "Wikimedia Commons": 151,
+      "NASA": 110,
+      "Library of Congress": 21,
+      "Openverse": 15,
+      "Web Search": 32,
+      "Google Search": 22,
       "Pixabay": 48
     },
     "footage_source_cooldowns_seconds": {},
@@ -63,7 +63,7 @@
         "scope": "Gemini::686c1eb68c95",
         "circuit": "open",
         "category": "quota_exhausted",
-        "retry_after_seconds": 25340.7,
+        "retry_after_seconds": 2530.7,
         "reason": "daily/period quota exhausted; the route stays unavailable until its reset",
         "exhausted": true,
         "remaining_ratio": 0.0,
@@ -71,22 +71,22 @@
       },
       {
         "scope": "Groq::d37dcb776c4a",
-        "circuit": "half_open",
+        "circuit": "open",
         "category": "rate_limit_temporary",
-        "retry_after_seconds": 0.0,
+        "retry_after_seconds": 6.9,
         "reason": "Groq rate limit reached; retry after about 173s",
         "exhausted": false,
-        "remaining_ratio": 0.0485,
+        "remaining_ratio": 0.195125,
         "last_status": 429
       },
       {
         "scope": "OpenRouterAccount::0baf2d3a933f",
-        "circuit": "closed",
-        "category": null,
+        "circuit": "half_open",
+        "category": "quota_exhausted",
         "retry_after_seconds": 0.0,
-        "reason": "not yet observed",
-        "exhausted": false,
-        "remaining_ratio": null,
+        "reason": "OpenRouter free-model daily account quota exhausted",
+        "exhausted": true,
+        "remaining_ratio": 0.0,
         "last_status": null
       },
       {
@@ -97,7 +97,7 @@
         "reason": "$100 of $100 remaining",
         "exhausted": false,
         "remaining_ratio": 1.0,
-        "last_status": 200
+        "last_status": 429
       },
       {
         "scope": "OpenRouterModel::3b9040735193",
@@ -160,20 +160,20 @@
         "state": "open",
         "category": "quota_exhausted",
         "reason": "daily/period quota exhausted; the route stays unavailable until its reset",
-        "retry_after_seconds": 25340.676091938
+        "retry_after_seconds": 2530.6986324870004
       },
       {
         "scope": "Groq::d37dcb776c4a",
-        "state": "half_open",
+        "state": "open",
         "category": "rate_limit_temporary",
         "reason": "Groq rate limit reached; retry after about 173s",
-        "retry_after_seconds": 0.0
+        "retry_after_seconds": 6.911254016000385
       },
       {
         "scope": "OpenRouterAccount::0baf2d3a933f",
-        "state": "closed",
-        "category": null,
-        "reason": "not yet observed",
+        "state": "half_open",
+        "category": "quota_exhausted",
+        "reason": "OpenRouter free-model daily account quota exhausted",
         "retry_after_seconds": 0.0
       },
       {
@@ -214,8 +214,8 @@
     ],
     "visual_readiness": {
       "stage": "footage stage",
-      "checked_at": "2026-12-02T00:21:50.377304+00:00",
-      "usable_routes": 5,
+      "checked_at": "2026-12-02T06:22:34.524382+00:00",
+      "usable_routes": 2,
       "usable": [
         {
           "provider": "Groq",
@@ -228,67 +228,74 @@
           "route": "OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free)",
           "probe": "not_checked",
           "probe_detail": "used the measurements recorded earlier in this run"
-        },
+        }
+      ],
+      "blocked": [
         {
           "provider": "Gemini",
           "route": "Gemini key 1 (gemini-3.8-flash)",
-          "probe": "not_checked",
-          "probe_detail": "used the measurements recorded earlier in this run"
+          "reason": "daily/period quota exhausted; the route stays unavailable until its reset",
+          "category": "quota_exhausted",
+          "circuit": "open",
+          "retry_after_seconds": 5845.3
         },
         {
           "provider": "Cloudflare",
           "route": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)",
-          "probe": "not_checked",
-          "probe_detail": "used the measurements recorded earlier in this run"
+          "reason": "Cloudflare Workers AI daily neuron allocation is exhausted",
+          "category": "quota_exhausted",
+          "circuit": "half_open",
+          "retry_after_seconds": null
         },
         {
           "provider": "Cloudflare",
           "route": "Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)",
-          "probe": "not_checked",
-          "probe_detail": "used the measurements recorded earlier in this run"
+          "reason": "Cloudflare Workers AI daily neuron allocation is exhausted",
+          "category": "quota_exhausted",
+          "circuit": "half_open",
+          "retry_after_seconds": null
         }
       ],
-      "blocked": [],
       "recoverable_routes": 0,
       "capacity": [
         {
           "scope": "Cloudflare::8ae813dd6e84",
-          "circuit": "closed",
-          "category": null,
+          "circuit": "half_open",
+          "category": "quota_exhausted",
           "retry_after_seconds": 0.0,
-          "reason": "not yet observed",
-          "exhausted": false,
-          "remaining_ratio": null,
-          "last_status": 200
+          "reason": "Cloudflare Workers AI daily neuron allocation is exhausted",
+          "exhausted": true,
+          "remaining_ratio": 0.0,
+          "last_status": 429
         },
         {
           "scope": "Cloudflare::a86c256c3a4b",
-          "circuit": "closed",
-          "category": null,
+          "circuit": "half_open",
+          "category": "quota_exhausted",
           "retry_after_seconds": 0.0,
-          "reason": "not yet observed",
-          "exhausted": false,
-          "remaining_ratio": null,
-          "last_status": 200
+          "reason": "Cloudflare Workers AI daily neuron allocation is exhausted",
+          "exhausted": true,
+          "remaining_ratio": 0.0,
+          "last_status": 429
         },
         {
           "scope": "Gemini::686c1eb68c95",
-          "circuit": "closed",
-          "category": null,
-          "retry_after_seconds": 0.0,
-          "reason": "not yet observed",
-          "exhausted": false,
-          "remaining_ratio": null,
-          "last_status": 200
+          "circuit": "open",
+          "category": "quota_exhausted",
+          "retry_after_seconds": 5845.3,
+          "reason": "daily/period quota exhausted; the route stays unavailable until its reset",
+          "exhausted": true,
+          "remaining_ratio": 0.0,
+          "last_status": 429
         },
         {
           "scope": "Groq::d37dcb776c4a",
           "circuit": "closed",
           "category": null,
           "retry_after_seconds": 0.0,
-          "reason": "RPD 999/1000, TPM 2299/8000",
+          "reason": "RPD 999/1000, TPM 3662/8000",
           "exhausted": false,
-          "remaining_ratio": 0.287375,
+          "remaining_ratio": 0.45775,
           "last_status": 200
         },
         {
@@ -350,20 +357,33 @@
         "crop_planning": 2
       }
     },
-    "visual_outage": null,
+    "visual_outage": {
+      "policy": "isolate_scene",
+      "scenes": [
+        6,
+        7,
+        8
+      ],
+      "detail": "All visual verification routes failed for this candidate. Groq visual verification HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 5931, Requested 3175. Please try again in 18.051428571s. Need more tokens? Upgrade to Dev Tier today at https://"
+    },
     "visual_outage_policy": "isolate_scene",
     "max_code_visual_share": 0.6,
     "code_visual_share": {
-      "scenes": 6,
-      "generated": 0,
-      "footage": 6,
-      "share": 0.0,
+      "scenes": 8,
+      "generated": 5,
+      "footage": 3,
+      "share": 0.625,
       "max_share": 0.6,
-      "outage_scenes": [],
-      "degraded": false
+      "outage_scenes": [
+        6,
+        7,
+        8
+      ],
+      "degraded": true,
+      "degraded_reason": "the visual verifier stack was unavailable for scene(s) 6, 7, 8"
     },
     "visual_zero_verdicts": {
-      "Groq::3e6ef62e97": 8
+      "Groq::3e6ef62e97": 14
     },
     "frame_image_limits": {
       "groq": 3,

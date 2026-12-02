@@ -1,0 +1,267 @@
+{
+  "status": "failed",
+  "current_stage": "video_rendering",
+  "stages": [
+    {
+      "name": "research",
+      "status": "completed",
+      "started_at_epoch": 1796191313.3531122,
+      "finished_at_epoch": 1796191325.5495527,
+      "duration_seconds": 12.2
+    },
+    {
+      "name": "documentary_plan_generation",
+      "status": "completed",
+      "started_at_epoch": 1796191325.5498145,
+      "finished_at_epoch": 1796191613.6220078,
+      "duration_seconds": 288.07
+    },
+    {
+      "name": "fact_checking",
+      "status": "completed",
+      "started_at_epoch": 1796191613.6224017,
+      "finished_at_epoch": 1796192540.606153,
+      "duration_seconds": 926.98
+    },
+    {
+      "name": "voiceover_and_subtitle_generation",
+      "status": "completed",
+      "started_at_epoch": 1796192540.6115637,
+      "finished_at_epoch": 1796192554.5232835,
+      "duration_seconds": 13.91
+    },
+    {
+      "name": "footage_search_download_and_visual_verification",
+      "status": "completed",
+      "started_at_epoch": 1796192554.5237591,
+      "finished_at_epoch": 1796195703.2355256,
+      "duration_seconds": 3148.71
+    },
+    {
+      "name": "video_rendering",
+      "status": "failed",
+      "started_at_epoch": 1796195715.6360545,
+      "finished_at_epoch": 1796195869.1036756,
+      "failure_type": "RuntimeError",
+      "failure_message": "Picture master contains black stretch(es) over 0.5s: 5.77-7.23s. Failing now instead of at the final quality gate."
+    }
+  ],
+  "visual_readiness": {
+    "stage": "footage stage",
+    "checked_at": "2026-12-02T06:22:34.524382+00:00",
+    "usable_routes": 2,
+    "usable": [
+      {
+        "provider": "Groq",
+        "route": "Groq key 1 (qwen/qwen3.8-27b)",
+        "probe": "not_checked",
+        "probe_detail": "used the measurements recorded earlier in this run"
+      },
+      {
+        "provider": "OpenRouter",
+        "route": "OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free)",
+        "probe": "not_checked",
+        "probe_detail": "used the measurements recorded earlier in this run"
+      }
+    ],
+    "blocked": [
+      {
+        "provider": "Gemini",
+        "route": "Gemini key 1 (gemini-3.8-flash)",
+        "reason": "daily/period quota exhausted; the route stays unavailable until its reset",
+        "category": "quota_exhausted",
+        "circuit": "open",
+        "retry_after_seconds": 5845.3
+      },
+      {
+        "provider": "Cloudflare",
+        "route": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)",
+        "reason": "Cloudflare Workers AI daily neuron allocation is exhausted",
+        "category": "quota_exhausted",
+        "circuit": "half_open",
+        "retry_after_seconds": null
+      },
+      {
+        "provider": "Cloudflare",
+        "route": "Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)",
+        "reason": "Cloudflare Workers AI daily neuron allocation is exhausted",
+        "category": "quota_exhausted",
+        "circuit": "half_open",
+        "retry_after_seconds": null
+      }
+    ],
+    "recoverable_routes": 0,
+    "capacity": [
+      {
+        "scope": "Cloudflare::8ae813dd6e84",
+        "circuit": "half_open",
+        "category": "quota_exhausted",
+        "retry_after_seconds": 0.0,
+        "reason": "Cloudflare Workers AI daily neuron allocation is exhausted",
+        "exhausted": true,
+        "remaining_ratio": 0.0,
+        "last_status": 429
+      },
+      {
+        "scope": "Cloudflare::a86c256c3a4b",
+        "circuit": "half_open",
+        "category": "quota_exhausted",
+        "retry_after_seconds": 0.0,
+        "reason": "Cloudflare Workers AI daily neuron allocation is exhausted",
+        "exhausted": true,
+        "remaining_ratio": 0.0,
+        "last_status": 429
+      },
+      {
+        "scope": "Gemini::686c1eb68c95",
+        "circuit": "open",
+        "category": "quota_exhausted",
+        "retry_after_seconds": 5845.3,
+        "reason": "daily/period quota exhausted; the route stays unavailable until its reset",
+        "exhausted": true,
+        "remaining_ratio": 0.0,
+        "last_status": 429
+      },
+      {
+        "scope": "Groq::d37dcb776c4a",
+        "circuit": "closed",
+        "category": null,
+        "retry_after_seconds": 0.0,
+        "reason": "RPD 999/1000, TPM 3662/8000",
+        "exhausted": false,
+        "remaining_ratio": 0.45775,
+        "last_status": 200
+      },
+      {
+        "scope": "OpenRouterAccount::0baf2d3a933f",
+        "circuit": "closed",
+        "category": null,
+        "retry_after_seconds": 0.0,
+        "reason": "not yet observed",
+        "exhausted": false,
+        "remaining_ratio": null,
+        "last_status": null
+      },
+      {
+        "scope": "OpenRouterKey::d4b3058318bf",
+        "circuit": "closed",
+        "category": null,
+        "retry_after_seconds": 0.0,
+        "reason": "$100 of $100 remaining",
+        "exhausted": false,
+        "remaining_ratio": 1.0,
+        "last_status": 200
+      },
+      {
+        "scope": "OpenRouterModel::3b9040735193",
+        "circuit": "closed",
+        "category": null,
+        "retry_after_seconds": 0.0,
+        "reason": "not yet observed",
+        "exhausted": false,
+        "remaining_ratio": null,
+        "last_status": null
+      },
+      {
+        "scope": "OpenRouterModel::f96f1282cfcb",
+        "circuit": "closed",
+        "category": null,
+        "retry_after_seconds": 0.0,
+        "reason": "not yet observed",
+        "exhausted": false,
+        "remaining_ratio": null,
+        "last_status": null
+      },
+      {
+        "scope": "Speechify::0baf2d3a933f",
+        "circuit": "closed",
+        "category": null,
+        "retry_after_seconds": 0.0,
+        "reason": "not yet observed",
+        "exhausted": false,
+        "remaining_ratio": null,
+        "last_status": 200
+      }
+    ],
+    "job_budgets": {
+      "research": 1,
+      "script_generation": 1,
+      "fact_checking": 1,
+      "visual_verification": 3,
+      "crop_planning": 2
+    }
+  },
+  "scene_manifest": "output/scene_manifest.json",
+  "voice_narration_duration": 81.978,
+  "voice_provider": "Speechify",
+  "voice": "ken",
+  "voice_model": "simba-3.5",
+  "language": "en",
+  "voiceover_manifest": "output/voiceover_manifest.json",
+  "cta": "Check out our playlist The Bigger Picture in 1 Minute for the next story.",
+  "cta_verification": {
+    "text": "Check out our playlist The Bigger Picture in 1 Minute for the next story.",
+    "end": 81.978,
+    "source": "appended"
+  },
+  "footage_discovery": "footage_discovery.json",
+  "visual_outage": {
+    "policy": "isolate_scene",
+    "scenes": [
+      6,
+      7,
+      8
+    ],
+    "detail": "All visual verification routes failed for this candidate. Groq visual verification HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 5931, Requested 3175. Please try again in 18.051428571s. Need more tokens? Upgrade to Dev Tier today at https://"
+  },
+  "footage_verification": "footage_verification.json",
+  "unverified_scenes": [],
+  "visual_plan": {
+    "scenes": 8,
+    "tiers": {
+      "real_footage": 3,
+      "data_visualization": 5
+    },
+    "code_visuals": 5,
+    "footage_scenes": 3
+  },
+  "code_visual_share": {
+    "scenes": 8,
+    "generated": 5,
+    "footage": 3,
+    "share": 0.625,
+    "max_share": 0.6,
+    "outage_scenes": [
+      6,
+      7,
+      8
+    ],
+    "degraded": true,
+    "degraded_reason": "the visual verifier stack was unavailable for scene(s) 6, 7, 8"
+  },
+  "edit": {
+    "version": "mm17",
+    "shots": 15,
+    "scenes": 8,
+    "cuts": 7,
+    "transitions": 7,
+    "crossfades": 7,
+    "slow_motion_shots": 0,
+    "fit_fill_shots": 3,
+    "cover_fill_shots": 12,
+    "cutaway_scenes": 0,
+    "reused_sources": [],
+    "motions": {
+      "push_in": 4,
+      "pan_right": 5,
+      "pull_out": 2,
+      "pan_left": 2,
+      "drift": 2
+    }
+  },
+  "failure": {
+    "error_type": "RuntimeError",
+    "error_message": "Picture master contains black stretch(es) over 0.5s: 5.77-7.23s. Failing now instead of at the final quality gate.",
+    "finished_at_epoch": 1796195869.1054342
+  }
+}

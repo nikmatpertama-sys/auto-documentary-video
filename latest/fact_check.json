@@ -1,24 +1,11 @@
 {
   "claims": [
     {
-      "claim": "Menara Eiffel dibangun sebagai pusat Pameran Universal 1889, menandai seratus tahun Revolusi Prancis.",
+      "claim": "In 1889 Paris unveiled a towering lattice structure on the Champ de Mars, the Eiffel Tower, named after the engineer Gustave Eiffel whose firm built it between 1887 and 1889.",
       "kind": "",
       "verdict": "supported",
-      "evidence": "S4 states it was the centrepiece of the 1889 World's Fair and marked the centennial of the French Revolution; S3 confirms Exposition Universelle 1889.",
-      "quote": "it was constructed as the centrepiece of the 1889 World's Fair, and to crown the centennial anniversary of the French Revolution",
-      "source": {
-        "id": "S4",
-        "title": "Eiffel Tower",
-        "url": "https://en.wikipedia.org/wiki/Eiffel_Tower"
-      },
-      "evidence_type": "source_quote"
-    },
-    {
-      "claim": "Desainnya dipercayakan kepada insinyur Alexandre Gustave Eiffel, yang melalui perusahaannya memulai konstruksi pada tahun 1887.",
-      "kind": "",
-      "verdict": "supported",
-      "evidence": "S1 says Eiffel's company designed and built it from 1887 to 1889; S3 gives the full name Alexandre Gustave Eiffel.",
-      "quote": "perusahaannya merancang dan membangun menara tersebut dari tahun 1887 hingga 1889",
+      "evidence": "Source states the tower was named after Gustave Eiffel and built by his company from 1887 to 1889.",
+      "quote": "Menara ini dinamai ... Gustave Eiffel, yang perusahaannya merancang dan membangun menara tersebut dari tahun 1887 hingga 1889.",
       "source": {
         "id": "S1",
         "title": "Menara Eiffel",
@@ -27,11 +14,11 @@
       "evidence_type": "source_quote"
     },
     {
-      "claim": "Selama dua tahun, rangka kisi‑kisi besi seberat tujuh ribu tiga ratus ton dipasang, menambah komponen non‑besi hingga total sepuluh ribu ton.",
+      "claim": "The tower was constructed as the centrepiece of the 1889 Exposition Universelle and, at 325 metres tall, it became the tallest human‑made structure in the world, a title it kept until the Chrysler Building was completed in 1930.",
       "kind": "",
       "verdict": "supported",
-      "evidence": "S1 gives 7,300 tons iron and 10,000 tons total; the two-year span matches construction 1887-1889 stated in S1/S4.",
-      "quote": "Struktur besi Menara Eiffel berbobot 7.300 ton sementara keseluruhan struktur termasuk komponen non-besi berbobot 10.000 ton",
+      "evidence": "Source gives height 325 m, notes it was the tallest until 1930 when the Chrysler Building was finished.",
+      "quote": "struktur ini memiliki tinggi 325 m ... gelar yang dipertahankan hingga 1930 ketika Chrysler Building ... selesai.",
       "source": {
         "id": "S1",
         "title": "Menara Eiffel",
@@ -40,11 +27,11 @@
       "evidence_type": "source_quote"
     },
     {
-      "claim": "Pada saat selesai, menara setinggi tiga ratus dua puluh lima meter menjadi struktur tertinggi di dunia, memegang gelar itu hingga tahun 1930.",
+      "claim": "Its wrought‑iron lattice weighs about 7,300 tonnes of iron, roughly 10,000 tonnes when all non‑iron components are included.",
       "kind": "",
       "verdict": "supported",
-      "evidence": "S1 confirms tallest-in-world at completion until 1930; note S1 attributes the 325 m height 'sejak 2000' (with 24 m antenna), not strictly to 1889.",
-      "quote": "struktur ini menjadi yang tertinggi di dunia — gelar yang dipertahankan hingga 1930",
+      "evidence": "Source provides exact weight figures for iron and total structure.",
+      "quote": "Struktur besi Menara Eiffel berbobot 7.300 ton sementara keseluruhan struktur termasuk komponen non-besi berbobot 10.000 ton.",
       "source": {
         "id": "S1",
         "title": "Menara Eiffel",
@@ -53,11 +40,11 @@
       "evidence_type": "source_quote"
     },
     {
-      "claim": "Besinya mengembang delapan belas sentimeter ketika terpapar matahari, dan menara dapat berayun enam hingga tujuh sentimeter.",
+      "claim": "A 24‑metre antenna crowns the structure, giving the tower its full height of 325 metres.",
       "kind": "",
       "verdict": "supported",
-      "evidence": "S1 states the top shifts 18 cm due to iron expansion toward the sun and the tower sways 6–7 cm.",
-      "quote": "puncak menara dapat menjauhi matahari 18 cm (7 inci) karena pemuaian besi",
+      "evidence": "Source mentions a 24 m antenna and total height 325 m.",
+      "quote": "Termasuk antena setinggi 24 m (79 kaki), struktur ini memiliki tinggi 325 m.",
       "source": {
         "id": "S1",
         "title": "Menara Eiffel",
@@ -66,11 +53,24 @@
       "evidence_type": "source_quote"
     },
     {
-      "claim": "Lebih dari dua ratus juta orang telah mengunjungi menara ini sejak 1889, menjadikannya monumen berbayar paling banyak dikunjungi, dan kini menjadi simbol kebanggaan nasional yang menginspirasi jutaan orang.",
+      "claim": "Seasonal temperature changes cause the summit to expand up to 18 centimetres toward the sun and the whole structure to sway 6–7 centimetres, a subtle reminder of its living metal nature.",
       "kind": "",
       "verdict": "supported",
-      "evidence": "S1 supports the 200 million visitors since 1889 and most-visited paid monument; the 'national pride symbol' tail is editorial, not sourced, but is not a number/date/superlative.",
-      "quote": "Lebih dari 200.000.000 orang telah mengunjungi menara ini sejak pembangunannya tahun 1889",
+      "evidence": "Source describes thermal expansion of 18 cm and sway of 6–7 cm.",
+      "quote": "Tergantung temperatur, puncak menara dapat menjauhi matahari 18 cm ... Menara ini juga berayun 6–7 cm.",
+      "source": {
+        "id": "S1",
+        "title": "Menara Eiffel",
+        "url": "https://id.wikipedia.org/wiki/Menara_Eiffel"
+      },
+      "evidence_type": "source_quote"
+    },
+    {
+      "claim": "Over the decades the tower transformed from controversy to icon, drawing more than 200 million visitors since its opening and becoming the world’s most visited paid monument.",
+      "kind": "",
+      "verdict": "supported",
+      "evidence": "Source states over 200 million visitors since 1889 and that it is the most visited paid monument.",
+      "quote": "Lebih dari 200.000.000 orang telah mengunjungi menara ini sejak pembangunannya tahun 1889 ... menjadikannya monumen berbayar yang paling banyak dikunjungi di dunia.",
       "source": {
         "id": "S1",
         "title": "Menara Eiffel",
@@ -115,11 +115,16 @@
       "id": "S6",
       "title": "Nettersheim",
       "url": "https://en.wikipedia.org/wiki/Nettersheim"
+    },
+    {
+      "id": "S7",
+      "title": "Raif Badawi",
+      "url": "https://id.wikipedia.org/wiki/Raif_Badawi"
     }
   ],
   "overall": "pass",
-  "checked_at": "2026-12-02T00:21:35+00:00",
-  "provider": "OpenRouter key 1",
+  "checked_at": "2026-12-02T06:22:20+00:00",
+  "provider": "Groq key 1",
   "research_articles": [
     {
       "title": "Menara Eiffel",
@@ -144,16 +149,22 @@
     {
       "title": "Nettersheim",
       "url": "https://en.wikipedia.org/wiki/Nettersheim"
+    },
+    {
+      "title": "Raif Badawi",
+      "url": "https://id.wikipedia.org/wiki/Raif_Badawi"
     }
   ],
   "claim_source": "semantic:OpenRouter key 1",
   "coverage": {
-    "script_sentences": 7,
+    "script_sentences": 8,
     "claimed_sentences": 6,
-    "non_factual_sentences": 1,
+    "non_factual_sentences": 2,
     "uncovered_sentences": [],
     "coverage": 1.0
   },
   "skipped_sentences": [],
+  "repair_provider": "Groq key 1",
+  "repair_attempt": 1,
   "status": "checked"
 }

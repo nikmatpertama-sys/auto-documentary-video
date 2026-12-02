@@ -1,0 +1,170 @@
+{
+  "claims": [
+    {
+      "claim": "In 1889 Paris unveiled a towering lattice structure on the Champ de Mars, the Eiffel Tower, named after the engineer Gustave Eiffel whose firm built it between 1887 and 1889.",
+      "kind": "",
+      "verdict": "supported",
+      "evidence": "Source states the tower was named after Gustave Eiffel and built by his company from 1887 to 1889.",
+      "quote": "Menara ini dinamai ... Gustave Eiffel, yang perusahaannya merancang dan membangun menara tersebut dari tahun 1887 hingga 1889.",
+      "source": {
+        "id": "S1",
+        "title": "Menara Eiffel",
+        "url": "https://id.wikipedia.org/wiki/Menara_Eiffel"
+      },
+      "evidence_type": "source_quote"
+    },
+    {
+      "claim": "The tower was constructed as the centrepiece of the 1889 Exposition Universelle and, at 325 metres tall, it became the tallest human‑made structure in the world, a title it kept until the Chrysler Building was completed in 1930.",
+      "kind": "",
+      "verdict": "supported",
+      "evidence": "Source gives height 325 m, notes it was the tallest until 1930 when the Chrysler Building was finished.",
+      "quote": "struktur ini memiliki tinggi 325 m ... gelar yang dipertahankan hingga 1930 ketika Chrysler Building ... selesai.",
+      "source": {
+        "id": "S1",
+        "title": "Menara Eiffel",
+        "url": "https://id.wikipedia.org/wiki/Menara_Eiffel"
+      },
+      "evidence_type": "source_quote"
+    },
+    {
+      "claim": "Its wrought‑iron lattice weighs about 7,300 tonnes of iron, roughly 10,000 tonnes when all non‑iron components are included.",
+      "kind": "",
+      "verdict": "supported",
+      "evidence": "Source provides exact weight figures for iron and total structure.",
+      "quote": "Struktur besi Menara Eiffel berbobot 7.300 ton sementara keseluruhan struktur termasuk komponen non-besi berbobot 10.000 ton.",
+      "source": {
+        "id": "S1",
+        "title": "Menara Eiffel",
+        "url": "https://id.wikipedia.org/wiki/Menara_Eiffel"
+      },
+      "evidence_type": "source_quote"
+    },
+    {
+      "claim": "A 24‑metre antenna crowns the structure, giving the tower its full height of 325 metres.",
+      "kind": "",
+      "verdict": "supported",
+      "evidence": "Source mentions a 24 m antenna and total height 325 m.",
+      "quote": "Termasuk antena setinggi 24 m (79 kaki), struktur ini memiliki tinggi 325 m.",
+      "source": {
+        "id": "S1",
+        "title": "Menara Eiffel",
+        "url": "https://id.wikipedia.org/wiki/Menara_Eiffel"
+      },
+      "evidence_type": "source_quote"
+    },
+    {
+      "claim": "Seasonal temperature changes cause the summit to expand up to 18 centimetres toward the sun and the whole structure to sway 6–7 centimetres, a subtle reminder of its living metal nature.",
+      "kind": "",
+      "verdict": "supported",
+      "evidence": "Source describes thermal expansion of 18 cm and sway of 6–7 cm.",
+      "quote": "Tergantung temperatur, puncak menara dapat menjauhi matahari 18 cm ... Menara ini juga berayun 6–7 cm.",
+      "source": {
+        "id": "S1",
+        "title": "Menara Eiffel",
+        "url": "https://id.wikipedia.org/wiki/Menara_Eiffel"
+      },
+      "evidence_type": "source_quote"
+    },
+    {
+      "claim": "Over the decades the tower transformed from controversy to icon, drawing more than 200 million visitors since its opening and becoming the world’s most visited paid monument.",
+      "kind": "",
+      "verdict": "supported",
+      "evidence": "Source states over 200 million visitors since 1889 and that it is the most visited paid monument.",
+      "quote": "Lebih dari 200.000.000 orang telah mengunjungi menara ini sejak pembangunannya tahun 1889 ... menjadikannya monumen berbayar yang paling banyak dikunjungi di dunia.",
+      "source": {
+        "id": "S1",
+        "title": "Menara Eiffel",
+        "url": "https://id.wikipedia.org/wiki/Menara_Eiffel"
+      },
+      "evidence_type": "source_quote"
+    }
+  ],
+  "checked": 6,
+  "supported": 6,
+  "unsupported": 0,
+  "contradicted": 0,
+  "sourced_supports": 6,
+  "general_knowledge_supports": 0,
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Menara Eiffel",
+      "url": "https://id.wikipedia.org/wiki/Menara_Eiffel"
+    },
+    {
+      "id": "S2",
+      "title": "Menara Babel",
+      "url": "https://id.wikipedia.org/wiki/Menara_Babel"
+    },
+    {
+      "id": "S3",
+      "title": "Gustave Eiffel",
+      "url": "https://id.wikipedia.org/wiki/Gustave_Eiffel"
+    },
+    {
+      "id": "S4",
+      "title": "Eiffel Tower",
+      "url": "https://en.wikipedia.org/wiki/Eiffel_Tower"
+    },
+    {
+      "id": "S5",
+      "title": "Tower of Babel",
+      "url": "https://en.wikipedia.org/wiki/Tower_of_Babel"
+    },
+    {
+      "id": "S6",
+      "title": "Nettersheim",
+      "url": "https://en.wikipedia.org/wiki/Nettersheim"
+    },
+    {
+      "id": "S7",
+      "title": "Raif Badawi",
+      "url": "https://id.wikipedia.org/wiki/Raif_Badawi"
+    }
+  ],
+  "overall": "pass",
+  "checked_at": "2026-12-02T06:22:20+00:00",
+  "provider": "Groq key 1",
+  "research_articles": [
+    {
+      "title": "Menara Eiffel",
+      "url": "https://id.wikipedia.org/wiki/Menara_Eiffel"
+    },
+    {
+      "title": "Menara Babel",
+      "url": "https://id.wikipedia.org/wiki/Menara_Babel"
+    },
+    {
+      "title": "Gustave Eiffel",
+      "url": "https://id.wikipedia.org/wiki/Gustave_Eiffel"
+    },
+    {
+      "title": "Eiffel Tower",
+      "url": "https://en.wikipedia.org/wiki/Eiffel_Tower"
+    },
+    {
+      "title": "Tower of Babel",
+      "url": "https://en.wikipedia.org/wiki/Tower_of_Babel"
+    },
+    {
+      "title": "Nettersheim",
+      "url": "https://en.wikipedia.org/wiki/Nettersheim"
+    },
+    {
+      "title": "Raif Badawi",
+      "url": "https://id.wikipedia.org/wiki/Raif_Badawi"
+    }
+  ],
+  "claim_source": "semantic:OpenRouter key 1",
+  "coverage": {
+    "script_sentences": 8,
+    "claimed_sentences": 6,
+    "non_factual_sentences": 2,
+    "uncovered_sentences": [],
+    "coverage": 1.0
+  },
+  "skipped_sentences": [],
+  "repair_provider": "Groq key 1",
+  "repair_attempt": 1,
+  "status": "checked"
+}
