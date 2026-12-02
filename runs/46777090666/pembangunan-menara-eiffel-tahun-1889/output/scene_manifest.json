@@ -1,0 +1,2237 @@
+{
+  "project_id": "Pembangunan Menara Eiffel tahun 1889",
+  "title": "Menara Eiffel: Dari Kontes Desain ke Ikon Dunia",
+  "topic": "",
+  "created_at": "2026-12-02T00:21:35.560617+00:00",
+  "updated_at": "2026-12-02T00:57:15.555911+00:00",
+  "version": 1,
+  "output_dir": "output",
+  "manifest_path": "output/scene_manifest.json",
+  "scenes": [
+    {
+      "narration": "Menara Eiffel dibangun sebagai pusat Pameran Universal 1889, menandai seratus tahun Revolusi Prancis.",
+      "visual_query": "Menara Eiffel di malam hari",
+      "visual_queries": [
+        "Menara Eiffel di siang hari",
+        "Kerumunan pengunjung di Champ de Mars"
+      ],
+      "source_label": "Wikipedia",
+      "source_url": "https://id.wikipedia.org/wiki/Menara_Eiffel",
+      "visual_research": {
+        "subject": "Menara Eiffel",
+        "action": "Menara terlihat sebagai latar utama",
+        "environment": "Champ de Mars, Paris",
+        "period": "1889",
+        "alternatives": [
+          "Menara terlihat pada siang hari dengan langit biru"
+        ],
+        "keywords": [
+          "Menara Eiffel",
+          "Pameran Universal"
+        ],
+        "disambiguation": [
+          "bukan menara lain"
+        ],
+        "negative_terms": [
+          "kartun",
+          "diagram"
+        ],
+        "entities": [
+          {
+            "name": "Menara Eiffel",
+            "canonical": "menara eiffel",
+            "type": "object",
+            "matched": "menara eiffel",
+            "aliases": [
+              "Menara Eiffel"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          },
+          {
+            "name": "Pameran Universal 1889",
+            "canonical": "pameran universal 1889",
+            "type": "event",
+            "matched": "pameran universal 1889",
+            "aliases": [
+              "Pameran Universal 1889"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          }
+        ]
+      },
+      "visual_type": "footage",
+      "sentence_start": 0,
+      "sentence_end": 0,
+      "project_id": "Pembangunan Menara Eiffel tahun 1889",
+      "scene_id": "scene-85135f59911c",
+      "scene_number": 1,
+      "order": 1,
+      "index": 0,
+      "status": "pending",
+      "content": {
+        "narration": "Menara Eiffel dibangun sebagai pusat Pameran Universal 1889, menandai seratus tahun Revolusi Prancis.",
+        "voiceover_range": {
+          "start": null,
+          "end": null
+        },
+        "visual_need": "Menara Eiffel di malam hari",
+        "visual_target": null,
+        "factual_context": null,
+        "visual_queries": [
+          "Menara Eiffel di siang hari",
+          "Kerumunan pengunjung di Champ de Mars"
+        ],
+        "visual_research": {
+          "scene": null,
+          "subject": "Menara Eiffel",
+          "entities": [
+            {
+              "name": "Pameran Universal 1889",
+              "canonical": "pameran universal 1889",
+              "type": "event",
+              "matched": "pameran universal 1889",
+              "aliases": [
+                "Pameran Universal 1889"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            },
+            {
+              "name": "Dari Kontes Desain",
+              "canonical": "dari kontes desain",
+              "type": "entity",
+              "matched": "dari kontes desain",
+              "position": 15,
+              "aliases": [
+                "Dari Kontes Desain"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            },
+            {
+              "name": "Ikon Dunia Menara",
+              "canonical": "ikon dunia menara",
+              "type": "entity",
+              "matched": "ikon dunia menara",
+              "position": 37,
+              "aliases": [
+                "Ikon Dunia Menara"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            },
+            {
+              "name": "Menara Eiffel",
+              "canonical": "menara eiffel",
+              "type": "object",
+              "matched": "menara eiffel",
+              "aliases": [
+                "Menara Eiffel"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            }
+          ],
+          "action": "Menara terlihat sebagai latar utama",
+          "environment": "Champ de Mars, Paris",
+          "period": "1889",
+          "period_terms": [
+            "1889",
+            "1887",
+            "1880s",
+            "1880s archive footage"
+          ],
+          "shot_types": [
+            "wide"
+          ],
+          "needs": [
+            {
+              "id": "event:pameran universal 1889",
+              "label": "The event itself: Pameran Universal 1889",
+              "relation": "the narrated event, shown as it happened",
+              "queries": [
+                "Pameran Universal 1889 footage"
+              ]
+            },
+            {
+              "id": "entity:dari kontes desain",
+              "label": "Subject: Dari Kontes Desain",
+              "relation": "the named subject of the scene",
+              "queries": [
+                "Dari Kontes Desain close up",
+                "Dari Kontes Desain 1889"
+              ]
+            },
+            {
+              "id": "entity:ikon dunia menara",
+              "label": "Subject: Ikon Dunia Menara",
+              "relation": "the named subject of the scene",
+              "queries": [
+                "Ikon Dunia Menara close up",
+                "Ikon Dunia Menara 1889"
+              ]
+            },
+            {
+              "id": "entity:menara eiffel",
+              "label": "Subject: Menara Eiffel",
+              "relation": "the named subject of the scene",
+              "queries": [
+                "Menara Eiffel close up",
+                "Menara Eiffel 1889"
+              ]
+            },
+            {
+              "id": "action:Menara terlihat sebagai latar utama",
+              "label": "Visible action: Menara terlihat sebagai latar utama",
+              "relation": "what is happening in the scene, shown as an action",
+              "queries": [
+                "Menara Eiffel Menara terlihat sebagai latar utama"
+              ]
+            },
+            {
+              "id": "environment",
+              "label": "Setting: Champ de Mars, Paris",
+              "relation": "the environment around the scene's subject",
+              "queries": [
+                "Champ de Mars, Paris wide shot",
+                "Champ de Mars, Paris documentary footage"
+              ]
+            },
+            {
+              "id": "period_archive",
+              "label": "Period material: 1889",
+              "relation": "archival material from the narrated period",
+              "queries": [
+                "Menara Eiffel 1889 archive",
+                "1889 archive footage"
+              ]
+            },
+            {
+              "id": "alternatives",
+              "label": "Factually related alternatives",
+              "relation": "different shots that still illustrate the same narration",
+              "queries": [
+                "Menara terlihat pada siang hari dengan langit biru"
+              ]
+            }
+          ],
+          "keywords": [
+            "Menara Eiffel",
+            "Pameran Universal",
+            "Pameran Universal 1889",
+            "Dari Kontes Desain",
+            "Ikon Dunia Menara",
+            "menara",
+            "eiffel",
+            "di",
+            "malam",
+            "hari"
+          ],
+          "disambiguation": [
+            "bukan menara lain"
+          ],
+          "negative_terms": [
+            "kartun",
+            "diagram",
+            "cartoon",
+            "animation",
+            "cgi",
+            "illustration",
+            "slideshow",
+            "logo",
+            "meme",
+            "video game",
+            "green screen",
+            "template",
+            "simulation only",
+            "disaster movie"
+          ],
+          "alternatives": [
+            "Menara Eiffel di siang hari",
+            "Kerumunan pengunjung di Champ de Mars",
+            "Menara terlihat pada siang hari dengan langit biru"
+          ],
+          "source_preference": [
+            "Wikimedia Commons",
+            "Internet Archive",
+            "Openverse"
+          ],
+          "language": "id",
+          "localized_queries": []
+        }
+      },
+      "discovery": {
+        "query_plan": [],
+        "providers": [],
+        "candidates": [],
+        "metadata": {},
+        "sources": []
+      },
+      "asset": {
+        "path": "output/footage/scene_01.mp4",
+        "hash": "524c8de5ecfec5c89a4f905f885c839ffee8be96ddcff41deddb88eb15cb2c0c",
+        "duration": null,
+        "resolution": null,
+        "format": null,
+        "license": {
+          "status": "confirmed",
+          "name": "Creative Commons Attribution",
+          "url": "https://creativecommons.org/licenses/by/4.0/",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Eiffel-turo_nokte_2.webm",
+          "provider": "Wikimedia Commons",
+          "provider_host": "commons.wikimedia.org",
+          "evidence": "CC BY-SA 4.0",
+          "attribution_required": true,
+          "attribution_text": "File:Eiffel-turo nokte 2.webm, RG72, Wikimedia Commons, Creative Commons Attribution",
+          "reuse_allowed": true,
+          "commercial_use": true,
+          "modifications_allowed": true,
+          "family": "creative_commons",
+          "verification_status": "license_verified",
+          "credit": {
+            "source": "Wikimedia Commons",
+            "creator": "RG72",
+            "title": "File:Eiffel-turo nokte 2.webm",
+            "page_url": "https://commons.wikimedia.org/wiki/File:Eiffel-turo_nokte_2.webm",
+            "direct_url": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Eiffel-turo_nokte_2.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "license_name": "Creative Commons Attribution",
+            "license_url": "https://creativecommons.org/licenses/by/4.0/",
+            "attribution": "File:Eiffel-turo nokte 2.webm, RG72, Wikimedia Commons, Creative Commons Attribution",
+            "requires_attribution": true,
+            "verification_status": "license_verified",
+            "commercial_use": true,
+            "modifications_allowed": true
+          },
+          "checked": true,
+          "notes": "Explicit reusable licence named by the source."
+        },
+        "attribution": null,
+        "source": "Wikimedia Commons",
+        "source_url": "https://id.wikipedia.org/wiki/Menara_Eiffel"
+      },
+      "verification": {
+        "status": "visual_verified",
+        "confidence": null,
+        "model": null,
+        "checked_at": null,
+        "evidence": null
+      },
+      "reframing": {
+        "method": null,
+        "crop_trajectory": null,
+        "bounding_boxes": null,
+        "fallback": null,
+        "validation_status": "not_required"
+      },
+      "timeline": {
+        "position": null,
+        "in_point": null,
+        "out_point": null,
+        "duration": null,
+        "voiceover_alignment": null,
+        "subtitle_timing": null,
+        "audio_placement": null
+      },
+      "diagnostics": {
+        "production_status": "pending",
+        "attempts": 0,
+        "last_error": null,
+        "recovery": null,
+        "updated_at": "2026-12-02T00:57:15.555847+00:00"
+      },
+      "created_at": "2026-12-02T00:21:35.560731+00:00",
+      "updated_at": "2026-12-02T00:57:15.555845+00:00",
+      "media_file": "output/footage/scene_01.mp4",
+      "visual_status": "visual_verified",
+      "crop_status": "not_required",
+      "selected_footage_source": "Wikimedia Commons",
+      "license_info": {
+        "status": "confirmed",
+        "name": "Creative Commons Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Eiffel-turo_nokte_2.webm",
+        "provider": "Wikimedia Commons",
+        "provider_host": "commons.wikimedia.org",
+        "evidence": "CC BY-SA 4.0",
+        "attribution_required": true,
+        "attribution_text": "File:Eiffel-turo nokte 2.webm, RG72, Wikimedia Commons, Creative Commons Attribution",
+        "reuse_allowed": true,
+        "commercial_use": true,
+        "modifications_allowed": true,
+        "family": "creative_commons",
+        "verification_status": "license_verified",
+        "credit": {
+          "source": "Wikimedia Commons",
+          "creator": "RG72",
+          "title": "File:Eiffel-turo nokte 2.webm",
+          "page_url": "https://commons.wikimedia.org/wiki/File:Eiffel-turo_nokte_2.webm",
+          "direct_url": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Eiffel-turo_nokte_2.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "license_name": "Creative Commons Attribution",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/",
+          "attribution": "File:Eiffel-turo nokte 2.webm, RG72, Wikimedia Commons, Creative Commons Attribution",
+          "requires_attribution": true,
+          "verification_status": "license_verified",
+          "commercial_use": true,
+          "modifications_allowed": true
+        },
+        "checked": true,
+        "notes": "Explicit reusable licence named by the source."
+      }
+    },
+    {
+      "narration": "Desainnya dipercayakan kepada insinyur Alexandre Gustave Eiffel, yang melalui perusahaannya memulai konstruksi pada tahun 1887.",
+      "visual_query": "Potret Gustave Eiffel",
+      "visual_queries": [
+        "Gambar teknik awal Menara Eiffel",
+        "Patung Gustave Eiffel di taman"
+      ],
+      "source_label": "Wikipedia",
+      "source_url": "https://id.wikipedia.org/wiki/Gustave_Eiffel",
+      "visual_research": {
+        "subject": "Gustave Eiffel",
+        "action": "Potret atau patung menampilkan sosoknya",
+        "environment": "Studio atau ruang kerja abad ke-19",
+        "period": "1887",
+        "alternatives": [
+          "Gambar teknik menara dengan nama Eiffel"
+        ],
+        "keywords": [
+          "Gustave Eiffel",
+          "desain"
+        ],
+        "disambiguation": [
+          "bukan merek mobil"
+        ],
+        "negative_terms": [
+          "kartun",
+          "animasi"
+        ],
+        "entities": [
+          {
+            "name": "Alexandre Gustave Eiffel",
+            "canonical": "alexandre gustave eiffel",
+            "type": "person",
+            "matched": "alexandre gustave eiffel",
+            "aliases": [
+              "Alexandre Gustave Eiffel"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          },
+          {
+            "name": "Perusahaan Eiffel",
+            "canonical": "perusahaan eiffel",
+            "type": "organization",
+            "matched": "perusahaan eiffel",
+            "aliases": [
+              "Perusahaan Eiffel"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          }
+        ]
+      },
+      "sentence_start": 1,
+      "sentence_end": 1,
+      "project_id": "Pembangunan Menara Eiffel tahun 1889",
+      "scene_id": "scene-5084d7182449",
+      "scene_number": 2,
+      "order": 2,
+      "index": 1,
+      "status": "rendered",
+      "content": {
+        "narration": "Desainnya dipercayakan kepada insinyur Alexandre Gustave Eiffel, yang melalui perusahaannya memulai konstruksi pada tahun 1887.",
+        "voiceover_range": {
+          "start": null,
+          "end": null
+        },
+        "visual_need": "Potret Gustave Eiffel",
+        "visual_target": null,
+        "factual_context": null,
+        "visual_queries": [
+          "Eiffel Tower construction 1887",
+          "workers riveting iron beams"
+        ],
+        "visual_research": {
+          "scene": null,
+          "subject": "Gustave Eiffel",
+          "entities": [
+            {
+              "name": "Alexandre Gustave Eiffel",
+              "canonical": "alexandre gustave eiffel",
+              "type": "person",
+              "matched": "alexandre gustave eiffel",
+              "aliases": [
+                "Alexandre Gustave Eiffel"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            },
+            {
+              "name": "Perusahaan Eiffel",
+              "canonical": "perusahaan eiffel",
+              "type": "organization",
+              "matched": "perusahaan eiffel",
+              "aliases": [
+                "Perusahaan Eiffel"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            },
+            {
+              "name": "Dari Kontes Desain",
+              "canonical": "dari kontes desain",
+              "type": "entity",
+              "matched": "dari kontes desain",
+              "position": 15,
+              "aliases": [
+                "Dari Kontes Desain"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            },
+            {
+              "name": "Ikon Dunia Menara",
+              "canonical": "ikon dunia menara",
+              "type": "entity",
+              "matched": "ikon dunia menara",
+              "position": 37,
+              "aliases": [
+                "Ikon Dunia Menara"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            }
+          ],
+          "action": "Potret atau patung menampilkan sosoknya",
+          "environment": "Studio atau ruang kerja abad ke-19",
+          "period": "1887",
+          "period_terms": [
+            "1887",
+            "1880s",
+            "1880s archive footage"
+          ],
+          "shot_types": [
+            "wide"
+          ],
+          "needs": [
+            {
+              "id": "entity:alexandre gustave eiffel",
+              "label": "Portrait or appearance of Alexandre Gustave Eiffel",
+              "relation": "the person named by the narration",
+              "queries": [
+                "Alexandre Gustave Eiffel portrait",
+                "Alexandre Gustave Eiffel historical photograph",
+                "Alexandre Gustave Eiffel 1887"
+              ]
+            },
+            {
+              "id": "organization:perusahaan eiffel",
+              "label": "Institution or facility of Perusahaan Eiffel",
+              "relation": "the organisation named by the narration",
+              "queries": [
+                "Perusahaan Eiffel facility",
+                "Perusahaan Eiffel historical building"
+              ]
+            },
+            {
+              "id": "entity:dari kontes desain",
+              "label": "Subject: Dari Kontes Desain",
+              "relation": "the named subject of the scene",
+              "queries": [
+                "Dari Kontes Desain close up",
+                "Dari Kontes Desain 1887"
+              ]
+            },
+            {
+              "id": "entity:ikon dunia menara",
+              "label": "Subject: Ikon Dunia Menara",
+              "relation": "the named subject of the scene",
+              "queries": [
+                "Ikon Dunia Menara close up",
+                "Ikon Dunia Menara 1887"
+              ]
+            },
+            {
+              "id": "action:Potret atau patung menampilkan sosoknya",
+              "label": "Visible action: Potret atau patung menampilkan sosoknya",
+              "relation": "what is happening in the scene, shown as an action",
+              "queries": [
+                "Gustave Eiffel Potret atau patung menampilkan sosoknya"
+              ]
+            },
+            {
+              "id": "environment",
+              "label": "Setting: Studio atau ruang kerja abad ke-19",
+              "relation": "the environment around the scene's subject",
+              "queries": [
+                "Studio atau ruang kerja abad ke-19 wide shot",
+                "Studio atau ruang kerja abad ke-19 documentary footage"
+              ]
+            },
+            {
+              "id": "period_archive",
+              "label": "Period material: 1887",
+              "relation": "archival material from the narrated period",
+              "queries": [
+                "Gustave Eiffel 1887 archive",
+                "1887 archive footage"
+              ]
+            },
+            {
+              "id": "alternatives",
+              "label": "Factually related alternatives",
+              "relation": "different shots that still illustrate the same narration",
+              "queries": [
+                "Gambar teknik menara dengan nama Eiffel"
+              ]
+            }
+          ],
+          "keywords": [
+            "Gustave Eiffel",
+            "desain",
+            "Alexandre Gustave Eiffel",
+            "Perusahaan Eiffel",
+            "Dari Kontes Desain",
+            "Ikon Dunia Menara",
+            "potret",
+            "gustave",
+            "eiffel"
+          ],
+          "disambiguation": [
+            "bukan merek mobil"
+          ],
+          "negative_terms": [
+            "kartun",
+            "animasi",
+            "cartoon",
+            "animation",
+            "cgi",
+            "illustration",
+            "slideshow",
+            "logo",
+            "meme",
+            "video game",
+            "green screen",
+            "template",
+            "corporate advertisement",
+            "statue",
+            "wax figure",
+            "banknote",
+            "costume party"
+          ],
+          "alternatives": [
+            "Gambar teknik awal Menara Eiffel",
+            "Patung Gustave Eiffel di taman",
+            "Gambar teknik menara dengan nama Eiffel"
+          ],
+          "source_preference": [
+            "Wikimedia Commons",
+            "Internet Archive",
+            "Openverse",
+            "Library of Congress"
+          ],
+          "language": "id",
+          "localized_queries": []
+        }
+      },
+      "discovery": {
+        "query_plan": [],
+        "providers": [],
+        "candidates": [],
+        "metadata": {},
+        "sources": []
+      },
+      "asset": {
+        "path": "output/footage/scene_02.mp4",
+        "hash": "524c8de5ecfec5c89a4f905f885c839ffee8be96ddcff41deddb88eb15cb2c0c",
+        "duration": null,
+        "resolution": null,
+        "format": null,
+        "license": {
+          "status": "confirmed",
+          "name": "Creative Commons Attribution",
+          "url": "https://creativecommons.org/licenses/by/4.0/",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Eiffel-turo_nokte_2.webm",
+          "provider": "Wikimedia Commons",
+          "provider_host": "commons.wikimedia.org",
+          "evidence": "CC BY-SA 4.0",
+          "attribution_required": true,
+          "attribution_text": "File:Eiffel-turo nokte 2.webm, RG72, Wikimedia Commons, Creative Commons Attribution",
+          "reuse_allowed": true,
+          "commercial_use": true,
+          "modifications_allowed": true,
+          "family": "creative_commons",
+          "verification_status": "license_verified",
+          "credit": {
+            "source": "Wikimedia Commons",
+            "creator": "RG72",
+            "title": "File:Eiffel-turo nokte 2.webm",
+            "page_url": "https://commons.wikimedia.org/wiki/File:Eiffel-turo_nokte_2.webm",
+            "direct_url": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Eiffel-turo_nokte_2.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "license_name": "Creative Commons Attribution",
+            "license_url": "https://creativecommons.org/licenses/by/4.0/",
+            "attribution": "File:Eiffel-turo nokte 2.webm, RG72, Wikimedia Commons, Creative Commons Attribution",
+            "requires_attribution": true,
+            "verification_status": "license_verified",
+            "commercial_use": true,
+            "modifications_allowed": true
+          },
+          "checked": true,
+          "notes": "Explicit reusable licence named by the source."
+        },
+        "attribution": null,
+        "source": "Wikimedia Commons",
+        "source_url": "https://id.wikipedia.org/wiki/Gustave_Eiffel"
+      },
+      "verification": {
+        "status": "unverified",
+        "confidence": null,
+        "model": null,
+        "checked_at": null,
+        "evidence": null
+      },
+      "reframing": {
+        "method": null,
+        "crop_trajectory": null,
+        "bounding_boxes": null,
+        "fallback": null,
+        "validation_status": "not_required"
+      },
+      "timeline": {
+        "position": null,
+        "in_point": null,
+        "out_point": null,
+        "duration": null,
+        "voiceover_alignment": null,
+        "subtitle_timing": null,
+        "audio_placement": null
+      },
+      "diagnostics": {
+        "production_status": "rendered",
+        "attempts": 0,
+        "last_error": null,
+        "recovery": null,
+        "updated_at": "2026-12-02T00:57:15.555886+00:00"
+      },
+      "created_at": "2026-12-02T00:21:35.560775+00:00",
+      "updated_at": "2026-12-02T00:57:15.555888+00:00",
+      "media_file": "output/footage/scene_02.mp4",
+      "visual_status": "unverified",
+      "crop_status": "not_required",
+      "selected_footage_source": "Wikimedia Commons",
+      "license_info": {
+        "status": "confirmed",
+        "name": "Creative Commons Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Eiffel-turo_nokte_2.webm",
+        "provider": "Wikimedia Commons",
+        "provider_host": "commons.wikimedia.org",
+        "evidence": "CC BY-SA 4.0",
+        "attribution_required": true,
+        "attribution_text": "File:Eiffel-turo nokte 2.webm, RG72, Wikimedia Commons, Creative Commons Attribution",
+        "reuse_allowed": true,
+        "commercial_use": true,
+        "modifications_allowed": true,
+        "family": "creative_commons",
+        "verification_status": "license_verified",
+        "credit": {
+          "source": "Wikimedia Commons",
+          "creator": "RG72",
+          "title": "File:Eiffel-turo nokte 2.webm",
+          "page_url": "https://commons.wikimedia.org/wiki/File:Eiffel-turo_nokte_2.webm",
+          "direct_url": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Eiffel-turo_nokte_2.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "license_name": "Creative Commons Attribution",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/",
+          "attribution": "File:Eiffel-turo nokte 2.webm, RG72, Wikimedia Commons, Creative Commons Attribution",
+          "requires_attribution": true,
+          "verification_status": "license_verified",
+          "commercial_use": true,
+          "modifications_allowed": true
+        },
+        "checked": true,
+        "notes": "Explicit reusable licence named by the source."
+      }
+    },
+    {
+      "narration": "Selama dua tahun, rangka kisi‑kisi besi seberat tujuh ribu tiga ratus ton dipasang, menambah komponen non‑besi hingga total sepuluh ribu ton.",
+      "visual_query": "Pekerja memasang balok besi Menara Eiffel",
+      "visual_queries": [
+        "Detail rangka besi Menara Eiffel",
+        "Konstruksi bangunan baja abad 19"
+      ],
+      "source_label": "Wikipedia",
+      "source_url": "https://id.wikipedia.org/wiki/Menara_Eiffel",
+      "visual_research": {
+        "subject": "Konstruksi Menara Eiffel",
+        "action": "Pekerja mengencangkan sambungan besi",
+        "environment": "Lokasi pembangunan di Champ de Mars",
+        "period": "1887-1889",
+        "alternatives": [
+          "Close‑up rangka besi yang terpasang"
+        ],
+        "keywords": [
+          "kisi‑kisi",
+          "besi",
+          "konstruksi"
+        ],
+        "disambiguation": [
+          "bukan jembatan"
+        ],
+        "negative_terms": [
+          "kartun",
+          "diagram"
+        ],
+        "entities": [
+          {
+            "name": "Balok besi",
+            "canonical": "balok besi",
+            "type": "object",
+            "matched": "balok besi",
+            "aliases": [
+              "Balok besi"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          },
+          {
+            "name": "Pekerja konstruksi",
+            "canonical": "pekerja konstruksi",
+            "type": "person",
+            "matched": "pekerja konstruksi",
+            "aliases": [
+              "Pekerja konstruksi"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          }
+        ]
+      },
+      "sentence_start": 2,
+      "sentence_end": 2,
+      "project_id": "Pembangunan Menara Eiffel tahun 1889",
+      "scene_id": "scene-c3ee2e887359",
+      "scene_number": 3,
+      "order": 3,
+      "index": 2,
+      "status": "rendered",
+      "content": {
+        "narration": "Selama dua tahun, rangka kisi‑kisi besi seberat tujuh ribu tiga ratus ton dipasang, menambah komponen non‑besi hingga total sepuluh ribu ton.",
+        "voiceover_range": {
+          "start": null,
+          "end": null
+        },
+        "visual_need": "Pekerja memasang balok besi Menara Eiffel",
+        "visual_target": null,
+        "factual_context": null,
+        "visual_queries": [
+          "workers installing steel beams",
+          "crane lifting steel beam"
+        ],
+        "visual_research": {
+          "scene": null,
+          "subject": "Konstruksi Menara Eiffel",
+          "entities": [
+            {
+              "name": "Pekerja konstruksi",
+              "canonical": "pekerja konstruksi",
+              "type": "person",
+              "matched": "pekerja konstruksi",
+              "aliases": [
+                "Pekerja konstruksi"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            },
+            {
+              "name": "Dari Kontes Desain",
+              "canonical": "dari kontes desain",
+              "type": "entity",
+              "matched": "dari kontes desain",
+              "position": 15,
+              "aliases": [
+                "Dari Kontes Desain"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            },
+            {
+              "name": "Ikon Dunia Menara",
+              "canonical": "ikon dunia menara",
+              "type": "entity",
+              "matched": "ikon dunia menara",
+              "position": 37,
+              "aliases": [
+                "Ikon Dunia Menara"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            },
+            {
+              "name": "Balok besi",
+              "canonical": "balok besi",
+              "type": "object",
+              "matched": "balok besi",
+              "aliases": [
+                "Balok besi"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            }
+          ],
+          "action": "Pekerja mengencangkan sambungan besi",
+          "environment": "Lokasi pembangunan di Champ de Mars",
+          "period": "1887-1889",
+          "period_terms": [
+            "1887-1889",
+            "1887",
+            "1880s",
+            "1880s archive footage"
+          ],
+          "shot_types": [
+            "close_up"
+          ],
+          "needs": [
+            {
+              "id": "entity:pekerja konstruksi",
+              "label": "Portrait or appearance of Pekerja konstruksi",
+              "relation": "the person named by the narration",
+              "queries": [
+                "Pekerja konstruksi portrait",
+                "Pekerja konstruksi historical photograph",
+                "Pekerja konstruksi 1887"
+              ]
+            },
+            {
+              "id": "entity:dari kontes desain",
+              "label": "Subject: Dari Kontes Desain",
+              "relation": "the named subject of the scene",
+              "queries": [
+                "Dari Kontes Desain close up",
+                "Dari Kontes Desain 1887-1889"
+              ]
+            },
+            {
+              "id": "entity:ikon dunia menara",
+              "label": "Subject: Ikon Dunia Menara",
+              "relation": "the named subject of the scene",
+              "queries": [
+                "Ikon Dunia Menara close up",
+                "Ikon Dunia Menara 1887-1889"
+              ]
+            },
+            {
+              "id": "entity:balok besi",
+              "label": "Subject: Balok besi",
+              "relation": "the named subject of the scene",
+              "queries": [
+                "Balok besi close up",
+                "Balok besi 1887-1889"
+              ]
+            },
+            {
+              "id": "action:Pekerja mengencangkan sambungan besi",
+              "label": "Visible action: Pekerja mengencangkan sambungan besi",
+              "relation": "what is happening in the scene, shown as an action",
+              "queries": [
+                "Konstruksi Menara Eiffel Pekerja mengencangkan sambungan besi"
+              ]
+            },
+            {
+              "id": "environment",
+              "label": "Setting: Lokasi pembangunan di Champ de Mars",
+              "relation": "the environment around the scene's subject",
+              "queries": [
+                "Lokasi pembangunan di Champ de Mars wide shot",
+                "Lokasi pembangunan di Champ de Mars documentary footage"
+              ]
+            },
+            {
+              "id": "period_archive",
+              "label": "Period material: 1887-1889",
+              "relation": "archival material from the narrated period",
+              "queries": [
+                "Konstruksi Menara Eiffel 1887-1889 archive",
+                "1887-1889 archive footage"
+              ]
+            },
+            {
+              "id": "alternatives",
+              "label": "Factually related alternatives",
+              "relation": "different shots that still illustrate the same narration",
+              "queries": [
+                "Close‑up rangka besi yang terpasang"
+              ]
+            }
+          ],
+          "keywords": [
+            "kisi‑kisi",
+            "besi",
+            "konstruksi",
+            "Pekerja konstruksi",
+            "Dari Kontes Desain",
+            "Ikon Dunia Menara",
+            "Balok besi",
+            "pekerja",
+            "memasang",
+            "balok",
+            "menara",
+            "eiffel"
+          ],
+          "disambiguation": [
+            "bukan jembatan"
+          ],
+          "negative_terms": [
+            "kartun",
+            "diagram",
+            "cartoon",
+            "animation",
+            "cgi",
+            "illustration",
+            "slideshow",
+            "logo",
+            "meme",
+            "video game",
+            "green screen",
+            "template",
+            "statue",
+            "wax figure",
+            "banknote",
+            "costume party"
+          ],
+          "alternatives": [
+            "Detail rangka besi Menara Eiffel",
+            "Konstruksi bangunan baja abad 19",
+            "Close‑up rangka besi yang terpasang"
+          ],
+          "source_preference": [
+            "Wikimedia Commons",
+            "Internet Archive",
+            "Openverse",
+            "Library of Congress"
+          ],
+          "language": "id",
+          "localized_queries": []
+        }
+      },
+      "discovery": {
+        "query_plan": [],
+        "providers": [],
+        "candidates": [],
+        "metadata": {},
+        "sources": []
+      },
+      "asset": {
+        "path": "output/reference/scene_03.jpg",
+        "hash": "7e9aedf1022ad3d74e23c4bea4078a570c84c718f1be7555c75665a418eadc59",
+        "duration": null,
+        "resolution": null,
+        "format": null,
+        "license": null,
+        "attribution": null,
+        "source": null,
+        "source_url": "https://id.wikipedia.org/wiki/Menara_Eiffel"
+      },
+      "verification": {
+        "status": "reference_image",
+        "confidence": null,
+        "model": null,
+        "checked_at": null,
+        "evidence": null
+      },
+      "reframing": {
+        "method": null,
+        "crop_trajectory": null,
+        "bounding_boxes": null,
+        "fallback": null,
+        "validation_status": null
+      },
+      "timeline": {
+        "position": null,
+        "in_point": null,
+        "out_point": null,
+        "duration": null,
+        "voiceover_alignment": null,
+        "subtitle_timing": null,
+        "audio_placement": null
+      },
+      "diagnostics": {
+        "production_status": "rendered",
+        "attempts": 0,
+        "last_error": null,
+        "recovery": null,
+        "updated_at": "2026-12-02T00:57:15.555892+00:00"
+      },
+      "created_at": "2026-12-02T00:21:35.560815+00:00",
+      "updated_at": "2026-12-02T00:57:15.555894+00:00",
+      "media_file": "output/reference/scene_03.jpg",
+      "visual_status": "reference_image"
+    },
+    {
+      "narration": "Pada saat selesai, menara setinggi tiga ratus dua puluh lima meter menjadi struktur tertinggi di dunia, memegang gelar itu hingga tahun 1930.",
+      "visual_query": "Menara Eiffel dengan latar langit biru menunjukkan tinggi",
+      "visual_queries": [
+        "Menara Eiffel dibandingkan dengan gedung lain pada era 1900‑1930",
+        "Silhouette menara dengan matahari terbit"
+      ],
+      "source_label": "Wikipedia",
+      "source_url": "https://id.wikipedia.org/wiki/Menara_Eiffel",
+      "visual_research": {
+        "subject": "Menara Eiffel",
+        "action": "Menara tampak menjulang tinggi",
+        "environment": "Langit terbuka di Paris",
+        "period": "1889",
+        "alternatives": [
+          "Menara dengan bayangan panjang menegaskan ketinggian"
+        ],
+        "keywords": [
+          "tinggi",
+          "struktur tertinggi"
+        ],
+        "disambiguation": [
+          "bukan menara lain"
+        ],
+        "negative_terms": [
+          "kartun",
+          "diagram"
+        ],
+        "entities": [
+          {
+            "name": "Menara Eiffel",
+            "canonical": "menara eiffel",
+            "type": "object",
+            "matched": "menara eiffel",
+            "aliases": [
+              "Menara Eiffel"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          }
+        ]
+      },
+      "sentence_start": 3,
+      "sentence_end": 3,
+      "project_id": "Pembangunan Menara Eiffel tahun 1889",
+      "scene_id": "scene-af6fd4bf2594",
+      "scene_number": 4,
+      "order": 4,
+      "index": 3,
+      "status": "rendered",
+      "content": {
+        "narration": "Pada saat selesai, menara setinggi tiga ratus dua puluh lima meter menjadi struktur tertinggi di dunia, memegang gelar itu hingga tahun 1930.",
+        "voiceover_range": {
+          "start": null,
+          "end": null
+        },
+        "visual_need": "Menara Eiffel dengan latar langit biru menunjukkan tinggi",
+        "visual_target": null,
+        "factual_context": null,
+        "visual_queries": [
+          "Menara Eiffel dibandingkan dengan gedung lain pada era 1900‑1930",
+          "Silhouette menara dengan matahari terbit"
+        ],
+        "visual_research": {
+          "scene": null,
+          "subject": "Menara Eiffel",
+          "entities": [
+            {
+              "name": "Dari Kontes Desain",
+              "canonical": "dari kontes desain",
+              "type": "entity",
+              "matched": "dari kontes desain",
+              "position": 15,
+              "aliases": [
+                "Dari Kontes Desain"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            },
+            {
+              "name": "Ikon Dunia Menara",
+              "canonical": "ikon dunia menara",
+              "type": "entity",
+              "matched": "ikon dunia menara",
+              "position": 37,
+              "aliases": [
+                "Ikon Dunia Menara"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            },
+            {
+              "name": "Menara Eiffel",
+              "canonical": "menara eiffel",
+              "type": "object",
+              "matched": "menara eiffel",
+              "aliases": [
+                "Menara Eiffel"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            }
+          ],
+          "action": "Menara tampak menjulang tinggi",
+          "environment": "Langit terbuka di Paris",
+          "period": "1889",
+          "period_terms": [
+            "1889",
+            "1887",
+            "1880s",
+            "1880s archive footage"
+          ],
+          "shot_types": [
+            "wide"
+          ],
+          "needs": [
+            {
+              "id": "entity:dari kontes desain",
+              "label": "Subject: Dari Kontes Desain",
+              "relation": "the named subject of the scene",
+              "queries": [
+                "Dari Kontes Desain close up",
+                "Dari Kontes Desain 1889"
+              ]
+            },
+            {
+              "id": "entity:ikon dunia menara",
+              "label": "Subject: Ikon Dunia Menara",
+              "relation": "the named subject of the scene",
+              "queries": [
+                "Ikon Dunia Menara close up",
+                "Ikon Dunia Menara 1889"
+              ]
+            },
+            {
+              "id": "entity:menara eiffel",
+              "label": "Subject: Menara Eiffel",
+              "relation": "the named subject of the scene",
+              "queries": [
+                "Menara Eiffel close up",
+                "Menara Eiffel 1889"
+              ]
+            },
+            {
+              "id": "action:Menara tampak menjulang tinggi",
+              "label": "Visible action: Menara tampak menjulang tinggi",
+              "relation": "what is happening in the scene, shown as an action",
+              "queries": [
+                "Menara Eiffel Menara tampak menjulang tinggi"
+              ]
+            },
+            {
+              "id": "environment",
+              "label": "Setting: Langit terbuka di Paris",
+              "relation": "the environment around the scene's subject",
+              "queries": [
+                "Langit terbuka di Paris wide shot",
+                "Langit terbuka di Paris documentary footage"
+              ]
+            },
+            {
+              "id": "period_archive",
+              "label": "Period material: 1889",
+              "relation": "archival material from the narrated period",
+              "queries": [
+                "Menara Eiffel 1889 archive",
+                "1889 archive footage"
+              ]
+            },
+            {
+              "id": "alternatives",
+              "label": "Factually related alternatives",
+              "relation": "different shots that still illustrate the same narration",
+              "queries": [
+                "Menara dengan bayangan panjang menegaskan ketinggian"
+              ]
+            }
+          ],
+          "keywords": [
+            "tinggi",
+            "struktur tertinggi",
+            "Dari Kontes Desain",
+            "Ikon Dunia Menara",
+            "Menara Eiffel",
+            "menara",
+            "eiffel",
+            "dengan",
+            "latar",
+            "langit",
+            "biru",
+            "menunjukkan"
+          ],
+          "disambiguation": [
+            "bukan menara lain"
+          ],
+          "negative_terms": [
+            "kartun",
+            "diagram",
+            "cartoon",
+            "animation",
+            "cgi",
+            "illustration",
+            "slideshow",
+            "logo",
+            "meme",
+            "video game",
+            "green screen",
+            "template"
+          ],
+          "alternatives": [
+            "Menara Eiffel dibandingkan dengan gedung lain pada era 1900‑1930",
+            "Silhouette menara dengan matahari terbit",
+            "Menara dengan bayangan panjang menegaskan ketinggian"
+          ],
+          "source_preference": [
+            "Wikimedia Commons",
+            "Internet Archive",
+            "Openverse"
+          ],
+          "language": "id",
+          "localized_queries": []
+        }
+      },
+      "discovery": {
+        "query_plan": [],
+        "providers": [],
+        "candidates": [],
+        "metadata": {},
+        "sources": []
+      },
+      "asset": {
+        "path": "output/footage/scene_04.mp4",
+        "hash": "bc02b59b4fc972d134d11f3b928d5aaeb9cfc232129f12c8e37b48d508aebfd2",
+        "duration": null,
+        "resolution": null,
+        "format": null,
+        "license": {
+          "status": "confirmed",
+          "name": "Creative Commons Attribution",
+          "url": "https://creativecommons.org/licenses/by/4.0/",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Eiffel_Tower_shortly_before_the_New_Year.webm",
+          "provider": "Wikimedia Commons",
+          "provider_host": "commons.wikimedia.org",
+          "evidence": "CC BY-SA 4.0",
+          "attribution_required": true,
+          "attribution_text": "File:Eiffel Tower shortly before the New Year.webm, Yann Forget, Wikimedia Commons, Creative Commons Attribution",
+          "reuse_allowed": true,
+          "commercial_use": true,
+          "modifications_allowed": true,
+          "family": "creative_commons",
+          "verification_status": "license_verified",
+          "credit": {
+            "source": "Wikimedia Commons",
+            "creator": "Yann Forget",
+            "title": "File:Eiffel Tower shortly before the New Year.webm",
+            "page_url": "https://commons.wikimedia.org/wiki/File:Eiffel_Tower_shortly_before_the_New_Year.webm",
+            "direct_url": "https://upload.wikimedia.org/wikipedia/commons/9/95/Eiffel_Tower_shortly_before_the_New_Year.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "license_name": "Creative Commons Attribution",
+            "license_url": "https://creativecommons.org/licenses/by/4.0/",
+            "attribution": "File:Eiffel Tower shortly before the New Year.webm, Yann Forget, Wikimedia Commons, Creative Commons Attribution",
+            "requires_attribution": true,
+            "verification_status": "license_verified",
+            "commercial_use": true,
+            "modifications_allowed": true
+          },
+          "checked": true,
+          "notes": "Explicit reusable licence named by the source."
+        },
+        "attribution": null,
+        "source": "Wikimedia Commons",
+        "source_url": "https://id.wikipedia.org/wiki/Menara_Eiffel"
+      },
+      "verification": {
+        "status": "visual_verified",
+        "confidence": null,
+        "model": null,
+        "checked_at": null,
+        "evidence": null
+      },
+      "reframing": {
+        "method": null,
+        "crop_trajectory": null,
+        "bounding_boxes": null,
+        "fallback": null,
+        "validation_status": "not_required"
+      },
+      "timeline": {
+        "position": null,
+        "in_point": null,
+        "out_point": null,
+        "duration": null,
+        "voiceover_alignment": null,
+        "subtitle_timing": null,
+        "audio_placement": null
+      },
+      "diagnostics": {
+        "production_status": "rendered",
+        "attempts": 0,
+        "last_error": null,
+        "recovery": null,
+        "updated_at": "2026-12-02T00:57:15.555898+00:00"
+      },
+      "created_at": "2026-12-02T00:21:35.560844+00:00",
+      "updated_at": "2026-12-02T00:57:15.555899+00:00",
+      "media_file": "output/footage/scene_04.mp4",
+      "visual_status": "visual_verified",
+      "crop_status": "not_required",
+      "selected_footage_source": "Wikimedia Commons",
+      "license_info": {
+        "status": "confirmed",
+        "name": "Creative Commons Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Eiffel_Tower_shortly_before_the_New_Year.webm",
+        "provider": "Wikimedia Commons",
+        "provider_host": "commons.wikimedia.org",
+        "evidence": "CC BY-SA 4.0",
+        "attribution_required": true,
+        "attribution_text": "File:Eiffel Tower shortly before the New Year.webm, Yann Forget, Wikimedia Commons, Creative Commons Attribution",
+        "reuse_allowed": true,
+        "commercial_use": true,
+        "modifications_allowed": true,
+        "family": "creative_commons",
+        "verification_status": "license_verified",
+        "credit": {
+          "source": "Wikimedia Commons",
+          "creator": "Yann Forget",
+          "title": "File:Eiffel Tower shortly before the New Year.webm",
+          "page_url": "https://commons.wikimedia.org/wiki/File:Eiffel_Tower_shortly_before_the_New_Year.webm",
+          "direct_url": "https://upload.wikimedia.org/wikipedia/commons/9/95/Eiffel_Tower_shortly_before_the_New_Year.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "license_name": "Creative Commons Attribution",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/",
+          "attribution": "File:Eiffel Tower shortly before the New Year.webm, Yann Forget, Wikimedia Commons, Creative Commons Attribution",
+          "requires_attribution": true,
+          "verification_status": "license_verified",
+          "commercial_use": true,
+          "modifications_allowed": true
+        },
+        "checked": true,
+        "notes": "Explicit reusable licence named by the source."
+      }
+    },
+    {
+      "narration": "Besinya mengembang delapan belas sentimeter ketika terpapar matahari, dan menara dapat berayun enam hingga tujuh sentimeter.",
+      "visual_query": "Menara Eiffel di bawah sinar matahari dengan efek visual pemuaian",
+      "visual_queries": [
+        "Menara Eiffel berayun ringan pada hari berangin",
+        "Close‑up sambungan besi menunjukkan celah tipis"
+      ],
+      "source_label": "Wikipedia",
+      "source_url": "https://id.wikipedia.org/wiki/Menara_Eiffel",
+      "visual_research": {
+        "subject": "Menara Eiffel",
+        "action": "Menara tampak sedikit melengkung atau berayun",
+        "environment": "Hari cerah dengan sinar matahari",
+        "alternatives": [
+          "Detail sambungan besi yang menunjukkan celah kecil"
+        ],
+        "keywords": [
+          "pemuaian",
+          "ayunan"
+        ],
+        "disambiguation": [
+          "bukan gerakan manusia"
+        ],
+        "negative_terms": [
+          "kartun",
+          "animasi"
+        ],
+        "entities": [
+          {
+            "name": "Besinya",
+            "canonical": "besinya",
+            "type": "entity",
+            "matched": "besinya",
+            "aliases": [
+              "Besinya"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          }
+        ]
+      },
+      "sentence_start": 4,
+      "sentence_end": 4,
+      "project_id": "Pembangunan Menara Eiffel tahun 1889",
+      "scene_id": "scene-646669977e07",
+      "scene_number": 5,
+      "order": 5,
+      "index": 4,
+      "status": "rendered",
+      "content": {
+        "narration": "Besinya mengembang delapan belas sentimeter ketika terpapar matahari, dan menara dapat berayun enam hingga tujuh sentimeter.",
+        "voiceover_range": {
+          "start": null,
+          "end": null
+        },
+        "visual_need": "Menara Eiffel di bawah sinar matahari dengan efek visual pemuaian",
+        "visual_target": null,
+        "factual_context": null,
+        "visual_queries": [
+          "Menara Eiffel berayun ringan pada hari berangin",
+          "Close‑up sambungan besi menunjukkan celah tipis"
+        ],
+        "visual_research": {
+          "scene": null,
+          "subject": "Menara Eiffel",
+          "entities": [
+            {
+              "name": "Dari Kontes Desain",
+              "canonical": "dari kontes desain",
+              "type": "entity",
+              "matched": "dari kontes desain",
+              "position": 15,
+              "aliases": [
+                "Dari Kontes Desain"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            },
+            {
+              "name": "Ikon Dunia Menara",
+              "canonical": "ikon dunia menara",
+              "type": "entity",
+              "matched": "ikon dunia menara",
+              "position": 37,
+              "aliases": [
+                "Ikon Dunia Menara"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            }
+          ],
+          "action": "Menara tampak sedikit melengkung atau berayun",
+          "environment": "Hari cerah dengan sinar matahari",
+          "period": "1880s",
+          "period_terms": [
+            "1887",
+            "1880s",
+            "1880s archive footage"
+          ],
+          "shot_types": [
+            "close_up"
+          ],
+          "needs": [
+            {
+              "id": "entity:dari kontes desain",
+              "label": "Subject: Dari Kontes Desain",
+              "relation": "the named subject of the scene",
+              "queries": [
+                "Dari Kontes Desain close up",
+                "Dari Kontes Desain 1887"
+              ]
+            },
+            {
+              "id": "entity:ikon dunia menara",
+              "label": "Subject: Ikon Dunia Menara",
+              "relation": "the named subject of the scene",
+              "queries": [
+                "Ikon Dunia Menara close up",
+                "Ikon Dunia Menara 1887"
+              ]
+            },
+            {
+              "id": "action:Menara tampak sedikit melengkung atau berayun",
+              "label": "Visible action: Menara tampak sedikit melengkung atau berayun",
+              "relation": "what is happening in the scene, shown as an action",
+              "queries": [
+                "Menara Eiffel Menara tampak sedikit melengkung atau berayun"
+              ]
+            },
+            {
+              "id": "environment",
+              "label": "Setting: Hari cerah dengan sinar matahari",
+              "relation": "the environment around the scene's subject",
+              "queries": [
+                "Hari cerah dengan sinar matahari wide shot",
+                "Hari cerah dengan sinar matahari documentary footage"
+              ]
+            },
+            {
+              "id": "period_archive",
+              "label": "Period material: 1880s",
+              "relation": "archival material from the narrated period",
+              "queries": [
+                "Menara Eiffel 1880s archive",
+                "1880s archive footage"
+              ]
+            },
+            {
+              "id": "alternatives",
+              "label": "Factually related alternatives",
+              "relation": "different shots that still illustrate the same narration",
+              "queries": [
+                "Detail sambungan besi yang menunjukkan celah kecil"
+              ]
+            }
+          ],
+          "keywords": [
+            "pemuaian",
+            "ayunan",
+            "Dari Kontes Desain",
+            "Ikon Dunia Menara",
+            "menara",
+            "eiffel",
+            "di",
+            "bawah",
+            "sinar",
+            "matahari",
+            "dengan",
+            "efek"
+          ],
+          "disambiguation": [
+            "bukan gerakan manusia"
+          ],
+          "negative_terms": [
+            "kartun",
+            "animasi",
+            "cartoon",
+            "animation",
+            "cgi",
+            "illustration",
+            "slideshow",
+            "logo",
+            "meme",
+            "video game",
+            "green screen",
+            "template"
+          ],
+          "alternatives": [
+            "Menara Eiffel berayun ringan pada hari berangin",
+            "Close‑up sambungan besi menunjukkan celah tipis",
+            "Detail sambungan besi yang menunjukkan celah kecil"
+          ],
+          "source_preference": [
+            "Wikimedia Commons",
+            "Internet Archive",
+            "Openverse"
+          ],
+          "language": "id",
+          "localized_queries": []
+        }
+      },
+      "discovery": {
+        "query_plan": [],
+        "providers": [],
+        "candidates": [],
+        "metadata": {},
+        "sources": []
+      },
+      "asset": {
+        "path": "output/footage/scene_05.mp4",
+        "hash": "0fec4bf65e6f4da808aa3f0cd9e104565c6c6e0cc1d9f95a945022d06bece5f2",
+        "duration": null,
+        "resolution": null,
+        "format": null,
+        "license": {
+          "status": "confirmed",
+          "name": "Creative Commons Attribution",
+          "url": "https://creativecommons.org/licenses/by/4.0/",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Eiffel_Tower_lift_-_mute.webm",
+          "provider": "Wikimedia Commons",
+          "provider_host": "commons.wikimedia.org",
+          "evidence": "CC BY 2.0",
+          "attribution_required": true,
+          "attribution_text": "File:Eiffel Tower lift - mute.webm, Christopher.Michel from San Francisco, USA, Wikimedia Commons, Creative Commons Attribution",
+          "reuse_allowed": true,
+          "commercial_use": true,
+          "modifications_allowed": true,
+          "family": "creative_commons",
+          "verification_status": "license_verified",
+          "credit": {
+            "source": "Wikimedia Commons",
+            "creator": "Christopher.Michel from San Francisco, USA",
+            "title": "File:Eiffel Tower lift - mute.webm",
+            "page_url": "https://commons.wikimedia.org/wiki/File:Eiffel_Tower_lift_-_mute.webm",
+            "direct_url": "https://upload.wikimedia.org/wikipedia/commons/1/17/Eiffel_Tower_lift_-_mute.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "license_name": "Creative Commons Attribution",
+            "license_url": "https://creativecommons.org/licenses/by/4.0/",
+            "attribution": "File:Eiffel Tower lift - mute.webm, Christopher.Michel from San Francisco, USA, Wikimedia Commons, Creative Commons Attribution",
+            "requires_attribution": true,
+            "verification_status": "license_verified",
+            "commercial_use": true,
+            "modifications_allowed": true
+          },
+          "checked": true,
+          "notes": "Explicit reusable licence named by the source."
+        },
+        "attribution": null,
+        "source": "Wikimedia Commons",
+        "source_url": "https://id.wikipedia.org/wiki/Menara_Eiffel"
+      },
+      "verification": {
+        "status": "visual_verified",
+        "confidence": null,
+        "model": null,
+        "checked_at": null,
+        "evidence": null
+      },
+      "reframing": {
+        "method": null,
+        "crop_trajectory": null,
+        "bounding_boxes": null,
+        "fallback": null,
+        "validation_status": "reframe_ready"
+      },
+      "timeline": {
+        "position": null,
+        "in_point": null,
+        "out_point": null,
+        "duration": null,
+        "voiceover_alignment": null,
+        "subtitle_timing": null,
+        "audio_placement": null
+      },
+      "diagnostics": {
+        "production_status": "rendered",
+        "attempts": 0,
+        "last_error": null,
+        "recovery": null,
+        "updated_at": "2026-12-02T00:57:15.555903+00:00"
+      },
+      "created_at": "2026-12-02T00:21:35.560873+00:00",
+      "updated_at": "2026-12-02T00:57:15.555904+00:00",
+      "media_file": "output/footage/scene_05.mp4",
+      "visual_status": "visual_verified",
+      "crop_status": "reframe_ready",
+      "selected_footage_source": "Wikimedia Commons",
+      "license_info": {
+        "status": "confirmed",
+        "name": "Creative Commons Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Eiffel_Tower_lift_-_mute.webm",
+        "provider": "Wikimedia Commons",
+        "provider_host": "commons.wikimedia.org",
+        "evidence": "CC BY 2.0",
+        "attribution_required": true,
+        "attribution_text": "File:Eiffel Tower lift - mute.webm, Christopher.Michel from San Francisco, USA, Wikimedia Commons, Creative Commons Attribution",
+        "reuse_allowed": true,
+        "commercial_use": true,
+        "modifications_allowed": true,
+        "family": "creative_commons",
+        "verification_status": "license_verified",
+        "credit": {
+          "source": "Wikimedia Commons",
+          "creator": "Christopher.Michel from San Francisco, USA",
+          "title": "File:Eiffel Tower lift - mute.webm",
+          "page_url": "https://commons.wikimedia.org/wiki/File:Eiffel_Tower_lift_-_mute.webm",
+          "direct_url": "https://upload.wikimedia.org/wikipedia/commons/1/17/Eiffel_Tower_lift_-_mute.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "license_name": "Creative Commons Attribution",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/",
+          "attribution": "File:Eiffel Tower lift - mute.webm, Christopher.Michel from San Francisco, USA, Wikimedia Commons, Creative Commons Attribution",
+          "requires_attribution": true,
+          "verification_status": "license_verified",
+          "commercial_use": true,
+          "modifications_allowed": true
+        },
+        "checked": true,
+        "notes": "Explicit reusable licence named by the source."
+      }
+    },
+    {
+      "narration": "Lebih dari dua ratus juta orang telah mengunjungi menara ini sejak 1889, menjadikannya monumen berbayar paling banyak dikunjungi, dan kini menjadi simbol kebanggaan nasional yang menginspirasi jutaan orang. Temukan kisah selanjutnya di playlist The Bigger Picture in 1 Minute.",
+      "visual_query": "Kerumunan wisatawan berfoto di depan Menara Eiffel saat senja",
+      "visual_queries": [
+        "Turis mengagumi Menara Eiffel yang diterangi lampu malam",
+        "Orang-orang berjalan di sekitar Menara Eiffel pada hari libur"
+      ],
+      "source_label": "Wikipedia",
+      "source_url": "https://id.wikipedia.org/wiki/Menara_Eiffel",
+      "visual_research": {
+        "subject": "Pengunjung Menara Eiffel",
+        "action": "Pengunjung berfoto atau berjalan di sekitar menara",
+        "environment": "Area Champ de Mars, siang atau senja",
+        "alternatives": [
+          "Kerumunan di pintu masuk menara dengan tiket"
+        ],
+        "keywords": [
+          "pengunjung",
+          "wisata"
+        ],
+        "disambiguation": [
+          "bukan tur virtual"
+        ],
+        "negative_terms": [
+          "kartun",
+          "diagram"
+        ],
+        "entities": [
+          {
+            "name": "Wisatawan",
+            "canonical": "wisatawan",
+            "type": "person",
+            "matched": "wisatawan",
+            "aliases": [
+              "Wisatawan"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          },
+          {
+            "name": "Menara Eiffel",
+            "canonical": "menara eiffel",
+            "type": "object",
+            "matched": "menara eiffel",
+            "aliases": [
+              "Menara Eiffel"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          }
+        ]
+      },
+      "sentence_start": 5,
+      "sentence_end": 6,
+      "project_id": "Pembangunan Menara Eiffel tahun 1889",
+      "scene_id": "scene-1574b30a5cef",
+      "scene_number": 6,
+      "order": 6,
+      "index": 5,
+      "status": "rendered",
+      "content": {
+        "narration": "Lebih dari dua ratus juta orang telah mengunjungi menara ini sejak 1889, menjadikannya monumen berbayar paling banyak dikunjungi, dan kini menjadi simbol kebanggaan nasional yang menginspirasi jutaan orang. Temukan kisah selanjutnya di playlist The Bigger Picture in 1 Minute.",
+        "voiceover_range": {
+          "start": null,
+          "end": null
+        },
+        "visual_need": "Kerumunan wisatawan berfoto di depan Menara Eiffel saat senja",
+        "visual_target": null,
+        "factual_context": null,
+        "visual_queries": [
+          "tourists photographing Eiffel Tower sunset",
+          "crowd gathered at Eiffel Tower dusk"
+        ],
+        "visual_research": {
+          "scene": null,
+          "subject": "Pengunjung Menara Eiffel",
+          "entities": [
+            {
+              "name": "Wisatawan",
+              "canonical": "wisatawan",
+              "type": "person",
+              "matched": "wisatawan",
+              "aliases": [
+                "Wisatawan"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            },
+            {
+              "name": "Dari Kontes Desain",
+              "canonical": "dari kontes desain",
+              "type": "entity",
+              "matched": "dari kontes desain",
+              "position": 15,
+              "aliases": [
+                "Dari Kontes Desain"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            },
+            {
+              "name": "Ikon Dunia Menara",
+              "canonical": "ikon dunia menara",
+              "type": "entity",
+              "matched": "ikon dunia menara",
+              "position": 37,
+              "aliases": [
+                "Ikon Dunia Menara"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            },
+            {
+              "name": "Menara Eiffel",
+              "canonical": "menara eiffel",
+              "type": "object",
+              "matched": "menara eiffel",
+              "aliases": [
+                "Menara Eiffel"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            }
+          ],
+          "action": "Pengunjung berfoto atau berjalan di sekitar menara",
+          "environment": "Area Champ de Mars, siang atau senja",
+          "period": "1880s",
+          "period_terms": [
+            "1887",
+            "1880s",
+            "1880s archive footage"
+          ],
+          "shot_types": [
+            "wide"
+          ],
+          "needs": [
+            {
+              "id": "entity:wisatawan",
+              "label": "Portrait or appearance of Wisatawan",
+              "relation": "the person named by the narration",
+              "queries": [
+                "Wisatawan portrait",
+                "Wisatawan historical photograph",
+                "Wisatawan 1887"
+              ]
+            },
+            {
+              "id": "entity:dari kontes desain",
+              "label": "Subject: Dari Kontes Desain",
+              "relation": "the named subject of the scene",
+              "queries": [
+                "Dari Kontes Desain close up",
+                "Dari Kontes Desain 1887"
+              ]
+            },
+            {
+              "id": "entity:ikon dunia menara",
+              "label": "Subject: Ikon Dunia Menara",
+              "relation": "the named subject of the scene",
+              "queries": [
+                "Ikon Dunia Menara close up",
+                "Ikon Dunia Menara 1887"
+              ]
+            },
+            {
+              "id": "entity:menara eiffel",
+              "label": "Subject: Menara Eiffel",
+              "relation": "the named subject of the scene",
+              "queries": [
+                "Menara Eiffel close up",
+                "Menara Eiffel 1887"
+              ]
+            },
+            {
+              "id": "action:Pengunjung berfoto atau berjalan di sekitar menara",
+              "label": "Visible action: Pengunjung berfoto atau berjalan di sekitar menara",
+              "relation": "what is happening in the scene, shown as an action",
+              "queries": [
+                "Pengunjung Menara Eiffel Pengunjung berfoto atau berjalan di sekitar menara"
+              ]
+            },
+            {
+              "id": "environment",
+              "label": "Setting: Area Champ de Mars, siang atau senja",
+              "relation": "the environment around the scene's subject",
+              "queries": [
+                "Area Champ de Mars, siang atau senja wide shot",
+                "Area Champ de Mars, siang atau senja documentary footage"
+              ]
+            },
+            {
+              "id": "period_archive",
+              "label": "Period material: 1880s",
+              "relation": "archival material from the narrated period",
+              "queries": [
+                "Pengunjung Menara Eiffel 1880s archive",
+                "1880s archive footage"
+              ]
+            },
+            {
+              "id": "alternatives",
+              "label": "Factually related alternatives",
+              "relation": "different shots that still illustrate the same narration",
+              "queries": [
+                "Kerumunan di pintu masuk menara dengan tiket"
+              ]
+            }
+          ],
+          "keywords": [
+            "pengunjung",
+            "wisata",
+            "Wisatawan",
+            "Dari Kontes Desain",
+            "Ikon Dunia Menara",
+            "Menara Eiffel",
+            "kerumunan",
+            "berfoto",
+            "di",
+            "depan",
+            "menara",
+            "eiffel"
+          ],
+          "disambiguation": [
+            "bukan tur virtual"
+          ],
+          "negative_terms": [
+            "kartun",
+            "diagram",
+            "cartoon",
+            "animation",
+            "cgi",
+            "illustration",
+            "slideshow",
+            "logo",
+            "meme",
+            "video game",
+            "green screen",
+            "template",
+            "statue",
+            "wax figure",
+            "banknote",
+            "costume party"
+          ],
+          "alternatives": [
+            "Turis mengagumi Menara Eiffel yang diterangi lampu malam",
+            "Orang-orang berjalan di sekitar Menara Eiffel pada hari libur",
+            "Kerumunan di pintu masuk menara dengan tiket"
+          ],
+          "source_preference": [
+            "Wikimedia Commons",
+            "Internet Archive",
+            "Openverse",
+            "Library of Congress"
+          ],
+          "language": "id",
+          "localized_queries": []
+        }
+      },
+      "discovery": {
+        "query_plan": [],
+        "providers": [],
+        "candidates": [],
+        "metadata": {},
+        "sources": []
+      },
+      "asset": {
+        "path": "output/footage/scene_06.mp4",
+        "hash": "bc02b59b4fc972d134d11f3b928d5aaeb9cfc232129f12c8e37b48d508aebfd2",
+        "duration": null,
+        "resolution": null,
+        "format": null,
+        "license": {
+          "status": "confirmed",
+          "name": "Creative Commons Attribution",
+          "url": "https://creativecommons.org/licenses/by/4.0/",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Eiffel_Tower_shortly_before_the_New_Year.webm",
+          "provider": "Wikimedia Commons",
+          "provider_host": "commons.wikimedia.org",
+          "evidence": "CC BY-SA 4.0",
+          "attribution_required": true,
+          "attribution_text": "File:Eiffel Tower shortly before the New Year.webm, Yann Forget, Wikimedia Commons, Creative Commons Attribution",
+          "reuse_allowed": true,
+          "commercial_use": true,
+          "modifications_allowed": true,
+          "family": "creative_commons",
+          "verification_status": "license_verified",
+          "credit": {
+            "source": "Wikimedia Commons",
+            "creator": "Yann Forget",
+            "title": "File:Eiffel Tower shortly before the New Year.webm",
+            "page_url": "https://commons.wikimedia.org/wiki/File:Eiffel_Tower_shortly_before_the_New_Year.webm",
+            "direct_url": "https://upload.wikimedia.org/wikipedia/commons/9/95/Eiffel_Tower_shortly_before_the_New_Year.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "license_name": "Creative Commons Attribution",
+            "license_url": "https://creativecommons.org/licenses/by/4.0/",
+            "attribution": "File:Eiffel Tower shortly before the New Year.webm, Yann Forget, Wikimedia Commons, Creative Commons Attribution",
+            "requires_attribution": true,
+            "verification_status": "license_verified",
+            "commercial_use": true,
+            "modifications_allowed": true
+          },
+          "checked": true,
+          "notes": "Explicit reusable licence named by the source."
+        },
+        "attribution": null,
+        "source": "Wikimedia Commons",
+        "source_url": "https://id.wikipedia.org/wiki/Menara_Eiffel"
+      },
+      "verification": {
+        "status": "unverified",
+        "confidence": null,
+        "model": null,
+        "checked_at": null,
+        "evidence": null
+      },
+      "reframing": {
+        "method": null,
+        "crop_trajectory": null,
+        "bounding_boxes": null,
+        "fallback": null,
+        "validation_status": "not_required"
+      },
+      "timeline": {
+        "position": null,
+        "in_point": null,
+        "out_point": null,
+        "duration": null,
+        "voiceover_alignment": null,
+        "subtitle_timing": null,
+        "audio_placement": null
+      },
+      "diagnostics": {
+        "production_status": "rendered",
+        "attempts": 0,
+        "last_error": null,
+        "recovery": null,
+        "updated_at": "2026-12-02T00:57:15.555908+00:00"
+      },
+      "created_at": "2026-12-02T00:21:35.560909+00:00",
+      "updated_at": "2026-12-02T00:57:15.555910+00:00",
+      "media_file": "output/footage/scene_06.mp4",
+      "visual_status": "unverified",
+      "crop_status": "not_required",
+      "selected_footage_source": "Wikimedia Commons",
+      "license_info": {
+        "status": "confirmed",
+        "name": "Creative Commons Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Eiffel_Tower_shortly_before_the_New_Year.webm",
+        "provider": "Wikimedia Commons",
+        "provider_host": "commons.wikimedia.org",
+        "evidence": "CC BY-SA 4.0",
+        "attribution_required": true,
+        "attribution_text": "File:Eiffel Tower shortly before the New Year.webm, Yann Forget, Wikimedia Commons, Creative Commons Attribution",
+        "reuse_allowed": true,
+        "commercial_use": true,
+        "modifications_allowed": true,
+        "family": "creative_commons",
+        "verification_status": "license_verified",
+        "credit": {
+          "source": "Wikimedia Commons",
+          "creator": "Yann Forget",
+          "title": "File:Eiffel Tower shortly before the New Year.webm",
+          "page_url": "https://commons.wikimedia.org/wiki/File:Eiffel_Tower_shortly_before_the_New_Year.webm",
+          "direct_url": "https://upload.wikimedia.org/wikipedia/commons/9/95/Eiffel_Tower_shortly_before_the_New_Year.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "license_name": "Creative Commons Attribution",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/",
+          "attribution": "File:Eiffel Tower shortly before the New Year.webm, Yann Forget, Wikimedia Commons, Creative Commons Attribution",
+          "requires_attribution": true,
+          "verification_status": "license_verified",
+          "commercial_use": true,
+          "modifications_allowed": true
+        },
+        "checked": true,
+        "notes": "Explicit reusable licence named by the source."
+      }
+    }
+  ],
+  "diagnostics": {
+    "stage": "video_rendering"
+  },
+  "metadata": {}
+}

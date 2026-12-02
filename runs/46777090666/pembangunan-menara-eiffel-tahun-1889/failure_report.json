@@ -1,0 +1,382 @@
+{
+  "status": "failed",
+  "current_stage": "quality_control",
+  "error_type": "RuntimeError",
+  "error_message": "Final quality control failed: no_black_gap_over_0.5s (2 black stretch(es)); no_black_or_empty_frames (empty/black frames at [49.5, 51.0])",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/main.py\", line 11762, in run_with_diagnostics\n    main()\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/main.py\", line 11720, in main\n    qc_report = qc_module.run_qc(\n                ^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/auto-documentary-video/auto-documentary-video/qc.py\", line 781, in run_qc\n    raise RuntimeError(\nRuntimeError: Final quality control failed: no_black_gap_over_0.5s (2 black stretch(es)); no_black_or_empty_frames (empty/black frames at [49.5, 51.0])\n",
+  "finished_at_epoch": 1796173058.3552861,
+  "configuration": {
+    "project_release": "MM6",
+    "visual_verification_required": true,
+    "groq_keys_configured": 1,
+    "openrouter_keys_configured": 1,
+    "gemini_keys_configured": 1,
+    "cloudflare_key_pairs_configured": 2,
+    "speechify_keys_configured": 1,
+    "pixabay_key_configured": true,
+    "release": "MM6",
+    "source_priority": [
+      "Coverr",
+      "Internet Archive",
+      "Library of Congress",
+      "Wikimedia Commons",
+      "NASA",
+      "Openverse",
+      "Web Search",
+      "Google Search",
+      "Pixabay"
+    ],
+    "footage_source_requests": {
+      "Coverr": 13,
+      "Internet Archive": 136,
+      "Wikimedia Commons": 141,
+      "NASA": 51,
+      "Library of Congress": 36,
+      "Openverse": 19,
+      "Web Search": 34,
+      "Google Search": 18,
+      "Pixabay": 48
+    },
+    "footage_source_cooldowns_seconds": {},
+    "quota_capacity": [
+      {
+        "scope": "Cloudflare::8ae813dd6e84",
+        "circuit": "half_open",
+        "category": "quota_exhausted",
+        "retry_after_seconds": 0.0,
+        "reason": "Cloudflare Workers AI daily neuron allocation is exhausted",
+        "exhausted": true,
+        "remaining_ratio": 0.0,
+        "last_status": 429
+      },
+      {
+        "scope": "Cloudflare::a86c256c3a4b",
+        "circuit": "half_open",
+        "category": "quota_exhausted",
+        "retry_after_seconds": 0.0,
+        "reason": "Cloudflare Workers AI daily neuron allocation is exhausted",
+        "exhausted": true,
+        "remaining_ratio": 0.0,
+        "last_status": 429
+      },
+      {
+        "scope": "Gemini::686c1eb68c95",
+        "circuit": "open",
+        "category": "quota_exhausted",
+        "retry_after_seconds": 25340.7,
+        "reason": "daily/period quota exhausted; the route stays unavailable until its reset",
+        "exhausted": true,
+        "remaining_ratio": 0.0,
+        "last_status": 429
+      },
+      {
+        "scope": "Groq::d37dcb776c4a",
+        "circuit": "half_open",
+        "category": "rate_limit_temporary",
+        "retry_after_seconds": 0.0,
+        "reason": "Groq rate limit reached; retry after about 173s",
+        "exhausted": false,
+        "remaining_ratio": 0.0485,
+        "last_status": 429
+      },
+      {
+        "scope": "OpenRouterAccount::0baf2d3a933f",
+        "circuit": "closed",
+        "category": null,
+        "retry_after_seconds": 0.0,
+        "reason": "not yet observed",
+        "exhausted": false,
+        "remaining_ratio": null,
+        "last_status": null
+      },
+      {
+        "scope": "OpenRouterKey::d4b3058318bf",
+        "circuit": "closed",
+        "category": null,
+        "retry_after_seconds": 0.0,
+        "reason": "$100 of $100 remaining",
+        "exhausted": false,
+        "remaining_ratio": 1.0,
+        "last_status": 200
+      },
+      {
+        "scope": "OpenRouterModel::3b9040735193",
+        "circuit": "closed",
+        "category": null,
+        "retry_after_seconds": 0.0,
+        "reason": "not yet observed",
+        "exhausted": false,
+        "remaining_ratio": null,
+        "last_status": null
+      },
+      {
+        "scope": "OpenRouterModel::f8b3da0d012b",
+        "circuit": "half_open",
+        "category": "rate_limit_temporary",
+        "retry_after_seconds": 0.0,
+        "reason": "OpenRouter upstream shared pool throttled; retry after about 60s",
+        "exhausted": false,
+        "remaining_ratio": null,
+        "last_status": null
+      },
+      {
+        "scope": "OpenRouterModel::f96f1282cfcb",
+        "circuit": "closed",
+        "category": null,
+        "retry_after_seconds": 0.0,
+        "reason": "not yet observed",
+        "exhausted": false,
+        "remaining_ratio": null,
+        "last_status": null
+      },
+      {
+        "scope": "Speechify::0baf2d3a933f",
+        "circuit": "closed",
+        "category": null,
+        "retry_after_seconds": 0.0,
+        "reason": "not yet observed",
+        "exhausted": false,
+        "remaining_ratio": null,
+        "last_status": 200
+      }
+    ],
+    "quota_circuits": [
+      {
+        "scope": "Cloudflare::8ae813dd6e84",
+        "state": "half_open",
+        "category": "quota_exhausted",
+        "reason": "Cloudflare Workers AI daily neuron allocation is exhausted",
+        "retry_after_seconds": 0.0
+      },
+      {
+        "scope": "Cloudflare::a86c256c3a4b",
+        "state": "half_open",
+        "category": "quota_exhausted",
+        "reason": "Cloudflare Workers AI daily neuron allocation is exhausted",
+        "retry_after_seconds": 0.0
+      },
+      {
+        "scope": "Gemini::686c1eb68c95",
+        "state": "open",
+        "category": "quota_exhausted",
+        "reason": "daily/period quota exhausted; the route stays unavailable until its reset",
+        "retry_after_seconds": 25340.676091938
+      },
+      {
+        "scope": "Groq::d37dcb776c4a",
+        "state": "half_open",
+        "category": "rate_limit_temporary",
+        "reason": "Groq rate limit reached; retry after about 173s",
+        "retry_after_seconds": 0.0
+      },
+      {
+        "scope": "OpenRouterAccount::0baf2d3a933f",
+        "state": "closed",
+        "category": null,
+        "reason": "not yet observed",
+        "retry_after_seconds": 0.0
+      },
+      {
+        "scope": "OpenRouterKey::d4b3058318bf",
+        "state": "closed",
+        "category": null,
+        "reason": "$100 of $100 remaining",
+        "retry_after_seconds": 0.0
+      },
+      {
+        "scope": "OpenRouterModel::3b9040735193",
+        "state": "closed",
+        "category": null,
+        "reason": "not yet observed",
+        "retry_after_seconds": 0.0
+      },
+      {
+        "scope": "OpenRouterModel::f8b3da0d012b",
+        "state": "half_open",
+        "category": "rate_limit_temporary",
+        "reason": "OpenRouter upstream shared pool throttled; retry after about 60s",
+        "retry_after_seconds": 0.0
+      },
+      {
+        "scope": "OpenRouterModel::f96f1282cfcb",
+        "state": "closed",
+        "category": null,
+        "reason": "not yet observed",
+        "retry_after_seconds": 0.0
+      },
+      {
+        "scope": "Speechify::0baf2d3a933f",
+        "state": "closed",
+        "category": null,
+        "reason": "not yet observed",
+        "retry_after_seconds": 0.0
+      }
+    ],
+    "visual_readiness": {
+      "stage": "footage stage",
+      "checked_at": "2026-12-02T00:21:50.377304+00:00",
+      "usable_routes": 5,
+      "usable": [
+        {
+          "provider": "Groq",
+          "route": "Groq key 1 (qwen/qwen3.8-27b)",
+          "probe": "not_checked",
+          "probe_detail": "used the measurements recorded earlier in this run"
+        },
+        {
+          "provider": "OpenRouter",
+          "route": "OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free)",
+          "probe": "not_checked",
+          "probe_detail": "used the measurements recorded earlier in this run"
+        },
+        {
+          "provider": "Gemini",
+          "route": "Gemini key 1 (gemini-3.8-flash)",
+          "probe": "not_checked",
+          "probe_detail": "used the measurements recorded earlier in this run"
+        },
+        {
+          "provider": "Cloudflare",
+          "route": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)",
+          "probe": "not_checked",
+          "probe_detail": "used the measurements recorded earlier in this run"
+        },
+        {
+          "provider": "Cloudflare",
+          "route": "Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)",
+          "probe": "not_checked",
+          "probe_detail": "used the measurements recorded earlier in this run"
+        }
+      ],
+      "blocked": [],
+      "recoverable_routes": 0,
+      "capacity": [
+        {
+          "scope": "Cloudflare::8ae813dd6e84",
+          "circuit": "closed",
+          "category": null,
+          "retry_after_seconds": 0.0,
+          "reason": "not yet observed",
+          "exhausted": false,
+          "remaining_ratio": null,
+          "last_status": 200
+        },
+        {
+          "scope": "Cloudflare::a86c256c3a4b",
+          "circuit": "closed",
+          "category": null,
+          "retry_after_seconds": 0.0,
+          "reason": "not yet observed",
+          "exhausted": false,
+          "remaining_ratio": null,
+          "last_status": 200
+        },
+        {
+          "scope": "Gemini::686c1eb68c95",
+          "circuit": "closed",
+          "category": null,
+          "retry_after_seconds": 0.0,
+          "reason": "not yet observed",
+          "exhausted": false,
+          "remaining_ratio": null,
+          "last_status": 200
+        },
+        {
+          "scope": "Groq::d37dcb776c4a",
+          "circuit": "closed",
+          "category": null,
+          "retry_after_seconds": 0.0,
+          "reason": "RPD 999/1000, TPM 2299/8000",
+          "exhausted": false,
+          "remaining_ratio": 0.287375,
+          "last_status": 200
+        },
+        {
+          "scope": "OpenRouterAccount::0baf2d3a933f",
+          "circuit": "closed",
+          "category": null,
+          "retry_after_seconds": 0.0,
+          "reason": "not yet observed",
+          "exhausted": false,
+          "remaining_ratio": null,
+          "last_status": null
+        },
+        {
+          "scope": "OpenRouterKey::d4b3058318bf",
+          "circuit": "closed",
+          "category": null,
+          "retry_after_seconds": 0.0,
+          "reason": "$100 of $100 remaining",
+          "exhausted": false,
+          "remaining_ratio": 1.0,
+          "last_status": 200
+        },
+        {
+          "scope": "OpenRouterModel::3b9040735193",
+          "circuit": "closed",
+          "category": null,
+          "retry_after_seconds": 0.0,
+          "reason": "not yet observed",
+          "exhausted": false,
+          "remaining_ratio": null,
+          "last_status": null
+        },
+        {
+          "scope": "OpenRouterModel::f96f1282cfcb",
+          "circuit": "closed",
+          "category": null,
+          "retry_after_seconds": 0.0,
+          "reason": "not yet observed",
+          "exhausted": false,
+          "remaining_ratio": null,
+          "last_status": null
+        },
+        {
+          "scope": "Speechify::0baf2d3a933f",
+          "circuit": "closed",
+          "category": null,
+          "retry_after_seconds": 0.0,
+          "reason": "not yet observed",
+          "exhausted": false,
+          "remaining_ratio": null,
+          "last_status": 200
+        }
+      ],
+      "job_budgets": {
+        "research": 1,
+        "script_generation": 1,
+        "fact_checking": 1,
+        "visual_verification": 3,
+        "crop_planning": 2
+      }
+    },
+    "visual_outage": null,
+    "visual_outage_policy": "isolate_scene",
+    "max_code_visual_share": 0.6,
+    "code_visual_share": {
+      "scenes": 6,
+      "generated": 0,
+      "footage": 6,
+      "share": 0.0,
+      "max_share": 0.6,
+      "outage_scenes": [],
+      "degraded": false
+    },
+    "visual_zero_verdicts": {
+      "Groq::3e6ef62e97": 8
+    },
+    "frame_image_limits": {
+      "groq": 3,
+      "openrouter": 4,
+      "gemini": 6,
+      "cloudflare": 1
+    },
+    "job_route_budgets": {
+      "research": 1,
+      "script_generation": 1,
+      "fact_checking": 1,
+      "visual_verification": 3,
+      "crop_planning": 2
+    }
+  }
+}

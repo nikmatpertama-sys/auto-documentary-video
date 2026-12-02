@@ -1,0 +1,270 @@
+{
+  "status": "failed",
+  "current_stage": "quality_control",
+  "stages": [
+    {
+      "name": "research",
+      "status": "completed",
+      "started_at_epoch": 1796170566.4681861,
+      "finished_at_epoch": 1796170576.2011666,
+      "duration_seconds": 9.73
+    },
+    {
+      "name": "documentary_plan_generation",
+      "status": "completed",
+      "started_at_epoch": 1796170576.2014296,
+      "finished_at_epoch": 1796170699.0703032,
+      "duration_seconds": 122.87
+    },
+    {
+      "name": "fact_checking",
+      "status": "completed",
+      "started_at_epoch": 1796170699.0706894,
+      "finished_at_epoch": 1796170895.56025,
+      "duration_seconds": 196.49
+    },
+    {
+      "name": "voiceover_and_subtitle_generation",
+      "status": "completed",
+      "started_at_epoch": 1796170895.5649836,
+      "finished_at_epoch": 1796170910.376259,
+      "duration_seconds": 14.81
+    },
+    {
+      "name": "footage_search_download_and_visual_verification",
+      "status": "completed",
+      "started_at_epoch": 1796170910.3767152,
+      "finished_at_epoch": 1796172784.052661,
+      "duration_seconds": 1873.68
+    },
+    {
+      "name": "video_rendering",
+      "status": "completed",
+      "started_at_epoch": 1796172788.9607093,
+      "finished_at_epoch": 1796173035.5362396,
+      "duration_seconds": 246.58
+    },
+    {
+      "name": "quality_control",
+      "status": "failed",
+      "started_at_epoch": 1796173035.6030219,
+      "finished_at_epoch": 1796173058.353245,
+      "failure_type": "RuntimeError",
+      "failure_message": "Final quality control failed: no_black_gap_over_0.5s (2 black stretch(es)); no_black_or_empty_frames (empty/black frames at [49.5, 51.0])"
+    }
+  ],
+  "visual_readiness": {
+    "stage": "footage stage",
+    "checked_at": "2026-12-02T00:21:50.377304+00:00",
+    "usable_routes": 5,
+    "usable": [
+      {
+        "provider": "Groq",
+        "route": "Groq key 1 (qwen/qwen3.8-27b)",
+        "probe": "not_checked",
+        "probe_detail": "used the measurements recorded earlier in this run"
+      },
+      {
+        "provider": "OpenRouter",
+        "route": "OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free)",
+        "probe": "not_checked",
+        "probe_detail": "used the measurements recorded earlier in this run"
+      },
+      {
+        "provider": "Gemini",
+        "route": "Gemini key 1 (gemini-3.8-flash)",
+        "probe": "not_checked",
+        "probe_detail": "used the measurements recorded earlier in this run"
+      },
+      {
+        "provider": "Cloudflare",
+        "route": "Cloudflare Vision key pair 1 (@cf/meta/llama-3.2-11b-vision-instruct)",
+        "probe": "not_checked",
+        "probe_detail": "used the measurements recorded earlier in this run"
+      },
+      {
+        "provider": "Cloudflare",
+        "route": "Cloudflare Vision key pair 2 (@cf/meta/llama-3.2-11b-vision-instruct)",
+        "probe": "not_checked",
+        "probe_detail": "used the measurements recorded earlier in this run"
+      }
+    ],
+    "blocked": [],
+    "recoverable_routes": 0,
+    "capacity": [
+      {
+        "scope": "Cloudflare::8ae813dd6e84",
+        "circuit": "closed",
+        "category": null,
+        "retry_after_seconds": 0.0,
+        "reason": "not yet observed",
+        "exhausted": false,
+        "remaining_ratio": null,
+        "last_status": 200
+      },
+      {
+        "scope": "Cloudflare::a86c256c3a4b",
+        "circuit": "closed",
+        "category": null,
+        "retry_after_seconds": 0.0,
+        "reason": "not yet observed",
+        "exhausted": false,
+        "remaining_ratio": null,
+        "last_status": 200
+      },
+      {
+        "scope": "Gemini::686c1eb68c95",
+        "circuit": "closed",
+        "category": null,
+        "retry_after_seconds": 0.0,
+        "reason": "not yet observed",
+        "exhausted": false,
+        "remaining_ratio": null,
+        "last_status": 200
+      },
+      {
+        "scope": "Groq::d37dcb776c4a",
+        "circuit": "closed",
+        "category": null,
+        "retry_after_seconds": 0.0,
+        "reason": "RPD 999/1000, TPM 2299/8000",
+        "exhausted": false,
+        "remaining_ratio": 0.287375,
+        "last_status": 200
+      },
+      {
+        "scope": "OpenRouterAccount::0baf2d3a933f",
+        "circuit": "closed",
+        "category": null,
+        "retry_after_seconds": 0.0,
+        "reason": "not yet observed",
+        "exhausted": false,
+        "remaining_ratio": null,
+        "last_status": null
+      },
+      {
+        "scope": "OpenRouterKey::d4b3058318bf",
+        "circuit": "closed",
+        "category": null,
+        "retry_after_seconds": 0.0,
+        "reason": "$100 of $100 remaining",
+        "exhausted": false,
+        "remaining_ratio": 1.0,
+        "last_status": 200
+      },
+      {
+        "scope": "OpenRouterModel::3b9040735193",
+        "circuit": "closed",
+        "category": null,
+        "retry_after_seconds": 0.0,
+        "reason": "not yet observed",
+        "exhausted": false,
+        "remaining_ratio": null,
+        "last_status": null
+      },
+      {
+        "scope": "OpenRouterModel::f96f1282cfcb",
+        "circuit": "closed",
+        "category": null,
+        "retry_after_seconds": 0.0,
+        "reason": "not yet observed",
+        "exhausted": false,
+        "remaining_ratio": null,
+        "last_status": null
+      },
+      {
+        "scope": "Speechify::0baf2d3a933f",
+        "circuit": "closed",
+        "category": null,
+        "retry_after_seconds": 0.0,
+        "reason": "not yet observed",
+        "exhausted": false,
+        "remaining_ratio": null,
+        "last_status": 200
+      }
+    ],
+    "job_budgets": {
+      "research": 1,
+      "script_generation": 1,
+      "fact_checking": 1,
+      "visual_verification": 3,
+      "crop_planning": 2
+    }
+  },
+  "scene_manifest": "output/scene_manifest.json",
+  "voice_narration_duration": 77.406,
+  "voice_provider": "Speechify",
+  "voice": "ken",
+  "voice_model": "simba-3.5",
+  "language": "id",
+  "voiceover_manifest": "output/voiceover_manifest.json",
+  "cta": "Temukan kisah selanjutnya di playlist The Bigger Picture in 1 Minute.",
+  "cta_verification": {
+    "text": "Temukan kisah selanjutnya di playlist The Bigger Picture in 1 Minute.",
+    "end": 77.406,
+    "source": "script"
+  },
+  "footage_discovery": "footage_discovery.json",
+  "footage_verification": "footage_verification.json",
+  "unverified_scenes": [],
+  "visual_plan": {
+    "scenes": 6,
+    "tiers": {
+      "real_footage": 5,
+      "data_visualization": 1
+    },
+    "code_visuals": 1,
+    "footage_scenes": 5
+  },
+  "code_visual_share": {
+    "scenes": 6,
+    "generated": 0,
+    "footage": 6,
+    "share": 0.0,
+    "max_share": 0.6,
+    "outage_scenes": [],
+    "degraded": false
+  },
+  "edit": {
+    "version": "mm11",
+    "shots": 25,
+    "scenes": 6,
+    "cuts": 19,
+    "transitions": 5,
+    "crossfades": 5,
+    "slow_motion_shots": 0,
+    "fit_fill_shots": 5,
+    "cover_fill_shots": 20,
+    "reused_sources": [
+      "output/footage/scene_02.mp4",
+      "output/footage/scene_06.mp4"
+    ],
+    "motions": {
+      "push_in": 5,
+      "pan_right": 5,
+      "pull_out": 5,
+      "pan_left": 5,
+      "drift": 5
+    }
+  },
+  "music_bed": true,
+  "sound_design": true,
+  "timeline": {
+    "duration": 77.706,
+    "fps": 30,
+    "resolution": "1080x1920",
+    "scenes": 6,
+    "footage_scenes": 5,
+    "code_visual_scenes": 0,
+    "voiceover_sentences": 7,
+    "subtitle_events": 42,
+    "sound_effects": 6,
+    "has_music": true,
+    "problems": []
+  },
+  "failure": {
+    "error_type": "RuntimeError",
+    "error_message": "Final quality control failed: no_black_gap_over_0.5s (2 black stretch(es)); no_black_or_empty_frames (empty/black frames at [49.5, 51.0])",
+    "finished_at_epoch": 1796173058.3552861
+  }
+}

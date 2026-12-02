@@ -1,11 +1,24 @@
 {
   "claims": [
     {
-      "claim": "Pada tahun 1887, insinyur Gustave Eiffel dan perusahaannya mulai merancang struktur besi yang akan menjadi pusat Exposition Universelle 1889 di Champ de Mars, Paris.",
+      "claim": "Menara Eiffel dibangun sebagai pusat Pameran Universal 1889, menandai seratus tahun Revolusi Prancis.",
       "kind": "",
       "verdict": "supported",
-      "evidence": "Source states the tower was designed and built from 1887 to 1889 and was for the Exposition Universelle 1889.",
-      "quote": "dirancang dan membangun menara tersebut dari tahun 1887 hingga 1889",
+      "evidence": "S4 states it was the centrepiece of the 1889 World's Fair and marked the centennial of the French Revolution; S3 confirms Exposition Universelle 1889.",
+      "quote": "it was constructed as the centrepiece of the 1889 World's Fair, and to crown the centennial anniversary of the French Revolution",
+      "source": {
+        "id": "S4",
+        "title": "Eiffel Tower",
+        "url": "https://en.wikipedia.org/wiki/Eiffel_Tower"
+      },
+      "evidence_type": "source_quote"
+    },
+    {
+      "claim": "Desainnya dipercayakan kepada insinyur Alexandre Gustave Eiffel, yang melalui perusahaannya memulai konstruksi pada tahun 1887.",
+      "kind": "",
+      "verdict": "supported",
+      "evidence": "S1 says Eiffel's company designed and built it from 1887 to 1889; S3 gives the full name Alexandre Gustave Eiffel.",
+      "quote": "perusahaannya merancang dan membangun menara tersebut dari tahun 1887 hingga 1889",
       "source": {
         "id": "S1",
         "title": "Menara Eiffel",
@@ -14,23 +27,10 @@
       "evidence_type": "source_quote"
     },
     {
-      "claim": "Pekerjaan konstruksi berlangsung selama dua tahun, menghasilkan menara setinggi 325 meter, tinggi yang setara dengan gedung 81 lantai.",
+      "claim": "Selama dua tahun, rangka kisi‑kisi besi seberat tujuh ribu tiga ratus ton dipasang, menambah komponen non‑besi hingga total sepuluh ribu ton.",
       "kind": "",
       "verdict": "supported",
-      "evidence": "Source gives the construction period 1887‑1889 (two years) and height 325 m equal to an 81‑storey building.",
-      "quote": "struktur ini memiliki tinggi 325 m (1.063 kaki) sejak 2000, yang sama dengan bangunan konvensional bertingkat 81",
-      "source": {
-        "id": "S1",
-        "title": "Menara Eiffel",
-        "url": "https://id.wikipedia.org/wiki/Menara_Eiffel"
-      },
-      "evidence_type": "source_quote"
-    },
-    {
-      "claim": "Struktur besi menara memiliki berat sekitar 7 300 ton, sementara total berat termasuk komponen non‑besi mencapai 10 000 ton.",
-      "kind": "",
-      "verdict": "supported",
-      "evidence": "Source lists the iron structure weight as 7,300 ton and total weight as 10,000 ton.",
+      "evidence": "S1 gives 7,300 tons iron and 10,000 tons total; the two-year span matches construction 1887-1889 stated in S1/S4.",
       "quote": "Struktur besi Menara Eiffel berbobot 7.300 ton sementara keseluruhan struktur termasuk komponen non-besi berbobot 10.000 ton",
       "source": {
         "id": "S1",
@@ -40,11 +40,11 @@
       "evidence_type": "source_quote"
     },
     {
-      "claim": "Karena sifat besi, puncak menara dapat memanjang hingga 18 centimeter pada siang hari dan berayun beberapa sentimeter, memberi kesan “hidup” pada menara.",
+      "claim": "Pada saat selesai, menara setinggi tiga ratus dua puluh lima meter menjadi struktur tertinggi di dunia, memegang gelar itu hingga tahun 1930.",
       "kind": "",
       "verdict": "supported",
-      "evidence": "Source mentions thermal expansion of 18 cm and sway of 6‑7 cm.",
-      "quote": "puncak menara dapat menjauhi matahari 18 cm (7 inci) ... menara ini juga berayun 6–7 cm (2-3 inci)",
+      "evidence": "S1 confirms tallest-in-world at completion until 1930; note S1 attributes the 325 m height 'sejak 2000' (with 24 m antenna), not strictly to 1889.",
+      "quote": "struktur ini menjadi yang tertinggi di dunia — gelar yang dipertahankan hingga 1930",
       "source": {
         "id": "S1",
         "title": "Menara Eiffel",
@@ -53,10 +53,23 @@
       "evidence_type": "source_quote"
     },
     {
-      "claim": "Lebih dari 200 juta orang telah mengunjungi menara sejak 1889, menjadikannya ikon global.",
+      "claim": "Besinya mengembang delapan belas sentimeter ketika terpapar matahari, dan menara dapat berayun enam hingga tujuh sentimeter.",
       "kind": "",
       "verdict": "supported",
-      "evidence": "Source records over 200 million visitors since its construction in 1889.",
+      "evidence": "S1 states the top shifts 18 cm due to iron expansion toward the sun and the tower sways 6–7 cm.",
+      "quote": "puncak menara dapat menjauhi matahari 18 cm (7 inci) karena pemuaian besi",
+      "source": {
+        "id": "S1",
+        "title": "Menara Eiffel",
+        "url": "https://id.wikipedia.org/wiki/Menara_Eiffel"
+      },
+      "evidence_type": "source_quote"
+    },
+    {
+      "claim": "Lebih dari dua ratus juta orang telah mengunjungi menara ini sejak 1889, menjadikannya monumen berbayar paling banyak dikunjungi, dan kini menjadi simbol kebanggaan nasional yang menginspirasi jutaan orang.",
+      "kind": "",
+      "verdict": "supported",
+      "evidence": "S1 supports the 200 million visitors since 1889 and most-visited paid monument; the 'national pride symbol' tail is editorial, not sourced, but is not a number/date/superlative.",
       "quote": "Lebih dari 200.000.000 orang telah mengunjungi menara ini sejak pembangunannya tahun 1889",
       "source": {
         "id": "S1",
@@ -66,11 +79,11 @@
       "evidence_type": "source_quote"
     }
   ],
-  "checked": 5,
-  "supported": 5,
+  "checked": 6,
+  "supported": 6,
   "unsupported": 0,
   "contradicted": 0,
-  "sourced_supports": 5,
+  "sourced_supports": 6,
   "general_knowledge_supports": 0,
   "sources": [
     {
@@ -102,41 +115,11 @@
       "id": "S6",
       "title": "Nettersheim",
       "url": "https://en.wikipedia.org/wiki/Nettersheim"
-    },
-    {
-      "id": "S7",
-      "title": "Menara",
-      "url": "https://id.wikipedia.org/wiki/Menara"
-    },
-    {
-      "id": "S8",
-      "title": "Menara Eiffel",
-      "url": "https://id.wikipedia.org/wiki/Menara_Eiffel"
-    },
-    {
-      "id": "S9",
-      "title": "Menara Saidah",
-      "url": "https://id.wikipedia.org/wiki/Menara_Saidah"
-    },
-    {
-      "id": "S10",
-      "title": "Gustave Eiffel",
-      "url": "https://id.wikipedia.org/wiki/Gustave_Eiffel"
-    },
-    {
-      "id": "S11",
-      "title": "Tsūtenkaku",
-      "url": "https://id.wikipedia.org/wiki/Ts%C5%ABtenkaku"
-    },
-    {
-      "id": "S12",
-      "title": "Menara Babel",
-      "url": "https://id.wikipedia.org/wiki/Menara_Babel"
     }
   ],
   "overall": "pass",
-  "checked_at": "2026-12-01T21:44:09+00:00",
-  "provider": "Groq key 1",
+  "checked_at": "2026-12-02T00:21:35+00:00",
+  "provider": "OpenRouter key 1",
   "research_articles": [
     {
       "title": "Menara Eiffel",
@@ -161,42 +144,16 @@
     {
       "title": "Nettersheim",
       "url": "https://en.wikipedia.org/wiki/Nettersheim"
-    },
-    {
-      "title": "Menara",
-      "url": "https://id.wikipedia.org/wiki/Menara"
-    },
-    {
-      "title": "Menara Eiffel",
-      "url": "https://id.wikipedia.org/wiki/Menara_Eiffel"
-    },
-    {
-      "title": "Menara Saidah",
-      "url": "https://id.wikipedia.org/wiki/Menara_Saidah"
-    },
-    {
-      "title": "Gustave Eiffel",
-      "url": "https://id.wikipedia.org/wiki/Gustave_Eiffel"
-    },
-    {
-      "title": "Tsūtenkaku",
-      "url": "https://id.wikipedia.org/wiki/Ts%C5%ABtenkaku"
-    },
-    {
-      "title": "Menara Babel",
-      "url": "https://id.wikipedia.org/wiki/Menara_Babel"
     }
   ],
-  "claim_source": "semantic:Groq key 1",
+  "claim_source": "semantic:OpenRouter key 1",
   "coverage": {
     "script_sentences": 7,
-    "claimed_sentences": 5,
-    "non_factual_sentences": 2,
+    "claimed_sentences": 6,
+    "non_factual_sentences": 1,
     "uncovered_sentences": [],
     "coverage": 1.0
   },
   "skipped_sentences": [],
-  "repair_provider": "Groq key 1",
-  "repair_attempt": 1,
   "status": "checked"
 }
