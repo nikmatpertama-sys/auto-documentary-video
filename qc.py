@@ -32,6 +32,7 @@ MIN_FRAME_SPREAD = 2.5        # ...unless the frame still carries detail
 MIN_VISIBLE_LUMA = 12.0       # dim frames are reported, not failed
 DUPLICATE_FRAME_DISTANCE = 2.5  # 8x8 signature distance treated as a repeat
 MAX_DUPLICATE_RATIO = 0.35      # above this the cut is repeating itself
+MAX_NONADJACENT_DUPLICATE_RATIO = 0.05  # same picture again later in the film
 UNPLANNED_SILENCE_SECONDS = 2.0
 
 # The render opens and closes with a deliberate fade against black. Those
@@ -246,6 +247,23 @@ def analyze_frame_samples(
         if distance < DUPLICATE_FRAME_DISTANCE:
             duplicates.append([previous["time"], current["time"]])
     ratio = (len(duplicates) / float(len(distances))) if distances else 0.0
+    # MM17: adjacent-only comparison cannot see a clip replayed later in the
+    # film - a Ken Burns move makes consecutive samples differ just enough,
+    # and run #168 replayed scene 1's clip as scene 2 (and scene 4's as
+    # scene 6) without any adjacent pair repeating. Compare every pair of
+    # samples that are not neighbours: a near-identical pair far apart is
+    # the same picture shown twice.
+    nonadjacent_pairs = []
+    nonadjacent_total = 0
+    for first_index, first in enumerate(samples):
+        for second in samples[first_index + 2:]:
+            nonadjacent_total += 1
+            distance = _signature_distance(first["signature"], second["signature"])
+            if distance < DUPLICATE_FRAME_DISTANCE:
+                nonadjacent_pairs.append([first["time"], second["time"]])
+    nonadjacent_ratio = (
+        len(nonadjacent_pairs) / float(nonadjacent_total)
+    ) if nonadjacent_total else 0.0
     return {
         "samples": len(samples),
         "dark_frames": dark,
@@ -253,6 +271,8 @@ def analyze_frame_samples(
         "low_light_frames": low_light,
         "duplicate_pairs": duplicates[:40],
         "duplicate_ratio": round(ratio, 3),
+        "nonadjacent_duplicate_pairs": nonadjacent_pairs[:40],
+        "nonadjacent_duplicate_ratio": round(nonadjacent_ratio, 3),
         "min_mean_luma": min([item["mean"] for item in samples], default=None),
         "mean_luma": round(sum(item["mean"] for item in samples) / len(samples), 2) if samples else None,
         "mean_spread": round(
@@ -586,6 +606,18 @@ def run_qc(
             frame_review["duplicate_ratio"] * 100.0),
         critical=False,
     )
+    # MM17: repetition across the film, not just across one cut. Any warn
+    # already forces quality_status to "degraded" below, which is the
+    # intended floor for a film that shows the same picture twice.
+    add(
+        "no_repeated_picture_across_the_film",
+        frame_review["nonadjacent_duplicate_ratio"] <= MAX_NONADJACENT_DUPLICATE_RATIO,
+        "{:.0f}% of non-neighbouring sampled frame pairs are near-identical".format(
+            frame_review["nonadjacent_duplicate_ratio"] * 100.0)
+        if frame_review["nonadjacent_duplicate_ratio"] > MAX_NONADJACENT_DUPLICATE_RATIO
+        else "no sampled picture repeats later in the film",
+        critical=False,
+    )
     low_light_ratio = len(frame_review["low_light_frames"]) / float(
         max(1, frame_review["samples"])
     )
@@ -771,6 +803,16 @@ def run_qc(
                     if numeric_confidences else None
                 ),
                 "min": round(min(numeric_confidences), 3) if numeric_confidences else None,
+            },
+            "repetition": {
+                "adjacent_duplicate_ratio": frame_review["duplicate_ratio"],
+                "nonadjacent_duplicate_ratio": frame_review[
+                    "nonadjacent_duplicate_ratio"
+                ],
+                "nonadjacent_duplicate_pairs": frame_review[
+                    "nonadjacent_duplicate_pairs"
+                ],
+                "reused_scenes": [item["scene"] for item in reused],
             },
         },
         "checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),

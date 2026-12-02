@@ -64,15 +64,28 @@ class ShotPlanTests(unittest.TestCase):
         self.assertEqual(len(moves), len(set(moves)))
 
     def test_a_clip_shorter_than_its_shot_is_slowed_down_not_looped(self):
+        # MM17: a moderately short clip is still slowed down instead of
+        # looped, but only inside the allowed band (never below half speed).
         edit = editor.plan_shots(
             {"scenes": [{"media_file": "a.mp4", "narration": "one"}]},
             [(0.0, 8.0, 8.0)],
-            probe=_probe_stub(duration=1.2, window=(0.0, 1.2)),
+            probe=_probe_stub(duration=5.0, window=(0.0, 5.0)),
         )
         slowed = [shot for shot in edit["shots"] if shot["speed"] < 0.999]
         self.assertTrue(slowed)
         for shot in slowed:
-            self.assertGreaterEqual(shot["speed"], 0.35)
+            self.assertGreaterEqual(shot["speed"], editor.MIN_SHOT_SPEED)
+
+    def test_a_clip_far_shorter_than_its_scene_is_rejected_not_stretched(self):
+        # MM17: run #168 played a 7.66 s clip for 35.6 s of screen time. A
+        # clip that cannot cover its scene at half speed or faster is
+        # unusable for the scene, not smeared across it.
+        with self.assertRaises(editor.ClipUnusableError):
+            editor.plan_shots(
+                {"scenes": [{"media_file": "a.mp4", "narration": "one"}]},
+                [(0.0, 8.0, 8.0)],
+                probe=_probe_stub(duration=1.2, window=(0.0, 1.2)),
+            )
 
     def test_scene_durations_stay_on_the_narration_timeline(self):
         edit = self.plan(

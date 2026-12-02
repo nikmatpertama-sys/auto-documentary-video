@@ -1,4 +1,5 @@
 
+import io
 import os
 import re
 import math
@@ -5418,11 +5419,23 @@ def extract_vision_frames(video_path, frame_count=3, save_dir=None):
             "Downloaded candidate has no readable video duration."
         )
 
-    fractions = (
-        0.20,
-        0.50,
-        0.80
-    )[:max(2, min(3, frame_count))]
+    if frame_count <= 3:
+        fractions = (
+            0.20,
+            0.50,
+            0.80
+        )[:max(2, min(3, frame_count))]
+    else:
+        # MM17: five samples, so a dark stretch in the middle of a long clip
+        # (run #168: a near-black frame at 80% that the verifier excused)
+        # is much harder to miss between two bright ones.
+        fractions = (
+            0.15,
+            0.35,
+            0.50,
+            0.65,
+            0.85
+        )[:max(2, min(5, frame_count))]
 
     timestamps = []
 
@@ -6711,6 +6724,24 @@ def analyze_smart_crop(video_path, scene, query, candidate_metadata, source_info
         + " | ".join(errors[:3])
     )
 
+# MM17: a sampled frame darker than this is not a moody shot, it is a black
+# stretch of the clip. The vision prompt used to excuse such a frame as part
+# of an "interior sequence" (run #168, scene 5 passed at 0.88 with a sample
+# frame at mean Y 9), so the gate is numeric and runs before any provider.
+VISION_NEAR_BLACK_LUMA = 20.0
+
+
+def frame_mean_luma(frame_bytes):
+    """Mean luma (0-255) of one encoded frame, or None when undecodable."""
+    try:
+        from PIL import Image, ImageStat
+
+        with Image.open(io.BytesIO(frame_bytes)) as image:
+            return float(ImageStat.Stat(image.convert("L")).mean[0])
+    except Exception:
+        return None
+
+
 def verify_footage_visually(
     video_path,
     scene,
@@ -6722,10 +6753,30 @@ def verify_footage_visually(
     frames = (
         list(frames_override)
         if frames_override is not None
-        else extract_vision_frames(video_path, frame_count=3)
+        else extract_vision_frames(video_path, frame_count=5)
     )
     if len(frames) < 2:
         raise VisionResponseError("Visual verification needs at least two usable frames.")
+
+    dark_frames = [
+        (index + 1, round(value, 1))
+        for index, value in enumerate(
+            frame_mean_luma(frame) for frame in frames
+        )
+        if value is not None and value < VISION_NEAR_BLACK_LUMA
+    ]
+    if dark_frames:
+        detail = ", ".join(
+            f"frame {index} mean Y {value}" for index, value in dark_frames
+        )
+        return (
+            False,
+            0.0,
+            "near_black_frame: sampled frame(s) are effectively black "
+            f"({detail}); a clip with a black stretch cannot illustrate "
+            "the narration.",
+            "Local luma gate",
+        )
 
     metadata_context = re.sub(
         r"\s+",
@@ -6752,7 +6803,7 @@ VISUAL MATCH RULES:
 - The main concrete subject named in the primary query must be visible. For example, a jaguar primary query must show a jaguar, an ant query must show ants, and a raindrop-on-window primary query must show rain/water drops on glass.
 - A generic forest, green foliage, wildlife, or atmospheric shot is NOT a match for a more specific primary query.
 - Alternative shot details may support the narration, but they cannot be used to bypass the primary visual intent.
-- Weather and mood words such as rain, mist, wet, or sunrise are supporting context. Do not reject a clearly matching subject only because a brief weather condition is not obvious in two or three sampled frames.
+- Weather and mood words such as rain, mist, wet, or sunrise are supporting context. Do not reject a clearly matching subject only because a brief weather condition is not obvious in the sampled frames.
 - Camera framing and shot scale (aerial, drone, overhead, wide, close-up, macro) are preferences, not requirements: the reframing stage chooses the final crop. Never reject a clip only because the shot angle or shot scale differs from what the query asked for.
 - A requested action or behaviour is a bonus, not a gate. Footage of the same subject doing a related, non-contradictory behaviour qualifies when the exact behaviour is not visible; reject only when what the frames show contradicts the narration.
 - Reject cartoons, animations, CGI, video-game footage, illustrations, slideshows, maps, screenshots, on-screen text or interface overlays: those are not real footage of the subject.
@@ -7391,6 +7442,12 @@ def adaptive_visual_retry_queries(scene, rejection_feedback=None):
 MAX_FOOTAGE_REUSE_PER_CLIP = 1
 MIN_REUSE_CLIP_SECONDS = 5.0
 
+# MM17: at most one scene per film may be covered by reused footage. Run #168
+# reused clips for two of its five footage scenes (40% of the film), which is
+# exactly the "same scenes back to back" repetition the viewer complained
+# about; one stand-in scene is the most that stays unnoticeable.
+MAX_REUSED_SCENES_PER_FILM = 1
+
 
 def footage_asset_identity(asset):
     """``source:id`` of a verified asset, for cross-scene reuse accounting."""
@@ -7398,11 +7455,25 @@ def footage_asset_identity(asset):
     return f"{hit.get('source')}:{hit.get('id')}"
 
 
-def footage_reuse_allowed(asset, reuse_counts, min_clip_seconds=MIN_REUSE_CLIP_SECONDS):
+def estimate_scene_seconds(scene):
+    """Rough narration length of a scene before the voice-over exists.
+
+    Narration in this pipeline measures about 2.5 words per second; the
+    footage stage only needs an estimate to judge whether a clip is long
+    enough to cover the scene it would stand in for.
+    """
+    words = len(str((scene or {}).get("narration") or "").split())
+    return words / 2.5 if words else 0.0
+
+
+def footage_reuse_allowed(asset, reuse_counts, min_clip_seconds=MIN_REUSE_CLIP_SECONDS,
+                          *, scene_seconds=None, film_reused_scenes=0):
     """Whether an already verified clip may cover one more scene."""
     if not asset or not asset.get("path"):
         return False
     if reuse_counts.get(footage_asset_identity(asset), 0) >= MAX_FOOTAGE_REUSE_PER_CLIP:
+        return False
+    if film_reused_scenes >= MAX_REUSED_SCENES_PER_FILM:
         return False
     try:
         duration = float((asset.get("hit") or {}).get("duration") or 0.0)
@@ -7412,6 +7483,14 @@ def footage_reuse_allowed(asset, reuse_counts, min_clip_seconds=MIN_REUSE_CLIP_S
     # and the edit engine picks a different segment of the clip.
     if duration and duration < float(min_clip_seconds):
         return False
+    if scene_seconds is not None and duration:
+        # MM17: non-overlapping shots consume the scene's length in distinct
+        # clip material (slowing is capped at MIN_SHOT_SPEED), so a clip
+        # shorter than the scene it would cover can only repeat or stretch.
+        # Run #168 let a 7.66 s clip cover a 23.29 s scene; that is refused
+        # here - the clip must be at least as long as the receiving scene.
+        if duration < float(scene_seconds):
+            return False
     return True
 
 
@@ -7941,6 +8020,7 @@ def fetch_footage(plan):
     credits = []
     used_ids = set()
     reuse_counts = {}
+    film_reused_scenes = 0
     selected_tag_sets = []
     verified_assets = []
     footage_audit = []
@@ -8729,6 +8809,44 @@ def fetch_footage(plan):
                     ASSET_VISUAL_VERIFIED if confidence is not None else ASSET_UNVERIFIED
                 )
 
+                # MM17: a clip whose black-free material cannot cover the
+                # scene - even slowed to the edit engine's floor - would put
+                # black frames or stretched footage on screen (run #168,
+                # scene 5). Reject it here, before any framing quota is
+                # spent, so the next candidate is tried instead.
+                try:
+                    clip_duration = ffprobe_duration(destination)
+                except Exception:
+                    clip_duration = float(hit.get("duration") or 0.0)
+                free_seconds = sum(
+                    end - start
+                    for start, end in footage_black_free_segments(
+                        destination, clip_duration
+                    )
+                )
+                scene_need = estimate_scene_seconds(scene)
+                if scene_need > 0 and free_seconds < scene_need * editor.MIN_SHOT_SPEED:
+                    black_message = (
+                        f"only {free_seconds:.1f}s of black-free material "
+                        f"for a ~{scene_need:.1f}s scene"
+                    )
+                    scene_vision_rejections.append({
+                        "source": hit.get("source"),
+                        "id": hit.get("id"),
+                        "title": hit.get("title"),
+                        "query": query,
+                        "status": "rejected",
+                        "provider": "local black-segment gate",
+                        "confidence": None,
+                        "reason": black_message,
+                    })
+                    print(
+                        f"Scene {i}: candidate rejected by the black-segment "
+                        f"gate ({black_message})."
+                    )
+                    destination.unlink(missing_ok=True)
+                    continue
+
                 if requires_smart_crop:
                     if not visual_provider_names:
                         raise RuntimeError(
@@ -8937,8 +9055,22 @@ def fetch_footage(plan):
                 verified_assets,
                 key=lambda asset: reuse_counts.get(footage_asset_identity(asset), 0),
             )
+            # MM17: a verifier REJECT binds to the clip for this scene. The
+            # old loop retried the same clip under the next fallback query
+            # until some query/provider combination passed it (run #168:
+            # scenes 2 and 6 were both rejected once, then passed on a
+            # retry) - one PASS must not outvote a REJECT for the same
+            # clip and scene.
+            reuse_rejected_ids = set()
             for previous_asset in reuse_candidates:
-                if not footage_reuse_allowed(previous_asset, reuse_counts):
+                if footage_asset_identity(previous_asset) in reuse_rejected_ids:
+                    continue
+                if not footage_reuse_allowed(
+                    previous_asset,
+                    reuse_counts,
+                    scene_seconds=estimate_scene_seconds(scene),
+                    film_reused_scenes=film_reused_scenes,
+                ):
                     continue
                 previous_hit = previous_asset["hit"]
                 previous_path = Path(previous_asset["path"])
@@ -9005,7 +9137,10 @@ def fetch_footage(plan):
                         break
 
                     if not reuse_relevant:
-                        continue
+                        # Binding reject: do not retry this clip for this
+                        # scene under another fallback query.
+                        reuse_rejected_ids.add(footage_asset_identity(previous_asset))
+                        break
 
                     shutil.copyfile(previous_path, destination)
                     selected = (
@@ -9021,6 +9156,7 @@ def fetch_footage(plan):
                     reused_from_scene = previous_asset["scene"]
                     reuse_identity = footage_asset_identity(previous_asset)
                     reuse_counts[reuse_identity] = reuse_counts.get(reuse_identity, 0) + 1
+                    film_reused_scenes += 1
                     print(
                         f"Scene {i}: reusing the already verified clip from "
                         f"Scene {reused_from_scene}; visual re-check passed."
@@ -10416,11 +10552,21 @@ def scene_durations(
 FOOTAGE_EDGE_GUARD_SECONDS = 0.12
 
 
+_BLACK_SPAN_CACHE = {}
+
+
 def footage_black_spans(path, min_duration=0.15):
     """Black stretches inside one source clip, measured with FFmpeg."""
     binary = shutil.which("ffmpeg")
     if not binary or not Path(str(path)).is_file():
         return []
+    try:
+        stat = Path(str(path)).stat()
+        cache_key = (str(path), stat.st_size, int(stat.st_mtime), float(min_duration))
+    except OSError:
+        cache_key = None
+    if cache_key is not None and cache_key in _BLACK_SPAN_CACHE:
+        return list(_BLACK_SPAN_CACHE[cache_key])
     result = subprocess.run(
         [binary, "-hide_banner", "-nostats", "-i", str(path),
          "-vf", f"blackdetect=d={min_duration}:pix_th=0.10", "-an", "-f", "null", "-"],
@@ -10428,12 +10574,51 @@ def footage_black_spans(path, min_duration=0.15):
         text=True,
     )
     text = (result.stderr or "") + (result.stdout or "")
-    return [
+    spans = [
         (float(start), float(end))
         for start, end in re.findall(
             r"black_start:(\d+(?:\.\d+)?) black_end:(\d+(?:\.\d+)?)", text
         )
     ]
+    if cache_key is not None:
+        _BLACK_SPAN_CACHE[cache_key] = spans
+    return list(spans)
+
+
+# MM17: trimming black only at the edges (footage_visible_window) is not
+# enough - run #168's scene 5 clip was bright at both ends and black in the
+# middle. Segments are the complement of the black spans, shrunk by a guard
+# on each side so a shot never starts inside a fade, and too-short pieces
+# are dropped: a shot cannot live in them anyway.
+BLACK_FREE_SEGMENT_GUARD_SECONDS = 0.15
+MIN_BLACK_FREE_SEGMENT_SECONDS = 1.2
+
+
+def footage_black_free_segments(path, duration, min_segment=MIN_BLACK_FREE_SEGMENT_SECONDS):
+    """Black-free segments of a clip as ``(start, end)`` pairs.
+
+    The complement of :func:`footage_black_spans` over ``[0, duration]``,
+    with ``BLACK_FREE_SEGMENT_GUARD_SECONDS`` trimmed from each side of
+    every segment and segments shorter than ``min_segment`` dropped.
+    """
+    duration = float(duration or 0.0)
+    if duration <= 0.0:
+        return []
+    raw = []
+    cursor = 0.0
+    for black_start, black_end in sorted(footage_black_spans(path)):
+        if black_start > cursor:
+            raw.append((cursor, min(float(black_start), duration)))
+        cursor = max(cursor, float(black_end))
+    if cursor < duration:
+        raw.append((cursor, duration))
+    segments = []
+    for start, end in raw:
+        start += BLACK_FREE_SEGMENT_GUARD_SECONDS
+        end -= BLACK_FREE_SEGMENT_GUARD_SECONDS
+        if end - start >= float(min_segment):
+            segments.append((round(start, 3), round(end, 3)))
+    return segments
 
 
 def footage_visible_window(path, source_duration):
@@ -10839,8 +11024,17 @@ def render_code_visual_scene(scene, duration, output):
     return output
 
 
-def build_sfx_track(total_duration, scene_starts):
+# MM17: a whoosh marks every cut, but an in-scene cut is a smaller event
+# than a scene change, so it sits this far below the scene-change whoosh.
+SFX_IN_SCENE_WHOOSH_GAIN_DB = -7.0
+
+
+def build_sfx_track(total_duration, scene_starts, shot_starts=None):
     """Mix locally synthesised whooshes at cuts plus one hook impact.
+
+    Scene changes get a full whoosh; cuts inside a scene (``shot_starts``
+    that are not scene starts) get a quieter one, so the majority of cuts -
+    the ones the editing actually makes - carry an audio marker too.
 
     Returns the path of the SFX stem, or None when sound design is disabled or
     FFmpeg's synthesis filters are unavailable.
@@ -10851,21 +11045,38 @@ def build_sfx_track(total_duration, scene_starts):
     whoosh = reference_style.build_whoosh(OUT / "sfx_whoosh.wav", run_command=run)
     impact = reference_style.build_impact(OUT / "sfx_impact.wav", run_command=run)
 
-    inputs = [["-i", str(impact)]]
-    delays = [550]  # hook lands with the first title fade-in
+    scene_start_set = {
+        int(round(float(start) * 1000)) for start in list(scene_starts)[1:]
+    }
+    events = [(550, 0.0)]  # (delay_ms, relative gain dB); hook impact first
     for start in list(scene_starts)[1:]:
         try:
             delay_ms = int(round(float(start) * 1000))
         except (TypeError, ValueError):
             continue
         if 0 <= delay_ms < int(total_duration * 1000):
-            inputs.append(["-i", str(whoosh)])
-            delays.append(delay_ms)
+            events.append((delay_ms, 0.0))
+    for start in shot_starts or []:
+        try:
+            delay_ms = int(round(float(start) * 1000))
+        except (TypeError, ValueError):
+            continue
+        if delay_ms in scene_start_set or delay_ms <= 550:
+            continue
+        if 0 <= delay_ms < int(total_duration * 1000):
+            events.append((delay_ms, SFX_IN_SCENE_WHOOSH_GAIN_DB))
+
+    inputs = [["-i", str(impact)]]
+    for _delay, _gain in events[1:]:
+        inputs.append(["-i", str(whoosh)])
 
     labels = []
     graph = []
-    for index, delay in enumerate(delays):
-        graph.append(f"[{index}:a]adelay={delay}|{delay}[s{index}]")
+    for index, (delay, gain) in enumerate(events):
+        chain = f"[{index}:a]adelay={delay}|{delay}"
+        if gain:
+            chain += f",volume={gain:.1f}dB"
+        graph.append(chain + f"[s{index}]")
         labels.append(f"[s{index}]")
     graph.append(
         "".join(labels)
@@ -10898,19 +11109,48 @@ def edit_probe(path):
     except Exception:
         duration = 0.0
     window = (0.0, duration)
+    segments = None
     if duration > 0.8:
         # Skip a black fade-in/out so no shot opens on empty picture.
         window = footage_visible_window(path, duration)
-    return {
+        # MM17: also hand the editor the clip's black-free segments, so a
+        # shot is never placed in a black stretch in the middle of a clip.
+        segments = footage_black_free_segments(path, duration)
+    result = {
         "duration": duration,
         "width": info["width"],
         "height": info["height"],
         "aspect_ratio": info["aspect_ratio"],
         "window": window,
     }
+    if segments is not None:
+        result["segments"] = segments
+    return result
 
 
-def render_cinematic_edit(plan, spans, total_duration):
+def _assert_no_black_gap(path, label):
+    """MM17 fail-fast: a black stretch >= 0.5 s fails here, not at final QC.
+
+    Run #168 rendered for 43 minutes before QC reported the black frames in
+    scene 5. Checking each edited segment (and the picture master) with the
+    same blackdetect the QC gate uses turns that into an immediate, located
+    failure.
+    """
+    spans_found = [
+        (start, end) for start, end in footage_black_spans(path)
+        if end - start >= 0.5
+    ]
+    if spans_found:
+        detail = ", ".join(
+            f"{start:.2f}-{end:.2f}s" for start, end in spans_found[:4]
+        )
+        raise RuntimeError(
+            f"{label} contains black stretch(es) over 0.5s: {detail}. "
+            "Failing now instead of at the final quality gate."
+        )
+
+
+def render_cinematic_edit(plan, spans, total_duration, sentence_events=None):
     """Cut every scene into moving shots and cross-fade them into one film.
 
     The narration still owns the timeline: a scene starts exactly at its
@@ -10918,6 +11158,21 @@ def render_cinematic_edit(plan, spans, total_duration):
     overlap. The returned picture master is handed to the existing subtitle and
     audio mix pass, so timing, captions and loudness are unchanged.
     """
+    # MM17: in-scene cuts snap to sentence boundaries, so the picture changes
+    # when the narration changes sentence. Bounds are relative to each
+    # scene's own start; a scene's first sentence starts the scene itself
+    # and is not an internal cut point.
+    sentence_bounds = {}
+    if sentence_events:
+        for scene_index, span in enumerate(spans, 1):
+            scene_start, scene_end = float(span[0]), float(span[1])
+            bounds = sorted({
+                round(float(event.get("start") or 0.0) - scene_start, 3)
+                for event in sentence_events
+                if scene_start + 0.05 < float(event.get("start") or 0.0) < scene_end - 0.05
+            })
+            if bounds:
+                sentence_bounds[scene_index] = bounds
     edit_plan = editor.plan_shots(
         plan,
         spans,
@@ -10927,6 +11182,7 @@ def render_cinematic_edit(plan, spans, total_duration):
         height=H,
         shot_seconds=EDIT_SHOT_SECONDS,
         transition=EDIT_TRANSITION_SECONDS,
+        sentence_bounds=sentence_bounds,
     )
     editor.write_edit_plan(edit_plan, OUT / "edit_plan.json")
     summary = edit_plan["summary"]
@@ -10998,6 +11254,7 @@ def render_cinematic_edit(plan, spans, total_duration):
             preset=X264_PRESET,
             crf="20",
         )
+        _assert_no_black_gap(segment, f"Scene {scene_index} edit segment")
         segment_files.append(segment)
         moves = ", ".join(shot["motion"] for shot in shots)
         print(
@@ -11018,6 +11275,12 @@ def render_cinematic_edit(plan, spans, total_duration):
         grade=True,
         run_command=run,
     )
+    _assert_no_black_gap(base, "Picture master")
+    # The SFX pass needs every cut time, not only scene changes: most cuts
+    # in an edited film happen inside scenes.
+    PIPELINE_STATE["edit_shot_starts"] = [
+        float(shot["start"]) for shot in edit_plan["shots"]
+    ]
     print(
         f"Picture master assembled with {len(segment_files)} edited scene(s) and "
         "one shared grade; no black bars and no clip played twice from the same "
@@ -11127,7 +11390,9 @@ def render(plan, sentence_events, total_duration):
     )
 
     if CINEMATIC_EDIT:
-        base = render_cinematic_edit(plan, spans, total_duration)
+        base = render_cinematic_edit(
+            plan, spans, total_duration, sentence_events=sentence_events
+        )
     else:
         base = render_straight_cuts(plan, spans)
 
@@ -11151,7 +11416,9 @@ def render(plan, sentence_events, total_duration):
     if SFX_ENABLED:
         try:
             sfx_file = build_sfx_track(
-                total_duration, [span[0] for span in spans]
+                total_duration,
+                [span[0] for span in spans],
+                shot_starts=PIPELINE_STATE.get("edit_shot_starts"),
             )
         except Exception as exc:
             print(f"Sound design synthesis failed; continuing without it: {exc}")

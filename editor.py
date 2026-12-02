@@ -8,10 +8,15 @@ restarted from its first frame whenever it was reused or too short.
 
 This module turns the same approved footage into an edit:
 
-* a scene is cut into several shots, each starting at a different point of the
-  clip, so the viewer never sees the same frames twice in a row;
+* a scene is cut into several shots whose source ranges never overlap - in
+  the scene, or anywhere else in the film - so the viewer never sees the
+  same frames twice;
+* shots are placed only inside the clip's black-free segments, alternate
+  between distant parts of the clip (or a verified cutaway clip), follow a
+  real wide-to-detail shot-size ladder, and snap to sentence boundaries;
 * a clip shorter than its shot is slowed down (a natural speed ramp) instead of
-  being looped from black frame one;
+  being looped from black frame one - but never below half speed: a clip
+  that cannot cover its scene is rejected, not stretched across it;
 * every shot has a camera move (push in, pull out, pan, drift) and alternating
   shot sizes on one 1080x1920 canvas;
 * landscape footage always fills the vertical frame: a verified subject-aware
@@ -33,17 +38,39 @@ import shutil
 import subprocess
 from pathlib import Path
 
-EDIT_VERSION = "mm11"
+EDIT_VERSION = "mm17"
 
 # A scene change is a short cross-fade; shots inside a scene stay hard cuts.
 DEFAULT_TRANSITION_SECONDS = 0.30
 DEFAULT_SHOT_SECONDS = 2.4
 DEFAULT_MAX_SHOTS = 5
-MIN_SHOT_SECONDS = 1.05
+MIN_SHOT_SECONDS = 1.2
 MAX_SHOTS = 6
 
 # Motion vocabulary, cycled deterministically so neighbouring shots differ.
 MOTIONS = ("push_in", "pan_right", "pull_out", "pan_left", "drift")
+
+# Real shot-size ladder (MM17): the old alternation was 1.00 vs 1.06, a 6%
+# difference nobody can see. These steps read as wide -> medium -> detail.
+SHOT_SIZE_LADDER = (1.00, 1.22, 1.10, 1.35)
+
+# Two shots of one clip never start within this many seconds of each other,
+# and - the stronger guarantee - their source ranges never overlap at all.
+MIN_IN_POINT_GAP_SECONDS = 1.5
+
+# A shot may be slowed to half speed at most. Below that a short clip is not
+# "slowed down", it is stretched across a scene it cannot cover (run #168
+# played a 7.66 s clip for 35.6 s of screen time); such a clip is rejected
+# for the scene instead of being smeared over it.
+MIN_SHOT_SPEED = 0.5
+
+# In-scene cut points snap to the nearest sentence boundary within this
+# tolerance, so the picture changes when the narration changes subject.
+SENTENCE_SNAP_TOLERANCE_SECONDS = 0.6
+
+
+class ClipUnusableError(RuntimeError):
+    """A scene's clip cannot cover the scene with non-overlapping shots."""
 
 # One look for the whole film: slightly richer contrast/saturation and a gentle
 # sharpen after the 9:16 conversion.
@@ -100,21 +127,41 @@ def scene_visual_kind(scene):
 
 def _crop_bias(scene):
     """Horizontal subject bias (0..1) from the verified crop plan, else centre."""
+    return _crop_bias_at(scene, 0.0)
+
+
+def _crop_bias_at(scene, in_point):
+    """Subject bias for one shot: the reframe point nearest its in-point.
+
+    Averaging every tracked point over the scene (the old behaviour) centres
+    the crop on a subject position the shot may never show; the point whose
+    timestamp is closest to the shot's own in-point is the framing the
+    verifier actually approved for that moment of the clip.
+    """
     plan = scene.get("smart_vertical_reframe")
     if not isinstance(plan, dict):
         return 0.5
     points = plan.get("points")
     if not isinstance(points, list) or not points:
         return 0.5
-    values = []
+    timed = []
+    plain = []
     for point in points:
         try:
-            values.append(float(point.get("x")))
+            value = float(point.get("x"))
         except (TypeError, ValueError, AttributeError):
             continue
-    if not values:
+        plain.append(value)
+        try:
+            timed.append((abs(float(point.get("t")) - float(in_point)), value))
+        except (TypeError, ValueError, AttributeError):
+            continue
+    if timed:
+        timed.sort(key=lambda item: item[0])
+        return min(0.98, max(0.02, timed[0][1]))
+    if not plain:
         return 0.5
-    return min(0.98, max(0.02, sum(values) / len(values)))
+    return min(0.98, max(0.02, sum(plain) / len(plain)))
 
 
 def _fill_mode(scene, info):
@@ -149,6 +196,172 @@ def _window_for(info, duration):
     return 0.0, max(0.0, total)
 
 
+def _segments_for(info, duration):
+    """Black-free segments of a clip, as sorted ``(start, end)`` pairs.
+
+    The probe supplies ``segments`` when it measured the clip's black spans
+    (a clip can be bright at both edges and black in the middle - run #168,
+    scene 5). Without them the edge-trimmed window is the only segment.
+    """
+    raw = info.get("segments")
+    cleaned = []
+    if isinstance(raw, (list, tuple)):
+        for item in raw:
+            try:
+                start, end = float(item[0]), float(item[1])
+            except (TypeError, ValueError, IndexError):
+                continue
+            if end - start >= 0.25:
+                cleaned.append((max(0.0, start), end))
+    if cleaned:
+        return sorted(cleaned)
+    start, end = _window_for(info, duration)
+    if end - start >= 0.25:
+        return [(start, end)]
+    return []
+
+
+def _free_intervals(segments, used_ranges):
+    """Segment pieces not already consumed by earlier shots of this source."""
+    intervals = []
+    for start, end in segments:
+        pieces = [(start, end)]
+        for used_start, used_end in sorted(used_ranges):
+            remaining = []
+            for piece_start, piece_end in pieces:
+                if used_end <= piece_start or used_start >= piece_end:
+                    remaining.append((piece_start, piece_end))
+                    continue
+                if used_start > piece_start:
+                    remaining.append((piece_start, used_start))
+                if used_end < piece_end:
+                    remaining.append((used_end, piece_end))
+            pieces = remaining
+        intervals.extend(pieces)
+    return sorted(intervals)
+
+
+def _place_source_shots(intervals, durations, prior_points, *, window_mid,
+                        alternate_regions):
+    """Place shots inside free intervals so their ranges never overlap.
+
+    Returns ``(placements, speed)`` - one ``(in_point, source_seconds)`` per
+    requested duration - or ``None`` when the free material cannot cover the
+    shots even at ``MIN_SHOT_SPEED``. With ``alternate_regions`` the shots
+    alternate between the early and late halves of the material, so two
+    neighbouring shots of one clip show genuinely different parts of it
+    (the single-clip form of an A/B cutaway).
+    """
+    total_free = sum(end - start for start, end in intervals)
+    total_needed = sum(durations)
+    if total_needed <= 0:
+        return [], 1.0
+    speed = 1.0
+    if total_free < total_needed:
+        speed = total_free / total_needed
+        if speed < MIN_SHOT_SPEED:
+            return None
+    # Shots are packed from both ends of the free material: odd shots grow
+    # from the start of an interval, even shots from its end. Neighbouring
+    # shots therefore come from distant parts of the clip (the single-clip
+    # form of an A/B cutaway) while their ranges can never overlap.
+    pool = [[start, end] for start, end in intervals]
+    placed_points = list(prior_points)
+    placements = []
+    for index, duration in enumerate(durations):
+        need = duration * speed
+        from_end = alternate_regions and index % 2 == 1
+        fitting = [
+            interval for interval in pool
+            if interval[1] - interval[0] >= need - 1e-6
+        ]
+        if not fitting:
+            return None
+        chosen = fitting[-1] if from_end else fitting[0]
+        in_point = chosen[1] - need if from_end else chosen[0]
+        # Best effort: keep this in-point at least MIN_IN_POINT_GAP_SECONDS
+        # away from every other shot of the same source, shifting along the
+        # interval when it still fits the shot afterwards.
+        for _ in range(8):
+            conflict = [
+                point for point in placed_points
+                if abs(in_point - point) < MIN_IN_POINT_GAP_SECONDS
+            ]
+            if not conflict:
+                break
+            if from_end:
+                shifted = min(
+                    point - MIN_IN_POINT_GAP_SECONDS
+                    for point in conflict if point >= in_point
+                ) if any(point >= in_point for point in conflict) else in_point
+                if shifted >= in_point or shifted < chosen[0] - 1e-6:
+                    break
+            else:
+                shifted = max(
+                    point + MIN_IN_POINT_GAP_SECONDS
+                    for point in conflict if point <= in_point
+                ) if any(point <= in_point for point in conflict) else in_point
+                if shifted <= in_point or chosen[1] - shifted < need - 1e-6:
+                    break
+            in_point = shifted
+        if from_end:
+            chosen[1] = in_point
+        else:
+            chosen[0] = in_point + need
+        placed_points.append(in_point)
+        placements.append((in_point, need))
+    return placements, speed
+
+
+def _snap_splits(visual_frames, count, bounds, fps):
+    """Frame splits whose cut points snap to nearby sentence boundaries.
+
+    ``bounds`` are sentence-start times relative to the scene start. A cut
+    that would fall mid-sentence moves to the boundary when one is within
+    ``SENTENCE_SNAP_TOLERANCE_SECONDS``; shots that become too short are
+    merged into their neighbour so no shot drops below MIN_SHOT_SECONDS.
+    """
+    splits = _split_frames(visual_frames, count)
+    if count <= 1 or not bounds:
+        return splits
+    boundaries = []
+    cursor = 0
+    for length in splits[:-1]:
+        cursor += length
+        target = cursor / float(fps)
+        best = None
+        for bound in bounds:
+            try:
+                delta = abs(float(bound) - target)
+            except (TypeError, ValueError):
+                continue
+            if delta <= SENTENCE_SNAP_TOLERANCE_SECONDS and (
+                best is None or delta < best[0]
+            ):
+                best = (delta, float(bound))
+        boundaries.append(
+            int(round(best[1] * fps)) if best is not None else cursor
+        )
+    lengths = []
+    previous = 0
+    for boundary in boundaries:
+        boundary = max(previous + 1, boundary)
+        lengths.append(boundary - previous)
+        previous = boundary
+    lengths.append(visual_frames - previous)
+    min_frames = _frames(MIN_SHOT_SECONDS, fps)
+    merged = []
+    for length in lengths:
+        if merged and (length < min_frames or merged[-1] < min_frames):
+            merged[-1] += length
+        else:
+            merged.append(length)
+    if len(merged) > 1 and merged[-1] < min_frames:
+        merged[-2] += merged[-1]
+        merged.pop()
+    return [max(1, length) for length in merged] or [visual_frames]
+
+
 def plan_shots(
     plan,
     spans,
@@ -161,22 +374,38 @@ def plan_shots(
     max_shots=DEFAULT_MAX_SHOTS,
     transition=DEFAULT_TRANSITION_SECONDS,
     transition_style="fade",
+    sentence_bounds=None,
 ):
     """Turn scenes into an ordered shot list with camera moves.
 
-    ``probe(path)`` must return ``{"duration", "width", "height", "window"}``.
-    Every scene's visual length is extended by ``transition`` so the scene
-    cross-fades without stealing time from the narration: in the assembled film
-    scene *k* still starts exactly at its planned time.
+    ``probe(path)`` must return ``{"duration", "width", "height", "window"}``
+    and may return ``"segments"``: the clip's black-free segments. Every
+    scene's visual length is extended by ``transition`` so the scene
+    cross-fades without stealing time from the narration: in the assembled
+    film scene *k* still starts exactly at its planned time.
+
+    MM17 guarantees, per source clip and across the whole film:
+
+    * shot source ranges never overlap - the viewer never watches the same
+      frames twice, in this scene or a later one;
+    * shots are placed only inside black-free segments;
+    * a clip too short to cover its scene without dropping below
+      ``MIN_SHOT_SPEED`` raises :class:`ClipUnusableError` instead of being
+      stretched across the scene;
+    * when a scene carries a verified second clip (``cutaway_file``), shots
+      alternate between the two sources; with one clip they alternate
+      between its early and late halves;
+    * ``sentence_bounds`` (``{scene_index: [seconds relative to the scene
+      start]}``) snaps in-scene cuts to sentence boundaries.
     """
     transition = max(0.0, float(transition))
     shot_seconds = max(0.4, float(shot_seconds))
     scenes = list((plan or {}).get("scenes") or [])
+    bounds_by_scene = sentence_bounds or {}
     shots = []
     scene_rows = []
-    used_starts = {}
+    used_ranges = {}
     used_points = {}
-    motion_index = 0
 
     for scene_index, (scene, span) in enumerate(zip(scenes, spans), 1):
         try:
@@ -204,73 +433,147 @@ def plan_shots(
             if kind == "footage"
             else 1
         )
-        frame_splits = _split_frames(visual_frames, count)
+        bounds = bounds_by_scene.get(scene_index) or bounds_by_scene.get(str(scene_index))
+        frame_splits = _snap_splits(visual_frames, count, bounds, fps)
+        count = len(frame_splits)
         fill = _fill_mode(scene, info)
-        bias = _crop_bias(scene)
-        window_start, window_end = _window_for(info, scene_duration)
-        usable = max(0.0, window_end - window_start)
 
+        # Sources for this scene: the approved clip, plus its verified
+        # cutaway when the footage stage stored one.
+        scene_sources = []
+        if kind == "footage":
+            scene_sources.append({
+                "source": source,
+                "segments": _segments_for(info, scene_duration),
+            })
+            cutaway = str(scene.get("cutaway_file") or "")
+            if cutaway and cutaway != source:
+                try:
+                    cutaway_info = probe(cutaway) or {}
+                    cutaway_segments = _segments_for(cutaway_info, scene_duration)
+                except Exception:
+                    cutaway_segments = []
+                if cutaway_segments:
+                    scene_sources.append({
+                        "source": cutaway,
+                        "segments": cutaway_segments,
+                    })
+
+        # Assign shots to sources (alternating when a cutaway exists) and
+        # place every shot inside black-free, not-yet-used material.
+        placements = {}
+        if kind == "footage":
+            durations = [frames / float(fps) for frames in frame_splits]
+            assigned = {}
+            for local, duration in enumerate(durations, 1):
+                owner = scene_sources[(local - 1) % len(scene_sources)]
+                assigned.setdefault(owner["source"], []).append((local, duration))
+            placed_all = None
+            attempts = [assigned]
+            if len(scene_sources) > 1:
+                # If one source cannot cover its share, the other takes all.
+                attempts.append({
+                    scene_sources[0]["source"]: list(enumerate(durations, 1)),
+                })
+                attempts.append({
+                    scene_sources[1]["source"]: list(enumerate(durations, 1)),
+                })
+            for attempt in attempts:
+                candidate = {}
+                failed = False
+                for entry in scene_sources:
+                    owned = attempt.get(entry["source"])
+                    if not owned:
+                        continue
+                    intervals = _free_intervals(
+                        entry["segments"], used_ranges.get(entry["source"], [])
+                    )
+                    if scene.get("reused_footage_from_scene") is not None and intervals:
+                        # A clip standing in for a second scene keeps its
+                        # shots in the back half of its free material, so it
+                        # never replays the frames its first scene showed.
+                        extent_start = min(start for start, _ in intervals)
+                        extent_end = max(end for _, end in intervals)
+                        back_start = extent_start + (extent_end - extent_start) * 0.5
+                        back = [
+                            (max(start, back_start), end)
+                            for start, end in intervals
+                            if end > back_start
+                        ]
+                        back = [(s, e) for s, e in back if e - s >= 0.25]
+                        if back:
+                            placed_back = _place_source_shots(
+                                back,
+                                [duration for _local, duration in owned],
+                                used_points.get(entry["source"], []),
+                                window_mid=(extent_start + extent_end) / 2.0,
+                                alternate_regions=len(scene_sources) == 1,
+                            )
+                            if placed_back is not None:
+                                candidate[entry["source"]] = (
+                                    owned, placed_back)
+                                continue
+                    placed = _place_source_shots(
+                        intervals,
+                        [duration for _local, duration in owned],
+                        used_points.get(entry["source"], []),
+                        window_mid=(
+                            (
+                                min(start for start, _ in entry["segments"])
+                                + max(end for _, end in entry["segments"])
+                            ) / 2.0 if entry["segments"] else 0.0
+                        ),
+                        alternate_regions=len(scene_sources) == 1,
+                    )
+                    if placed is None:
+                        failed = True
+                        break
+                    candidate[entry["source"]] = (owned, placed)
+                if not failed:
+                    placed_all = candidate
+                    break
+            if placed_all is None:
+                raise ClipUnusableError(
+                    f"Scene {scene_index}: clip {source!r} cannot cover "
+                    f"{visual_seconds:.2f}s of screen time with "
+                    "non-overlapping shots inside its black-free segments "
+                    f"at speed >= {MIN_SHOT_SPEED}; the footage stage must "
+                    "supply a longer or cleaner clip."
+                )
+            for entry in scene_sources:
+                owned_placed = placed_all.get(entry["source"])
+                if not owned_placed:
+                    continue
+                owned, (placed, speed) = owned_placed
+                ranges = used_ranges.setdefault(entry["source"], [])
+                points = used_points.setdefault(entry["source"], [])
+                for (local, _duration), (in_point, source_seconds) in zip(owned, placed):
+                    placements[local] = {
+                        "source": entry["source"],
+                        "in_point": in_point,
+                        "source_seconds": source_seconds,
+                        "speed": speed,
+                    }
+                    ranges.append((in_point, in_point + source_seconds))
+                    points.append(in_point)
+
+        motion_offset = (scene_index - 1) % len(MOTIONS)
         scene_shot_ids = []
         cursor = scene_start
         for local, frames in enumerate(frame_splits, 1):
             shot_duration = frames / float(fps)
-            speed = 1.0
-            in_point = window_start
-            if kind == "footage" and usable > 0.0:
-                needed = shot_duration
-                if usable >= needed * 1.02:
-                    free = usable - needed
-                    offset = free * (local - 1) / max(1, count - 1)
-                    if scene.get("reused_footage_from_scene") is not None:
-                        # A clip standing in for a second scene must not replay
-                        # the frames it already showed there: its shots start in
-                        # the back half of the clip.
-                        offset = min(free, free * (0.55 + 0.15 * (local - 1)))
-                    reuses = used_starts.get(source, 0)
-                    if reuses:
-                        # The same clip appears in another scene: start at a
-                        # different part of the clip instead of the same frame.
-                        jitter = free * ((reuses * 0.37) % 1.0)
-                        offset = min(free, offset + jitter)
-                    in_point = window_start + offset
-                else:
-                    # Slow the clip down to cover the shot: never loop it back
-                    # to its first frame inside the same shot.
-                    speed = max(0.35, min(1.0, usable / max(0.1, needed)))
-                    free = max(0.0, usable - needed * speed)
-                    offset = free * (local - 1) / max(1, count - 1)
-                    in_point = window_start + offset
-            # The same source can appear in several scenes (discovery falls back
-            # to an already verified clip). Never start two shots on the same
-            # frame: nudge the in-point until it is a genuinely different view.
-            if kind == "footage" and usable > 0.0:
-                points = used_points.setdefault(source, [])
-                free = max(0.0, usable - shot_duration * speed)
-                if free > 0.001:
-                    # A clip standing in for a second scene keeps its shots in
-                    # the back half, so it never replays the frames its first
-                    # scene already showed.
-                    floor = (
-                        free * 0.5
-                        if scene.get("reused_footage_from_scene") is not None
-                        else 0.0
-                    )
-                    span = max(0.1, free - floor + 0.1)
-                    for _ in range(12):
-                        if not any(abs(in_point - other) < 0.75 for other in points):
-                            break
-                        offset = (in_point - window_start - floor) % span
-                        in_point = window_start + max(floor, min(free, floor + offset))
-                points.append(in_point)
-            used_starts[source] = used_starts.get(source, 0) + 1
-
-            motion = MOTIONS[motion_index % len(MOTIONS)]
-            motion_index += 1
-            if not shots:
+            placement = placements.get(local) or {}
+            shot_source = placement.get("source", source)
+            in_point = float(placement.get("in_point", 0.0))
+            speed = float(placement.get("speed", 1.0))
+            source_seconds = float(
+                placement.get("source_seconds", shot_duration * speed)
+            )
+            motion = MOTIONS[(motion_offset + local - 1) % len(MOTIONS)]
+            if scene_index == 1 and local == 1:
                 motion = "push_in"
-            # Alternate shot sizes: a tighter framing on every other shot reads
-            # as intentional editing rather than a frozen camera.
-            punch = 1.06 if (len(shots) % 2 == 1) else 1.0
+            # A real shot-size ladder, cycled per shot inside the scene.
+            punch = SHOT_SIZE_LADDER[(local - 1) % len(SHOT_SIZE_LADDER)]
 
             shot = {
                 "index": len(shots) + 1,
@@ -280,13 +583,14 @@ def plan_shots(
                 "start": round(cursor, 3),
                 "duration": round(shot_duration, 4),
                 "kind": kind,
-                "source": source if kind in ("footage", "reference_image") else None,
+                "source": shot_source if kind in ("footage", "reference_image") else None,
                 "in_point": round(in_point, 3),
+                "source_end": round(in_point + source_seconds, 3),
                 "speed": round(speed, 4),
                 "motion": motion,
                 "punch_in": punch,
                 "fill": fill,
-                "crop_bias": round(bias, 4),
+                "crop_bias": round(_crop_bias_at(scene, in_point), 4),
                 "transition": transition_style if local == 1 and scene_index > 1 else "cut",
             }
             shots.append(shot)
@@ -301,6 +605,7 @@ def plan_shots(
             "visual_seconds": round(visual_frames / float(fps), 3),
             "shots": scene_shot_ids,
             "fill": fill,
+            "sources": sorted({str(item["source"]) for item in scene_sources}) or None,
             "reused_from_scene": scene.get("reused_footage_from_scene"),
         })
 
@@ -314,6 +619,9 @@ def plan_shots(
         "slow_motion_shots": sum(1 for shot in shots if shot["speed"] < 0.999),
         "fit_fill_shots": sum(1 for shot in shots if shot["fill"] == FIT_MODE),
         "cover_fill_shots": sum(1 for shot in shots if shot["fill"] == COVER_MODE),
+        "cutaway_scenes": sum(
+            1 for row in scene_rows if row.get("sources") and len(row["sources"]) > 1
+        ),
         "reused_sources": sorted({
             str(scene.get("media_file"))
             for scene in scenes
@@ -367,25 +675,31 @@ def _run(command, run_command=None):
 
 
 def _motion_expressions(shot, fps):
-    """Zoom/pan expressions for zoompan (``on`` = output frame index)."""
+    """Zoom/pan expressions for zoompan (``on`` = output frame index).
+
+    The shot's ``punch_in`` is its rung on the shot-size ladder and is the
+    *base* zoom of the move, not a multiplier on the travel: a 1.35 detail
+    shot is framed 35% tighter than a 1.00 wide shot for its whole length.
+    """
     frames = max(1, _frames(shot["duration"], fps))
     last = max(1, frames - 1)
-    amount = 0.09 * float(shot.get("punch_in") or 1.0)
+    base = max(1.0, float(shot.get("punch_in") or 1.0))
+    travel = 0.09
     motion = shot.get("motion") or "push_in"
     if motion == "push_in":
-        zoom = f"1+{amount:.4f}*on/{last}"
+        zoom = f"{base:.4f}+{travel:.4f}*on/{last}"
         x = "iw/2-(iw/zoom/2)"
     elif motion == "pull_out":
-        zoom = f"{1.0 + amount:.4f}-{amount:.4f}*on/{last}"
+        zoom = f"{base + travel:.4f}-{travel:.4f}*on/{last}"
         x = "iw/2-(iw/zoom/2)"
     elif motion == "pan_right":
-        zoom = f"{1.0 + amount:.4f}"
+        zoom = f"{base + travel * 0.6:.4f}"
         x = f"(iw-iw/zoom)*(on/{last})"
     elif motion == "pan_left":
-        zoom = f"{1.0 + amount:.4f}"
+        zoom = f"{base + travel * 0.6:.4f}"
         x = f"(iw-iw/zoom)*(1-on/{last})"
     else:  # drift
-        zoom = f"{1.0 + amount * 0.6:.4f}"
+        zoom = f"{base + travel * 0.36:.4f}"
         x = f"(iw-iw/zoom)*(0.5+0.28*(on/{last}-0.5))"
     y = "ih/2-(ih/zoom/2)"
     return zoom, x, y
