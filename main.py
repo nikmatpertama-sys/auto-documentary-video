@@ -6728,7 +6728,17 @@ def analyze_smart_crop(video_path, scene, query, candidate_metadata, source_info
 # stretch of the clip. The vision prompt used to excuse such a frame as part
 # of an "interior sequence" (run #168, scene 5 passed at 0.88 with a sample
 # frame at mean Y 9), so the gate is numeric and runs before any provider.
+#
+# MM18: run #169 showed the flat rule also rejected clips that are simply
+# dark all over (every sample at mean Y ~16 - a night interior, not a black
+# stretch). The local gate now rejects only true black frames (mean Y below
+# VISION_BLACK_LUMA) and the black-stretch pattern - a near-black frame
+# alongside a clearly bright one. A uniformly dark clip keeps its samples
+# between the two thresholds with no bright contrast and is left for the
+# vision providers to judge on relevance.
 VISION_NEAR_BLACK_LUMA = 20.0
+VISION_BLACK_LUMA = 8.0
+VISION_BRIGHT_FRAME_LUMA = 60.0
 
 
 def frame_mean_luma(frame_bytes):
@@ -6758,23 +6768,45 @@ def verify_footage_visually(
     if len(frames) < 2:
         raise VisionResponseError("Visual verification needs at least two usable frames.")
 
-    dark_frames = [
+    measured_lumas = [
         (index + 1, round(value, 1))
         for index, value in enumerate(
             frame_mean_luma(frame) for frame in frames
         )
-        if value is not None and value < VISION_NEAR_BLACK_LUMA
+        if value is not None
     ]
-    if dark_frames:
+    black_frames = [
+        (index, value) for index, value in measured_lumas
+        if value < VISION_BLACK_LUMA
+    ]
+    if black_frames:
         detail = ", ".join(
-            f"frame {index} mean Y {value}" for index, value in dark_frames
+            f"frame {index} mean Y {value}" for index, value in black_frames
         )
         return (
             False,
             0.0,
             "near_black_frame: sampled frame(s) are effectively black "
-            f"({detail}); a clip with a black stretch cannot illustrate "
-            "the narration.",
+            f"({detail}); a clip containing true black frames cannot "
+            "illustrate the narration.",
+            "Local luma gate",
+        )
+    near_black_frames = [
+        (index, value) for index, value in measured_lumas
+        if value < VISION_NEAR_BLACK_LUMA
+    ]
+    brightest = max((value for _index, value in measured_lumas), default=0.0)
+    if near_black_frames and brightest > VISION_BRIGHT_FRAME_LUMA:
+        detail = ", ".join(
+            f"frame {index} mean Y {value}" for index, value in near_black_frames
+        )
+        return (
+            False,
+            0.0,
+            "black_stretch: sampled frame(s) are near-black "
+            f"({detail}) while another frame is bright (mean Y "
+            f"{brightest}); a black stretch inside an otherwise lit clip "
+            "cannot illustrate the narration.",
             "Local luma gate",
         )
 
@@ -8741,6 +8773,46 @@ def fetch_footage(plan):
                 hit["_source_video_info"] = source_video_info
                 scene_analytics.record_download(True)
 
+                # MM17: a clip whose black-free material cannot cover the
+                # scene - even slowed to the edit engine's floor - would put
+                # black frames or stretched footage on screen (run #168,
+                # scene 5). MM18: the gate runs before visual verification -
+                # it is local blackdetect, so a candidate it must reject
+                # never spends vision-provider quota first (run #169, scene
+                # 2 was rejected here only after provider calls).
+                try:
+                    clip_duration = ffprobe_duration(destination)
+                except Exception:
+                    clip_duration = float(hit.get("duration") or 0.0)
+                free_seconds = sum(
+                    end - start
+                    for start, end in footage_black_free_segments(
+                        destination, clip_duration
+                    )
+                )
+                scene_need = estimate_scene_seconds(scene)
+                if scene_need > 0 and free_seconds < scene_need * editor.MIN_SHOT_SPEED:
+                    black_message = (
+                        f"only {free_seconds:.1f}s of black-free material "
+                        f"for a ~{scene_need:.1f}s scene"
+                    )
+                    scene_vision_rejections.append({
+                        "source": hit.get("source"),
+                        "id": hit.get("id"),
+                        "title": hit.get("title"),
+                        "query": query,
+                        "status": "rejected",
+                        "provider": "local black-segment gate",
+                        "confidence": None,
+                        "reason": black_message,
+                    })
+                    print(
+                        f"Scene {i}: candidate rejected by the black-segment "
+                        f"gate ({black_message})."
+                    )
+                    destination.unlink(missing_ok=True)
+                    continue
+
                 if visual_provider_names:
                     candidate_metadata = " | ".join([
                         f"TITLE: {hit.get('title', '')}",
@@ -8809,43 +8881,6 @@ def fetch_footage(plan):
                     ASSET_VISUAL_VERIFIED if confidence is not None else ASSET_UNVERIFIED
                 )
 
-                # MM17: a clip whose black-free material cannot cover the
-                # scene - even slowed to the edit engine's floor - would put
-                # black frames or stretched footage on screen (run #168,
-                # scene 5). Reject it here, before any framing quota is
-                # spent, so the next candidate is tried instead.
-                try:
-                    clip_duration = ffprobe_duration(destination)
-                except Exception:
-                    clip_duration = float(hit.get("duration") or 0.0)
-                free_seconds = sum(
-                    end - start
-                    for start, end in footage_black_free_segments(
-                        destination, clip_duration
-                    )
-                )
-                scene_need = estimate_scene_seconds(scene)
-                if scene_need > 0 and free_seconds < scene_need * editor.MIN_SHOT_SPEED:
-                    black_message = (
-                        f"only {free_seconds:.1f}s of black-free material "
-                        f"for a ~{scene_need:.1f}s scene"
-                    )
-                    scene_vision_rejections.append({
-                        "source": hit.get("source"),
-                        "id": hit.get("id"),
-                        "title": hit.get("title"),
-                        "query": query,
-                        "status": "rejected",
-                        "provider": "local black-segment gate",
-                        "confidence": None,
-                        "reason": black_message,
-                    })
-                    print(
-                        f"Scene {i}: candidate rejected by the black-segment "
-                        f"gate ({black_message})."
-                    )
-                    destination.unlink(missing_ok=True)
-                    continue
 
                 if requires_smart_crop:
                     if not visual_provider_names:

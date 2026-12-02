@@ -74,9 +74,20 @@ class ClipUnusableError(RuntimeError):
 
 # One look for the whole film: slightly richer contrast/saturation and a gentle
 # sharpen after the 9:16 conversion.
+#
+# MM18: the eq contrast pivots at mid-grey, so it pushes shadows DOWN (a
+# borderline-dark frame at luma 41 leaves the grade at 36). The per-segment
+# black checks run on ungraded segments, but the picture master is graded -
+# run #169's scene 2 opened just above blackdetect's threshold and the grade
+# crushed its first 1.46 s under it, so the black was born at assembly, not
+# in any segment or in the cross-fade. The lutyuv floor keeps graded shadows
+# above the blackdetect floor (pix_th 0.10 measures black at luma ~38), so
+# the grade can never manufacture a black stretch out of dark-but-visible
+# footage.
 GRADE_FILTER = (
     "eq=contrast=1.05:saturation=1.06:gamma=0.99,"
-    "unsharp=5:5:0.35:5:5:0.0"
+    "unsharp=5:5:0.35:5:5:0.0,"
+    "lutyuv=y='max(val,44)'"
 )
 
 COVER_MODE = "cover"
@@ -904,11 +915,17 @@ def assemble_film(
     label = "v0"
     offset = 0.0
     for index in range(1, len(scene_files)):
-        offset += max(0.0, durations[index - 1] - transition)
+        # MM18: a cross-fade may never be longer than either neighbour. A
+        # segment shorter than the transition would leave xfade without
+        # real frames on one side of the blend; shortening the fade keeps
+        # every transition frame a mix of the two segments' own pictures
+        # instead of padding the window with black.
+        step = max(0.0, min(transition, durations[index - 1], durations[index]))
+        offset += max(0.0, durations[index - 1] - step)
         next_label = f"x{index}"
         parts.append(
             f"[{label}][v{index}]xfade=transition={transition_style}:"
-            f"duration={transition:.3f}:offset={offset:.3f}[{next_label}]"
+            f"duration={step:.3f}:offset={offset:.3f}[{next_label}]"
         )
         label = next_label
     parts.append(f"[{label}]" + (GRADE_FILTER if grade else "null") + "[out]")
