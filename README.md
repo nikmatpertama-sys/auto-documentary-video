@@ -19,6 +19,65 @@ MM6 details are documented in [`MM6_RELEASE_NOTES.md`](MM6_RELEASE_NOTES.md);
 the MM7 production-failure fixes are in
 [`MM7_RELEASE_NOTES.md`](MM7_RELEASE_NOTES.md).
 
+## MM20 — two-phase pipeline with a human checkpoint
+
+MM20 restructures production around the operator. The monolith flow above
+still exists as the legacy `full` mode; the default flow is now two phases
+with a human edit in between, driven by the GitHub Actions `mode` input
+(`script` / `produce` / `full`).
+
+**Fase A — script (`mm20_script.py`, mode `script`).**
+Topic → research → a draft written to the operator's own master prompt
+([`SCRIPTWRITER_MASTER_PROMPT.md`](SCRIPTWRITER_MASTER_PROMPT.md)): a
+"What if…" hook, at most 250 words including the hook and the exact closing
+comment CTA (*"What would you like to discover next? Let us know in the
+comments!"*), facts marked in the edit layer (**bold** = common fact,
+**bold+underlined** = surprising fact), a MOOD word, per-sentence sources,
+and a sentence-by-sentence visual plan. The draft's claims are fact-checked
+with the same claim verifier the monolith uses, and the run stops at the
+checkpoint: `draft_for_chat.md` (the text the operator edits — their own
+jokes, pantun, signature) plus `draft_package.json` and the clean script.
+
+**Fase B — produce (`mm20_produce.py`, mode `produce`).**
+The operator commits the approved inputs under `mm20_input/`
+(`final_script.txt` required; `draft_package.json`, a voiceover recording
+and `chapters.json` optional) and dispatches mode `produce`. Fase B never
+rewrites the approved text.
+
+- **Voice-over.** The operator's own recording when supplied — transcribed
+  with Groq Whisper purely to align sentence timing; the script text, not
+  the transcript, is subtitled. Without a recording, Speechify-first /
+  Edge-fallback TTS under the monolith's fail-closed policy.
+- **Visual unit = the sentence.** Consecutive sentences that share one
+  visual need form a group; footage is searched per group through the
+  monolith's discovery, vision-verification and licence gates. Fallback
+  ladder per group: exact footage → generic on-topic footage → a real,
+  licensed, vision-verified still (Ken Burns) → sharing the neighbour
+  group's clip. **Code-generated visuals are banned as filler** — Fase B
+  never calls the code-visual fallback and refuses to render one.
+- **Hook.** The film opens on its highest-confidence approved clip under
+  the opening question (overlay text + VO), not on a text card.
+- **Subtitles in the safe zone.** 1–2 lines synced to the VO, positioned
+  clear of the bottom 30% of the frame (FB/YT app shell) and the right
+  action rail; the geometry is computed in `mm20_produce.py` and enforced
+  by QC. Micro-chapter titles from `chapters.json` overlay the footage in
+  the same zone; a closing plate lists the research sources. No channel
+  watermark, no playlist CTA.
+- **Music by MOOD.** A licence-verified track bundled in
+  [`assets/music`](assets/music/LICENSES.md) is looped as the bed with the
+  usual ducking; SFX (whooshes at cuts, hook impact) come from the
+  existing sound-design stage.
+- **QC.** All monolith gates stay fail-closed; MM20 adds sentence-level
+  gates to `qc_report.json` (`mm20` key): share of sentences on moving
+  footage (target ≥ 70%, below → honestly `degraded`), per-sentence
+  relevance, subtitle safe-zone, zero code visuals, sources plate present.
+  The CTA check validates the operator's exact comment CTA instead of the
+  legacy playlist rule (the monolith default is unchanged).
+
+One format contract to know: the render stage keeps the monolith's
+70-second minimum film length, so a final script whose voice-over is
+shorter stops with a clear error rather than shipping a short film.
+
 ## MM11 — the film is edited, not concatenated
 
 A delivered run looked like raw footage with narration on top: one static clip
