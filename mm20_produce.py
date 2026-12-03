@@ -94,6 +94,10 @@ SOURCES_SECONDS = 3.0
 SOURCES_MAX_LISTED = 5
 
 MOVING_FOOTAGE_TARGET = 0.70
+# Fase B renders the operator-approved script verbatim; its length is the
+# operator's editorial choice, so the monolith's 70s format floor does not
+# apply here. This floor only refuses stub renders (broken/empty VO).
+MM20_MIN_VIDEO_DURATION = 20.0
 
 MUSIC_DIR = Path(__file__).with_name("assets") / "music"
 MUSIC_TRACKS = {
@@ -1074,7 +1078,8 @@ def run_produce_phase(script, out_dir, package=None, user_audio=None,
             os.environ["MM20_MUSIC_FILE"] = str(track_path.resolve())
         try:
             main.start_pipeline_stage("mm20_render")
-            main.render(plan, sentence_events, total_duration)
+            main.render(plan, sentence_events, total_duration,
+                        min_duration=MM20_MIN_VIDEO_DURATION)
             main.finish_pipeline_stage()
         finally:
             os.environ.pop("MM20_MUSIC_FILE", None)

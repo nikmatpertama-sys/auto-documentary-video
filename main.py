@@ -11777,10 +11777,14 @@ def render_straight_cuts(plan, spans):
     return base
 
 
-def render(plan, sentence_events, total_duration):
-    if float(total_duration) + 0.001 < MIN_VIDEO_DURATION:
+def render(plan, sentence_events, total_duration, min_duration=None):
+    # min_duration defaults to the monolith format floor. Fase B (MM20)
+    # passes its own floor: the operator approved the script verbatim, so
+    # its length is an editorial choice, not a format violation.
+    floor = MIN_VIDEO_DURATION if min_duration is None else float(min_duration)
+    if float(total_duration) + 0.001 < floor:
         raise RuntimeError(
-            f"Refusing to render a video shorter than {MIN_VIDEO_DURATION:.0f}s."
+            f"Refusing to render a video shorter than {floor:.0f}s."
         )
     # There is deliberately no upper-duration guard: use the complete VO timeline.
     spans = scene_durations(
@@ -11912,10 +11916,10 @@ def render(plan, sentence_events, total_duration):
     PIPELINE_STATE["sound_design"] = bool(sfx_file)
 
     final_duration = ffprobe_duration(final)
-    if final_duration + 0.15 < MIN_VIDEO_DURATION:
+    if final_duration + 0.15 < floor:
         raise RuntimeError(
             f"Rendered file is only {final_duration:.2f}s; "
-            f"the required minimum is {MIN_VIDEO_DURATION:.0f}s."
+            f"the required minimum is {floor:.0f}s."
         )
     if final_duration + 0.20 < total_duration:
         raise RuntimeError(
