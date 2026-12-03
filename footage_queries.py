@@ -33,7 +33,37 @@ STOP_WORDS = {
     "during", "inside", "within", "across", "onto", "up", "down", "out",
     "very", "some", "many", "more", "most", "much", "such", "than", "then",
     "also", "into", "over", "around", "between", "behind", "above", "below",
+    # MM19: question words are sentence openers, never subjects. Without
+    # them the capitalised-phrase fallback turned "How did the tower..."
+    # into a fake entity {"name": "How"} and then searched "How close up".
+    "how", "what", "when", "where", "who", "why", "which", "whom", "whose",
 }
+
+# MM19: words that can never be part of a proper-noun subject in this
+# pipeline. Narration prose leaks them into entity lists ("the tower rose"
+# became the fake entity "Eiffel Tower Rose"); a generic-type entity
+# containing one of them is a sentence fragment, not a subject.
+SPURIOUS_ENTITY_WORDS = frozenset({
+    "how", "what", "when", "where", "who", "why", "which", "whom", "whose",
+    "rose", "rises", "stood", "stands", "became", "began", "begins",
+    "opened", "reached", "grew", "grows", "fell", "falls", "built",
+    "topped", "changed", "held", "claimed", "called", "showed", "used",
+    "made", "took", "went", "came", "gave", "saw", "left", "kept",
+    "brought", "designed", "unveiled", "surpassed", "supported",
+    "expanded", "swayed", "climbed", "flocked",
+})
+
+
+def is_spurious_entity_name(name):
+    """True when a generic-type entity name is prose leakage, not a subject.
+
+    Only ever applied to untyped ("entity") names: a typed entity (person,
+    place, event, ...) is trusted, because its type already says what it is.
+    """
+    words = re.findall(r"[A-Za-z']+", str(name or "").lower())
+    if not words:
+        return True
+    return any(word in SPURIOUS_ENTITY_WORDS for word in words)
 
 # Canonical subject -> search aliases. Deliberately conservative: synonyms only
 # widen the search, they never lower the acceptance bar.
@@ -766,6 +796,10 @@ def detect_entities(text):
         phrase = " ".join(words)
         if phrase.lower() in STOP_WORDS or len(phrase) < 3:
             continue
+        # MM19: a capitalised verb phrase ("Eiffel Tower Rose" from "the
+        # tower rose") is narration prose, not a proper noun.
+        if is_spurious_entity_name(phrase):
+            continue
         canonical = phrase.lower()
         if canonical in claimed_names or any(
             canonical in existing or existing in canonical for existing in claimed
@@ -926,12 +960,16 @@ def _entity_need(entry, period):
             ])[:4],
         })
     else:
+        # MM19: a generic entity gets no invented "close up" query. The old
+        # "{name} close up" turned fake entities into junk searches ("How
+        # close up" pulled NASA gravitational-wave clips); a plain subject
+        # query is the honest search for an untyped subject.
         needs.append({
             "id": "entity:" + entry["canonical"],
             "label": f"Subject: {name}",
             "relation": "the named subject of the scene",
             "queries": _unique([
-                f"{name} close up",
+                f"{name} footage",
                 *entry.get("archive_terms", []),
                 f"{name} {year_hint}".strip(),
             ])[:3],
@@ -1039,9 +1077,16 @@ def build_visual_research_plan(scene, topic="", documentary_context="", language
     if ai_block.get("entities"):
         merged = []
         seen = set()
+        lowered_context = context.lower()
         for entry in ai_block["entities"]:
             key = entry.get("canonical") or entry.get("name", "").lower()
             if key and key not in seen:
+                # MM19: a generic-type AI entity must actually be named in
+                # the scene's own wording (narration, topic or queries).
+                # "Eiffel Tower Rose" never appears as a phrase anywhere in
+                # the scene; the narration only says "the tower rose".
+                if entry.get("type", "entity") == "entity" and key not in lowered_context:
+                    continue
                 seen.add(key)
                 merged.append(entry)
         for entry in entities:
@@ -1222,6 +1267,12 @@ def normalize_visual_research(block):
                 "organization", "event", "entity",
             }:
                 entity_type = "entity"
+            # MM19: the scriptwriter's AI block invents entities out of
+            # narration prose ("How", "Eiffel Tower Rose"). A generic-type
+            # name carrying a question word or a narration verb is dropped
+            # here, so it can never become a search query.
+            if entity_type == "entity" and is_spurious_entity_name(name):
+                continue
             entity = {
                 "name": name,
                 "canonical": name.lower(),

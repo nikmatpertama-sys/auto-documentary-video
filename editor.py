@@ -47,6 +47,12 @@ DEFAULT_MAX_SHOTS = 5
 MIN_SHOT_SECONDS = 1.2
 MAX_SHOTS = 6
 
+# MM19: a single still held longer than this is one frozen shot for the
+# whole stretch (run #171 scene 6: one still, one 28.9s push_in, and the
+# film's worst duplicate cluster). Past it the still is cut into several
+# Ken Burns shots at sentence boundaries, like footage.
+LONG_STILL_SECONDS = 10.0
+
 # Motion vocabulary, cycled deterministically so neighbouring shots differ.
 MOTIONS = ("push_in", "pan_right", "pull_out", "pan_left", "drift")
 
@@ -442,6 +448,11 @@ def plan_shots(
         count = (
             shot_count(scene_duration, shot_seconds, max_shots)
             if kind == "footage"
+            # MM19: a long still is cut into several Ken Burns shots at
+            # sentence boundaries instead of one frozen push_in (run #171
+            # scene 6: 28.9s, one shot). Short stills stay one shot.
+            else shot_count(scene_duration, shot_seconds, max_shots)
+            if kind == "reference_image" and scene_duration > LONG_STILL_SECONDS
             else 1
         )
         bounds = bounds_by_scene.get(scene_index) or bounds_by_scene.get(str(scene_index))
@@ -817,7 +828,10 @@ def render_still_shot(
     still = dict(shot)
     still["speed"] = 1.0
     still["fill"] = FIT_MODE
-    still["motion"] = "push_in"
+    # MM19: keep the motion the edit plan assigned to this shot. The old
+    # code forced every still shot to push_in, so splitting a long still
+    # into several shots still showed one identical move end to end.
+    still["motion"] = shot.get("motion") or "push_in"
     graph = footage_shot_filter(
         still, width=width, height=height, fps=fps, blur_sigma=blur_sigma
     )

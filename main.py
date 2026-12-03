@@ -656,6 +656,10 @@ FOOTAGE_SOURCE_MAX_REQUESTS_PER_RUN = {
     "NASA": 240,
     "Web Search": 80,
     "Google Search": 36,
+    # MM19: Pixabay hit the same fate in run #171 — its fixed 48-request
+    # ceiling was exhausted before scene 6, so its two most relevant
+    # candidates ("eiffel tower sunset", "tour eiffel tourists") were never
+    # downloaded. It now scales with the scene count like the others.
     "Pixabay": 48,
 }
 # MM7: the run budget scales with the script's actual scene count instead of a
@@ -668,6 +672,10 @@ FOOTAGE_SOURCE_PER_SCENE_BUDGET = {
     "NASA": 8,
     "Web Search": 8,
     "Google Search": 3,
+    # MM19: Pixabay was missing here, so configure_footage_budget() never
+    # raised its fixed 48-request ceiling and the last scene starved (run
+    # #171). 8/scene matches NASA's per-scene share.
+    "Pixabay": 8,
 }
 FOOTAGE_SOURCE_REQUEST_CEILING = {
     "Coverr": 30,
@@ -676,6 +684,7 @@ FOOTAGE_SOURCE_REQUEST_CEILING = {
     "NASA": 480,
     "Web Search": 260,
     "Google Search": 90,
+    "Pixabay": 480,
 }
 
 
@@ -8043,6 +8052,141 @@ def visual_readiness_preflight(stage="footage stage", fail_closed=True, probe=Fa
     return readiness
 
 
+def build_visual_failure_reason(
+    *,
+    checked,
+    ranked_total,
+    vision_rejections,
+    license_rejections,
+    download_errors,
+    visual_outage=None,
+    generic_attempted=False,
+):
+    """Explain, truthfully, why a scene got no verified footage.
+
+    MM19: the old text listed only download/licence skips and was cut at 600
+    characters, so plan.json hid all 9 vision rejections of run #171 scene 2
+    (and 17+ of scene 6) and the next diagnosis misread the failure as "no
+    archive footage". The vision verdicts are the evidence that matters most,
+    so they are named here — count plus the distinct reasons — and the string
+    is never truncated.
+    """
+    rejections = list(vision_rejections or [])
+    if not ranked_total:
+        reason = "No candidate passed the metadata relevance filter."
+    elif checked >= min(ranked_total, VISION_CANDIDATE_LIMIT):
+        reason = (
+            f"None of the {checked} candidates checked from "
+            f"{ranked_total} metadata-ranked candidates passed "
+            "visual verification or downloaded successfully."
+        )
+    else:
+        reason = "No candidate could be downloaded and visually verified."
+    if rejections:
+        distinct = []
+        for entry in rejections:
+            text = re.sub(r"\s+", " ", str((entry or {}).get("reason") or "")).strip()
+            if text and text not in distinct:
+                distinct.append(text)
+        reason += (
+            f" {len(rejections)} candidate(s) rejected by visual "
+            f"verification ({checked} checked)"
+        )
+        if distinct:
+            reason += ": " + " | ".join(text[:220] for text in distinct[:3])
+            if len(distinct) > 3:
+                reason += f" (+{len(distinct) - 3} more distinct reason(s))"
+            reason += "."
+    if license_rejections:
+        reason += (
+            f" {len(license_rejections)} candidate(s) rejected "
+            "because their reuse licence could not be confirmed."
+        )
+    if download_errors:
+        reason += " Details: " + " | ".join(str(item) for item in download_errors[:4])
+    if generic_attempted:
+        reason += (
+            " The generic-footage tier was also tried and found no "
+            "acceptable modern subject footage."
+        )
+    if visual_outage:
+        reason = (
+            "Visual verification was unavailable for this scene: "
+            + str(visual_outage)[:500]
+        )
+    return reason
+
+
+# MM19: generic-footage fallback tier (run #171 scene 2). When the strict
+# historic-specific search finds no depiction (9 vision checks, all
+# rejected), a modern shot of the same subject beats a static code visual —
+# but it sits below historic-specific footage and above code visuals, and it
+# is judged against the generic subject, not the 1889 shot.
+GENERIC_FOOTAGE_MAX_NEAR_MISS = 4
+GENERIC_FOOTAGE_MAX_NEW = 4
+PERIOD_MISMATCH_MARKERS = (
+    "modern", "historic", "historical", "period", "era", "century",
+    "illustration", "contemporary", "today", "nowadays", "present-day",
+    "present day",
+)
+_PERIOD_TERM_RE = re.compile(
+    r"\b(1[0-9]{3}|20[0-9]{2})s?\b"
+    r"|\b(1[0-9]|20)th century\b"
+    r"|\b(19|20)[0-9]0s\b"
+    r"|\b(historic|historical|archive|archival|vintage)\b",
+    re.IGNORECASE,
+)
+
+
+def _strip_period_terms(query):
+    """Drop years and period words from a visual query ("... 1889" -> "...")."""
+    cleaned = _PERIOD_TERM_RE.sub(" ", str(query or ""))
+    return re.sub(r"\s+", " ", cleaned).strip(" -")
+
+
+def _is_period_mismatch_rejection(reason):
+    """True when a vision rejection is about the period, not the subject.
+
+    "Modern footage of the Eiffel Tower at sunset, not an 1889
+    illustration" rejects the depiction, not the subject — that candidate
+    is a near-miss for the generic tier. "A gravitational-waves animation"
+    rejects the subject itself and must never be re-checked generically.
+    """
+    lowered = str(reason or "").lower()
+    return any(marker in lowered for marker in PERIOD_MISMATCH_MARKERS)
+
+
+def generic_footage_queries(scene):
+    """Generic subject queries for the fallback tier, or [] when inapplicable.
+
+    Only historic-specific scenes qualify: a scene with no period has no
+    stricter depiction to fall back from, and its strict search already
+    asked for the subject. The queries name the subject itself (entity
+    names from the visual research), so the vision gate judges the clip
+    against "Eiffel Tower" instead of "Eiffel Tower opening ceremony 1889".
+    """
+    research = scene.get("visual_research") or {}
+    if not str(research.get("period") or "").strip():
+        return []
+    primary = str(scene.get("visual_query") or "").strip().lower()
+    queries = []
+    seen = set()
+    for entry in (research.get("entities") or [])[:3]:
+        name = str(entry.get("name") or "").strip()
+        if not name or len(name.split()) > 4:
+            continue
+        key = name.lower()
+        if key == primary or key in seen:
+            continue
+        seen.add(key)
+        queries.append(name)
+    if not queries:
+        stripped = _strip_period_terms(scene.get("visual_query") or "")
+        if stripped and stripped.lower() != primary:
+            queries.append(stripped)
+    return queries[:2]
+
+
 def fetch_footage(plan):
     global ACTIVE_DISCOVERY_ANALYTICS
     VISUAL_FAILOVER_WAIT["used"] = 0.0
@@ -8598,8 +8742,19 @@ def fetch_footage(plan):
         attempt_cursor = 0
         adaptive_search_done = False
         rescue_search_done = False
+        generic_search_done = False
+        generic_queries = set()
         adaptive_retry_queries_used = []
         visual_outage = None
+
+        def verification_scene_for(candidate_query):
+            # MM19: a generic-tier candidate is judged against the generic
+            # subject, not the historic-specific shot. The vision prompt's
+            # primary query is the scene's visual_query, so a shallow copy
+            # carrying the generic query is what relaxes the criterion.
+            if candidate_query in generic_queries:
+                return {**scene, "visual_query": candidate_query}
+            return scene
 
         while True:
             if attempt_cursor >= len(candidate_attempts):
@@ -8697,6 +8852,78 @@ def fetch_footage(plan):
                             candidate_attempts.extend(rescue_batch)
                             continue
                         print(f"Scene {i}: the rescued queries returned no candidate.")
+                if not generic_search_done and selected is None:
+                    generic_search_done = True
+                    generic_candidates = generic_footage_queries(scene)
+                    if generic_candidates:
+                        # MM19: the strict historic-specific search found
+                        # nothing usable; a modern shot of the same subject
+                        # is still real footage of what the narration is
+                        # about, and it beats the static code visual that
+                        # would otherwise cover this scene. The vision gate
+                        # still has to accept it — against the generic
+                        # subject, via verification_scene_for().
+                        scene["generic_footage_tier_attempted"] = True
+                        print(
+                            f"Scene {i}: historic-specific footage exhausted; "
+                            f"trying generic subject footage {generic_candidates}."
+                        )
+                        for generic_index, generic_query in enumerate(generic_candidates):
+                            queries.append(generic_query)
+                            adaptive_retry_queries_used.append(generic_query)
+                            generic_queries.add(generic_query)
+                            collect_query_candidates(
+                                generic_query,
+                                allow_relaxed=True,
+                                include_coverr=(generic_index == 0),
+                            )
+                        ranked = rank_footage_candidates_by_source(
+                            candidates.values(),
+                            prefer_macro=bool(scene.get("wants_macro_footage")),
+                        )
+                        # Near-misses first: candidates the strict gate
+                        # rejected only because the depiction was modern,
+                        # not historic (run #171 scene 2: "modern footage
+                        # of the Eiffel Tower at sunset, not an 1889
+                        # illustration"). They are re-downloaded and
+                        # re-judged against the generic subject; a
+                        # wrong-subject rejection stays rejected.
+                        near_miss_ids = {
+                            f"{entry.get('source')}:{entry.get('id')}"
+                            for entry in scene_vision_rejections
+                            if _is_period_mismatch_rejection(
+                                str(entry.get("reason") or "")
+                            )
+                        }
+                        generic_batch = []
+                        for item in ranked:
+                            if len(generic_batch) >= GENERIC_FOOTAGE_MAX_NEAR_MISS:
+                                break
+                            identity = f"{item[1].get('source')}:{item[1].get('id')}"
+                            if identity in near_miss_ids:
+                                generic_batch.append(item)
+                        untried = [
+                            item for item in ranked
+                            if f"{item[1].get('source')}:{item[1].get('id')}"
+                            not in attempted_candidate_ids
+                        ]
+                        generic_batch.extend(
+                            balance_ranked_footage(
+                                untried, limit=GENERIC_FOOTAGE_MAX_NEW
+                            )
+                        )
+                        if generic_batch:
+                            for item in generic_batch:
+                                attempted_candidate_ids.discard(
+                                    f"{item[1].get('source')}:{item[1].get('id')}"
+                                )
+                            print(
+                                f"Scene {i}: generic tier found "
+                                f"{len(generic_batch)} candidate(s) to check."
+                            )
+                            candidate_attempts.extend(generic_batch)
+                            continue
+                        print(f"Scene {i}: generic tier added no new eligible candidates.")
                 break
 
             score, hit, query, matched, total = candidate_attempts[attempt_cursor]
@@ -8827,7 +9054,7 @@ def fetch_footage(plan):
                         vision_provider
                     ) = verify_footage_visually(
                         destination,
-                        scene,
+                        verification_scene_for(query),
                         query,
                         candidate_metadata
                     )
@@ -8980,7 +9207,7 @@ def fetch_footage(plan):
                             crop_provider,
                         ) = verify_footage_visually(
                             destination,
-                            scene,
+                            verification_scene_for(query),
                             query,
                             candidate_metadata + " | Proposed dynamic crop: " + crop_plan.get("subject", ""),
                             frames_override=cropped_frames,
@@ -9202,50 +9429,22 @@ def fetch_footage(plan):
                     break
 
         if selected is None:
-            if not ranked:
-                reason = (
-                    "No candidate passed the metadata relevance filter."
-                )
-
-            elif checked >= min(
-                len(ranked),
-                VISION_CANDIDATE_LIMIT
-            ):
-                reason = (
-                    f"None of the {checked} candidates checked from "
-                    f"{len(ranked)} metadata-ranked candidates passed "
-                    "visual verification or downloaded successfully."
-                )
-
-            else:
-                reason = (
-                    "No candidate could be downloaded and visually verified."
-                )
-
-            if scene_license_rejections:
-                reason += (
-                    f" {len(scene_license_rejections)} candidate(s) rejected "
-                    "because their reuse licence could not be confirmed."
-                )
-
-            if download_errors:
-                reason += (
-                    " Details: "
-                    + " | ".join(download_errors[:4])
-                )
-
-            if visual_outage:
-                reason = (
-                    "Visual verification was unavailable for this scene: "
-                    + visual_outage[:500]
-                )
+            reason = build_visual_failure_reason(
+                checked=checked,
+                ranked_total=len(ranked),
+                vision_rejections=scene_vision_rejections,
+                license_rejections=scene_license_rejections,
+                download_errors=download_errors,
+                visual_outage=visual_outage,
+                generic_attempted=bool(scene.get("generic_footage_tier_attempted")),
+            )
 
             if ENABLE_CODE_VISUALS:
                 # Tahap 4: this scene is isolated instead of ending the run. No
                 # footage and no diagram is substituted here; the fallback stage
                 # may attach a documented, labelled visual for it.
                 scene["visual_status"] = "unavailable"
-                scene["visual_failure_reason"] = str(reason)[:600]
+                scene["visual_failure_reason"] = reason
                 scene["visual_type"] = "unavailable"
                 if visual_outage:
                     scene["verification_unavailable"] = True
@@ -9273,6 +9472,18 @@ def fetch_footage(plan):
             vision_reason,
             vision_provider,
         ) = selected
+
+        if query in generic_queries:
+            # MM19: disclose the tier on the scene itself. The clip is
+            # verified real footage of the subject — it is not a historic
+            # depiction, and the credits/QC record must say so.
+            scene["generic_footage_tier"] = True
+            scene["generic_footage_query"] = query
+            vision_reason += (
+                " | Accepted under the generic-footage tier: modern "
+                "subject footage, used because no historic-specific "
+                "depiction passed visual verification."
+            )
 
         identity = (
             f"{hit.get('source')}:{hit.get('id')}"
@@ -10907,6 +11118,81 @@ def render_reference_image_scene(scene, duration, output):
     return output
 
 
+def _record_reference_image_verifications(plan, records):
+    """Fold accepted reference stills into footage_verification.json.
+
+    The footage stage wrote that report before the reference-image stage
+    ran, so a scene whose only visual is an accepted still has no entry
+    there at all (run #171 scene 6). Without an entry the report's
+    approved/unverified counts understate the film. A failure here must
+    never break the render, so every step is guarded.
+    """
+    try:
+        path = Path("footage_verification.json")
+        if not path.is_file():
+            return
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        scenes = payload.get("scenes")
+        if not isinstance(scenes, list):
+            return
+        plan_scenes = list((plan or {}).get("scenes") or [])
+        for record in records or []:
+            try:
+                index = int(record.get("scene"))
+            except (TypeError, ValueError):
+                continue
+            if not 1 <= index <= len(plan_scenes):
+                continue
+            scene = plan_scenes[index - 1]
+            verification = scene.get("visual_verification") or {}
+            if verification.get("status") != "approved":
+                continue
+            license_info = scene.get("license_info") or {}
+            entry = {
+                "scene": index,
+                "narration": scene.get("narration", ""),
+                "visual_query": scene.get("visual_query", ""),
+                "accepted": {
+                    "source": record.get("source"),
+                    "id": record.get("title"),
+                    "title": record.get("title"),
+                    "page_url": record.get("page_url", ""),
+                    "file_url": record.get("image_url", ""),
+                    "media_file": scene.get("media_file", ""),
+                    "license": license_info,
+                },
+                "visual_research": scene.get("visual_research", {}),
+                "credit": footage_license.credit_record({**scene, "scene": index}),
+                "verification": verification,
+                "rejected_candidates": [],
+                "license_rejections": [],
+                "queries_tried": [scene.get("visual_query", "")],
+                "reference_image": True,
+            }
+            existing = next(
+                (
+                    item for item in scenes
+                    if isinstance(item, dict) and item.get("scene") == index
+                ),
+                None,
+            )
+            if existing is not None:
+                scenes[scenes.index(existing)] = entry
+            else:
+                scenes.append(entry)
+        payload["unverified_scenes"] = [
+            item["scene"] for item in scenes
+            if isinstance(item, dict)
+            and (item.get("verification") or {}).get("status") != "approved"
+        ]
+        payload["approved_scenes"] = len(scenes) - len(payload["unverified_scenes"])
+        path.write_text(
+            json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8"
+        )
+    except Exception as exc:
+        print(f"Reference image verification report warning: {str(exc)[:200]}")
+
+
 def attach_reference_images(plan, limit_per_scene=4):
     """Give scenes that would be a generated diagram a real, credited picture.
 
@@ -11000,12 +11286,49 @@ def attach_reference_images(plan, limit_per_scene=4):
             f"{reference_media.attribution(entry)}"
         )
         scene["credit"] = reference_media.attribution(entry)
+        # MM19: a vision-accepted still is verified footage, not an
+        # unverified fallback. Record the verdict and the licence on the
+        # scene in the same shape the footage stage uses, so QC (which reads
+        # plan.json) counts it. Run #171 scene 6 was accepted at 0.93 with
+        # a confirmed CC BY 2.0 licence, yet QC listed it unverified and
+        # unconfirmed because these records were never written.
+        license_info = footage_license.resolve_license({
+            **entry,
+            "url": entry.get("image_url") or entry.get("image_fallback_url") or "",
+        })
+        scene["license_info"] = license_info
+        scene["license_reuse_confirmed"] = bool(license_info.get("reuse_allowed"))
+        scene["visual_verification"] = {
+            "status": "approved",
+            "visual_status": "reference_image",
+            "method": f"{provider} Vision",
+            "provider": provider,
+            "confidence": confidence,
+            "reason": str(reason)[:400],
+            "query": queries[0] if queries else "",
+            "frames": [],
+            "frame_count": 0,
+            "rejected_candidates": 0,
+        }
         attached += 1
     if manifest:
         try:
             reference_media.write_manifest(manifest, str(OUT / "reference_images.json"))
         except Exception as exc:
             print(f"Reference image manifest warning: {str(exc)[:200]}")
+    if attached:
+        # MM19: plan.json was last written at the end of the footage stage,
+        # before this stage ran — so QC never saw the accepted still at all
+        # (run #171: plan.json scene 6 still said visual_type unavailable).
+        # Rewrite it now, and refresh footage_verification.json the same
+        # way, so both reports agree the still is verified and licensed.
+        try:
+            Path("plan.json").write_text(
+                json.dumps(plan, indent=2, ensure_ascii=False), encoding="utf-8"
+            )
+        except Exception as exc:
+            print(f"Reference image plan.json warning: {str(exc)[:200]}")
+        _record_reference_image_verifications(plan, manifest)
     if attached:
         print(f"Reference images: {attached} scene(s) now use a credited still instead of a diagram.")
     return {"attached": attached, "checked": checked}
