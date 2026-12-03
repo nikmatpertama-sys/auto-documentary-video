@@ -434,7 +434,11 @@ def generate_script_package(topic, research_data, attempts=2):
                 "\n\nPERBAIKAN WAJIB dari percobaan sebelumnya:\n" + feedback
                 + "\nTulis ulang naskah dari awal dan patuhi seluruh ketentuan."
             )
-        raw_text, provider = main.call_json_with_providers(
+        # The master prompt's contract is a sectioned TEXT document, so this
+        # must go through the text-mode provider call: the JSON helper's
+        # system prompt forces a JSON object, which the section parser
+        # (correctly) reads as an empty draft (production run 47144019001).
+        raw_text, provider = main.call_text_with_providers(
             prompt, label="MM20 script draft"
         )
         package = parse_script_package(raw_text)
@@ -459,6 +463,14 @@ def generate_script_package(topic, research_data, attempts=2):
         last_problems = problems
         feedback = "\n".join(f"- {problem}" for problem in problems)
         print(f"MM20 script draft attempt {attempt} rejected: {feedback}")
+        # Diagnosability: the validation problems alone do not show what the
+        # provider actually answered (a JSON object, an apology, an empty
+        # reply all parse to the same empty draft). Log the head of the raw
+        # reply so the next failure is readable from the log, not guessed.
+        print(
+            "MM20 script draft raw reply (first 500 chars): "
+            + repr(str(raw_text or "")[:500])
+        )
     raise RuntimeError(
         "The script draft could not satisfy the contract after "
         f"{attempts} attempt(s): " + "; ".join(last_problems)

@@ -144,7 +144,7 @@ class GenerationTests(unittest.TestCase):
             calls["count"] += 1
             return (bad if calls["count"] == 1 else SAMPLE_ANSWER), "MockProvider"
 
-        with mock.patch.object(phase_a.main, "call_json_with_providers", fake_call), \
+        with mock.patch.object(phase_a.main, "call_text_with_providers", fake_call), \
                 mock.patch.object(phase_a.main, "analyse_script_claims",
                                   return_value={"claims": [], "non_factual": [],
                                                 "provider": "mock", "error": None}):

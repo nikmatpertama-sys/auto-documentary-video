@@ -1620,7 +1620,21 @@ def is_reasoning_model(model):
     )
 
 
-def call_openai_compatible(provider, api_key, model, prompt):
+JSON_SYSTEM_PROMPT = (
+    "You are an expert documentary writer and visual producer. "
+    "Follow the requested schema exactly. "
+    "Return only one valid JSON object, with no markdown."
+)
+
+TEXT_SYSTEM_PROMPT = (
+    "You are an expert documentary writer and visual producer. "
+    "Follow the user's instructions exactly. "
+    "Return only the document requested, with no preamble, "
+    "commentary, or markdown code fences."
+)
+
+
+def call_openai_compatible(provider, api_key, model, prompt, raw_text=False):
     if provider == "Groq":
         url = (
             "https://api.groq.com/openai/v1/chat/completions"
@@ -1652,11 +1666,7 @@ def call_openai_compatible(provider, api_key, model, prompt):
             "messages": [
                 {
                     "role": "system",
-                    "content": (
-                        "You are an expert documentary writer and visual "
-                        "producer. Follow the requested schema exactly. "
-                        "Return only one valid JSON object, with no markdown."
-                    ),
+                    "content": TEXT_SYSTEM_PROMPT if raw_text else JSON_SYSTEM_PROMPT,
                 },
                 {
                     "role": "user",
@@ -1704,8 +1714,15 @@ def call_openai_compatible(provider, api_key, model, prompt):
 
         choice = (data.get("choices") or [{}])[0] or {}
         finish_reason = str(choice.get("finish_reason") or "")
+        content = (choice.get("message") or {}).get("content")
+        if raw_text and finish_reason != "length":
+            return str(content or "")
         try:
-            return extract_json_object((choice.get("message") or {}).get("content"))
+            if raw_text:
+                # Only reachable when the reply was cut off (finish "length"):
+                # fall into the same one-more-ask recovery as a truncated JSON.
+                raise ValueError("the reply was cut off by the output limit")
+            return extract_json_object(content)
         except Exception as exc:
             if finish_reason == "length" and attempt == 1:
                 # The reply was cut off by the output limit, not answered badly.
@@ -1718,8 +1735,9 @@ def call_openai_compatible(provider, api_key, model, prompt):
                 user_prompt = (
                     prompt
                     + "\n\nIMPORTANT: your previous reply was cut off by the "
-                    "output token limit and was unusable. Return the complete JSON "
-                    "object this time and keep every narration sentence short."
+                    "output token limit and was unusable. Return the complete "
+                    + ("document" if raw_text else "JSON object")
+                    + " this time and keep every narration sentence short."
                 )
                 continue
             raise RuntimeError(
@@ -1730,11 +1748,17 @@ def call_openai_compatible(provider, api_key, model, prompt):
     raise RuntimeError(f"{provider} returned no usable response.")
 
 
-def call_gemini(api_key, model, prompt):
+def call_gemini(api_key, model, prompt, raw_text=False):
     url = (
         "https://generativelanguage.googleapis.com/v1beta/models/"
         f"{model}:generateContent"
     )
+
+    generation_config = {"temperature": 0.55}
+    if not raw_text:
+        # JSON mode pins the response MIME type; text mode must not, or the
+        # model answers a sectioned-document prompt with a JSON object.
+        generation_config["responseMimeType"] = "application/json"
 
     payload = {
         "contents": [
@@ -1744,10 +1768,7 @@ def call_gemini(api_key, model, prompt):
                 ]
             }
         ],
-        "generationConfig": {
-            "responseMimeType": "application/json",
-            "temperature": 0.55,
-        },
+        "generationConfig": generation_config,
     }
 
     response = post_with_transient_retry(
@@ -1768,9 +1789,8 @@ def call_gemini(api_key, model, prompt):
     data = response.json()
 
     try:
-        return extract_json_object(
-            data["candidates"][0]["content"]["parts"][0]["text"]
-        )
+        text = data["candidates"][0]["content"]["parts"][0]["text"]
+        return str(text or "") if raw_text else extract_json_object(text)
 
     except Exception as exc:
         raise RuntimeError(
@@ -1779,7 +1799,7 @@ def call_gemini(api_key, model, prompt):
         ) from exc
 
 
-def call_cloudflare_chat(api_token, account_id, model, prompt):
+def call_cloudflare_chat(api_token, account_id, model, prompt, raw_text=False):
     """Use Cloudflare Workers AI's OpenAI-compatible chat endpoint."""
     url = (
         "https://api.cloudflare.com/client/v4/accounts/"
@@ -1794,7 +1814,7 @@ def call_cloudflare_chat(api_token, account_id, model, prompt):
         "messages": [
             {
                 "role": "system",
-                "content": (
+                "content": TEXT_SYSTEM_PROMPT if raw_text else (
                     "You are an expert documentary writer and visual producer. "
                     "Follow the requested schema exactly. Return only one valid JSON object."
                 ),
@@ -1819,7 +1839,8 @@ def call_cloudflare_chat(api_token, account_id, model, prompt):
         )
     try:
         data = response.json()
-        return extract_json_object(data["choices"][0]["message"]["content"])
+        content = data["choices"][0]["message"]["content"]
+        return str(content or "") if raw_text else extract_json_object(content)
     except Exception as exc:
         raise RuntimeError(
             f"Cloudflare AI returned an unreadable response: {exc}; "
@@ -1833,29 +1854,50 @@ def call_json_with_providers(prompt, label="auxiliary request"):
     Used by the fact-check and script-repair stages. Routes are rebuilt each call
     so quota-aware ranking and key rotation still apply.
     """
+    return _call_with_providers(prompt, label, raw_text=False)
+
+
+def call_text_with_providers(prompt, label="text request"):
+    """Ask any available free provider for one plain-text document.
+
+    Same quota-aware routes as the JSON helper, but every provider is called
+    in text mode: no JSON-forcing system prompt and no JSON response MIME
+    type, and the model's raw reply is returned unparsed. Used by stages
+    whose contract is a formatted document rather than a JSON object
+    (the MM20 Fase A master prompt).
+    """
+    return _call_with_providers(prompt, label, raw_text=True)
+
+
+def _call_with_providers(prompt, label, raw_text=False):
     routes = []
     for key_index, api_key in enumerate(GROQ_KEYS, 1):
         routes.append(_quota_route(
             "Groq", f"Groq key {key_index}", api_key,
-            lambda api_key=api_key: call_openai_compatible("Groq", api_key, GROQ_MODEL, prompt),
+            lambda api_key=api_key: call_openai_compatible(
+                "Groq", api_key, GROQ_MODEL, prompt, raw_text=raw_text
+            ),
         ))
     for key_index, api_key in enumerate(OPENROUTER_KEYS, 1):
         routes.append(_quota_route(
             "OpenRouter", f"OpenRouter key {key_index}", api_key,
-            lambda api_key=api_key: call_openai_compatible("OpenRouter", api_key, OPENROUTER_MODEL, prompt),
+            lambda api_key=api_key: call_openai_compatible(
+                "OpenRouter", api_key, OPENROUTER_MODEL, prompt, raw_text=raw_text
+            ),
             model=OPENROUTER_MODEL,
         ))
     for key_index, api_key in enumerate(GEMINI_KEYS, 1):
         routes.append(_quota_route(
             "Gemini", f"Gemini key {key_index}", api_key,
-            lambda api_key=api_key: call_gemini(api_key, MODEL, prompt),
+            lambda api_key=api_key: call_gemini(api_key, MODEL, prompt, raw_text=raw_text),
             route_id=f"Gemini::{QuotaAwareRouter.fingerprint(api_key)}",
         ))
     for key_index, credentials in enumerate(CLOUDFLARE_CREDENTIALS, 1):
         routes.append(_quota_route(
             "Cloudflare", f"Cloudflare AI key pair {key_index}", credentials["token"],
             lambda credentials=credentials: call_cloudflare_chat(
-                credentials["token"], credentials["account_id"], CLOUDFLARE_CHAT_MODEL, prompt
+                credentials["token"], credentials["account_id"], CLOUDFLARE_CHAT_MODEL,
+                prompt, raw_text=raw_text
             ),
             account_id=credentials["account_id"],
         ))
