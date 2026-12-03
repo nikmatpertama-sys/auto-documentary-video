@@ -422,6 +422,7 @@ def run_qc(
     build_sheets=True,
     sample_interval=SAMPLE_INTERVAL_SECONDS,
     key_timestamps=None,
+    closing_cta_text=None,
 ):
     """Evaluate the finished file. Critical problems raise RuntimeError."""
     media = probe_media(final_path)
@@ -466,11 +467,22 @@ def run_qc(
     )
     add("has_audio_track", media["has_audio"], "audio stream present" if media["has_audio"] else "no audio stream")
     # MM7.5: narration length is not a rule; the closing CTA is.
-    add(
-        "script_ends_with_cta",
-        script_cta.ends_with_cta(script),
-        script_cta.last_sentence(script)[:160] or "no closing sentence",
-    )
+    # MM20: the two-phase format closes with the operator's exact comment CTA
+    # instead of the playlist CTA. When the caller supplies that text, the
+    # check validates it verbatim; the monolith default is unchanged.
+    if closing_cta_text:
+        normalised_script = " ".join(script.split())
+        add(
+            "script_ends_with_cta",
+            normalised_script.endswith(str(closing_cta_text).strip()),
+            "ends with the MM20 comment CTA: " + str(closing_cta_text)[:120],
+        )
+    else:
+        add(
+            "script_ends_with_cta",
+            script_cta.ends_with_cta(script),
+            script_cta.last_sentence(script)[:160] or "no closing sentence",
+        )
     add(
         "captions_present",
         caption_events > 0,

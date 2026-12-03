@@ -18,6 +18,7 @@ be unit tested without any API credentials.
 from __future__ import annotations
 
 import json
+import os
 import re
 import subprocess
 from pathlib import Path
@@ -387,6 +388,31 @@ def build_music_bed(duration: float, output_path, run_command=None, ffmpeg_binar
     duration = max(0.5, float(duration))
     output = Path(output_path)
     output.parent.mkdir(parents=True, exist_ok=True)
+    # MM20: when the produce phase selects a bundled, licence-verified mood
+    # track (assets/music, see its LICENSES.md), loop that recording instead
+    # of synthesising the pad. The env hook keeps the monolith default —
+    # the local synthesis — untouched when no track is selected.
+    track = os.getenv("MM20_MUSIC_FILE", "").strip()
+    if track and Path(track).is_file():
+        fade = min(2.0, max(0.5, duration / 12.0))
+        command = [
+            ffmpeg_binary, "-y",
+            "-stream_loop", "-1", "-i", track,
+            "-t", f"{duration:.3f}",
+            "-af", (
+                "highpass=f=30,"
+                f"afade=t=in:st=0:d={fade:.2f},"
+                f"afade=t=out:st={max(0.0, duration - fade):.2f}:d={fade:.2f}"
+            ),
+            "-ac", "2", "-ar", "48000",
+            "-c:a", "pcm_s16le",
+            str(output),
+        ]
+        if run_command is not None:
+            run_command(command)
+        else:
+            subprocess.run(command, check=True, capture_output=True, text=True)
+        return output
     left = music_bed_expression(0)
     right = music_bed_expression(1)
     command = [
