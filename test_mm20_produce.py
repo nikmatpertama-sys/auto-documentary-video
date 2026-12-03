@@ -78,6 +78,19 @@ class GroupingTests(unittest.TestCase):
         self.assertEqual(plan["mm20"]["sentence_count"], len(SENTENCES))
         self.assertEqual(len(plan["mm20"]["sources"]), len(SENTENCES))
 
+    def test_sources_plate_excludes_no_claim_markers(self):
+        package = package_for(SENTENCES)
+        package["sentences"][1]["source_name"] = "No factual claim (CTA)."
+        package["sentences"][1]["source_url"] = ""
+        package["sentences"][3]["source_name"] = "No factual claim (opinion)."
+        package["sentences"][3]["source_url"] = ""
+        plan = produce.build_plan(SCRIPT, package=package)
+        sources = plan["mm20"]["sources"]
+        self.assertEqual(len(sources), len(SENTENCES) - 2)
+        self.assertTrue(all(source["url"] for source in sources))
+        self.assertFalse(any("No factual claim" in source["name"]
+                             for source in sources))
+
     def test_script_without_exact_cta_is_rejected(self):
         with self.assertRaises(RuntimeError):
             produce.build_plan("What if it rained upward? Nobody knows.")

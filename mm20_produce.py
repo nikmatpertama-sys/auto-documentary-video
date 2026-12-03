@@ -243,8 +243,14 @@ def build_plan(script, package=None, title=None, mood=None, chapters=None):
     for record in (package or {}).get("sentences", []):
         name = str(record.get("source_name") or "").strip()
         url = str(record.get("source_url") or "").strip()
-        key = url or name
-        if key and key not in seen:
+        if not url:
+            # Sentences without a factual claim carry a marker in
+            # source_name ("No factual claim (CTA)." etc.) and no URL;
+            # those markers are not sources and must never reach the
+            # closing sources plate.
+            continue
+        key = url
+        if key not in seen:
             seen.add(key)
             sources.append({"name": name, "url": url})
     plan = {
