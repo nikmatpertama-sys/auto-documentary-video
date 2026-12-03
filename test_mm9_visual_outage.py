@@ -205,13 +205,22 @@ class FramingAndQueryTests(unittest.TestCase):
         self.assertIn("A requested action or behaviour is a bonus", source)
         self.assertIn("video-game footage", source)
 
-    def test_the_scriptwriter_prompt_forbids_camera_words_in_queries(self):
+    def test_the_scriptwriter_prompt_is_the_operators_mm20_prompt(self):
+        # MM20: the master prompt file now holds the operator's own revised
+        # script prompt (user decision 2026-12-03). The old scene/JSON prompt
+        # contract is superseded; Fase A (mm20_script.py) parses this format.
         prompt = Path(__file__).with_name("SCRIPTWRITER_MASTER_PROMPT.md").read_text(
             encoding="utf-8"
         )
-        self.assertIn("never how it is filmed", prompt)
-        self.assertIn("call to action", prompt)
-        self.assertIn("no camera or shot-type wording", prompt)
+        self.assertIn("What if", prompt)
+        self.assertIn(
+            "What would you like to discover next? Let us know in the comments!",
+            prompt,
+        )
+        self.assertIn("250 kata", prompt)
+        self.assertIn("SENTENCE & VISUAL PLAN", prompt)
+        self.assertIn("[[TOPIC]]", prompt)
+        self.assertIn("[[RESEARCH_BRIEF]]", prompt)
 
     def test_groq_json_requests_stay_under_the_free_tier_output_cap(self):
         source = inspect.getsource(main._verify_with_openai_compatible_vision)
