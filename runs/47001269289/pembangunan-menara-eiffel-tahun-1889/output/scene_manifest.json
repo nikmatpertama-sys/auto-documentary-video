@@ -1,0 +1,2157 @@
+{
+  "project_id": "Pembangunan Menara Eiffel tahun 1889",
+  "title": "How the Eiffel Tower Rose in 1889",
+  "topic": "",
+  "created_at": "2026-12-03T00:22:15.364026+00:00",
+  "updated_at": "2026-12-03T01:07:32.508693+00:00",
+  "version": 1,
+  "output_dir": "output",
+  "manifest_path": "output/scene_manifest.json",
+  "scenes": [
+    {
+      "narration": "What if a single iron lattice could change the world?",
+      "visual_query": "Eiffel Tower silhouette at sunset",
+      "visual_queries": [
+        "Eiffel Tower silhouette at sunset",
+        "Eiffel Tower illuminated at night"
+      ],
+      "source_label": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Eiffel_Tower",
+      "visual_research": {
+        "subject": "Eiffel Tower silhouette",
+        "action": "tower outlined against sky",
+        "environment": "Paris skyline",
+        "alternatives": [
+          "tower lit with lights at night"
+        ],
+        "keywords": [
+          "Eiffel Tower",
+          "silhouette"
+        ],
+        "disambiguation": [
+          "not a model, not a drawing"
+        ],
+        "negative_terms": [
+          "cartoon",
+          "diagram"
+        ],
+        "entities": [
+          {
+            "name": "Eiffel Tower",
+            "canonical": "eiffel tower",
+            "type": "object",
+            "matched": "eiffel tower",
+            "aliases": [
+              "Eiffel Tower"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          }
+        ]
+      },
+      "visual_type": "footage",
+      "sentence_start": 0,
+      "sentence_end": 0,
+      "project_id": "Pembangunan Menara Eiffel tahun 1889",
+      "scene_id": "scene-bd9fc9730e15",
+      "scene_number": 1,
+      "order": 1,
+      "index": 0,
+      "status": "pending",
+      "content": {
+        "narration": "What if a single iron lattice could change the world?",
+        "voiceover_range": {
+          "start": null,
+          "end": null
+        },
+        "visual_need": "Eiffel Tower silhouette at sunset",
+        "visual_target": null,
+        "factual_context": null,
+        "visual_queries": [
+          "Eiffel Tower silhouette at sunset",
+          "Eiffel Tower illuminated at night"
+        ],
+        "visual_research": {
+          "scene": null,
+          "subject": "Eiffel Tower silhouette",
+          "entities": [
+            {
+              "name": "How",
+              "canonical": "how",
+              "type": "entity",
+              "matched": "how",
+              "position": 0,
+              "aliases": [
+                "How"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            },
+            {
+              "name": "Eiffel Tower Rose",
+              "canonical": "eiffel tower rose",
+              "type": "entity",
+              "matched": "eiffel tower rose",
+              "position": 8,
+              "aliases": [
+                "Eiffel Tower Rose"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            },
+            {
+              "name": "Eiffel Tower",
+              "canonical": "eiffel tower",
+              "type": "object",
+              "matched": "eiffel tower",
+              "aliases": [
+                "Eiffel Tower"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            }
+          ],
+          "action": "tower outlined against sky",
+          "environment": "Paris skyline",
+          "period": "1880s",
+          "period_terms": [
+            "1887",
+            "1880s",
+            "1880s archive footage"
+          ],
+          "shot_types": [
+            "wide"
+          ],
+          "needs": [
+            {
+              "id": "entity:how",
+              "label": "Subject: How",
+              "relation": "the named subject of the scene",
+              "queries": [
+                "How close up",
+                "How 1887"
+              ]
+            },
+            {
+              "id": "entity:eiffel tower rose",
+              "label": "Subject: Eiffel Tower Rose",
+              "relation": "the named subject of the scene",
+              "queries": [
+                "Eiffel Tower Rose close up",
+                "Eiffel Tower Rose 1887"
+              ]
+            },
+            {
+              "id": "entity:eiffel tower",
+              "label": "Subject: Eiffel Tower",
+              "relation": "the named subject of the scene",
+              "queries": [
+                "Eiffel Tower close up",
+                "Eiffel Tower 1887"
+              ]
+            },
+            {
+              "id": "action:invent",
+              "label": "Visible action: invent",
+              "relation": "what is happening in the scene, shown as an action",
+              "queries": [
+                "Eiffel Tower silhouette invent",
+                "workshop inventor tools",
+                "engineering drawing workshop"
+              ]
+            },
+            {
+              "id": "environment",
+              "label": "Setting: Paris skyline",
+              "relation": "the environment around the scene's subject",
+              "queries": [
+                "Paris skyline wide shot",
+                "Paris skyline documentary footage"
+              ]
+            },
+            {
+              "id": "period_archive",
+              "label": "Period material: 1880s",
+              "relation": "archival material from the narrated period",
+              "queries": [
+                "Eiffel Tower silhouette 1880s archive",
+                "1880s archive footage"
+              ]
+            },
+            {
+              "id": "alternatives",
+              "label": "Factually related alternatives",
+              "relation": "different shots that still illustrate the same narration",
+              "queries": [
+                "tower lit with lights at night"
+              ]
+            }
+          ],
+          "keywords": [
+            "Eiffel Tower",
+            "silhouette",
+            "How",
+            "Eiffel Tower Rose",
+            "eiffel",
+            "tower",
+            "sunset"
+          ],
+          "disambiguation": [
+            "not a model, not a drawing"
+          ],
+          "negative_terms": [
+            "cartoon",
+            "diagram",
+            "animation",
+            "cgi",
+            "illustration",
+            "slideshow",
+            "logo",
+            "meme",
+            "video game",
+            "green screen",
+            "template"
+          ],
+          "alternatives": [
+            "Eiffel Tower silhouette at sunset",
+            "Eiffel Tower illuminated at night",
+            "tower lit with lights at night"
+          ],
+          "source_preference": [
+            "Wikimedia Commons",
+            "Internet Archive",
+            "Openverse"
+          ],
+          "language": "en"
+        }
+      },
+      "discovery": {
+        "query_plan": [],
+        "providers": [],
+        "candidates": [],
+        "metadata": {},
+        "sources": []
+      },
+      "asset": {
+        "path": "output/footage/scene_01.mp4",
+        "hash": "bc02b59b4fc972d134d11f3b928d5aaeb9cfc232129f12c8e37b48d508aebfd2",
+        "duration": null,
+        "resolution": null,
+        "format": null,
+        "license": {
+          "status": "confirmed",
+          "name": "Creative Commons Attribution",
+          "url": "https://creativecommons.org/licenses/by/4.0/",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Eiffel_Tower_shortly_before_the_New_Year.webm",
+          "provider": "Wikimedia Commons",
+          "provider_host": "commons.wikimedia.org",
+          "evidence": "CC BY-SA 4.0",
+          "attribution_required": true,
+          "attribution_text": "File:Eiffel Tower shortly before the New Year.webm, Yann Forget, Wikimedia Commons, Creative Commons Attribution",
+          "reuse_allowed": true,
+          "commercial_use": true,
+          "modifications_allowed": true,
+          "family": "creative_commons",
+          "verification_status": "license_verified",
+          "credit": {
+            "source": "Wikimedia Commons",
+            "creator": "Yann Forget",
+            "title": "File:Eiffel Tower shortly before the New Year.webm",
+            "page_url": "https://commons.wikimedia.org/wiki/File:Eiffel_Tower_shortly_before_the_New_Year.webm",
+            "direct_url": "https://upload.wikimedia.org/wikipedia/commons/9/95/Eiffel_Tower_shortly_before_the_New_Year.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "license_name": "Creative Commons Attribution",
+            "license_url": "https://creativecommons.org/licenses/by/4.0/",
+            "attribution": "File:Eiffel Tower shortly before the New Year.webm, Yann Forget, Wikimedia Commons, Creative Commons Attribution",
+            "requires_attribution": true,
+            "verification_status": "license_verified",
+            "commercial_use": true,
+            "modifications_allowed": true
+          },
+          "checked": true,
+          "notes": "Explicit reusable licence named by the source."
+        },
+        "attribution": null,
+        "source": "Wikimedia Commons",
+        "source_url": "https://en.wikipedia.org/wiki/Eiffel_Tower"
+      },
+      "verification": {
+        "status": "visual_verified",
+        "confidence": null,
+        "model": null,
+        "checked_at": null,
+        "evidence": null
+      },
+      "reframing": {
+        "method": null,
+        "crop_trajectory": null,
+        "bounding_boxes": null,
+        "fallback": null,
+        "validation_status": "not_required"
+      },
+      "timeline": {
+        "position": null,
+        "in_point": null,
+        "out_point": null,
+        "duration": null,
+        "voiceover_alignment": null,
+        "subtitle_timing": null,
+        "audio_placement": null
+      },
+      "diagnostics": {
+        "production_status": "pending",
+        "attempts": 0,
+        "last_error": null,
+        "recovery": null,
+        "updated_at": "2026-12-03T01:07:32.508626+00:00"
+      },
+      "created_at": "2026-12-03T00:22:15.364157+00:00",
+      "updated_at": "2026-12-03T01:07:32.508624+00:00",
+      "media_file": "output/footage/scene_01.mp4",
+      "visual_status": "visual_verified",
+      "crop_status": "not_required",
+      "selected_footage_source": "Wikimedia Commons",
+      "license_info": {
+        "status": "confirmed",
+        "name": "Creative Commons Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Eiffel_Tower_shortly_before_the_New_Year.webm",
+        "provider": "Wikimedia Commons",
+        "provider_host": "commons.wikimedia.org",
+        "evidence": "CC BY-SA 4.0",
+        "attribution_required": true,
+        "attribution_text": "File:Eiffel Tower shortly before the New Year.webm, Yann Forget, Wikimedia Commons, Creative Commons Attribution",
+        "reuse_allowed": true,
+        "commercial_use": true,
+        "modifications_allowed": true,
+        "family": "creative_commons",
+        "verification_status": "license_verified",
+        "credit": {
+          "source": "Wikimedia Commons",
+          "creator": "Yann Forget",
+          "title": "File:Eiffel Tower shortly before the New Year.webm",
+          "page_url": "https://commons.wikimedia.org/wiki/File:Eiffel_Tower_shortly_before_the_New_Year.webm",
+          "direct_url": "https://upload.wikimedia.org/wikipedia/commons/9/95/Eiffel_Tower_shortly_before_the_New_Year.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "license_name": "Creative Commons Attribution",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/",
+          "attribution": "File:Eiffel Tower shortly before the New Year.webm, Yann Forget, Wikimedia Commons, Creative Commons Attribution",
+          "requires_attribution": true,
+          "verification_status": "license_verified",
+          "commercial_use": true,
+          "modifications_allowed": true
+        },
+        "checked": true,
+        "notes": "Explicit reusable licence named by the source."
+      }
+    },
+    {
+      "narration": "In 1889 Paris unveiled a towering marvel for the Exposition Universelle, a structure that would become the Iron Lady of the Seine.",
+      "visual_query": "Crowds entering Eiffel Tower entrance 1889 illustration",
+      "visual_queries": [
+        "Historic illustration of Eiffel Tower opening ceremony",
+        "Vintage photograph of visitors at Eiffel Tower base"
+      ],
+      "source_label": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Eiffel_Tower",
+      "visual_research": {
+        "subject": "historic crowd at Eiffel Tower",
+        "action": "people gathering and entering",
+        "environment": "Champ de Mars grounds",
+        "period": "late 19th century",
+        "alternatives": [
+          "illustrated newspaper scene of tower opening"
+        ],
+        "keywords": [
+          "crowd",
+          "Eiffel Tower",
+          "exposition"
+        ],
+        "disambiguation": [
+          "not modern tourists"
+        ],
+        "negative_terms": [
+          "cartoon",
+          "diagram"
+        ],
+        "entities": [
+          {
+            "name": "Eiffel Tower",
+            "canonical": "eiffel tower",
+            "type": "object",
+            "matched": "eiffel tower",
+            "aliases": [
+              "Eiffel Tower"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          },
+          {
+            "name": "Exposition Universelle",
+            "canonical": "exposition universelle",
+            "type": "event",
+            "matched": "exposition universelle",
+            "aliases": [
+              "Exposition Universelle"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          }
+        ]
+      },
+      "sentence_start": 1,
+      "sentence_end": 1,
+      "project_id": "Pembangunan Menara Eiffel tahun 1889",
+      "scene_id": "scene-a6635515aab0",
+      "scene_number": 2,
+      "order": 2,
+      "index": 1,
+      "status": "rendered",
+      "content": {
+        "narration": "In 1889 Paris unveiled a towering marvel for the Exposition Universelle, a structure that would become the Iron Lady of the Seine.",
+        "voiceover_range": {
+          "start": null,
+          "end": null
+        },
+        "visual_need": "Crowds entering Eiffel Tower entrance 1889 illustration",
+        "visual_target": null,
+        "factual_context": null,
+        "visual_queries": [
+          "Eiffel Tower opening ceremony 1889",
+          "Paris Exposition 1889 attendees"
+        ],
+        "visual_research": {
+          "scene": null,
+          "subject": "historic crowd at Eiffel Tower",
+          "entities": [
+            {
+              "name": "Exposition Universelle",
+              "canonical": "exposition universelle",
+              "type": "event",
+              "matched": "exposition universelle",
+              "aliases": [
+                "Exposition Universelle"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            },
+            {
+              "name": "How",
+              "canonical": "how",
+              "type": "entity",
+              "matched": "how",
+              "position": 0,
+              "aliases": [
+                "How"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            },
+            {
+              "name": "Eiffel Tower Rose",
+              "canonical": "eiffel tower rose",
+              "type": "entity",
+              "matched": "eiffel tower rose",
+              "position": 8,
+              "aliases": [
+                "Eiffel Tower Rose"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            },
+            {
+              "name": "Eiffel Tower",
+              "canonical": "eiffel tower",
+              "type": "object",
+              "matched": "eiffel tower",
+              "aliases": [
+                "Eiffel Tower"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            }
+          ],
+          "action": "people gathering and entering",
+          "environment": "Champ de Mars grounds",
+          "period": "late 19th century",
+          "period_terms": [
+            "late 19th century",
+            "1887",
+            "1880s",
+            "1880s archive footage"
+          ],
+          "shot_types": [
+            "archive"
+          ],
+          "needs": [
+            {
+              "id": "event:exposition universelle",
+              "label": "The event itself: Exposition Universelle",
+              "relation": "the narrated event, shown as it happened",
+              "queries": [
+                "Exposition Universelle footage"
+              ]
+            },
+            {
+              "id": "entity:how",
+              "label": "Subject: How",
+              "relation": "the named subject of the scene",
+              "queries": [
+                "How close up",
+                "How late 19th century"
+              ]
+            },
+            {
+              "id": "entity:eiffel tower rose",
+              "label": "Subject: Eiffel Tower Rose",
+              "relation": "the named subject of the scene",
+              "queries": [
+                "Eiffel Tower Rose close up",
+                "Eiffel Tower Rose late 19th century"
+              ]
+            },
+            {
+              "id": "entity:eiffel tower",
+              "label": "Subject: Eiffel Tower",
+              "relation": "the named subject of the scene",
+              "queries": [
+                "Eiffel Tower close up",
+                "Eiffel Tower late 19th century"
+              ]
+            },
+            {
+              "id": "action:invent",
+              "label": "Visible action: invent",
+              "relation": "what is happening in the scene, shown as an action",
+              "queries": [
+                "historic crowd at Eiffel Tower invent",
+                "workshop inventor tools",
+                "engineering drawing workshop"
+              ]
+            },
+            {
+              "id": "environment",
+              "label": "Setting: Champ de Mars grounds",
+              "relation": "the environment around the scene's subject",
+              "queries": [
+                "Champ de Mars grounds wide shot",
+                "Champ de Mars grounds documentary footage"
+              ]
+            },
+            {
+              "id": "period_archive",
+              "label": "Period material: late 19th century",
+              "relation": "archival material from the narrated period",
+              "queries": [
+                "historic crowd at Eiffel Tower late 19th century archive",
+                "late 19th century archive footage"
+              ]
+            },
+            {
+              "id": "alternatives",
+              "label": "Factually related alternatives",
+              "relation": "different shots that still illustrate the same narration",
+              "queries": [
+                "illustrated newspaper scene of tower opening"
+              ]
+            }
+          ],
+          "keywords": [
+            "crowd",
+            "Eiffel Tower",
+            "exposition",
+            "Exposition Universelle",
+            "How",
+            "Eiffel Tower Rose",
+            "crowds",
+            "entering",
+            "eiffel",
+            "tower",
+            "entrance",
+            "1889"
+          ],
+          "disambiguation": [
+            "not modern tourists"
+          ],
+          "negative_terms": [
+            "cartoon",
+            "diagram",
+            "animation",
+            "cgi",
+            "illustration",
+            "slideshow",
+            "logo",
+            "meme",
+            "video game",
+            "green screen",
+            "template",
+            "simulation only",
+            "disaster movie"
+          ],
+          "alternatives": [
+            "Historic illustration of Eiffel Tower opening ceremony",
+            "Vintage photograph of visitors at Eiffel Tower base",
+            "illustrated newspaper scene of tower opening"
+          ],
+          "source_preference": [
+            "Wikimedia Commons",
+            "Internet Archive",
+            "Openverse"
+          ],
+          "language": "en"
+        }
+      },
+      "discovery": {
+        "query_plan": [],
+        "providers": [],
+        "candidates": [],
+        "metadata": {},
+        "sources": []
+      },
+      "asset": {
+        "path": null,
+        "hash": null,
+        "duration": null,
+        "resolution": null,
+        "format": null,
+        "license": null,
+        "attribution": null,
+        "source": null,
+        "source_url": "https://en.wikipedia.org/wiki/Eiffel_Tower"
+      },
+      "verification": {
+        "status": "unavailable",
+        "confidence": null,
+        "model": null,
+        "checked_at": null,
+        "evidence": null
+      },
+      "reframing": {
+        "method": null,
+        "crop_trajectory": null,
+        "bounding_boxes": null,
+        "fallback": null,
+        "validation_status": null
+      },
+      "timeline": {
+        "position": null,
+        "in_point": null,
+        "out_point": null,
+        "duration": null,
+        "voiceover_alignment": null,
+        "subtitle_timing": null,
+        "audio_placement": null
+      },
+      "diagnostics": {
+        "production_status": "rendered",
+        "attempts": 0,
+        "last_error": null,
+        "recovery": null,
+        "updated_at": "2026-12-03T01:07:32.508661+00:00"
+      },
+      "created_at": "2026-12-03T00:22:15.364221+00:00",
+      "updated_at": "2026-12-03T01:07:32.508663+00:00",
+      "visual_status": "unavailable"
+    },
+    {
+      "narration": "Designed by the engineering firm of Alexandre Gustave Eiffel, the tower rose from 1887 to 1889 using 7,300 tons of wrought iron, reaching 325 metres – the height of an 81‑storey building.",
+      "visual_query": "Gustave Eiffel portrait with engineering drawings",
+      "visual_queries": [
+        "Portrait of Gustave Eiffel beside tower schematics",
+        "Historic blueprint of Eiffel Tower construction"
+      ],
+      "source_label": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Gustave_Eiffel",
+      "visual_research": {
+        "subject": "Gustave Eiffel portrait",
+        "action": "standing beside technical drawings",
+        "environment": "19th‑century office",
+        "period": "1880s",
+        "alternatives": [
+          "engineer reviewing construction plans"
+        ],
+        "keywords": [
+          "Gustave Eiffel",
+          "blueprint",
+          "iron"
+        ],
+        "disambiguation": [
+          "not the tower itself"
+        ],
+        "negative_terms": [
+          "cartoon",
+          "diagram"
+        ],
+        "entities": [
+          {
+            "name": "Gustave Eiffel",
+            "canonical": "gustave eiffel",
+            "type": "person",
+            "matched": "gustave eiffel",
+            "aliases": [
+              "Gustave Eiffel"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          },
+          {
+            "name": "Eiffel Tower",
+            "canonical": "eiffel tower",
+            "type": "object",
+            "matched": "eiffel tower",
+            "aliases": [
+              "Eiffel Tower"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          }
+        ]
+      },
+      "sentence_start": 2,
+      "sentence_end": 2,
+      "project_id": "Pembangunan Menara Eiffel tahun 1889",
+      "scene_id": "scene-f3bc6d965bf4",
+      "scene_number": 3,
+      "order": 3,
+      "index": 2,
+      "status": "rendered",
+      "content": {
+        "narration": "Designed by the engineering firm of Alexandre Gustave Eiffel, the tower rose from 1887 to 1889 using 7,300 tons of wrought iron, reaching 325 metres – the height of an 81‑storey building.",
+        "voiceover_range": {
+          "start": null,
+          "end": null
+        },
+        "visual_need": "Gustave Eiffel portrait with engineering drawings",
+        "visual_target": null,
+        "factual_context": null,
+        "visual_queries": [
+          "Historical Eiffel Tower construction",
+          "Wrought iron lattice structure"
+        ],
+        "visual_research": {
+          "scene": null,
+          "subject": "Gustave Eiffel portrait",
+          "entities": [
+            {
+              "name": "Gustave Eiffel",
+              "canonical": "gustave eiffel",
+              "type": "person",
+              "matched": "gustave eiffel",
+              "aliases": [
+                "Gustave Eiffel"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            },
+            {
+              "name": "How",
+              "canonical": "how",
+              "type": "entity",
+              "matched": "how",
+              "position": 0,
+              "aliases": [
+                "How"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            },
+            {
+              "name": "Eiffel Tower Rose",
+              "canonical": "eiffel tower rose",
+              "type": "entity",
+              "matched": "eiffel tower rose",
+              "position": 8,
+              "aliases": [
+                "Eiffel Tower Rose"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            },
+            {
+              "name": "Eiffel Tower",
+              "canonical": "eiffel tower",
+              "type": "object",
+              "matched": "eiffel tower",
+              "aliases": [
+                "Eiffel Tower"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            }
+          ],
+          "action": "standing beside technical drawings",
+          "environment": "19th‑century office",
+          "period": "1880s",
+          "period_terms": [
+            "1880s",
+            "1887",
+            "1880s archive footage"
+          ],
+          "shot_types": [
+            "portrait",
+            "archive"
+          ],
+          "needs": [
+            {
+              "id": "entity:gustave eiffel",
+              "label": "Portrait or appearance of Gustave Eiffel",
+              "relation": "the person named by the narration",
+              "queries": [
+                "Gustave Eiffel portrait",
+                "Gustave Eiffel historical photograph",
+                "Gustave Eiffel 1887"
+              ]
+            },
+            {
+              "id": "entity:how",
+              "label": "Subject: How",
+              "relation": "the named subject of the scene",
+              "queries": [
+                "How close up",
+                "How 1880s"
+              ]
+            },
+            {
+              "id": "entity:eiffel tower rose",
+              "label": "Subject: Eiffel Tower Rose",
+              "relation": "the named subject of the scene",
+              "queries": [
+                "Eiffel Tower Rose close up",
+                "Eiffel Tower Rose 1880s"
+              ]
+            },
+            {
+              "id": "entity:eiffel tower",
+              "label": "Subject: Eiffel Tower",
+              "relation": "the named subject of the scene",
+              "queries": [
+                "Eiffel Tower close up",
+                "Eiffel Tower 1880s"
+              ]
+            },
+            {
+              "id": "action:invent",
+              "label": "Visible action: invent",
+              "relation": "what is happening in the scene, shown as an action",
+              "queries": [
+                "Gustave Eiffel portrait invent",
+                "workshop inventor tools",
+                "engineering drawing workshop"
+              ]
+            },
+            {
+              "id": "environment",
+              "label": "Setting: 19th‑century office",
+              "relation": "the environment around the scene's subject",
+              "queries": [
+                "19th‑century office wide shot",
+                "19th‑century office documentary footage"
+              ]
+            },
+            {
+              "id": "period_archive",
+              "label": "Period material: 1880s",
+              "relation": "archival material from the narrated period",
+              "queries": [
+                "Gustave Eiffel portrait 1880s archive",
+                "1880s archive footage"
+              ]
+            },
+            {
+              "id": "alternatives",
+              "label": "Factually related alternatives",
+              "relation": "different shots that still illustrate the same narration",
+              "queries": [
+                "engineer reviewing construction plans"
+              ]
+            }
+          ],
+          "keywords": [
+            "Gustave Eiffel",
+            "blueprint",
+            "iron",
+            "How",
+            "Eiffel Tower Rose",
+            "Eiffel Tower",
+            "gustave",
+            "eiffel",
+            "portrait",
+            "engineering",
+            "drawings"
+          ],
+          "disambiguation": [
+            "not the tower itself"
+          ],
+          "negative_terms": [
+            "cartoon",
+            "diagram",
+            "animation",
+            "cgi",
+            "illustration",
+            "slideshow",
+            "logo",
+            "meme",
+            "video game",
+            "green screen",
+            "template",
+            "statue",
+            "wax figure",
+            "banknote",
+            "costume party"
+          ],
+          "alternatives": [
+            "Portrait of Gustave Eiffel beside tower schematics",
+            "Historic blueprint of Eiffel Tower construction",
+            "engineer reviewing construction plans"
+          ],
+          "source_preference": [
+            "Wikimedia Commons",
+            "Internet Archive",
+            "Openverse",
+            "Library of Congress"
+          ],
+          "language": "en"
+        }
+      },
+      "discovery": {
+        "query_plan": [],
+        "providers": [],
+        "candidates": [],
+        "metadata": {},
+        "sources": []
+      },
+      "asset": {
+        "path": "output/footage/scene_03.mp4",
+        "hash": "50d0722e6a601c74f7303d549603ff32f279be229b691cfd3f91e4dc222109fb",
+        "duration": null,
+        "resolution": null,
+        "format": null,
+        "license": {
+          "status": "confirmed",
+          "name": "Pixabay Content License",
+          "url": "https://pixabay.com/service/license-summary/",
+          "source_url": "https://pixabay.com/videos/id-34669/",
+          "provider": "Pixabay",
+          "provider_host": "pixabay.com",
+          "evidence": "Pixabay Content License",
+          "attribution_required": false,
+          "attribution_text": "caelan, Pixabay, Pixabay Content License",
+          "reuse_allowed": true,
+          "commercial_use": true,
+          "modifications_allowed": true,
+          "family": "stock_license",
+          "verification_status": "license_verified",
+          "credit": {
+            "source": "Pixabay",
+            "creator": "caelan",
+            "title": "",
+            "page_url": "https://pixabay.com/videos/id-34669/",
+            "direct_url": "https://cdn.pixabay.com/video/2020/03/31/34669-402634374_large.mp4",
+            "license_name": "Pixabay Content License",
+            "license_url": "https://pixabay.com/service/license-summary/",
+            "attribution": "caelan, Pixabay, Pixabay Content License",
+            "requires_attribution": false,
+            "verification_status": "license_verified",
+            "commercial_use": true,
+            "modifications_allowed": true
+          },
+          "checked": true,
+          "notes": "Explicit reusable licence named by the source."
+        },
+        "attribution": null,
+        "source": "Pixabay",
+        "source_url": "https://en.wikipedia.org/wiki/Gustave_Eiffel"
+      },
+      "verification": {
+        "status": "visual_verified",
+        "confidence": null,
+        "model": null,
+        "checked_at": null,
+        "evidence": null
+      },
+      "reframing": {
+        "method": null,
+        "crop_trajectory": null,
+        "bounding_boxes": null,
+        "fallback": null,
+        "validation_status": "reframe_ready"
+      },
+      "timeline": {
+        "position": null,
+        "in_point": null,
+        "out_point": null,
+        "duration": null,
+        "voiceover_alignment": null,
+        "subtitle_timing": null,
+        "audio_placement": null
+      },
+      "diagnostics": {
+        "production_status": "rendered",
+        "attempts": 0,
+        "last_error": null,
+        "recovery": null,
+        "updated_at": "2026-12-03T01:07:32.508669+00:00"
+      },
+      "created_at": "2026-12-03T00:22:15.364273+00:00",
+      "updated_at": "2026-12-03T01:07:32.508671+00:00",
+      "media_file": "output/footage/scene_03.mp4",
+      "visual_status": "visual_verified",
+      "crop_status": "reframe_ready",
+      "selected_footage_source": "Pixabay",
+      "license_info": {
+        "status": "confirmed",
+        "name": "Pixabay Content License",
+        "url": "https://pixabay.com/service/license-summary/",
+        "source_url": "https://pixabay.com/videos/id-34669/",
+        "provider": "Pixabay",
+        "provider_host": "pixabay.com",
+        "evidence": "Pixabay Content License",
+        "attribution_required": false,
+        "attribution_text": "caelan, Pixabay, Pixabay Content License",
+        "reuse_allowed": true,
+        "commercial_use": true,
+        "modifications_allowed": true,
+        "family": "stock_license",
+        "verification_status": "license_verified",
+        "credit": {
+          "source": "Pixabay",
+          "creator": "caelan",
+          "title": "",
+          "page_url": "https://pixabay.com/videos/id-34669/",
+          "direct_url": "https://cdn.pixabay.com/video/2020/03/31/34669-402634374_large.mp4",
+          "license_name": "Pixabay Content License",
+          "license_url": "https://pixabay.com/service/license-summary/",
+          "attribution": "caelan, Pixabay, Pixabay Content License",
+          "requires_attribution": false,
+          "verification_status": "license_verified",
+          "commercial_use": true,
+          "modifications_allowed": true
+        },
+        "checked": true,
+        "notes": "Explicit reusable licence named by the source."
+      }
+    },
+    {
+      "narration": "Its square base, each side 125 metres, supported four massive arches that swayed only a few centimetres in the wind, yet expanded up to 18 centimetres in the summer sun.",
+      "visual_query": "Close‑up of Eiffel Tower iron lattice showing expansion joints",
+      "visual_queries": [
+        "Detail of tower’s iron beams with visible joints",
+        "Engineer measuring tower movement with gauge"
+      ],
+      "source_label": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Eiffel_Tower",
+      "visual_research": {
+        "subject": "iron lattice detail",
+        "action": "showing metal joints and slight movement",
+        "environment": "tower structure",
+        "alternatives": [
+          "technician inspecting expansion bolts"
+        ],
+        "keywords": [
+          "iron",
+          "lattice",
+          "expansion"
+        ],
+        "disambiguation": [
+          "not a model"
+        ],
+        "negative_terms": [
+          "cartoon",
+          "diagram"
+        ],
+        "entities": [
+          {
+            "name": "Eiffel Tower",
+            "canonical": "eiffel tower",
+            "type": "object",
+            "matched": "eiffel tower",
+            "aliases": [
+              "Eiffel Tower"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          }
+        ]
+      },
+      "sentence_start": 3,
+      "sentence_end": 3,
+      "project_id": "Pembangunan Menara Eiffel tahun 1889",
+      "scene_id": "scene-209b8a0356af",
+      "scene_number": 4,
+      "order": 4,
+      "index": 3,
+      "status": "rendered",
+      "content": {
+        "narration": "Its square base, each side 125 metres, supported four massive arches that swayed only a few centimetres in the wind, yet expanded up to 18 centimetres in the summer sun.",
+        "voiceover_range": {
+          "start": null,
+          "end": null
+        },
+        "visual_need": "Close‑up of Eiffel Tower iron lattice showing expansion joints",
+        "visual_target": null,
+        "factual_context": null,
+        "visual_queries": [
+          "Eiffel Tower iron structure",
+          "Eiffel Tower base arches"
+        ],
+        "visual_research": {
+          "scene": null,
+          "subject": "iron lattice detail",
+          "entities": [
+            {
+              "name": "How",
+              "canonical": "how",
+              "type": "entity",
+              "matched": "how",
+              "position": 0,
+              "aliases": [
+                "How"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            },
+            {
+              "name": "Eiffel Tower Rose",
+              "canonical": "eiffel tower rose",
+              "type": "entity",
+              "matched": "eiffel tower rose",
+              "position": 8,
+              "aliases": [
+                "Eiffel Tower Rose"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            },
+            {
+              "name": "Eiffel Tower",
+              "canonical": "eiffel tower",
+              "type": "object",
+              "matched": "eiffel tower",
+              "aliases": [
+                "Eiffel Tower"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            }
+          ],
+          "action": "showing metal joints and slight movement",
+          "environment": "tower structure",
+          "period": "1880s",
+          "period_terms": [
+            "1887",
+            "1880s",
+            "1880s archive footage"
+          ],
+          "shot_types": [
+            "close_up"
+          ],
+          "needs": [
+            {
+              "id": "entity:how",
+              "label": "Subject: How",
+              "relation": "the named subject of the scene",
+              "queries": [
+                "How close up",
+                "How 1887"
+              ]
+            },
+            {
+              "id": "entity:eiffel tower rose",
+              "label": "Subject: Eiffel Tower Rose",
+              "relation": "the named subject of the scene",
+              "queries": [
+                "Eiffel Tower Rose close up",
+                "Eiffel Tower Rose 1887"
+              ]
+            },
+            {
+              "id": "entity:eiffel tower",
+              "label": "Subject: Eiffel Tower",
+              "relation": "the named subject of the scene",
+              "queries": [
+                "Eiffel Tower close up",
+                "Eiffel Tower 1887"
+              ]
+            },
+            {
+              "id": "action:invent",
+              "label": "Visible action: invent",
+              "relation": "what is happening in the scene, shown as an action",
+              "queries": [
+                "iron lattice detail invent",
+                "workshop inventor tools",
+                "engineering drawing workshop"
+              ]
+            },
+            {
+              "id": "environment",
+              "label": "Setting: tower structure",
+              "relation": "the environment around the scene's subject",
+              "queries": [
+                "tower structure wide shot",
+                "tower structure documentary footage"
+              ]
+            },
+            {
+              "id": "period_archive",
+              "label": "Period material: 1880s",
+              "relation": "archival material from the narrated period",
+              "queries": [
+                "iron lattice detail 1880s archive",
+                "1880s archive footage"
+              ]
+            },
+            {
+              "id": "alternatives",
+              "label": "Factually related alternatives",
+              "relation": "different shots that still illustrate the same narration",
+              "queries": [
+                "technician inspecting expansion bolts"
+              ]
+            }
+          ],
+          "keywords": [
+            "iron",
+            "lattice",
+            "expansion",
+            "How",
+            "Eiffel Tower Rose",
+            "Eiffel Tower",
+            "close",
+            "eiffel",
+            "tower",
+            "showing",
+            "joints"
+          ],
+          "disambiguation": [
+            "not a model"
+          ],
+          "negative_terms": [
+            "cartoon",
+            "diagram",
+            "animation",
+            "cgi",
+            "illustration",
+            "slideshow",
+            "logo",
+            "meme",
+            "video game",
+            "green screen",
+            "template"
+          ],
+          "alternatives": [
+            "Detail of tower’s iron beams with visible joints",
+            "Engineer measuring tower movement with gauge",
+            "technician inspecting expansion bolts"
+          ],
+          "source_preference": [
+            "Wikimedia Commons",
+            "Internet Archive",
+            "Openverse"
+          ],
+          "language": "en"
+        }
+      },
+      "discovery": {
+        "query_plan": [],
+        "providers": [],
+        "candidates": [],
+        "metadata": {},
+        "sources": []
+      },
+      "asset": {
+        "path": "output/footage/scene_04.mp4",
+        "hash": "4971714262ef0dfdd6823333c41330ed97ab5489b500b57713b58abc260debb5",
+        "duration": null,
+        "resolution": null,
+        "format": null,
+        "license": {
+          "status": "confirmed",
+          "name": "Creative Commons Attribution",
+          "url": "https://creativecommons.org/licenses/by/4.0/",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Eiffel_Tower_on_the_New_Year_Eve_at_midnight.webm",
+          "provider": "Wikimedia Commons",
+          "provider_host": "commons.wikimedia.org",
+          "evidence": "CC BY-SA 4.0",
+          "attribution_required": true,
+          "attribution_text": "File:Eiffel Tower on the New Year Eve at midnight.webm, Yann Forget, Wikimedia Commons, Creative Commons Attribution",
+          "reuse_allowed": true,
+          "commercial_use": true,
+          "modifications_allowed": true,
+          "family": "creative_commons",
+          "verification_status": "license_verified",
+          "credit": {
+            "source": "Wikimedia Commons",
+            "creator": "Yann Forget",
+            "title": "File:Eiffel Tower on the New Year Eve at midnight.webm",
+            "page_url": "https://commons.wikimedia.org/wiki/File:Eiffel_Tower_on_the_New_Year_Eve_at_midnight.webm",
+            "direct_url": "https://upload.wikimedia.org/wikipedia/commons/0/09/Eiffel_Tower_on_the_New_Year_Eve_at_midnight.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "license_name": "Creative Commons Attribution",
+            "license_url": "https://creativecommons.org/licenses/by/4.0/",
+            "attribution": "File:Eiffel Tower on the New Year Eve at midnight.webm, Yann Forget, Wikimedia Commons, Creative Commons Attribution",
+            "requires_attribution": true,
+            "verification_status": "license_verified",
+            "commercial_use": true,
+            "modifications_allowed": true
+          },
+          "checked": true,
+          "notes": "Explicit reusable licence named by the source."
+        },
+        "attribution": null,
+        "source": "Wikimedia Commons",
+        "source_url": "https://en.wikipedia.org/wiki/Eiffel_Tower"
+      },
+      "verification": {
+        "status": "visual_verified",
+        "confidence": null,
+        "model": null,
+        "checked_at": null,
+        "evidence": null
+      },
+      "reframing": {
+        "method": null,
+        "crop_trajectory": null,
+        "bounding_boxes": null,
+        "fallback": null,
+        "validation_status": "reframe_ready"
+      },
+      "timeline": {
+        "position": null,
+        "in_point": null,
+        "out_point": null,
+        "duration": null,
+        "voiceover_alignment": null,
+        "subtitle_timing": null,
+        "audio_placement": null
+      },
+      "diagnostics": {
+        "production_status": "rendered",
+        "attempts": 0,
+        "last_error": null,
+        "recovery": null,
+        "updated_at": "2026-12-03T01:07:32.508676+00:00"
+      },
+      "created_at": "2026-12-03T00:22:15.364312+00:00",
+      "updated_at": "2026-12-03T01:07:32.508678+00:00",
+      "media_file": "output/footage/scene_04.mp4",
+      "visual_status": "visual_verified",
+      "crop_status": "reframe_ready",
+      "selected_footage_source": "Wikimedia Commons",
+      "license_info": {
+        "status": "confirmed",
+        "name": "Creative Commons Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Eiffel_Tower_on_the_New_Year_Eve_at_midnight.webm",
+        "provider": "Wikimedia Commons",
+        "provider_host": "commons.wikimedia.org",
+        "evidence": "CC BY-SA 4.0",
+        "attribution_required": true,
+        "attribution_text": "File:Eiffel Tower on the New Year Eve at midnight.webm, Yann Forget, Wikimedia Commons, Creative Commons Attribution",
+        "reuse_allowed": true,
+        "commercial_use": true,
+        "modifications_allowed": true,
+        "family": "creative_commons",
+        "verification_status": "license_verified",
+        "credit": {
+          "source": "Wikimedia Commons",
+          "creator": "Yann Forget",
+          "title": "File:Eiffel Tower on the New Year Eve at midnight.webm",
+          "page_url": "https://commons.wikimedia.org/wiki/File:Eiffel_Tower_on_the_New_Year_Eve_at_midnight.webm",
+          "direct_url": "https://upload.wikimedia.org/wikipedia/commons/0/09/Eiffel_Tower_on_the_New_Year_Eve_at_midnight.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "license_name": "Creative Commons Attribution",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/",
+          "attribution": "File:Eiffel Tower on the New Year Eve at midnight.webm, Yann Forget, Wikimedia Commons, Creative Commons Attribution",
+          "requires_attribution": true,
+          "verification_status": "license_verified",
+          "commercial_use": true,
+          "modifications_allowed": true
+        },
+        "checked": true,
+        "notes": "Explicit reusable licence named by the source."
+      }
+    },
+    {
+      "narration": "When it topped out, it claimed the title of the tallest human‑made object, surpassing the Washington Monument and holding that record until the Chrysler Building in 1930.",
+      "visual_query": "Eiffel Tower alongside historic silhouette of Washington Monument",
+      "visual_queries": [
+        "Side‑by‑side comparison of Eiffel Tower and Washington Monument silhouettes",
+        "Timeline graphic showing tower heights (visual only, no text)"
+      ],
+      "source_label": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Eiffel_Tower",
+      "visual_research": {
+        "subject": "tower height comparison",
+        "action": "silhouettes displayed together",
+        "environment": "neutral background",
+        "alternatives": [
+          "animated line rising to show height differences"
+        ],
+        "keywords": [
+          "height",
+          "comparison",
+          "monuments"
+        ],
+        "disambiguation": [
+          "not modern skyline"
+        ],
+        "negative_terms": [
+          "cartoon",
+          "diagram"
+        ],
+        "entities": [
+          {
+            "name": "Eiffel Tower",
+            "canonical": "eiffel tower",
+            "type": "object",
+            "matched": "eiffel tower",
+            "aliases": [
+              "Eiffel Tower"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          },
+          {
+            "name": "Washington Monument",
+            "canonical": "washington monument",
+            "type": "object",
+            "matched": "washington monument",
+            "aliases": [
+              "Washington Monument"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          },
+          {
+            "name": "Chrysler Building",
+            "canonical": "chrysler building",
+            "type": "object",
+            "matched": "chrysler building",
+            "aliases": [
+              "Chrysler Building"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          }
+        ]
+      },
+      "sentence_start": 4,
+      "sentence_end": 4,
+      "project_id": "Pembangunan Menara Eiffel tahun 1889",
+      "scene_id": "scene-ee779389120a",
+      "scene_number": 5,
+      "order": 5,
+      "index": 4,
+      "status": "rendered",
+      "content": {
+        "narration": "When it topped out, it claimed the title of the tallest human‑made object, surpassing the Washington Monument and holding that record until the Chrysler Building in 1930.",
+        "voiceover_range": {
+          "start": null,
+          "end": null
+        },
+        "visual_need": "Eiffel Tower alongside historic silhouette of Washington Monument",
+        "visual_target": null,
+        "factual_context": null,
+        "visual_queries": [
+          "Side‑by‑side comparison of Eiffel Tower and Washington Monument silhouettes",
+          "Timeline graphic showing tower heights (visual only, no text)"
+        ],
+        "visual_research": {
+          "scene": null,
+          "subject": "tower height comparison",
+          "entities": [
+            {
+              "name": "How",
+              "canonical": "how",
+              "type": "entity",
+              "matched": "how",
+              "position": 0,
+              "aliases": [
+                "How"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            },
+            {
+              "name": "Eiffel Tower Rose",
+              "canonical": "eiffel tower rose",
+              "type": "entity",
+              "matched": "eiffel tower rose",
+              "position": 8,
+              "aliases": [
+                "Eiffel Tower Rose"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            },
+            {
+              "name": "Eiffel Tower",
+              "canonical": "eiffel tower",
+              "type": "object",
+              "matched": "eiffel tower",
+              "aliases": [
+                "Eiffel Tower"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            },
+            {
+              "name": "Washington Monument",
+              "canonical": "washington monument",
+              "type": "object",
+              "matched": "washington monument",
+              "aliases": [
+                "Washington Monument"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            }
+          ],
+          "action": "silhouettes displayed together",
+          "environment": "neutral background",
+          "period": "1880s",
+          "period_terms": [
+            "1887",
+            "1880s",
+            "1880s archive footage"
+          ],
+          "shot_types": [
+            "archive"
+          ],
+          "needs": [
+            {
+              "id": "entity:how",
+              "label": "Subject: How",
+              "relation": "the named subject of the scene",
+              "queries": [
+                "How close up",
+                "How 1887"
+              ]
+            },
+            {
+              "id": "entity:eiffel tower rose",
+              "label": "Subject: Eiffel Tower Rose",
+              "relation": "the named subject of the scene",
+              "queries": [
+                "Eiffel Tower Rose close up",
+                "Eiffel Tower Rose 1887"
+              ]
+            },
+            {
+              "id": "entity:eiffel tower",
+              "label": "Subject: Eiffel Tower",
+              "relation": "the named subject of the scene",
+              "queries": [
+                "Eiffel Tower close up",
+                "Eiffel Tower 1887"
+              ]
+            },
+            {
+              "id": "entity:washington monument",
+              "label": "Subject: Washington Monument",
+              "relation": "the named subject of the scene",
+              "queries": [
+                "Washington Monument close up",
+                "Washington Monument 1887"
+              ]
+            },
+            {
+              "id": "action:invent",
+              "label": "Visible action: invent",
+              "relation": "what is happening in the scene, shown as an action",
+              "queries": [
+                "tower height comparison invent",
+                "workshop inventor tools",
+                "engineering drawing workshop"
+              ]
+            },
+            {
+              "id": "environment",
+              "label": "Setting: neutral background",
+              "relation": "the environment around the scene's subject",
+              "queries": [
+                "neutral background wide shot",
+                "neutral background documentary footage"
+              ]
+            },
+            {
+              "id": "period_archive",
+              "label": "Period material: 1880s",
+              "relation": "archival material from the narrated period",
+              "queries": [
+                "tower height comparison 1880s archive",
+                "1880s archive footage"
+              ]
+            },
+            {
+              "id": "alternatives",
+              "label": "Factually related alternatives",
+              "relation": "different shots that still illustrate the same narration",
+              "queries": [
+                "animated line rising to show height differences"
+              ]
+            }
+          ],
+          "keywords": [
+            "height",
+            "comparison",
+            "monuments",
+            "How",
+            "Eiffel Tower Rose",
+            "Eiffel Tower",
+            "Washington Monument",
+            "eiffel",
+            "tower",
+            "alongside",
+            "historic",
+            "silhouette"
+          ],
+          "disambiguation": [
+            "not modern skyline"
+          ],
+          "negative_terms": [
+            "cartoon",
+            "diagram",
+            "animation",
+            "cgi",
+            "illustration",
+            "slideshow",
+            "logo",
+            "meme",
+            "video game",
+            "green screen",
+            "template"
+          ],
+          "alternatives": [
+            "Side‑by‑side comparison of Eiffel Tower and Washington Monument silhouettes",
+            "Timeline graphic showing tower heights (visual only, no text)",
+            "animated line rising to show height differences"
+          ],
+          "source_preference": [
+            "Wikimedia Commons",
+            "Internet Archive",
+            "Openverse"
+          ],
+          "language": "en"
+        }
+      },
+      "discovery": {
+        "query_plan": [],
+        "providers": [],
+        "candidates": [],
+        "metadata": {},
+        "sources": []
+      },
+      "asset": {
+        "path": "output/footage/scene_05.mp4",
+        "hash": "524c8de5ecfec5c89a4f905f885c839ffee8be96ddcff41deddb88eb15cb2c0c",
+        "duration": null,
+        "resolution": null,
+        "format": null,
+        "license": {
+          "status": "confirmed",
+          "name": "Creative Commons Attribution",
+          "url": "https://creativecommons.org/licenses/by/4.0/",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Eiffel-turo_nokte_2.webm",
+          "provider": "Wikimedia Commons",
+          "provider_host": "commons.wikimedia.org",
+          "evidence": "CC BY-SA 4.0",
+          "attribution_required": true,
+          "attribution_text": "File:Eiffel-turo nokte 2.webm, RG72, Wikimedia Commons, Creative Commons Attribution",
+          "reuse_allowed": true,
+          "commercial_use": true,
+          "modifications_allowed": true,
+          "family": "creative_commons",
+          "verification_status": "license_verified",
+          "credit": {
+            "source": "Wikimedia Commons",
+            "creator": "RG72",
+            "title": "File:Eiffel-turo nokte 2.webm",
+            "page_url": "https://commons.wikimedia.org/wiki/File:Eiffel-turo_nokte_2.webm",
+            "direct_url": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Eiffel-turo_nokte_2.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "license_name": "Creative Commons Attribution",
+            "license_url": "https://creativecommons.org/licenses/by/4.0/",
+            "attribution": "File:Eiffel-turo nokte 2.webm, RG72, Wikimedia Commons, Creative Commons Attribution",
+            "requires_attribution": true,
+            "verification_status": "license_verified",
+            "commercial_use": true,
+            "modifications_allowed": true
+          },
+          "checked": true,
+          "notes": "Explicit reusable licence named by the source."
+        },
+        "attribution": null,
+        "source": "Wikimedia Commons",
+        "source_url": "https://en.wikipedia.org/wiki/Eiffel_Tower"
+      },
+      "verification": {
+        "status": "visual_verified",
+        "confidence": null,
+        "model": null,
+        "checked_at": null,
+        "evidence": null
+      },
+      "reframing": {
+        "method": null,
+        "crop_trajectory": null,
+        "bounding_boxes": null,
+        "fallback": null,
+        "validation_status": "not_required"
+      },
+      "timeline": {
+        "position": null,
+        "in_point": null,
+        "out_point": null,
+        "duration": null,
+        "voiceover_alignment": null,
+        "subtitle_timing": null,
+        "audio_placement": null
+      },
+      "diagnostics": {
+        "production_status": "rendered",
+        "attempts": 0,
+        "last_error": null,
+        "recovery": null,
+        "updated_at": "2026-12-03T01:07:32.508683+00:00"
+      },
+      "created_at": "2026-12-03T00:22:15.364368+00:00",
+      "updated_at": "2026-12-03T01:07:32.508684+00:00",
+      "media_file": "output/footage/scene_05.mp4",
+      "visual_status": "visual_verified",
+      "crop_status": "not_required",
+      "selected_footage_source": "Wikimedia Commons",
+      "license_info": {
+        "status": "confirmed",
+        "name": "Creative Commons Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Eiffel-turo_nokte_2.webm",
+        "provider": "Wikimedia Commons",
+        "provider_host": "commons.wikimedia.org",
+        "evidence": "CC BY-SA 4.0",
+        "attribution_required": true,
+        "attribution_text": "File:Eiffel-turo nokte 2.webm, RG72, Wikimedia Commons, Creative Commons Attribution",
+        "reuse_allowed": true,
+        "commercial_use": true,
+        "modifications_allowed": true,
+        "family": "creative_commons",
+        "verification_status": "license_verified",
+        "credit": {
+          "source": "Wikimedia Commons",
+          "creator": "RG72",
+          "title": "File:Eiffel-turo nokte 2.webm",
+          "page_url": "https://commons.wikimedia.org/wiki/File:Eiffel-turo_nokte_2.webm",
+          "direct_url": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Eiffel-turo_nokte_2.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "license_name": "Creative Commons Attribution",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/",
+          "attribution": "File:Eiffel-turo nokte 2.webm, RG72, Wikimedia Commons, Creative Commons Attribution",
+          "requires_attribution": true,
+          "verification_status": "license_verified",
+          "commercial_use": true,
+          "modifications_allowed": true
+        },
+        "checked": true,
+        "notes": "Explicit reusable licence named by the source."
+      }
+    },
+    {
+      "narration": "Critics of the day called it an eyesore, but the public flocked to its platforms, and over two hundred million visitors have since climbed its iron ribs. Today the tower still shivers gently, its antenna adding another 24 metres, and it remains the most visited paid monument on the planet. Join us for the next story in The Bigger Picture in 1 Minute. Check out our playlist The Bigger Picture in 1 Minute for the next story.",
+      "visual_query": "Modern tourists taking photos on Eiffel Tower observation deck",
+      "visual_queries": [
+        "Visitors looking out from Eiffel Tower platform",
+        "Aerial view of Eiffel Tower with antenna tip highlighted"
+      ],
+      "source_label": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Eiffel_Tower",
+      "visual_research": {
+        "subject": "tourists on observation deck",
+        "action": "people photographing cityscape",
+        "environment": "observation platform",
+        "alternatives": [
+          "close‑up of antenna tip on tower"
+        ],
+        "keywords": [
+          "tourists",
+          "observation deck",
+          "antenna"
+        ],
+        "disambiguation": [
+          "not a museum interior"
+        ],
+        "negative_terms": [
+          "cartoon",
+          "diagram"
+        ],
+        "entities": [
+          {
+            "name": "Eiffel Tower",
+            "canonical": "eiffel tower",
+            "type": "object",
+            "matched": "eiffel tower",
+            "aliases": [
+              "Eiffel Tower"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          }
+        ]
+      },
+      "sentence_start": 5,
+      "sentence_end": 8,
+      "project_id": "Pembangunan Menara Eiffel tahun 1889",
+      "scene_id": "scene-9b16af689a82",
+      "scene_number": 6,
+      "order": 6,
+      "index": 5,
+      "status": "rendered",
+      "content": {
+        "narration": "Critics of the day called it an eyesore, but the public flocked to its platforms, and over two hundred million visitors have since climbed its iron ribs. Today the tower still shivers gently, its antenna adding another 24 metres, and it remains the most visited paid monument on the planet. Join us for the next story in The Bigger Picture in 1 Minute. Check out our playlist The Bigger Picture in 1 Minute for the next story.",
+        "voiceover_range": {
+          "start": null,
+          "end": null
+        },
+        "visual_need": "Modern tourists taking photos on Eiffel Tower observation deck",
+        "visual_target": null,
+        "factual_context": null,
+        "visual_queries": [
+          "Eiffel Tower tourists",
+          "people at Eiffel Tower"
+        ],
+        "visual_research": {
+          "scene": null,
+          "subject": "tourists on observation deck",
+          "entities": [
+            {
+              "name": "How",
+              "canonical": "how",
+              "type": "entity",
+              "matched": "how",
+              "position": 0,
+              "aliases": [
+                "How"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            },
+            {
+              "name": "Eiffel Tower Rose",
+              "canonical": "eiffel tower rose",
+              "type": "entity",
+              "matched": "eiffel tower rose",
+              "position": 8,
+              "aliases": [
+                "Eiffel Tower Rose"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            },
+            {
+              "name": "Eiffel Tower",
+              "canonical": "eiffel tower",
+              "type": "object",
+              "matched": "eiffel tower",
+              "aliases": [
+                "Eiffel Tower"
+              ],
+              "historic_names": [],
+              "scientific_names": [],
+              "modern_terms": [],
+              "local_names": {},
+              "disambiguation": [],
+              "archive_terms": []
+            }
+          ],
+          "action": "people photographing cityscape",
+          "environment": "observation platform",
+          "period": "1880s",
+          "period_terms": [
+            "1887",
+            "1880s",
+            "1880s archive footage"
+          ],
+          "shot_types": [
+            "aerial"
+          ],
+          "needs": [
+            {
+              "id": "entity:how",
+              "label": "Subject: How",
+              "relation": "the named subject of the scene",
+              "queries": [
+                "How close up",
+                "How 1887"
+              ]
+            },
+            {
+              "id": "entity:eiffel tower rose",
+              "label": "Subject: Eiffel Tower Rose",
+              "relation": "the named subject of the scene",
+              "queries": [
+                "Eiffel Tower Rose close up",
+                "Eiffel Tower Rose 1887"
+              ]
+            },
+            {
+              "id": "entity:eiffel tower",
+              "label": "Subject: Eiffel Tower",
+              "relation": "the named subject of the scene",
+              "queries": [
+                "Eiffel Tower close up",
+                "Eiffel Tower 1887"
+              ]
+            },
+            {
+              "id": "action:invent",
+              "label": "Visible action: invent",
+              "relation": "what is happening in the scene, shown as an action",
+              "queries": [
+                "tourists on observation deck invent",
+                "workshop inventor tools",
+                "engineering drawing workshop"
+              ]
+            },
+            {
+              "id": "environment",
+              "label": "Setting: observation platform",
+              "relation": "the environment around the scene's subject",
+              "queries": [
+                "observation platform wide shot",
+                "observation platform documentary footage"
+              ]
+            },
+            {
+              "id": "period_archive",
+              "label": "Period material: 1880s",
+              "relation": "archival material from the narrated period",
+              "queries": [
+                "tourists on observation deck 1880s archive",
+                "1880s archive footage"
+              ]
+            },
+            {
+              "id": "alternatives",
+              "label": "Factually related alternatives",
+              "relation": "different shots that still illustrate the same narration",
+              "queries": [
+                "close‑up of antenna tip on tower"
+              ]
+            }
+          ],
+          "keywords": [
+            "tourists",
+            "observation deck",
+            "antenna",
+            "How",
+            "Eiffel Tower Rose",
+            "Eiffel Tower",
+            "modern",
+            "taking",
+            "photos",
+            "eiffel",
+            "tower",
+            "observation"
+          ],
+          "disambiguation": [
+            "not a museum interior"
+          ],
+          "negative_terms": [
+            "cartoon",
+            "diagram",
+            "animation",
+            "cgi",
+            "illustration",
+            "slideshow",
+            "logo",
+            "meme",
+            "video game",
+            "green screen",
+            "template"
+          ],
+          "alternatives": [
+            "Visitors looking out from Eiffel Tower platform",
+            "Aerial view of Eiffel Tower with antenna tip highlighted",
+            "close‑up of antenna tip on tower"
+          ],
+          "source_preference": [
+            "Wikimedia Commons",
+            "Internet Archive",
+            "Openverse"
+          ],
+          "language": "en"
+        }
+      },
+      "discovery": {
+        "query_plan": [],
+        "providers": [],
+        "candidates": [],
+        "metadata": {},
+        "sources": []
+      },
+      "asset": {
+        "path": "output/reference/scene_06.jpg",
+        "hash": "303c60bd9f4463b52df9f6b47f2479aff833c0d1ccab4faf49fb6ac8291266f1",
+        "duration": null,
+        "resolution": null,
+        "format": null,
+        "license": null,
+        "attribution": null,
+        "source": null,
+        "source_url": "https://en.wikipedia.org/wiki/Eiffel_Tower"
+      },
+      "verification": {
+        "status": "reference_image",
+        "confidence": null,
+        "model": null,
+        "checked_at": null,
+        "evidence": null
+      },
+      "reframing": {
+        "method": null,
+        "crop_trajectory": null,
+        "bounding_boxes": null,
+        "fallback": null,
+        "validation_status": null
+      },
+      "timeline": {
+        "position": null,
+        "in_point": null,
+        "out_point": null,
+        "duration": null,
+        "voiceover_alignment": null,
+        "subtitle_timing": null,
+        "audio_placement": null
+      },
+      "diagnostics": {
+        "production_status": "rendered",
+        "attempts": 0,
+        "last_error": null,
+        "recovery": null,
+        "updated_at": "2026-12-03T01:07:32.508690+00:00"
+      },
+      "created_at": "2026-12-03T00:22:15.364407+00:00",
+      "updated_at": "2026-12-03T01:07:32.508691+00:00",
+      "media_file": "output/reference/scene_06.jpg",
+      "visual_status": "reference_image"
+    }
+  ],
+  "diagnostics": {
+    "stage": "video_rendering"
+  },
+  "metadata": {}
+}

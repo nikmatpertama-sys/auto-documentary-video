@@ -1,0 +1,758 @@
+{
+  "version": "1.0.0",
+  "title": "How the Eiffel Tower Rose in 1889",
+  "topic": "",
+  "duration": 85.836,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "output_dir": "output",
+  "tracks": {
+    "video": {
+      "name": "video",
+      "items": [
+        {
+          "track": "video",
+          "scene": 1,
+          "scene_id": null,
+          "start": 0.0,
+          "end": 4.935,
+          "duration": 4.935,
+          "source_type": "footage",
+          "path": "output/footage/scene_01.mp4",
+          "visual_type": "footage",
+          "code_visual_type": null,
+          "illustrative": false,
+          "disclosure": null,
+          "component_version": null,
+          "transition_in": "none",
+          "transition_out": "crossfade"
+        },
+        {
+          "track": "video",
+          "scene": 2,
+          "scene_id": null,
+          "start": 4.935,
+          "end": 14.627,
+          "duration": 9.693,
+          "source_type": "code_visual",
+          "path": null,
+          "visual_type": "code_visual",
+          "code_visual_type": "timeline",
+          "illustrative": true,
+          "disclosure": "Illustrative visual - not archive footage",
+          "component_version": "1.0.0",
+          "transition_in": "crossfade",
+          "transition_out": "crossfade"
+        },
+        {
+          "track": "video",
+          "scene": 3,
+          "scene_id": null,
+          "start": 14.627,
+          "end": 32.668,
+          "duration": 18.041,
+          "source_type": "footage",
+          "path": "output/footage/scene_03.mp4",
+          "visual_type": "footage",
+          "code_visual_type": null,
+          "illustrative": false,
+          "disclosure": null,
+          "component_version": null,
+          "transition_in": "crossfade",
+          "transition_out": "crossfade"
+        },
+        {
+          "track": "video",
+          "scene": 4,
+          "scene_id": null,
+          "start": 32.668,
+          "end": 46.358,
+          "duration": 13.691,
+          "source_type": "footage",
+          "path": "output/footage/scene_04.mp4",
+          "visual_type": "footage",
+          "code_visual_type": null,
+          "illustrative": false,
+          "disclosure": null,
+          "component_version": null,
+          "transition_in": "crossfade",
+          "transition_out": "crossfade"
+        },
+        {
+          "track": "video",
+          "scene": 5,
+          "scene_id": null,
+          "start": 46.358,
+          "end": 56.967,
+          "duration": 10.609,
+          "source_type": "footage",
+          "path": "output/footage/scene_05.mp4",
+          "visual_type": "footage",
+          "code_visual_type": null,
+          "illustrative": false,
+          "disclosure": null,
+          "component_version": null,
+          "transition_in": "crossfade",
+          "transition_out": "crossfade"
+        },
+        {
+          "track": "video",
+          "scene": 6,
+          "scene_id": null,
+          "start": 56.967,
+          "end": 85.836,
+          "duration": 28.868,
+          "source_type": "reference_image",
+          "path": "output/reference/scene_06.jpg",
+          "visual_type": "reference_image",
+          "code_visual_type": null,
+          "illustrative": false,
+          "disclosure": null,
+          "component_version": null,
+          "transition_in": "crossfade",
+          "transition_out": "none"
+        }
+      ]
+    },
+    "voiceover": {
+      "name": "voiceover",
+      "items": [
+        {
+          "track": "voiceover",
+          "sentence": 1,
+          "start": 0.75,
+          "end": 4.235,
+          "duration": 3.485,
+          "text": "What if a single iron lattice could change the world?"
+        },
+        {
+          "track": "voiceover",
+          "sentence": 2,
+          "start": 4.935,
+          "end": 14.327,
+          "duration": 9.393,
+          "text": "In 1889 Paris unveiled a towering marvel for the Exposition Universelle, a structure that would become the Iron Lady of the Seine."
+        },
+        {
+          "track": "voiceover",
+          "sentence": 3,
+          "start": 14.627,
+          "end": 32.368,
+          "duration": 17.741,
+          "text": "Designed by the engineering firm of Alexandre Gustave Eiffel, the tower rose from 1887 to 1889 using 7,300 tons of wrought iron, reaching 325 metres – the height of an 81‑storey building."
+        },
+        {
+          "track": "voiceover",
+          "sentence": 4,
+          "start": 32.668,
+          "end": 46.058,
+          "duration": 13.391,
+          "text": "Its square base, each side 125 metres, supported four massive arches that swayed only a few centimetres in the wind, yet expanded up to 18 centimetres in the summer sun."
+        },
+        {
+          "track": "voiceover",
+          "sentence": 5,
+          "start": 46.358,
+          "end": 56.667,
+          "duration": 10.309,
+          "text": "When it topped out, it claimed the title of the tallest human‑made object, surpassing the Washington Monument and holding that record until the Chrysler Building in 1930."
+        },
+        {
+          "track": "voiceover",
+          "sentence": 6,
+          "start": 56.967,
+          "end": 66.549,
+          "duration": 9.582,
+          "text": "Critics of the day called it an eyesore, but the public flocked to its platforms, and over two hundred million visitors have since climbed its iron ribs."
+        },
+        {
+          "track": "voiceover",
+          "sentence": 7,
+          "start": 66.849,
+          "end": 76.24,
+          "duration": 9.391,
+          "text": "Today the tower still shivers gently, its antenna adding another 24 metres, and it remains the most visited paid monument on the planet."
+        },
+        {
+          "track": "voiceover",
+          "sentence": 8,
+          "start": 76.54,
+          "end": 80.319,
+          "duration": 3.779,
+          "text": "Join us for the next story in The Bigger Picture in 1 Minute."
+        },
+        {
+          "track": "voiceover",
+          "sentence": 9,
+          "start": 80.619,
+          "end": 85.536,
+          "duration": 4.917,
+          "text": "Check out our playlist The Bigger Picture in 1 Minute for the next story."
+        }
+      ]
+    },
+    "subtitles": {
+      "name": "subtitles",
+      "items": [
+        {
+          "start": 0.5,
+          "end": 5.4,
+          "duration": 4.9,
+          "text": "What if a single iron\\Nlattice could change\\Nthe world?",
+          "style": "Hook",
+          "track": "subtitles",
+          "caption": 1
+        },
+        {
+          "start": 0.75,
+          "end": 1.99,
+          "duration": 1.24,
+          "text": "What if a single iron",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 2
+        },
+        {
+          "start": 1.99,
+          "end": 4.23,
+          "duration": 2.24,
+          "text": "lattice could change the world?",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 3
+        },
+        {
+          "start": 4.93,
+          "end": 7.52,
+          "duration": 2.59,
+          "text": "In 1889 Paris unveiled a",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 4
+        },
+        {
+          "start": 7.52,
+          "end": 8.88,
+          "duration": 1.36,
+          "text": "towering marvel for the",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 5
+        },
+        {
+          "start": 8.88,
+          "end": 11.33,
+          "duration": 2.45,
+          "text": "Exposition Universelle, a",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 6
+        },
+        {
+          "start": 11.33,
+          "end": 12.69,
+          "duration": 1.36,
+          "text": "structure that would become the",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 7
+        },
+        {
+          "start": 12.69,
+          "end": 14.33,
+          "duration": 1.64,
+          "text": "Iron Lady of the Seine.",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 8
+        },
+        {
+          "start": 14.63,
+          "end": 17.92,
+          "duration": 3.29,
+          "text": "Designed by the engineering firm",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 9
+        },
+        {
+          "start": 17.92,
+          "end": 21.09,
+          "duration": 3.17,
+          "text": "of Alexandre Gustave Eiffel, the",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 10
+        },
+        {
+          "start": 21.09,
+          "end": 23.32,
+          "duration": 2.23,
+          "text": "tower rose from 1887 to",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 11
+        },
+        {
+          "start": 23.32,
+          "end": 25.55,
+          "duration": 2.23,
+          "text": "1889 using 7,300 tons of",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 12
+        },
+        {
+          "start": 25.55,
+          "end": 28.14,
+          "duration": 2.59,
+          "text": "wrought iron, reaching 325",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 13
+        },
+        {
+          "start": 28.14,
+          "end": 30.25,
+          "duration": 2.11,
+          "text": "metres – the height of",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 14
+        },
+        {
+          "start": 30.25,
+          "end": 32.37,
+          "duration": 2.12,
+          "text": "an 81‑storey building.",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 15
+        },
+        {
+          "start": 32.67,
+          "end": 34.98,
+          "duration": 2.31,
+          "text": "Its square base, each side",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 16
+        },
+        {
+          "start": 34.98,
+          "end": 38.11,
+          "duration": 3.13,
+          "text": "125 metres, supported four",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 17
+        },
+        {
+          "start": 38.11,
+          "end": 40.15,
+          "duration": 2.04,
+          "text": "massive arches that swayed only",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 18
+        },
+        {
+          "start": 40.15,
+          "end": 41.42,
+          "duration": 1.27,
+          "text": "a few centimetres in the",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 19
+        },
+        {
+          "start": 41.42,
+          "end": 43.56,
+          "duration": 2.14,
+          "text": "wind, yet expanded up to",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 20
+        },
+        {
+          "start": 43.56,
+          "end": 45.15,
+          "duration": 1.59,
+          "text": "18 centimetres in the",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 21
+        },
+        {
+          "start": 45.15,
+          "end": 46.06,
+          "duration": 0.91,
+          "text": "summer sun.",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 22
+        },
+        {
+          "start": 46.36,
+          "end": 47.99,
+          "duration": 1.63,
+          "text": "When it topped out, it",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 23
+        },
+        {
+          "start": 47.99,
+          "end": 49.12,
+          "duration": 1.13,
+          "text": "claimed the title of the",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 24
+        },
+        {
+          "start": 49.12,
+          "end": 50.94,
+          "duration": 1.82,
+          "text": "tallest human‑made object,",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 25
+        },
+        {
+          "start": 50.94,
+          "end": 52.26,
+          "duration": 1.32,
+          "text": "surpassing the Washington",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 26
+        },
+        {
+          "start": 52.26,
+          "end": 54.3,
+          "duration": 2.04,
+          "text": "Monument and holding that record",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 27
+        },
+        {
+          "start": 54.3,
+          "end": 55.44,
+          "duration": 1.14,
+          "text": "until the Chrysler Building",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 28
+        },
+        {
+          "start": 55.44,
+          "end": 56.67,
+          "duration": 1.23,
+          "text": "in 1930.",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 29
+        },
+        {
+          "start": 56.97,
+          "end": 58.23,
+          "duration": 1.26,
+          "text": "Critics of the day called",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 30
+        },
+        {
+          "start": 58.23,
+          "end": 59.96,
+          "duration": 1.73,
+          "text": "it an eyesore, but the",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 31
+        },
+        {
+          "start": 59.96,
+          "end": 62.46,
+          "duration": 2.5,
+          "text": "public flocked to its platforms,",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 32
+        },
+        {
+          "start": 62.46,
+          "end": 63.78,
+          "duration": 1.32,
+          "text": "and over two hundred million",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 33
+        },
+        {
+          "start": 63.78,
+          "end": 65.59,
+          "duration": 1.81,
+          "text": "visitors have since climbed its",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 34
+        },
+        {
+          "start": 65.59,
+          "end": 66.55,
+          "duration": 0.96,
+          "text": "iron ribs.",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 35
+        },
+        {
+          "start": 66.85,
+          "end": 68.7,
+          "duration": 1.85,
+          "text": "Today the tower still shivers",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 36
+        },
+        {
+          "start": 68.7,
+          "end": 70.79,
+          "duration": 2.09,
+          "text": "gently, its antenna adding",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 37
+        },
+        {
+          "start": 70.79,
+          "end": 72.88,
+          "duration": 2.09,
+          "text": "another 24 metres, and it",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 38
+        },
+        {
+          "start": 72.88,
+          "end": 74.74,
+          "duration": 1.86,
+          "text": "remains the most visited paid",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 39
+        },
+        {
+          "start": 74.74,
+          "end": 76.24,
+          "duration": 1.5,
+          "text": "monument on the planet.",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 40
+        },
+        {
+          "start": 76.54,
+          "end": 77.63,
+          "duration": 1.09,
+          "text": "Join us for the next",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 41
+        },
+        {
+          "start": 77.63,
+          "end": 79.23,
+          "duration": 1.6,
+          "text": "story in The Bigger Picture",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 42
+        },
+        {
+          "start": 79.23,
+          "end": 80.32,
+          "duration": 1.09,
+          "text": "in 1 Minute.",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 43
+        },
+        {
+          "start": 80.62,
+          "end": 82.17,
+          "duration": 1.55,
+          "text": "Check out our playlist The",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 44
+        },
+        {
+          "start": 82.17,
+          "end": 84.29,
+          "duration": 2.12,
+          "text": "Bigger Picture in 1 Minute",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 45
+        },
+        {
+          "start": 84.29,
+          "end": 85.53,
+          "duration": 1.24,
+          "text": "for the next story.",
+          "style": "Default",
+          "track": "subtitles",
+          "caption": 46
+        }
+      ]
+    },
+    "music": {
+      "name": "music",
+      "item": {
+        "track": "music",
+        "path": "output/music_bed.wav",
+        "start": 0.0,
+        "end": 85.836,
+        "gain_db": -23.0,
+        "ducked_under_voiceover": true
+      }
+    },
+    "sound_effects": {
+      "name": "sound_effects",
+      "items": [
+        {
+          "track": "sound_effects",
+          "kind": "impact",
+          "at": 0.55,
+          "path": "output/sfx_track.wav"
+        },
+        {
+          "track": "sound_effects",
+          "kind": "whoosh",
+          "at": 4.935,
+          "path": "output/sfx_track.wav"
+        },
+        {
+          "track": "sound_effects",
+          "kind": "whoosh",
+          "at": 14.627,
+          "path": "output/sfx_track.wav"
+        },
+        {
+          "track": "sound_effects",
+          "kind": "whoosh",
+          "at": 32.668,
+          "path": "output/sfx_track.wav"
+        },
+        {
+          "track": "sound_effects",
+          "kind": "whoosh",
+          "at": 46.358,
+          "path": "output/sfx_track.wav"
+        },
+        {
+          "track": "sound_effects",
+          "kind": "whoosh",
+          "at": 56.967,
+          "path": "output/sfx_track.wav"
+        }
+      ]
+    },
+    "transitions": {
+      "name": "transitions",
+      "items": [
+        {
+          "track": "transitions",
+          "after_scene": 1,
+          "at": 4.935,
+          "type": "crossfade"
+        },
+        {
+          "track": "transitions",
+          "after_scene": 2,
+          "at": 14.627,
+          "type": "crossfade"
+        },
+        {
+          "track": "transitions",
+          "after_scene": 3,
+          "at": 32.668,
+          "type": "crossfade"
+        },
+        {
+          "track": "transitions",
+          "after_scene": 4,
+          "at": 46.358,
+          "type": "crossfade"
+        },
+        {
+          "track": "transitions",
+          "after_scene": 5,
+          "at": 56.967,
+          "type": "crossfade"
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "scene": 1,
+      "start": 0.0,
+      "end": 4.935,
+      "duration": 4.935,
+      "source_type": "footage",
+      "path": "output/footage/scene_01.mp4",
+      "visual_type": "footage"
+    },
+    {
+      "scene": 2,
+      "start": 4.935,
+      "end": 14.627,
+      "duration": 9.693,
+      "source_type": "code_visual",
+      "path": null,
+      "visual_type": "code_visual"
+    },
+    {
+      "scene": 3,
+      "start": 14.627,
+      "end": 32.668,
+      "duration": 18.041,
+      "source_type": "footage",
+      "path": "output/footage/scene_03.mp4",
+      "visual_type": "footage"
+    },
+    {
+      "scene": 4,
+      "start": 32.668,
+      "end": 46.358,
+      "duration": 13.691,
+      "source_type": "footage",
+      "path": "output/footage/scene_04.mp4",
+      "visual_type": "footage"
+    },
+    {
+      "scene": 5,
+      "start": 46.358,
+      "end": 56.967,
+      "duration": 10.609,
+      "source_type": "footage",
+      "path": "output/footage/scene_05.mp4",
+      "visual_type": "footage"
+    },
+    {
+      "scene": 6,
+      "start": 56.967,
+      "end": 85.836,
+      "duration": 28.868,
+      "source_type": "reference_image",
+      "path": "output/reference/scene_06.jpg",
+      "visual_type": "reference_image"
+    }
+  ]
+}

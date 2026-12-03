@@ -29,12 +29,11 @@
   "summary": {
     "scenes": 6,
     "tiers": {
-      "real_footage": 1,
-      "data_visualization": 4,
-      "explainer_animation": 1
+      "real_footage": 4,
+      "data_visualization": 2
     },
-    "code_visuals": 5,
-    "footage_scenes": 1
+    "code_visuals": 2,
+    "footage_scenes": 4
   },
   "scenes": [
     {
@@ -58,7 +57,7 @@
         "data_source": {
           "kind": "narration",
           "scene_index": 2,
-          "quote": "Between 1887 and 1889 Gustave Eiffel’s engineering firm erected the iron lattice on the Champ de Mars as the centerpiece of the 1889 Exposition Universelle, a world’s fair celebrating the centennial of the French Revolution.",
+          "quote": "In 1889 Paris unveiled a towering marvel for the Exposition Universelle, a structure that would become the Iron Lady of the Seine.",
           "citation": "Narration, scene 2",
           "derived_from": "script narration only; no external dataset"
         },
@@ -66,7 +65,7 @@
           "width": 1080,
           "height": 1920,
           "fps": 30,
-          "duration": 16.957792,
+          "duration": 9.692875,
           "seed": 20261131,
           "safe_area": [
             260,
@@ -77,31 +76,31 @@
           "module": "code_visuals",
           "component": "COMPONENTS[timeline]",
           "component_version": "1.0.0",
-          "spec_hash": "a5ef7b1697b4ad37c5a2f4b977350b29e0223b3ede91f323d6d335b15d4fa0f7",
+          "spec_hash": "43fa64b44fbe4dbbd1565563c93fd2461be55bb992aae1c8e5538041aab4d08d",
           "spec": {
             "component_version": "1.0.0",
             "data": {
               "milestones": [
                 {
                   "date": "",
-                  "label": "1889 Gustave Eiffel’s engineering firm erected the iron lattice on the Champ de "
+                  "label": "In 1889 Paris unveiled a towering marvel for the Exposition Universelle"
                 },
                 {
                   "date": "",
-                  "label": "a world’s fair celebrating the centennial of the French Revolution"
+                  "label": "would become the Iron Lady of the Seine"
                 }
               ],
-              "title": "Eiffel Tower under construction in 1889"
+              "title": "historic crowd at Eiffel Tower"
             },
             "data_source": {
               "citation": "Narration, scene 2",
               "derived_from": "script narration only; no external dataset",
               "kind": "narration",
-              "quote": "Between 1887 and 1889 Gustave Eiffel’s engineering firm erected the iron lattice on the Champ de Mars as the centerpiece of the 1889 Exposition Universelle, a world’s fair celebrating the centennial of the French Revolution.",
+              "quote": "In 1889 Paris unveiled a towering marvel for the Exposition Universelle, a structure that would become the Iron Lady of the Seine.",
               "scene_index": 2
             },
             "disclosure": "Illustrative visual - not archive footage",
-            "duration": 16.957792,
+            "duration": 9.692875,
             "fps": 30,
             "height": 1920,
             "illustrative": true,
@@ -113,22 +112,22 @@
             },
             "purpose": "Explain the scene's narration visually because no licensed real clip was available.",
             "seed": 20261131,
-            "title": "Eiffel Tower under construction in 1889",
+            "title": "historic crowd at Eiffel Tower",
             "visual_type": "timeline",
             "width": 1080
           }
         },
         "timing": {
           "start": 0.0,
-          "end": 16.958,
-          "duration": 16.958,
-          "frame_count": 509
+          "end": 9.693,
+          "duration": 9.693,
+          "frame_count": 291
         },
         "component_version": "1.0.0",
         "illustrative": true,
         "disclosure": "Illustrative visual - not archive footage",
         "scene_index": 2,
-        "narration_reference": "Between 1887 and 1889 Gustave Eiffel’s engineering firm erected the iron lattice on the Champ de Mars as the centerpiece of the 1889 Exposition Universelle, a world’s fair celebrating the centennial of the French Revolution.",
+        "narration_reference": "In 1889 Paris unveiled a towering marvel for the Exposition Universelle, a structure that would become the Iron Lady of the Seine.",
         "output_path": null,
         "synthetic": true,
         "is_archive_footage": false
@@ -136,280 +135,27 @@
     },
     {
       "scene_index": 3,
-      "tier": "data_visualization",
-      "rank": 3,
-      "reason": "narration keywords and figures",
-      "visual_type": "timeline",
-      "documentation": {
-        "visual_type": "timeline",
-        "visual_label": "Historical timeline",
-        "purpose": "Explain the scene's narration visually because no licensed real clip was available.",
-        "data_source": {
-          "kind": "narration",
-          "scene_index": 3,
-          "quote": "The structure stands 325 metres tall, a height that made it the world’s tallest man‑made edifice until the Chrysler Building surpassed it in 1930, and its silhouette instantly redefined the Paris skyline.",
-          "citation": "Narration, scene 3",
-          "derived_from": "script narration only; no external dataset"
-        },
-        "rendering_params": {
-          "width": 1080,
-          "height": 1920,
-          "fps": 30,
-          "duration": 14.782499999999995,
-          "seed": 20261132,
-          "safe_area": [
-            260,
-            1330
-          ]
-        },
-        "generator": {
-          "module": "code_visuals",
-          "component": "COMPONENTS[timeline]",
-          "component_version": "1.0.0",
-          "spec_hash": "af9139b58125fe8dc463f75230ca4659bca0aec6dbdeadea5fe261fcf7a17d05",
-          "spec": {
-            "component_version": "1.0.0",
-            "data": {
-              "milestones": [
-                {
-                  "date": "",
-                  "label": "The structure stands 325 metres tall"
-                },
-                {
-                  "date": "",
-                  "label": "made it the world’s tallest man‑made edifice until the Chrysler Building surpass"
-                },
-                {
-                  "date": "",
-                  "label": "its silhouette instantly redefined the Paris skyline"
-                }
-              ],
-              "title": "Newspaper headlines announcing the tower’s height record"
-            },
-            "data_source": {
-              "citation": "Narration, scene 3",
-              "derived_from": "script narration only; no external dataset",
-              "kind": "narration",
-              "quote": "The structure stands 325 metres tall, a height that made it the world’s tallest man‑made edifice until the Chrysler Building surpassed it in 1930, and its silhouette instantly redefined the Paris skyline.",
-              "scene_index": 3
-            },
-            "disclosure": "Illustrative visual - not archive footage",
-            "duration": 14.782499999999995,
-            "fps": 30,
-            "height": 1920,
-            "illustrative": true,
-            "params": {
-              "fps": 30,
-              "height": 1920,
-              "seed": 20261132,
-              "width": 1080
-            },
-            "purpose": "Explain the scene's narration visually because no licensed real clip was available.",
-            "seed": 20261132,
-            "title": "Newspaper headlines announcing the tower’s height record",
-            "visual_type": "timeline",
-            "width": 1080
-          }
-        },
-        "timing": {
-          "start": 0.0,
-          "end": 14.782,
-          "duration": 14.782,
-          "frame_count": 443
-        },
-        "component_version": "1.0.0",
-        "illustrative": true,
-        "disclosure": "Illustrative visual - not archive footage",
-        "scene_index": 3,
-        "narration_reference": "The structure stands 325 metres tall, a height that made it the world’s tallest man‑made edifice until the Chrysler Building surpassed it in 1930, and its silhouette instantly redefined the Paris skyline.",
-        "output_path": null,
-        "synthetic": true,
-        "is_archive_footage": false
-      }
+      "tier": "real_footage",
+      "rank": 1,
+      "reason": "Approved real footage is available; a diagram never replaces it.",
+      "visual_type": null,
+      "documentation": null
     },
     {
       "scene_index": 4,
-      "tier": "data_visualization",
-      "rank": 3,
-      "reason": "narration keywords and figures",
-      "visual_type": "stat_chart",
-      "documentation": {
-        "visual_type": "stat_chart",
-        "visual_label": "Statistics chart",
-        "purpose": "Explain the scene's narration visually because no licensed real clip was available.",
-        "data_source": {
-          "kind": "narration",
-          "scene_index": 4,
-          "quote": "Its wrought‑iron framework weighs about 7,300 tonnes; with the 24‑metre antenna added in 2000 the total reaches roughly 330 metres, equivalent to an 81‑storey skyscraper.",
-          "citation": "Narration, scene 4",
-          "derived_from": "script narration only; no external dataset"
-        },
-        "rendering_params": {
-          "width": 1080,
-          "height": 1920,
-          "fps": 30,
-          "duration": 15.139167,
-          "seed": 20261133,
-          "safe_area": [
-            260,
-            1330
-          ]
-        },
-        "generator": {
-          "module": "code_visuals",
-          "component": "COMPONENTS[stat_chart]",
-          "component_version": "1.0.0",
-          "spec_hash": "76ec009b3332a19d2e1e17efdb40e295136e56adc95b91bd0a8008098994f813",
-          "spec": {
-            "component_version": "1.0.0",
-            "data": {
-              "chart": "bar",
-              "series": [
-                {
-                  "label": "weighs about (ton)",
-                  "value": 7.3
-                },
-                {
-                  "label": "2000 (metres)",
-                  "value": 330.0
-                }
-              ],
-              "title": "Close‑up of Eiffel Tower iron lattice",
-              "unit": ""
-            },
-            "data_source": {
-              "citation": "Narration, scene 4",
-              "derived_from": "script narration only; no external dataset",
-              "kind": "narration",
-              "quote": "Its wrought‑iron framework weighs about 7,300 tonnes; with the 24‑metre antenna added in 2000 the total reaches roughly 330 metres, equivalent to an 81‑storey skyscraper.",
-              "scene_index": 4
-            },
-            "disclosure": "Illustrative visual - not archive footage",
-            "duration": 15.139167,
-            "fps": 30,
-            "height": 1920,
-            "illustrative": true,
-            "params": {
-              "fps": 30,
-              "height": 1920,
-              "seed": 20261133,
-              "width": 1080
-            },
-            "purpose": "Explain the scene's narration visually because no licensed real clip was available.",
-            "seed": 20261133,
-            "title": "Close‑up of Eiffel Tower iron lattice",
-            "visual_type": "stat_chart",
-            "width": 1080
-          }
-        },
-        "timing": {
-          "start": 0.0,
-          "end": 15.139,
-          "duration": 15.139,
-          "frame_count": 454
-        },
-        "component_version": "1.0.0",
-        "illustrative": true,
-        "disclosure": "Illustrative visual - not archive footage",
-        "scene_index": 4,
-        "narration_reference": "Its wrought‑iron framework weighs about 7,300 tonnes; with the 24‑metre antenna added in 2000 the total reaches roughly 330 metres, equivalent to an 81‑storey skyscraper.",
-        "output_path": null,
-        "synthetic": true,
-        "is_archive_footage": false
-      }
+      "tier": "real_footage",
+      "rank": 1,
+      "reason": "Approved real footage is available; a diagram never replaces it.",
+      "visual_type": null,
+      "documentation": null
     },
     {
       "scene_index": 5,
-      "tier": "explainer_animation",
-      "rank": 4,
-      "reason": "narration keywords and figures",
-      "visual_type": "mechanism",
-      "documentation": {
-        "visual_type": "mechanism",
-        "visual_label": "Mechanism diagram",
-        "purpose": "Explain the scene's narration visually because no licensed real clip was available.",
-        "data_source": {
-          "kind": "narration",
-          "scene_index": 5,
-          "quote": "Seasonal temperature swings cause the summit to sway six to seven centimetres and the iron to expand up to eighteen centimetres in direct sunlight, a subtle but measurable movement that engineers still monitor today.",
-          "citation": "Narration, scene 5",
-          "derived_from": "script narration only; no external dataset"
-        },
-        "rendering_params": {
-          "width": 1080,
-          "height": 1920,
-          "fps": 30,
-          "duration": 14.036500000000004,
-          "seed": 20261134,
-          "safe_area": [
-            260,
-            1330
-          ]
-        },
-        "generator": {
-          "module": "code_visuals",
-          "component": "COMPONENTS[mechanism]",
-          "component_version": "1.0.0",
-          "spec_hash": "cb23f34531705ef552203fb97a6ba28be590a2eb5dfe6b598e2ad7ab66e3f5aa",
-          "spec": {
-            "component_version": "1.0.0",
-            "data": {
-              "stages": [
-                {
-                  "detail": "the iron to expand up to eighteen centimetres in direct sunlight",
-                  "label": "Seasonal temperature swings cause the summit to sway six to seven cent"
-                },
-                {
-                  "detail": "engineers still monitor today",
-                  "label": "the iron to expand up to eighteen centimetres in direct sunlight"
-                },
-                {
-                  "detail": "",
-                  "label": "engineers still monitor today"
-                }
-              ],
-              "title": "Eiffel Tower tip moving in wind"
-            },
-            "data_source": {
-              "citation": "Narration, scene 5",
-              "derived_from": "script narration only; no external dataset",
-              "kind": "narration",
-              "quote": "Seasonal temperature swings cause the summit to sway six to seven centimetres and the iron to expand up to eighteen centimetres in direct sunlight, a subtle but measurable movement that engineers still monitor today.",
-              "scene_index": 5
-            },
-            "disclosure": "Illustrative visual - not archive footage",
-            "duration": 14.036500000000004,
-            "fps": 30,
-            "height": 1920,
-            "illustrative": true,
-            "params": {
-              "fps": 30,
-              "height": 1920,
-              "seed": 20261134,
-              "width": 1080
-            },
-            "purpose": "Explain the scene's narration visually because no licensed real clip was available.",
-            "seed": 20261134,
-            "title": "Eiffel Tower tip moving in wind",
-            "visual_type": "mechanism",
-            "width": 1080
-          }
-        },
-        "timing": {
-          "start": 0.0,
-          "end": 14.037,
-          "duration": 14.037,
-          "frame_count": 421
-        },
-        "component_version": "1.0.0",
-        "illustrative": true,
-        "disclosure": "Illustrative visual - not archive footage",
-        "scene_index": 5,
-        "narration_reference": "Seasonal temperature swings cause the summit to sway six to seven centimetres and the iron to expand up to eighteen centimetres in direct sunlight, a subtle but measurable movement that engineers still monitor today.",
-        "output_path": null,
-        "synthetic": true,
-        "is_archive_footage": false
-      }
+      "tier": "real_footage",
+      "rank": 1,
+      "reason": "Approved real footage is available; a diagram never replaces it.",
+      "visual_type": null,
+      "documentation": null
     },
     {
       "scene_index": 6,
@@ -424,7 +170,7 @@
         "data_source": {
           "kind": "narration",
           "scene_index": 6,
-          "quote": "More than two hundred million visitors have ascended its platforms since it opened, confirming its status as the most visited paid monument on the planet. From fierce criticism by artists who called it an eyesore to its beloved nickname “La dame de fer,” the tower has become a global cultural icon a",
+          "quote": "Critics of the day called it an eyesore, but the public flocked to its platforms, and over two hundred million visitors have since climbed its iron ribs. Today the tower still shivers gently, its antenna adding another 24 metres, and it remains the most visited paid monument on the planet. Join us f",
           "citation": "Narration, scene 6",
           "derived_from": "script narration only; no external dataset"
         },
@@ -432,7 +178,7 @@
           "width": 1080,
           "height": 1920,
           "fps": 30,
-          "duration": 26.981291999999996,
+          "duration": 28.86837499999998,
           "seed": 20261135,
           "safe_area": [
             260,
@@ -443,37 +189,33 @@
           "module": "code_visuals",
           "component": "COMPONENTS[stat_chart]",
           "component_version": "1.0.0",
-          "spec_hash": "c9d3d350ea1056c3a3b564c7e8f615362fec773930d9a9ee7c104388918674a1",
+          "spec_hash": "ef8e82b7a2eb7f93d9cf20b72689aeff75a3b70e6c9c7e489e79671cd1299a52",
           "spec": {
             "component_version": "1.0.0",
             "data": {
               "chart": "bar",
               "series": [
                 {
-                  "label": "More than two hundred millio",
+                  "label": "adding another (metres)",
+                  "value": 24.0
+                },
+                {
+                  "label": "Bigger Picture (Minute)",
                   "value": 1.0
-                },
-                {
-                  "label": "confirming its status as the",
-                  "value": 2.0
-                },
-                {
-                  "label": "From fierce criticism by art",
-                  "value": 3.0
                 }
               ],
-              "title": "Visitors ascending Eiffel Tower stairs",
+              "title": "tourists on observation deck",
               "unit": ""
             },
             "data_source": {
               "citation": "Narration, scene 6",
               "derived_from": "script narration only; no external dataset",
               "kind": "narration",
-              "quote": "More than two hundred million visitors have ascended its platforms since it opened, confirming its status as the most visited paid monument on the planet. From fierce criticism by artists who called it an eyesore to its beloved nickname “La dame de fer,” the tower has become a global cultural icon a",
+              "quote": "Critics of the day called it an eyesore, but the public flocked to its platforms, and over two hundred million visitors have since climbed its iron ribs. Today the tower still shivers gently, its antenna adding another 24 metres, and it remains the most visited paid monument on the planet. Join us f",
               "scene_index": 6
             },
             "disclosure": "Illustrative visual - not archive footage",
-            "duration": 26.981291999999996,
+            "duration": 28.86837499999998,
             "fps": 30,
             "height": 1920,
             "illustrative": true,
@@ -485,22 +227,22 @@
             },
             "purpose": "Explain the scene's narration visually because no licensed real clip was available.",
             "seed": 20261135,
-            "title": "Visitors ascending Eiffel Tower stairs",
+            "title": "tourists on observation deck",
             "visual_type": "stat_chart",
             "width": 1080
           }
         },
         "timing": {
           "start": 0.0,
-          "end": 26.981,
-          "duration": 26.981,
-          "frame_count": 809
+          "end": 28.868,
+          "duration": 28.868,
+          "frame_count": 866
         },
         "component_version": "1.0.0",
         "illustrative": true,
         "disclosure": "Illustrative visual - not archive footage",
         "scene_index": 6,
-        "narration_reference": "More than two hundred million visitors have ascended its platforms since it opened, confirming its status as the most visited paid monument on the planet. From fierce criticism by artists who called it an eyesore to its beloved nickname “La dame de fer,” the tower has become a global cultural icon and a UNESCO World Heritage site. Keep going with the playlist The Bigger Picture in 1 Minute.",
+        "narration_reference": "Critics of the day called it an eyesore, but the public flocked to its platforms, and over two hundred million visitors have since climbed its iron ribs. Today the tower still shivers gently, its antenna adding another 24 metres, and it remains the most visited paid monument on the planet. Join us for the next story in The Bigger Picture in 1 Minute. Check out our playlist The Bigger Picture in 1 ",
         "output_path": null,
         "synthetic": true,
         "is_archive_footage": false

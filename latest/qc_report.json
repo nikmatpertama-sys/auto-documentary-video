@@ -3,17 +3,17 @@
     "width": 1080,
     "height": 1920,
     "fps": 30.0,
-    "duration": 92.833,
+    "duration": 85.867,
     "has_audio": true
   },
-  "voice_duration": 92.829,
+  "voice_duration": 85.836,
   "audio": {
-    "mean_db": -17.5,
-    "peak_db": -1.0
+    "mean_db": -17.7,
+    "peak_db": -1.1
   },
   "black_frames": [],
-  "caption_events": 49,
-  "script_words": 202,
+  "caption_events": 46,
+  "script_words": 198,
   "scenes": 6,
   "checks": [
     {
@@ -24,12 +24,12 @@
     {
       "check": "duration_minimum_70s",
       "status": "pass",
-      "detail": "92.83s (minimum 70s)"
+      "detail": "85.87s (minimum 70s)"
     },
     {
       "check": "duration_follows_voice_over",
       "status": "pass",
-      "detail": "video 92.83s vs VO 92.83s"
+      "detail": "video 85.87s vs VO 85.84s"
     },
     {
       "check": "has_audio_track",
@@ -39,12 +39,12 @@
     {
       "check": "script_ends_with_cta",
       "status": "pass",
-      "detail": "Keep going with the playlist The Bigger Picture in 1 Minute."
+      "detail": "Check out our playlist The Bigger Picture in 1 Minute for the next story."
     },
     {
       "check": "captions_present",
       "status": "pass",
-      "detail": "49 caption events"
+      "detail": "46 caption events"
     },
     {
       "check": "no_black_gap_over_0.5s",
@@ -54,12 +54,12 @@
     {
       "check": "audio_not_silent",
       "status": "pass",
-      "detail": "mean -17.5 dBFS"
+      "detail": "mean -17.7 dBFS"
     },
     {
       "check": "audio_not_clipping",
       "status": "pass",
-      "detail": "peak -1.0 dBFS"
+      "detail": "peak -1.1 dBFS"
     },
     {
       "check": "scene_count_follows_story",
@@ -73,13 +73,13 @@
     },
     {
       "check": "footage_visually_verified",
-      "status": "pass",
-      "detail": "every accepted clip was approved by AI Vision"
+      "status": "warn",
+      "detail": "UNVERIFIED footage in scenes [6]"
     },
     {
       "check": "footage_licences_confirmed",
-      "status": "pass",
-      "detail": "every clip has a traceable reusable licence"
+      "status": "warn",
+      "detail": "licence unconfirmed for scenes [6]"
     },
     {
       "check": "no_reused_footage_between_scenes",
@@ -99,7 +99,7 @@
     {
       "check": "picture_changes_across_the_cut",
       "status": "warn",
-      "detail": "84% of sampled frames repeat the previous one"
+      "detail": "41% of sampled frames repeat the previous one"
     },
     {
       "check": "no_repeated_picture_across_the_film",
@@ -134,7 +134,7 @@
     {
       "check": "audio_track_matches_video_length",
       "status": "pass",
-      "detail": "audio 92.829s vs video 92.833s"
+      "detail": "audio 85.836s vs video 85.867s"
     },
     {
       "check": "no_unplanned_audio_silence",
@@ -154,7 +154,7 @@
     {
       "check": "render_matches_timeline_duration",
       "status": "pass",
-      "detail": "render 92.83s vs timeline 92.83s"
+      "detail": "render 85.87s vs timeline 85.84s"
     },
     {
       "check": "contact_sheet_review_available",
@@ -168,23 +168,19 @@
     "pix_fmt": "yuv420p",
     "sample_aspect_ratio": "1:1",
     "fps": 30.0,
-    "video_duration": 92.833,
-    "audio_duration": 92.829,
+    "video_duration": 85.867,
+    "audio_duration": 85.836,
     "container": "mov,mp4,m4a,3gp,3g2,mj2",
-    "bit_rate": 897584.0
+    "bit_rate": 4672370.0
   },
   "decode_errors": [],
   "silence_windows": [],
   "frame_review": {
-    "samples": 62,
+    "samples": 57,
     "dark_frames": [],
     "bookend_frames": [],
     "low_light_frames": [],
     "duplicate_pairs": [
-      [
-        4.5,
-        6.0
-      ],
       [
         6.0,
         7.5
@@ -204,106 +200,6 @@
       [
         12.0,
         13.5
-      ],
-      [
-        13.5,
-        15.0
-      ],
-      [
-        15.0,
-        16.5
-      ],
-      [
-        16.5,
-        18.0
-      ],
-      [
-        18.0,
-        19.5
-      ],
-      [
-        19.5,
-        21.0
-      ],
-      [
-        22.5,
-        24.0
-      ],
-      [
-        24.0,
-        25.5
-      ],
-      [
-        25.5,
-        27.0
-      ],
-      [
-        27.0,
-        28.5
-      ],
-      [
-        28.5,
-        30.0
-      ],
-      [
-        30.0,
-        31.5
-      ],
-      [
-        31.5,
-        33.0
-      ],
-      [
-        33.0,
-        34.5
-      ],
-      [
-        34.5,
-        36.0
-      ],
-      [
-        37.5,
-        39.0
-      ],
-      [
-        39.0,
-        40.5
-      ],
-      [
-        40.5,
-        42.0
-      ],
-      [
-        42.0,
-        43.5
-      ],
-      [
-        43.5,
-        45.0
-      ],
-      [
-        45.0,
-        46.5
-      ],
-      [
-        46.5,
-        48.0
-      ],
-      [
-        48.0,
-        49.5
-      ],
-      [
-        49.5,
-        51.0
-      ],
-      [
-        54.0,
-        55.5
-      ],
-      [
-        55.5,
-        57.0
       ],
       [
         57.0,
@@ -326,6 +222,10 @@
         64.5
       ],
       [
+        64.5,
+        66.0
+      ],
+      [
         66.0,
         67.5
       ],
@@ -340,14 +240,42 @@
       [
         70.5,
         72.0
+      ],
+      [
+        72.0,
+        73.5
+      ],
+      [
+        73.5,
+        75.0
+      ],
+      [
+        75.0,
+        76.5
+      ],
+      [
+        76.5,
+        78.0
+      ],
+      [
+        78.0,
+        79.5
+      ],
+      [
+        79.5,
+        81.0
+      ],
+      [
+        81.0,
+        82.5
+      ],
+      [
+        82.5,
+        84.0
       ]
     ],
-    "duplicate_ratio": 0.836,
+    "duplicate_ratio": 0.411,
     "nonadjacent_duplicate_pairs": [
-      [
-        4.5,
-        7.5
-      ],
       [
         6.0,
         9.0
@@ -365,22 +293,6 @@
         13.5
       ],
       [
-        6.0,
-        15.0
-      ],
-      [
-        6.0,
-        16.5
-      ],
-      [
-        6.0,
-        18.0
-      ],
-      [
-        6.0,
-        19.5
-      ],
-      [
         7.5,
         10.5
       ],
@@ -393,26 +305,6 @@
         13.5
       ],
       [
-        7.5,
-        15.0
-      ],
-      [
-        7.5,
-        16.5
-      ],
-      [
-        7.5,
-        18.0
-      ],
-      [
-        7.5,
-        19.5
-      ],
-      [
-        7.5,
-        21.0
-      ],
-      [
         9.0,
         12.0
       ],
@@ -421,114 +313,154 @@
         13.5
       ],
       [
-        9.0,
-        15.0
-      ],
-      [
-        9.0,
-        16.5
-      ],
-      [
-        9.0,
-        18.0
-      ],
-      [
-        9.0,
-        19.5
-      ],
-      [
-        9.0,
-        21.0
-      ],
-      [
         10.5,
         13.5
       ],
       [
-        10.5,
-        15.0
+        57.0,
+        60.0
       ],
       [
-        10.5,
-        16.5
+        57.0,
+        61.5
       ],
       [
-        10.5,
-        18.0
+        57.0,
+        63.0
       ],
       [
-        10.5,
-        19.5
+        57.0,
+        64.5
       ],
       [
-        10.5,
-        21.0
+        57.0,
+        66.0
       ],
       [
-        12.0,
-        15.0
+        57.0,
+        67.5
       ],
       [
-        12.0,
-        16.5
+        57.0,
+        69.0
       ],
       [
-        12.0,
-        18.0
+        57.0,
+        70.5
       ],
       [
-        12.0,
-        19.5
+        57.0,
+        72.0
       ],
       [
-        12.0,
-        21.0
+        58.5,
+        61.5
       ],
       [
-        13.5,
-        16.5
+        58.5,
+        63.0
       ],
       [
-        13.5,
-        18.0
+        58.5,
+        64.5
       ],
       [
-        13.5,
-        19.5
+        58.5,
+        66.0
       ],
       [
-        13.5,
-        21.0
+        58.5,
+        67.5
       ],
       [
-        15.0,
-        18.0
+        58.5,
+        69.0
+      ],
+      [
+        58.5,
+        70.5
+      ],
+      [
+        58.5,
+        72.0
+      ],
+      [
+        60.0,
+        63.0
+      ],
+      [
+        60.0,
+        64.5
+      ],
+      [
+        60.0,
+        66.0
+      ],
+      [
+        60.0,
+        67.5
+      ],
+      [
+        60.0,
+        69.0
+      ],
+      [
+        60.0,
+        70.5
+      ],
+      [
+        60.0,
+        72.0
+      ],
+      [
+        60.0,
+        73.5
+      ],
+      [
+        61.5,
+        64.5
+      ],
+      [
+        61.5,
+        66.0
+      ],
+      [
+        61.5,
+        67.5
+      ],
+      [
+        61.5,
+        69.0
+      ],
+      [
+        61.5,
+        70.5
       ]
     ],
-    "nonadjacent_duplicate_ratio": 0.082,
-    "min_mean_luma": 17.69,
-    "mean_luma": 24.16,
-    "mean_spread": 14.0,
+    "nonadjacent_duplicate_ratio": 0.075,
+    "min_mean_luma": 24.55,
+    "mean_luma": 79.74,
+    "mean_spread": 62.41,
     "contact_sheet": "output/qc_contact_sheet.jpg",
     "key_frame_sheet": "output/qc_key_frames.jpg",
     "key_timestamps": [
       0.2,
-      4.632,
-      5.132,
-      21.59,
-      22.09,
-      36.372,
-      36.872,
-      51.511,
-      52.011,
-      65.548,
-      66.048,
-      92.529
+      4.635,
+      5.135,
+      14.327,
+      14.827,
+      32.368,
+      32.868,
+      46.058,
+      46.558,
+      56.667,
+      57.167,
+      85.536
     ],
     "sample_interval": 1.5
   },
   "timeline": {
-    "duration": 92.829,
+    "duration": 85.836,
     "scenes": 6,
     "problems": []
   },
@@ -537,25 +469,27 @@
   "quality_status": "degraded",
   "quality": {
     "warn_checks": [
+      "footage_visually_verified",
+      "footage_licences_confirmed",
       "picture_changes_across_the_cut",
       "no_repeated_picture_across_the_film"
     ],
-    "unverified_scenes": [],
-    "unconfirmed_licence_scenes": [],
+    "unverified_scenes": [
+      6
+    ],
+    "unconfirmed_licence_scenes": [
+      6
+    ],
     "reused_scenes": [],
     "vision_confidence": {
-      "verified_scenes": 1,
-      "mean": 0.85,
-      "min": 0.85
+      "verified_scenes": 4,
+      "mean": 0.933,
+      "min": 0.88
     },
     "repetition": {
-      "adjacent_duplicate_ratio": 0.836,
-      "nonadjacent_duplicate_ratio": 0.082,
+      "adjacent_duplicate_ratio": 0.411,
+      "nonadjacent_duplicate_ratio": 0.075,
       "nonadjacent_duplicate_pairs": [
-        [
-          4.5,
-          7.5
-        ],
         [
           6.0,
           9.0
@@ -573,22 +507,6 @@
           13.5
         ],
         [
-          6.0,
-          15.0
-        ],
-        [
-          6.0,
-          16.5
-        ],
-        [
-          6.0,
-          18.0
-        ],
-        [
-          6.0,
-          19.5
-        ],
-        [
           7.5,
           10.5
         ],
@@ -601,26 +519,6 @@
           13.5
         ],
         [
-          7.5,
-          15.0
-        ],
-        [
-          7.5,
-          16.5
-        ],
-        [
-          7.5,
-          18.0
-        ],
-        [
-          7.5,
-          19.5
-        ],
-        [
-          7.5,
-          21.0
-        ],
-        [
           9.0,
           12.0
         ],
@@ -629,92 +527,132 @@
           13.5
         ],
         [
-          9.0,
-          15.0
-        ],
-        [
-          9.0,
-          16.5
-        ],
-        [
-          9.0,
-          18.0
-        ],
-        [
-          9.0,
-          19.5
-        ],
-        [
-          9.0,
-          21.0
-        ],
-        [
           10.5,
           13.5
         ],
         [
-          10.5,
-          15.0
+          57.0,
+          60.0
         ],
         [
-          10.5,
-          16.5
+          57.0,
+          61.5
         ],
         [
-          10.5,
-          18.0
+          57.0,
+          63.0
         ],
         [
-          10.5,
-          19.5
+          57.0,
+          64.5
         ],
         [
-          10.5,
-          21.0
+          57.0,
+          66.0
         ],
         [
-          12.0,
-          15.0
+          57.0,
+          67.5
         ],
         [
-          12.0,
-          16.5
+          57.0,
+          69.0
         ],
         [
-          12.0,
-          18.0
+          57.0,
+          70.5
         ],
         [
-          12.0,
-          19.5
+          57.0,
+          72.0
         ],
         [
-          12.0,
-          21.0
+          58.5,
+          61.5
         ],
         [
-          13.5,
-          16.5
+          58.5,
+          63.0
         ],
         [
-          13.5,
-          18.0
+          58.5,
+          64.5
         ],
         [
-          13.5,
-          19.5
+          58.5,
+          66.0
         ],
         [
-          13.5,
-          21.0
+          58.5,
+          67.5
         ],
         [
-          15.0,
-          18.0
+          58.5,
+          69.0
+        ],
+        [
+          58.5,
+          70.5
+        ],
+        [
+          58.5,
+          72.0
+        ],
+        [
+          60.0,
+          63.0
+        ],
+        [
+          60.0,
+          64.5
+        ],
+        [
+          60.0,
+          66.0
+        ],
+        [
+          60.0,
+          67.5
+        ],
+        [
+          60.0,
+          69.0
+        ],
+        [
+          60.0,
+          70.5
+        ],
+        [
+          60.0,
+          72.0
+        ],
+        [
+          60.0,
+          73.5
+        ],
+        [
+          61.5,
+          64.5
+        ],
+        [
+          61.5,
+          66.0
+        ],
+        [
+          61.5,
+          67.5
+        ],
+        [
+          61.5,
+          69.0
+        ],
+        [
+          61.5,
+          70.5
         ]
       ],
       "reused_scenes": []
     }
   },
-  "checked_at": "2026-12-02T08:27:35+00:00"
+  "checked_at": "2026-12-03T01:07:58+00:00"
 }

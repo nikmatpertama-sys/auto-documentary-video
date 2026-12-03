@@ -1,55 +1,55 @@
 {
   "schema": "mm7-footage-verification",
-  "generated_at": "2026-12-02T08:24:42+00:00",
+  "generated_at": "2026-12-03T01:02:01+00:00",
   "vision_required": true,
   "vision_providers": [
     "Groq (1 key(s), qwen/qwen3.8-27b)",
-    "OpenRouter (1 key(s), nvidia/nemotron-3.5-super-vl:free)",
+    "OpenRouter (3 key(s), nvidia/nemotron-3.5-super-vl:free)",
     "OpenRouter backup model (google/gemma-4-31b-it:free)",
     "Gemini (1 key(s), gemini-3.8-flash)",
     "Cloudflare Workers AI (2 key pair(s), @cf/meta/llama-3.2-11b-vision-instruct)"
   ],
   "license_required": true,
-  "scene_count": 1,
-  "approved_scenes": 1,
+  "scene_count": 4,
+  "approved_scenes": 4,
   "unverified_scenes": [],
   "scenes": [
     {
       "scene": 1,
-      "narration": "What if a tower once threatened Paris’s skyline?",
-      "visual_query": "Paris skyline with construction scaffolding",
+      "narration": "What if a single iron lattice could change the world?",
+      "visual_query": "Eiffel Tower silhouette at sunset",
       "accepted": {
-        "source": "Pixabay",
-        "id": "282813",
-        "title": null,
-        "page_url": "https://pixabay.com/videos/id-282813/",
-        "file_url": "https://cdn.pixabay.com/video/2025/05/31/282813_large.mp4",
+        "source": "Wikimedia Commons",
+        "id": "37668863",
+        "title": "File:Eiffel Tower shortly before the New Year.webm",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Eiffel_Tower_shortly_before_the_New_Year.webm",
+        "file_url": "https://upload.wikimedia.org/wikipedia/commons/9/95/Eiffel_Tower_shortly_before_the_New_Year.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
         "media_file": "output/footage/scene_01.mp4",
         "license": {
           "status": "confirmed",
-          "name": "Pixabay Content License",
-          "url": "https://pixabay.com/service/license-summary/",
-          "source_url": "https://pixabay.com/videos/id-282813/",
-          "provider": "Pixabay",
-          "provider_host": "pixabay.com",
-          "evidence": "Pixabay Content License",
-          "attribution_required": false,
-          "attribution_text": "zephylwer0, Pixabay, Pixabay Content License",
+          "name": "Creative Commons Attribution",
+          "url": "https://creativecommons.org/licenses/by/4.0/",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Eiffel_Tower_shortly_before_the_New_Year.webm",
+          "provider": "Wikimedia Commons",
+          "provider_host": "commons.wikimedia.org",
+          "evidence": "CC BY-SA 4.0",
+          "attribution_required": true,
+          "attribution_text": "File:Eiffel Tower shortly before the New Year.webm, Yann Forget, Wikimedia Commons, Creative Commons Attribution",
           "reuse_allowed": true,
           "commercial_use": true,
           "modifications_allowed": true,
-          "family": "stock_license",
+          "family": "creative_commons",
           "verification_status": "license_verified",
           "credit": {
-            "source": "Pixabay",
-            "creator": "zephylwer0",
-            "title": "",
-            "page_url": "https://pixabay.com/videos/id-282813/",
-            "direct_url": "https://cdn.pixabay.com/video/2025/05/31/282813_large.mp4",
-            "license_name": "Pixabay Content License",
-            "license_url": "https://pixabay.com/service/license-summary/",
-            "attribution": "zephylwer0, Pixabay, Pixabay Content License",
-            "requires_attribution": false,
+            "source": "Wikimedia Commons",
+            "creator": "Yann Forget",
+            "title": "File:Eiffel Tower shortly before the New Year.webm",
+            "page_url": "https://commons.wikimedia.org/wiki/File:Eiffel_Tower_shortly_before_the_New_Year.webm",
+            "direct_url": "https://upload.wikimedia.org/wikipedia/commons/9/95/Eiffel_Tower_shortly_before_the_New_Year.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "license_name": "Creative Commons Attribution",
+            "license_url": "https://creativecommons.org/licenses/by/4.0/",
+            "attribution": "File:Eiffel Tower shortly before the New Year.webm, Yann Forget, Wikimedia Commons, Creative Commons Attribution",
+            "requires_attribution": true,
             "verification_status": "license_verified",
             "commercial_use": true,
             "modifications_allowed": true
@@ -60,7 +60,7 @@
       },
       "visual_research": {
         "scene": null,
-        "subject": "Paris skyline with construction scaffolding",
+        "subject": "Eiffel Tower silhouette",
         "entities": [
           {
             "name": "How",
@@ -93,10 +93,1169 @@
             "local_names": {},
             "disambiguation": [],
             "archive_terms": []
+          },
+          {
+            "name": "Eiffel Tower",
+            "canonical": "eiffel tower",
+            "type": "object",
+            "matched": "eiffel tower",
+            "aliases": [
+              "Eiffel Tower"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
           }
         ],
-        "action": "measure",
-        "environment": "",
+        "action": "tower outlined against sky",
+        "environment": "Paris skyline",
+        "period": "1880s",
+        "period_terms": [
+          "1887",
+          "1880s",
+          "1880s archive footage"
+        ],
+        "shot_types": [
+          "wide"
+        ],
+        "needs": [
+          {
+            "id": "entity:how",
+            "label": "Subject: How",
+            "relation": "the named subject of the scene",
+            "queries": [
+              "How close up",
+              "How 1887"
+            ]
+          },
+          {
+            "id": "entity:eiffel tower rose",
+            "label": "Subject: Eiffel Tower Rose",
+            "relation": "the named subject of the scene",
+            "queries": [
+              "Eiffel Tower Rose close up",
+              "Eiffel Tower Rose 1887"
+            ]
+          },
+          {
+            "id": "entity:eiffel tower",
+            "label": "Subject: Eiffel Tower",
+            "relation": "the named subject of the scene",
+            "queries": [
+              "Eiffel Tower close up",
+              "Eiffel Tower 1887"
+            ]
+          },
+          {
+            "id": "action:invent",
+            "label": "Visible action: invent",
+            "relation": "what is happening in the scene, shown as an action",
+            "queries": [
+              "Eiffel Tower silhouette invent",
+              "workshop inventor tools",
+              "engineering drawing workshop"
+            ]
+          },
+          {
+            "id": "environment",
+            "label": "Setting: Paris skyline",
+            "relation": "the environment around the scene's subject",
+            "queries": [
+              "Paris skyline wide shot",
+              "Paris skyline documentary footage"
+            ]
+          },
+          {
+            "id": "period_archive",
+            "label": "Period material: 1880s",
+            "relation": "archival material from the narrated period",
+            "queries": [
+              "Eiffel Tower silhouette 1880s archive",
+              "1880s archive footage"
+            ]
+          },
+          {
+            "id": "alternatives",
+            "label": "Factually related alternatives",
+            "relation": "different shots that still illustrate the same narration",
+            "queries": [
+              "tower lit with lights at night"
+            ]
+          }
+        ],
+        "keywords": [
+          "Eiffel Tower",
+          "silhouette",
+          "How",
+          "Eiffel Tower Rose",
+          "eiffel",
+          "tower",
+          "sunset"
+        ],
+        "disambiguation": [
+          "not a model, not a drawing"
+        ],
+        "negative_terms": [
+          "cartoon",
+          "diagram",
+          "animation",
+          "cgi",
+          "illustration",
+          "slideshow",
+          "logo",
+          "meme",
+          "video game",
+          "green screen",
+          "template"
+        ],
+        "alternatives": [
+          "Eiffel Tower silhouette at sunset",
+          "Eiffel Tower illuminated at night",
+          "tower lit with lights at night"
+        ],
+        "source_preference": [
+          "Wikimedia Commons",
+          "Internet Archive",
+          "Openverse"
+        ],
+        "language": "en"
+      },
+      "credit": {
+        "source": "Wikimedia Commons",
+        "creator": "Yann Forget",
+        "title": "File:Eiffel Tower shortly before the New Year.webm",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Eiffel_Tower_shortly_before_the_New_Year.webm",
+        "direct_url": "https://upload.wikimedia.org/wikipedia/commons/9/95/Eiffel_Tower_shortly_before_the_New_Year.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "license_name": "Creative Commons Attribution",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "attribution": "File:Eiffel Tower shortly before the New Year.webm, Yann Forget, Wikimedia Commons, Creative Commons Attribution",
+        "requires_attribution": true,
+        "verification_status": "license_verified",
+        "commercial_use": true,
+        "modifications_allowed": true,
+        "scene": 1,
+        "selected_file": "output/footage/scene_01.mp4"
+      },
+      "verification": {
+        "status": "approved",
+        "visual_status": "visual_verified",
+        "crop_status": "not_required",
+        "asset_status": "asset_approved",
+        "crop_failure": null,
+        "method": "OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) Vision",
+        "provider": "OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free)",
+        "confidence": 0.95,
+        "reason": "The frames clearly show the Eiffel Tower illuminated at night, matching the primary visual query and source metadata; the crowd and lighting are consistent with real documentary footage rather than animation or CGI.",
+        "query": "eiffel",
+        "frames": [
+          "output/vision/scene_01/frame_01_1.53s.jpg",
+          "output/vision/scene_01/frame_02_3.83s.jpg",
+          "output/vision/scene_01/frame_03_6.13s.jpg"
+        ],
+        "frame_count": 3,
+        "rejected_candidates": 0
+      },
+      "rejected_candidates": [],
+      "license_rejections": [
+        {
+          "source": "Library of Congress",
+          "id": "http://www.loc.gov/item/00694266/",
+          "title": "Panorama of Eiffel Tower",
+          "page_url": "http://www.loc.gov/item/00694266/",
+          "status": "unconfirmed",
+          "evidence": "(no licence metadata supplied by the provider)"
+        },
+        {
+          "source": "Library of Congress",
+          "id": "http://www.loc.gov/item/00694264/",
+          "title": "Palace of Electricity",
+          "page_url": "http://www.loc.gov/item/00694264/",
+          "status": "unconfirmed",
+          "evidence": "(no licence metadata supplied by the provider)"
+        }
+      ],
+      "queries_tried": [
+        "eiffel tower silhouette sunset",
+        "eiffel tower silhouette",
+        "eiffel",
+        "How close up",
+        "Eiffel Tower Rose close up",
+        "Eiffel Tower close up",
+        "eiffel tower",
+        "eiffel tower illuminated night"
+      ],
+      "reused_from_scene": null
+    },
+    {
+      "scene": 3,
+      "narration": "Designed by the engineering firm of Alexandre Gustave Eiffel, the tower rose from 1887 to 1889 using 7,300 tons of wrought iron, reaching 325 metres – the height of an 81‑storey building.",
+      "visual_query": "Historical Eiffel Tower construction",
+      "accepted": {
+        "source": "Pixabay",
+        "id": "34669",
+        "title": null,
+        "page_url": "https://pixabay.com/videos/id-34669/",
+        "file_url": "https://cdn.pixabay.com/video/2020/03/31/34669-402634374_large.mp4",
+        "media_file": "output/footage/scene_03.mp4",
+        "license": {
+          "status": "confirmed",
+          "name": "Pixabay Content License",
+          "url": "https://pixabay.com/service/license-summary/",
+          "source_url": "https://pixabay.com/videos/id-34669/",
+          "provider": "Pixabay",
+          "provider_host": "pixabay.com",
+          "evidence": "Pixabay Content License",
+          "attribution_required": false,
+          "attribution_text": "caelan, Pixabay, Pixabay Content License",
+          "reuse_allowed": true,
+          "commercial_use": true,
+          "modifications_allowed": true,
+          "family": "stock_license",
+          "verification_status": "license_verified",
+          "credit": {
+            "source": "Pixabay",
+            "creator": "caelan",
+            "title": "",
+            "page_url": "https://pixabay.com/videos/id-34669/",
+            "direct_url": "https://cdn.pixabay.com/video/2020/03/31/34669-402634374_large.mp4",
+            "license_name": "Pixabay Content License",
+            "license_url": "https://pixabay.com/service/license-summary/",
+            "attribution": "caelan, Pixabay, Pixabay Content License",
+            "requires_attribution": false,
+            "verification_status": "license_verified",
+            "commercial_use": true,
+            "modifications_allowed": true
+          },
+          "checked": true,
+          "notes": "Explicit reusable licence named by the source."
+        }
+      },
+      "visual_research": {
+        "scene": null,
+        "subject": "Gustave Eiffel portrait",
+        "entities": [
+          {
+            "name": "Gustave Eiffel",
+            "canonical": "gustave eiffel",
+            "type": "person",
+            "matched": "gustave eiffel",
+            "aliases": [
+              "Gustave Eiffel"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          },
+          {
+            "name": "How",
+            "canonical": "how",
+            "type": "entity",
+            "matched": "how",
+            "position": 0,
+            "aliases": [
+              "How"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          },
+          {
+            "name": "Eiffel Tower Rose",
+            "canonical": "eiffel tower rose",
+            "type": "entity",
+            "matched": "eiffel tower rose",
+            "position": 8,
+            "aliases": [
+              "Eiffel Tower Rose"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          },
+          {
+            "name": "Eiffel Tower",
+            "canonical": "eiffel tower",
+            "type": "object",
+            "matched": "eiffel tower",
+            "aliases": [
+              "Eiffel Tower"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          }
+        ],
+        "action": "standing beside technical drawings",
+        "environment": "19th‑century office",
+        "period": "1880s",
+        "period_terms": [
+          "1880s",
+          "1887",
+          "1880s archive footage"
+        ],
+        "shot_types": [
+          "portrait",
+          "archive"
+        ],
+        "needs": [
+          {
+            "id": "entity:gustave eiffel",
+            "label": "Portrait or appearance of Gustave Eiffel",
+            "relation": "the person named by the narration",
+            "queries": [
+              "Gustave Eiffel portrait",
+              "Gustave Eiffel historical photograph",
+              "Gustave Eiffel 1887"
+            ]
+          },
+          {
+            "id": "entity:how",
+            "label": "Subject: How",
+            "relation": "the named subject of the scene",
+            "queries": [
+              "How close up",
+              "How 1880s"
+            ]
+          },
+          {
+            "id": "entity:eiffel tower rose",
+            "label": "Subject: Eiffel Tower Rose",
+            "relation": "the named subject of the scene",
+            "queries": [
+              "Eiffel Tower Rose close up",
+              "Eiffel Tower Rose 1880s"
+            ]
+          },
+          {
+            "id": "entity:eiffel tower",
+            "label": "Subject: Eiffel Tower",
+            "relation": "the named subject of the scene",
+            "queries": [
+              "Eiffel Tower close up",
+              "Eiffel Tower 1880s"
+            ]
+          },
+          {
+            "id": "action:invent",
+            "label": "Visible action: invent",
+            "relation": "what is happening in the scene, shown as an action",
+            "queries": [
+              "Gustave Eiffel portrait invent",
+              "workshop inventor tools",
+              "engineering drawing workshop"
+            ]
+          },
+          {
+            "id": "environment",
+            "label": "Setting: 19th‑century office",
+            "relation": "the environment around the scene's subject",
+            "queries": [
+              "19th‑century office wide shot",
+              "19th‑century office documentary footage"
+            ]
+          },
+          {
+            "id": "period_archive",
+            "label": "Period material: 1880s",
+            "relation": "archival material from the narrated period",
+            "queries": [
+              "Gustave Eiffel portrait 1880s archive",
+              "1880s archive footage"
+            ]
+          },
+          {
+            "id": "alternatives",
+            "label": "Factually related alternatives",
+            "relation": "different shots that still illustrate the same narration",
+            "queries": [
+              "engineer reviewing construction plans"
+            ]
+          }
+        ],
+        "keywords": [
+          "Gustave Eiffel",
+          "blueprint",
+          "iron",
+          "How",
+          "Eiffel Tower Rose",
+          "Eiffel Tower",
+          "gustave",
+          "eiffel",
+          "portrait",
+          "engineering",
+          "drawings"
+        ],
+        "disambiguation": [
+          "not the tower itself"
+        ],
+        "negative_terms": [
+          "cartoon",
+          "diagram",
+          "animation",
+          "cgi",
+          "illustration",
+          "slideshow",
+          "logo",
+          "meme",
+          "video game",
+          "green screen",
+          "template",
+          "statue",
+          "wax figure",
+          "banknote",
+          "costume party"
+        ],
+        "alternatives": [
+          "Portrait of Gustave Eiffel beside tower schematics",
+          "Historic blueprint of Eiffel Tower construction",
+          "engineer reviewing construction plans"
+        ],
+        "source_preference": [
+          "Wikimedia Commons",
+          "Internet Archive",
+          "Openverse",
+          "Library of Congress"
+        ],
+        "language": "en"
+      },
+      "credit": {
+        "source": "Pixabay",
+        "creator": "caelan",
+        "title": "",
+        "page_url": "https://pixabay.com/videos/id-34669/",
+        "direct_url": "https://cdn.pixabay.com/video/2020/03/31/34669-402634374_large.mp4",
+        "license_name": "Pixabay Content License",
+        "license_url": "https://pixabay.com/service/license-summary/",
+        "attribution": "caelan, Pixabay, Pixabay Content License",
+        "requires_attribution": false,
+        "verification_status": "license_verified",
+        "commercial_use": true,
+        "modifications_allowed": true,
+        "scene": 3,
+        "selected_file": "output/footage/scene_03.mp4"
+      },
+      "verification": {
+        "status": "approved",
+        "visual_status": "visual_verified",
+        "crop_status": "reframe_ready",
+        "asset_status": "asset_approved",
+        "crop_failure": null,
+        "method": "OpenRouter key 3 (nvidia/nemotron-3.5-super-vl:free) + crop tracker OpenRouter crop tracker key 1 (nvidia/nemotron-3.5-super-vl:free) Vision",
+        "provider": "OpenRouter key 3 (nvidia/nemotron-3.5-super-vl:free) + crop tracker OpenRouter crop tracker key 1 (nvidia/nemotron-3.5-super-vl:free)",
+        "confidence": 0.88,
+        "reason": "The frames clearly show the Eiffel Tower framed by trees, matching the primary visual query and narration subject; metadata confirms Paris landmark provenance. | Smart 9:16 crop verified via OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) (0.93): The frames clearly show the Eiffel Tower framed by trees, matching the primary visual query and narration; metadata confirms Paris landmark provenance.",
+        "query": "Paris Eiffel Tower landmark",
+        "frames": [
+          "output/vision/scene_03/frame_01_3.40s.jpg",
+          "output/vision/scene_03/frame_02_8.51s.jpg",
+          "output/vision/scene_03/frame_03_13.61s.jpg"
+        ],
+        "frame_count": 3,
+        "rejected_candidates": 15
+      },
+      "rejected_candidates": [
+        {
+          "source": "Wikimedia Commons",
+          "id": "35759120",
+          "title": "File:How to eat snails -- Limpkin style.webm",
+          "query": "How close up",
+          "status": "rejected",
+          "provider": "OpenRouter key 3 (nvidia/nemotron-3.5-super-vl:free)",
+          "confidence": 0.98,
+          "reason": "The frames show a Limpkin bird probing for snails in wetlands, not a Gustave Eiffel portrait with engineering drawings; metadata confirms the clip is about snail-eating birds, unrelated to the Eiffel Tower narration."
+        },
+        {
+          "source": "NASA",
+          "id": "JPL-20230929-PSYCHEf-0004-Hype",
+          "title": "NASA’s Psyche Mission to a Metal-Rich Asteroid (Teaser Trailer)",
+          "query": "How close up",
+          "status": "failed",
+          "provider": "n/a",
+          "confidence": null,
+          "reason": "Downloaded source is neither native 9:16 nor a supported landscape source for content-aware reframing: 640x360 (aspect 1.7778)."
+        },
+        {
+          "source": "Pixabay",
+          "id": "213745",
+          "title": null,
+          "query": "gustave eiffel",
+          "status": "rejected",
+          "provider": "OpenRouter key 2 (nvidia/nemotron-3.5-super-vl:free)",
+          "confidence": 0.95,
+          "reason": "The frames show only the Eiffel Tower's iron lattice structure; the primary query requires a visible Gustave Eiffel portrait with engineering drawings, which is absent. Metadata supports the tower but not the requested portrait subject."
+        },
+        {
+          "source": "Wikimedia Commons",
+          "id": "178943543",
+          "title": "File:CN Banner Editor - How to edit the banner's close button.webm",
+          "query": "How close up",
+          "status": "rejected",
+          "provider": "OpenRouter key 3 (nvidia/nemotron-3.5-super-vl:free)",
+          "confidence": 0.98,
+          "reason": "The frames show a screen recording of a web banner editor interface, not a portrait of Gustave Eiffel or engineering drawings; metadata confirms it is a software tutorial unrelated to the requested subject."
+        },
+        {
+          "source": "NASA",
+          "id": "GSFC_20121127_TRMM_m11154_15yrs",
+          "title": "TRMM at 15: The Reign of Rain",
+          "query": "How close up",
+          "status": "failed",
+          "provider": "n/a",
+          "confidence": null,
+          "reason": "Downloaded source is neither native 9:16 nor a supported landscape source for content-aware reframing: 640x360 (aspect 1.7778)."
+        },
+        {
+          "source": "Pixabay",
+          "id": "34670",
+          "title": null,
+          "query": "gustave eiffel",
+          "status": "rejected",
+          "provider": "OpenRouter key 2 (nvidia/nemotron-3.5-super-vl:free)",
+          "confidence": 0.95,
+          "reason": "The frames show trees and the Eiffel Tower in the distance, not a portrait of Gustave Eiffel with engineering drawings as required by the primary visual query."
+        },
+        {
+          "source": "Wikimedia Commons",
+          "id": "151883247",
+          "title": "File:Clinically Useful Machine Learning- How Close Are We - Collin Stultz.webm",
+          "query": "How close up",
+          "status": "rejected",
+          "provider": "OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free)",
+          "confidence": 0.98,
+          "reason": "The frames show a speaker at a podium during an AI Research Week presentation, with slides about machine learning and hazard ratios. There is no portrait of Gustave Eiffel or engineering drawings visible. The source metadata confirms the clip is about clinically useful machine learning, not the Eiffel Tower."
+        },
+        {
+          "source": "NASA",
+          "id": "JPL-20190601-WHATSUf-0001-Whats Up June 2019",
+          "title": "What's Up: June 2019 Skywatching Tips from NASA",
+          "query": "How close up",
+          "status": "failed",
+          "provider": "n/a",
+          "confidence": null,
+          "reason": "Downloaded source is neither native 9:16 nor a supported landscape source for content-aware reframing: 640x360 (aspect 1.7778)."
+        },
+        {
+          "source": "Pixabay",
+          "id": "40645",
+          "title": null,
+          "query": "gustave eiffel",
+          "status": "rejected",
+          "provider": "local black-segment gate",
+          "confidence": null,
+          "reason": "only 5.8s of black-free material for a ~12.8s scene"
+        },
+        {
+          "source": "Wikimedia Commons",
+          "id": "149553318",
+          "title": "File:Episode 7 How To Close Event Registration On The Event Page.webm",
+          "query": "How close up",
+          "status": "rejected",
+          "provider": "OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free)",
+          "confidence": 0.98,
+          "reason": "The frames show Wikimedia Commons category pages and an event registration tool demo series, not a Gustave Eiffel portrait with engineering drawings; metadata confirms the clip is about closing event registration, unrelated to the Eiffel Tower."
+        },
+        {
+          "source": "NASA",
+          "id": "JPL-20250801-WHATSUf-0001-Whats_Up_August_2025",
+          "title": "What's Up: August 2025 Skywatching Tips from NASA",
+          "query": "How close up",
+          "status": "failed",
+          "provider": "n/a",
+          "confidence": null,
+          "reason": "Downloaded source is neither native 9:16 nor a supported landscape source for content-aware reframing: 640x360 (aspect 1.7778)."
+        },
+        {
+          "source": "Pixabay",
+          "id": "19970",
+          "title": null,
+          "query": "gustave eiffel",
+          "status": "rejected",
+          "provider": "OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free)",
+          "confidence": 0.95,
+          "reason": "The frames show a miniature Eiffel Tower model surrounded by colored smoke, not a portrait of Gustave Eiffel with engineering drawings; the main subject named in the primary visual query is absent."
+        },
+        {
+          "source": "Wikimedia Commons",
+          "id": "74540372",
+          "title": "File:GLAM WIKI 2018 - How can GLAM help close the gender gap and increase diversity - Shani Evenstein and panelists.webm",
+          "query": "How close up",
+          "status": "rejected",
+          "provider": "OpenRouter key 3 (nvidia/nemotron-3.5-super-vl:free)",
+          "confidence": 0.98,
+          "reason": "The frames show a GLAM WIKI 2018 panel discussion on stage, not a Gustave Eiffel portrait with engineering drawings; the visible subject and narration are unrelated."
+        },
+        {
+          "source": "Wikimedia Commons",
+          "id": "203158592",
+          "title": "File:How Gravitational Waves Can Reveal New Worlds (SVS15117 LISA GW Exoplanet HORIZ Final 10mbps).webm",
+          "query": "How close up",
+          "status": "rejected",
+          "provider": "OpenRouter key 2 (nvidia/nemotron-3.5-super-vl:free)",
+          "confidence": 0.98,
+          "reason": "The frames show an animated artist's concept of orbiting white dwarfs and gravitational waves from a NASA video, not a portrait of Gustave Eiffel with engineering drawings; metadata confirms the subject is gravitational wave exoplanet detection, unrelated to the Eiffel Tower."
+        },
+        {
+          "source": "Wikimedia Commons",
+          "id": "35834523",
+          "title": "File:How To Make Handmade Beaded Earrings.webm",
+          "query": "How close up",
+          "status": "rejected",
+          "provider": "OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free)",
+          "confidence": 0.99,
+          "reason": "The frames show hands making beaded earrings with jewelry tools, not the Eiffel Tower or any historical construction footage; metadata confirms an unrelated arts-and-crafts tutorial."
+        }
+      ],
+      "license_rejections": [],
+      "queries_tried": [
+        "gustave eiffel portrait engineering drawings",
+        "gustave eiffel portrait",
+        "gustave",
+        "How close up",
+        "Eiffel Tower Rose close up",
+        "gustave eiffel",
+        "portrait gustave eiffel beside tower schematics",
+        "portrait gustave eiffel",
+        "gustave eiffel portrait with engineering drawings authentic real world documentary video",
+        "gustave eiffel portrait with engineering drawings close detailed natural environment footage",
+        "Historical Eiffel Tower construction",
+        "Wrought iron lattice structure",
+        "Paris Eiffel Tower landmark"
+      ],
+      "reused_from_scene": null
+    },
+    {
+      "scene": 4,
+      "narration": "Its square base, each side 125 metres, supported four massive arches that swayed only a few centimetres in the wind, yet expanded up to 18 centimetres in the summer sun.",
+      "visual_query": "Eiffel Tower iron structure",
+      "accepted": {
+        "source": "Wikimedia Commons",
+        "id": "37678967",
+        "title": "File:Eiffel Tower on the New Year Eve at midnight.webm",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Eiffel_Tower_on_the_New_Year_Eve_at_midnight.webm",
+        "file_url": "https://upload.wikimedia.org/wikipedia/commons/0/09/Eiffel_Tower_on_the_New_Year_Eve_at_midnight.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "media_file": "output/footage/scene_04.mp4",
+        "license": {
+          "status": "confirmed",
+          "name": "Creative Commons Attribution",
+          "url": "https://creativecommons.org/licenses/by/4.0/",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Eiffel_Tower_on_the_New_Year_Eve_at_midnight.webm",
+          "provider": "Wikimedia Commons",
+          "provider_host": "commons.wikimedia.org",
+          "evidence": "CC BY-SA 4.0",
+          "attribution_required": true,
+          "attribution_text": "File:Eiffel Tower on the New Year Eve at midnight.webm, Yann Forget, Wikimedia Commons, Creative Commons Attribution",
+          "reuse_allowed": true,
+          "commercial_use": true,
+          "modifications_allowed": true,
+          "family": "creative_commons",
+          "verification_status": "license_verified",
+          "credit": {
+            "source": "Wikimedia Commons",
+            "creator": "Yann Forget",
+            "title": "File:Eiffel Tower on the New Year Eve at midnight.webm",
+            "page_url": "https://commons.wikimedia.org/wiki/File:Eiffel_Tower_on_the_New_Year_Eve_at_midnight.webm",
+            "direct_url": "https://upload.wikimedia.org/wikipedia/commons/0/09/Eiffel_Tower_on_the_New_Year_Eve_at_midnight.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "license_name": "Creative Commons Attribution",
+            "license_url": "https://creativecommons.org/licenses/by/4.0/",
+            "attribution": "File:Eiffel Tower on the New Year Eve at midnight.webm, Yann Forget, Wikimedia Commons, Creative Commons Attribution",
+            "requires_attribution": true,
+            "verification_status": "license_verified",
+            "commercial_use": true,
+            "modifications_allowed": true
+          },
+          "checked": true,
+          "notes": "Explicit reusable licence named by the source."
+        }
+      },
+      "visual_research": {
+        "scene": null,
+        "subject": "iron lattice detail",
+        "entities": [
+          {
+            "name": "How",
+            "canonical": "how",
+            "type": "entity",
+            "matched": "how",
+            "position": 0,
+            "aliases": [
+              "How"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          },
+          {
+            "name": "Eiffel Tower Rose",
+            "canonical": "eiffel tower rose",
+            "type": "entity",
+            "matched": "eiffel tower rose",
+            "position": 8,
+            "aliases": [
+              "Eiffel Tower Rose"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          },
+          {
+            "name": "Eiffel Tower",
+            "canonical": "eiffel tower",
+            "type": "object",
+            "matched": "eiffel tower",
+            "aliases": [
+              "Eiffel Tower"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          }
+        ],
+        "action": "showing metal joints and slight movement",
+        "environment": "tower structure",
+        "period": "1880s",
+        "period_terms": [
+          "1887",
+          "1880s",
+          "1880s archive footage"
+        ],
+        "shot_types": [
+          "close_up"
+        ],
+        "needs": [
+          {
+            "id": "entity:how",
+            "label": "Subject: How",
+            "relation": "the named subject of the scene",
+            "queries": [
+              "How close up",
+              "How 1887"
+            ]
+          },
+          {
+            "id": "entity:eiffel tower rose",
+            "label": "Subject: Eiffel Tower Rose",
+            "relation": "the named subject of the scene",
+            "queries": [
+              "Eiffel Tower Rose close up",
+              "Eiffel Tower Rose 1887"
+            ]
+          },
+          {
+            "id": "entity:eiffel tower",
+            "label": "Subject: Eiffel Tower",
+            "relation": "the named subject of the scene",
+            "queries": [
+              "Eiffel Tower close up",
+              "Eiffel Tower 1887"
+            ]
+          },
+          {
+            "id": "action:invent",
+            "label": "Visible action: invent",
+            "relation": "what is happening in the scene, shown as an action",
+            "queries": [
+              "iron lattice detail invent",
+              "workshop inventor tools",
+              "engineering drawing workshop"
+            ]
+          },
+          {
+            "id": "environment",
+            "label": "Setting: tower structure",
+            "relation": "the environment around the scene's subject",
+            "queries": [
+              "tower structure wide shot",
+              "tower structure documentary footage"
+            ]
+          },
+          {
+            "id": "period_archive",
+            "label": "Period material: 1880s",
+            "relation": "archival material from the narrated period",
+            "queries": [
+              "iron lattice detail 1880s archive",
+              "1880s archive footage"
+            ]
+          },
+          {
+            "id": "alternatives",
+            "label": "Factually related alternatives",
+            "relation": "different shots that still illustrate the same narration",
+            "queries": [
+              "technician inspecting expansion bolts"
+            ]
+          }
+        ],
+        "keywords": [
+          "iron",
+          "lattice",
+          "expansion",
+          "How",
+          "Eiffel Tower Rose",
+          "Eiffel Tower",
+          "close",
+          "eiffel",
+          "tower",
+          "showing",
+          "joints"
+        ],
+        "disambiguation": [
+          "not a model"
+        ],
+        "negative_terms": [
+          "cartoon",
+          "diagram",
+          "animation",
+          "cgi",
+          "illustration",
+          "slideshow",
+          "logo",
+          "meme",
+          "video game",
+          "green screen",
+          "template"
+        ],
+        "alternatives": [
+          "Detail of tower’s iron beams with visible joints",
+          "Engineer measuring tower movement with gauge",
+          "technician inspecting expansion bolts"
+        ],
+        "source_preference": [
+          "Wikimedia Commons",
+          "Internet Archive",
+          "Openverse"
+        ],
+        "language": "en"
+      },
+      "credit": {
+        "source": "Wikimedia Commons",
+        "creator": "Yann Forget",
+        "title": "File:Eiffel Tower on the New Year Eve at midnight.webm",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Eiffel_Tower_on_the_New_Year_Eve_at_midnight.webm",
+        "direct_url": "https://upload.wikimedia.org/wikipedia/commons/0/09/Eiffel_Tower_on_the_New_Year_Eve_at_midnight.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "license_name": "Creative Commons Attribution",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "attribution": "File:Eiffel Tower on the New Year Eve at midnight.webm, Yann Forget, Wikimedia Commons, Creative Commons Attribution",
+        "requires_attribution": true,
+        "verification_status": "license_verified",
+        "commercial_use": true,
+        "modifications_allowed": true,
+        "scene": 4,
+        "selected_file": "output/footage/scene_04.mp4"
+      },
+      "verification": {
+        "status": "approved",
+        "visual_status": "visual_verified",
+        "crop_status": "reframe_ready",
+        "asset_status": "asset_approved",
+        "crop_failure": null,
+        "method": "OpenRouter key 3 (nvidia/nemotron-3.5-super-vl:free) + crop tracker OpenRouter crop tracker key 2 (nvidia/nemotron-3.5-super-vl:free) Vision",
+        "provider": "OpenRouter key 3 (nvidia/nemotron-3.5-super-vl:free) + crop tracker OpenRouter crop tracker key 2 (nvidia/nemotron-3.5-super-vl:free)",
+        "confidence": 0.95,
+        "reason": "The frames clearly show the Eiffel Tower's iron structure illuminated at night with fireworks, matching the primary visual query and supported by the source metadata identifying the Eiffel Tower. | Smart 9:16 crop verified via OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free) (0.95): The frames clearly show the Eiffel Tower iron structure illuminated at night, matching the primary visual query; metadata identifies the footage as the Eiffel Tower on New Year's E",
+        "query": "eiffel",
+        "frames": [
+          "output/vision/scene_04/frame_01_2.90s.jpg",
+          "output/vision/scene_04/frame_02_7.26s.jpg",
+          "output/vision/scene_04/frame_03_11.61s.jpg"
+        ],
+        "frame_count": 3,
+        "rejected_candidates": 12
+      },
+      "rejected_candidates": [
+        {
+          "source": "Wikimedia Commons",
+          "id": "203158592",
+          "title": "File:How Gravitational Waves Can Reveal New Worlds (SVS15117 LISA GW Exoplanet HORIZ Final 10mbps).webm",
+          "query": "How close up",
+          "status": "rejected",
+          "provider": "OpenRouter key 3 (nvidia/nemotron-3.5-super-vl:free)",
+          "confidence": 0.98,
+          "reason": "The frames show an animated artist's concept of gravitational waves and orbiting stars, not real footage of the Eiffel Tower iron lattice or expansion joints; metadata confirms the source is about LISA gravitational waves and exoplanets, conflicting with the requested Paris landmark scene."
+        },
+        {
+          "source": "Pixabay",
+          "id": "203402",
+          "title": null,
+          "query": "Eiffel Tower close up",
+          "status": "rejected",
+          "provider": "local black-segment gate",
+          "confidence": null,
+          "reason": "only 5.3s of black-free material for a ~12.0s scene"
+        },
+        {
+          "source": "NASA",
+          "id": "JPL-20250801-WHATSUf-0001-Whats_Up_August_2025",
+          "title": "What's Up: August 2025 Skywatching Tips from NASA",
+          "query": "How close up",
+          "status": "failed",
+          "provider": "n/a",
+          "confidence": null,
+          "reason": "Downloaded source is neither native 9:16 nor a supported landscape source for content-aware reframing: 640x360 (aspect 1.7778)."
+        },
+        {
+          "source": "Wikimedia Commons",
+          "id": "124991306",
+          "title": "File:Eiffel Tower, Paris 2022.webm",
+          "query": "eiffel",
+          "status": "failed",
+          "provider": "n/a",
+          "confidence": null,
+          "reason": "Clip is 1789.8 MB, above the 900 MB relevance-based limit."
+        },
+        {
+          "source": "Pixabay",
+          "id": "21800",
+          "title": null,
+          "query": "Eiffel Tower close up",
+          "status": "rejected",
+          "provider": "OpenRouter key 2 (nvidia/nemotron-3.5-super-vl:free)",
+          "confidence": 0.78,
+          "reason": "The frames show a full distant view of the Eiffel Tower, not a close-up of its iron lattice or expansion joints as required by the primary visual query."
+        },
+        {
+          "source": "NASA",
+          "id": "JPL-20190601-WHATSUf-0001-Whats Up June 2019",
+          "title": "What's Up: June 2019 Skywatching Tips from NASA",
+          "query": "How close up",
+          "status": "failed",
+          "provider": "n/a",
+          "confidence": null,
+          "reason": "Downloaded source is neither native 9:16 nor a supported landscape source for content-aware reframing: 640x360 (aspect 1.7778)."
+        },
+        {
+          "source": "Wikimedia Commons",
+          "id": "35759120",
+          "title": "File:How to eat snails -- Limpkin style.webm",
+          "query": "How close up",
+          "status": "rejected",
+          "provider": "OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free)",
+          "confidence": 0.98,
+          "reason": "The frames show a Limpkin bird probing for snails in a wetland, not a close-up of Eiffel Tower iron lattice expansion joints; metadata confirms the clip is about snail-eating birds in Florida."
+        },
+        {
+          "source": "Pixabay",
+          "id": "54705",
+          "title": null,
+          "query": "Eiffel Tower close up",
+          "status": "rejected",
+          "provider": "OpenRouter key 2 (nvidia/nemotron-3.5-super-vl:free)",
+          "confidence": 0.95,
+          "reason": "The frames show a wide river scene in Paris with the Eiffel Tower visible only as a distant silhouette; they do not show a close-up of the Eiffel Tower iron lattice or expansion joints required by the primary visual query."
+        },
+        {
+          "source": "NASA",
+          "id": "GSFC_20121127_TRMM_m11154_15yrs",
+          "title": "TRMM at 15: The Reign of Rain",
+          "query": "How close up",
+          "status": "failed",
+          "provider": "n/a",
+          "confidence": null,
+          "reason": "Downloaded source is neither native 9:16 nor a supported landscape source for content-aware reframing: 640x360 (aspect 1.7778)."
+        },
+        {
+          "source": "Wikimedia Commons",
+          "id": "152523853",
+          "title": "File:How to properly leg press.webm",
+          "query": "How close up",
+          "status": "rejected",
+          "provider": "OpenRouter key 3 (nvidia/nemotron-3.5-super-vl:free)",
+          "confidence": 0.98,
+          "reason": "Frames show a man speaking in a gym and someone using a leg press machine; no Eiffel Tower iron lattice or expansion joints are visible. Metadata confirms the source is a leg press instructional video, unrelated to the Eiffel Tower."
+        },
+        {
+          "source": "Wikimedia Commons",
+          "id": "138963776",
+          "title": "File:Wikimania 2023 - Room 310 - 18 August - How to free copyrighted media for Wikimedia.webm",
+          "query": "How close up",
+          "status": "rejected",
+          "provider": "OpenRouter key 1 (nvidia/nemotron-3.5-super-vl:free)",
+          "confidence": 0.98,
+          "reason": "The frames show a Wikimania presentation slide and speaker, not a close-up of Eiffel Tower iron lattice or expansion joints; metadata confirms the clip is about freeing copyrighted media for Wikimedia, unrelated to the requested subject."
+        },
+        {
+          "source": "Wikimedia Commons",
+          "id": "27530748",
+          "title": "File:Eiffel Tower lift - mute.webm",
+          "query": "eiffel",
+          "status": "rejected",
+          "provider": "Local luma gate",
+          "confidence": 0.0,
+          "reason": "near_black_frame: sampled frame(s) are effectively black (frame 5 mean Y 3.4); a clip containing true black frames cannot illustrate the narration."
+        }
+      ],
+      "license_rejections": [
+        {
+          "source": "Library of Congress",
+          "id": "http://www.loc.gov/item/00694266/",
+          "title": "Panorama of Eiffel Tower",
+          "page_url": "http://www.loc.gov/item/00694266/",
+          "status": "unconfirmed",
+          "evidence": "(no licence metadata supplied by the provider)"
+        },
+        {
+          "source": "Library of Congress",
+          "id": "http://www.loc.gov/item/00694264/",
+          "title": "Palace of Electricity",
+          "page_url": "http://www.loc.gov/item/00694264/",
+          "status": "unconfirmed",
+          "evidence": "(no licence metadata supplied by the provider)"
+        }
+      ],
+      "queries_tried": [
+        "close eiffel tower iron lattice showing expansion joints",
+        "eiffel tower iron",
+        "eiffel close",
+        "How close up",
+        "Eiffel Tower Rose close up",
+        "Eiffel Tower close up",
+        "eiffel",
+        "detail tower iron beams visible joints",
+        "close up of eiffel tower iron lattice showing expansion joints authentic real world documentary",
+        "close up of eiffel tower iron lattice showing expansion joints detailed natural environme",
+        "Eiffel Tower iron structure",
+        "Eiffel Tower base arches",
+        "Sunlight on Eiffel Tower"
+      ],
+      "reused_from_scene": null
+    },
+    {
+      "scene": 5,
+      "narration": "When it topped out, it claimed the title of the tallest human‑made object, surpassing the Washington Monument and holding that record until the Chrysler Building in 1930.",
+      "visual_query": "Eiffel Tower alongside historic silhouette of Washington Monument",
+      "accepted": {
+        "source": "Wikimedia Commons",
+        "id": "98085158",
+        "title": "File:Eiffel-turo nokte 2.webm",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Eiffel-turo_nokte_2.webm",
+        "file_url": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Eiffel-turo_nokte_2.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "media_file": "output/footage/scene_05.mp4",
+        "license": {
+          "status": "confirmed",
+          "name": "Creative Commons Attribution",
+          "url": "https://creativecommons.org/licenses/by/4.0/",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Eiffel-turo_nokte_2.webm",
+          "provider": "Wikimedia Commons",
+          "provider_host": "commons.wikimedia.org",
+          "evidence": "CC BY-SA 4.0",
+          "attribution_required": true,
+          "attribution_text": "File:Eiffel-turo nokte 2.webm, RG72, Wikimedia Commons, Creative Commons Attribution",
+          "reuse_allowed": true,
+          "commercial_use": true,
+          "modifications_allowed": true,
+          "family": "creative_commons",
+          "verification_status": "license_verified",
+          "credit": {
+            "source": "Wikimedia Commons",
+            "creator": "RG72",
+            "title": "File:Eiffel-turo nokte 2.webm",
+            "page_url": "https://commons.wikimedia.org/wiki/File:Eiffel-turo_nokte_2.webm",
+            "direct_url": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Eiffel-turo_nokte_2.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "license_name": "Creative Commons Attribution",
+            "license_url": "https://creativecommons.org/licenses/by/4.0/",
+            "attribution": "File:Eiffel-turo nokte 2.webm, RG72, Wikimedia Commons, Creative Commons Attribution",
+            "requires_attribution": true,
+            "verification_status": "license_verified",
+            "commercial_use": true,
+            "modifications_allowed": true
+          },
+          "checked": true,
+          "notes": "Explicit reusable licence named by the source."
+        }
+      },
+      "visual_research": {
+        "scene": null,
+        "subject": "tower height comparison",
+        "entities": [
+          {
+            "name": "How",
+            "canonical": "how",
+            "type": "entity",
+            "matched": "how",
+            "position": 0,
+            "aliases": [
+              "How"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          },
+          {
+            "name": "Eiffel Tower Rose",
+            "canonical": "eiffel tower rose",
+            "type": "entity",
+            "matched": "eiffel tower rose",
+            "position": 8,
+            "aliases": [
+              "Eiffel Tower Rose"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          },
+          {
+            "name": "Eiffel Tower",
+            "canonical": "eiffel tower",
+            "type": "object",
+            "matched": "eiffel tower",
+            "aliases": [
+              "Eiffel Tower"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          },
+          {
+            "name": "Washington Monument",
+            "canonical": "washington monument",
+            "type": "object",
+            "matched": "washington monument",
+            "aliases": [
+              "Washington Monument"
+            ],
+            "historic_names": [],
+            "scientific_names": [],
+            "modern_terms": [],
+            "local_names": {},
+            "disambiguation": [],
+            "archive_terms": []
+          }
+        ],
+        "action": "silhouettes displayed together",
+        "environment": "neutral background",
         "period": "1880s",
         "period_terms": [
           "1887",
@@ -126,13 +1285,40 @@
             ]
           },
           {
-            "id": "action:measure",
-            "label": "Visible action: measure",
+            "id": "entity:eiffel tower",
+            "label": "Subject: Eiffel Tower",
+            "relation": "the named subject of the scene",
+            "queries": [
+              "Eiffel Tower close up",
+              "Eiffel Tower 1887"
+            ]
+          },
+          {
+            "id": "entity:washington monument",
+            "label": "Subject: Washington Monument",
+            "relation": "the named subject of the scene",
+            "queries": [
+              "Washington Monument close up",
+              "Washington Monument 1887"
+            ]
+          },
+          {
+            "id": "action:invent",
+            "label": "Visible action: invent",
             "relation": "what is happening in the scene, shown as an action",
             "queries": [
-              "Paris skyline with construction scaffolding measure",
-              "researcher measuring instrument field",
-              "digital meter reading close up"
+              "tower height comparison invent",
+              "workshop inventor tools",
+              "engineering drawing workshop"
+            ]
+          },
+          {
+            "id": "environment",
+            "label": "Setting: neutral background",
+            "relation": "the environment around the scene's subject",
+            "queries": [
+              "neutral background wide shot",
+              "neutral background documentary footage"
             ]
           },
           {
@@ -140,22 +1326,39 @@
             "label": "Period material: 1880s",
             "relation": "archival material from the narrated period",
             "queries": [
-              "Paris skyline with construction scaffolding 1880s archive",
+              "tower height comparison 1880s archive",
               "1880s archive footage"
+            ]
+          },
+          {
+            "id": "alternatives",
+            "label": "Factually related alternatives",
+            "relation": "different shots that still illustrate the same narration",
+            "queries": [
+              "animated line rising to show height differences"
             ]
           }
         ],
         "keywords": [
+          "height",
+          "comparison",
+          "monuments",
           "How",
           "Eiffel Tower Rose",
-          "paris",
-          "skyline",
-          "construction",
-          "scaffolding"
+          "Eiffel Tower",
+          "Washington Monument",
+          "eiffel",
+          "tower",
+          "alongside",
+          "historic",
+          "silhouette"
         ],
-        "disambiguation": [],
+        "disambiguation": [
+          "not modern skyline"
+        ],
         "negative_terms": [
           "cartoon",
+          "diagram",
           "animation",
           "cgi",
           "illustration",
@@ -167,8 +1370,9 @@
           "template"
         ],
         "alternatives": [
-          "Paris skyline with iron framework under construction",
-          "Historic Paris streets with early Eiffel Tower skeleton"
+          "Side‑by‑side comparison of Eiffel Tower and Washington Monument silhouettes",
+          "Timeline graphic showing tower heights (visual only, no text)",
+          "animated line rising to show height differences"
         ],
         "source_preference": [
           "Wikimedia Commons",
@@ -178,183 +1382,92 @@
         "language": "en"
       },
       "credit": {
-        "source": "Pixabay",
-        "creator": "zephylwer0",
-        "title": "",
-        "page_url": "https://pixabay.com/videos/id-282813/",
-        "direct_url": "https://cdn.pixabay.com/video/2025/05/31/282813_large.mp4",
-        "license_name": "Pixabay Content License",
-        "license_url": "https://pixabay.com/service/license-summary/",
-        "attribution": "zephylwer0, Pixabay, Pixabay Content License",
-        "requires_attribution": false,
+        "source": "Wikimedia Commons",
+        "creator": "RG72",
+        "title": "File:Eiffel-turo nokte 2.webm",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Eiffel-turo_nokte_2.webm",
+        "direct_url": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Eiffel-turo_nokte_2.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "license_name": "Creative Commons Attribution",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "attribution": "File:Eiffel-turo nokte 2.webm, RG72, Wikimedia Commons, Creative Commons Attribution",
+        "requires_attribution": true,
         "verification_status": "license_verified",
         "commercial_use": true,
         "modifications_allowed": true,
-        "scene": 1,
-        "selected_file": "output/footage/scene_01.mp4"
+        "scene": 5,
+        "selected_file": "output/footage/scene_05.mp4"
       },
       "verification": {
         "status": "approved",
         "visual_status": "visual_verified",
-        "crop_status": "reframe_ready",
+        "crop_status": "not_required",
         "asset_status": "asset_approved",
-        "crop_failure": {
-          "status": "crop_failed_api",
-          "detail": "No vision provider produced a safe dynamic crop plan. Groq visual verification HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m82gm669errt4t73c4cyekn2` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 5310, Requested 6935. Please try again in 44.957142857s. Need more tokens? Upgrade to Dev Tier today at https://cons",
-          "fallback": "whole_frame_fit_9x16"
-        },
-        "method": "Groq key 1 (qwen/qwen3.8-27b) + crop tracker  Vision",
-        "provider": "Groq key 1 (qwen/qwen3.8-27b) + crop tracker ",
-        "confidence": 0.85,
-        "reason": "The frames clearly show a yellow construction elevator (hoist) enclosed in metal safety mesh, which directly matches the 'construction scaffolding' and 'elevator' elements in the metadata. The source metadata explicitly identifies the location as Paris and the subject as the Eiffel Tower, supporting the geographic claim in the primary query. | Whole-frame 9:16 fit (nothing cropped) verified via whole-frame fit (no crop) (0.85): The complete frame is rendered, so no verified content is cut away.",
-        "query": "city paris construction",
+        "crop_failure": null,
+        "method": "OpenRouter key 2 (nvidia/nemotron-3.5-super-vl:free) Vision",
+        "provider": "OpenRouter key 2 (nvidia/nemotron-3.5-super-vl:free)",
+        "confidence": 0.95,
+        "reason": "The frames clearly show the Eiffel Tower at night, matching the primary visual query and source metadata identifying it as the Eiffel Tower in Paris.",
+        "query": "eiffel",
         "frames": [
-          "output/vision/scene_01/frame_01_2.41s.jpg",
-          "output/vision/scene_01/frame_02_6.02s.jpg",
-          "output/vision/scene_01/frame_03_9.63s.jpg"
+          "output/vision/scene_05/frame_01_4.13s.jpg",
+          "output/vision/scene_05/frame_02_10.31s.jpg",
+          "output/vision/scene_05/frame_03_16.50s.jpg"
         ],
         "frame_count": 3,
-        "rejected_candidates": 7
+        "rejected_candidates": 0
       },
-      "rejected_candidates": [
-        {
-          "source": "Wikimedia Commons",
-          "id": "35834523",
-          "title": "File:How To Make Handmade Beaded Earrings.webm",
-          "query": "How close up",
-          "status": "rejected",
-          "provider": "Groq key 1 (qwen/qwen3.8-27b)",
-          "confidence": 0.0,
-          "reason": "The frames show a close-up of hands crafting beaded earrings with pliers, which completely contradicts the primary visual query for a Paris skyline with construction scaffolding. The source metadata confirms the content is a jewelry making tutorial."
-        },
-        {
-          "source": "Pixabay",
-          "id": "282814",
-          "title": null,
-          "query": "city paris construction",
-          "status": "rejected",
-          "provider": "Groq key 1 (qwen/qwen3.8-27b)",
-          "confidence": 0.95,
-          "reason": "The frames clearly show the Eiffel Tower and the Seine river in Paris, but there is no construction scaffolding visible on the tower or in the surrounding skyline. The primary visual query specifically requires 'construction scaffolding', which is absent."
-        },
-        {
-          "source": "NASA",
-          "id": "JPL-20190601-WHATSUf-0001-Whats Up June 2019",
-          "title": "What's Up: June 2019 Skywatching Tips from NASA",
-          "query": "How close up",
-          "status": "failed",
-          "provider": "n/a",
-          "confidence": null,
-          "reason": "Downloaded source is neither native 9:16 nor a supported landscape source for content-aware reframing: 640x360 (aspect 1.7778)."
-        },
-        {
-          "source": "Wikimedia Commons",
-          "id": "79071250",
-          "title": "File:Chicago Skyline Timelapse from Lake Michigan Shore.webm",
-          "query": "skyline",
-          "status": "rejected",
-          "provider": "Groq key 1 (qwen/qwen3.8-27b)",
-          "confidence": 0.0,
-          "reason": "The frames show the Chicago skyline (confirmed by metadata) viewed from a beach, which contradicts the primary visual query for the Paris skyline. Additionally, there is no visible construction scaffolding."
-        },
-        {
-          "source": "Pixabay",
-          "id": "282812",
-          "title": null,
-          "query": "city paris construction",
-          "status": "rejected",
-          "provider": "Groq key 1 (qwen/qwen3.8-27b)",
-          "confidence": 0.95,
-          "reason": "The frames show a view from inside the Eiffel Tower looking out at the Paris skyline, but there is no construction scaffolding visible in the foreground or on the tower structure itself. The primary visual query specifically requires 'construction scaffolding', which is absent."
-        },
-        {
-          "source": "NASA",
-          "id": "JPL-20250801-WHATSUf-0001-Whats_Up_August_2025",
-          "title": "What's Up: August 2025 Skywatching Tips from NASA",
-          "query": "How close up",
-          "status": "failed",
-          "provider": "n/a",
-          "confidence": null,
-          "reason": "Downloaded source is neither native 9:16 nor a supported landscape source for content-aware reframing: 640x360 (aspect 1.7778)."
-        },
-        {
-          "source": "Wikimedia Commons",
-          "id": "58545783",
-          "title": "File:Chicago Skyline fron Edison Park.webm",
-          "query": "skyline",
-          "status": "rejected",
-          "provider": "Groq key 1 (qwen/qwen3.8-27b)",
-          "confidence": 0.95,
-          "reason": "The frames show an aerial view of a park and suburban area with a distant skyline, which the metadata explicitly identifies as Chicago. This contradicts the primary visual query for a Paris skyline and the specific condition of construction scaffolding."
-        }
-      ],
+      "rejected_candidates": [],
       "license_rejections": [
         {
           "source": "Library of Congress",
-          "id": "http://www.loc.gov/item/2021690209/",
-          "title": "The Ruins of Paris, 1871",
-          "page_url": "http://www.loc.gov/item/2021690209/",
+          "id": "http://www.loc.gov/item/00694193/",
+          "title": "Eiffel Tower from Trocadero Palace",
+          "page_url": "http://www.loc.gov/item/00694193/",
           "status": "unconfirmed",
           "evidence": "(no licence metadata supplied by the provider)"
         },
         {
           "source": "Library of Congress",
-          "id": "http://www.loc.gov/item/2021690209/",
-          "title": "The Ruins of Paris, 1871",
-          "page_url": "http://www.loc.gov/item/2021690209/",
+          "id": "http://www.loc.gov/item/00694299/",
+          "title": "Scene from the elevator ascending Eiffel Tower",
+          "page_url": "http://www.loc.gov/item/00694299/",
           "status": "unconfirmed",
           "evidence": "(no licence metadata supplied by the provider)"
         },
         {
           "source": "Library of Congress",
-          "id": "http://www.loc.gov/item/2021687997/",
-          "title": "Poster Mania in Turn-of-the-Century Paris",
-          "page_url": "http://www.loc.gov/item/2021687997/",
+          "id": "http://www.loc.gov/item/00694266/",
+          "title": "Panorama of Eiffel Tower",
+          "page_url": "http://www.loc.gov/item/00694266/",
           "status": "unconfirmed",
           "evidence": "(no licence metadata supplied by the provider)"
         },
         {
           "source": "Library of Congress",
-          "id": "http://www.loc.gov/item/2021689809/",
-          "title": "The Ancient City of Tyre: Symposium",
-          "page_url": "http://www.loc.gov/item/2021689809/",
+          "id": "http://www.loc.gov/item/00694172/",
+          "title": "Champs de Mars",
+          "page_url": "http://www.loc.gov/item/00694172/",
           "status": "unconfirmed",
           "evidence": "(no licence metadata supplied by the provider)"
         },
         {
           "source": "Library of Congress",
-          "id": "http://www.loc.gov/item/2021689102/",
-          "title": "How to View an Exhibition from a Hot Air Balloon: Nadar at the Paris Salon",
-          "page_url": "http://www.loc.gov/item/2021689102/",
-          "status": "unconfirmed",
-          "evidence": "(no licence metadata supplied by the provider)"
-        },
-        {
-          "source": "Library of Congress",
-          "id": "http://www.loc.gov/item/2021688037/",
-          "title": "Model City: Buildings and Projects by Paul Rudolph for Yale and New Haven",
-          "page_url": "http://www.loc.gov/item/2021688037/",
-          "status": "unconfirmed",
-          "evidence": "(no licence metadata supplied by the provider)"
-        },
-        {
-          "source": "Library of Congress",
-          "id": "http://www.loc.gov/item/2021690199/",
-          "title": "The City of the Jews: Segregated Space & the Admission of Strangers in the Jewish Ghetto of Venice",
-          "page_url": "http://www.loc.gov/item/2021690199/",
+          "id": "http://www.loc.gov/item/00694264/",
+          "title": "Palace of Electricity",
+          "page_url": "http://www.loc.gov/item/00694264/",
           "status": "unconfirmed",
           "evidence": "(no licence metadata supplied by the provider)"
         }
       ],
       "queries_tried": [
-        "paris skyline construction scaffolding",
-        "skyline paris construction",
-        "city paris construction",
+        "eiffel tower alongside historic silhouette washington monument",
+        "eiffel tower alongside",
+        "eiffel",
         "How close up",
         "Eiffel Tower Rose close up",
-        "Paris skyline with construction scaffolding measure",
-        "skyline",
-        "paris skyline iron framework construction"
+        "Eiffel Tower close up",
+        "eiffel tower",
+        "side comparison eiffel tower washington monument silhouettes"
       ],
       "reused_from_scene": null
     }
@@ -363,133 +1476,14 @@
     {
       "scene": 1,
       "source": "Library of Congress",
-      "title": "The Ruins of Paris, 1871",
-      "status": "unconfirmed",
-      "evidence": "(no licence metadata supplied by the provider)"
-    },
-    {
-      "scene": 1,
-      "source": "Library of Congress",
-      "title": "The Ruins of Paris, 1871",
-      "status": "unconfirmed",
-      "evidence": "(no licence metadata supplied by the provider)"
-    },
-    {
-      "scene": 1,
-      "source": "Library of Congress",
-      "title": "Poster Mania in Turn-of-the-Century Paris",
-      "status": "unconfirmed",
-      "evidence": "(no licence metadata supplied by the provider)"
-    },
-    {
-      "scene": 1,
-      "source": "Library of Congress",
-      "title": "The Ancient City of Tyre: Symposium",
-      "status": "unconfirmed",
-      "evidence": "(no licence metadata supplied by the provider)"
-    },
-    {
-      "scene": 1,
-      "source": "Library of Congress",
-      "title": "How to View an Exhibition from a Hot Air Balloon: Nadar at the Paris Salon",
-      "status": "unconfirmed",
-      "evidence": "(no licence metadata supplied by the provider)"
-    },
-    {
-      "scene": 1,
-      "source": "Library of Congress",
-      "title": "Model City: Buildings and Projects by Paul Rudolph for Yale and New Haven",
-      "status": "unconfirmed",
-      "evidence": "(no licence metadata supplied by the provider)"
-    },
-    {
-      "scene": 1,
-      "source": "Library of Congress",
-      "title": "The City of the Jews: Segregated Space & the Admission of Strangers in the Jewish Ghetto of Venice",
-      "status": "unconfirmed",
-      "evidence": "(no licence metadata supplied by the provider)"
-    },
-    {
-      "scene": 2,
-      "source": "Library of Congress",
       "title": "Panorama of Eiffel Tower",
       "status": "unconfirmed",
       "evidence": "(no licence metadata supplied by the provider)"
     },
     {
-      "scene": 2,
+      "scene": 1,
       "source": "Library of Congress",
       "title": "Palace of Electricity",
-      "status": "unconfirmed",
-      "evidence": "(no licence metadata supplied by the provider)"
-    },
-    {
-      "scene": 3,
-      "source": "Library of Congress",
-      "title": "Newspaper Navigator Data Jam",
-      "status": "unconfirmed",
-      "evidence": "(no licence metadata supplied by the provider)"
-    },
-    {
-      "scene": 3,
-      "source": "Library of Congress",
-      "title": "Newspaper Titan: The Infamous Life and Monumental Times of Cissy Patterson",
-      "status": "unconfirmed",
-      "evidence": "(no licence metadata supplied by the provider)"
-    },
-    {
-      "scene": 3,
-      "source": "Library of Congress",
-      "title": "Innovations with Digitized Newspapers - Newspaper Navigator",
-      "status": "unconfirmed",
-      "evidence": "(no licence metadata supplied by the provider)"
-    },
-    {
-      "scene": 3,
-      "source": "Library of Congress",
-      "title": "Newspaper Navigator Data Jam",
-      "status": "unconfirmed",
-      "evidence": "(no licence metadata supplied by the provider)"
-    },
-    {
-      "scene": 3,
-      "source": "Library of Congress",
-      "title": "Chronicling America: Newspaper Title Information",
-      "status": "unconfirmed",
-      "evidence": "(no licence metadata supplied by the provider)"
-    },
-    {
-      "scene": 3,
-      "source": "Library of Congress",
-      "title": "Chronicling America: Newspaper Image Toolbar",
-      "status": "unconfirmed",
-      "evidence": "(no licence metadata supplied by the provider)"
-    },
-    {
-      "scene": 3,
-      "source": "Library of Congress",
-      "title": "Write a Newspaper Headline",
-      "status": "unconfirmed",
-      "evidence": "(no licence metadata supplied by the provider)"
-    },
-    {
-      "scene": 3,
-      "source": "Library of Congress",
-      "title": "Newspaper Navigator Data Jam",
-      "status": "unconfirmed",
-      "evidence": "(no licence metadata supplied by the provider)"
-    },
-    {
-      "scene": 4,
-      "source": "Library of Congress",
-      "title": "2023 National Book Festival: Get Close-Up With History: Explore, Transcribe, Learn",
-      "status": "unconfirmed",
-      "evidence": "(no licence metadata supplied by the provider)"
-    },
-    {
-      "scene": 4,
-      "source": "Library of Congress",
-      "title": "Looking Closely: Visual Literacy with Prints and Photographs",
       "status": "unconfirmed",
       "evidence": "(no licence metadata supplied by the provider)"
     },
@@ -510,7 +1504,28 @@
     {
       "scene": 5,
       "source": "Library of Congress",
+      "title": "Eiffel Tower from Trocadero Palace",
+      "status": "unconfirmed",
+      "evidence": "(no licence metadata supplied by the provider)"
+    },
+    {
+      "scene": 5,
+      "source": "Library of Congress",
+      "title": "Scene from the elevator ascending Eiffel Tower",
+      "status": "unconfirmed",
+      "evidence": "(no licence metadata supplied by the provider)"
+    },
+    {
+      "scene": 5,
+      "source": "Library of Congress",
       "title": "Panorama of Eiffel Tower",
+      "status": "unconfirmed",
+      "evidence": "(no licence metadata supplied by the provider)"
+    },
+    {
+      "scene": 5,
+      "source": "Library of Congress",
+      "title": "Champs de Mars",
       "status": "unconfirmed",
       "evidence": "(no licence metadata supplied by the provider)"
     },
