@@ -60,6 +60,7 @@ from pathlib import Path
 import requests
 
 import editor
+import footage_queries
 import main
 import mm20_script
 import qc as qc_module
@@ -222,14 +223,41 @@ def group_sentences(sentences, package=None):
                 groups[-1]["narration"] + " " + sentence
             ).strip()
             continue
+        visual = str(record.get("visual") or "").strip()
+        # MM26: search and verification use the filmable normalisation
+        # of the intent, never the raw stage direction. Packages written
+        # before MM26 carry no search_visual, so it is recomputed here.
+        search_visual = str(record.get("search_visual") or "").strip()
+        if not search_visual and visual:
+            search_visual = mm20_script.normalize_search_visual(visual, sentence)
         groups.append({
             "sentence_numbers": [index],
             "narration": sentence,
-            "visual": str(record.get("visual") or "").strip(),
+            "visual": visual,
+            "search_visual": search_visual,
             "source_name": str(record.get("source_name") or "").strip(),
             "source_url": str(record.get("source_url") or "").strip(),
         })
     return groups
+
+
+def species_queries_for(group):
+    """Latin-binomial footage queries for the species a group names.
+
+    Archive catalogues tag organisms by scientific name, so when the
+    narration or the filmable intent names a species the lexicon knows,
+    "{Latin} footage" joins the group's own search phrases (MM26).
+    """
+    text = " ".join([
+        str(group.get("narration") or ""),
+        str(group.get("search_visual") or ""),
+    ])
+    queries = []
+    for name in footage_queries.scientific_names_for(text):
+        query = f"{name} footage"
+        if query not in queries:
+            queries.append(query)
+    return queries
 
 
 def build_plan(script, package=None, title=None, mood=None, chapters=None):
@@ -248,13 +276,21 @@ def build_plan(script, package=None, title=None, mood=None, chapters=None):
     scenes = []
     cursor = 0
     for group in groups:
+        # MM26: the primary query is the filmable search_visual, with
+        # Latin-binomial species queries right behind it; the original
+        # stage-direction intent is kept on the scene for audit only.
+        primary = main.strip_camera_directives(group["search_visual"])
+        visual_queries = []
+        if primary:
+            visual_queries.append(primary)
+        for query in species_queries_for(group):
+            if query not in visual_queries:
+                visual_queries.append(query)
         scenes.append({
             "narration": group["narration"],
-            "visual_query": main.strip_camera_directives(group["visual"]),
-            "visual_queries": (
-                [main.strip_camera_directives(group["visual"])]
-                if group["visual"] else []
-            ),
+            "visual_query": primary,
+            "visual_queries": visual_queries,
+            "mm20_visual_intent": group["visual"],
             "sentence_start": cursor,
             "mm20_sentence_numbers": group["sentence_numbers"],
             "mm20_source_name": group["source_name"],

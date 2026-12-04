@@ -578,6 +578,40 @@ ENTITY_LEXICON = {
         "disambiguation": ["deep sea cephalopod"],
         "archive_terms": ["giant squid specimen"],
     },
+    "lion's mane jellyfish": {
+        "type": "organism",
+        "aliases": ["lion's mane jellyfish", "lion’s mane jellyfish",
+                    "lion's mane", "lion’s mane", "hair jelly"],
+        "scientific_names": ["Cyanea capillata"],
+        "local_names": {"id": "ubur-ubur surai singa"},
+        "disambiguation": ["giant scyphozoan jellyfish"],
+        "archive_terms": ["lion's mane jellyfish underwater"],
+    },
+    "nomura's jellyfish": {
+        "type": "organism",
+        "aliases": ["nomura's jellyfish", "nomura’s jellyfish",
+                    "nomura jellyfish", "echizen jellyfish"],
+        "scientific_names": ["Nemopilema nomurai"],
+        "local_names": {"id": "ubur-ubur nomura"},
+        "disambiguation": ["giant rhizostome jellyfish"],
+        "archive_terms": ["Nomura jellyfish bloom"],
+    },
+    "giant phantom jellyfish": {
+        "type": "organism",
+        "aliases": ["giant phantom jellyfish", "giant jellyfish"],
+        "scientific_names": ["Stygiomedusa gigantea"],
+        "local_names": {"id": "ubur-ubur raksasa"},
+        "disambiguation": ["deep sea scyphozoan"],
+        "archive_terms": ["giant jellyfish deep sea"],
+    },
+    "jellyfish": {
+        "type": "organism",
+        "aliases": ["jellyfish", "medusa"],
+        "scientific_names": ["Scyphozoa"],
+        "local_names": {"id": "ubur-ubur"},
+        "disambiguation": ["scyphozoan jellyfish"],
+        "archive_terms": ["jellyfish underwater"],
+    },
     "tardigrade": {
         "type": "organism",
         "aliases": ["tardigrade", "water bear"],
@@ -827,6 +861,24 @@ def detect_entities(text):
     return found[:6]
 
 
+def scientific_names_for(text):
+    """Latin names of the known organisms a text names, in mention order.
+
+    Archive and stock catalogues tag organisms by binomial, so a scene
+    that names a species the lexicon knows should be searched by that
+    name as well as by the common one (MM26: the jellyfish film searched
+    "giant jellyfish" but never "Stygiomedusa gigantea").
+    """
+    names = []
+    for entry in detect_entities(text):
+        if entry.get("type") != "organism":
+            continue
+        for name in entry.get("scientific_names") or []:
+            if name and name not in names:
+                names.append(name)
+    return names
+
+
 def extract_historical_period(text):
     """Return the period a scene talks about, with its archive search wording."""
     raw = str(text or "")
@@ -918,9 +970,13 @@ def _entity_need(entry, period):
             "label": f"Close view of {name}",
             "relation": "the organism itself",
             "queries": _unique([
+                # MM26: the Latin binomial leads — archive and stock
+                # catalogues tag organisms by scientific name, and a
+                # need's first query is the one the first search wave
+                # actually runs (queries_from_visual_plan).
+                *[f"{term} footage" for term in scientific[:2]],
                 f"{name} close up",
                 *entry.get("archive_terms", []),
-                *[f"{term} footage" for term in scientific[:2]],
                 f"{name} in natural habitat",
             ])[:5],
         })

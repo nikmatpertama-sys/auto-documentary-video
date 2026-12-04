@@ -144,6 +144,108 @@ def split_script_sentences(clean_text):
 
 
 # --------------------------------------------------------------------------
+# Filmable search visual (MM26)
+# --------------------------------------------------------------------------
+# The master prompt's visual plan is written as stage direction ("Split-
+# screen: Nomura's jellyfish next to an adult human silhouette for
+# scale", "lower-third cites detikInet", "animated neurotoxin warning
+# icon appears"). No archive or stock catalogue contains such a shot, so
+# searching with the raw intent — and verifying candidates against it —
+# produced the MM25 run's nonsense matches (a bearded man's portrait
+# passed as "human scale"; a hydra microscopy still passed as tentacles).
+# The intent stays on the record for the human editor, but search and
+# verification use a normalised, filmable form: concrete subject +
+# movement + setting, with the staging vocabulary removed.
+
+_STAGE_META_RE = re.compile(
+    r"\b(split[- ]screen|overlay|lower[- ]third|graphics?|icons?|captions?|"
+    r"diagrams?|animat\w*|markers?|on[- ]screen|prompts?|cites?|citations?|"
+    r"match\s+cut)\b",
+    re.IGNORECASE,
+)
+_OVERLAY_BESIDE_RE = re.compile(
+    r"overlay\s+beside\s+(.+?)(?:\s+footage)?\s*$", re.IGNORECASE
+)
+_SHOT_OF_RE = re.compile(
+    r"^(?:[a-z][a-z-]*\s+){0,3}?(?:shot|clip|footage|video)\s+of\s+",
+    re.IGNORECASE,
+)
+_CAMERA_MOVE_RE = re.compile(
+    r"^(?:slow\s+)?(?:push[- ]in|pull[- ]out|zoom(?:\s+in|\s+out)?|orbit|"
+    r"pan|dolly|tracking)\s+(?:on|around|to|across)\s+",
+    re.IGNORECASE,
+)
+_RETURN_TO_RE = re.compile(r"^return\s+to\s+", re.IGNORECASE)
+_LEAD_PREFIX_RE = re.compile(
+    r"^(?:split[- ]screen\s*:\s*|news[- ]style\s+)", re.IGNORECASE
+)
+_SCALE_TAIL_RE = re.compile(
+    r"\s+(?:next\s+to|beside)\s+.*?\bfor\s+(?:scale|comparison)\b.*$"
+    r"|\s+for\s+(?:scale|comparison)\b.*$",
+    re.IGNORECASE,
+)
+_MUSIC_TAIL_RE = re.compile(r"\s+as\s+the\s+music\b.*$", re.IGNORECASE)
+
+
+def _clean_search_part(part):
+    """One comma/semicolon part of a visual intent, staging removed."""
+    part = part.strip(" .")
+    if not part:
+        return ""
+    if re.match(r"^with\s+", part, flags=re.IGNORECASE) and (
+        _STAGE_META_RE.search(part)
+        or re.search(r"\bfor\s+(?:scale|comparison)\b", part, flags=re.IGNORECASE)
+    ):
+        # A ", with ..." tail that only adds staging (a shadow for
+        # comparison, a marker across the screen) is not footage.
+        return ""
+    part = _LEAD_PREFIX_RE.sub("", part)
+    beside = _OVERLAY_BESIDE_RE.search(part)
+    if beside:
+        # "Measured graphic overlay beside lion's mane jellyfish footage"
+        # stages a graphic, but names a filmable subject: keep the subject.
+        part = beside.group(1).strip()
+    elif _STAGE_META_RE.search(part):
+        # A part that stages something unfilmable is dropped — unless
+        # only its "with ..." tail does ("Calm ocean surface with a
+        # comment icon overlay ..."), in which case the head survives.
+        head = re.split(r"\s+with\s+", part, maxsplit=1)[0]
+        if head != part and not _STAGE_META_RE.search(head):
+            part = head
+        else:
+            return ""
+    part = _SCALE_TAIL_RE.sub("", part)
+    part = _MUSIC_TAIL_RE.sub("", part)
+    part = re.sub(r"\s+out\s+of\s+frame\b", "", part)
+    part = re.sub(r"\bsilhouettes?\b", "", part)
+    for pattern in (_SHOT_OF_RE, _CAMERA_MOVE_RE, _RETURN_TO_RE):
+        part = pattern.sub("", part)
+    part = re.sub(r"^(?:the|a|an)\s+", "", part.strip(), flags=re.IGNORECASE)
+    return re.sub(r"\s+", " ", part).strip(" .,")
+
+
+def normalize_search_visual(visual, sentence=""):
+    """Normalise one sentence's stage-direction intent into a filmable
+    search phrase: concrete subject + movement + setting.
+
+    Pure and deterministic. The original intent is never modified; the
+    caller stores this alongside it as ``search_visual``. Returns "" when
+    the intent stages nothing filmable at all (an animated diagram, an
+    icon) — the footage stage then works from the narration itself.
+    """
+    text = re.sub(r"\s+", " ", str(visual or "")).strip()
+    if not text:
+        return ""
+    parts = []
+    for clause in re.split(r"[.;]", text):
+        for raw in clause.split(","):
+            cleaned = _clean_search_part(raw)
+            if cleaned:
+                parts.append(cleaned)
+    return ", ".join(parts)
+
+
+# --------------------------------------------------------------------------
 # Parsing the model's sectioned answer
 # --------------------------------------------------------------------------
 
@@ -278,6 +380,12 @@ def parse_script_package(raw_text):
             "source_name": source_name,
             "source_url": source_url,
             "visual": entry.get("visual", ""),
+            # MM26: the filmable form of the intent, used for footage
+            # search and vision verification; "visual" stays untouched
+            # as the human-facing stage direction.
+            "search_visual": normalize_search_visual(
+                entry.get("visual", ""), sentence
+            ),
             "share_with_previous": bool(entry.get("share_with_previous")),
         })
 
