@@ -17,7 +17,7 @@ import traceback
 import html
 import threading
 from pathlib import Path
-from urllib.parse import quote, unquote, urlparse, parse_qs, urljoin
+from urllib.parse import quote, quote_plus, unquote, urlparse, parse_qs, urljoin
 from html.parser import HTMLParser
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
@@ -541,6 +541,10 @@ ENABLE_PIXABAY_FALLBACK = os.getenv("ENABLE_PIXABAY_FALLBACK", "false").strip().
 # are archives, not stock catalogues. Pixabay stays opt-in.
 ENABLE_LOC_SOURCE = os.getenv("ENABLE_LIBRARY_OF_CONGRESS_SOURCE", "true").strip().lower() in ("1", "true", "yes", "on")
 ENABLE_OPENVERSE_SOURCE = os.getenv("ENABLE_OPENVERSE_SOURCE", "true").strip().lower() in ("1", "true", "yes", "on")
+# MM27: YouTube via yt-dlp, Creative Commons material ONLY (see
+# youtube_cc_search). Key-free like the other archives; the licence gate
+# is enforced per candidate from yt-dlp metadata, never assumed.
+ENABLE_YOUTUBE_CC_SOURCE = os.getenv("ENABLE_YOUTUBE_CC_SOURCE", "true").strip().lower() in ("1", "true", "yes", "on")
 # Google's supported search path. No key is invented: without both values the
 # pipeline keeps using its other engines and never scrapes Google directly.
 GOOGLE_CSE_API_KEY = os.getenv("GOOGLE_CSE_API_KEY", "").strip()
@@ -578,6 +582,7 @@ FOOTAGE_SOURCE_PRIORITY = (
     "Wikimedia Commons",
     "NASA",
     "Openverse",
+    "YouTube",
     "Web Search",
     "Google Search",
     "Pixabay",
@@ -589,6 +594,7 @@ FOOTAGE_SOURCE_CANDIDATE_LIMITS = {
     "Wikimedia Commons": 16,
     "NASA": 12,
     "Openverse": 16,
+    "YouTube": 10,
     "Web Search": 10,
     "Google Search": 12,
     "Pixabay": 4,
@@ -652,6 +658,7 @@ FOOTAGE_SOURCE_MIN_INTERVAL = {
     "Wikimedia Commons": 2.0,
     "NASA": 1.0,
     "Openverse": 1.5,
+    "YouTube": 2.0,
     "Web Search": 2.5,
     "Google Search": 5.0,
     "Pixabay": 1.0,
@@ -668,6 +675,7 @@ FOOTAGE_SOURCE_MAX_REQUESTS_PER_RUN = {
     # discovery at all ("no candidate passed the metadata filter").
     "Wikimedia Commons": 200,
     "NASA": 240,
+    "YouTube": 60,
     "Web Search": 80,
     "Google Search": 36,
     # MM19: Pixabay hit the same fate in run #171 — its fixed 48-request
@@ -684,6 +692,7 @@ FOOTAGE_SOURCE_PER_SCENE_BUDGET = {
     "Internet Archive": 14,
     "Wikimedia Commons": 16,
     "NASA": 8,
+    "YouTube": 6,
     "Web Search": 8,
     "Google Search": 3,
     # MM19: Pixabay was missing here, so configure_footage_budget() never
@@ -696,6 +705,7 @@ FOOTAGE_SOURCE_REQUEST_CEILING = {
     "Internet Archive": 720,
     "Wikimedia Commons": 900,
     "NASA": 480,
+    "YouTube": 240,
     "Web Search": 260,
     "Google Search": 90,
     "Pixabay": 480,
@@ -737,6 +747,7 @@ FOOTAGE_SOURCE_CACHE_TTL = {
     "Wikimedia Commons": 6 * 3600,
     "NASA": 12 * 3600,
     "Openverse": 6 * 3600,
+    "YouTube": 6 * 3600,
     "Web Search": 3 * 3600,
     "Google Search": 3 * 3600,
     "Pixabay": 6 * 3600,
@@ -3813,6 +3824,227 @@ def openverse_search(query):
     return found
 
 
+# ---------------------------------------------------------------------------
+# MM27: YouTube via yt-dlp — Creative Commons material ONLY.
+#
+# Most of YouTube is NOT reusable, so this source carries two licence
+# gates and no shortcuts (per the footage-licence skill):
+#   1. the search itself carries YouTube's Creative Commons feature
+#      filter, and
+#   2. every candidate's licence is verified from its own yt-dlp
+#      metadata before it becomes a candidate — a video whose metadata
+#      does not name a Creative Commons licence is rejected at
+#      discovery and is never downloaded.
+# Survivors flow through the same metadata anchors, licence resolution
+# (footage_license.resolve_license confirms the CC BY label and builds
+# the credit record with title/channel/page URL), vision verification
+# and QC as every other source. Any YouTube failure (bot-check, 429,
+# 403, missing yt-dlp) degrades to "source unavailable": the cooldown is
+# persisted and discovery continues with the other sources.
+# ---------------------------------------------------------------------------
+YOUTUBE_CC_SEARCH_RESULTS = 8
+YOUTUBE_CC_METADATA_LIMIT = 6
+# The sp token the YouTube results page itself uses for its
+# "Creative Commons" feature filter.
+YOUTUBE_CC_SEARCH_SP = "EgIwAQ%253D%253D"
+_YOUTUBE_CC_REJECT_MARKERS = (
+    "noncommercial", "non-commercial", "no derivatives",
+    "cc by-nc", "cc by-nd", "by-nc", "by-nd",
+)
+
+
+def _yt_dlp_extract(url, options):
+    """One yt-dlp extraction (lazy import; tests patch this wrapper)."""
+    try:
+        import yt_dlp
+    except ImportError as exc:
+        raise RuntimeError(
+            "yt-dlp is not installed; the YouTube source is unavailable."
+        ) from exc
+    with yt_dlp.YoutubeDL(options) as ydl:
+        return ydl.extract_info(url, download=False)
+
+
+def _youtube_request_slot():
+    """Rate-governed slot for one yt-dlp call (mirrors _footage_source_get)."""
+    source = "YouTube"
+    remaining = footage_source_cooldown_remaining(source)
+    if remaining > 0:
+        raise FootageSourceCooldownActive(
+            f"{source} is in cooldown for about {remaining:.0f}s; "
+            "request skipped."
+        )
+    minimum_interval = float(FOOTAGE_SOURCE_MIN_INTERVAL.get(source, 2.0))
+    maximum_requests = int(FOOTAGE_SOURCE_MAX_REQUESTS_PER_RUN.get(source, 60))
+    with FOOTAGE_SOURCE_REQUEST_LOCK:
+        count = int(FOOTAGE_SOURCE_REQUEST_COUNTS.get(source, 0) or 0)
+        if count >= maximum_requests:
+            raise FootageSourceBudgetExceeded(
+                f"{source} reached its local request ceiling "
+                f"({maximum_requests}) for this run."
+            )
+        elapsed = time.monotonic() - FOOTAGE_SOURCE_LAST_REQUEST_AT.get(source, 0.0)
+        wait = minimum_interval - elapsed
+        if wait > 0:
+            time.sleep(wait)
+        FOOTAGE_SOURCE_REQUEST_COUNTS[source] = count + 1
+        FOOTAGE_SOURCE_LAST_REQUEST_AT[source] = time.monotonic()
+
+
+def youtube_cc_license_label(info):
+    """CC BY label when yt-dlp metadata verifies a CC licence, else None.
+
+    YouTube offers uploaders exactly one Creative Commons licence
+    (CC BY), surfaced by yt-dlp in the ``license`` field ("Creative
+    Commons Attribution license (reuse allowed)"). Anything else — the
+    standard YouTube licence, a missing field, or an NC/ND marker — is
+    not reusable here. The returned label is worded so
+    footage_license.resolve_license confirms it as Creative Commons
+    Attribution and requires attribution.
+    """
+    raw = re.sub(r"\s+", " ", str((info or {}).get("license") or "")).strip()
+    if not raw:
+        return None
+    lowered = raw.lower()
+    if "creative commons" not in lowered:
+        return None
+    if any(marker in lowered for marker in _YOUTUBE_CC_REJECT_MARKERS):
+        return None
+    return (
+        "Creative Commons Attribution (CC BY 3.0); "
+        f"yt-dlp licence metadata: {raw}"
+    )
+
+
+def _youtube_direct_format(info):
+    """Pick a bounded, directly downloadable format from yt-dlp metadata.
+
+    The pipeline downloads through its existing byte-capped streamer and
+    trims with its existing edit path, so the candidate needs a direct
+    media URL: prefer mp4 at documentary-friendly heights (480-1080).
+    """
+    info = info if isinstance(info, dict) else {}
+    formats = [
+        item for item in (info.get("formats") or [])
+        if isinstance(item, dict) and item.get("url")
+        and str(item.get("vcodec") or "none") != "none"
+    ]
+    if not formats:
+        if info.get("url"):
+            return {
+                "url": info["url"],
+                "width": int(info.get("width") or 0),
+                "height": int(info.get("height") or 0),
+            }
+        return None
+
+    def rank(fmt):
+        height = int(fmt.get("height") or 0)
+        return (
+            0 if str(fmt.get("ext") or "") == "mp4" else 1,
+            0 if 480 <= height <= 1080 else 1,
+            abs(height - 720),
+        )
+
+    best = min(formats, key=rank)
+    return {
+        "url": best["url"],
+        "width": int(best.get("width") or 0),
+        "height": int(best.get("height") or 0),
+    }
+
+
+def youtube_cc_search(query):
+    """YouTube search restricted to Creative Commons videos (yt-dlp)."""
+    results = []
+    try:
+        _youtube_request_slot()
+        search_url = (
+            "https://www.youtube.com/results?search_query="
+            + quote_plus(str(query or ""))
+            + "&sp=" + YOUTUBE_CC_SEARCH_SP
+        )
+        listing = _yt_dlp_extract(search_url, {
+            "quiet": True,
+            "no_warnings": True,
+            "extract_flat": True,
+            "playlistend": YOUTUBE_CC_SEARCH_RESULTS,
+            "skip_download": True,
+        }) or {}
+        entries = [
+            entry for entry in (listing.get("entries") or [])
+            if isinstance(entry, dict) and entry.get("id")
+        ]
+        for entry in entries[:YOUTUBE_CC_METADATA_LIMIT]:
+            video_id = str(entry.get("id") or "").strip()
+            if not video_id:
+                continue
+            _youtube_request_slot()
+            info = _yt_dlp_extract(
+                f"https://www.youtube.com/watch?v={video_id}",
+                {"quiet": True, "no_warnings": True, "skip_download": True},
+            ) or {}
+            label = youtube_cc_license_label(info)
+            if label is None:
+                # Not verifiably Creative Commons: rejected at
+                # discovery, never downloaded.
+                continue
+            chosen = _youtube_direct_format(info)
+            if not chosen:
+                continue
+            title = str(
+                info.get("title") or entry.get("title") or video_id
+            ).strip()
+            channel = str(
+                info.get("uploader") or info.get("channel")
+                or "YouTube creator"
+            ).strip()
+            description = re.sub(
+                r"\s+", " ", str(info.get("description") or "")
+            ).strip()
+            tags = " ".join(
+                str(tag) for tag in (info.get("tags") or []) if tag
+            )
+            try:
+                duration = float(info.get("duration") or 0)
+            except (TypeError, ValueError):
+                duration = 0.0
+            results.append({
+                "source": "YouTube",
+                "id": video_id,
+                "title": title,
+                "url": chosen["url"],
+                "width": chosen["width"],
+                "height": chosen["height"],
+                "duration": duration,
+                "metadata": " ".join(
+                    part for part in (title, description[:400], tags) if part
+                ),
+                "tags": tags or title,
+                "creator": channel,
+                "creator_url": str(
+                    info.get("uploader_url") or info.get("channel_url") or ""
+                ),
+                "page_url": str(
+                    info.get("webpage_url")
+                    or f"https://www.youtube.com/watch?v={video_id}"
+                ),
+                "license": label,
+                "youtube_license_raw": str(info.get("license") or ""),
+            })
+    except (FootageSourceBudgetExceeded, FootageSourceCooldownActive) as exc:
+        exc.partial_results = list(results)
+        raise
+    except Exception as exc:
+        # Graceful degradation: a blocked or broken YouTube never fails
+        # discovery — the source cools down and the others carry on.
+        mark_footage_source_temporarily_unavailable("YouTube", 180.0)
+        print(f"  YouTube CC search unavailable for '{query}': {exc}")
+    if results:
+        print(f"  YouTube: {len(results)} CC-verified candidate(s).")
+    return results
+
+
 def commons_search(query):
     """Search Commons with subject-preserving query relaxation.
 
@@ -4532,6 +4764,8 @@ def search_all_footage_sources(query, include_coverr=False, analytics=None):
         searches.append(("Library of Congress", library_of_congress_search))
     if ENABLE_OPENVERSE_SOURCE:
         searches.append(("Openverse", openverse_search))
+    if ENABLE_YOUTUBE_CC_SOURCE:
+        searches.append(("YouTube", youtube_cc_search))
     searches.extend([
         ("Web Search", web_page_video_search),
         ("Google Search", google_open_web_video_search),
