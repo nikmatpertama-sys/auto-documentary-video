@@ -27,7 +27,7 @@ Buatkan naskah dokumenter berdasarkan topik yang diberikan dengan mengikuti selu
 - Prioritaskan sumber terpercaya: jurnal ilmiah, lembaga penelitian, universitas, organisasi resmi, publikasi pemerintah.
 - Sertakan tautan langsung ke sumber yang mendukung informasi dalam naskah.
 - Jangan mengarang fakta, angka, kutipan, maupun sumber referensi.
-- Pastikan setiap klaim faktual memiliki dasar referensi yang jelas; di bagian SOURCES & REFERENCES, petakan setiap fakta ke sumbernya per nomor kalimat.
+- Pastikan setiap klaim faktual memiliki dasar referensi yang jelas; di bagian SOURCES & REFERENCES, petakan setiap fakta ke sumbernya per nomor paragraf.
 - Jika terdapat informasi yang masih diperdebatkan, jelaskan ketidakpastiannya dan jangan menyajikannya sebagai fakta mutlak.
 
 ### 5. Bahasa dan Gaya Storytelling
@@ -52,7 +52,7 @@ DOCUMENTARY TITLE:
 Judul dokumenter dalam bahasa Inggris.
 
 DOCUMENTARY SCRIPT:
-Naskah lengkap dalam bahasa Inggris, maksimal 250 kata, dengan fakta ter-update & terverifikasi yang ditandai sesuai aturan Penandaan Fakta.
+Naskah lengkap dalam bahasa Inggris, maksimal 250 kata, dengan fakta ter-update & terverifikasi yang ditandai sesuai aturan Penandaan Fakta. Tulis naskah sebagai paragraf-paragraf teks biasa TANPA nomor; setiap paragraf dipisahkan oleh satu baris kosong. Jangan mencantumkan sumber atau maksud visual di dalam paragraf.
 
 WORD COUNT:
 Jumlah kata dalam naskah.
@@ -60,14 +60,11 @@ Jumlah kata dalam naskah.
 MOOD:
 Satu kata yang menggambarkan suasana dominan naskah (tense / mysterious / chill / classic / wondrous) — dipakai untuk memilih musik latar.
 
-SOURCES & REFERENCES:
-Daftar sumber terpercaya beserta tautan langsung, dipetakan per nomor kalimat yang didukungnya.
+VISUAL PLAN:
+Daftar maksud visual tersendiri di bawah naskah: satu entri per paragraf, dinomori sesuai nomor paragrafnya (paragraf pertama = 1, paragraf kedua = 2, dan seterusnya). Setiap entri berisi satu baris maksud visual yang paling tepat mengilustrasikan paragraf itu (footage bergerak bila ada; still/diagram hanya bila memang tidak ada footage yang bisa menggambarkannya), dengan format: "1. <maksud visual>". Paragraf yang kebutuhan visualnya sama dengan paragraf sebelumnya boleh ditandai "berbagi klip dengan paragraf sebelumnya".
 
-SENTENCE & VISUAL PLAN:
-Naskah dipecah per kalimat bernomor. Untuk setiap kalimat cantumkan:
-- Sumber: sumber yang mendukung fakta kalimat itu (nama + tautan).
-- Visual: satu baris maksud visual yang paling tepat mengilustrasikan kalimat itu (footage bergerak bila ada; still/diagram hanya bila memang tidak ada footage yang bisa menggambarkannya).
-Kalimat berurutan dengan kebutuhan visual yang sama boleh ditandai "berbagi klip dengan kalimat sebelumnya".
+SOURCES & REFERENCES:
+Daftar sumber terpercaya beserta tautan langsung, tersendiri di bawah naskah: satu entri per paragraf, dinomori sesuai nomor paragraf yang didukungnya, dengan format: "1. Nama sumber (tautan)".
 
 INSTRUKSI PENTING:
 Jangan mengorbankan akurasi informasi demi storytelling. Jangan membuat fakta atau referensi palsu. Pastikan setiap fakta yang disampaikan dapat diverifikasi dan seluruh naskah tetap berada dalam batas maksimal 250 kata.
