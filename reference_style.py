@@ -147,10 +147,12 @@ REFERENCE_CAPTION_TITLE = "Reference-style vertical documentary captions"
 
 # MM25 cinematic typography (bundled in fonts/, SIL OFL 1.1 — see
 # fonts/OFL-Inter.txt and fonts/OFL-Oswald.txt). Captions use Inter, the
-# "clean" caption face of the installed claude-shorts skill (Inter Bold,
-# minimal, white + shadow); display overlays (hook, chapter titles) use
-# the condensed Oswald, the documentary-poster face. DejaVu Sans remains
-# bundled only for the PIL code-visual renderer.
+# "clean" caption face of the installed claude-shorts skill (minimal,
+# white + shadow); MM27: captions render in Inter Regular, not Bold —
+# the user found the bold subtitle weight too heavy. Display overlays
+# (hook, chapter titles) keep the condensed Oswald Bold, the
+# documentary-poster face. DejaVu Sans remains bundled only for the PIL
+# code-visual renderer.
 CAPTION_FONT_FAMILY = "Inter"
 DISPLAY_FONT_FAMILY = "Oswald"
 
@@ -245,8 +247,9 @@ def append_hook_caption(captions_path, hook: str, style: dict, start=0.5, end=5.
 def caption_ass_header(style: dict, title: str = REFERENCE_CAPTION_TITLE) -> list:
     """Build the ASS header for the 1080x1920 canvas.
 
-    The style is a bold, heavily outlined, centred subtitle block placed above
-    the Facebook Reels UI zone (bottom ~400 px are covered by the app shell).
+    The style is a regular-weight (MM27), outlined, centred subtitle block
+    placed above the Facebook Reels UI zone (bottom ~400 px are covered
+    by the app shell).
     """
     font_size = int(style.get("font_size", 66))
     margin_v = int(style.get("margin_v", 420))
@@ -256,7 +259,9 @@ def caption_ass_header(style: dict, title: str = REFERENCE_CAPTION_TITLE) -> lis
     style_line = (
         f"Style: Default,{CAPTION_FONT_FAMILY},"
         f"{font_size},&H00FFFFFF,&H000000FF,&H00000000,&H64000000,"
-        f"-1,0,0,0,100,100,1,0,1,{outline},1,2,"
+        # MM27: Bold field 0 — Inter Regular captions (size, outline and
+        # safe-zone position unchanged).
+        f"0,0,0,0,100,100,1,0,1,{outline},1,2,"
         f"70,70,{margin_v},1"
     )
     return [

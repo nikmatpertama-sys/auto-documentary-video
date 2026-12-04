@@ -110,7 +110,9 @@ class CaptionStyleTests(unittest.TestCase):
         self.assertIn("PlayResX: 1080", header)
         self.assertIn("PlayResY: 1920", header)
         self.assertIn(",70,70,330,1", header)
-        self.assertIn(",-1,0,0,0,", header)  # bold flag
+        # MM27: the bold flag is 0 now — captions render in Inter
+        # Regular per the user's "fontnya yg gak terlalu tebel".
+        self.assertIn(",0,0,0,0,", header)  # regular weight (was bold -1)
 
     def test_caption_text_uppercases_indonesian(self):
         self.assertEqual(

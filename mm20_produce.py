@@ -681,7 +681,9 @@ def _ass_style_lines():
     default_line = (
         f"Style: Default,{reference_style.CAPTION_FONT_FAMILY},"
         f"{CAPTION_FONT_SIZE},&H00FFFFFF,&H000000FF,&H00000000,&H64000000,"
-        f"-1,0,0,0,100,100,1,0,1,3,1,2,"
+        # MM27: Bold field 0 — Inter Regular captions, per the user's
+        # "fontnya yg gak terlalu tebel" (size/outline/zone unchanged).
+        f"0,0,0,0,100,100,1,0,1,3,1,2,"
         f"{CAPTION_MARGIN_L},{CAPTION_MARGIN_R},{CAPTION_MARGIN_V},1"
     )
     lines = [
@@ -697,7 +699,8 @@ def _ass_style_lines():
     sources_line = (
         f"Style: Sources,{reference_style.CAPTION_FONT_FAMILY},"
         f"{SOURCES_FONT_SIZE},&H00FFFFFF,&H000000FF,&H00000000,&H00000000,"
-        f"-1,0,0,0,100,100,1,0,3,1,0,8,120,170,{SOURCES_MARGIN_V},1"
+        # MM27: the sources plate is a caption-family style — regular too.
+        f"0,0,0,0,100,100,1,0,3,1,0,8,120,170,{SOURCES_MARGIN_V},1"
     )
     insert_at = lines.index("[Events]")
     lines[insert_at:insert_at] = [

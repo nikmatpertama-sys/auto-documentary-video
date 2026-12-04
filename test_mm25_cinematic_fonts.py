@@ -79,5 +79,37 @@ class AssStyleFontTests(unittest.TestCase):
         self.assertIn("Open Font License", report["font"]["license"])
 
 
+def _bold_field(style_line):
+    # ASS style fields: 0 "Style: Name", 1 font, 2 size, 3-6 colours,
+    # 7 Bold (-1 = bold, 0 = regular weight).
+    return style_line.split(",")[7]
+
+
+class CaptionWeightTests(unittest.TestCase):
+    """MM27: captions render in Inter Regular — the user found the bold
+    subtitle weight too heavy ("gak terlalu tebel"). Size, outline and
+    safe-zone position are unchanged; Oswald display styles stay bold."""
+
+    def test_monolith_default_caption_is_not_bold(self):
+        header = reference_style.caption_ass_header({"font_size": 60})
+        default = next(
+            line for line in header if line.startswith("Style: Default,")
+        )
+        self.assertIn(",Inter,", default)
+        self.assertEqual(_bold_field(default), "0")
+
+    def test_mm20_caption_styles_are_regular_display_stays_bold(self):
+        lines = produce._ass_style_lines()
+        by_name = {}
+        for line in lines:
+            if line.startswith("Style: "):
+                by_name[line.split(",", 1)[0]] = line
+        self.assertEqual(_bold_field(by_name["Style: Default"]), "0")
+        self.assertEqual(_bold_field(by_name["Style: Sources"]), "0")
+        self.assertEqual(_bold_field(by_name["Style: Chapter"]), "-1")
+        hook_name = "Style: " + reference_style.HOOK_STYLE_NAME
+        self.assertEqual(_bold_field(by_name[hook_name]), "-1")
+
+
 if __name__ == "__main__":
     unittest.main()
