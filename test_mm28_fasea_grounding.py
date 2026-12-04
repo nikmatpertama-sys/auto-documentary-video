@@ -199,7 +199,11 @@ GOOD_ANSWER = """DOCUMENTARY TITLE:
 Zombie Ants
 
 DOCUMENTARY SCRIPT:
-What if a fungus could steer an ant like a puppet? **Cordyceps spores infect an ant and grow inside its body.** **<u>The fungus forces the ant to climb a plant stem before it dies.</u>** What would you like to discover next? Let us know in the comments!
+What if a fungus could steer an ant like a puppet?
+
+**Cordyceps spores infect an ant and grow inside its body.** **<u>The fungus forces the ant to climb a plant stem before it dies.</u>**
+
+What would you like to discover next? Let us know in the comments!
 
 WORD COUNT:
 41
@@ -208,22 +212,14 @@ MOOD:
 mysterious
 
 SOURCES & REFERENCES:
-- Kalimat 2: Wikipedia — Cordyceps (https://en.wikipedia.org/wiki/Cordyceps)
-- Kalimat 3: Wikipedia — Cordyceps (https://en.wikipedia.org/wiki/Cordyceps)
+1. Wikipedia — Cordyceps (https://en.wikipedia.org/wiki/Cordyceps)
+2. Wikipedia — Cordyceps (https://en.wikipedia.org/wiki/Cordyceps)
+3. Wikipedia — Cordyceps (https://en.wikipedia.org/wiki/Cordyceps)
 
-SENTENCE & VISUAL PLAN:
-1. What if a fungus could steer an ant like a puppet?
-   Sumber: Wikipedia — Cordyceps (https://en.wikipedia.org/wiki/Cordyceps)
-   Visual: Ant walking on a forest floor
-2. Cordyceps spores infect an ant and grow inside its body.
-   Sumber: Wikipedia — Cordyceps (https://en.wikipedia.org/wiki/Cordyceps)
-   Visual: Diagram of spores inside an ant body
-3. The fungus forces the ant to climb a plant stem before it dies.
-   Sumber: Wikipedia — Cordyceps (https://en.wikipedia.org/wiki/Cordyceps)
-   Visual: Ant gripping a plant stem
-4. What would you like to discover next? Let us know in the comments!
-   Sumber: Wikipedia — Cordyceps (https://en.wikipedia.org/wiki/Cordyceps)
-   Visual: Ant on a leaf, berbagi klip dengan kalimat sebelumnya
+VISUAL PLAN:
+1. Ant walking on a forest floor
+2. Diagram of spores inside an ant body
+3. Ant on a leaf, berbagi klip dengan paragraf sebelumnya
 """
 
 NO_CLAIMS = {"claims": [], "non_factual": [], "provider": "mock", "error": None}
@@ -397,14 +393,19 @@ class SearchVisualFallbackTests(unittest.TestCase):
 
 
 # --------------------------------------------------------------------------
-# F. Visual-plan parser hardening: compressed one-line entries
+# F. Visual-plan list parsing (MM29 format; was MM28's per-sentence plan
+# hardening — the list entries are now one intent per paragraph)
 # --------------------------------------------------------------------------
 
-ONE_LINE_PLAN_ANSWER = """DOCUMENTARY TITLE:
+BOLD_PLAN_ANSWER = """DOCUMENTARY TITLE:
 Zombie Ants
 
 DOCUMENTARY SCRIPT:
-What if a fungus could steer an ant like a puppet? **Cordyceps spores infect an ant and grow inside its body.** What would you like to discover next? Let us know in the comments!
+What if a fungus could steer an ant like a puppet?
+
+**Cordyceps spores infect an ant and grow inside its body.**
+
+What would you like to discover next? Let us know in the comments!
 
 WORD COUNT:
 33
@@ -412,21 +413,22 @@ WORD COUNT:
 MOOD:
 mysterious
 
-SOURCES & REFERENCES:
-- Kalimat 2: Wikipedia — Cordyceps (https://en.wikipedia.org/wiki/Cordyceps)
+VISUAL PLAN:
+**1.** Ant walking on a forest floor
+**2.** Fungus growing from
+an ant body
+**3.** Ant on a leaf, berbagi klip dengan paragraf sebelumnya
 
-SENTENCE & VISUAL PLAN:
-1. What if a fungus could steer an ant like a puppet? Sumber: Wikipedia — Cordyceps (https://en.wikipedia.org/wiki/Cordyceps) Visual: Ant walking on a forest floor
-2. Cordyceps spores infect an ant and grow inside its body. Sumber: Wikipedia — Cordyceps (https://en.wikipedia.org/wiki/Cordyceps) Visual: Fungus growing from an ant body
-3. What would you like to discover next? Let us know in the comments!
-   Sumber: Wikipedia — Cordyceps (https://en.wikipedia.org/wiki/Cordyceps)
-   Visual: Ant on a leaf, berbagi klip dengan kalimat sebelumnya
+SOURCES & REFERENCES:
+1. Wikipedia — Cordyceps (https://en.wikipedia.org/wiki/Cordyceps)
+2. Wikipedia — Cordyceps (https://en.wikipedia.org/wiki/Cordyceps)
+3. Wikipedia — Cordyceps (https://en.wikipedia.org/wiki/Cordyceps)
 """
 
 
 class PlanParserHardeningTests(unittest.TestCase):
-    def test_one_line_entries_keep_their_visual_and_source(self):
-        package = phase_a.parse_script_package(ONE_LINE_PLAN_ANSWER)
+    def test_bold_numbered_entries_keep_their_visual_and_source(self):
+        package = phase_a.parse_script_package(BOLD_PLAN_ANSWER)
         first, second = package["sentences"][0], package["sentences"][1]
         self.assertEqual(first["visual"], "Ant walking on a forest floor")
         self.assertEqual(
@@ -435,16 +437,14 @@ class PlanParserHardeningTests(unittest.TestCase):
         self.assertEqual(second["visual"], "Fungus growing from an ant body")
         self.assertEqual(phase_a.validate_script_package(package), [])
 
-    def test_bold_numbered_entries_are_recognised(self):
-        answer = ONE_LINE_PLAN_ANSWER.replace(
-            "1. What if", "**1.** What if"
-        ).replace("2. Cordyceps", "**2.** Cordyceps")
-        package = phase_a.parse_script_package(answer)
+    def test_wrapped_entry_continues_on_the_next_line(self):
+        package = phase_a.parse_script_package(BOLD_PLAN_ANSWER)
         self.assertEqual(
-            package["sentences"][0]["visual"], "Ant walking on a forest floor"
+            package["paragraphs"][1]["visual"], "Fungus growing from an ant body"
         )
-        self.assertEqual(
-            package["sentences"][1]["visual"], "Fungus growing from an ant body"
+        self.assertTrue(package["paragraphs"][2]["sentence_numbers"])
+        self.assertTrue(
+            package["sentences"][-1]["share_with_previous"]
         )
 
 

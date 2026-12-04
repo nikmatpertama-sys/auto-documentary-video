@@ -97,25 +97,29 @@ class SearchVisualTests(unittest.TestCase):
         self.assertEqual(mm20_script.normalize_search_visual(None), "")
 
     def test_parse_package_records_search_visual_and_keeps_intent(self):
+        # MM29 format: unnumbered paragraphs; VISUAL PLAN and SOURCES
+        # are separate lists numbered by paragraph.
         raw = (
             "DOCUMENTARY TITLE: Giants\n"
             "DOCUMENTARY SCRIPT: \"What if a giant jellyfish could "
-            "drift? Nomura’s jellyfish can grow as large as an adult "
-            "human. What would you like to discover next? Let us know "
+            "drift?\n\n"
+            "Nomura’s jellyfish can grow as large as an adult "
+            "human.\n\n"
+            "What would you like to discover next? Let us know "
             "in the comments!\"\n"
             "WORD COUNT: 24\n"
             "MOOD: wondrous\n"
-            "SOURCES & REFERENCES: 1-2 Example (https://example.org)\n"
-            "SENTENCE & VISUAL PLAN:\n"
-            "1. What if a giant jellyfish could drift?\n"
-            "- Source: Example (https://example.org)\n"
-            "- Visual: Low-angle underwater shot of a bus-sized jellyfish "
+            "VISUAL PLAN:\n"
+            "1. Low-angle underwater shot of a bus-sized jellyfish "
             "silhouette drifting through dark blue water, with a faint "
             "bus-scale shadow for comparison.\n"
-            "2. Nomura’s jellyfish can grow as large as an adult human.\n"
-            "- Source: Example (https://example.org)\n"
-            "- Visual: Split-screen: Nomura’s jellyfish next to an adult "
+            "2. Split-screen: Nomura’s jellyfish next to an adult "
             "human silhouette for scale.\n"
+            "3. Jellyfish drifting toward the light\n"
+            "SOURCES & REFERENCES:\n"
+            "1. Example (https://example.org)\n"
+            "2. Example (https://example.org)\n"
+            "3. Example (https://example.org)\n"
         )
         package = mm20_script.parse_script_package(raw)
         first, second = package["sentences"][0], package["sentences"][1]

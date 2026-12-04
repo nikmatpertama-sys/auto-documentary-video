@@ -14,7 +14,13 @@ SAMPLE_ANSWER = """DOCUMENTARY TITLE:
 The Night the Ocean Glows
 
 DOCUMENTARY SCRIPT:
-What if the sea could switch on its own lights? **Along dark tropical coasts, millions of tiny plankton drift in the warm surface water.** **<u>When a wave breaks, each cell flashes blue for a tenth of a second, turning the whole shoreline into liquid lightning.</u>** Sailors once feared these glowing seas. Today scientists read them as a living signal of a healthy ocean. What would you like to discover next? Let us know in the comments!
+What if the sea could switch on its own lights?
+
+**Along dark tropical coasts, millions of tiny plankton drift in the warm surface water.** **<u>When a wave breaks, each cell flashes blue for a tenth of a second, turning the whole shoreline into liquid lightning.</u>**
+
+Sailors once feared these glowing seas. Today scientists read them as a living signal of a healthy ocean.
+
+What would you like to discover next? Let us know in the comments!
 
 WORD COUNT:
 61
@@ -22,31 +28,17 @@ WORD COUNT:
 MOOD:
 mysterious
 
-SOURCES & REFERENCES:
-- Kalimat 2: Wikipedia — Bioluminescence (https://en.wikipedia.org/wiki/Bioluminescence)
-- Kalimat 3: Wikipedia — Bioluminescence (https://en.wikipedia.org/wiki/Bioluminescence)
-- Kalimat 4: Wikipedia — Bioluminescence (https://en.wikipedia.org/wiki/Bioluminescence)
-- Kalimat 5: Wikipedia — Bioluminescence (https://en.wikipedia.org/wiki/Bioluminescence)
+VISUAL PLAN:
+1. Night ocean shoreline with glowing blue waves
+2. Breaking wave glowing electric blue at night
+3. Marine biologist sampling glowing water at night
+4. Glowing shoreline wide shot, berbagi klip dengan paragraf sebelumnya
 
-SENTENCE & VISUAL PLAN:
-1. What if the sea could switch on its own lights?
-   Sumber: Wikipedia — Bioluminescence (https://en.wikipedia.org/wiki/Bioluminescence)
-   Visual: Night ocean shoreline with glowing blue waves
-2. Along dark tropical coasts, millions of tiny plankton drift in the warm surface water.
-   Sumber: Wikipedia — Bioluminescence (https://en.wikipedia.org/wiki/Bioluminescence)
-   Visual: Plankton drifting in dark water close up
-3. When a wave breaks, each cell flashes blue for a tenth of a second, turning the whole shoreline into liquid lightning.
-   Sumber: Wikipedia — Bioluminescence (https://en.wikipedia.org/wiki/Bioluminescence)
-   Visual: Breaking wave glowing electric blue at night
-4. Sailors once feared these glowing seas.
-   Sumber: Wikipedia — Bioluminescence (https://en.wikipedia.org/wiki/Bioluminescence)
-   Visual: Old sailing ship on a night sea
-5. Today scientists read them as a living signal of a healthy ocean.
-   Sumber: Wikipedia — Bioluminescence (https://en.wikipedia.org/wiki/Bioluminescence)
-   Visual: Marine biologist sampling glowing water at night
-6. What would you like to discover next? Let us know in the comments!
-   Sumber: Wikipedia — Bioluminescence (https://en.wikipedia.org/wiki/Bioluminescence)
-   Visual: Glowing shoreline wide shot, berbagi klip dengan kalimat sebelumnya
+SOURCES & REFERENCES:
+1. Wikipedia — Bioluminescence (https://en.wikipedia.org/wiki/Bioluminescence)
+2. Wikipedia — Bioluminescence (https://en.wikipedia.org/wiki/Bioluminescence)
+3. Wikipedia — Bioluminescence (https://en.wikipedia.org/wiki/Bioluminescence)
+4. Wikipedia — Bioluminescence (https://en.wikipedia.org/wiki/Bioluminescence)
 """
 
 
@@ -161,9 +153,15 @@ class GenerationTests(unittest.TestCase):
         for record in package["sentences"]:
             record["fact_check"] = None
         text = phase_a.render_chat_draft(package)
-        self.assertIn("**1.** What if the sea", text)
-        self.assertIn("- Sumber: Wikipedia", text)
-        self.assertIn("- Visual: Night ocean shoreline", text)
+        # MM29: the script is unnumbered plain paragraphs; the visual
+        # and source lists sit below it, numbered by paragraph.
+        self.assertNotIn("**1.**", text)
+        self.assertIn("What if the sea could switch on its own lights?", text)
+        self.assertIn("**Along dark tropical coasts", text)
+        self.assertIn("**Visual per paragraf:**", text)
+        self.assertIn("1. Night ocean shoreline with glowing blue waves", text)
+        self.assertIn("**Sumber per paragraf:**", text)
+        self.assertIn("1. Wikipedia — Bioluminescence", text)
         self.assertIn("Sumber (frame penutup video)", text)
 
 

@@ -218,7 +218,7 @@ class FramingAndQueryTests(unittest.TestCase):
             prompt,
         )
         self.assertIn("250 kata", prompt)
-        self.assertIn("SENTENCE & VISUAL PLAN", prompt)
+        self.assertIn("VISUAL PLAN", prompt)
         self.assertIn("[[TOPIC]]", prompt)
         self.assertIn("[[RESEARCH_BRIEF]]", prompt)
 

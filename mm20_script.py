@@ -6,12 +6,17 @@ The draft is generated with the operator's own master prompt, stored in
 ``SCRIPTWRITER_MASTER_PROMPT.md`` so it can be replaced without touching code.
 The model must answer in the fixed section format of that prompt
 (DOCUMENTARY TITLE / DOCUMENTARY SCRIPT / WORD COUNT / MOOD /
-SOURCES & REFERENCES / SENTENCE & VISUAL PLAN). This module parses that
-answer, validates the contract (<= 250 words including hook and the exact
-comment CTA, "What if..." hook, one MOOD word, a source and a visual intent
-for every sentence), strips the fact markup into a clean speakable script,
-and fact-checks the clean script with the same claim pipeline the monolith
-uses (``main.analyse_script_claims`` + ``main._verify_claims``).
+VISUAL PLAN / SOURCES & REFERENCES). MM29 format: the script itself is
+unnumbered plain paragraphs separated by blank lines, and the visual
+intents and sources live in their own lists below it, numbered by the
+paragraph they belong to. This module parses that answer, validates the
+contract (<= 250 words including hook and the exact comment CTA,
+"What if..." hook, one MOOD word, a source and a visual intent for every
+paragraph), derives the internal per-sentence records Fase B consumes
+(each sentence inherits its paragraph's visual and source), strips the
+fact markup into a clean speakable script, and fact-checks the clean
+script with the same claim pipeline the monolith uses
+(``main.analyse_script_claims`` + ``main._verify_claims``).
 
 Fact markup is an editing layer only: ``**bold**`` marks a common fact and
 ``**<u>bold underlined</u>**`` marks a surprising fact. The clean script —
@@ -19,8 +24,9 @@ the text that is voice-overed and subtitled in Fase B — never carries it.
 
 Outputs (in the chosen output directory):
 - ``draft_package.json`` — the full structured package.
-- ``draft_for_chat.md`` — the chat-ready draft (numbered sentences with
-  markup, per-sentence source + visual, fact-check flags).
+- ``draft_for_chat.md`` — the chat-ready draft (unnumbered paragraphs
+  with markup, then per-paragraph visual and source lists, fact-check
+  flags on the flagged paragraph's source entry).
 - ``script_clean.txt`` — the clean script of the draft.
 
 The phase stops at the draft on purpose: a human edits the script (their own
@@ -60,12 +66,12 @@ _SECTION_HEADERS = (
     "DOCUMENTARY SCRIPT",
     "WORD COUNT",
     "MOOD",
+    "VISUAL PLAN",
     "SOURCES & REFERENCES",
-    "SENTENCE & VISUAL PLAN",
 )
 _SECTION_RE = re.compile(
     r"(?im)^[ \t]*(DOCUMENTARY TITLE|DOCUMENTARY SCRIPT|WORD COUNT|MOOD|"
-    r"SOURCES & REFERENCES|SENTENCE & VISUAL PLAN)[ \t]*:[ \t]*(.*)$"
+    r"VISUAL PLAN|SOURCES & REFERENCES)[ \t]*:[ \t]*(.*)$"
 )
 _URL_RE = re.compile(r"https?://[^\s)\]\"'<>]+")
 _BOLD_RE = re.compile(r"\*\*(.+?)\*\*", re.DOTALL)
@@ -308,16 +314,25 @@ def _split_sections(raw_text):
     return sections
 
 
-def _clean_script_body(body):
+def _split_script_paragraphs(body):
+    """Split the DOCUMENTARY SCRIPT body into marked paragraphs (MM29).
+
+    The script is plain paragraphs without numbers, separated by blank
+    lines. A body written one paragraph per line (no blank lines) is
+    split per line instead; a single wrapped block stays one paragraph.
+    """
     text = str(body or "").strip()
     # Models sometimes wrap the whole script in straight quotes.
     if len(text) >= 2 and text[0] == '"' and text[-1] == '"':
         text = text[1:-1].strip()
-    return re.sub(r"\s*\n\s*", " ", text).strip()
+    blocks = [block for block in re.split(r"\n\s*\n", text) if block.strip()]
+    if len(blocks) == 1 and "\n" in blocks[0]:
+        blocks = [line for line in blocks[0].splitlines() if line.strip()]
+    return [re.sub(r"\s+", " ", block).strip() for block in blocks]
 
 
 def _parse_sources(body):
-    """Parse SOURCES & REFERENCES into per-sentence source records."""
+    """Parse SOURCES & REFERENCES into per-paragraph source records."""
     sources = []
     for line in str(body or "").splitlines():
         line = line.strip(" -\t")
@@ -327,7 +342,7 @@ def _parse_sources(body):
         url = url_match.group(0).rstrip(".,") if url_match else ""
         numbers = [
             int(n) for n in re.findall(
-                r"(?:kalimat|sentence|sentences?)\s*([0-9]+(?:\s*[-,danand]+\s*[0-9]+)*)",
+                r"(?:kalimat|sentence|sentences?|paragraf|paragraphs?)\s*([0-9]+(?:\s*[-,danand]+\s*[0-9]+)*)",
                 line, flags=re.IGNORECASE,
             )
             for n in re.findall(r"[0-9]+", n)
@@ -336,10 +351,10 @@ def _parse_sources(body):
             lead = re.match(r"^\[?([0-9]+)[\]\)\.\:]", line)
             if lead:
                 numbers = [int(lead.group(1))]
-        name = _URL_RE.sub("", line).strip(" -—:0123456789.)[]")
-        name = re.sub(r"^(kalimat|sentence)\s*[0-9,\s\-danand]*[:\-]?", "", name, flags=re.IGNORECASE).strip(" -—:")
+        name = _URL_RE.sub("", line).strip(" -—:0123456789.)[](")
+        name = re.sub(r"^(kalimat|sentence|paragraf|paragraph)\s*[0-9,\s\-danand]*[:\-]?", "", name, flags=re.IGNORECASE).strip(" -—:")
         sources.append({
-            "sentences": numbers,
+            "paragraphs": numbers,
             "name": name or (url or line)[:120],
             "url": url,
             "raw": line,
@@ -347,49 +362,22 @@ def _parse_sources(body):
     return sources
 
 
-_INLINE_FIELD_RE = re.compile(r"\b(sumber|source|visual)\s*:\s*", re.IGNORECASE)
-
 _SHARE_MARKERS = ("berbagi klip", "shares the clip", "same clip as")
 
 
-def _apply_plan_field(current, field, value):
-    """Store one Sumber:/Source:/Visual: value on a plan entry."""
-    value = str(value or "").strip()
-    if field == "visual":
-        current["visual"] = value
-        return
-    url_match = _URL_RE.search(value)
-    current["source_url"] = url_match.group(0).rstrip(".,") if url_match else ""
-    current["source_name"] = _URL_RE.sub("", value).strip(" -—()")
+def _parse_paragraph_visuals(body):
+    """Parse VISUAL PLAN into per-paragraph visual records (MM29).
 
-
-def _split_plan_inline(text):
-    """Split a plan line at inline Sumber:/Source:/Visual: markers.
-
-    Returns (head, [(field, value), ...]). Models under format pressure
-    compress an entry onto one line ("1. Sentence. Sumber: X Visual: Y");
-    a line-start-only parser reads that as a sentence with no visual at
-    all — the "Sentence 1 has no visual intent in the plan" rejection
-    that killed Fase A run 47295368119's first attempt.
+    Entries are numbered by the paragraph they illustrate
+    ("1. <visual intent>"); an entry that wraps continues on the
+    following unnumbered lines.
     """
-    text = str(text or "")
-    matches = list(_INLINE_FIELD_RE.finditer(text))
-    if not matches:
-        return text, []
-    head = text[:matches[0].start()].strip()
-    fields = []
-    for index, match in enumerate(matches):
-        end = matches[index + 1].start() if index + 1 < len(matches) else len(text)
-        fields.append((match.group(1).lower(), text[match.end():end].strip()))
-    return head, fields
-
-
-def _parse_visual_plan(body):
-    """Parse SENTENCE & VISUAL PLAN into per-sentence records."""
     entries = []
     current = None
     for raw_line in str(body or "").splitlines():
         line = raw_line.strip()
+        if not line:
+            continue
         probe = line.lstrip("-* ").strip()
         start = re.match(r"^(\d{1,2})[\.\)]\s*(.*)$", probe)
         if start:
@@ -397,103 +385,99 @@ def _parse_visual_plan(body):
                 entries.append(current)
             current = {
                 "number": int(start.group(1)),
-                "sentence": "",
-                "source_name": "",
-                "source_url": "",
-                "visual": "",
+                "visual": start.group(2).lstrip("* ").strip(),
                 "share_with_previous": False,
             }
-            lowered = line.lower()
-            if any(marker in lowered for marker in _SHARE_MARKERS):
-                current["share_with_previous"] = True
-            head, fields = _split_plan_inline(
-                start.group(2).lstrip("* ").strip()
-            )
-            current["sentence"] = head
-            for field, value in fields:
-                _apply_plan_field(current, field, value)
-            continue
-        if current is None:
-            continue
-        lowered = line.lower()
-        if any(marker in lowered for marker in _SHARE_MARKERS):
-            current["share_with_previous"] = True
-        source_match = re.match(r"^[-*]?\s*(sumber|source)\s*:\s*(.*)$", line, flags=re.IGNORECASE)
-        visual_match = re.match(r"^[-*]?\s*visual\s*:\s*(.*)$", line, flags=re.IGNORECASE)
-        if source_match:
-            _apply_plan_field(current, "source", source_match.group(2))
-        elif visual_match:
-            _apply_plan_field(current, "visual", visual_match.group(1))
-        else:
-            head, fields = _split_plan_inline(line)
-            if fields:
-                if head and not current["visual"] and current["sentence"]:
-                    # The head is a wrapped sentence fragment; the tail
-                    # carries the fields the old parser would have lost.
-                    current["sentence"] = (current["sentence"] + " " + head).strip()
-                for field, value in fields:
-                    _apply_plan_field(current, field, value)
-            elif line and not current["visual"] and current["sentence"]:
-                # A wrapped sentence line, not a new field.
-                current["sentence"] = (current["sentence"] + " " + line).strip()
+        elif current is not None:
+            current["visual"] = (current["visual"] + " " + line).strip()
     if current:
         entries.append(current)
+    for entry in entries:
+        lowered = entry["visual"].lower()
+        entry["share_with_previous"] = any(
+            marker in lowered for marker in _SHARE_MARKERS
+        )
     entries.sort(key=lambda item: item["number"])
     return entries
 
 
 def parse_script_package(raw_text, topic=""):
-    """Parse one model answer into the draft package (no validation yet)."""
+    """Parse one model answer into the draft package (no validation yet).
+
+    MM29: the model's unit is the paragraph. The internal per-sentence
+    records Fase B consumes are derived by splitting each paragraph into
+    sentences; every sentence inherits its paragraph's visual intent and
+    source, and sentences after the first in a paragraph ride on the
+    paragraph's clip (``share_with_previous``), exactly as if the plan
+    had marked them so.
+    """
     sections = _split_sections(raw_text)
-    marked = _clean_script_body(sections.get("DOCUMENTARY SCRIPT", ""))
-    clean, facts = strip_fact_markup(marked)
-    sentences = split_script_sentences(clean)
+    marked_paragraphs = _split_script_paragraphs(
+        sections.get("DOCUMENTARY SCRIPT", "")
+    )
     mood_raw = str(sections.get("MOOD", "") or "").strip().lower()
     mood_word = re.split(r"[^a-z]+", mood_raw)[0] if mood_raw else ""
     mood = _MOOD_ALIASES.get(mood_word, mood_word)
     sources = _parse_sources(sections.get("SOURCES & REFERENCES", ""))
-    plan_entries = _parse_visual_plan(sections.get("SENTENCE & VISUAL PLAN", ""))
+    visual_entries = _parse_paragraph_visuals(sections.get("VISUAL PLAN", ""))
+    visuals_by_paragraph = {e["number"]: e for e in visual_entries}
+    sources_by_paragraph = {}
+    for source in sources:
+        for number in source.get("paragraphs") or []:
+            current = sources_by_paragraph.get(number)
+            if current is None or (not current.get("url") and source.get("url")):
+                sources_by_paragraph[number] = source
 
-    # Align the visual plan to the canonical sentences. The CTA is two spoken
-    # sentences but one plan unit in the prompt's counting, so a plan that is
-    # exactly one entry short and ends at the CTA is merged onto it.
-    plan_by_number = {entry["number"]: entry for entry in plan_entries}
-    if len(plan_entries) == len(sentences) - 1 and len(sentences) >= 2:
-        merged = dict(plan_entries[-1]) if plan_entries else {}
-        plan_by_number = {entry["number"]: entry for entry in plan_entries}
-        plan_by_number[len(sentences)] = merged
-
+    facts = []
+    paragraphs = []
     sentence_records = []
-    for index, sentence in enumerate(sentences, 1):
-        entry = plan_by_number.get(index, {})
-        source_name = entry.get("source_name", "")
-        source_url = entry.get("source_url", "")
-        if not source_url:
-            for source in sources:
-                if index in (source.get("sentences") or []):
-                    source_name = source_name or source.get("name", "")
-                    source_url = source.get("url", "")
-                    break
-        sentence_records.append({
-            "number": index,
-            "sentence": sentence,
-            "source_name": source_name,
-            "source_url": source_url,
-            "visual": entry.get("visual", ""),
-            # MM26: the filmable form of the intent, used for footage
-            # search and vision verification; "visual" stays untouched
-            # as the human-facing stage direction. MM28: a diagram-only
-            # intent falls back to the narration's content words instead
-            # of leaving the sentence without any query.
-            "search_visual": search_visual_for(
-                entry.get("visual", ""), sentence, topic=topic
-            ),
-            "share_with_previous": bool(entry.get("share_with_previous")),
+    for p_index, marked_p in enumerate(marked_paragraphs, 1):
+        clean_p, p_facts = strip_fact_markup(marked_p)
+        facts.extend(p_facts)
+        entry = visuals_by_paragraph.get(p_index, {})
+        visual = entry.get("visual", "")
+        paragraph_share = bool(entry.get("share_with_previous"))
+        source = sources_by_paragraph.get(p_index, {})
+        numbers = []
+        for position, sentence in enumerate(split_script_sentences(clean_p)):
+            number = len(sentence_records) + 1
+            # The paragraph's first sentence shares only when the plan
+            # marks the paragraph itself as sharing; later sentences of
+            # the paragraph always ride on the paragraph's clip.
+            share = paragraph_share if position == 0 else True
+            if number == 1:
+                share = False
+            sentence_records.append({
+                "number": number,
+                "sentence": sentence,
+                "paragraph": p_index,
+                "source_name": source.get("name", ""),
+                "source_url": source.get("url", ""),
+                "visual": visual,
+                # MM26: the filmable form of the intent, used for footage
+                # search and vision verification; "visual" stays untouched
+                # as the human-facing stage direction. MM28: a diagram-only
+                # intent falls back to the narration's content words instead
+                # of leaving the sentence without any query.
+                "search_visual": search_visual_for(visual, sentence, topic=topic),
+                "share_with_previous": share,
+            })
+            numbers.append(number)
+        paragraphs.append({
+            "number": p_index,
+            "text": clean_p,
+            "marked": marked_p,
+            "sentence_numbers": numbers,
+            "visual": visual,
+            "source_name": source.get("name", ""),
+            "source_url": source.get("url", ""),
+            "search_visual": search_visual_for(visual, clean_p, topic=topic),
         })
 
+    clean = " ".join(paragraph["text"] for paragraph in paragraphs)
     return {
         "title": str(sections.get("DOCUMENTARY TITLE", "") or "").strip().strip('"'),
-        "script_marked": marked,
+        "script_marked": " ".join(marked_paragraphs),
         "script_clean": clean,
         "facts": facts,
         "word_count": count_words(clean),
@@ -501,9 +485,36 @@ def parse_script_package(raw_text, topic=""):
         "mood": mood,
         "mood_raw": mood_raw,
         "sources": sources,
+        "paragraphs": paragraphs,
+        "paragraph_count": len(paragraphs),
         "sentences": sentence_records,
-        "sentence_count": len(sentences),
+        "sentence_count": len(sentence_records),
     }
+
+
+def _paragraphs_of(package):
+    """Paragraph records of a package, derived from sentences if absent.
+
+    Packages parsed before MM29 (and hand-built test packages) carry no
+    "paragraphs" list; each sentence then stands as its own paragraph so
+    validation and chat rendering keep working on them.
+    """
+    paragraphs = package.get("paragraphs")
+    if paragraphs:
+        return paragraphs
+    marked = _marked_sentences(package) if package.get("sentences") else {}
+    derived = []
+    for record in package.get("sentences", []):
+        derived.append({
+            "number": record.get("paragraph") or record["number"],
+            "text": record["sentence"],
+            "marked": marked.get(record["number"], record["sentence"]),
+            "sentence_numbers": [record["number"]],
+            "visual": record.get("visual", ""),
+            "source_name": record.get("source_name", ""),
+            "source_url": record.get("source_url", ""),
+        })
+    return derived
 
 
 def validate_script_package(package):
@@ -538,14 +549,15 @@ def validate_script_package(package):
         )
     if not package.get("sources"):
         problems.append("SOURCES & REFERENCES is empty.")
-    for record in package.get("sentences", []):
-        if not record.get("visual"):
+    for paragraph in _paragraphs_of(package):
+        if not paragraph.get("visual"):
             problems.append(
-                f"Sentence {record['number']} has no visual intent in the plan."
+                f"Paragraph {paragraph['number']} has no visual intent "
+                "in the plan."
             )
-        if not (record.get("source_url") or record.get("source_name")):
+        if not (paragraph.get("source_url") or paragraph.get("source_name")):
             problems.append(
-                f"Sentence {record['number']} has no mapped source."
+                f"Paragraph {paragraph['number']} has no mapped source."
             )
     return problems
 
@@ -716,8 +728,30 @@ def generate_script_package(topic, research_data, attempts=3):
     )
 
 
+def _paragraph_fact_check_verdicts(package):
+    """Worst fact-check verdict per paragraph, from the sentence records."""
+    rank = {"supported": 0, "unsupported": 1, "contradicted": 2}
+    worst = {}
+    for record in package.get("sentences", []):
+        check = record.get("fact_check")
+        if not check:
+            continue
+        number = record.get("paragraph") or record["number"]
+        verdict = check.get("verdict", "supported")
+        if number not in worst or rank.get(verdict, 0) > rank.get(worst[number], 0):
+            worst[number] = verdict
+    return worst
+
+
 def render_chat_draft(package):
-    """The chat-ready draft text: what the operator pastes to the user."""
+    """The chat-ready draft text: what the operator pastes to the user.
+
+    MM29 layout (the operator's editing format): the script as unnumbered
+    plain paragraphs with their fact markup, then the visual intents and
+    the sources as two separate lists below it, each numbered by the
+    paragraph it belongs to. A fact-check warning rides on the flagged
+    paragraph's source-list entry, keeping the script itself clean.
+    """
     fact_check = package.get("fact_check") or {}
     lines = [
         f"# {package['title']}",
@@ -727,21 +761,26 @@ def render_chat_draft(package):
         f"({fact_check.get('supported', 0)}/{fact_check.get('checked', 0)} klaim didukung)",
         "",
     ]
-    marked_by_sentence = _marked_sentences(package)
-    for record in package["sentences"]:
-        number = record["number"]
-        lines.append(f"**{number}.** {marked_by_sentence.get(number, record['sentence'])}")
-        source = record.get("source_name") or ""
-        if record.get("source_url"):
-            source = f"{source} ({record['source_url']})".strip()
-        lines.append(f"- Sumber: {source or '—'}")
-        lines.append(f"- Visual: {record.get('visual') or '—'}")
-        check = record.get("fact_check")
-        if check and check.get("verdict") != "supported":
-            lines.append(
-                f"- ⚠️ Fact-check: {check['verdict']} — periksa kalimat ini."
-            )
+    paragraphs = _paragraphs_of(package)
+    for paragraph in paragraphs:
+        lines.append(paragraph.get("marked") or paragraph.get("text", ""))
         lines.append("")
+    lines.append("**Visual per paragraf:**")
+    for paragraph in paragraphs:
+        lines.append(f"{paragraph['number']}. {paragraph.get('visual') or '—'}")
+    lines.append("")
+    lines.append("**Sumber per paragraf:**")
+    verdicts = _paragraph_fact_check_verdicts(package)
+    for paragraph in paragraphs:
+        source = paragraph.get("source_name") or ""
+        if paragraph.get("source_url"):
+            source = f"{source} ({paragraph['source_url']})".strip()
+        line = f"{paragraph['number']}. {source or '—'}"
+        verdict = verdicts.get(paragraph["number"])
+        if verdict and verdict != "supported":
+            line += f" ⚠️ Fact-check: {verdict} — periksa paragraf ini."
+        lines.append(line)
+    lines.append("")
     lines.append("**Sumber (frame penutup video):**")
     seen = set()
     for record in package["sentences"]:

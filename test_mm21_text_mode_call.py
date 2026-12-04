@@ -25,7 +25,11 @@ SECTIONED_ANSWER = """DOCUMENTARY TITLE:
 The Giant Drifters
 
 DOCUMENTARY SCRIPT:
-What if a creature with no brain could outlive every empire on Earth? **Giant jellyfish drift on ocean currents, pulsing gently to move through the water.** **<u>Some giant jellyfish grow bells wider than a doorway and trail tentacles longer than a blue whale.</u>** What would you like to discover next? Let us know in the comments!
+What if a creature with no brain could outlive every empire on Earth?
+
+**Giant jellyfish drift on ocean currents, pulsing gently to move through the water.** **<u>Some giant jellyfish grow bells wider than a doorway and trail tentacles longer than a blue whale.</u>**
+
+What would you like to discover next? Let us know in the comments!
 
 WORD COUNT:
 47
@@ -33,23 +37,15 @@ WORD COUNT:
 MOOD:
 wondrous
 
-SOURCES & REFERENCES:
-- Kalimat 2: Wikipedia — Jellyfish (https://en.wikipedia.org/wiki/Jellyfish)
-- Kalimat 3: Wikipedia — Jellyfish (https://en.wikipedia.org/wiki/Jellyfish)
+VISUAL PLAN:
+1. Giant jellyfish silhouette drifting in deep blue water
+2. Jellyfish pulsing through open ocean
+3. Jellyfish drifting toward the light, berbagi klip dengan paragraf sebelumnya
 
-SENTENCE & VISUAL PLAN:
-1. What if a creature with no brain could outlive every empire on Earth?
-   Sumber: Wikipedia — Jellyfish (https://en.wikipedia.org/wiki/Jellyfish)
-   Visual: Giant jellyfish silhouette drifting in deep blue water
-2. Giant jellyfish drift on ocean currents, pulsing gently to move through the water.
-   Sumber: Wikipedia — Jellyfish (https://en.wikipedia.org/wiki/Jellyfish)
-   Visual: Jellyfish pulsing through open ocean
-3. Some giant jellyfish grow bells wider than a doorway and trail tentacles longer than a blue whale.
-   Sumber: Wikipedia — Jellyfish (https://en.wikipedia.org/wiki/Jellyfish)
-   Visual: Huge jellyfish bell with long trailing tentacles
-4. What would you like to discover next? Let us know in the comments!
-   Sumber: Wikipedia — Jellyfish (https://en.wikipedia.org/wiki/Jellyfish)
-   Visual: Jellyfish drifting toward the light, berbagi klip dengan kalimat sebelumnya
+SOURCES & REFERENCES:
+1. Wikipedia — Jellyfish (https://en.wikipedia.org/wiki/Jellyfish)
+2. Wikipedia — Jellyfish (https://en.wikipedia.org/wiki/Jellyfish)
+3. Wikipedia — Jellyfish (https://en.wikipedia.org/wiki/Jellyfish)
 """
 
 JSON_SHAPED_ANSWER = (
