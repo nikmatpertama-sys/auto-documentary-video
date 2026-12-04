@@ -191,22 +191,41 @@ def _crop_bias_at(scene, in_point):
     return min(0.98, max(0.02, sum(plain) / len(plain)))
 
 
+def _pan_endpoints(scene, in_point, source_seconds):
+    """Travel fractions for a whole-frame shot's horizontal pan (MM30).
+
+    Follows the verified reframe plan when it carries usable points at
+    both ends of the shot (the bias nearest the in-point and the bias
+    nearest the out-point, far enough apart to read as a move). Returns
+    None when the plan has no such points — ``whole_frame_fit_plan``
+    carries an empty point list — and the render then pans the full
+    width left-to-right deterministically.
+    """
+    plan = scene.get("smart_vertical_reframe")
+    if not isinstance(plan, dict):
+        return None
+    points = plan.get("points")
+    if not isinstance(points, list) or len(points) < 2:
+        return None
+    start = _crop_bias_at(scene, in_point)
+    end = _crop_bias_at(scene, in_point + max(0.0, float(source_seconds)))
+    if abs(end - start) < 0.05:
+        return None
+    return start, end
+
+
 def _fill_mode(scene, info):
     """How the source fills the vertical frame."""
     if scene_visual_kind(scene) == "reference_image":
         # MM26: a LANDSCAPE still fills the frame with the full-bleed
         # cover crop (its Ken Burns move plays inside the crop) instead
         # of floating on blurred bars — the MM25 film's sea-anemone
-        # still sat letterboxed for 7.6s. Portrait/square stills keep
-        # the fit treatment, and unknown dimensions stay conservative.
-        try:
-            still_w = int(info.get("width") or 0)
-            still_h = int(info.get("height") or 0)
-        except (TypeError, ValueError):
-            still_w = still_h = 0
-        if still_w > still_h > 0:
-            return COVER_MODE
-        return FIT_MODE
+        # still sat letterboxed for 7.6s.
+        # MM30: portrait, square and unknown-dimension stills get the
+        # same cover treatment. The blurred fit they used to keep is
+        # gone from every Fase B path — the user called the blur
+        # background distracting and un-cinematic.
+        return COVER_MODE
     plan = scene.get("smart_vertical_reframe")
     if isinstance(plan, dict) and plan.get("mode") == "whole_frame_fit_9x16":
         return FIT_MODE
@@ -637,6 +656,14 @@ def plan_shots(
                 "crop_bias": round(_crop_bias_at(scene, in_point), 4),
                 "transition": transition_style if local == 1 and scene_index > 1 else "cut",
             }
+            if fill == FIT_MODE:
+                # MM30: a whole-frame shot pans across the source width
+                # at render time; keep the verified plan's endpoints on
+                # the shot when the plan carries usable points.
+                endpoints = _pan_endpoints(scene, in_point, source_seconds)
+                if endpoints is not None:
+                    shot["pan_from"] = round(endpoints[0], 4)
+                    shot["pan_to"] = round(endpoints[1], 4)
             shots.append(shot)
             scene_shot_ids.append(shot["index"])
             cursor += shot_duration
@@ -661,6 +688,9 @@ def plan_shots(
         "transitions": max(0, len(scene_rows) - 1),
         "crossfades": sum(1 for shot in shots if shot["transition"] != "cut"),
         "slow_motion_shots": sum(1 for shot in shots if shot["speed"] < 0.999),
+        # MM30: "fit" shots are whole-frame shots; since MM30 they
+        # render as a full-bleed cover with a traversing pan, not the
+        # blurred fill the metric was named after in MM11.
         "fit_fill_shots": sum(1 for shot in shots if shot["fill"] == FIT_MODE),
         "cover_fill_shots": sum(1 for shot in shots if shot["fill"] == COVER_MODE),
         "cutaway_scenes": sum(
@@ -749,28 +779,58 @@ def _motion_expressions(shot, fps):
     return zoom, x, y
 
 
+def _whole_frame_pan_filter(shot, *, width, height, fps):
+    """Filter graph for a whole-frame shot: cover with a traversing pan.
+
+    MM30 replaces the MM11 blurred fit. The whole picture used to float
+    at 96% over a blurred copy of itself; the user called the blur
+    background distracting and un-cinematic, so the 9:16 window now pans
+    slowly across the full source width instead — every part of the
+    wide frame is shown in turn, full-bleed, with no blur and no
+    letterbox. The pan runs on the same oversized canvas as the cover
+    path, so the shot-size ladder's punch still applies inside zoompan.
+    The crop's x expression is driven by the frame counter ``n`` (the
+    stream is already conformed to ``fps``), so the window covers the
+    travel exactly once over the shot, never leaving the source.
+    """
+    speed = max(0.05, float(shot.get("speed") or 1.0))
+    canvas_width = int(round(width * 1.125 / 2.0)) * 2
+    canvas_height = int(round(height * 1.125 / 2.0)) * 2
+    frames = max(2, _frames(shot["duration"], fps))
+    last = frames - 1
+    pan_from = shot.get("pan_from")
+    pan_from = 0.0 if pan_from is None else min(0.99, max(0.0, float(pan_from)))
+    pan_to = shot.get("pan_to")
+    pan_to = 1.0 if pan_to is None else min(1.0, max(0.01, float(pan_to)))
+    pan = f"{pan_from:.4f}+({pan_to:.4f}-{pan_from:.4f})*min(1,n/{last})"
+    base = max(1.0, float(shot.get("punch_in") or 1.0))
+    return (
+        f"[0:v]setpts=PTS/{speed:.6f},fps={fps},"
+        f"scale={canvas_width}:{canvas_height}:"
+        "force_original_aspect_ratio=increase:flags=lanczos,"
+        f"crop={canvas_width}:{canvas_height}:"
+        f"x='(iw-{canvas_width})*({pan})':y=(ih-{canvas_height})/2,"
+        f"zoompan=z='{base:.4f}':x='iw/2-(iw/zoom/2)':"
+        f"y='ih/2-(ih/zoom/2)':d=1:s={width}x{height}:fps={fps},"
+        "setsar=1,format=yuv420p[v]"
+    )
+
+
 def footage_shot_filter(shot, *, width, height, fps, blur_sigma=40):
-    """Filter graph that fills a 9:16 canvas with a moving camera."""
+    """Filter graph that fills a 9:16 canvas with a moving camera.
+
+    ``blur_sigma`` is accepted for call compatibility only: since MM30
+    no graph this function builds contains a blurred fill.
+    """
+    if shot.get("fill") == FIT_MODE:
+        # Whole-frame material (a subject wider than the 9:16 window):
+        # full-bleed cover with a slow horizontal pan across the source.
+        return _whole_frame_pan_filter(
+            shot, width=width, height=height, fps=fps
+        )
+
     speed = max(0.05, float(shot.get("speed") or 1.0))
     zoom, x_expr, y_expr = _motion_expressions(shot, fps)
-
-    if shot.get("fill") == FIT_MODE:
-        # The whole picture stays visible on a soft blurred fill of itself, so a
-        # map or a very wide shot is neither cropped nor letterboxed in black.
-        fg_width = int(round(width * 0.96))
-        return (
-            f"[0:v]setpts=PTS/{speed:.6f},fps={fps},split=2[bg0][fg0];"
-            f"[bg0]scale={width}:{height}:force_original_aspect_ratio=increase:"
-            "flags=lanczos,"
-            f"crop={width}:{height},gblur=sigma={blur_sigma},"
-            "eq=brightness=-0.06:saturation=0.85,"
-            f"zoompan=z='{zoom}':x='{x_expr}':y='{y_expr}':d=1:"
-            f"s={width}x{height}:fps={fps}[bg];"
-            f"[fg0]scale={fg_width}:-2:force_original_aspect_ratio=decrease:"
-            "flags=lanczos[fg];"
-            "[bg][fg]overlay=(W-w)/2:(H-h)/2:format=auto[ov];"
-            "[ov]setsar=1,format=yuv420p[v]"
-        )
 
     # Cover: crop the source to 9:16 first (subject biased when a verified crop
     # plan exists), then let zoompan add the camera move inside that window.
@@ -850,9 +910,10 @@ def render_still_shot(
     still = dict(shot)
     still["speed"] = 1.0
     # MM26: honour the fill the edit plan assigned (plan_shots gives a
-    # landscape still the full-bleed cover crop); only a shot carrying
-    # no plan fill falls back to the old blurred-fit treatment.
-    still["fill"] = shot.get("fill") or FIT_MODE
+    # landscape still the full-bleed cover crop).
+    # MM30: a shot carrying no plan fill falls back to the same cover —
+    # the blurred fit it used to fall back to no longer exists.
+    still["fill"] = shot.get("fill") or COVER_MODE
     # MM19: keep the motion the edit plan assigned to this shot. The old
     # code forced every still shot to push_in, so splitting a long still
     # into several shots still showed one identical move end to end.
