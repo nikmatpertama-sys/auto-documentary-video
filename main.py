@@ -460,6 +460,20 @@ VISION_CANDIDATE_LIMIT = max(
     1, min(50, int(os.getenv("FOOTAGE_VISION_CANDIDATE_LIMIT", "36")))
 )
 
+# MM27: Fase B picks the BEST verified clip per sentence group, not the
+# first one that passes — the first-pass rule kept handing groups a
+# barely-passing generic clip while a stronger match sat unexamined
+# further down the ranked list. Verification stops early only on a
+# high-confidence pass; the per-group cap keeps the vision quota sane
+# and is recorded on the scene (footage_best_of) for audit.
+try:
+    MM20_BEST_OF_CANDIDATE_LIMIT = max(
+        1, min(12, int(os.getenv("MM20_BEST_OF_CANDIDATE_LIMIT", "4")))
+    )
+except ValueError:
+    MM20_BEST_OF_CANDIDATE_LIMIT = 4
+MM20_BEST_OF_EARLY_STOP_CONFIDENCE = 0.90
+
 # Tahap 4: when real footage is unavailable, a documented code-generated visual
 # may explain the scene. It never replaces footage that exists, and a labelled
 # reconstruction can be refused explicitly.
@@ -6847,6 +6861,71 @@ def portrait_dominance_rejection(scene, query, reason):
     )
 
 
+# MM27: the marker a Fase B verifier uses when a clip matches only the
+# video's broad topic instead of the spoken sentence's specific subject.
+_TOPIC_LEVEL_ONLY_RE = re.compile(r"topic[- ]level only", re.IGNORECASE)
+
+
+def sentence_level_prompt_block(scene):
+    """Extra judging instructions for Fase B (MM20) scenes, or "".
+
+    MM26 evidence: the monolith verifier judged candidates against the
+    visual query, so generic topic footage passed for specific
+    sentences (a distant jellyfish for a sentence about neurotoxin in
+    stinging tentacles). Fase B scenes carry the exact sentence(s) being
+    spoken, so the verifier must name the visible subject and judge it
+    against that sentence; a topic-level-only match is a rejection.
+    """
+    scene = scene if isinstance(scene, dict) else {}
+    if not scene.get("mm20_sentence_numbers"):
+        return ""
+    narration = re.sub(
+        r"\s+", " ", str(scene.get("narration") or "")
+    ).strip()
+    search_visual = re.sub(
+        r"\s+", " ", str(scene.get("visual_query") or "")
+    ).strip()
+    return (
+        "\n\nSENTENCE-LEVEL JUDGING (Fase B: this clip will play under "
+        "one specific spoken sentence of the finished film):\n"
+        f"- THE SENTENCE BEING SPOKEN: {narration}\n"
+        f"- THE FILMABLE VISUAL FOR IT: {search_visual}\n"
+        "- First name the subject that is ACTUALLY visible in the "
+        "frames: put it in the \"visible_subject\" JSON field and begin "
+        "the reason with \"Visible subject: ...\".\n"
+        "- PASS only when that visible subject illustrates THIS "
+        "sentence's specific subject. Matching the video's broad topic "
+        "is not enough: for example, a sentence about a neurotoxin in "
+        "stinging tentacles needs visible tentacles/stinging detail, "
+        "not a distant generic jellyfish.\n"
+        "- When the frames match only the broad topic and not the "
+        "sentence's specific subject, set relevant=false and begin the "
+        "reason with \"topic-level only:\".\n"
+        "- Return JSON in this shape: {\"relevant\": true, "
+        "\"confidence\": 0.92, \"visible_subject\": \"the subject you "
+        "actually see\", \"reason\": \"Visible subject: ...\"}"
+    )
+
+
+def topic_level_only_rejection(scene, reason):
+    """Explain why a passing Fase B verdict must be rejected as
+    topic-level only, or return None when the verdict stands.
+
+    Pure: driven by the verifier's own reason text. Scoped to MM20
+    scenes, whose verdicts are instructed to carry the marker; the
+    monolith's scenes are judged by the general rules alone.
+    """
+    if not (scene or {}).get("mm20_sentence_numbers"):
+        return None
+    if not _TOPIC_LEVEL_ONLY_RE.search(str(reason or "")):
+        return None
+    return (
+        "topic_level_only: the verifier's own verdict marks this clip "
+        "as matching only the broad topic, not the specific subject of "
+        "the sentence being spoken."
+    )
+
+
 def verify_footage_visually(
     video_path,
     scene,
@@ -6946,6 +7025,12 @@ Return ONLY JSON (the number below is an example of a clear match, not a fixed v
 {{"relevant": true, "confidence": 0.92, "reason": "brief visible evidence and metadata basis"}}
 
 Set relevant=true only when the frames clearly show the named main subject and the clip does not contradict the scene narration; source metadata must support any specific geographic or species claim. If the main subject is absent, if only a broad setting matches, or if the shot is animated or generated, set false. Confidence must be a number from 0 to 1: use 0.90-1.00 when the subject and the requested action are both clearly visible, 0.75-0.89 when the subject is clear and the action is approximate, and below 0.60 when unsure."""
+
+    # MM27: Fase B verdicts are judged against the spoken sentence,
+    # not just the visual query (see sentence_level_prompt_block).
+    sentence_block = sentence_level_prompt_block(scene)
+    if sentence_block:
+        prompt = prompt + sentence_block
 
     providers = []
 
@@ -7204,6 +7289,14 @@ Set relevant=true only when the frames clearly show the named main subject and t
                 if portrait_note:
                     accepted = False
                     reason = f"{reason} | {portrait_note}"
+                # MM27: a Fase B PASS whose own verdict admits the clip
+                # matches only the broad topic is rejected the same
+                # way — the sentence being spoken decides, not the topic.
+                if accepted:
+                    topic_note = topic_level_only_rejection(scene, reason)
+                    if topic_note:
+                        accepted = False
+                        reason = f"{reason} | {topic_note}"
 
             print(
                 f"Visual verifier: {provider_name} returned "
@@ -8855,8 +8948,64 @@ def fetch_footage(plan):
                 return {**scene, "visual_query": candidate_query}
             return scene
 
+        # MM27: best-of selection for Fase B groups. Verified passes are
+        # stashed aside (the next candidate downloads over the same
+        # destination path) until the group's verified cap is reached,
+        # a high-confidence pass ends the search early, or the candidate
+        # list runs out; the highest-confidence pass then becomes the
+        # group's clip. Losing passes stay on the scene's
+        # footage_best_of audit record. The monolith keeps first-pass.
+        best_of_active = bool(
+            scene.get("mm20_sentence_numbers")
+        ) and bool(visual_provider_names)
+        best_of_passes = []
+        best_of_dir = FOOT / f".best_of_scene_{i:02d}"
+
+        def finalize_best_of():
+            nonlocal selected, visual_status, crop_status, crop_failure
+            if not best_of_passes:
+                return False
+            best = max(
+                best_of_passes,
+                key=lambda entry: entry["confidence_key"],
+            )
+            shutil.copyfile(best["stash"], destination)
+            selected = best["selected"]
+            visual_status = best["visual_status"]
+            crop_status = best["crop_status"]
+            crop_failure = best["crop_failure"]
+            scene["footage_best_of"] = {
+                "verified_candidates": len(best_of_passes),
+                "limit": MM20_BEST_OF_CANDIDATE_LIMIT,
+                "early_stop_confidence": MM20_BEST_OF_EARLY_STOP_CONFIDENCE,
+                "passes": [
+                    {
+                        "source": entry["source"],
+                        "id": entry["candidate_id"],
+                        "confidence": entry["confidence_key"],
+                    }
+                    for entry in best_of_passes
+                ],
+                "chosen_confidence": best["confidence_key"],
+                "chosen": f"{best['source']}:{best['candidate_id']}",
+            }
+            print(
+                f"Scene {i}: best-of picked "
+                f"{best['source']}:{best['candidate_id']} "
+                f"({best['confidence_key']:.2f}) from "
+                f"{len(best_of_passes)} verified pass(es)."
+            )
+            shutil.rmtree(best_of_dir, ignore_errors=True)
+            return True
+
         while True:
             if attempt_cursor >= len(candidate_attempts):
+                if selected is None and best_of_passes:
+                    # MM27: the candidate list ran out while verified
+                    # passes are stashed — the best of them is the
+                    # group's clip; no fallback search is spent.
+                    finalize_best_of()
+                    break
                 if not adaptive_search_done and selected is None:
                     adaptive_search_done = True
                     retry_queries = adaptive_visual_retry_queries(
@@ -9339,6 +9488,49 @@ def fetch_footage(plan):
                         value for value in (confidence, crop_confidence) if value is not None
                     )
 
+                if best_of_active:
+                    # MM27: stash this verified pass and keep looking
+                    # until the group's cap, an early-stop pass, or the
+                    # end of the candidate list — the group's clip is
+                    # the best pass, not the first one.
+                    best_of_dir.mkdir(parents=True, exist_ok=True)
+                    stash = best_of_dir / f"pass_{len(best_of_passes):02d}.mp4"
+                    shutil.copyfile(destination, stash)
+                    pass_confidence = float(confidence or 0.0)
+                    best_of_passes.append({
+                        "selected": (
+                            score,
+                            hit,
+                            query,
+                            matched,
+                            total,
+                            confidence,
+                            visual_reason,
+                            vision_provider,
+                        ),
+                        "visual_status": visual_status,
+                        "crop_status": crop_status,
+                        "crop_failure": crop_failure,
+                        "stash": stash,
+                        "source": hit.get("source"),
+                        "candidate_id": hit.get("id"),
+                        "confidence_key": pass_confidence,
+                    })
+                    print(
+                        f"Scene {i}: verified pass "
+                        f"{len(best_of_passes)}/{MM20_BEST_OF_CANDIDATE_LIMIT} "
+                        f"stashed for best-of "
+                        f"({hit.get('source')}:{hit.get('id')} "
+                        f"at {pass_confidence:.2f})."
+                    )
+                    if (
+                        pass_confidence >= MM20_BEST_OF_EARLY_STOP_CONFIDENCE
+                        or len(best_of_passes) >= MM20_BEST_OF_CANDIDATE_LIMIT
+                    ):
+                        finalize_best_of()
+                        break
+                    continue
+
                 selected = (
                     score,
                     hit,
@@ -9399,6 +9591,10 @@ def fetch_footage(plan):
                         "isolated instead of ending the run. An outage never turns "
                         "an unchecked clip into approved footage."
                     )
+                    # MM27: passes verified before the outage are real
+                    # verdicts; the best of them still wins the group.
+                    if best_of_passes:
+                        finalize_best_of()
                     break
 
         reused_from_scene = None
