@@ -693,6 +693,32 @@ def _marked_sentences(package):
     return result
 
 
+def translate_topic_to_english(topic):
+    """English rendering of a topic for the research stage (MM28).
+
+    Goes through the pipeline's existing text-provider path — no new
+    dependency. Any provider failure degrades to "", and research then
+    runs exactly as it did before MM28.
+    """
+    topic = str(topic or "").strip()
+    if not topic:
+        return ""
+    try:
+        raw, _provider = main.call_text_with_providers(
+            "Translate this documentary topic into English. Reply with ONLY "
+            "the translated topic phrase: no quotes, no explanation, no "
+            "trailing punctuation.\n\nTOPIC: " + topic,
+            label="MM28 topic translation",
+        )
+    except Exception:
+        return ""
+    text = str(raw or "").strip()
+    if not text:
+        return ""
+    line = " ".join(text.splitlines()[0].split()).strip("\"'").rstrip(".")
+    return line[:120].strip()
+
+
 def run_script_phase(topic, out_dir, attempts=2):
     """Run Fase A end to end and write the draft package. Stops at the draft."""
     out = Path(out_dir)
@@ -700,7 +726,9 @@ def run_script_phase(topic, out_dir, attempts=2):
     previous_cwd = os.getcwd()
     os.chdir(out)
     try:
-        research_data = research_module.research_topic(topic)
+        research_data = research_module.research_topic(
+            topic, translator=translate_topic_to_english
+        )
         research_module.write_research_files(research_data)
         package = generate_script_package(topic, research_data, attempts=attempts)
         research_module.write_research_files(research_data, {

@@ -41,6 +41,7 @@ WIKIPEDIA_API = "https://{lang}.wikipedia.org/w/api.php"
 RESEARCH_TEXT_BUDGET = 9000  # characters injected into the scriptwriter prompt
 CLAIM_EVIDENCE_BUDGET = 7500  # extra characters retrieved for unsupported claims
 MAX_ARTICLES_PER_LANGUAGE = 3
+EXPANSION_MAX_ARTICLES = 2
 SEARCH_HITS_PER_QUERY = 12
 # A search hit is only treated as a source when its *title* shares a topic term.
 # Snippet-only matches are the classic false positive (e.g. "Rayap" for ants).
@@ -140,6 +141,36 @@ def detect_topic_language(topic):
     if english > indonesian:
         return "en"
     return ""
+
+
+def _term_matches(term, tokens):
+    """Loose token equality for the MM28 expansion gate.
+
+    Cross-language and singular/plural drift costs one letter at the end
+    ("fungi" vs "fungus", "parasitic" vs "parasite"). Two tokens count as
+    the same term when one is a prefix of the other or they agree on every
+    character but the last. Shorter tokens must match exactly.
+    """
+    term = str(term or "")
+    if not term:
+        return False
+    for token in tokens:
+        if token == term:
+            return True
+        if len(term) >= 4 and len(token) >= 4:
+            if token.startswith(term) or term.startswith(token):
+                return True
+            if token[:-1] == term[:-1]:
+                return True
+    return False
+
+
+def _text_covers_terms(text, terms):
+    """True when every term appears (loosely) in the text's tokens."""
+    tokens = set(_tokens(text))
+    return all(
+        _term_matches(term, tokens) for term in terms if term
+    )
 
 
 def _search_titles(lang, topic, limit=SEARCH_HITS_PER_QUERY):
@@ -265,13 +296,20 @@ def _fetch_article(lang, title):
     }
 
 
-def research_topic(topic, languages=SUPPORTED_LANGUAGES, pause_seconds=0.4):
+def research_topic(topic, languages=SUPPORTED_LANGUAGES, pause_seconds=0.4,
+                   translator=None):
     """Collect genuinely relevant encyclopaedic background for ``topic``.
 
     The topic's own language is probed first; accepted articles are then
     completed with their counterpart in the other supported language through
     Wikipedia language links. Returns ``articles``, a prompt-ready ``brief``,
     per-hit ``diagnostics`` and honest ``warnings``.
+
+    ``translator`` is an optional callable rendering a non-English topic
+    into English. Research itself stays provider-free (the monolith passes
+    none and keeps the old behaviour); Fase A injects the pipeline's text
+    providers so a non-English topic is also researched in English, where
+    the specific articles live (MM28).
     """
     topic = str(topic or "").strip()
     if not topic:
@@ -289,13 +327,35 @@ def research_topic(topic, languages=SUPPORTED_LANGUAGES, pause_seconds=0.4):
     diagnostics = []
     accepted_titles = []
 
-    def search_language(lang, query, reason):
+    # MM28: a non-English topic used to be searched verbatim on English
+    # Wikipedia ("jamur parasit" -> zero hits), so the English pass — the
+    # one holding the specific articles — never really happened, and the
+    # generic first-language articles became the whole evidence base.
+    english_topic = ""
+    if translator is not None and topic_language != "en":
+        candidate = ""
+        try:
+            candidate = str(translator(topic) or "").strip()
+        except Exception as exc:
+            warnings.append(
+                f"topic translation failed: {type(exc).__name__}: {exc}"
+            )
+        if candidate:
+            candidate = " ".join(candidate.splitlines()[0].split())
+            candidate = candidate.strip("\"'").rstrip(".")[:120].strip()
+        if candidate and candidate.lower() != topic.lower():
+            english_topic = candidate
+    translated_terms = topic_terms(english_topic) if english_topic else []
+
+    def search_language(lang, query, reason, score_terms=None):
         try:
             hits = _search_titles(lang, query)
         except Exception as exc:  # network/API failure must be reported, not hidden
             warnings.append(f"{lang}.wikipedia search failed: {type(exc).__name__}: {exc}")
-            return []
-        ranked = rank_search_hits(hits, terms)
+            return [], []
+        ranked = rank_search_hits(
+            hits, list(score_terms) if score_terms else terms
+        )
         diagnostics.append({
             "language": lang,
             "query": query,
@@ -305,11 +365,12 @@ def research_topic(topic, languages=SUPPORTED_LANGUAGES, pause_seconds=0.4):
                 for score, _length, hit in ranked[:8]
             ],
         })
-        return [
+        accepted = [
             (score, hit["title"])
             for score, _length, hit in ranked
             if score >= TITLE_RELEVANCE_FLOOR
         ]
+        return accepted, ranked
 
     def store(article, relevance, via):
         for existing in articles:
@@ -327,8 +388,15 @@ def research_topic(topic, languages=SUPPORTED_LANGUAGES, pause_seconds=0.4):
     # 1. Primary search in the topic's own language (then the remaining ones if
     #    that produces nothing relevant).
     primary_language = None
+    expansion_source = None  # (lang, ranked hits, terms) for the MM28 pass
     for lang in search_order:
-        accepted = search_language(lang, topic, "topic query")
+        if lang == "en" and english_topic:
+            # English is researched through the translation below; the raw
+            # non-English phrase would only buy a guaranteed-empty search.
+            continue
+        accepted, ranked = search_language(lang, topic, "topic query")
+        if lang == "en":
+            expansion_source = ("en", ranked, terms)
         if not accepted:
             continue
         primary_language = lang
@@ -346,13 +414,86 @@ def research_topic(topic, languages=SUPPORTED_LANGUAGES, pause_seconds=0.4):
                 _sleep(pause_seconds)
         break
 
+    # 1b. MM28: the translated topic is searched on English Wikipedia with
+    #     its own terms. This is the pass that can reach the specific
+    #     articles (Cordyceps for "parasitic fungi") the generic
+    #     first-language articles only gesture at.
+    if english_topic:
+        accepted, ranked = search_language(
+            "en", english_topic, "translated topic query",
+            score_terms=translated_terms,
+        )
+        expansion_source = ("en", ranked, translated_terms)
+        for score, title in accepted[:MAX_ARTICLES_PER_LANGUAGE]:
+            try:
+                article = _fetch_article("en", title)
+            except Exception as exc:
+                warnings.append(
+                    f"en.wikipedia article '{title}' failed: {type(exc).__name__}: {exc}"
+                )
+                continue
+            if article and store(article, score, "search (translated)"):
+                accepted_titles.append(("en", article["title"]))
+            if pause_seconds:
+                _sleep(pause_seconds)
+
+    # 1c. MM28 subtopic expansion: Wikipedia's own relevance ranking puts
+    #     the specific articles (Cordyceps, Ophiocordyceps unilateralis)
+    #     in the English search's top hits, but their titles share no topic
+    #     word, so the title rule above rejects them. A hit earns an
+    #     expansion fetch only when its snippet covers EVERY topic term,
+    #     and the fetched extract must confirm that coverage — a snippet
+    #     sharing a single word (the classic false positive) is not enough.
+    if expansion_source:
+        exp_lang, exp_ranked, exp_terms = expansion_source
+        if exp_terms:
+            stored_keys = {
+                (a["language"], a["title"].lower()) for a in articles
+            }
+            considered = []
+            expanded = 0
+            for score, _length, hit in exp_ranked[:8]:
+                if expanded >= EXPANSION_MAX_ARTICLES:
+                    break
+                title = hit.get("title") or ""
+                if not title or (exp_lang, title.lower()) in stored_keys:
+                    continue
+                if not _text_covers_terms(hit.get("snippet"), exp_terms):
+                    continue
+                considered.append({"title": title, "score": score})
+                try:
+                    article = _fetch_article(exp_lang, title)
+                except Exception as exc:
+                    warnings.append(
+                        f"{exp_lang}.wikipedia article '{title}' failed: "
+                        f"{type(exc).__name__}: {exc}"
+                    )
+                    continue
+                if pause_seconds:
+                    _sleep(pause_seconds)
+                if not article:
+                    continue
+                if not _text_covers_terms(article.get("extract"), exp_terms):
+                    continue
+                if store(article, 1.0, "expansion"):
+                    accepted_titles.append((exp_lang, article["title"]))
+                    stored_keys.add((exp_lang, article["title"].lower()))
+                    expanded += 1
+            if considered:
+                diagnostics.append({
+                    "language": exp_lang,
+                    "query": english_topic or topic,
+                    "reason": "subtopic expansion",
+                    "hits": considered,
+                })
+
     # 2. A subject-only query rescues topics whose wording is too specific for
     #    the search engine ("siklus kehidupan semut" -> "semut").
     if not articles:
         subject_query = " ".join(terms[:2]).strip()
         if subject_query and subject_query.lower() != topic.lower():
             for lang in search_order:
-                accepted = search_language(lang, subject_query, "subject fallback query")
+                accepted, _ranked = search_language(lang, subject_query, "subject fallback query")
                 if not accepted:
                     continue
                 primary_language = primary_language or lang
@@ -430,7 +571,11 @@ def research_topic(topic, languages=SUPPORTED_LANGUAGES, pause_seconds=0.4):
     except Exception as exc:  # pragma: no cover - network dependent
         warnings.append(f"web topic evidence failed: {type(exc).__name__}: {exc}")
     warnings.extend(web_evidence.get("warnings") or [])
-    brief = build_research_brief(articles, terms)
+    # MM28: English articles are focused with the translated terms too, so
+    # their relevant paragraphs survive the brief's per-article selection
+    # instead of only the intro.
+    brief_terms = terms + [t for t in translated_terms if t not in terms]
+    brief = build_research_brief(articles, brief_terms)
     if web_evidence.get("brief"):
         brief = (
             brief
@@ -441,6 +586,7 @@ def research_topic(topic, languages=SUPPORTED_LANGUAGES, pause_seconds=0.4):
     return {
         "topic": topic,
         "topic_language": topic_language or primary_language or "",
+        "topic_en": english_topic,
         "topic_terms": terms,
         "articles": articles,
         "brief": brief,
