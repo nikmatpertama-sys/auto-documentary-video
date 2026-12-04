@@ -5729,19 +5729,17 @@ def _extract_single_frame(video_path, timestamp, frame_path):
     return result
 
 
-def extract_vision_frames(video_path, frame_count=3, save_dir=None):
-    """Extract evenly spaced, low-resolution frames for visual inspection.
+def _vision_sample_timestamps(duration, frame_count=3):
+    """Sample timestamps for visual verification of one candidate.
 
-    When ``save_dir`` is given the exact frames shown to the vision provider are
-    kept on disk as audit evidence for the accepted clip.
+    MM32: the first sample always lands inside the candidate's first
+    second. Logos, watermarks and title cards live at the head of a
+    clip, and the old fraction ladder (15% of a 60s clip = 9s in) never
+    saw them — the MM31 Fase B film shipped a company logo and an
+    incubator product shot for the mycelium sentence because every
+    sampled frame came from after the logo card had left the screen.
     """
-    duration = ffprobe_duration(video_path)
-
-    if duration <= 0:
-        raise RuntimeError(
-            "Downloaded candidate has no readable video duration."
-        )
-
+    duration = float(duration)
     if frame_count <= 3:
         fractions = (
             0.20,
@@ -5773,6 +5771,28 @@ def extract_vision_frames(video_path, frame_count=3, save_dir=None):
             or abs(timestamp - timestamps[-1]) >= 0.05
         ):
             timestamps.append(timestamp)
+
+    if timestamps and timestamps[0] > 1.0:
+        # Keep the sample count: the earliest fraction is replaced by a
+        # first-second frame, the rest of the ladder is unchanged.
+        timestamps[0] = min(0.5, max(0.1, duration - 0.1))
+    return timestamps
+
+
+def extract_vision_frames(video_path, frame_count=3, save_dir=None):
+    """Extract evenly spaced, low-resolution frames for visual inspection.
+
+    When ``save_dir`` is given the exact frames shown to the vision provider are
+    kept on disk as audit evidence for the accepted clip.
+    """
+    duration = ffprobe_duration(video_path)
+
+    if duration <= 0:
+        raise RuntimeError(
+            "Downloaded candidate has no readable video duration."
+        )
+
+    timestamps = _vision_sample_timestamps(duration, frame_count)
 
     frame_paths = []
 
@@ -5943,7 +5963,32 @@ def _parse_visual_verdict(provider, raw_text):
         )
     ).strip()
 
-    return relevant_value, confidence, reason
+    return relevant_value, confidence, reason, _visual_context_from_verdict(verdict)
+
+
+# MM32: the context vocabulary a Fase B verdict classifies its frames
+# into. Anything outside the set is treated as "not reported" — a small
+# model inventing a sixth label must not crash the gate or fake a pass.
+SCENE_CONTEXTS = ("nature", "food_kitchen", "studio_product", "indoor_other", "outdoor")
+
+
+def _visual_context_from_verdict(verdict):
+    """MM32 context fields from a parsed verdict dict.
+
+    Returns {} when the provider reported neither field (older prompts,
+    the Cloudflare short prompt): absence is not evidence either way and
+    the context gate stays inert for such verdicts.
+    """
+    if not isinstance(verdict, dict):
+        return {}
+    context = {}
+    logo = verdict.get("contains_logo_or_dominant_text")
+    if isinstance(logo, bool):
+        context["contains_logo_or_dominant_text"] = logo
+    scene_context = str(verdict.get("scene_context") or "").strip().lower()
+    if scene_context in SCENE_CONTEXTS:
+        context["scene_context"] = scene_context
+    return context
 
 
 def vision_image_limit(provider):
@@ -7159,9 +7204,23 @@ def sentence_level_prompt_block(scene):
         "- When the frames match only the broad topic and not the "
         "sentence's specific subject, set relevant=false and begin the "
         "reason with \"topic-level only:\".\n"
+        "- Also judge the frames' CONTEXT, not only their subject: set "
+        "\"contains_logo_or_dominant_text\" to true when any frame is "
+        "dominated by a brand logo, watermark, title card or text "
+        "overlay (logos usually sit in the first second of a clip), "
+        "otherwise false; and set \"scene_context\" to one of "
+        "\"nature\", \"food_kitchen\" (food, cooking or a kitchen), "
+        "\"studio_product\" (a product or appliance presented "
+        "indoors), \"indoor_other\" or \"outdoor\".\n"
+        "- A clip dominated by a logo or text overlay, or a "
+        "food/kitchen scene under a nature or science sentence, is NOT "
+        "a match even when its subject is literally right: set "
+        "relevant=false for those as well.\n"
         "- Return JSON in this shape: {\"relevant\": true, "
         "\"confidence\": 0.92, \"visible_subject\": \"the subject you "
-        "actually see\", \"reason\": \"Visible subject: ...\"}"
+        "actually see\", \"contains_logo_or_dominant_text\": false, "
+        "\"scene_context\": \"nature\", \"reason\": \"Visible subject: "
+        "...\"}"
     )
 
 
@@ -7182,6 +7241,59 @@ def topic_level_only_rejection(scene, reason):
         "as matching only the broad topic, not the specific subject of "
         "the sentence being spoken."
     )
+
+
+# MM32: words that make a sentence culinary. A food/kitchen clip may
+# illustrate THESE sentences; under any other sentence it is the wrong
+# context even when the visible subject (a mushroom) is literally right.
+_CULINARY_SENTENCE_RE = re.compile(
+    r"\b(soup|stew|recipe|recipes|cooking|cooked|cook|dish|dishes|meal|"
+    r"meals|cuisine|restaurant|kitchen|eating|edible|taste|tastes|"
+    r"flavour|flavor|ingredient|ingredients|chef|fried|baked|grilled|"
+    r"boiled|seasoned|delicacy|broth|noodles?)\b",
+    re.IGNORECASE,
+)
+
+
+def sentence_is_culinary(scene):
+    """True when the scene's spoken sentence is itself about food.
+
+    The domain heuristic reads the narration first (what the viewer
+    hears decides the domain), falling back to the visual query. The
+    parasitic-fungi script is nature/science throughout — none of its
+    sentences is culinary — while a sentence about cooking mushrooms
+    in a soup plainly is.
+    """
+    scene = scene if isinstance(scene, dict) else {}
+    text = str(scene.get("narration") or scene.get("visual_query") or "")
+    return bool(_CULINARY_SENTENCE_RE.search(text))
+
+
+def context_rejection(scene, context):
+    """Explain why a passing verdict must be rejected on CONTEXT
+    grounds, or return None when the verdict stands (MM32).
+
+    Pure: driven only by the verdict's own structured context fields.
+    A dominant logo/text overlay rejects outright — a logo card is not
+    documentary footage of anything. A ``food_kitchen`` scene context
+    rejects when the spoken sentence is not itself culinary: right
+    subject, wrong context (the MM31 film's mushroom soup).
+    """
+    if not isinstance(context, dict) or not context:
+        return None
+    if context.get("contains_logo_or_dominant_text"):
+        return (
+            "logo_or_dominant_text: the verifier's own verdict reports "
+            "a logo, watermark or text overlay dominating the frames; "
+            "branding is not footage of the sentence's subject."
+        )
+    if context.get("scene_context") == "food_kitchen" and not sentence_is_culinary(scene):
+        return (
+            "context_mismatch: the verifier's own verdict places the "
+            "clip in a food/kitchen context, but the sentence being "
+            "spoken is not culinary — right subject, wrong context."
+        )
+    return None
 
 
 def verify_footage_visually(
@@ -7469,7 +7581,18 @@ Set relevant=true only when the frames clearly show the named main subject and t
         )
 
         try:
-            relevant, confidence, reason = verify()
+            verdict_result = verify()
+            relevant, confidence, reason = verdict_result[:3]
+            # MM32: providers that answer the extended prompt return a
+            # fourth element, the structured context fields; mocked or
+            # older routes return the classic triple and the context
+            # gate simply stays inert for them.
+            verdict_context = (
+                verdict_result[3]
+                if len(verdict_result) > 3
+                and isinstance(verdict_result[3], dict)
+                else {}
+            )
 
             promoted = positive_confidence_without_a_number(
                 relevant, confidence, reason, prompt
@@ -7555,6 +7678,17 @@ Set relevant=true only when the frames clearly show the named main subject and t
                     if topic_note:
                         accepted = False
                         reason = f"{reason} | {topic_note}"
+                # MM32: a PASS whose own structured verdict reports a
+                # dominant logo/text overlay, or a food/kitchen scene
+                # under a non-culinary sentence, is rejected however
+                # high the confidence — the MM31 film shipped a logo
+                # card and a bowl of mushroom soup at 0.90 because the
+                # verifier judged the subject and never the context.
+                if accepted:
+                    context_note = context_rejection(scene, verdict_context)
+                    if context_note:
+                        accepted = False
+                        reason = f"{reason} | {context_note}"
 
             print(
                 f"Visual verifier: {provider_name} returned "
@@ -11985,7 +12119,7 @@ SFX_STING_GAIN_DB = -5.0
 
 
 def sfx_event_list(total_duration, scene_starts, chapter_starts=None,
-                   closing_start=None):
+                   closing_start=None, fact_starts=None):
     """The typed SFX event list for a film (MM31 sound design grammar).
 
     Pure and side-effect free so the grammar is unit-testable: a short
@@ -11997,6 +12131,11 @@ def sfx_event_list(total_duration, scene_starts, chapter_starts=None,
     film on the sources card. ``shot_starts`` is deliberately no longer
     an input. Times are seconds; gains are relative dB under the stem's
     master SFX_GAIN_DB, which itself sits under the voice.
+
+    MM32: Fase B has no chapters anymore (user order); its soft sub hit
+    moved to the FACT POPS — one ``fact_hit`` per pop, at the pop's
+    moment. ``chapter_starts`` remains for monolith plans that still
+    carry chapters; a Fase B plan never does.
     """
     total = float(total_duration)
 
@@ -12026,6 +12165,11 @@ def sfx_event_list(total_duration, scene_starts, chapter_starts=None,
             "kind": "chapter_hit", "at": start,
             "gain_db": SFX_CHAPTER_HIT_GAIN_DB,
         })
+    for start in _clean(fact_starts):
+        events.append({
+            "kind": "fact_hit", "at": start,
+            "gain_db": SFX_CHAPTER_HIT_GAIN_DB,
+        })
     closing = _clean([closing_start])
     if closing:
         events.append({
@@ -12037,7 +12181,8 @@ def sfx_event_list(total_duration, scene_starts, chapter_starts=None,
 
 
 def build_sfx_track(total_duration, scene_starts, shot_starts=None,
-                    chapter_starts=None, closing_start=None):
+                    chapter_starts=None, closing_start=None,
+                    fact_starts=None):
     """Mix the locally synthesised SFX stem for :func:`sfx_event_list`.
 
     ``shot_starts`` is accepted for call compatibility and ignored: MM31
@@ -12065,6 +12210,9 @@ def build_sfx_track(total_duration, scene_starts, shot_starts=None,
         "chapter_hit": reference_style.build_sub_hit(
             OUT / "sfx_chapter_hit.wav", run_command=run
         ),
+        "fact_hit": reference_style.build_sub_hit(
+            OUT / "sfx_fact_hit.wav", run_command=run
+        ),
         "sting": reference_style.build_sting(
             OUT / "sfx_sting.wav", run_command=run
         ),
@@ -12072,6 +12220,7 @@ def build_sfx_track(total_duration, scene_starts, shot_starts=None,
     events = sfx_event_list(
         total_duration, scene_starts,
         chapter_starts=chapter_starts, closing_start=closing_start,
+        fact_starts=fact_starts,
     )
 
     inputs = []
@@ -12456,12 +12605,20 @@ def render(plan, sentence_events, total_duration, min_duration=None,
                         float(sentence_events[chapter_index]["start"])
                     )
             closing_cue = (plan.get("sfx_cues") or {}).get("closing_start")
+            # MM32: Fase B plans carry fact pops instead of chapters;
+            # each pop gets the soft sub hit at its own moment.
+            fact_starts = [
+                float(pop["at"])
+                for pop in plan.get("fact_pops") or []
+                if isinstance(pop, dict) and pop.get("at") is not None
+            ]
             sfx_file = build_sfx_track(
                 total_duration,
                 [span[0] for span in spans],
                 shot_starts=PIPELINE_STATE.get("edit_shot_starts"),
                 chapter_starts=chapter_starts,
                 closing_start=closing_cue,
+                fact_starts=fact_starts,
             )
         except Exception as exc:
             print(f"Sound design synthesis failed; continuing without it: {exc}")
@@ -12469,8 +12626,12 @@ def render(plan, sentence_events, total_duration, min_duration=None,
 
     # The opening hook is an ASS event, not drawtext: libass is required for the
     # subtitles anyway and the bundled fonts guarantee identical typography.
+    # MM32: a Fase B plan whose captions already carry the KINETIC hook
+    # events (produce appended them and flagged the plan) must not get
+    # the static block on top — the two hooks would print the same
+    # question twice in two grammars.
     hook_text = re.sub(r"\s+", " ", str(plan.get("hook") or "")).strip()
-    if hook_text:
+    if hook_text and not (plan.get("mm20") or {}).get("kinetic_hook"):
         reference_style.append_hook_caption(
             OUT / "captions.ass", hook_text, CAPTION_STYLE
         )

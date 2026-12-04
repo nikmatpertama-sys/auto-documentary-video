@@ -2,7 +2,7 @@
 
 The blueprint's produce contract is pinned here with synthetic inputs (no
 network, no provider calls): sentence grouping from the Fase A package,
-Whisper alignment, the FB/YT safe-zone geometry for subtitles/chapters/
+Whisper alignment, the FB/YT safe-zone geometry for subtitles/fact pops/
 sources, the fallback ladder's still probe and neighbour merge, the hook
 swap, the MM20 QC gates, and QC's operator-CTA mode. Anything that would
 need a live provider or a full render is covered by the monolith's own
@@ -97,14 +97,6 @@ class GroupingTests(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             produce.build_plan("What if it rained upward? Nobody knows.")
 
-    def test_load_chapters_normalises_operator_input(self):
-        chapters = produce.load_chapters(
-            {"chapters": [{"sentence": "2", "title": "The Build"},
-                          {"sentence": 0, "title": "bad"},
-                          {"title": "no sentence"}]}
-        )
-        self.assertEqual(chapters, [{"sentence": 2, "title": "The Build"}])
-        self.assertEqual(produce.load_chapters(None), [])
 
 
 class AlignmentTests(unittest.TestCase):
@@ -193,14 +185,6 @@ class OverlayTests(unittest.TestCase):
             {"start": index * 5.0, "end": index * 5.0 + 4.0, "text": sentence}
             for index, sentence in enumerate(SENTENCES)
         ]
-
-    def test_chapter_overlay_uses_its_sentence_start(self):
-        plan = {"chapters": [{"sentence": 2, "title": "Raising the frame"}]}
-        events = produce.chapter_overlay_events(plan, self._events())
-        self.assertEqual(len(events), 1)
-        self.assertIn(",Chapter,", events[0])
-        self.assertIn(main.ass_time(5.0), events[0])
-        self.assertIn("RAISING THE FRAME", events[0])
 
     def test_sources_plate_lists_plan_sources(self):
         plan = {"mm20": {"sources": [
@@ -297,15 +281,15 @@ class LadderTests(unittest.TestCase):
 
 
 class GateTests(unittest.TestCase):
-    def _captions(self, tmp, sources=True, chapters=0):
+    def _captions(self, tmp, sources=True, fact_pops=0):
         lines = ["Dialogue: 0,0:00:01.00,0:00:02.00,Default,,0,0,0,,Hello world"]
         if sources:
             lines.append(
                 "Dialogue: 1,0:01:27.00,0:01:30.00,Sources,,0,0,0,,SOURCES"
             )
         lines += [
-            f"Dialogue: 1,0:00:0{i}.00,0:00:0{i}.50,Chapter,,0,0,0,,CH {i}"
-            for i in range(chapters)
+            f"Dialogue: 1,0:00:0{i}.00,0:00:0{i}.50,FactPop,,0,0,0,,POP {i}"
+            for i in range(fact_pops)
         ]
         path = Path(tmp) / "captions.ass"
         path.write_text("\n".join(lines), encoding="utf-8")
@@ -346,16 +330,53 @@ class GateTests(unittest.TestCase):
         checks = {c["check"]: c["status"] for c in gates["checks"]}
         self.assertEqual(checks["mm20_no_code_visuals"], "fail")
 
-    def test_missing_chapter_overlay_warns(self):
+    def test_missing_fact_pop_events_warn(self):
+        # MM32: the chapter-overlay gate is gone with the chapters; the
+        # fact-pop gate takes its place.
         plan = {"scenes": [covered_scene([1])],
                 "mm20": {"sentence_count": 1},
-                "chapters": [{"sentence": 1, "title": "Intro"}]}
+                "fact_pops": [{"sentence": 1, "number": "260",
+                                "label": "species", "text": "260 species",
+                                "at": 3.0}]}
         with tempfile.TemporaryDirectory() as tmp:
             gates = produce.mm20_quality_gates(
-                plan, self._captions(tmp, chapters=0)
+                plan, self._captions(tmp, fact_pops=0)
             )
         checks = {c["check"]: c["status"] for c in gates["checks"]}
-        self.assertEqual(checks["mm20_chapter_overlays_present"], "warn")
+        self.assertEqual(checks["mm20_fact_pops_present"], "warn")
+        self.assertNotIn("mm20_chapter_overlays_present", checks)
+        with tempfile.TemporaryDirectory() as tmp:
+            gates = produce.mm20_quality_gates(
+                plan, self._captions(tmp, fact_pops=2)
+            )
+        checks = {c["check"]: c["status"] for c in gates["checks"]}
+        self.assertEqual(checks["mm20_fact_pops_present"], "pass")
+        self.assertEqual(
+            gates["summary"]["fact_pops"],
+            {"count": 1, "texts": ["260 species"]},
+        )
+
+    def test_adjacent_move_repeat_fails_the_gate(self):
+        plan = {"scenes": [covered_scene([1])],
+                "mm20": {"sentence_count": 1},
+                "edit_shots": [
+                    {"motion": "push_in"}, {"motion": "push_in"},
+                    {"motion": "static"},
+                ]}
+        with tempfile.TemporaryDirectory() as tmp:
+            gates = produce.mm20_quality_gates(plan, self._captions(tmp))
+        checks = {c["check"]: c["status"] for c in gates["checks"]}
+        self.assertEqual(checks["mm20_adjacent_move_repeat"], "fail")
+        self.assertEqual(gates["summary"]["adjacent_move_repeats"], 1)
+        plan["edit_shots"] = [
+            {"motion": "push_in"}, {"motion": "static"},
+            {"motion": "pull_out"},
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            gates = produce.mm20_quality_gates(plan, self._captions(tmp))
+        checks = {c["check"]: c["status"] for c in gates["checks"]}
+        self.assertEqual(checks["mm20_adjacent_move_repeat"], "pass")
+        self.assertEqual(gates["summary"]["move_variety"], 3)
 
 
 class MusicTests(unittest.TestCase):

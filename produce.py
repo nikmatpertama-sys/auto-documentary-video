@@ -19,7 +19,10 @@ Design rules locked by the operator (2026-12-03 blueprint):
   visuals are BANNED as filler: this module never calls the code-visual
   fallback, and it refuses to render while any scene carries one.
 - The hook is the film's most striking approved footage under the opening
-  question (overlay text + VO), not a text card.
+  question, not a text card. MM32: the question itself is a KINETIC
+  overlay — its clause-chunked phrases appear one by one in Oswald
+  inside sentence 1's own VO window, the last phrase in gold — never
+  the old static text block.
 - MM27: the MM25 3-panel stack for landscape groups was removed on
   the user's verdict (the stacked film felt like a downgrade). Every
   group uses the normal full-frame smart-crop edit again.
@@ -27,10 +30,11 @@ Design rules locked by the operator (2026-12-03 blueprint):
   safe zone: nothing sits in the bottom 30% of the frame or under the
   right-hand FB/YT action rail. The geometry is computed in this module
   and enforced by the MM20 QC gates below.
-- Micro-chapter titles overlay the footage in the same safe zone; the
-  film never stops for a title card. The operator may supply them
-  (chapters.json); when they do not, MM25 derives them from the script
-  structure (group boundaries after the hook sentence).
+- MM32: chapter overlays are REMOVED (user order — nobody asked for
+  them). In their place, FACT POPS: a numeric fact the narration
+  speaks (a count, a span of years) pops kinetically at the moment it
+  is spoken — the number first in gold Oswald, its short label after
+  it — at most three per film, in the band the chapters vacated.
 - A closing sources plate (ASS overlay in the final seconds) lists the
   research sources. No channel watermark, no playlist CTA: the script
   itself ends with the operator's exact comment CTA.
@@ -88,27 +92,24 @@ CAPTION_MAX_CHARS = 44
 CAPTION_WRAP_CHARS = 24
 CAPTION_MAX_LINES = 2
 
-CHAPTER_FONT_SIZE = 54
-CHAPTER_LABEL_FONT_SIZE = 30
-CHAPTER_MARGIN_L = 56
-# MM26: the chapter band sits ABOVE the caption band. At the MM25 value
-# (1152) the chapter box (1152-1326) overlapped the caption box
-# (1154-1300) almost completely, and the MM25 film shows chapter titles
-# and subtitles garbling each other; at 950 the chapter block ends at
-# y=1124, clear of the captions' 1154.
-CHAPTER_MARGIN_V = 950
-CHAPTER_WRAP_CHARS = 22
-CHAPTER_SECONDS = 3.2
-# MM25: micro-chapters are derived from the script structure when the
-# operator supplies none (ATM: a long narration is carried by chapters).
-# Very short scripts stay chapterless — a 4-sentence film has no room
-# for chapter furniture.
-AUTO_CHAPTER_MIN_SENTENCES = 6
-AUTO_CHAPTER_TARGET_SENTENCES = 4
+# MM32 FACT POPS (replacing the removed chapters): the pop sits in the
+# band the chapter overlays vacated (950-1073) — above the caption band
+# (1154-1300), below the sources plate (300-905), clear of both.
+FACT_POP_FONT_SIZE = 64
+FACT_POP_LABEL_FONT_SIZE = 34
+FACT_POP_MARGIN_L = 56
+FACT_POP_MARGIN_V = 950
+FACT_POP_SECONDS = 1.9
+FACT_POP_LABEL_DELAY = 0.35
+FACT_POP_MAX_PER_FILM = 3
+# Two pops keep at least one full sentence between them.
+FACT_POP_MIN_SENTENCE_DISTANCE = 2
+# ASS BGR for the hook/pops gold (#FFD75E) — the preview's accent.
+GOLD_BGR = "5ED7FF"
 
 SOURCES_FONT_SIZE = 44
 # MM26: the sources plate moves up to y=300 so its worst-case box
-# (300-905) clears both the chapter band (950-1124) and the caption
+# (300-905) clears both the fact-pop band (950-1073) and the caption
 # band (1154-1300); at 700 it overlapped the captions' box on paper.
 SOURCES_MARGIN_V = 300
 SOURCES_WRAP_CHARS = 32
@@ -159,18 +160,15 @@ def overlay_style_boxes():
         CANVAS_W - CAPTION_MARGIN_R,
         CANVAS_H - CAPTION_MARGIN_V,
     )
-    chapter_width = CHAPTER_MARGIN_L + int(
-        CHAPTER_WRAP_CHARS * CHAPTER_FONT_SIZE * 0.62
-    )
-    chapter_box = (
-        CHAPTER_MARGIN_L,
-        CHAPTER_MARGIN_V,
-        min(chapter_width, CANVAS_W),
-        # MM25 two-part chapter overlay: the thin label line plus the
-        # bold title wrapped onto at most two lines.
-        CHAPTER_MARGIN_V
-        + _line_height(CHAPTER_LABEL_FONT_SIZE)
-        + 2 * _line_height(CHAPTER_FONT_SIZE),
+    # MM32 fact pop: the gold number line plus its label line under it.
+    fact_pop_box = (
+        FACT_POP_MARGIN_L,
+        FACT_POP_MARGIN_V,
+        FACT_POP_MARGIN_L
+        + int(30 * FACT_POP_LABEL_FONT_SIZE * 0.55),
+        FACT_POP_MARGIN_V
+        + _line_height(FACT_POP_FONT_SIZE)
+        + _line_height(FACT_POP_LABEL_FONT_SIZE),
     )
     sources_width = int(SOURCES_WRAP_CHARS * SOURCES_FONT_SIZE * 0.55)
     sources_box = (
@@ -181,7 +179,7 @@ def overlay_style_boxes():
         SOURCES_MARGIN_V
         + (1 + 2 * SOURCES_MAX_LISTED) * _line_height(SOURCES_FONT_SIZE),
     )
-    return {"captions": caption_box, "chapter": chapter_box, "sources": sources_box}
+    return {"captions": caption_box, "fact_pop": fact_pop_box, "sources": sources_box}
 
 
 def _boxes_overlap(first, second):
@@ -305,7 +303,7 @@ def species_queries_for(group):
     return queries
 
 
-def build_plan(script, package=None, title=None, mood=None, chapters=None):
+def build_plan(script, package=None, title=None, mood=None):
     """Build the monolith-compatible plan whose scenes are sentence groups."""
     clean = re.sub(r"\s+", " ", str(script or "")).strip()
     if not clean:
@@ -347,14 +345,11 @@ def build_plan(script, package=None, title=None, mood=None, chapters=None):
             "mm20_source_url": group["source_url"],
         })
         cursor += len(group["sentence_numbers"])
-    resolved_chapters = list(chapters or [])
-    chapters_source = "operator" if resolved_chapters else "none"
-    if not resolved_chapters:
-        # MM25: no operator chapters -> derive micro-chapters from the
-        # script structure so the chapter-overlay grammar still applies.
-        resolved_chapters = derive_chapters(scenes, sentences)
-        if resolved_chapters:
-            chapters_source = "auto"
+    # MM32: no chapters are built, derived or accepted here — the user
+    # ordered the chapter furniture out of Fase B entirely (overlays,
+    # auto-derivation and the chapters.json input are all gone). The
+    # plan deliberately carries no "chapters" key, so every downstream
+    # reader (render SFX, QC) sees the feature as absent, not empty.
     resolved_title = (
         str(title or (package or {}).get("title") or "").strip()
         or "The Bigger Picture"
@@ -383,158 +378,14 @@ def build_plan(script, package=None, title=None, mood=None, chapters=None):
         "cta": {"text": COMMENT_CTA, "source": "mm20_operator_prompt"},
         "mood": resolved_mood,
         "scenes": scenes,
-        "chapters": resolved_chapters,
         "mm20": {
             "phase": "produce",
             "sentence_count": len(sentences),
             "sources": sources,
             "fact_check": (package or {}).get("fact_check"),
-            "chapters_source": chapters_source,
         },
     }
     return plan
-
-
-def load_chapters(raw):
-    """Normalise operator-supplied chapter data.
-
-    Accepts a list of {"sentence": n, "title": "..."} (or a {"chapters": [...]}
-    wrapper). Chapters point at sentences, not groups, so footage-stage
-    group merges can never invalidate them.
-    """
-    if raw is None:
-        return []
-    if isinstance(raw, dict):
-        raw = raw.get("chapters") or []
-    chapters = []
-    for item in raw:
-        if not isinstance(item, dict):
-            continue
-        try:
-            sentence = int(item.get("sentence") or item.get("at_sentence") or 0)
-        except (TypeError, ValueError):
-            sentence = 0
-        title = str(item.get("title") or "").strip()
-        if sentence >= 1 and title:
-            chapters.append({"sentence": sentence, "title": title})
-    chapters.sort(key=lambda item: item["sentence"])
-    return chapters
-
-
-_CHAPTER_STOPWORDS = {
-    "the", "a", "an", "and", "or", "but", "of", "to", "in", "on", "at",
-    "is", "are", "was", "were", "it", "its", "that", "this", "these",
-    "those", "with", "from", "by", "as", "can", "could", "would", "has",
-    "have", "had", "not", "no", "so", "if", "when", "than", "then",
-    "into", "over", "under", "about", "after", "before", "their", "they",
-    "them", "we", "you", "he", "she", "his", "her", "our", "your",
-}
-
-
-def _titlecase(text):
-    """Capitalise each word's first letter without mangling apostrophes."""
-    return " ".join(
-        word[:1].upper() + word[1:] for word in str(text).split() if word
-    )
-
-
-_CHAPTER_PRODUCTION_WORDS = {
-    # MM26: staging/production vocabulary. MM25 derived titles from the
-    # raw visual-plan text, so the shipped film's chapters read like
-    # edit notes ("News-style Underwater Giant", "Split-screen Nomura's
-    # Jellyfish"); these words can never carry a title.
-    "news-style", "split-screen", "footage", "clip", "clips", "shot",
-    "shots", "overlay", "lower-third", "graphic", "graphics", "icon",
-    "caption", "captions", "diagram", "animation", "animated", "marker",
-    "screen", "frame", "frames", "camera", "macro", "aerial", "drone",
-    "overhead", "view", "angle", "low-angle", "high-angle", "image",
-    "photo", "photograph", "still", "illustration", "slow-motion",
-    "video", "anatomy", "wide",
-}
-
-
-def _chapter_content_words(text):
-    lowered = str(text).lower().replace("’", "'")
-    return [
-        word
-        for word in re.findall(r"[a-z][a-z'-]{2,}", lowered)
-        if word not in _CHAPTER_STOPWORDS
-        and word not in _CHAPTER_PRODUCTION_WORDS
-    ]
-
-
-def _chapter_title(scene, sentences, start_sentence, end_sentence):
-    """Short chapter title from the chapter's own NARRATION (MM26).
-
-    MM25 took the title from the visual plan's raw text, which is stage
-    direction; the title now comes from the narration's content words —
-    the chapter's opening sentence first (in spoken order), then the
-    chapter's most frequent content words. Returns "" when the chapter
-    has too little real content to title: the overlay then shows the
-    label alone, which beats a production-note title. The ``scene``
-    argument is kept for signature compatibility and no longer read.
-    """
-    opening = ""
-    if 0 < start_sentence <= len(sentences):
-        opening = sentences[start_sentence - 1]
-    opening_words = _chapter_content_words(opening)
-    if len(opening_words) >= 2:
-        return _titlecase(" ".join(opening_words[:3]))
-    counts = {}
-    order = []
-    for sentence in sentences[start_sentence - 1:end_sentence]:
-        for word in _chapter_content_words(sentence):
-            if word not in counts:
-                order.append(word)
-            counts[word] = counts.get(word, 0) + 1
-    ranked = sorted(order, key=lambda word: (-counts[word], order.index(word)))
-    if len(ranked) >= 2:
-        return _titlecase(" ".join(ranked[:2]))
-    return ""
-
-
-def derive_chapters(scenes, sentences):
-    """Auto micro-chapters from the script structure (MM25, ATM rule 6).
-
-    Chapters start on group boundaries after the hook sentence and are
-    spaced evenly over the script, 3-5 of them for a chapterable script.
-    Returns [] for scripts too short to chapter.
-    """
-    total = len(sentences)
-    if total < AUTO_CHAPTER_MIN_SENTENCES or len(scenes) < 2:
-        return []
-    starts = []
-    scene_by_start = {}
-    for scene in scenes:
-        numbers = scene.get("mm20_sentence_numbers") or []
-        # MM26: a chapter never opens on the closing CTA either — its
-        # two sentences ("What would you like to discover next? / Let
-        # us know in the comments!") are not a chapter, and titling one
-        # produced the MM25 film's "Calm Ocean Surface" non-chapter.
-        if numbers and 2 <= numbers[0] <= total - 2:
-            starts.append(numbers[0])
-            scene_by_start[numbers[0]] = scene
-    if len(starts) < 2:
-        return []
-    target = max(3, min(5, round(total / AUTO_CHAPTER_TARGET_SENTENCES)))
-    if len(starts) <= target:
-        chosen = list(starts)
-    else:
-        chosen = []
-        for index in range(target):
-            pick = starts[round(index * (len(starts) - 1) / (target - 1))]
-            if pick not in chosen:
-                chosen.append(pick)
-    chapters = []
-    for index, start in enumerate(chosen):
-        end = chosen[index + 1] - 1 if index + 1 < len(chosen) else total
-        chapters.append({
-            "sentence": start,
-            "title": _chapter_title(
-                scene_by_start.get(start), sentences, start, end
-            ),
-        })
-    return chapters
 
 
 # --------------------------------------------------------------------------
@@ -700,11 +551,11 @@ def _ass_style_lines():
         default_line if line.startswith("Style: Default,") else line
         for line in lines
     ]
-    chapter_line = (
-        f"Style: Chapter,{reference_style.DISPLAY_FONT_FAMILY},"
-        f"{CHAPTER_FONT_SIZE},&H00FFFFFF,&H000000FF,&H00000000,&H64000000,"
+    factpop_line = (
+        f"Style: FactPop,{reference_style.DISPLAY_FONT_FAMILY},"
+        f"{FACT_POP_FONT_SIZE},&H00FFFFFF,&H000000FF,&H00000000,&H64000000,"
         f"-1,0,0,0,100,100,1,0,1,3,1,7,"
-        f"{CHAPTER_MARGIN_L},300,{CHAPTER_MARGIN_V},1"
+        f"{FACT_POP_MARGIN_L},300,{FACT_POP_MARGIN_V},1"
     )
     sources_line = (
         f"Style: Sources,{reference_style.CAPTION_FONT_FAMILY},"
@@ -715,7 +566,7 @@ def _ass_style_lines():
     insert_at = lines.index("[Events]")
     lines[insert_at:insert_at] = [
         reference_style.hook_style_line(main.CAPTION_STYLE),
-        chapter_line,
+        factpop_line,
         sources_line,
     ]
     return lines
@@ -731,12 +582,18 @@ def _wrap_caption_phrase(phrase):
     return wrapped
 
 
-# The render stage shows the hook overlay — the opening question over
-# the best footage — at a fixed window (reference_style.format_hook_event
-# defaults, used by append_hook_caption). MM26: sentence 1's caption is
-# held while the hook shows the same words, instead of duplicating them.
-HOOK_OVERLAY_START = 0.5
-HOOK_OVERLAY_END = 5.4
+# MM32 KINETIC HOOK (style A, the user's pick): the opening question is
+# built phrase by phrase over the best footage — each clause-chunked
+# phrase is its own Oswald event (fade + small rise) inside sentence
+# 1's OWN voice-over window, and the last phrase turns gold. The old
+# fixed [0.5, 5.4] static block is gone; sentence 1's captions are held
+# for exactly its own window, because the hook phrases ARE its chunks
+# shown large (MM26's no-duplication rule, generalised).
+HOOK_BLOCK_CENTER_Y = 820
+HOOK_RISE_PIXELS = 26
+HOOK_FADE_IN_MS = 280
+HOOK_FADE_OUT_MS = 260
+HOOK_RISE_MS = 380
 
 
 # MM31 caption chunking (edit/caption skill + the claude-shorts
@@ -883,16 +740,26 @@ def build_mm20_captions(sentence_word_events):
     lines = _ass_style_lines()
     events = 0
     for sentence_index, sentence_words in enumerate(sentence_word_events):
+        # MM32: the kinetic hook owns sentence 1's own VO window (its
+        # first word to its last), however long the operator's delivery
+        # makes it — the fixed 5.4s window is gone with the static
+        # block it belonged to.
+        hook_end = None
+        if sentence_index == 0 and sentence_words:
+            hook_end = max(
+                float(word["offset"]) + float(word["duration"])
+                for word in sentence_words
+            )
         for group in caption_chunks_for_sentence(sentence_words):
             start = group[0]["offset"]
             end = max(group[-1]["offset"] + group[-1]["duration"], start + 0.70)
-            if sentence_index == 0:
-                # MM26: the hook overlay already shows sentence 1 during
-                # [0.5, 5.4]; a caption group fully inside that window is
-                # dropped, a straddling group starts when the hook fades.
-                if end <= HOOK_OVERLAY_END:
+            if hook_end is not None:
+                # The hook phrases already show sentence 1, large; a
+                # caption group fully inside the window is dropped, a
+                # straddling group starts when the hook ends.
+                if end <= hook_end:
                     continue
-                start = max(start, HOOK_OVERLAY_END)
+                start = max(start, hook_end)
             phrase = " ".join(str(item["text"]) for item in group)
             phrase = reference_style.format_caption_text(
                 phrase, uppercase=main.CAPTION_STYLE["uppercase"]
@@ -911,63 +778,267 @@ def build_mm20_captions(sentence_word_events):
     return events
 
 
-def chapter_overlay_events(plan, sentence_events, total_duration=None):
-    """ASS dialogue lines for the micro-chapter titles (safe-zone overlay).
+def hook_kinetic_events(sentence_word_events):
+    """ASS dialogue lines for the MM32 kinetic hook (style A).
 
-    MM25 applies the reference's two-part chapter grammar (ATM rule 5):
-    a thin, letter-spaced label ("CHAPTER 1", Oswald regular, soft alpha)
-    over a bold Oswald title, fading in and out while the footage keeps
-    playing underneath — never a title card.
-
-    MM26: when the film's total duration is known, a chapter whose
-    window would run into the closing sources plate is shortened to
-    end where the plate begins (or dropped when less than a second
-    would remain) — the MM25 film's final chapter and the sources
-    plate shared the closing seconds. A chapter with an empty title
-    renders as the label alone rather than inventing a title.
+    Sentence 1's clause chunks (the MM31 chunker) become Oswald events
+    that appear one after another inside sentence 1's own VO window:
+    each phrase fades in with a small rise at its first word's offset
+    and stays until the sentence ends, so the question visibly BUILDS
+    over the hook footage; the last phrase is gold. Phrases stack
+    downward from a block centred on HOOK_BLOCK_CENTER_Y, each wrapped
+    with the caption wrap so no line outgrows the frame.
     """
-    import textwrap
-
-    display = reference_style.DISPLAY_FONT_FAMILY
-    fade = int(CHAPTER_SECONDS * 0.18 * 1000)
+    if not sentence_word_events or not sentence_word_events[0]:
+        return []
+    words = sentence_word_events[0]
+    chunks = caption_chunks_for_sentence(words)
+    if not chunks:
+        return []
+    sentence_end = max(
+        float(word["offset"]) + float(word["duration"]) for word in words
+    )
+    font_size = max(40, int(main.CAPTION_STYLE.get("font_size", 66)) - 4)
+    line_height = _line_height(font_size)
+    wrapped_chunks = []
+    for group in chunks:
+        phrase = " ".join(str(item["text"]) for item in group)
+        phrase = reference_style.format_caption_text(
+            phrase, uppercase=main.CAPTION_STYLE["uppercase"]
+        )
+        wrapped = _wrap_caption_lines(phrase) or _wrap_caption_phrase(phrase)
+        wrapped_chunks.append((group, wrapped))
+    total_lines = sum(len(wrapped) for _group, wrapped in wrapped_chunks)
+    block_top = HOOK_BLOCK_CENTER_Y - (total_lines * line_height) // 2
     events = []
-    for number, chapter in enumerate(plan.get("chapters") or [], 1):
-        index = int(chapter["sentence"]) - 1
-        if index < 0 or index >= len(sentence_events):
-            continue
-        start = float(sentence_events[index]["start"])
-        end = start + CHAPTER_SECONDS
-        if total_duration:
-            sources_start = float(total_duration) - SOURCES_SECONDS
-            if start < float(total_duration) and end > sources_start:
-                end = sources_start
-            if end - start < 1.0:
-                continue
-        wrapped = textwrap.wrap(
-            str(chapter.get("title") or "").upper(),
-            width=CHAPTER_WRAP_CHARS,
-            break_long_words=False, break_on_hyphens=False,
-        )[:2]
-        title = r"\N".join(wrapped).replace("{", r"\{").replace("}", r"\}")
-        # One \fad for the whole event (a second tag would override the
-        # first): fade in and out over the same window.
-        label_tag = (
-            r"{\fn" + display
-            + r"\fs" + str(CHAPTER_LABEL_FONT_SIZE)
-            + r"\b0\alpha&H40&\fsp8\fad(" + str(fade) + r"," + str(fade) + r")}"
+    lines_before = 0
+    last_index = len(wrapped_chunks) - 1
+    for index, (group, wrapped) in enumerate(wrapped_chunks):
+        start = max(0.1, float(group[0]["offset"]))
+        y = block_top + lines_before * line_height
+        lines_before += len(wrapped)
+        text = r"\N".join(wrapped)
+        text = text.replace("{", r"\{").replace("}", r"\}")
+        tags = (
+            r"{\an8\move(540," + str(y + HOOK_RISE_PIXELS) + ",540,"
+            + str(y) + ",0," + str(HOOK_RISE_MS) + r")\fad("
+            + str(HOOK_FADE_IN_MS) + "," + str(HOOK_FADE_OUT_MS) + ")"
         )
-        text = f"{label_tag}CHAPTER {number}"
-        if title:
-            title_tag = (
-                r"{\fn" + display
-                + r"\fs" + str(CHAPTER_FONT_SIZE)
-                + r"\b1\alpha&H00&\fsp0}"
-            )
-            text += r"\N" + title_tag + title
+        if index == last_index:
+            tags += r"\c&H" + GOLD_BGR + "&"
+        tags += "}"
         events.append(
-            f"Dialogue: 1,{main.ass_time(start)},{main.ass_time(end)},"
-            f"Chapter,,0,0,0,,{text}"
+            f"Dialogue: 1,{main.ass_time(start)},{main.ass_time(sentence_end)},"
+            f"Hook,,0,0,0,,{tags}{text}"
         )
+    return events
+
+
+def append_hook_events(sentence_word_events):
+    """Append the kinetic hook events to captions.ass. Returns count."""
+    events = hook_kinetic_events(sentence_word_events)
+    if not events:
+        return 0
+    path = main.OUT / "captions.ass"
+    lines = path.read_text(encoding="utf-8").splitlines()
+    lines.extend(events)
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return len(events)
+
+
+# --------------------------------------------------------------------------
+# MM32 FACT POPS: numeric facts from the narration, shown as they are
+# spoken — the chapter overlays' replacement (user order).
+# --------------------------------------------------------------------------
+
+_NUMBER_CORE_WORDS = frozenset({
+    "one", "two", "three", "four", "five", "six", "seven", "eight",
+    "nine", "ten", "eleven", "twelve", "thirteen", "fourteen",
+    "fifteen", "sixteen", "seventeen", "eighteen", "nineteen",
+    "twenty", "thirty", "forty", "fifty", "sixty", "seventy",
+    "eighty", "ninety", "half", "quarter", "twice", "double",
+})
+_NUMBER_SCALE_WORDS = frozenset({
+    "hundred", "thousand", "million", "billion",
+})
+_NUMBER_WORDS = _NUMBER_CORE_WORDS | _NUMBER_SCALE_WORDS
+# Words that can never be part of a fact label: verbs, articles,
+# conjunctions and pronouns end the label instead of joining it.
+_LABEL_STOP_WORDS = frozenset({
+    "a", "an", "the", "are", "is", "was", "were", "have", "has", "had",
+    "can", "could", "will", "would", "shall", "should", "may", "might",
+    "must", "that", "which", "who", "whom", "and", "but", "or", "to",
+    "in", "on", "at", "for", "with", "from", "by", "as", "it", "its",
+    "they", "them", "their", "this", "these", "those", "there", "here",
+    "than", "then", "so", "if", "when", "while", "into", "per", "each",
+    "every", "all", "more", "most", "many", "much", "almost", "nearly",
+    "about", "around", "just", "only", "even", "still", "also", "now",
+    "out", "up", "down", "off", "being", "been", "be", "do", "does",
+    "did", "make", "makes", "made", "take", "takes", "live", "lives",
+    "know", "knows", "known", "found", "called", "keep", "keeps",
+    "become", "becomes", "became", "seem", "seems", "get", "gets",
+})
+_FACT_TOKEN_RE = re.compile(r"\d[\d,]*(?:\.\d+)?%?|[A-Za-z']+")
+
+
+def _fact_in_sentence(sentence):
+    """The first numeric fact in one sentence, or None.
+
+    Returns (number_text, label_text, char_offset): digits as written
+    ("1,500", "90%") or the spoken number words ("half", "five hundred
+    million"), plus up to three label words that follow the number
+    ("species", "years", "of them"). A number WORD only counts with a
+    label — "no one knows" is not a fact — while a bare digit year may
+    stand alone.
+    """
+    tokens = [
+        (match.group(0), match.start(), match.end())
+        for match in _FACT_TOKEN_RE.finditer(str(sentence or ""))
+    ]
+    index = 0
+    while index < len(tokens):
+        token, start, _end = tokens[index]
+        if token[0].isdigit():
+            number, label_from = token, index + 1
+        elif token.lower() in _NUMBER_WORDS:
+            run = [token]
+            cursor = index + 1
+            while (
+                cursor < len(tokens)
+                and tokens[cursor][0].lower() in _NUMBER_WORDS
+                and len(run) < 4
+            ):
+                run.append(tokens[cursor][0])
+                cursor += 1
+            lowered = [word.lower() for word in run]
+            has_core = any(word in _NUMBER_CORE_WORDS for word in lowered)
+            has_scale = any(word in _NUMBER_SCALE_WORDS for word in lowered)
+            preceded = (
+                index > 0 and tokens[index - 1][0].lower() in ("a", "an")
+            )
+            if not has_core and not (has_scale and preceded):
+                index = cursor
+                continue
+            number, label_from = " ".join(run), cursor
+        else:
+            index += 1
+            continue
+        label_words = []
+        if (
+            label_from < len(tokens)
+            and tokens[label_from][0].lower() == "of"
+        ):
+            # Partitive label: "half of them", "a quarter of all ants"
+            # — the "of ..." phrase IS the label, two words exactly.
+            label_words.append(tokens[label_from][0])
+            if (
+                label_from + 1 < len(tokens)
+                and tokens[label_from + 1][0][0].isalpha()
+            ):
+                label_words.append(tokens[label_from + 1][0])
+        else:
+            cursor = label_from
+            while cursor < len(tokens) and len(label_words) < 3:
+                word, _wstart, wend = tokens[cursor]
+                if (
+                    not word[0].isalpha()
+                    or word.lower() in _LABEL_STOP_WORDS
+                    or word.lower() == "of"
+                ):
+                    break
+                label_words.append(word)
+                cursor += 1
+                # A clause-ending punctuation right after the word
+                # closes the label ("260 species, all drifting..."
+                # -> "species").
+                following = str(sentence)[wend:wend + 1]
+                if following in ",.;:!?":
+                    break
+        label = " ".join(label_words)
+        if not token[0].isdigit() and not label:
+            index = label_from
+            continue
+        return number, label, start
+    return None
+
+
+def detect_fact_pops(sentences, sentence_events):
+    """Fact pops for a film: at most FACT_POP_MAX_PER_FILM, spaced out.
+
+    One pop per sentence at most, never on the hook sentence (the
+    kinetic hook owns it), at least FACT_POP_MIN_SENTENCE_DISTANCE
+    sentence indexes apart, in spoken order. Each pop's moment is the
+    fact's proportional position inside its sentence's VO window.
+    """
+    pops = []
+    last_sentence = None
+    for index, sentence in enumerate(sentences, 1):
+        if len(pops) >= FACT_POP_MAX_PER_FILM:
+            break
+        if index == 1 or index > len(sentence_events):
+            continue
+        if (
+            last_sentence is not None
+            and index - last_sentence < FACT_POP_MIN_SENTENCE_DISTANCE
+        ):
+            continue
+        found = _fact_in_sentence(sentence)
+        if not found:
+            continue
+        number, label, offset = found
+        text = (number + " " + label).strip()
+        if any(pop["text"].lower() == text.lower() for pop in pops):
+            continue
+        event = sentence_events[index - 1]
+        start = float(event["start"])
+        end = float(event["end"])
+        fraction = offset / max(1, len(str(sentence)))
+        pops.append({
+            "sentence": index,
+            "number": number,
+            "label": label,
+            "text": text,
+            "at": round(start + fraction * max(0.0, end - start), 3),
+        })
+        last_sentence = index
+    return pops
+
+
+def fact_pop_events(plan):
+    """ASS dialogue lines for the plan's fact pops (MM32).
+
+    Kinetic in the hook's grammar, two stages: the number lands first
+    (Oswald, gold), its label follows FACT_POP_LABEL_DELAY later
+    (smaller, white, letterspaced); both hold until the pop ends.
+    """
+    events = []
+    label_y = FACT_POP_MARGIN_V + _line_height(FACT_POP_FONT_SIZE) + 4
+    for pop in plan.get("fact_pops") or []:
+        at = float(pop["at"])
+        end = at + FACT_POP_SECONDS
+        number = str(pop["number"]).upper()
+        number = number.replace("{", r"\{").replace("}", r"\}")
+        number_tags = (
+            r"{\an7\pos(" + str(FACT_POP_MARGIN_L) + ","
+            + str(FACT_POP_MARGIN_V) + r")\fad(180,250)\c&H"
+            + GOLD_BGR + "&}"
+        )
+        events.append(
+            f"Dialogue: 1,{main.ass_time(at)},{main.ass_time(end)},"
+            f"FactPop,,0,0,0,,{number_tags}{number}"
+        )
+        label = str(pop.get("label") or "").upper()
+        if label:
+            label = label.replace("{", r"\{").replace("}", r"\}")
+            label_tags = (
+                r"{\an7\pos(" + str(FACT_POP_MARGIN_L) + ","
+                + str(label_y) + r")\fad(180,250)\fs"
+                + str(FACT_POP_LABEL_FONT_SIZE) + r"\fsp6\c&HFFFFFF&}"
+            )
+            events.append(
+                f"Dialogue: 1,{main.ass_time(at + FACT_POP_LABEL_DELAY)},"
+                f"{main.ass_time(end)},FactPop,,0,0,0,,{label_tags}{label}"
+            )
     return events
 
 
@@ -1005,16 +1076,20 @@ def sources_overlay_event(plan, total_duration):
 
 
 def append_overlay_events(plan, sentence_events, total_duration):
-    """Append chapter + sources overlays to captions.ass. Returns counts."""
+    """Append fact-pop + sources overlays to captions.ass. Returns counts."""
     path = main.OUT / "captions.ass"
     lines = path.read_text(encoding="utf-8").splitlines()
-    chapters = chapter_overlay_events(plan, sentence_events, total_duration)
-    lines.extend(chapters)
+    facts = fact_pop_events(plan)
+    lines.extend(facts)
     sources_event = sources_overlay_event(plan, total_duration)
     if sources_event:
         lines.append(sources_event)
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    return {"chapters": len(chapters), "sources_frame": bool(sources_event)}
+    return {
+        "fact_pops": len(plan.get("fact_pops") or []),
+        "fact_pop_events": len(facts),
+        "sources_frame": bool(sources_event),
+    }
 
 
 def _write_vo_reports(script, sentence_events, total_duration, voice_info):
@@ -1108,6 +1183,7 @@ def build_vo_timeline(script, user_audio=None):
             "model": f"Groq Whisper {WHISPER_MODEL} (alignment only)",
         }
         caption_events = build_mm20_captions(sentence_word_events)
+        voice_info["hook_events"] = append_hook_events(sentence_word_events)
         _write_vo_reports(script, sentence_events, total_duration, voice_info)
         print(
             f"User voice-over aligned: {total_duration:.2f}s, "
@@ -1176,6 +1252,7 @@ def build_vo_timeline(script, user_audio=None):
     ])
     main.validate_voice_audio(main.OUT / "voiceover.wav", total_duration)
     caption_events = build_mm20_captions(sentence_word_events)
+    voice_info["hook_events"] = append_hook_events(sentence_word_events)
     _write_vo_reports(script, sentence_events, total_duration, voice_info)
     print(
         f"VO timeline ready: {total_duration:.2f}s via {voice_info['provider']}, "
@@ -1486,13 +1563,40 @@ def mm20_quality_gates(plan, captions_path):
         "closing sources plate is in the cut" if has_sources_frame
         else "no sources plate (no sources recorded on the plan)",
     )
-    chapters = plan.get("chapters") or []
-    if chapters:
-        found = captions_text.count(",Chapter,")
+    # MM32 FACT POPS: when the plan carries pops, the cut must carry
+    # their events (number + label = two events per pop).
+    fact_pops = plan.get("fact_pops") or []
+    if fact_pops:
+        found = captions_text.count(",FactPop,")
+        expected = sum(
+            2 if pop.get("label") else 1 for pop in fact_pops
+        )
         add(
-            "mm20_chapter_overlays_present",
-            "pass" if found >= len(chapters) else "warn",
-            f"{found}/{len(chapters)} chapter overlays in the cut",
+            "mm20_fact_pops_present",
+            "pass" if found >= expected else "warn",
+            f"{found}/{expected} fact-pop events in the cut for "
+            f"{len(fact_pops)} pop(s): "
+            + ", ".join(str(pop.get("text")) for pop in fact_pops),
+        )
+    # MM32 MOTION GRAMMAR: the edit plan's shots ride on the plan after
+    # the render (run_produce_phase loads edit_plan.json). The variety
+    # is a metric; an adjacent repeat is a hard FAIL — the grammar's
+    # one unforgivable sin is the same move twice in a row.
+    edit_shots = plan.get("edit_shots") or []
+    move_variety = None
+    adjacent_repeats = None
+    if edit_shots:
+        moves = [str(shot.get("motion") or "") for shot in edit_shots]
+        move_variety = len({move for move in moves if move})
+        adjacent_repeats = sum(
+            1 for first, second in zip(moves, moves[1:]) if first == second
+        )
+        add(
+            "mm20_adjacent_move_repeat",
+            "fail" if adjacent_repeats else "pass",
+            f"{adjacent_repeats} adjacent shot pair(s) repeat a camera "
+            f"move; {move_variety} distinct move(s) across "
+            f"{len(moves)} shot(s)",
         )
     # MM26: the same clip in two neighbouring groups — via the reuse
     # fallback, the hook swap, or a forced adjacent borrow — is an
@@ -1533,6 +1637,13 @@ def mm20_quality_gates(plan, captions_path):
         "sentence_verified": relevant,
         "hook_swap_sentences": swapped_sentences,
         "code_visual_groups": code_visual_scenes,
+        # MM32: fact pops and motion grammar, reported as facts.
+        "fact_pops": {
+            "count": len(fact_pops),
+            "texts": [str(pop.get("text")) for pop in fact_pops],
+        },
+        "move_variety": move_variety,
+        "adjacent_move_repeats": adjacent_repeats,
     }
     return {"checks": checks, "summary": summary}
 
@@ -1553,7 +1664,7 @@ def music_for_mood(mood):
 
 
 def run_produce_phase(script, out_dir, package=None, user_audio=None,
-                      chapters=None, title=None, mood=None):
+                      title=None, mood=None):
     """Run Fase B end to end inside ``out_dir``. Returns the produce report."""
     work = Path(out_dir)
     work.mkdir(parents=True, exist_ok=True)
@@ -1562,7 +1673,6 @@ def run_produce_phase(script, out_dir, package=None, user_audio=None,
     try:
         plan = build_plan(
             script, package=package, title=title, mood=mood,
-            chapters=load_chapters(chapters),
         )
         Path("plan.json").write_text(
             json.dumps(plan, indent=2, ensure_ascii=False), encoding="utf-8"
@@ -1573,6 +1683,11 @@ def run_produce_phase(script, out_dir, package=None, user_audio=None,
             plan["script"], user_audio=user_audio
         )
         main.finish_pipeline_stage()
+        # MM32: when the kinetic hook events were written into the
+        # captions, the render must NOT add the monolith's static hook
+        # block on top of them.
+        if voice_info.get("hook_events"):
+            plan.setdefault("mm20", {})["kinetic_hook"] = True
 
         main.start_pipeline_stage("mm20_footage_per_sentence")
         main.fetch_footage(plan)
@@ -1591,13 +1706,20 @@ def run_produce_phase(script, out_dir, package=None, user_audio=None,
         main.finish_pipeline_stage()
 
         spans = main.scene_durations(plan, sentence_events, total_duration)
+        # MM32 FACT POPS: detected from the script's own sentences and
+        # timed against the real VO windows; the render reads them off
+        # the plan for the fact_hit SFX cues.
+        plan["fact_pops"] = detect_fact_pops(
+            script_module.split_script_sentences(plan["script"]),
+            sentence_events,
+        )
         overlays = append_overlay_events(plan, sentence_events, total_duration)
 
         track_path, track_provenance = music_for_mood(plan.get("mood"))
         if track_path:
             os.environ["MM20_MUSIC_FILE"] = str(track_path.resolve())
-        # MM31: the closing sting lands on the sources card; render()
-        # derives the chapter hits itself from the plan's chapters.
+        # MM31: the closing sting lands on the sources card; MM32:
+        # render() derives the soft fact_hit cues from plan["fact_pops"].
         plan["sfx_cues"] = {
             "closing_start": max(0.0, float(total_duration) - SOURCES_SECONDS)
         }
@@ -1624,6 +1746,19 @@ def run_produce_phase(script, out_dir, package=None, user_audio=None,
             except (OSError, ValueError):
                 sfx_events = []
         plan["sfx_events"] = sfx_events
+
+        # MM32: the motion-grammar gates judge the edit the render
+        # actually planned, so its shots are loaded back onto the plan.
+        edit_plan_path = main.OUT / "edit_plan.json"
+        if edit_plan_path.is_file():
+            try:
+                edit_plan = json.loads(
+                    edit_plan_path.read_text(encoding="utf-8")
+                )
+                plan["edit_shots"] = edit_plan.get("shots") or []
+                plan["edit_summary"] = edit_plan.get("summary") or {}
+            except (OSError, ValueError):
+                pass
 
         timeline = timeline_module.build_timeline(
             plan, spans, sentence_events, total_duration,
@@ -1704,6 +1839,17 @@ def run_produce_phase(script, out_dir, package=None, user_audio=None,
             "stills": stills,
             "merged_groups": merges,
             "hook_swap": hook_swap,
+            "hook": {
+                "style": "kinetic" if voice_info.get("hook_events")
+                else "static",
+                "events": int(voice_info.get("hook_events") or 0),
+            },
+            "fact_pops": {
+                "count": len(plan.get("fact_pops") or []),
+                "texts": [
+                    pop.get("text") for pop in plan.get("fact_pops") or []
+                ],
+            },
             "overlays": overlays,
             "qc_status": qc_report["status"],
             "quality_status": qc_report["quality_status"],
@@ -1732,8 +1878,6 @@ def main_cli(argv=None):
                         help="draft_package.json from Fase A (sources/visual plan).")
     parser.add_argument("--voiceover",
                         help="Operator VO recording; without it TTS is generated.")
-    parser.add_argument("--chapters",
-                        help="JSON file: [{sentence, title}] micro-chapters.")
     parser.add_argument("--title")
     parser.add_argument("--mood")
     parser.add_argument("--out", default="output/produce")
@@ -1743,13 +1887,9 @@ def main_cli(argv=None):
         json.loads(Path(args.package).read_text(encoding="utf-8"))
         if args.package else None
     )
-    chapters = (
-        json.loads(Path(args.chapters).read_text(encoding="utf-8"))
-        if args.chapters else None
-    )
     run_produce_phase(
         script, args.out, package=package, user_audio=args.voiceover,
-        chapters=chapters, title=args.title, mood=args.mood,
+        title=args.title, mood=args.mood,
     )
     return 0
 

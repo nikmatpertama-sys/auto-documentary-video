@@ -285,24 +285,27 @@ class OverlayGeometryTests(unittest.TestCase):
 
     def test_the_mm25_geometry_would_be_caught(self):
         boxes = dict(produce.overlay_style_boxes())
-        x0, _y0, x1, _y1 = boxes["chapter"]
-        # The MM25 chapter band: MarginV 1152, ending at y=1326 — inside
-        # the caption band (1154-1300) yet inside the safe zone.
-        boxes["chapter"] = (x0, 1152, x1, 1326)
+        x0, _y0, x1, _y1 = boxes["fact_pop"]
+        # The MM25 chapter band failure mode, replayed on the MM32
+        # fact-pop box: MarginV 1152, ending at y=1326 — inside the
+        # caption band (1154-1300) yet inside the safe zone.
+        boxes["fact_pop"] = (x0, 1152, x1, 1326)
         problems = produce.overlay_overlap_problems(boxes)
-        self.assertTrue(any("chapter" in p for p in problems), problems)
+        self.assertTrue(any("fact_pop" in p for p in problems), problems)
         self.assertTrue(
-            any("chapter" in p for p in produce.safe_zone_problems(boxes))
+            any("fact_pop" in p for p in produce.safe_zone_problems(boxes))
         )
 
-    def test_chapter_band_ends_above_the_caption_band(self):
+    def test_fact_pop_band_ends_above_the_caption_band(self):
         boxes = produce.overlay_style_boxes()
-        self.assertLess(boxes["chapter"][3], boxes["captions"][1])
-        self.assertLess(boxes["sources"][3], boxes["chapter"][1])
+        self.assertLess(boxes["fact_pop"][3], boxes["captions"][1])
+        self.assertLess(boxes["sources"][3], boxes["fact_pop"][1])
 
 
 class HookCaptionHoldTests(unittest.TestCase):
-    """Fix 5(b): sentence 1 is not captioned while the hook shows it."""
+    """Fix 5(b), MM32 form: sentence 1 is not captioned while the hook
+    shows it — and the hook window is now sentence 1's OWN VO window,
+    not the old fixed [0.5, 5.4] of the static block."""
 
     def _word_events(self):
         def marks(words, start, step=0.5):
@@ -310,13 +313,11 @@ class HookCaptionHoldTests(unittest.TestCase):
                 {"text": word, "offset": start + i * step, "duration": 0.4}
                 for i, word in enumerate(words)
             ]
-        sentence1 = marks(
-            [f"w{i}" for i in range(14)], produce.HOOK_OVERLAY_START
-        )
+        sentence1 = marks([f"w{i}" for i in range(14)], 0.5)
         sentence2 = marks(["alpha", "beta", "gamma"], 8.0)
         return [sentence1, sentence2]
 
-    def test_sentence_one_caption_waits_for_the_hook(self):
+    def test_sentence_one_has_no_default_caption_at_all(self):
         import tempfile
         from pathlib import Path
         from unittest import mock
@@ -332,31 +333,27 @@ class HookCaptionHoldTests(unittest.TestCase):
         ]
         self.assertEqual(count, len(dialogue))
         starts = [line.split(",")[1] for line in dialogue]
-        # No caption starts inside the hook window.
-        self.assertTrue(
-            all(s >= main.ass_time(produce.HOOK_OVERLAY_END) for s in starts),
-            starts,
-        )
-        # The straddling group of sentence 1 is clamped to the hook end,
-        # and sentence 2 is captioned normally.
-        self.assertIn(main.ass_time(produce.HOOK_OVERLAY_END), starts)
-        self.assertIn(main.ass_time(8.0), starts)
+        # Sentence 1 spans [0.5, 7.4]; every Default caption belongs to
+        # sentence 2 — the kinetic hook phrases carry sentence 1.
+        self.assertEqual(starts, [main.ass_time(8.0)])
 
 
-class ChapterTitleTests(unittest.TestCase):
-    """Fix 5(c) + the sources-window clamp of fix 5(a)."""
+class ChapterRemovalTests(unittest.TestCase):
+    """MM32: chapters are REMOVED from Fase B (user order — "gada yg
+    nyuruh"). These tests pin the removal itself: no derivation, no
+    operator input path, no overlay events, no plan key."""
 
-    def test_titles_come_from_narration_not_stage_directions(self):
+    def test_build_plan_carries_no_chapters(self):
         sentences = [
             "What if a giant jellyfish as large as a bus could drift "
             "through the deep sea?",
             "According to detikInet, scientists filmed a giant jellyfish "
             "pulsing in deep water near Argentina in early February.",
             "But size is only the first surprise.",
-            "Lion’s mane jellyfish can reach a body length of 36 "
+            "Lion's mane jellyfish can reach a body length of 36 "
             "meters, according to IDN Times.",
             "Their tentacles can sting.",
-            "Another giant, Nomura’s jellyfish can grow as large as an "
+            "Another giant, Nomura's jellyfish can grow as large as an "
             "adult human.",
         ] + script.split_script_sentences(script.COMMENT_CTA)
         package = {
@@ -375,59 +372,36 @@ class ChapterTitleTests(unittest.TestCase):
             ],
             "fact_check": {"status": "pass"},
         }
-        script_text = " ".join(sentences)
-        plan = produce.build_plan(script_text, package=package)
-        chapters = plan["chapters"]
-        self.assertTrue(chapters)
-        titles = [chapter["title"] for chapter in chapters]
-        self.assertIn("Lion's Mane Jellyfish", titles)
-        for title in titles:
-            for word in ("news-style", "split-screen", "footage", "clip",
-                         "shot", "overlay", "close-up", "graphic"):
-                self.assertNotIn(word, title.lower())
-        # No chapter opens on the closing CTA sentences.
-        self.assertTrue(
-            all(ch["sentence"] <= len(sentences) - 2 for ch in chapters)
-        )
+        plan = produce.build_plan(" ".join(sentences), package=package)
+        self.assertNotIn("chapters", plan)
+        self.assertNotIn("chapters_source", plan["mm20"])
+        # The build_plan signature no longer accepts chapters either.
+        with self.assertRaises(TypeError):
+            produce.build_plan("x", chapters=[])
 
-    def test_unttitleable_chapter_renders_label_only(self):
-        plan = {"chapters": [{"sentence": 2, "title": ""}]}
-        events = [
-            {"start": i * 5.0, "end": i * 5.0 + 4.0, "text": "x"}
-            for i in range(4)
-        ]
-        lines = produce.chapter_overlay_events(plan, events)
-        self.assertEqual(len(lines), 1)
-        self.assertIn("CHAPTER 1", lines[0])
-        self.assertNotIn(r"\N", lines[0].split(",,", 1)[-1])
+    def test_chapter_machinery_is_gone_from_produce(self):
+        for name in ("load_chapters", "derive_chapters",
+                     "chapter_overlay_events"):
+            self.assertFalse(hasattr(produce, name), name)
+        self.assertFalse(hasattr(produce, "CHAPTER_FONT_SIZE"))
 
-    def test_chapter_is_clamped_before_the_sources_plate(self):
-        plan = {"chapters": [{"sentence": 3, "title": "The Deep"}]}
-        events = [
-            {"start": i * 16.0, "end": i * 16.0 + 4.0, "text": "x"}
-            for i in range(4)
-        ]
-        # Chapter starts at 32.0; film is 36.0 long, so the sources
-        # plate owns [33.0, 36.0] and the chapter must end at 33.0.
-        lines = produce.chapter_overlay_events(
-            plan, events, total_duration=36.0
-        )
-        self.assertEqual(len(lines), 1)
-        self.assertIn(main.ass_time(33.0), lines[0])
-        # Without the duration the MM25 behaviour (full 3.2s) remains.
-        lines = produce.chapter_overlay_events(plan, events)
-        self.assertIn(main.ass_time(35.2), lines[0])
-
-    def test_chapter_inside_the_sources_window_is_dropped(self):
-        plan = {"chapters": [{"sentence": 4, "title": "Too Late"}]}
-        events = [
-            {"start": i * 16.0, "end": i * 16.0 + 4.0, "text": "x"}
-            for i in range(4)
-        ]
-        lines = produce.chapter_overlay_events(
-            plan, events, total_duration=50.0
-        )
-        self.assertEqual(lines, [])
+    def test_append_overlay_events_emits_no_chapter_lines(self):
+        import tempfile
+        from pathlib import Path
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as tmp:
+            with mock.patch.object(main, "OUT", Path(tmp)):
+                (Path(tmp) / "captions.ass").write_text(
+                    "[Events]\n", encoding="utf-8"
+                )
+                plan = {"mm20": {"sources": []}, "fact_pops": []}
+                events = [{"start": 0.0, "end": 4.0, "text": "x"}]
+                counts = produce.append_overlay_events(plan, events, 30.0)
+                text = (Path(tmp) / "captions.ass").read_text(
+                    encoding="utf-8"
+                )
+        self.assertNotIn(",Chapter,", text)
+        self.assertNotIn("chapters", counts)
 
 
 def _still_probe(width, height):

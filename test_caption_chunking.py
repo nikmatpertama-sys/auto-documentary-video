@@ -90,17 +90,26 @@ class CaptionFileTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp_dir, \
                 mock.patch.object(main, "OUT", Path(temp_dir)):
             count = produce.build_mm20_captions(sentence_words)
+            # MM32: build_vo_timeline appends the kinetic hook events
+            # (sentence 1's chunks, shown large) right after the
+            # captions; mirror that real sequence here.
+            hook_count = produce.append_hook_events(sentence_words)
             ass = (Path(temp_dir) / "captions.ass").read_text(encoding="utf-8")
-        self.assertEqual(count, ass.count("Dialogue:"))
-        self.assertGreaterEqual(count, 2)
-        for line in ass.splitlines():
-            if line.startswith("Dialogue:"):
-                text = line.rsplit(",", 1)[-1]
-                self.assertLessEqual(text.count(r"\N") + 1, 2, line)
-                for part in text.split(r"\N"):
-                    self.assertLessEqual(
-                        len(part), produce.CAPTION_LINE_CHARS, line
-                    )
+        dialogue = [
+            line for line in ass.splitlines() if line.startswith("Dialogue:")
+        ]
+        self.assertEqual(count + hook_count, len(dialogue))
+        self.assertGreater(hook_count, 0)
+        self.assertGreaterEqual(count, 1)
+        for line in dialogue:
+            if ",Default," not in line:
+                continue  # hook phrases carry override tags; see test_kinetic_hook
+            text = line.rsplit(",", 1)[-1]
+            self.assertLessEqual(text.count(r"\N") + 1, 2, line)
+            for part in text.split(r"\N"):
+                self.assertLessEqual(
+                    len(part), produce.CAPTION_LINE_CHARS, line
+                )
 
 
 if __name__ == "__main__":

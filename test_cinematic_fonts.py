@@ -60,7 +60,10 @@ class AssStyleFontTests(unittest.TestCase):
             if line.startswith("Style: "):
                 by_name[line.split(",", 1)[0]] = line
         self.assertIn(",Inter,", by_name["Style: Default"])
-        self.assertIn(",Oswald,", by_name["Style: Chapter"])
+        # MM32: the Chapter style is gone with the chapters; its
+        # replacement, the FactPop style, is the Oswald display face.
+        self.assertIn(",Oswald,", by_name["Style: FactPop"])
+        self.assertNotIn("Style: Chapter", by_name)
         self.assertIn(",Inter,", by_name["Style: Sources"])
         for line in by_name.values():
             self.assertNotIn("DejaVu", line)
@@ -106,7 +109,8 @@ class CaptionWeightTests(unittest.TestCase):
                 by_name[line.split(",", 1)[0]] = line
         self.assertEqual(_bold_field(by_name["Style: Default"]), "0")
         self.assertEqual(_bold_field(by_name["Style: Sources"]), "0")
-        self.assertEqual(_bold_field(by_name["Style: Chapter"]), "-1")
+        # MM32: FactPop inherits the display styles' bold weight.
+        self.assertEqual(_bold_field(by_name["Style: FactPop"]), "-1")
         hook_name = "Style: " + reference_style.HOOK_STYLE_NAME
         self.assertEqual(_bold_field(by_name[hook_name]), "-1")
 
