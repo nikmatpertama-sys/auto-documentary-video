@@ -1109,6 +1109,7 @@ def run_produce_phase(script, out_dir, package=None, user_audio=None,
             output_dir=str(main.OUT),
             sample_interval=main.QC_SAMPLE_INTERVAL_SECONDS,
             closing_cta_text=COMMENT_CTA,
+            min_duration=MM20_MIN_VIDEO_DURATION,
         )
         gates = mm20_quality_gates(plan, main.OUT / "captions.ass")
         qc_report["mm20"] = gates

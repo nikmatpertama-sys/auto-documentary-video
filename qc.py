@@ -423,6 +423,7 @@ def run_qc(
     sample_interval=SAMPLE_INTERVAL_SECONDS,
     key_timestamps=None,
     closing_cta_text=None,
+    min_duration=None,
 ):
     """Evaluate the finished file. Critical problems raise RuntimeError."""
     media = probe_media(final_path)
@@ -455,10 +456,14 @@ def run_qc(
         media["width"] == EXPECTED_WIDTH and media["height"] == EXPECTED_HEIGHT,
         f"{media['width']}x{media['height']}",
     )
+    # min_duration defaults to the monolith format floor. Fase B (MM20)
+    # passes its own floor: the operator approved the script's length at
+    # the human checkpoint, so QC must not re-impose the 70s minimum.
+    floor = MIN_DURATION if min_duration is None else float(min_duration)
     add(
-        "duration_minimum_70s",
-        media["duration"] >= MIN_DURATION - 0.05,
-        f"{media['duration']:.2f}s (minimum {MIN_DURATION:.0f}s)",
+        f"duration_minimum_{floor:.0f}s",
+        media["duration"] >= floor - 0.05,
+        f"{media['duration']:.2f}s (minimum {floor:.0f}s)",
     )
     add(
         "duration_follows_voice_over",
