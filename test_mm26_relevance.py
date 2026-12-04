@@ -270,5 +270,131 @@ class PortraitDominanceGateTests(unittest.TestCase):
         self.assertGreaterEqual(main.VISION_MIN_CONFIDENCE, 0.72)
 
 
+def _fake_info(width=1280, height=720, duration=30.0):
+    return {
+        "duration": duration,
+        "width": width,
+        "height": height,
+        "window": (0.0, duration),
+        "segments": [(0.0, duration)],
+    }
+
+
+def _panel_world(count=5):
+    scenes = []
+    for index in range(count):
+        scenes.append({
+            "narration": "n",
+            "media_file": f"clip{index + 1}.mp4",
+            "visual_type": "footage",
+            "visual_query": f"subject {index + 1}",
+            "visual_verification": {"status": "approved", "confidence": 0.9},
+            "mm20_sentence_numbers": [index + 1],
+            "sentence_start": index,
+        })
+    events = [
+        {"start": i * 4.0, "end": i * 4.0 + 3.5, "text": "s"}
+        for i in range(count)
+    ]
+    spans = [(i * 4.0, i * 4.0 + 4.0, 4.0) for i in range(count)]
+    infos = {scene["media_file"]: _fake_info() for scene in scenes}
+    return scenes, spans, events, infos
+
+
+class PanelDonorWorthinessTests(unittest.TestCase):
+    """Fix 4 + the donor half of fix 7."""
+
+    def test_donor_failing_host_verification_never_joins_the_stack(self):
+        scenes, spans, events, infos = _panel_world(4)
+
+        def verify(donor, host):
+            # clip3 is a portrait/hydra-style mismatch for every host.
+            return donor["media_file"] != "clip3.mp4", 0.9
+
+        plan = {"scenes": scenes, "mm20": {"sentence_count": 4}}
+        records = produce.assign_panel_layouts(
+            plan, spans, events,
+            probe=lambda path: infos[path], verify=verify,
+        )
+        for record in records:
+            self.assertNotIn(3, record["donors"])
+
+    def test_group_without_two_worthy_donors_stays_full_frame(self):
+        scenes, spans, events, infos = _panel_world(3)
+
+        def verify(donor, host):
+            return False, 0.1  # nothing is on-topic for any host
+
+        plan = {"scenes": scenes, "mm20": {"sentence_count": 3}}
+        records = produce.assign_panel_layouts(
+            plan, spans, events,
+            probe=lambda path: infos[path], verify=verify,
+        )
+        self.assertEqual(records, [])
+        self.assertFalse(any("mm20_panels" in s for s in scenes))
+
+    def test_thin_confidence_donor_is_skipped(self):
+        scenes, spans, events, infos = _panel_world(4)
+
+        def verify(donor, host):
+            if donor["media_file"] == "clip4.mp4":
+                return True, 0.60  # below VISION_MIN_CONFIDENCE
+            return True, 0.9
+
+        plan = {"scenes": scenes, "mm20": {"sentence_count": 4}}
+        records = produce.assign_panel_layouts(
+            plan, spans, events,
+            probe=lambda path: infos[path], verify=verify,
+        )
+        for record in records:
+            self.assertNotIn(4, record["donors"])
+
+    def test_verdicts_are_cached_per_clip_and_host(self):
+        scenes, spans, events, infos = _panel_world(5)
+        calls = []
+
+        def verify(donor, host):
+            calls.append((donor["media_file"], host["visual_query"]))
+            return True, 0.9
+
+        plan = {"scenes": scenes, "mm20": {"sentence_count": 5}}
+        produce.assign_panel_layouts(
+            plan, spans, events,
+            probe=lambda path: infos[path], verify=verify,
+        )
+        self.assertEqual(len(calls), len(set(calls)))
+
+    def test_non_adjacent_donors_are_preferred(self):
+        scenes, spans, events, infos = _panel_world(5)
+        plan = {"scenes": scenes, "mm20": {"sentence_count": 5}}
+        records = produce.assign_panel_layouts(
+            plan, spans, events, probe=lambda path: infos[path]
+        )
+        first = next(r for r in records if r["scene"] == 1)
+        # Scenes 3 and 4 are non-adjacent to scene 1 and both qualify,
+        # so the neighbouring scene 2 must not be needed.
+        self.assertEqual(first["donors"], [1, 3, 4])
+        self.assertFalse(first["adjacent_donor"])
+
+    def test_forced_adjacent_donor_is_recorded_and_warns_in_qc(self):
+        scenes, spans, events, infos = _panel_world(3)
+        plan = {"scenes": scenes, "mm20": {"sentence_count": 3}}
+        records = produce.assign_panel_layouts(
+            plan, spans, events, probe=lambda path: infos[path]
+        )
+        self.assertTrue(records)
+        self.assertTrue(any(r["adjacent_donor"] for r in records))
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as tmp:
+            captions = Path(tmp) / "captions.ass"
+            captions.write_text("", encoding="utf-8")
+            gates = produce.mm20_quality_gates(plan, captions)
+        checks = {c["check"]: c for c in gates["checks"]}
+        panel = checks["mm20_panel_layout_coverage"]
+        self.assertEqual(panel["status"], "warn")
+        self.assertIn("neighbouring", panel["detail"])
+
+
 if __name__ == "__main__":
     unittest.main()

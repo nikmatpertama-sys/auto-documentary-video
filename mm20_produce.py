@@ -1159,7 +1159,8 @@ def _panel_clip_for(scene, info, active_seconds):
     }
 
 
-def assign_panel_layouts(plan, spans, sentence_events, probe=None):
+def assign_panel_layouts(plan, spans, sentence_events, probe=None,
+                         verify=None):
     """Give landscape groups a 3-panel stack when verified donors allow.
 
     Pool order per group: its own verified clip as panel 0, then the
@@ -1171,10 +1172,31 @@ def assign_panel_layouts(plan, spans, sentence_events, probe=None):
     three distinct, feasible clips keeps the normal full-frame edit.
     Returns the layout records; they are also stored on the plan so the
     QC gate and the copyright audit can see exactly what was stacked.
+
+    MM26 worthiness rules: when ``verify`` is given — a callable
+    (donor_scene, host_scene) -> (relevant, confidence) — every donor
+    must ALSO pass vision against the host group's own intent. A clip
+    verified for its own scene is not automatically on-topic inside a
+    neighbour's stack: the MM25 run stacked a bearded man's portrait
+    and a hydra microscopy clip as donors. Verdicts are cached per
+    (clip, host query). Donors also come from non-adjacent groups
+    first — the same clip must not appear in two neighbouring groups —
+    so an adjacent donor is used only when nothing else qualifies, and
+    the record then carries ``adjacent_donor`` for QC to surface.
     """
     probe = probe or main.edit_probe
     scenes = plan.get("scenes") or []
     infos = {}
+    verdict_cache = {}
+
+    def donor_verdict(candidate, host_index):
+        key = (
+            str(scenes[candidate].get("media_file") or ""),
+            str(scenes[host_index].get("visual_query") or ""),
+        )
+        if key not in verdict_cache:
+            verdict_cache[key] = verify(scenes[candidate], scenes[host_index])
+        return verdict_cache[key]
 
     def info_for(index):
         if index not in infos:
@@ -1224,6 +1246,12 @@ def assign_panel_layouts(plan, spans, sentence_events, probe=None):
                 if 0 <= candidate < len(scenes):
                     neighbours.append(candidate)
         neighbours.sort(key=lambda c: 0 if is_landscape(c) else 1)
+        # MM26: non-adjacent groups donate first; the immediate
+        # neighbours are the last resort (same clip in two neighbouring
+        # groups reads as a repeated scene).
+        neighbours.sort(key=lambda c: 0 if abs(c - index) > 1 else 1)
+        donor_verdicts = []
+        used_adjacent_donor = False
         for candidate in neighbours:
             if len(clips) >= PANEL_COUNT:
                 break
@@ -1237,6 +1265,19 @@ def assign_panel_layouts(plan, spans, sentence_events, probe=None):
             )
             if spec is None:
                 continue
+            if verify is not None:
+                relevant, confidence = donor_verdict(candidate, index)
+                if not relevant or (
+                    confidence is not None
+                    and confidence < main.VISION_MIN_CONFIDENCE
+                ):
+                    continue
+                donor_verdicts.append({
+                    "scene": candidate + 1,
+                    "confidence": confidence,
+                })
+            if abs(candidate - index) == 1:
+                used_adjacent_donor = True
             spec["donor_scene"] = candidate + 1
             clips.append(spec)
             used_sources.add(source)
@@ -1250,6 +1291,8 @@ def assign_panel_layouts(plan, spans, sentence_events, probe=None):
             "sentences": list(scene.get("mm20_sentence_numbers") or []),
             "donors": [spec["donor_scene"] for spec in clips],
             "windows": windows,
+            "donor_verdicts": donor_verdicts,
+            "adjacent_donor": used_adjacent_donor,
         })
     if records:
         plan.setdefault("mm20", {})["panel_layouts"] = records
@@ -1258,6 +1301,39 @@ def assign_panel_layouts(plan, spans, sentence_events, probe=None):
             "the 3-panel stack (active panel follows the spoken sentence)."
         )
     return records
+
+
+def _panel_donor_verifier():
+    """The production donor re-verification for assign_panel_layouts.
+
+    Returns None when no vision route is configured (metadata-only
+    mode: there is nothing to re-verify with, and the stack falls back
+    to the MM25 eligibility rules). Otherwise returns a callable that
+    judges a donor clip against the HOST group's concrete search
+    visual at the usual VISION_MIN_CONFIDENCE bar; an unverifiable
+    donor fails closed and simply does not join the stack.
+    """
+    if not (
+        main.GROQ_KEYS or main.OPENROUTER_KEYS or main.GEMINI_KEYS
+        or main.CLOUDFLARE_CREDENTIALS
+    ):
+        return None
+
+    def verify(donor_scene, host_scene):
+        try:
+            relevant, confidence, _reason, _provider = (
+                main.verify_footage_visually(
+                    donor_scene.get("media_file"),
+                    host_scene,
+                    host_scene.get("visual_query") or "",
+                    str(donor_scene.get("selected_footage_tags") or ""),
+                )
+            )
+            return bool(relevant), confidence
+        except Exception:
+            return False, None
+
+    return verify
 
 
 # --------------------------------------------------------------------------
@@ -1404,6 +1480,22 @@ def mm20_quality_gates(plan, captions_path):
             f"{panel_groups}/{landscape_groups} landscape group(s) use the "
             "3-panel stack; the rest keep the full-frame crop"
         )
+    # MM26: a stack that could only be completed with a clip from a
+    # neighbouring group is a compromise, never a silent pass.
+    adjacent_donor_scenes = [
+        record.get("scene")
+        for record in (plan.get("mm20", {}).get("panel_layouts") or [])
+        if record.get("adjacent_donor")
+    ]
+    if adjacent_donor_scenes:
+        if panel_status == "pass":
+            panel_status = "warn"
+        panel_detail += (
+            "; scene(s) "
+            + ", ".join(str(number) for number in adjacent_donor_scenes)
+            + " completed a stack with a neighbouring group's clip "
+            "(no non-adjacent donor qualified)"
+        )
     add("mm20_panel_layout_coverage", panel_status, panel_detail)
     summary = {
         "sentences": total_sentences,
@@ -1474,7 +1566,9 @@ def run_produce_phase(script, out_dir, package=None, user_audio=None,
         main.finish_pipeline_stage()
 
         spans = main.scene_durations(plan, sentence_events, total_duration)
-        panel_layouts = assign_panel_layouts(plan, spans, sentence_events)
+        panel_layouts = assign_panel_layouts(
+            plan, spans, sentence_events, verify=_panel_donor_verifier()
+        )
         if panel_layouts:
             Path("plan.json").write_text(
                 json.dumps(plan, indent=2, ensure_ascii=False),
