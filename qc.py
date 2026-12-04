@@ -281,84 +281,9 @@ def analyze_frame_samples(
     }
 
 
-# MM26: in a 3-panel stack the two inactive panels are frozen BY
-# DESIGN; the whole-frame duplicate ratio counts their bands as blind
-# repetition (50% on the MM25 film, up from 26.5%). The companion
-# metric below measures only the panel that is supposed to be moving.
-# Signature rows are 8 per frame; the panel boundaries at y=640/1280
-# fall inside rows 2 and 5, so each panel is measured on its two core
-# rows that no boundary crosses.
-_PANEL_CORE_ROWS = {0: (0, 1), 1: (3, 4), 2: (6, 7)}
-
-
-def _panel_signature(signature, panel):
-    rows = _PANEL_CORE_ROWS.get(panel)
-    if rows is None or not signature:
-        return b""
-    return b"".join(
-        bytes(signature[row * 8:(row + 1) * 8]) for row in rows
-    )
-
-
-def panel_active_duplicate_ratio(samples, panel_windows):
-    """Adjacent-duplicate ratio over the ACTIVE panel's rows only.
-
-    ``panel_windows`` are film-time (start, end, panel) triples. A
-    sampled pair counts when its earlier sample falls inside a window;
-    the pair is a duplicate when the active panel's own rows barely
-    change. Returns (ratio, pairs), or (None, 0) when no pair qualifies.
-    This metric accompanies — never replaces — the whole-frame one.
-    """
-    windows = sorted(panel_windows or [])
-    if not windows or not samples:
-        return None, 0
-
-    def active_panel(moment):
-        for start, end, panel in windows:
-            if start <= moment < end:
-                return panel
-        return None
-
-    duplicates = 0
-    pairs = 0
-    for previous, current in zip(samples, samples[1:]):
-        panel = active_panel(float(previous["time"]))
-        if panel is None:
-            continue
-        first = _panel_signature(previous["signature"], panel)
-        second = _panel_signature(current["signature"], panel)
-        if not first or not second:
-            continue
-        pairs += 1
-        if _signature_distance(first, second) < DUPLICATE_FRAME_DISTANCE:
-            duplicates += 1
-    if not pairs:
-        return None, 0
-    return round(duplicates / float(pairs), 3), pairs
-
-
-def panel_windows_for_qc(plan, timeline):
-    """Film-time panel windows from the plan's panel scenes + timeline."""
-    starts = {}
-    for entry in (timeline or {}).get("video") or []:
-        if entry.get("scene") is not None:
-            try:
-                starts[int(entry["scene"])] = float(entry.get("start") or 0.0)
-            except (TypeError, ValueError):
-                continue
-    windows = []
-    for position, scene in enumerate((plan or {}).get("scenes") or []):
-        panels = scene.get("mm20_panels") or {}
-        scene_start = starts.get(position + 1)
-        if scene_start is None:
-            continue
-        for window in panels.get("windows") or []:
-            windows.append((
-                scene_start + float(window.get("start") or 0.0),
-                scene_start + float(window.get("end") or 0.0),
-                int(window.get("panel") or 0),
-            ))
-    return windows
+# MM27: the MM26 panel-companion metric (panel_active_duplicate_ratio)
+# was removed together with the 3-panel stack itself; the whole-frame
+# duplicate ratio is again the only repetition measurement.
 
 
 def build_contact_sheet(video, path, duration, interval=SAMPLE_INTERVAL_SECONDS, columns=6):
@@ -516,16 +441,6 @@ def run_qc(
     frame_review = analyze_frame_samples(
         samples, duration=media["duration"], interval=sample_interval
     )
-    # MM26: companion measurement for panel scenes — repetition judged
-    # on the panel that is supposed to move, not on the frozen bands.
-    panel_windows = panel_windows_for_qc(plan, timeline)
-    if panel_windows:
-        active_ratio, active_pairs = panel_active_duplicate_ratio(
-            samples, panel_windows
-        )
-        frame_review["panel_active_duplicate_ratio"] = active_ratio
-        frame_review["panel_active_pairs"] = active_pairs
-        frame_review["panel_windows"] = len(panel_windows)
     caption_events = count_caption_events(captions_path)
     script = str((plan or {}).get("script") or "")
     words = len(script.split())
@@ -713,19 +628,6 @@ def run_qc(
             frame_review["duplicate_ratio"] * 100.0),
         critical=False,
     )
-    # MM26: the panel companion check. The whole-frame check above is
-    # unchanged; this one answers the narrower question the panel
-    # grammar poses — does the panel that should be moving move?
-    if frame_review.get("panel_active_duplicate_ratio") is not None:
-        add(
-            "picture_changes_on_active_panels",
-            frame_review["panel_active_duplicate_ratio"] <= MAX_DUPLICATE_RATIO,
-            "{:.0f}% of sampled pairs repeat on the ACTIVE panel "
-            "(frozen panels are by design; whole-frame ratio {:.0f}%)".format(
-                frame_review["panel_active_duplicate_ratio"] * 100.0,
-                frame_review["duplicate_ratio"] * 100.0),
-            critical=False,
-        )
     # MM17: repetition across the film, not just across one cut. Any warn
     # already forces quality_status to "degraded" below, which is the
     # intended floor for a film that shows the same picture twice.

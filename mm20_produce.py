@@ -20,12 +20,9 @@ Design rules locked by the operator (2026-12-03 blueprint):
   fallback, and it refuses to render while any scene carries one.
 - The hook is the film's most striking approved footage under the opening
   question (overlay text + VO), not a text card.
-- MM25: a group whose footage is landscape is composed as a stack of
-  three different verified clips (three 1080x640 panels filling the
-  1080x1920 frame exactly). The panel mapped to the sentence being
-  spoken plays; the other two hold a frozen frame. Portrait footage
-  keeps the full-frame edit, and a landscape group that cannot gather
-  three distinct feasible clips falls back to it as well.
+- MM27: the MM25 3-panel stack for landscape groups was removed on
+  the user's verdict (the stacked film felt like a downgrade). Every
+  group uses the normal full-frame smart-crop edit again.
 - Subtitles are 1-2 lines, synced to the VO, and live in the vertical
   safe zone: nothing sits in the bottom 30% of the frame or under the
   right-hand FB/YT action rail. The geometry is computed in this module
@@ -1232,246 +1229,10 @@ def apply_hook_swap(plan):
     return record
 
 
-# --------------------------------------------------------------------------
-# MM25 panel layouts: three different clips stacked on one landscape scene
-# --------------------------------------------------------------------------
-
-PANEL_COUNT = editor.PANEL_COUNT
-
-
-def _panel_windows(scene, span, sentence_events):
-    """Sentence windows of one group, relative to the group's start.
-
-    Window k covers the group's k-th sentence and activates panel
-    k % PANEL_COUNT. Panel 0 is the group's own clip, so the first
-    sentence of the group always plays the footage that was verified
-    against the group's own visual intent.
-    """
-    start, duration = float(span[0]), float(span[2])
-    numbers = scene.get("mm20_sentence_numbers") or []
-    starts = [0.0]
-    for number in numbers[1:]:
-        if 1 <= int(number) <= len(sentence_events):
-            rel = float(sentence_events[int(number) - 1]["start"]) - start
-            if 0.05 < rel < duration - 0.05:
-                starts.append(round(rel, 3))
-    starts = sorted(set(starts))
-    windows = []
-    for index, w_start in enumerate(starts):
-        w_end = starts[index + 1] if index + 1 < len(starts) else duration
-        windows.append({
-            "start": round(w_start, 3),
-            "end": round(w_end, 3),
-            "panel": index % PANEL_COUNT,
-        })
-    return windows
-
-
-def _panel_clip_for(scene, info, active_seconds):
-    """Panel spec for one donor scene, or None when it cannot cover.
-
-    The clip plays from the start of its longest black-free segment;
-    when that segment is shorter than the panel's active time the clip
-    slows down — never below the edit engine's half-speed floor, the
-    same rule regular footage shots obey. The freeze frame sits inside
-    the same segment, so a frozen panel never shows a black frame.
-    """
-    segments = editor._segments_for(info, float(info.get("duration") or 0.0))
-    if not segments:
-        return None
-    seg_start, seg_end = max(segments, key=lambda item: item[1] - item[0])
-    available = seg_end - seg_start
-    if active_seconds <= 0 or available >= active_seconds:
-        speed = 1.0
-    elif available >= active_seconds * editor.MIN_SHOT_SPEED:
-        speed = available / active_seconds
-    else:
-        return None
-    return {
-        "source": str(scene.get("media_file")),
-        "donor_scene": None,
-        "in_point": round(seg_start, 3),
-        "freeze_point": round(seg_start + min(1.5, available / 2.0), 3),
-        "speed": round(speed, 4),
-        "crop_bias": round(editor._crop_bias_at(scene, seg_start), 4),
-    }
-
-
-def assign_panel_layouts(plan, spans, sentence_events, probe=None,
-                         verify=None):
-    """Give landscape groups a 3-panel stack when verified donors allow.
-
-    Pool order per group: its own verified clip as panel 0, then the
-    nearest neighbouring groups' verified clips (previous before next
-    at each distance, landscape donors before portrait ones). A clip may
-    donate to at most one other group, and a group whose clip was itself
-    reused from another scene neither hosts nor donates — its content
-    already appears elsewhere in the film. A group that cannot gather
-    three distinct, feasible clips keeps the normal full-frame edit.
-    Returns the layout records; they are also stored on the plan so the
-    QC gate and the copyright audit can see exactly what was stacked.
-
-    MM26 worthiness rules: when ``verify`` is given — a callable
-    (donor_scene, host_scene) -> (relevant, confidence) — every donor
-    must ALSO pass vision against the host group's own intent. A clip
-    verified for its own scene is not automatically on-topic inside a
-    neighbour's stack: the MM25 run stacked a bearded man's portrait
-    and a hydra microscopy clip as donors. Verdicts are cached per
-    (clip, host query). Donors also come from non-adjacent groups
-    first — the same clip must not appear in two neighbouring groups —
-    so an adjacent donor is used only when nothing else qualifies, and
-    the record then carries ``adjacent_donor`` for QC to surface.
-    """
-    probe = probe or main.edit_probe
-    scenes = plan.get("scenes") or []
-    infos = {}
-    verdict_cache = {}
-
-    def donor_verdict(candidate, host_index):
-        key = (
-            str(scenes[candidate].get("media_file") or ""),
-            str(scenes[host_index].get("visual_query") or ""),
-        )
-        if key not in verdict_cache:
-            verdict_cache[key] = verify(scenes[candidate], scenes[host_index])
-        return verdict_cache[key]
-
-    def info_for(index):
-        if index not in infos:
-            try:
-                infos[index] = probe(scenes[index].get("media_file")) or {}
-            except Exception:
-                infos[index] = {}
-        return infos[index]
-
-    def is_landscape(index):
-        info = info_for(index)
-        try:
-            return int(info.get("width") or 0) > int(info.get("height") or 0)
-        except (TypeError, ValueError):
-            return False
-
-    def eligible(index):
-        scene = scenes[index]
-        if not scene.get("media_file"):
-            return False
-        if scene.get("visual_type") == "reference_image":
-            return False
-        if scene.get("code_visual"):
-            return False
-        if scene.get("reused_footage_from_scene") is not None:
-            return False
-        return True
-
-    donated = set()
-    records = []
-    for index, scene in enumerate(scenes):
-        if not eligible(index) or not is_landscape(index):
-            continue
-        windows = _panel_windows(scene, spans[index], sentence_events)
-        active = [0.0] * PANEL_COUNT
-        for window in windows:
-            active[window["panel"]] += window["end"] - window["start"]
-        own = _panel_clip_for(scene, info_for(index), active[0])
-        if own is None:
-            continue
-        own["donor_scene"] = index + 1
-        clips = [own]
-        used_sources = {own["source"]}
-        neighbours = []
-        for distance in range(1, len(scenes)):
-            for candidate in (index - distance, index + distance):
-                if 0 <= candidate < len(scenes):
-                    neighbours.append(candidate)
-        neighbours.sort(key=lambda c: 0 if is_landscape(c) else 1)
-        # MM26: non-adjacent groups donate first; the immediate
-        # neighbours are the last resort (same clip in two neighbouring
-        # groups reads as a repeated scene).
-        neighbours.sort(key=lambda c: 0 if abs(c - index) > 1 else 1)
-        donor_verdicts = []
-        used_adjacent_donor = False
-        for candidate in neighbours:
-            if len(clips) >= PANEL_COUNT:
-                break
-            if candidate in donated or not eligible(candidate):
-                continue
-            source = str(scenes[candidate].get("media_file") or "")
-            if not source or source in used_sources:
-                continue
-            spec = _panel_clip_for(
-                scenes[candidate], info_for(candidate), active[len(clips)]
-            )
-            if spec is None:
-                continue
-            if verify is not None:
-                relevant, confidence = donor_verdict(candidate, index)
-                if not relevant or (
-                    confidence is not None
-                    and confidence < main.VISION_MIN_CONFIDENCE
-                ):
-                    continue
-                donor_verdicts.append({
-                    "scene": candidate + 1,
-                    "confidence": confidence,
-                })
-            if abs(candidate - index) == 1:
-                used_adjacent_donor = True
-            spec["donor_scene"] = candidate + 1
-            clips.append(spec)
-            used_sources.add(source)
-        if len(clips) != PANEL_COUNT:
-            continue
-        for spec in clips[1:]:
-            donated.add(spec["donor_scene"] - 1)
-        scene["mm20_panels"] = {"clips": clips, "windows": windows}
-        records.append({
-            "scene": index + 1,
-            "sentences": list(scene.get("mm20_sentence_numbers") or []),
-            "donors": [spec["donor_scene"] for spec in clips],
-            "windows": windows,
-            "donor_verdicts": donor_verdicts,
-            "adjacent_donor": used_adjacent_donor,
-        })
-    if records:
-        plan.setdefault("mm20", {})["panel_layouts"] = records
-        print(
-            f"MM25 panel layouts: {len(records)} landscape group(s) use "
-            "the 3-panel stack (active panel follows the spoken sentence)."
-        )
-    return records
-
-
-def _panel_donor_verifier():
-    """The production donor re-verification for assign_panel_layouts.
-
-    Returns None when no vision route is configured (metadata-only
-    mode: there is nothing to re-verify with, and the stack falls back
-    to the MM25 eligibility rules). Otherwise returns a callable that
-    judges a donor clip against the HOST group's concrete search
-    visual at the usual VISION_MIN_CONFIDENCE bar; an unverifiable
-    donor fails closed and simply does not join the stack.
-    """
-    if not (
-        main.GROQ_KEYS or main.OPENROUTER_KEYS or main.GEMINI_KEYS
-        or main.CLOUDFLARE_CREDENTIALS
-    ):
-        return None
-
-    def verify(donor_scene, host_scene):
-        try:
-            relevant, confidence, _reason, _provider = (
-                main.verify_footage_visually(
-                    donor_scene.get("media_file"),
-                    host_scene,
-                    host_scene.get("visual_query") or "",
-                    str(donor_scene.get("selected_footage_tags") or ""),
-                )
-            )
-            return bool(relevant), confidence
-        except Exception:
-            return False, None
-
-    return verify
+# MM27: the MM25/MM26 3-panel stack (assign_panel_layouts and its
+# donor re-verification) was removed on the user's verdict — the
+# MM26 film felt like a downgrade. Landscape groups use the normal
+# full-frame smart-crop edit again.
 
 
 # --------------------------------------------------------------------------
@@ -1581,60 +1342,6 @@ def mm20_quality_gates(plan, captions_path):
             "pass" if found >= len(chapters) else "warn",
             f"{found}/{len(chapters)} chapter overlays in the cut",
         )
-    # MM25: prove the 3-panel stack was used wherever the footage was
-    # landscape. A portrait film has no landscape groups and passes
-    # trivially; a landscape group that could not gather three distinct
-    # verified clips is reported as a warning, never hidden.
-    landscape_groups = 0
-    panel_groups = 0
-    for scene in scenes:
-        panels = scene.get("mm20_panels") or {}
-        has_panels = len(panels.get("clips") or []) == PANEL_COUNT
-        if has_panels:
-            panel_groups += 1
-        dims = scene.get("source_video_dimensions") or {}
-        try:
-            width = int(dims.get("width") or 0)
-            height = int(dims.get("height") or 0)
-        except (TypeError, ValueError):
-            width = height = 0
-        if (
-            scene.get("media_file")
-            and scene.get("visual_type") != "reference_image"
-            and (width > height or has_panels)
-        ):
-            landscape_groups += 1
-    if landscape_groups == 0:
-        panel_status = "pass"
-        panel_detail = "no landscape footage groups; full-frame layout throughout"
-    elif panel_groups >= landscape_groups:
-        panel_status = "pass"
-        panel_detail = (
-            f"all {landscape_groups} landscape group(s) use the 3-panel stack"
-        )
-    else:
-        panel_status = "warn"
-        panel_detail = (
-            f"{panel_groups}/{landscape_groups} landscape group(s) use the "
-            "3-panel stack; the rest keep the full-frame crop"
-        )
-    # MM26: a stack that could only be completed with a clip from a
-    # neighbouring group is a compromise, never a silent pass.
-    adjacent_donor_scenes = [
-        record.get("scene")
-        for record in (plan.get("mm20", {}).get("panel_layouts") or [])
-        if record.get("adjacent_donor")
-    ]
-    if adjacent_donor_scenes:
-        if panel_status == "pass":
-            panel_status = "warn"
-        panel_detail += (
-            "; scene(s) "
-            + ", ".join(str(number) for number in adjacent_donor_scenes)
-            + " completed a stack with a neighbouring group's clip "
-            "(no non-adjacent donor qualified)"
-        )
-    add("mm20_panel_layout_coverage", panel_status, panel_detail)
     # MM26: the same clip in two neighbouring groups — via the reuse
     # fallback, the hook swap, or a forced adjacent borrow — is an
     # honest warning, never silently absorbed.
@@ -1674,8 +1381,6 @@ def mm20_quality_gates(plan, captions_path):
         "sentence_verified": relevant,
         "hook_swap_sentences": swapped_sentences,
         "code_visual_groups": code_visual_scenes,
-        "landscape_groups": landscape_groups,
-        "panel_layout_groups": panel_groups,
     }
     return {"checks": checks, "summary": summary}
 
@@ -1734,14 +1439,6 @@ def run_produce_phase(script, out_dir, package=None, user_audio=None,
         main.finish_pipeline_stage()
 
         spans = main.scene_durations(plan, sentence_events, total_duration)
-        panel_layouts = assign_panel_layouts(
-            plan, spans, sentence_events, verify=_panel_donor_verifier()
-        )
-        if panel_layouts:
-            Path("plan.json").write_text(
-                json.dumps(plan, indent=2, ensure_ascii=False),
-                encoding="utf-8",
-            )
         overlays = append_overlay_events(plan, sentence_events, total_duration)
 
         track_path, track_provenance = music_for_mood(plan.get("mood"))
@@ -1820,7 +1517,6 @@ def run_produce_phase(script, out_dir, package=None, user_audio=None,
             "stills": stills,
             "merged_groups": merges,
             "hook_swap": hook_swap,
-            "panel_layouts": panel_layouts,
             "overlays": overlays,
             "qc_status": qc_report["status"],
             "quality_status": qc_report["quality_status"],
