@@ -129,7 +129,10 @@ class ShotPlanTests(unittest.TestCase):
             self.assertIn("zoompan", graph)
             self.assertNotIn("pad=", graph)
 
-    def test_a_whole_frame_plan_uses_a_blurred_fill_not_black_bars(self):
+    def test_a_whole_frame_plan_pans_across_the_frame(self):
+        # MM30 supersedes the blurred fill this test used to lock in:
+        # the whole-frame shot is a full-bleed cover whose window pans
+        # across the source width — no blur, no black bars, no plate.
         edit = self.plan(
             [{
                 "media_file": "wide.mp4",
@@ -144,8 +147,9 @@ class ShotPlanTests(unittest.TestCase):
         shot = edit["shots"][0]
         self.assertEqual(shot["fill"], editor.FIT_MODE)
         graph = editor.footage_shot_filter(shot, width=1080, height=1920, fps=30)
-        self.assertIn("gblur", graph)
+        self.assertNotIn("gblur", graph)
         self.assertNotIn("color=c=0x0B0B0D", graph)
+        self.assertIn("min(1,n/", graph)
 
     def test_a_verified_crop_biases_the_cover_crop(self):
         edit = self.plan(
@@ -165,8 +169,8 @@ class ShotPlanTests(unittest.TestCase):
         # MM26 supersedes the fill expectation: the probe stub reports a
         # LANDSCAPE still (1920x1080), which now fills the frame with the
         # full-bleed cover crop instead of the blurred fit (the user's
-        # "no cheap letterbox" rule). Portrait stills keep FIT_MODE —
-        # see test_mm26_relevance.StillFillTests.
+        # "no cheap letterbox" rule). MM30 extends the cover to stills
+        # of every orientation — see test_mm30_no_blur_fill.
         edit = self.plan(
             [{"media_file": "map.jpg", "visual_type": "reference_image",
               "narration": "one"}],

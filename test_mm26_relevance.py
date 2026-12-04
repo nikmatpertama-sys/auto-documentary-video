@@ -462,7 +462,10 @@ class StillFillTests(unittest.TestCase):
         )
         self.assertNotIn("gblur", graph)
 
-    def test_portrait_still_keeps_the_fit_treatment(self):
+    def test_portrait_still_gets_the_cover_crop_since_mm30(self):
+        # MM26 kept portrait stills on the blurred fit; MM30 removed
+        # the blur from every Fase B path, so portrait stills now fill
+        # the frame with the cover crop like landscape stills do.
         plan = {"scenes": [{
             "media_file": "tall.jpg", "visual_type": "reference_image",
             "narration": "one",
@@ -471,7 +474,12 @@ class StillFillTests(unittest.TestCase):
             plan, [(0.0, 6.0, 6.0)], probe=_still_probe(900, 1600),
             fps=30, width=1080, height=1920,
         )
-        self.assertEqual(edit["shots"][0]["fill"], editor.FIT_MODE)
+        shot = edit["shots"][0]
+        self.assertEqual(shot["fill"], editor.COVER_MODE)
+        graph = editor.footage_shot_filter(
+            shot, width=1080, height=1920, fps=30
+        )
+        self.assertNotIn("gblur", graph)
 
     def test_render_still_shot_honours_the_planned_fill(self):
         import tempfile
@@ -494,8 +502,10 @@ class StillFillTests(unittest.TestCase):
                 dict(base), str(Path(tmp) / "fit.mp4"),
                 run_command=capture,
             )
+        # MM30: a still carrying no planned fill falls back to the
+        # cover too — neither render may contain the blurred fill.
         self.assertNotIn("gblur", commands[0])
-        self.assertIn("gblur", commands[1])
+        self.assertNotIn("gblur", commands[1])
 
 
 def _approved_scene(numbers, media, confidence, **extra):
