@@ -94,7 +94,12 @@ CAPTION_MAX_LINES = 2
 CHAPTER_FONT_SIZE = 54
 CHAPTER_LABEL_FONT_SIZE = 30
 CHAPTER_MARGIN_L = 56
-CHAPTER_MARGIN_V = 1152
+# MM26: the chapter band sits ABOVE the caption band. At the MM25 value
+# (1152) the chapter box (1152-1326) overlapped the caption box
+# (1154-1300) almost completely, and the MM25 film shows chapter titles
+# and subtitles garbling each other; at 950 the chapter block ends at
+# y=1124, clear of the captions' 1154.
+CHAPTER_MARGIN_V = 950
 CHAPTER_WRAP_CHARS = 22
 CHAPTER_SECONDS = 3.2
 # MM25: micro-chapters are derived from the script structure when the
@@ -105,7 +110,10 @@ AUTO_CHAPTER_MIN_SENTENCES = 6
 AUTO_CHAPTER_TARGET_SENTENCES = 4
 
 SOURCES_FONT_SIZE = 44
-SOURCES_MARGIN_V = 700
+# MM26: the sources plate moves up to y=300 so its worst-case box
+# (300-905) clears both the chapter band (950-1124) and the caption
+# band (1154-1300); at 700 it overlapped the captions' box on paper.
+SOURCES_MARGIN_V = 300
 SOURCES_WRAP_CHARS = 32
 SOURCES_SECONDS = 3.0
 SOURCES_MAX_LISTED = 5
@@ -179,10 +187,44 @@ def overlay_style_boxes():
     return {"captions": caption_box, "chapter": chapter_box, "sources": sources_box}
 
 
-def safe_zone_problems(boxes=None):
-    """Validate text boxes against the FB/YT safe zone. Empty list = safe."""
+def _boxes_overlap(first, second):
+    return (
+        first[0] < second[2] and second[0] < first[2]
+        and first[1] < second[3] and second[1] < first[3]
+    )
+
+
+def overlay_overlap_problems(boxes=None):
+    """Pairs of text blocks whose boxes intersect (MM26).
+
+    The MM25 safe-zone check validated each box against the zone but
+    never against the OTHER boxes, so the chapter band could sit inside
+    the caption band and pass — the shipped film shows the two texts
+    garbling each other.
+    """
+    boxes = boxes or overlay_style_boxes()
     problems = []
-    for name, (x0, y0, x1, y1) in (boxes or overlay_style_boxes()).items():
+    names = sorted(boxes)
+    for position, name in enumerate(names):
+        for other in names[position + 1:]:
+            if _boxes_overlap(boxes[name], boxes[other]):
+                problems.append(
+                    f"{name} block {boxes[name]} overlaps the {other} "
+                    f"block {boxes[other]}; co-occurring text would "
+                    "garble."
+                )
+    return problems
+
+
+def safe_zone_problems(boxes=None):
+    """Validate text boxes against the FB/YT safe zone AND each other.
+
+    Empty list = safe. MM26 adds the pairwise overlap check: two blocks
+    can each be inside the safe zone and still collide with each other.
+    """
+    boxes = boxes or overlay_style_boxes()
+    problems = []
+    for name, (x0, y0, x1, y1) in boxes.items():
         if y1 > BOTTOM_UI_LIMIT_Y:
             problems.append(
                 f"{name} block ends at y={y1}, inside the bottom UI band "
@@ -195,6 +237,7 @@ def safe_zone_problems(boxes=None):
             )
         if x0 < 0 or y0 < 0:
             problems.append(f"{name} block starts off-canvas at ({x0}, {y0}).")
+    problems.extend(overlay_overlap_problems(boxes))
     return problems
 
 
@@ -388,47 +431,59 @@ def _titlecase(text):
     )
 
 
-_CHAPTER_FRAMING_WORDS = {
-    "shot", "shots", "close-up", "closeup", "macro", "aerial", "drone",
-    "overhead", "view", "angle", "low-angle", "high-angle", "diagram",
-    "illustration", "image", "photo", "photograph", "footage", "clip",
-    "still", "camera", "wide", "anatomy", "slow-motion",
+_CHAPTER_PRODUCTION_WORDS = {
+    # MM26: staging/production vocabulary. MM25 derived titles from the
+    # raw visual-plan text, so the shipped film's chapters read like
+    # edit notes ("News-style Underwater Giant", "Split-screen Nomura's
+    # Jellyfish"); these words can never carry a title.
+    "news-style", "split-screen", "footage", "clip", "clips", "shot",
+    "shots", "overlay", "lower-third", "graphic", "graphics", "icon",
+    "caption", "captions", "diagram", "animation", "animated", "marker",
+    "screen", "frame", "frames", "camera", "macro", "aerial", "drone",
+    "overhead", "view", "angle", "low-angle", "high-angle", "image",
+    "photo", "photograph", "still", "illustration", "slow-motion",
+    "video", "anatomy", "wide",
 }
 
 
-def _chapter_title(scene, sentences, start_sentence, end_sentence):
-    """Short chapter title from the group's visual intent or its narration.
-
-    The Fase A visual plan is the most deliberate description of what the
-    chapter shows. Its framing vocabulary (shot types, camera words) and
-    stopwords are filtered out and the first content words carry the
-    title; when the visual plan is missing, the most frequent content
-    words of the chapter's own narration take over. Deterministic either
-    way.
-    """
-    visual = str((scene or {}).get("visual_query") or "").strip()
-    words = [word.strip(".,;:!?\"'()") for word in visual.split()]
-    content = [
-        word for word in words
-        if word
-        and word.lower() not in _CHAPTER_STOPWORDS
-        and word.lower() not in _CHAPTER_FRAMING_WORDS
+def _chapter_content_words(text):
+    lowered = str(text).lower().replace("’", "'")
+    return [
+        word
+        for word in re.findall(r"[a-z][a-z'-]{2,}", lowered)
+        if word not in _CHAPTER_STOPWORDS
+        and word not in _CHAPTER_PRODUCTION_WORDS
     ]
-    if len(content) >= 2:
-        return _titlecase(" ".join(content[:3]))
+
+
+def _chapter_title(scene, sentences, start_sentence, end_sentence):
+    """Short chapter title from the chapter's own NARRATION (MM26).
+
+    MM25 took the title from the visual plan's raw text, which is stage
+    direction; the title now comes from the narration's content words —
+    the chapter's opening sentence first (in spoken order), then the
+    chapter's most frequent content words. Returns "" when the chapter
+    has too little real content to title: the overlay then shows the
+    label alone, which beats a production-note title. The ``scene``
+    argument is kept for signature compatibility and no longer read.
+    """
+    opening = ""
+    if 0 < start_sentence <= len(sentences):
+        opening = sentences[start_sentence - 1]
+    opening_words = _chapter_content_words(opening)
+    if len(opening_words) >= 2:
+        return _titlecase(" ".join(opening_words[:3]))
     counts = {}
     order = []
     for sentence in sentences[start_sentence - 1:end_sentence]:
-        for word in re.findall(r"[a-z][a-z'-]{2,}", sentence.lower()):
-            if word in _CHAPTER_STOPWORDS:
-                continue
+        for word in _chapter_content_words(sentence):
             if word not in counts:
                 order.append(word)
             counts[word] = counts.get(word, 0) + 1
     ranked = sorted(order, key=lambda word: (-counts[word], order.index(word)))
-    if ranked:
+    if len(ranked) >= 2:
         return _titlecase(" ".join(ranked[:2]))
-    return "The Story"
+    return ""
 
 
 def derive_chapters(scenes, sentences):
@@ -445,7 +500,11 @@ def derive_chapters(scenes, sentences):
     scene_by_start = {}
     for scene in scenes:
         numbers = scene.get("mm20_sentence_numbers") or []
-        if numbers and numbers[0] >= 2:
+        # MM26: a chapter never opens on the closing CTA either — its
+        # two sentences ("What would you like to discover next? / Let
+        # us know in the comments!") are not a chapter, and titling one
+        # produced the MM25 film's "Calm Ocean Surface" non-chapter.
+        if numbers and 2 <= numbers[0] <= total - 2:
             starts.append(numbers[0])
             scene_by_start[numbers[0]] = scene
     if len(starts) < 2:
@@ -662,11 +721,19 @@ def _wrap_caption_phrase(phrase):
     return wrapped
 
 
+# The render stage shows the hook overlay — the opening question over
+# the best footage — at a fixed window (reference_style.format_hook_event
+# defaults, used by append_hook_caption). MM26: sentence 1's caption is
+# held while the hook shows the same words, instead of duplicating them.
+HOOK_OVERLAY_START = 0.5
+HOOK_OVERLAY_END = 5.4
+
+
 def build_mm20_captions(sentence_word_events):
     """Write OUT/captions.ass with MM20 safe-zone geometry. Returns count."""
     lines = _ass_style_lines()
     events = 0
-    for sentence_words in sentence_word_events:
+    for sentence_index, sentence_words in enumerate(sentence_word_events):
         for group in main.build_caption_groups(
             sentence_words,
             max_words=CAPTION_MAX_WORDS,
@@ -674,6 +741,13 @@ def build_mm20_captions(sentence_word_events):
         ):
             start = group[0]["offset"]
             end = max(group[-1]["offset"] + group[-1]["duration"], start + 0.70)
+            if sentence_index == 0:
+                # MM26: the hook overlay already shows sentence 1 during
+                # [0.5, 5.4]; a caption group fully inside that window is
+                # dropped, a straddling group starts when the hook fades.
+                if end <= HOOK_OVERLAY_END:
+                    continue
+                start = max(start, HOOK_OVERLAY_END)
             phrase = " ".join(str(item["text"]) for item in group)
             phrase = reference_style.format_caption_text(
                 phrase, uppercase=main.CAPTION_STYLE["uppercase"]
@@ -699,13 +773,20 @@ def build_mm20_captions(sentence_word_events):
     return events
 
 
-def chapter_overlay_events(plan, sentence_events):
+def chapter_overlay_events(plan, sentence_events, total_duration=None):
     """ASS dialogue lines for the micro-chapter titles (safe-zone overlay).
 
     MM25 applies the reference's two-part chapter grammar (ATM rule 5):
     a thin, letter-spaced label ("CHAPTER 1", Oswald regular, soft alpha)
     over a bold Oswald title, fading in and out while the footage keeps
     playing underneath — never a title card.
+
+    MM26: when the film's total duration is known, a chapter whose
+    window would run into the closing sources plate is shortened to
+    end where the plate begins (or dropped when less than a second
+    would remain) — the MM25 film's final chapter and the sources
+    plate shared the closing seconds. A chapter with an empty title
+    renders as the label alone rather than inventing a title.
     """
     import textwrap
 
@@ -718,8 +799,14 @@ def chapter_overlay_events(plan, sentence_events):
             continue
         start = float(sentence_events[index]["start"])
         end = start + CHAPTER_SECONDS
+        if total_duration:
+            sources_start = float(total_duration) - SOURCES_SECONDS
+            if start < float(total_duration) and end > sources_start:
+                end = sources_start
+            if end - start < 1.0:
+                continue
         wrapped = textwrap.wrap(
-            str(chapter["title"]).upper(),
+            str(chapter.get("title") or "").upper(),
             width=CHAPTER_WRAP_CHARS,
             break_long_words=False, break_on_hyphens=False,
         )[:2]
@@ -731,12 +818,14 @@ def chapter_overlay_events(plan, sentence_events):
             + r"\fs" + str(CHAPTER_LABEL_FONT_SIZE)
             + r"\b0\alpha&H40&\fsp8\fad(" + str(fade) + r"," + str(fade) + r")}"
         )
-        title_tag = (
-            r"{\fn" + display
-            + r"\fs" + str(CHAPTER_FONT_SIZE)
-            + r"\b1\alpha&H00&\fsp0}"
-        )
-        text = f"{label_tag}CHAPTER {number}" + r"\N" + title_tag + title
+        text = f"{label_tag}CHAPTER {number}"
+        if title:
+            title_tag = (
+                r"{\fn" + display
+                + r"\fs" + str(CHAPTER_FONT_SIZE)
+                + r"\b1\alpha&H00&\fsp0}"
+            )
+            text += r"\N" + title_tag + title
         events.append(
             f"Dialogue: 1,{main.ass_time(start)},{main.ass_time(end)},"
             f"Chapter,,0,0,0,,{text}"
@@ -781,7 +870,7 @@ def append_overlay_events(plan, sentence_events, total_duration):
     """Append chapter + sources overlays to captions.ass. Returns counts."""
     path = main.OUT / "captions.ass"
     lines = path.read_text(encoding="utf-8").splitlines()
-    chapters = chapter_overlay_events(plan, sentence_events)
+    chapters = chapter_overlay_events(plan, sentence_events, total_duration)
     lines.extend(chapters)
     sources_event = sources_overlay_event(plan, total_duration)
     if sources_event:

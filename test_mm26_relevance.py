@@ -396,5 +396,159 @@ class PanelDonorWorthinessTests(unittest.TestCase):
         self.assertIn("neighbouring", panel["detail"])
 
 
+class OverlayGeometryTests(unittest.TestCase):
+    """Fix 5(a): text blocks are checked against EACH OTHER now."""
+
+    def test_default_boxes_are_safe_and_disjoint(self):
+        self.assertEqual(produce.safe_zone_problems(), [])
+        self.assertEqual(produce.overlay_overlap_problems(), [])
+
+    def test_the_mm25_geometry_would_be_caught(self):
+        boxes = dict(produce.overlay_style_boxes())
+        x0, _y0, x1, _y1 = boxes["chapter"]
+        # The MM25 chapter band: MarginV 1152, ending at y=1326 — inside
+        # the caption band (1154-1300) yet inside the safe zone.
+        boxes["chapter"] = (x0, 1152, x1, 1326)
+        problems = produce.overlay_overlap_problems(boxes)
+        self.assertTrue(any("chapter" in p for p in problems), problems)
+        self.assertTrue(
+            any("chapter" in p for p in produce.safe_zone_problems(boxes))
+        )
+
+    def test_chapter_band_ends_above_the_caption_band(self):
+        boxes = produce.overlay_style_boxes()
+        self.assertLess(boxes["chapter"][3], boxes["captions"][1])
+        self.assertLess(boxes["sources"][3], boxes["chapter"][1])
+
+
+class HookCaptionHoldTests(unittest.TestCase):
+    """Fix 5(b): sentence 1 is not captioned while the hook shows it."""
+
+    def _word_events(self):
+        def marks(words, start, step=0.5):
+            return [
+                {"text": word, "offset": start + i * step, "duration": 0.4}
+                for i, word in enumerate(words)
+            ]
+        sentence1 = marks(
+            [f"w{i}" for i in range(14)], produce.HOOK_OVERLAY_START
+        )
+        sentence2 = marks(["alpha", "beta", "gamma"], 8.0)
+        return [sentence1, sentence2]
+
+    def test_sentence_one_caption_waits_for_the_hook(self):
+        import tempfile
+        from pathlib import Path
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as tmp:
+            with mock.patch.object(main, "OUT", Path(tmp)):
+                count = produce.build_mm20_captions(self._word_events())
+                text = (Path(tmp) / "captions.ass").read_text(
+                    encoding="utf-8"
+                )
+        dialogue = [
+            line for line in text.splitlines()
+            if line.startswith("Dialogue:") and ",Default," in line
+        ]
+        self.assertEqual(count, len(dialogue))
+        starts = [line.split(",")[1] for line in dialogue]
+        # No caption starts inside the hook window.
+        self.assertTrue(
+            all(s >= main.ass_time(produce.HOOK_OVERLAY_END) for s in starts),
+            starts,
+        )
+        # The straddling group of sentence 1 is clamped to the hook end,
+        # and sentence 2 is captioned normally.
+        self.assertIn(main.ass_time(produce.HOOK_OVERLAY_END), starts)
+        self.assertIn(main.ass_time(8.0), starts)
+
+
+class ChapterTitleTests(unittest.TestCase):
+    """Fix 5(c) + the sources-window clamp of fix 5(a)."""
+
+    def test_titles_come_from_narration_not_stage_directions(self):
+        sentences = [
+            "What if a giant jellyfish as large as a bus could drift "
+            "through the deep sea?",
+            "According to detikInet, scientists filmed a giant jellyfish "
+            "pulsing in deep water near Argentina in early February.",
+            "But size is only the first surprise.",
+            "Lion’s mane jellyfish can reach a body length of 36 "
+            "meters, according to IDN Times.",
+            "Their tentacles can sting.",
+            "Another giant, Nomura’s jellyfish can grow as large as an "
+            "adult human.",
+        ] + mm20_script.split_script_sentences(mm20_script.COMMENT_CTA)
+        package = {
+            "title": "Giants Without Bones",
+            "mood": "wondrous",
+            "sentences": [
+                {
+                    "number": index,
+                    "sentence": sentence,
+                    "source_name": "Example",
+                    "source_url": "https://example.org",
+                    "visual": REAL_INTENTS[index],
+                    "share_with_previous": False,
+                }
+                for index, sentence in enumerate(sentences[:6], 1)
+            ],
+            "fact_check": {"status": "pass"},
+        }
+        script = " ".join(sentences)
+        plan = produce.build_plan(script, package=package)
+        chapters = plan["chapters"]
+        self.assertTrue(chapters)
+        titles = [chapter["title"] for chapter in chapters]
+        self.assertIn("Lion's Mane Jellyfish", titles)
+        for title in titles:
+            for word in ("news-style", "split-screen", "footage", "clip",
+                         "shot", "overlay", "close-up", "graphic"):
+                self.assertNotIn(word, title.lower())
+        # No chapter opens on the closing CTA sentences.
+        self.assertTrue(
+            all(ch["sentence"] <= len(sentences) - 2 for ch in chapters)
+        )
+
+    def test_unttitleable_chapter_renders_label_only(self):
+        plan = {"chapters": [{"sentence": 2, "title": ""}]}
+        events = [
+            {"start": i * 5.0, "end": i * 5.0 + 4.0, "text": "x"}
+            for i in range(4)
+        ]
+        lines = produce.chapter_overlay_events(plan, events)
+        self.assertEqual(len(lines), 1)
+        self.assertIn("CHAPTER 1", lines[0])
+        self.assertNotIn(r"\N", lines[0].split(",,", 1)[-1])
+
+    def test_chapter_is_clamped_before_the_sources_plate(self):
+        plan = {"chapters": [{"sentence": 3, "title": "The Deep"}]}
+        events = [
+            {"start": i * 16.0, "end": i * 16.0 + 4.0, "text": "x"}
+            for i in range(4)
+        ]
+        # Chapter starts at 32.0; film is 36.0 long, so the sources
+        # plate owns [33.0, 36.0] and the chapter must end at 33.0.
+        lines = produce.chapter_overlay_events(
+            plan, events, total_duration=36.0
+        )
+        self.assertEqual(len(lines), 1)
+        self.assertIn(main.ass_time(33.0), lines[0])
+        # Without the duration the MM25 behaviour (full 3.2s) remains.
+        lines = produce.chapter_overlay_events(plan, events)
+        self.assertIn(main.ass_time(35.2), lines[0])
+
+    def test_chapter_inside_the_sources_window_is_dropped(self):
+        plan = {"chapters": [{"sentence": 4, "title": "Too Late"}]}
+        events = [
+            {"start": i * 16.0, "end": i * 16.0 + 4.0, "text": "x"}
+            for i in range(4)
+        ]
+        lines = produce.chapter_overlay_events(
+            plan, events, total_duration=50.0
+        )
+        self.assertEqual(lines, [])
+
+
 if __name__ == "__main__":
     unittest.main()
