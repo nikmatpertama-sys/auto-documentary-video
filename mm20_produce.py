@@ -107,6 +107,10 @@ MOVING_FOOTAGE_TARGET = 0.70
 # operator's editorial choice, so the monolith's 70s format floor does not
 # apply here. This floor only refuses stub renders (broken/empty VO).
 MM20_MIN_VIDEO_DURATION = 20.0
+# MM25 documentary pacing: the reference takes run long and calm; the
+# vertical modification agreed in the ATM analysis is 4-8s shots, so
+# Fase B plans ~4s shots where the monolith's default rhythm is 2.4s.
+MM20_SHOT_SECONDS = 4.0
 
 MUSIC_DIR = Path(__file__).with_name("assets") / "music"
 MUSIC_TRACKS = {
@@ -1229,7 +1233,8 @@ def run_produce_phase(script, out_dir, package=None, user_audio=None,
         try:
             main.start_pipeline_stage("mm20_render")
             main.render(plan, sentence_events, total_duration,
-                        min_duration=MM20_MIN_VIDEO_DURATION)
+                        min_duration=MM20_MIN_VIDEO_DURATION,
+                        shot_seconds=MM20_SHOT_SECONDS)
             main.finish_pipeline_stage()
         finally:
             os.environ.pop("MM20_MUSIC_FILE", None)

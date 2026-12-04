@@ -11550,7 +11550,8 @@ def _assert_no_black_gap(path, label):
         )
 
 
-def render_cinematic_edit(plan, spans, total_duration, sentence_events=None):
+def render_cinematic_edit(plan, spans, total_duration, sentence_events=None,
+                          shot_seconds=None):
     """Cut every scene into moving shots and cross-fade them into one film.
 
     The narration still owns the timeline: a scene starts exactly at its
@@ -11580,7 +11581,8 @@ def render_cinematic_edit(plan, spans, total_duration, sentence_events=None):
         fps=FPS,
         width=W,
         height=H,
-        shot_seconds=EDIT_SHOT_SECONDS,
+        shot_seconds=EDIT_SHOT_SECONDS if shot_seconds is None
+        else float(shot_seconds),
         transition=EDIT_TRANSITION_SECONDS,
         sentence_bounds=sentence_bounds,
     )
@@ -11777,7 +11779,8 @@ def render_straight_cuts(plan, spans):
     return base
 
 
-def render(plan, sentence_events, total_duration, min_duration=None):
+def render(plan, sentence_events, total_duration, min_duration=None,
+           shot_seconds=None):
     # min_duration defaults to the monolith format floor. Fase B (MM20)
     # passes its own floor: the operator approved the script verbatim, so
     # its length is an editorial choice, not a format violation.
@@ -11795,7 +11798,8 @@ def render(plan, sentence_events, total_duration, min_duration=None):
 
     if CINEMATIC_EDIT:
         base = render_cinematic_edit(
-            plan, spans, total_duration, sentence_events=sentence_events
+            plan, spans, total_duration, sentence_events=sentence_events,
+            shot_seconds=shot_seconds,
         )
     else:
         base = render_straight_cuts(plan, spans)

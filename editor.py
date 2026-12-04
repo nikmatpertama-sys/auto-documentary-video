@@ -93,7 +93,12 @@ class ClipUnusableError(RuntimeError):
 GRADE_FILTER = (
     "eq=contrast=1.05:saturation=1.06:gamma=0.99,"
     "unsharp=5:5:0.35:5:5:0.0,"
-    "lutyuv=y='max(val,44)'"
+    "lutyuv=y='max(val,44)',"
+    # MM25: a gentle vignette is the cinematic finish named in the
+    # installed ultimate-video-editing compositing recipes. It runs after
+    # the MM18 luma floor and darkens only the frame edges spatially, so
+    # it cannot manufacture a black stretch the way the old grade did.
+    "vignette=angle=PI/5"
 )
 
 COVER_MODE = "cover"
