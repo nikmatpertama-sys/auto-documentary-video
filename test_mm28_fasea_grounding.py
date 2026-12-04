@@ -342,5 +342,111 @@ class AttemptBudgetTests(unittest.TestCase):
         self.assertEqual(package["attempt"], 3)
 
 
+# --------------------------------------------------------------------------
+# D. search_visual fallback: a sentence with an intent never queries ""
+# --------------------------------------------------------------------------
+
+class SearchVisualFallbackTests(unittest.TestCase):
+    def test_diagram_intent_falls_back_to_narration_words(self):
+        package = phase_a.parse_script_package(GOOD_ANSWER)
+        record = package["sentences"][1]
+        self.assertIn("Diagram", record["visual"])
+        # The pure normaliser still returns "" for a diagram (MM26
+        # contract); the package-level query must not be empty.
+        self.assertEqual(
+            phase_a.normalize_search_visual(record["visual"]), ""
+        )
+        self.assertTrue(record["search_visual"])
+        self.assertIn("cordyceps", record["search_visual"])
+        self.assertIn("spores", record["search_visual"])
+
+    def test_search_visual_for_direct(self):
+        self.assertEqual(
+            phase_a.search_visual_for("Diagram of a fungus life cycle",
+                                      "Fungi spread by releasing spores."),
+            "fungi spread releasing spores",
+        )
+        self.assertEqual(phase_a.search_visual_for("", "Anything."), "")
+        self.assertEqual(
+            phase_a.search_visual_for("Diagram only", "", topic="jamur parasit"),
+            "jamur parasit",
+        )
+
+    def test_produce_recompute_also_falls_back(self):
+        package = {
+            "title": "Zombie Ants",
+            "mood": "mysterious",
+            "topic": "jamur parasit",
+            "sentences": [{
+                "number": 1,
+                "sentence": "Cordyceps spores infect an ant and grow "
+                            "inside its body.",
+                "source_name": "Example",
+                "source_url": "https://example.org",
+                "visual": "Diagram of spores inside an ant body",
+                "share_with_previous": False,
+            }],
+            "fact_check": {"status": "pass"},
+        }
+        groups = produce.group_sentences(
+            ["Cordyceps spores infect an ant and grow inside its body."],
+            package,
+        )
+        self.assertTrue(groups[0]["search_visual"])
+        self.assertIn("cordyceps", groups[0]["search_visual"])
+
+
+# --------------------------------------------------------------------------
+# F. Visual-plan parser hardening: compressed one-line entries
+# --------------------------------------------------------------------------
+
+ONE_LINE_PLAN_ANSWER = """DOCUMENTARY TITLE:
+Zombie Ants
+
+DOCUMENTARY SCRIPT:
+What if a fungus could steer an ant like a puppet? **Cordyceps spores infect an ant and grow inside its body.** What would you like to discover next? Let us know in the comments!
+
+WORD COUNT:
+33
+
+MOOD:
+mysterious
+
+SOURCES & REFERENCES:
+- Kalimat 2: Wikipedia — Cordyceps (https://en.wikipedia.org/wiki/Cordyceps)
+
+SENTENCE & VISUAL PLAN:
+1. What if a fungus could steer an ant like a puppet? Sumber: Wikipedia — Cordyceps (https://en.wikipedia.org/wiki/Cordyceps) Visual: Ant walking on a forest floor
+2. Cordyceps spores infect an ant and grow inside its body. Sumber: Wikipedia — Cordyceps (https://en.wikipedia.org/wiki/Cordyceps) Visual: Fungus growing from an ant body
+3. What would you like to discover next? Let us know in the comments!
+   Sumber: Wikipedia — Cordyceps (https://en.wikipedia.org/wiki/Cordyceps)
+   Visual: Ant on a leaf, berbagi klip dengan kalimat sebelumnya
+"""
+
+
+class PlanParserHardeningTests(unittest.TestCase):
+    def test_one_line_entries_keep_their_visual_and_source(self):
+        package = phase_a.parse_script_package(ONE_LINE_PLAN_ANSWER)
+        first, second = package["sentences"][0], package["sentences"][1]
+        self.assertEqual(first["visual"], "Ant walking on a forest floor")
+        self.assertEqual(
+            first["source_url"], "https://en.wikipedia.org/wiki/Cordyceps"
+        )
+        self.assertEqual(second["visual"], "Fungus growing from an ant body")
+        self.assertEqual(phase_a.validate_script_package(package), [])
+
+    def test_bold_numbered_entries_are_recognised(self):
+        answer = ONE_LINE_PLAN_ANSWER.replace(
+            "1. What if", "**1.** What if"
+        ).replace("2. Cordyceps", "**2.** Cordyceps")
+        package = phase_a.parse_script_package(answer)
+        self.assertEqual(
+            package["sentences"][0]["visual"], "Ant walking on a forest floor"
+        )
+        self.assertEqual(
+            package["sentences"][1]["visual"], "Fungus growing from an ant body"
+        )
+
+
 if __name__ == "__main__":
     unittest.main()

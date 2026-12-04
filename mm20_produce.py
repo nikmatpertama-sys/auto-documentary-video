@@ -267,9 +267,14 @@ def group_sentences(sentences, package=None):
         # MM26: search and verification use the filmable normalisation
         # of the intent, never the raw stage direction. Packages written
         # before MM26 carry no search_visual, so it is recomputed here.
+        # MM28: the recompute uses the same fallback as the parser, so a
+        # diagram-only intent yields a narration-derived query here too
+        # instead of an empty one.
         search_visual = str(record.get("search_visual") or "").strip()
         if not search_visual and visual:
-            search_visual = mm20_script.normalize_search_visual(visual, sentence)
+            search_visual = mm20_script.search_visual_for(
+                visual, sentence, topic=str(package.get("topic") or "")
+            )
         groups.append({
             "sentence_numbers": [index],
             "narration": sentence,

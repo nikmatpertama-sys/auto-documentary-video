@@ -245,6 +245,53 @@ def normalize_search_visual(visual, sentence=""):
     return ", ".join(parts)
 
 
+_SEARCH_FALLBACK_STOPWORDS = frozenset(
+    "a an the and or of to in on for with from by at as is are was were be "
+    "been it its this that these those their they them then than into over "
+    "under before after when while can could will would has have had not "
+    "no so such".split()
+)
+
+
+def _sentence_search_fallback(sentence, topic=""):
+    """Content words of the narration itself (or, failing that, the topic).
+
+    MM28: a sentence whose intent stages only a diagram normalises to ""
+    (sentences 3 and 8 of the "jamur parasit" package), and Fase B then
+    had no visual query for it at all. The narration's own content words
+    are a worse query than a filmable intent but a far better one than
+    nothing.
+    """
+    for text in (sentence, topic):
+        words = []
+        for word in re.findall(r"[a-z0-9]+", str(text or "").lower()):
+            if (
+                len(word) > 3
+                and word not in _SEARCH_FALLBACK_STOPWORDS
+                and word not in words
+            ):
+                words.append(word)
+            if len(words) >= 6:
+                break
+        if words:
+            return " ".join(words)
+    return ""
+
+
+def search_visual_for(visual, sentence="", topic=""):
+    """The footage-stage query for one sentence.
+
+    The filmable normalisation of the intent; when the intent stages
+    nothing filmable (a diagram, a map, an icon) the query falls back to
+    the narration's content words, so a sentence that HAS a visual intent
+    never reaches Fase B with an empty search_visual.
+    """
+    search_visual = normalize_search_visual(visual, sentence)
+    if not search_visual and str(visual or "").strip():
+        search_visual = _sentence_search_fallback(sentence, topic)
+    return search_visual
+
+
 # --------------------------------------------------------------------------
 # Parsing the model's sectioned answer
 # --------------------------------------------------------------------------
@@ -300,49 +347,102 @@ def _parse_sources(body):
     return sources
 
 
+_INLINE_FIELD_RE = re.compile(r"\b(sumber|source|visual)\s*:\s*", re.IGNORECASE)
+
+_SHARE_MARKERS = ("berbagi klip", "shares the clip", "same clip as")
+
+
+def _apply_plan_field(current, field, value):
+    """Store one Sumber:/Source:/Visual: value on a plan entry."""
+    value = str(value or "").strip()
+    if field == "visual":
+        current["visual"] = value
+        return
+    url_match = _URL_RE.search(value)
+    current["source_url"] = url_match.group(0).rstrip(".,") if url_match else ""
+    current["source_name"] = _URL_RE.sub("", value).strip(" -—()")
+
+
+def _split_plan_inline(text):
+    """Split a plan line at inline Sumber:/Source:/Visual: markers.
+
+    Returns (head, [(field, value), ...]). Models under format pressure
+    compress an entry onto one line ("1. Sentence. Sumber: X Visual: Y");
+    a line-start-only parser reads that as a sentence with no visual at
+    all — the "Sentence 1 has no visual intent in the plan" rejection
+    that killed Fase A run 47295368119's first attempt.
+    """
+    text = str(text or "")
+    matches = list(_INLINE_FIELD_RE.finditer(text))
+    if not matches:
+        return text, []
+    head = text[:matches[0].start()].strip()
+    fields = []
+    for index, match in enumerate(matches):
+        end = matches[index + 1].start() if index + 1 < len(matches) else len(text)
+        fields.append((match.group(1).lower(), text[match.end():end].strip()))
+    return head, fields
+
+
 def _parse_visual_plan(body):
     """Parse SENTENCE & VISUAL PLAN into per-sentence records."""
     entries = []
     current = None
     for raw_line in str(body or "").splitlines():
         line = raw_line.strip()
-        start = re.match(r"^(\d{1,2})[\.\)]\s*(.*)$", line)
+        probe = line.lstrip("-* ").strip()
+        start = re.match(r"^(\d{1,2})[\.\)]\s*(.*)$", probe)
         if start:
             if current:
                 entries.append(current)
             current = {
                 "number": int(start.group(1)),
-                "sentence": start.group(2).strip(),
+                "sentence": "",
                 "source_name": "",
                 "source_url": "",
                 "visual": "",
                 "share_with_previous": False,
             }
+            lowered = line.lower()
+            if any(marker in lowered for marker in _SHARE_MARKERS):
+                current["share_with_previous"] = True
+            head, fields = _split_plan_inline(
+                start.group(2).lstrip("* ").strip()
+            )
+            current["sentence"] = head
+            for field, value in fields:
+                _apply_plan_field(current, field, value)
             continue
         if current is None:
             continue
         lowered = line.lower()
-        if "berbagi klip" in lowered or "shares the clip" in lowered or "same clip as" in lowered:
+        if any(marker in lowered for marker in _SHARE_MARKERS):
             current["share_with_previous"] = True
         source_match = re.match(r"^[-*]?\s*(sumber|source)\s*:\s*(.*)$", line, flags=re.IGNORECASE)
         visual_match = re.match(r"^[-*]?\s*visual\s*:\s*(.*)$", line, flags=re.IGNORECASE)
         if source_match:
-            value = source_match.group(2).strip()
-            url_match = _URL_RE.search(value)
-            current["source_url"] = url_match.group(0).rstrip(".,") if url_match else ""
-            current["source_name"] = _URL_RE.sub("", value).strip(" -—()")
+            _apply_plan_field(current, "source", source_match.group(2))
         elif visual_match:
-            current["visual"] = visual_match.group(1).strip()
-        elif line and not current["visual"] and current["sentence"]:
-            # A wrapped sentence line, not a new field.
-            current["sentence"] = (current["sentence"] + " " + line).strip()
+            _apply_plan_field(current, "visual", visual_match.group(1))
+        else:
+            head, fields = _split_plan_inline(line)
+            if fields:
+                if head and not current["visual"] and current["sentence"]:
+                    # The head is a wrapped sentence fragment; the tail
+                    # carries the fields the old parser would have lost.
+                    current["sentence"] = (current["sentence"] + " " + head).strip()
+                for field, value in fields:
+                    _apply_plan_field(current, field, value)
+            elif line and not current["visual"] and current["sentence"]:
+                # A wrapped sentence line, not a new field.
+                current["sentence"] = (current["sentence"] + " " + line).strip()
     if current:
         entries.append(current)
     entries.sort(key=lambda item: item["number"])
     return entries
 
 
-def parse_script_package(raw_text):
+def parse_script_package(raw_text, topic=""):
     """Parse one model answer into the draft package (no validation yet)."""
     sections = _split_sections(raw_text)
     marked = _clean_script_body(sections.get("DOCUMENTARY SCRIPT", ""))
@@ -382,9 +482,11 @@ def parse_script_package(raw_text):
             "visual": entry.get("visual", ""),
             # MM26: the filmable form of the intent, used for footage
             # search and vision verification; "visual" stays untouched
-            # as the human-facing stage direction.
-            "search_visual": normalize_search_visual(
-                entry.get("visual", ""), sentence
+            # as the human-facing stage direction. MM28: a diagram-only
+            # intent falls back to the narration's content words instead
+            # of leaving the sentence without any query.
+            "search_visual": search_visual_for(
+                entry.get("visual", ""), sentence, topic=topic
             ),
             "share_with_previous": bool(entry.get("share_with_previous")),
         })
@@ -557,7 +659,7 @@ def generate_script_package(topic, research_data, attempts=3):
         raw_text, provider = main.call_text_with_providers(
             prompt, label="MM20 script draft", prefer=DRAFT_ROUTE_PREFERENCE
         )
-        package = parse_script_package(raw_text)
+        package = parse_script_package(raw_text, topic=topic)
         package["provider"] = provider
         package["topic"] = topic
         problems = validate_script_package(package)
