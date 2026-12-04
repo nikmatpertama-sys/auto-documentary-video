@@ -9412,9 +9412,18 @@ def fetch_footage(plan):
             # Prefer a clip that has not stood in for another scene yet, and
             # refuse one that already did: a film that repeats the same shot is
             # the defect this fallback used to cause.
+            # MM26: clips from the immediately neighbouring scene sort
+            # LAST — the same clip in two adjacent scenes reads as one
+            # repeated scene (the MM25 film showed one jellyfish clip
+            # across scenes 3-4). An adjacent clip is therefore used
+            # only when no non-adjacent candidate passes, and the scene
+            # then records adjacent_reuse_forced for QC.
             reuse_candidates = sorted(
                 verified_assets,
-                key=lambda asset: reuse_counts.get(footage_asset_identity(asset), 0),
+                key=lambda asset: (
+                    abs(int(asset.get("scene") or 0) - i) == 1,
+                    reuse_counts.get(footage_asset_identity(asset), 0),
+                ),
             )
             # MM17: a verifier REJECT binds to the clip for this scene. The
             # old loop retried the same clip under the next fallback query
@@ -9609,6 +9618,11 @@ def fetch_footage(plan):
             })
         else:
             scene["reused_footage_from_scene"] = reused_from_scene
+            if abs(int(reused_from_scene) - i) == 1:
+                # MM26: the last-resort fallback had to borrow from the
+                # neighbouring scene; QC surfaces this as an honest
+                # warning instead of a silent repeat.
+                scene["adjacent_reuse_forced"] = True
 
         scene["media_file"] = str(destination)
         scene["visual_type"] = "footage"

@@ -162,6 +162,11 @@ class ShotPlanTests(unittest.TestCase):
         self.assertGreater(edit["shots"][0]["crop_bias"], 0.8)
 
     def test_a_still_scene_is_one_shot_with_a_blurred_fill(self):
+        # MM26 supersedes the fill expectation: the probe stub reports a
+        # LANDSCAPE still (1920x1080), which now fills the frame with the
+        # full-bleed cover crop instead of the blurred fit (the user's
+        # "no cheap letterbox" rule). Portrait stills keep FIT_MODE —
+        # see test_mm26_relevance.StillFillTests.
         edit = self.plan(
             [{"media_file": "map.jpg", "visual_type": "reference_image",
               "narration": "one"}],
@@ -169,7 +174,7 @@ class ShotPlanTests(unittest.TestCase):
         )
         self.assertEqual(len(edit["shots"]), 1)
         self.assertEqual(edit["shots"][0]["kind"], "reference_image")
-        self.assertEqual(edit["shots"][0]["fill"], editor.FIT_MODE)
+        self.assertEqual(edit["shots"][0]["fill"], editor.COVER_MODE)
 
 
 class NarrationRepeatTests(unittest.TestCase):

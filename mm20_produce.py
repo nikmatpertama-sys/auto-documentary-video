@@ -1143,6 +1143,17 @@ def apply_hook_swap(plan):
     their own verification and licence records (the records travel with
     the media), and the swap is recorded on the plan for the QC report.
     Returns the swap record or None.
+
+    MM26 adjacency rules: candidates are ranked by confidence, but a
+    candidate is skipped when the swap would put the same clip into two
+    neighbouring groups — either because the candidate group itself
+    neighbours the hook group while another group reuses the hook
+    group's clip, or because a group neighbouring the candidate reuses
+    the hook group's clip (exactly how the MM25 film ended up showing
+    one jellyfish clip across scenes 3-4: scene 4 had reused scene 1's
+    clip, and the swap then moved that clip into scene 3). A swap that
+    can only be satisfied adjacently still happens — the hook matters —
+    but the record carries ``adjacent`` so QC reports it honestly.
     """
     scenes = plan.get("scenes") or []
     if len(scenes) < 2:
@@ -1157,12 +1168,49 @@ def apply_hook_swap(plan):
         value = verification.get("confidence")
         return float(value) if isinstance(value, (int, float)) else None
 
-    best_index, best_value = None, None
-    for index, scene in enumerate(scenes):
-        value = confidence(scene)
-        if value is not None and (best_value is None or value > best_value):
-            best_index, best_value = index, value
-    if best_index is None or best_index == 0:
+    ranked = sorted(
+        (
+            (confidence(scene), index)
+            for index, scene in enumerate(scenes)
+            if confidence(scene) is not None
+        ),
+        key=lambda pair: (-pair[0], pair[1]),
+    )
+    if not ranked or ranked[0][1] == 0:
+        # No approved footage at all, or the hook group already opens
+        # on the film's best clip: nothing to swap.
+        return None
+    # Groups that will keep playing group 1's original clip after the
+    # swap: any scene that reused scene 1's footage.
+    hook_clip_holders = {
+        index
+        for index, scene in enumerate(scenes)
+        if scene.get("reused_footage_from_scene") == 1
+    }
+
+    def creates_adjacent_repeat(candidate):
+        if candidate in hook_clip_holders:
+            return True
+        return any(
+            abs(holder - candidate) == 1 for holder in hook_clip_holders
+        )
+
+    best_index = best_value = None
+    forced_adjacent = False
+    for value, index in ranked:
+        if index == 0:
+            continue
+        if creates_adjacent_repeat(index):
+            continue
+        best_index, best_value = index, value
+        break
+    if best_index is None:
+        for value, index in ranked:
+            if index != 0:
+                best_index, best_value = index, value
+                forced_adjacent = creates_adjacent_repeat(index)
+                break
+    if best_index is None:
         return None
     first, best = scenes[0], scenes[best_index]
     for key in _MEDIA_BUNDLE_KEYS:
@@ -1176,6 +1224,7 @@ def apply_hook_swap(plan):
         "confidence": best_value,
         "hook_sentences": list(first.get("mm20_sentence_numbers") or []),
         "donor_sentences": list(best.get("mm20_sentence_numbers") or []),
+        "adjacent": bool(forced_adjacent),
         "note": "Hook group opens on the film's highest-confidence approved "
                 "clip; verification and licence records travel with the media.",
     }
@@ -1586,6 +1635,36 @@ def mm20_quality_gates(plan, captions_path):
             "(no non-adjacent donor qualified)"
         )
     add("mm20_panel_layout_coverage", panel_status, panel_detail)
+    # MM26: the same clip in two neighbouring groups — via the reuse
+    # fallback, the hook swap, or a forced adjacent borrow — is an
+    # honest warning, never silently absorbed.
+    adjacent_reuse = []
+    for position, scene in enumerate(scenes):
+        source_scene = scene.get("reused_footage_from_scene")
+        if (
+            source_scene is not None
+            and abs(int(source_scene) - (position + 1)) == 1
+        ):
+            adjacent_reuse.append(
+                f"scene {position + 1} reuses neighbouring scene "
+                f"{source_scene}'s clip"
+            )
+        elif scene.get("adjacent_reuse_forced"):
+            adjacent_reuse.append(
+                f"scene {position + 1} had to borrow its neighbour's clip"
+            )
+    hook_swap = (plan.get("mm20") or {}).get("hook_swap") or {}
+    if hook_swap.get("adjacent"):
+        adjacent_reuse.append(
+            "the hook swap placed a clip beside another group playing it"
+        )
+    add(
+        "mm20_no_adjacent_clip_reuse",
+        "warn" if adjacent_reuse else "pass",
+        "; ".join(adjacent_reuse)
+        if adjacent_reuse else
+        "no clip appears in two neighbouring groups",
+    )
     summary = {
         "sentences": total_sentences,
         "moving_footage_sentences": moving,

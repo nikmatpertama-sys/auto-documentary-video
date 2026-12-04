@@ -13,10 +13,12 @@ jellyfish draft package intents.
 
 import unittest
 
+import editor
 import footage_queries
 import main
 import mm20_produce as produce
 import mm20_script
+import qc as qc_module
 
 # The real visual intents of the giant-jellyfish draft package
 # (Fase A run 47148560932), verbatim.
@@ -548,6 +550,213 @@ class ChapterTitleTests(unittest.TestCase):
             plan, events, total_duration=50.0
         )
         self.assertEqual(lines, [])
+
+
+def _still_probe(width, height):
+    def probe(path):
+        return {
+            "duration": 10.0,
+            "width": width,
+            "height": height,
+            "aspect_ratio": width / float(max(1, height)),
+            "window": (0.0, 10.0),
+        }
+    return probe
+
+
+class StillFillTests(unittest.TestCase):
+    """Fix 6: landscape stills fill the frame; no blurred letterbox."""
+
+    def test_landscape_still_gets_the_cover_crop(self):
+        plan = {"scenes": [{
+            "media_file": "wide.jpg", "visual_type": "reference_image",
+            "narration": "one",
+        }]}
+        edit = editor.plan_shots(
+            plan, [(0.0, 6.0, 6.0)], probe=_still_probe(1920, 1080),
+            fps=30, width=1080, height=1920,
+        )
+        shot = edit["shots"][0]
+        self.assertEqual(shot["kind"], "reference_image")
+        self.assertEqual(shot["fill"], editor.COVER_MODE)
+        graph = editor.footage_shot_filter(
+            shot, width=1080, height=1920, fps=30
+        )
+        self.assertNotIn("gblur", graph)
+
+    def test_portrait_still_keeps_the_fit_treatment(self):
+        plan = {"scenes": [{
+            "media_file": "tall.jpg", "visual_type": "reference_image",
+            "narration": "one",
+        }]}
+        edit = editor.plan_shots(
+            plan, [(0.0, 6.0, 6.0)], probe=_still_probe(900, 1600),
+            fps=30, width=1080, height=1920,
+        )
+        self.assertEqual(edit["shots"][0]["fill"], editor.FIT_MODE)
+
+    def test_render_still_shot_honours_the_planned_fill(self):
+        import tempfile
+        from pathlib import Path
+        commands = []
+
+        def capture(command):
+            commands.append(" ".join(str(p) for p in command))
+
+        with tempfile.TemporaryDirectory() as tmp:
+            still = Path(tmp) / "still.jpg"
+            still.write_bytes(b"fake-image")
+            base = {"index": 1, "duration": 3.0, "source": str(still),
+                    "motion": "push_in", "punch_in": 1.0}
+            editor.render_still_shot(
+                dict(base, fill=editor.COVER_MODE),
+                str(Path(tmp) / "cover.mp4"), run_command=capture,
+            )
+            editor.render_still_shot(
+                dict(base), str(Path(tmp) / "fit.mp4"),
+                run_command=capture,
+            )
+        self.assertNotIn("gblur", commands[0])
+        self.assertIn("gblur", commands[1])
+
+
+def _approved_scene(numbers, media, confidence, **extra):
+    scene = {
+        "narration": "n",
+        "media_file": media,
+        "visual_type": "footage",
+        "visual_verification": {
+            "status": "approved", "confidence": confidence,
+        },
+        "mm20_sentence_numbers": numbers,
+        "sentence_start": numbers[0] - 1,
+    }
+    scene.update(extra)
+    return scene
+
+
+class HookSwapAdjacencyTests(unittest.TestCase):
+    """Fix 7 (hook swap): never park a clip beside its other holder."""
+
+    def test_swap_skips_the_candidate_beside_a_reuse_holder(self):
+        # The MM25 film's exact failure: scene 4 reused scene 1's clip,
+        # and the swap moved that clip into scene 3 — scenes 3 and 4
+        # then showed the same jellyfish back to back.
+        plan = {"scenes": [
+            _approved_scene([1], "one.mp4", 0.80),
+            _approved_scene([2], "two.mp4", 0.85),
+            _approved_scene([3], "three.mp4", 0.95),
+            _approved_scene([4], "one-copy.mp4", 0.90,
+                            reused_footage_from_scene=1),
+        ], "mm20": {}}
+        record = produce.apply_hook_swap(plan)
+        self.assertIsNotNone(record)
+        self.assertEqual(record["from_group"], 2)
+        self.assertFalse(record["adjacent"])
+        self.assertEqual(plan["scenes"][0]["media_file"], "two.mp4")
+        self.assertEqual(plan["scenes"][2]["media_file"], "three.mp4")
+
+    def test_forced_adjacent_swap_is_recorded(self):
+        plan = {"scenes": [
+            _approved_scene([1], "one.mp4", 0.80),
+            _approved_scene([2], "two.mp4", 0.95),
+            _approved_scene([3], "one-copy.mp4", 0.90,
+                            reused_footage_from_scene=1),
+        ], "mm20": {}}
+        record = produce.apply_hook_swap(plan)
+        self.assertIsNotNone(record)
+        self.assertTrue(record["adjacent"])
+
+
+class AdjacentReuseGateTests(unittest.TestCase):
+    def _gates(self, plan):
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as tmp:
+            captions = Path(tmp) / "captions.ass"
+            captions.write_text("", encoding="utf-8")
+            gates = produce.mm20_quality_gates(plan, captions)
+        return {c["check"]: c for c in gates["checks"]}
+
+    def test_adjacent_reuse_warns_and_clean_plan_passes(self):
+        dirty = {"scenes": [
+            _approved_scene([1], "a.mp4", 0.9),
+            _approved_scene([2], "a2.mp4", 0.9,
+                            reused_footage_from_scene=1),
+        ], "mm20": {}}
+        checks = self._gates(dirty)
+        self.assertEqual(
+            checks["mm20_no_adjacent_clip_reuse"]["status"], "warn"
+        )
+        clean = {"scenes": [
+            _approved_scene([1], "a.mp4", 0.9),
+            _approved_scene([2], "b.mp4", 0.9),
+        ], "mm20": {}}
+        checks = self._gates(clean)
+        self.assertEqual(
+            checks["mm20_no_adjacent_clip_reuse"]["status"], "pass"
+        )
+
+
+class PanelMetricTests(unittest.TestCase):
+    """The panel-aware companion metric for picture_changes."""
+
+    def _sample(self, time, rows):
+        signature = b"".join(bytes([value] * 8) for value in rows)
+        return {"time": time, "mean": 100.0, "signature": signature}
+
+    def test_frozen_panels_do_not_count_as_repetition(self):
+        # Panel 0 (rows 0-1) drifts gently — 3 luma steps per byte,
+        # above the duplicate threshold on its own rows — while the
+        # frozen panels' rows (2-7) never change. Averaged over the
+        # whole frame the same motion reads as a repeat (0.75 < 2.5);
+        # on the active panel it does not (3.0 > 2.5). That gap is the
+        # MM25 film's 50% adjacent-duplicate reading.
+        samples = [
+            self._sample(0.0, [10, 10, 50, 50, 50, 50, 50, 50]),
+            self._sample(2.0, [13, 13, 50, 50, 50, 50, 50, 50]),
+            self._sample(4.0, [16, 16, 50, 50, 50, 50, 50, 50]),
+        ]
+        windows = [(0.0, 6.0, 0)]
+        ratio, pairs = qc_module.panel_active_duplicate_ratio(
+            samples, windows
+        )
+        self.assertEqual(pairs, 2)
+        self.assertEqual(ratio, 0.0)
+        review = qc_module.analyze_frame_samples(samples, duration=6.0)
+        self.assertEqual(review["duplicate_ratio"], 1.0)
+
+    def test_a_frozen_active_panel_is_caught(self):
+        samples = [
+            self._sample(0.0, [10, 10, 50, 50, 50, 50, 50, 50]),
+            self._sample(2.0, [10, 10, 200, 200, 200, 200, 200, 200]),
+        ]
+        ratio, pairs = qc_module.panel_active_duplicate_ratio(
+            samples, [(0.0, 4.0, 0)]
+        )
+        self.assertEqual((ratio, pairs), (1.0, 1))
+
+    def test_no_windows_no_metric(self):
+        samples = [self._sample(0.0, [10] * 8)]
+        self.assertEqual(
+            qc_module.panel_active_duplicate_ratio(samples, []),
+            (None, 0),
+        )
+
+    def test_windows_come_from_plan_and_timeline(self):
+        plan = {"scenes": [
+            {"narration": "a"},
+            {"narration": "b", "mm20_panels": {"windows": [
+                {"start": 1.0, "end": 4.0, "panel": 2},
+            ]}},
+        ]}
+        timeline = {"video": [
+            {"scene": 1, "start": 0.0}, {"scene": 2, "start": 10.0},
+        ]}
+        self.assertEqual(
+            qc_module.panel_windows_for_qc(plan, timeline),
+            [(11.0, 14.0, 2)],
+        )
 
 
 if __name__ == "__main__":

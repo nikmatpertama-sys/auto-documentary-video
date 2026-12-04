@@ -225,6 +225,18 @@ def _crop_bias_at(scene, in_point):
 def _fill_mode(scene, info):
     """How the source fills the vertical frame."""
     if scene_visual_kind(scene) == "reference_image":
+        # MM26: a LANDSCAPE still fills the frame with the full-bleed
+        # cover crop (its Ken Burns move plays inside the crop) instead
+        # of floating on blurred bars — the MM25 film's sea-anemone
+        # still sat letterboxed for 7.6s. Portrait/square stills keep
+        # the fit treatment, and unknown dimensions stay conservative.
+        try:
+            still_w = int(info.get("width") or 0)
+            still_h = int(info.get("height") or 0)
+        except (TypeError, ValueError):
+            still_w = still_h = 0
+        if still_w > still_h > 0:
+            return COVER_MODE
         return FIT_MODE
     plan = scene.get("smart_vertical_reframe")
     if isinstance(plan, dict) and plan.get("mode") == "whole_frame_fit_9x16":
@@ -1055,7 +1067,10 @@ def render_still_shot(
     duration = max(0.5, float(shot["duration"]))
     still = dict(shot)
     still["speed"] = 1.0
-    still["fill"] = FIT_MODE
+    # MM26: honour the fill the edit plan assigned (plan_shots gives a
+    # landscape still the full-bleed cover crop); only a shot carrying
+    # no plan fill falls back to the old blurred-fit treatment.
+    still["fill"] = shot.get("fill") or FIT_MODE
     # MM19: keep the motion the edit plan assigned to this shot. The old
     # code forced every still shot to push_in, so splitting a long still
     # into several shots still showed one identical move end to end.
