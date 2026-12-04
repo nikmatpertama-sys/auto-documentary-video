@@ -19,6 +19,16 @@ MM6 details are documented in [`MM6_RELEASE_NOTES.md`](MM6_RELEASE_NOTES.md);
 the MM7 production-failure fixes are in
 [`MM7_RELEASE_NOTES.md`](MM7_RELEASE_NOTES.md).
 
+## Project skills
+
+The operational knowledge for working on this pipeline — research and
+fact-check discipline, footage licensing, editing and QC gates, visual
+audit of finished renders, query craft, audio post, colour grading and the
+yt-dlp adapter — is planted in [`skills/`](skills/README.md) as a curated
+set of instruction documents, one folder per skill. See
+[`skills/README.md`](skills/README.md) for the index and the curation
+rules.
+
 ## MM20 — two-phase pipeline with a human checkpoint
 
 MM20 restructures production around the operator. The monolith flow above
