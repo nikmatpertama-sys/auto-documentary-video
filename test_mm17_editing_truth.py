@@ -284,7 +284,12 @@ class QcRepetitionTests(unittest.TestCase):
 
 
 class SfxTierTests(unittest.TestCase):
-    def test_in_scene_cuts_get_a_quieter_whoosh(self):
+    # MM31 replaced the MM17 tier grammar this class originally pinned:
+    # whooshes now mark scene transitions ONLY (in-scene cuts are silent),
+    # and the stem also carries a hook riser, chapter sub hits and a
+    # closing sting. The event-grammar assertions live in
+    # test_audio_post.py; this test keeps the mix-graph level check.
+    def test_whoosh_marks_scene_transitions_only(self):
         commands = []
 
         def fake_run(command):
@@ -313,11 +318,14 @@ class SfxTierTests(unittest.TestCase):
             part for command in commands for part in command
             if "adelay" in part
         )
-        # Two in-scene cuts (5 s and 15 s) are attenuated; the scene cut at
-        # 10 s and the hook impact are not.
-        self.assertEqual(graph.count("volume=-7.0dB"), 2)
-        self.assertIn("adelay=5000|5000", graph)
+        # The scene cut at 10 s carries the whoosh; the in-scene cuts at
+        # 5 s and 15 s are silent now. The riser leans into the hook
+        # impact at 50 ms, attenuated by its relative gain.
         self.assertIn("adelay=10000|10000", graph)
+        self.assertNotIn("adelay=5000|5000", graph)
+        self.assertNotIn("adelay=15000|15000", graph)
+        self.assertIn("adelay=50|50", graph)
+        self.assertIn("volume=-4.0dB", graph)
 
 
 @unittest.skipUnless(HAS_FFMPEG, "ffmpeg is required for the synthetic-video tests")

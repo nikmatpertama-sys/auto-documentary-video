@@ -266,6 +266,10 @@ MAX_VIDEO_DURATION = None  # Intentionally unlimited; final duration follows the
 
 # MM6 presentation: a locally synthesised royalty-free music bed and subtle
 # transition sound design, both generated with FFmpeg (no third-party audio).
+# MM31: the bed's default gain rises from -23 dB to -19 dB. At -23 dB under
+# sidechain ducking the music was measurably present but not *felt* (the
+# user's verdict), which is the failure the audio post skill's platform
+# mix guidance exists to prevent; the bed stays ducked under the VO.
 MUSIC_BED_ENABLED = os.getenv("MUSIC_BED", "true").strip().lower() not in (
     "0", "false", "no", "off"
 )
@@ -273,9 +277,9 @@ SFX_ENABLED = os.getenv("SFX_ENABLED", "true").strip().lower() not in (
     "0", "false", "no", "off"
 )
 try:
-    MUSIC_GAIN_DB = float(os.getenv("MUSIC_GAIN_DB", "-23"))
+    MUSIC_GAIN_DB = float(os.getenv("MUSIC_GAIN_DB", "-19"))
 except ValueError:
-    MUSIC_GAIN_DB = -23.0
+    MUSIC_GAIN_DB = -19.0
 try:
     SFX_GAIN_DB = float(os.getenv("SFX_GAIN_DB", "-17"))
 except ValueError:
@@ -8633,6 +8637,26 @@ def generic_footage_queries(scene):
     return queries[:2]
 
 
+def mm20_ladder_first(queries, ladder):
+    """Order a Fase B group's searches ladder-first (MM31).
+
+    The group arrives with its query-craft ladder on the scene; the
+    expansion and semantic-plan queries keep their relative order behind
+    it, de-duplicated on content terms so the primary's layered forms do
+    not push the Latin and action rungs out of the searched set.
+    """
+    seen_keys = set()
+    ordered = []
+    for candidate in list(ladder or []) + list(queries or []):
+        cleaned = str(candidate or "").strip()
+        key = " ".join(footage_queries.content_terms(cleaned))
+        if not cleaned or not key or key in seen_keys:
+            continue
+        seen_keys.add(key)
+        ordered.append(cleaned)
+    return ordered
+
+
 def fetch_footage(plan):
     global ACTIVE_DISCOVERY_ANALYTICS
     VISUAL_FAILOVER_WAIT["used"] = 0.0
@@ -8845,6 +8869,11 @@ def fetch_footage(plan):
                 f"visual need(s)) added {added_research_queries} need-specific query "
                 "variant(s)."
             )
+        if scene.get("mm20_sentence_numbers"):
+            # MM31: a Fase B group searches its query ladder first; the
+            # expansion and research-plan variants follow in their
+            # existing order. Monolith scenes keep the historical order.
+            queries = mm20_ladder_first(queries, scene.get("visual_queries"))
         if len(queries) > DISCOVERY_MAX_QUERIES_PER_SCENE:
             queries = queries[:DISCOVERY_MAX_QUERIES_PER_SCENE]
 
@@ -11945,17 +11974,77 @@ def render_code_visual_scene(scene, duration, output):
     return output
 
 
-# MM17: a whoosh marks every cut, but an in-scene cut is a smaller event
-# than a scene change, so it sits this far below the scene-change whoosh.
-SFX_IN_SCENE_WHOOSH_GAIN_DB = -7.0
+# MM31: per-kind SFX levels relative to the stem master gain. The MM17
+# in-scene whoosh (and its -7 dB constant) is gone: whooshes mark scene
+# transitions only. Chapter hits and the closing sting are punctuation,
+# so they sit below the transition whoosh; the riser sits below the hook
+# impact it leans into.
+SFX_RISER_GAIN_DB = -4.0
+SFX_CHAPTER_HIT_GAIN_DB = -7.0
+SFX_STING_GAIN_DB = -5.0
 
 
-def build_sfx_track(total_duration, scene_starts, shot_starts=None):
-    """Mix locally synthesised whooshes at cuts plus one hook impact.
+def sfx_event_list(total_duration, scene_starts, chapter_starts=None,
+                   closing_start=None):
+    """The typed SFX event list for a film (MM31 sound design grammar).
 
-    Scene changes get a full whoosh; cuts inside a scene (``shot_starts``
-    that are not scene starts) get a quieter one, so the majority of cuts -
-    the ones the editing actually makes - carry an audio marker too.
+    Pure and side-effect free so the grammar is unit-testable: a short
+    riser leans into the hook impact at 0.55s, a whoosh marks SCENE
+    transitions only (MM17 put a quieter whoosh on every in-scene cut as
+    well; the sound design spec reserves whooshes for major transitions,
+    and a whoosh every four seconds reads as noise, not design), a soft
+    sub hit sits under each chapter title, and a gentle sting closes the
+    film on the sources card. ``shot_starts`` is deliberately no longer
+    an input. Times are seconds; gains are relative dB under the stem's
+    master SFX_GAIN_DB, which itself sits under the voice.
+    """
+    total = float(total_duration)
+
+    def _clean(starts):
+        cleaned = []
+        for start in starts or []:
+            try:
+                value = float(start)
+            except (TypeError, ValueError):
+                continue
+            if 0.0 <= value < total:
+                cleaned.append(round(value, 3))
+        return cleaned
+
+    events = []
+    hook_at = 0.55
+    riser_duration = 0.5
+    events.append({
+        "kind": "riser", "at": round(hook_at - riser_duration, 3),
+        "gain_db": SFX_RISER_GAIN_DB,
+    })
+    events.append({"kind": "impact", "at": hook_at, "gain_db": 0.0})
+    for start in _clean(list(scene_starts or [])[1:]):
+        events.append({"kind": "whoosh", "at": start, "gain_db": 0.0})
+    for start in _clean(chapter_starts):
+        events.append({
+            "kind": "chapter_hit", "at": start,
+            "gain_db": SFX_CHAPTER_HIT_GAIN_DB,
+        })
+    closing = _clean([closing_start])
+    if closing:
+        events.append({
+            "kind": "sting", "at": closing[0],
+            "gain_db": SFX_STING_GAIN_DB,
+        })
+    events.sort(key=lambda event: (event["at"], event["kind"]))
+    return events
+
+
+def build_sfx_track(total_duration, scene_starts, shot_starts=None,
+                    chapter_starts=None, closing_start=None):
+    """Mix the locally synthesised SFX stem for :func:`sfx_event_list`.
+
+    ``shot_starts`` is accepted for call compatibility and ignored: MM31
+    removed the in-scene whoosh (see :func:`sfx_event_list`). The events
+    actually mixed are recorded on PIPELINE_STATE and written to
+    ``sfx_events.json`` so the produce/QC reports count real events
+    instead of a plausible-looking list reconstructed afterwards.
 
     Returns the path of the SFX stem, or None when sound design is disabled or
     FFmpeg's synthesis filters are unavailable.
@@ -11963,40 +12052,37 @@ def build_sfx_track(total_duration, scene_starts, shot_starts=None):
     if not SFX_ENABLED or not reference_style.music_bed_available():
         return None
 
-    whoosh = reference_style.build_whoosh(OUT / "sfx_whoosh.wav", run_command=run)
-    impact = reference_style.build_impact(OUT / "sfx_impact.wav", run_command=run)
-
-    scene_start_set = {
-        int(round(float(start) * 1000)) for start in list(scene_starts)[1:]
+    sources = {
+        "whoosh": reference_style.build_whoosh(
+            OUT / "sfx_whoosh.wav", run_command=run
+        ),
+        "impact": reference_style.build_impact(
+            OUT / "sfx_impact.wav", run_command=run
+        ),
+        "riser": reference_style.build_riser(
+            OUT / "sfx_riser.wav", run_command=run
+        ),
+        "chapter_hit": reference_style.build_sub_hit(
+            OUT / "sfx_chapter_hit.wav", run_command=run
+        ),
+        "sting": reference_style.build_sting(
+            OUT / "sfx_sting.wav", run_command=run
+        ),
     }
-    events = [(550, 0.0)]  # (delay_ms, relative gain dB); hook impact first
-    for start in list(scene_starts)[1:]:
-        try:
-            delay_ms = int(round(float(start) * 1000))
-        except (TypeError, ValueError):
-            continue
-        if 0 <= delay_ms < int(total_duration * 1000):
-            events.append((delay_ms, 0.0))
-    for start in shot_starts or []:
-        try:
-            delay_ms = int(round(float(start) * 1000))
-        except (TypeError, ValueError):
-            continue
-        if delay_ms in scene_start_set or delay_ms <= 550:
-            continue
-        if 0 <= delay_ms < int(total_duration * 1000):
-            events.append((delay_ms, SFX_IN_SCENE_WHOOSH_GAIN_DB))
+    events = sfx_event_list(
+        total_duration, scene_starts,
+        chapter_starts=chapter_starts, closing_start=closing_start,
+    )
 
-    inputs = [["-i", str(impact)]]
-    for _delay, _gain in events[1:]:
-        inputs.append(["-i", str(whoosh)])
-
+    inputs = []
     labels = []
     graph = []
-    for index, (delay, gain) in enumerate(events):
-        chain = f"[{index}:a]adelay={delay}|{delay}"
-        if gain:
-            chain += f",volume={gain:.1f}dB"
+    for index, event in enumerate(events):
+        inputs.append(["-i", str(sources[event["kind"]])])
+        delay_ms = int(round(event["at"] * 1000))
+        chain = f"[{index}:a]adelay={delay_ms}|{delay_ms}"
+        if event["gain_db"]:
+            chain += f",volume={event['gain_db']:.1f}dB"
         graph.append(chain + f"[s{index}]")
         labels.append(f"[s{index}]")
     graph.append(
@@ -12019,6 +12105,13 @@ def build_sfx_track(total_duration, scene_starts, shot_starts=None):
         str(output),
     ]
     run(command)
+    PIPELINE_STATE["sfx_events"] = events
+    try:
+        (OUT / "sfx_events.json").write_text(
+            json.dumps(events, indent=2), encoding="utf-8"
+        )
+    except OSError:
+        pass
     return output
 
 
@@ -12199,6 +12292,11 @@ def render_cinematic_edit(plan, spans, total_duration, sentence_events=None,
         run_command=run,
     )
     _assert_no_black_gap(base, "Picture master")
+    # MM31 COLOR GRADING: record that the defined creative look was
+    # applied to the picture master, so the produce and QC reports carry
+    # the grade as a measured fact instead of an assumption.
+    PIPELINE_STATE["grade_applied"] = True
+    PIPELINE_STATE["grade_look"] = dict(editor.GRADE_LOOK)
     # The SFX pass needs every cut time, not only scene changes: most cuts
     # in an edited film happen inside scenes.
     PIPELINE_STATE["edit_shot_starts"] = [
@@ -12344,10 +12442,26 @@ def render(plan, sentence_events, total_duration, min_duration=None,
     sfx_file = None
     if SFX_ENABLED:
         try:
+            # MM31: chapter hits land on the chapter title starts (the
+            # same sentence starts the overlays use) and the closing
+            # sting on the plan's closing-cue time when one was set.
+            chapter_starts = []
+            for chapter in plan.get("chapters") or []:
+                try:
+                    chapter_index = int(chapter.get("sentence")) - 1
+                except (TypeError, ValueError, AttributeError):
+                    continue
+                if 0 <= chapter_index < len(sentence_events):
+                    chapter_starts.append(
+                        float(sentence_events[chapter_index]["start"])
+                    )
+            closing_cue = (plan.get("sfx_cues") or {}).get("closing_start")
             sfx_file = build_sfx_track(
                 total_duration,
                 [span[0] for span in spans],
                 shot_starts=PIPELINE_STATE.get("edit_shot_starts"),
+                chapter_starts=chapter_starts,
+                closing_start=closing_cue,
             )
         except Exception as exc:
             print(f"Sound design synthesis failed; continuing without it: {exc}")
@@ -12414,7 +12528,7 @@ def render(plan, sentence_events, total_duration, min_duration=None,
     # Loudness normalisation runs before the limiter so the delivered peak is
     # controlled after gain changes (previous order could re-introduce peaks).
     graph_parts.append(
-        f"{mix_label}loudnorm=I=-15:TP=-1.5:LRA=9,"
+        f"{mix_label}loudnorm=I=-14:TP=-1.5:LRA=9,"
         "alimiter=limit=0.95,aresample=48000[a]"
     )
 

@@ -106,6 +106,109 @@ def probe_loudness(path):
     }
 
 
+def probe_loudness_lufs(path):
+    """Integrated loudness (LUFS) and true peak via loudnorm measurement.
+
+    MM31 (audio post skill): the render normalises to -14 LUFS; QC records
+    the measured value as a metric (no hard gate this round) so a mix that
+    drifts quiet or hot is visible in the report instead of discovered by
+    ear. Non-finite measurements (silence) are recorded as None.
+    """
+    result = subprocess.run(
+        ["ffmpeg", "-hide_banner", "-nostats", "-i", str(path),
+         "-vn", "-af", "loudnorm=I=-14:TP=-1.5:LRA=9:print_format=json",
+         "-f", "null", "-"],
+        capture_output=True,
+        text=True,
+    )
+    text = result.stderr or ""
+    match = re.search(r'"input_i"\s*:\s*"(-?[\d.]+|-inf)"', text)
+    peak = re.search(r'"input_tp"\s*:\s*"(-?[\d.]+|-inf)"', text)
+
+    def _finite(found):
+        if not found or found.group(1) == "-inf":
+            return None
+        value = float(found.group(1))
+        return value if math.isfinite(value) else None
+
+    return {
+        "integrated_lufs": _finite(match),
+        "true_peak_dbtp": _finite(peak),
+    }
+
+
+def vo_free_windows(timeline, duration, min_window=0.4):
+    """Timeline windows with no voiceover, from the plan's VO track items."""
+    items = (
+        ((timeline or {}).get("tracks") or {}).get("voiceover") or {}
+    ).get("items") or []
+    spans = []
+    for item in items:
+        if not isinstance(item, dict):
+            continue
+        try:
+            start = float(item.get("start") or 0)
+            end = float(item.get("end") or 0)
+        except (TypeError, ValueError):
+            continue
+        if end > start:
+            spans.append((start, end))
+    spans.sort()
+    windows = []
+    cursor = 0.0
+    for start, end in spans:
+        if start - cursor >= min_window:
+            windows.append((cursor, start))
+        cursor = max(cursor, end)
+    total = float(duration or 0)
+    if total and total - cursor >= min_window:
+        windows.append((cursor, total))
+    return windows
+
+
+def probe_music_bed_level(path, timeline=None, duration=None):
+    """Mean level of the final mix inside voice-free windows (MM31).
+
+    The music bed is ducked under the narration, so its presence is
+    measured where the voice is absent - the opening, the gaps between
+    sentences and the closing card. A Fase B film whose bed is missing or
+    buried shows up here as silence-level numbers instead of a plausible
+    "music: bundled track" line in the report. Metric only, no gate.
+    SFX events may add energy inside a window; that is acceptable for a
+    presence metric and noted here so nobody over-reads the number.
+    """
+    windows = vo_free_windows(timeline, duration)
+    if not windows:
+        return {"music_bed_level_db": None, "music_bed_windows": 0}
+    energy = 0.0
+    weight = 0.0
+    measured = 0
+    for start, end in windows[:6]:
+        result = subprocess.run(
+            ["ffmpeg", "-hide_banner", "-nostats",
+             "-ss", f"{start:.3f}", "-t", f"{end - start:.3f}",
+             "-i", str(path), "-vn", "-af", "volumedetect",
+             "-f", "null", "-"],
+            capture_output=True,
+            text=True,
+        )
+        text = (result.stderr or "") + (result.stdout or "")
+        mean = re.search(r"mean_volume:\s*(-?\d+(?:\.\d+)?) dB", text)
+        if not mean:
+            continue
+        level = float(mean.group(1))
+        span = end - start
+        energy += (10.0 ** (level / 10.0)) * span
+        weight += span
+        measured += 1
+    if not measured or weight <= 0:
+        return {"music_bed_level_db": None, "music_bed_windows": 0}
+    return {
+        "music_bed_level_db": round(10.0 * math.log10(energy / weight), 2),
+        "music_bed_windows": measured,
+    }
+
+
 def detect_black_frames(path, min_duration=0.5, pixel_threshold=0.10):
     """Count black stretches; a long black gap means a broken render."""
     result = subprocess.run(
@@ -434,6 +537,13 @@ def run_qc(
     media = probe_media(final_path)
     container = probe_container(final_path)
     loudness = probe_loudness(final_path)
+    # MM31 audio metrics: measured integrated loudness (LUFS) and the
+    # music bed's level in voice-free windows ride along in the same
+    # audio block. Metrics only - no hard gates this round.
+    loudness.update(probe_loudness_lufs(final_path))
+    loudness.update(
+        probe_music_bed_level(final_path, timeline, media["duration"])
+    )
     blacks = detect_black_frames(final_path)
     decode_errors = detect_decode_errors(final_path)
     silence_windows = detect_silence_windows(final_path)

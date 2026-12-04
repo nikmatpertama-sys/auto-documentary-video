@@ -396,6 +396,75 @@ def build_impact(output_path, run_command=None, ffmpeg_binary="ffmpeg", duration
     return output
 
 
+def build_riser(output_path, run_command=None, ffmpeg_binary="ffmpeg", duration=0.5):
+    """Short rising sweep that leans into the hook impact. Generated locally."""
+    duration = max(0.2, float(duration))
+    output = Path(output_path)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    # A chirp from 160 Hz to 880 Hz whose amplitude swells as it climbs.
+    sweep = (880.0 - 160.0) / (2.0 * duration)
+    expr = f"0.30*sin(2*PI*(160*t+{sweep:.1f}*t*t))*exp(1.1*t)/exp(1.1*{duration:.3f})"
+    command = [
+        ffmpeg_binary, "-y",
+        "-f", "lavfi",
+        "-i", f"aevalsrc={expr}:s=48000:d={duration:.3f}",
+        "-af", "lowpass=f=1600,volume=0.6",
+        "-ac", "2", "-ar", "48000", "-c:a", "pcm_s16le", str(output),
+    ]
+    if run_command is not None:
+        run_command(command)
+    else:
+        subprocess.run(command, check=True, capture_output=True, text=True)
+    return output
+
+
+def build_sub_hit(output_path, run_command=None, ffmpeg_binary="ffmpeg", duration=0.45):
+    """Softer, shorter low hit used under a chapter title. Generated locally."""
+    duration = max(0.2, float(duration))
+    output = Path(output_path)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    expr = (
+        "0.45*sin(2*PI*65*t)*exp(-9*t)"
+        "+0.18*sin(2*PI*130*t)*exp(-14*t)"
+    )
+    command = [
+        ffmpeg_binary, "-y",
+        "-f", "lavfi",
+        "-i", f"aevalsrc={expr}:s=48000:d={duration:.3f}",
+        "-af", "lowpass=f=320,volume=0.7",
+        "-ac", "2", "-ar", "48000", "-c:a", "pcm_s16le", str(output),
+    ]
+    if run_command is not None:
+        run_command(command)
+    else:
+        subprocess.run(command, check=True, capture_output=True, text=True)
+    return output
+
+
+def build_sting(output_path, run_command=None, ffmpeg_binary="ffmpeg", duration=1.4):
+    """Gentle decaying chord for the closing card. Generated locally."""
+    duration = max(0.5, float(duration))
+    output = Path(output_path)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    expr = (
+        "0.22*sin(2*PI*220*t)*exp(-2.2*t)"
+        "+0.15*sin(2*PI*277.18*t)*exp(-2.6*t)"
+        "+0.11*sin(2*PI*329.63*t)*exp(-3.0*t)"
+    )
+    command = [
+        ffmpeg_binary, "-y",
+        "-f", "lavfi",
+        "-i", f"aevalsrc={expr}:s=48000:d={duration:.3f}",
+        "-af", "lowpass=f=900,volume=0.8",
+        "-ac", "2", "-ar", "48000", "-c:a", "pcm_s16le", str(output),
+    ]
+    if run_command is not None:
+        run_command(command)
+    else:
+        subprocess.run(command, check=True, capture_output=True, text=True)
+    return output
+
+
 def build_music_bed(duration: float, output_path, run_command=None, ffmpeg_binary="ffmpeg"):
     """Render the royalty-free ambient bed to ``output_path``.
 
