@@ -15,10 +15,6 @@ TOPIC -> RESEARCH -> SCRIPT -> FACT-CHECK -> FOOTAGE SEARCH -> VISUAL MATCHING
       -> VOICE-OVER -> EDITING -> AUDIO MIX -> RENDER -> QUALITY CONTROL
 ```
 
-MM6 details are documented in [`MM6_RELEASE_NOTES.md`](MM6_RELEASE_NOTES.md);
-the MM7 production-failure fixes are in
-[`MM7_RELEASE_NOTES.md`](MM7_RELEASE_NOTES.md).
-
 ## Project skills
 
 The operational knowledge for working on this pipeline — research and
@@ -292,9 +288,7 @@ for a scene is rejected (licence or visual verification) the scene is marked
 `unavailable` and the fallback stage may cover it with a labelled code visual;
 with `ENABLE_CODE_VISUALS=false` the original hard failure is restored. A scene
 left with no footage and no permitted visual stops the run before rendering
-instead of shipping a blank or unrelated cut. See
-[`TAHAP4_FINAL_REPORT.md`](TAHAP4_FINAL_REPORT.md) for the audit, test counts
-and the failure/recovery simulations.
+instead of shipping a blank or unrelated cut.
 
 ## MM10 — channel upgrade (narrator, CTA, framing, stills)
 
