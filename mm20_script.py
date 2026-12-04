@@ -639,12 +639,15 @@ def generate_script_package(topic, research_data, attempts=3):
 
     Structural contract failures and fact-check contradictions are fed back
     into one regeneration, mirroring the monolith's repair-loop discipline.
-    A "revise" fact-check verdict does not block the draft: the human
+    A "revise" fact-check verdict (claims the research could not support)
+    earns ONE targeted regeneration naming the unsupported claims (MM28);
+    a draft that is still revised after that does not block: the human
     checkpoint is exactly where flagged sentences get decided.
     """
     brief = (research_data or {}).get("brief")
     feedback = ""
     last_problems = []
+    revise_regen_used = False
     for attempt in range(1, attempts + 1):
         prompt = load_master_prompt(topic, research_brief=brief)
         if feedback:
@@ -665,19 +668,37 @@ def generate_script_package(topic, research_data, attempts=3):
         problems = validate_script_package(package)
         if not problems:
             record = fact_check_package(package, research_data)
-            if record["overall"] != "fail":
-                package["attempt"] = attempt
-                return package
-            problems = [
-                "Fact-check contradicted these claims; rewrite them from the "
-                "research material or drop them: "
-                + "; ".join(
+            if record["overall"] == "revise":
+                unsupported = [
                     item["claim"][:120]
                     for items in record["per_sentence"].values()
                     for item in items["claims"]
-                    if item["verdict"] == "contradicted"
-                )
-            ]
+                    if item["verdict"] == "unsupported"
+                ]
+                if not unsupported or revise_regen_used or attempt >= attempts:
+                    package["attempt"] = attempt
+                    return package
+                revise_regen_used = True
+                problems = [
+                    "Fact-check could not support these claims from the "
+                    "research material; rewrite them so the research "
+                    "supports them, or drop them: "
+                    + "; ".join(unsupported)
+                ]
+            elif record["overall"] != "fail":
+                package["attempt"] = attempt
+                return package
+            else:
+                problems = [
+                    "Fact-check contradicted these claims; rewrite them from the "
+                    "research material or drop them: "
+                    + "; ".join(
+                        item["claim"][:120]
+                        for items in record["per_sentence"].values()
+                        for item in items["claims"]
+                        if item["verdict"] == "contradicted"
+                    )
+                ]
         last_problems = problems
         feedback = "\n".join(f"- {problem}" for problem in problems)
         print(f"MM20 script draft attempt {attempt} rejected: {feedback}")

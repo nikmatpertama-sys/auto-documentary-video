@@ -448,5 +448,91 @@ class PlanParserHardeningTests(unittest.TestCase):
         )
 
 
+# --------------------------------------------------------------------------
+# E. "revise" earns one targeted regeneration, then stays non-blocking
+# --------------------------------------------------------------------------
+
+def fact_check_sequence(verdicts):
+    """A fact_check_package stand-in returning scripted overall verdicts."""
+    state = {"calls": 0}
+
+    def fake_fact_check(package, research_data):
+        state["calls"] += 1
+        overall = verdicts[min(state["calls"] - 1, len(verdicts) - 1)]
+        if overall == "revise":
+            record = {
+                "overall": "revise", "checked": 2, "supported": 1,
+                "unsupported": 1, "contradicted": 0, "provider": "mock",
+                "per_sentence": {"2": {"verdict": "unsupported", "claims": [{
+                    "claim": "Cordyceps spores infect an ant and grow "
+                             "inside its body.",
+                    "verdict": "unsupported",
+                    "evidence": "not in the material",
+                }]}},
+            }
+        elif overall == "fail":
+            record = {
+                "overall": "fail", "checked": 2, "supported": 1,
+                "unsupported": 0, "contradicted": 1, "provider": "mock",
+                "per_sentence": {"2": {"verdict": "contradicted", "claims": [{
+                    "claim": "Cordyceps spores infect an ant and grow "
+                             "inside its body.",
+                    "verdict": "contradicted",
+                    "evidence": "the material says otherwise",
+                }]}},
+            }
+        else:
+            record = {
+                "overall": "pass", "checked": 2, "supported": 2,
+                "unsupported": 0, "contradicted": 0, "provider": "mock",
+                "per_sentence": {},
+            }
+        package["fact_check"] = record
+        return record
+
+    return fake_fact_check, state
+
+
+def generate_with_fact_checks(verdicts, **kwargs):
+    calls = {"count": 0, "prompts": []}
+
+    def fake_call(prompt, label="", prefer=()):
+        calls["count"] += 1
+        calls["prompts"].append(prompt)
+        return GOOD_ANSWER, "MockProvider"
+
+    fake_fc, fc_state = fact_check_sequence(verdicts)
+    with mock.patch.object(phase_a.main, "call_text_with_providers", fake_call), \
+            mock.patch.object(phase_a, "fact_check_package", fake_fc):
+        package = phase_a.generate_script_package(
+            "jamur parasit", {"brief": "brief"}, **kwargs
+        )
+    return package, calls, fc_state
+
+
+class ReviseLoopTests(unittest.TestCase):
+    def test_revise_triggers_one_targeted_regeneration(self):
+        package, calls, _fc = generate_with_fact_checks(["revise", "pass"])
+        self.assertEqual(calls["count"], 2)
+        self.assertEqual(package["fact_check"]["overall"], "pass")
+        self.assertEqual(package["attempt"], 2)
+        # The regeneration prompt names the unsupported claim.
+        self.assertIn("could not support", calls["prompts"][1])
+        self.assertIn("Cordyceps spores infect an ant", calls["prompts"][1])
+
+    def test_still_revised_after_one_regen_is_handed_over(self):
+        package, calls, _fc = generate_with_fact_checks(
+            ["revise", "revise", "revise"]
+        )
+        # Exactly one regeneration: the third attempt never happens, and
+        # the revised draft goes to the human checkpoint instead of dying.
+        self.assertEqual(calls["count"], 2)
+        self.assertEqual(package["fact_check"]["overall"], "revise")
+
+    def test_contradicted_still_fails_after_the_budget(self):
+        with self.assertRaises(RuntimeError):
+            generate_with_fact_checks(["fail", "fail", "fail"])
+
+
 if __name__ == "__main__":
     unittest.main()
