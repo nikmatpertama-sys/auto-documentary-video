@@ -145,6 +145,15 @@ def narration_language_matches(script: str, code: str | None = None) -> bool:
 
 REFERENCE_CAPTION_TITLE = "Reference-style vertical documentary captions"
 
+# MM25 cinematic typography (bundled in fonts/, SIL OFL 1.1 — see
+# fonts/OFL-Inter.txt and fonts/OFL-Oswald.txt). Captions use Inter, the
+# "clean" caption face of the installed claude-shorts skill (Inter Bold,
+# minimal, white + shadow); display overlays (hook, chapter titles) use
+# the condensed Oswald, the documentary-poster face. DejaVu Sans remains
+# bundled only for the PIL code-visual renderer.
+CAPTION_FONT_FAMILY = "Inter"
+DISPLAY_FONT_FAMILY = "Oswald"
+
 
 def caption_style(code: str | None = None) -> dict:
     """Subtitle geometry/typography for the reference look."""
@@ -171,10 +180,10 @@ HOOK_STYLE_NAME = "Hook"
 
 
 def hook_style_line(style: dict) -> str:
-    """Large top-centred opening title style (same font as subtitles)."""
+    """Large top-centred opening title style (MM25: Oswald display face)."""
     font_size = max(40, int(style.get("font_size", 66)) - 4)
     return (
-        f"Style: {HOOK_STYLE_NAME},DejaVu Sans,{font_size},"
+        f"Style: {HOOK_STYLE_NAME},{DISPLAY_FONT_FAMILY},{font_size},"
         "&H00FFFFFF,&H000000FF,&H00000000,&H64000000,"
         "-1,0,0,0,100,100,1,0,1,4,1,8,60,60,120,1"
     )
@@ -192,6 +201,9 @@ def format_hook_event(hook: str, style: dict, start=0.5, end=5.4) -> str:
         wrapped = textwrap.wrap(text, width=26, break_long_words=False, break_on_hyphens=False)
     joined = r"\N".join(wrapped)
     joined = joined.replace("{", r"\{").replace("}", r"\}")
+    # MM25: soft fade in/out instead of a hard pop (ultimate-video-editing
+    # text-overlays fade recipe, expressed as the libass \fad tag).
+    joined = r"{\fad(300,300)}" + joined
     return (
         f"Dialogue: 1,{ass_clock(start)},{ass_clock(end)},"
         f"{HOOK_STYLE_NAME},,0,0,0,,{joined}"
@@ -242,7 +254,7 @@ def caption_ass_header(style: dict, title: str = REFERENCE_CAPTION_TITLE) -> lis
     # Alignment 2 = bottom-centre. Primary white, black outline, soft shadow,
     # fully opaque box disabled so the footage stays visible.
     style_line = (
-        "Style: Default,DejaVu Sans,"
+        f"Style: Default,{CAPTION_FONT_FAMILY},"
         f"{font_size},&H00FFFFFF,&H000000FF,&H00000000,&H64000000,"
         f"-1,0,0,0,100,100,1,0,1,{outline},1,2,"
         f"70,70,{margin_v},1"
@@ -473,8 +485,11 @@ def build_copyright_report(
         },
         "footage": scenes,
         "font": {
-            "family": "DejaVu Sans",
-            "license": "DejaVu Fonts License (free for commercial use)",
+            "family": "Inter (captions) + Oswald (display overlays)",
+            "license": (
+                "SIL Open Font License 1.1 for both families; bundled in "
+                "fonts/ with fonts/OFL-Inter.txt and fonts/OFL-Oswald.txt"
+            ),
         },
         "publication_note": (
             "Verify every footage licence on the source page before publishing. "

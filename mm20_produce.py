@@ -454,7 +454,7 @@ def _ass_style_lines():
     lines = reference_style.caption_ass_header(main.CAPTION_STYLE)
     # Replace the monolith Default style with the MM20 safe-zone geometry.
     default_line = (
-        "Style: Default,DejaVu Sans,"
+        f"Style: Default,{reference_style.CAPTION_FONT_FAMILY},"
         f"{CAPTION_FONT_SIZE},&H00FFFFFF,&H000000FF,&H00000000,&H64000000,"
         f"-1,0,0,0,100,100,1,0,1,3,1,2,"
         f"{CAPTION_MARGIN_L},{CAPTION_MARGIN_R},{CAPTION_MARGIN_V},1"
@@ -464,13 +464,13 @@ def _ass_style_lines():
         for line in lines
     ]
     chapter_line = (
-        "Style: Chapter,DejaVu Sans,"
+        f"Style: Chapter,{reference_style.DISPLAY_FONT_FAMILY},"
         f"{CHAPTER_FONT_SIZE},&H00FFFFFF,&H000000FF,&H00000000,&H64000000,"
         f"-1,0,0,0,100,100,1,0,1,3,1,7,"
         f"{CHAPTER_MARGIN_L},300,{CHAPTER_MARGIN_V},1"
     )
     sources_line = (
-        "Style: Sources,DejaVu Sans,"
+        f"Style: Sources,{reference_style.CAPTION_FONT_FAMILY},"
         f"{SOURCES_FONT_SIZE},&H00FFFFFF,&H000000FF,&H00000000,&H00000000,"
         f"-1,0,0,0,100,100,1,0,3,1,0,8,120,170,{SOURCES_MARGIN_V},1"
     )
@@ -573,6 +573,13 @@ def sources_overlay_event(plan, total_duration):
             break_long_words=False, break_on_hyphens=False,
         ) or [name])
     text = r"\N".join(lines).replace("{", r"\{").replace("}", r"\}")
+    # MM25: the plate heading rides the Oswald display face via an inline
+    # override tag; the source names stay in the Sources (Inter) style.
+    # Substituted after the brace escaping so the tag itself stays raw.
+    heading = (
+        r"{\fn" + reference_style.DISPLAY_FONT_FAMILY + r"\b1}SOURCES{\r}"
+    )
+    text = text.replace("SOURCES", heading, 1)
     start = max(0.0, float(total_duration) - SOURCES_SECONDS)
     return (
         f"Dialogue: 1,{main.ass_time(start)},{main.ass_time(total_duration)},"
