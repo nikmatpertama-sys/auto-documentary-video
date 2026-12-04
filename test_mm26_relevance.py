@@ -14,6 +14,7 @@ jellyfish draft package intents.
 import unittest
 
 import footage_queries
+import main
 import mm20_produce as produce
 import mm20_script
 
@@ -217,6 +218,56 @@ class LatinNameQueryTests(unittest.TestCase):
         )
         self.assertEqual(groups[0]["visual"], REAL_INTENTS[6])
         self.assertEqual(groups[0]["search_visual"], EXPECTED_SEARCH[6])
+
+
+class PortraitDominanceGateTests(unittest.TestCase):
+    """Fix 3(ii): a PASS whose own reason describes a human portrait is
+    rejected unless the scene's concrete query asks for a person."""
+
+    def test_portrait_reason_rejected_for_a_jellyfish_scene(self):
+        scene = {"visual_query": "Nomura’s jellyfish"}
+        reason = (
+            "The frames show a close-up of a bearded man, a portrait of "
+            "a person filling the frame."
+        )
+        note = main.portrait_dominance_rejection(
+            scene, "Nomura’s jellyfish", reason
+        )
+        self.assertIsNotNone(note)
+        self.assertIn("human_portrait_dominant", note)
+
+    def test_prompt_phrase_triggers_the_gate(self):
+        scene = {"visual_query": "giant jellyfish pulsing in deep water"}
+        note = main.portrait_dominance_rejection(
+            scene, "giant jellyfish",
+            "human portrait dominant in all sampled frames",
+        )
+        self.assertIsNotNone(note)
+
+    def test_portrait_stands_when_the_query_asks_for_a_person(self):
+        scene = {"visual_query": "portrait of a fisherman at dawn"}
+        self.assertIsNone(main.portrait_dominance_rejection(
+            scene, "portrait of a fisherman at dawn",
+            "A portrait of a man fills the frame.",
+        ))
+        scene = {"visual_query": "scientist examining a specimen"}
+        self.assertIsNone(main.portrait_dominance_rejection(
+            scene, "scientist examining a specimen",
+            "A headshot of the researcher is visible.",
+        ))
+
+    def test_ordinary_reasons_are_untouched(self):
+        scene = {"visual_query": "tentacles"}
+        self.assertIsNone(main.portrait_dominance_rejection(
+            scene, "tentacles",
+            "The frames show long tentacles trailing in the current.",
+        ))
+        self.assertIsNone(main.portrait_dominance_rejection(
+            scene, "tentacles", "",
+        ))
+
+    def test_threshold_is_not_lowered(self):
+        self.assertGreaterEqual(main.VISION_MIN_CONFIDENCE, 0.72)
 
 
 if __name__ == "__main__":

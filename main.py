@@ -6803,6 +6803,50 @@ def frame_mean_luma(frame_bytes):
         return None
 
 
+# MM26: phrases in a verifier's own reason that describe a frame
+# dominated by a human face or a posed portrait. A nature/history scene
+# whose query never asks for a person must not pass on such a frame —
+# in the MM25 jellyfish run a portrait of a bearded man was approved at
+# 0.90 for a jellyfish sentence because the stage-direction intent
+# mentioned a human silhouette "for scale".
+_PORTRAIT_DOMINANCE_RE = re.compile(
+    r"human portrait dominant|portrait of (a|the|an)\b|headshot|"
+    r"face (fills|dominates|dominating)|dominated by (a |the |an )?"
+    r"(human )?face|close[- ]up of (a |the |an )?(bearded )?"
+    r"(man|woman|person|face)\b|bearded man|posed portrait|"
+    r"studio portrait|man'?s face|woman'?s face",
+    re.IGNORECASE,
+)
+_HUMAN_QUERY_RE = re.compile(
+    r"\b(person|people|man|woman|men|women|human|portrait|face|"
+    r"scientist|researcher|worker|farmer|artist|speaker|presenter)\b",
+    re.IGNORECASE,
+)
+
+
+def portrait_dominance_rejection(scene, query, reason):
+    """Explain why a passing verdict must be rejected as a portrait, or
+    return None when the verdict stands.
+
+    Pure: driven only by the verifier's own reason text and the scene's
+    concrete search query. A portrait is a legitimate match only when
+    the query itself asks for a person.
+    """
+    if not _PORTRAIT_DOMINANCE_RE.search(str(reason or "")):
+        return None
+    asked = " ".join([
+        str((scene or {}).get("visual_query") or ""),
+        str(query or ""),
+    ])
+    if _HUMAN_QUERY_RE.search(asked):
+        return None
+    return (
+        "human_portrait_dominant: the verifier's own reason describes a "
+        "human portrait/face, which this scene's visual query does not "
+        "ask for."
+    )
+
+
 def verify_footage_visually(
     video_path,
     scene,
@@ -6896,6 +6940,7 @@ VISUAL MATCH RULES:
 - If the catalog explicitly identifies a conflicting setting (for example, a manicured park or temperate autumn woodland), reject it. Never describe a generic canopy clip as confirmed Amazon footage unless the source metadata supports that claim.
 - The narration provides context, but do not require every fact in the narration to appear in one clip.
 - Do not infer the main subject if it is not visible. If the frames contradict the requested shot, reject.
+- If the frames are dominated by a human face or a posed portrait, say so in the reason with the words "human portrait dominant"; a portrait counts as a match only when the primary visual query asks for a person.
 
 Return ONLY JSON (the number below is an example of a clear match, not a fixed value):
 {{"relevant": true, "confidence": 0.92, "reason": "brief visible evidence and metadata basis"}}
@@ -7147,6 +7192,18 @@ Set relevant=true only when the frames clearly show the named main subject and t
                 relevant
                 and confidence >= VISION_MIN_CONFIDENCE
             )
+            if accepted:
+                # MM26: a PASS whose own reason describes a frame
+                # dominated by a human face/portrait is not a match for
+                # a scene that never asked for a person — the MM25
+                # jellyfish run approved a bearded man's portrait as
+                # "human scale" for a Nomura's jellyfish sentence.
+                portrait_note = portrait_dominance_rejection(
+                    scene, query, reason
+                )
+                if portrait_note:
+                    accepted = False
+                    reason = f"{reason} | {portrait_note}"
 
             print(
                 f"Visual verifier: {provider_name} returned "
