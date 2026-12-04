@@ -18,7 +18,12 @@ import mm20_produce as produce
 
 class GradeTests(unittest.TestCase):
     def test_grade_keeps_mm18_shadow_floor_and_adds_vignette(self):
-        self.assertIn("lutyuv=y='max(val,44)'", editor.GRADE_FILTER)
+        # MM31: the floor now lives inside the combined floor+shoulder
+        # expression; the invariant that matters is unchanged - no graded
+        # pixel may fall below luma 44, and highlights are shouldered.
+        self.assertIn(",44)", editor.GRADE_FILTER)
+        self.assertIn("200+(val-200)*0.55", editor.GRADE_FILTER)
+        self.assertEqual(editor.GRADE_LOOK["shadow_floor"], 44)
         self.assertIn("vignette=angle=PI/5", editor.GRADE_FILTER)
         # The vignette must run after the luma floor, never before it.
         self.assertLess(

@@ -34,6 +34,7 @@ testable without the production pipeline.
 from __future__ import annotations
 
 import json
+import math
 import shutil
 import subprocess
 from pathlib import Path
@@ -52,6 +53,11 @@ MAX_SHOTS = 6
 # film's worst duplicate cluster). Past it the still is cut into several
 # Ken Burns shots at sentence boundaries, like footage.
 LONG_STILL_SECONDS = 10.0
+# MM31: a still may not hold longer than this without a visual change; the
+# plan splits it into shots of at most STILL_MAX_SHOT_SECONDS each.
+STILL_SPLIT_SECONDS = 6.0
+STILL_MAX_SHOT_SECONDS = 6.0
+STILL_MAX_SHOTS = 10
 
 # Motion vocabulary, cycled deterministically so neighbouring shots differ.
 MOTIONS = ("push_in", "pan_right", "pull_out", "pan_left", "drift")
@@ -90,15 +96,52 @@ class ClipUnusableError(RuntimeError):
 # above the blackdetect floor (pix_th 0.10 measures black at luma ~38), so
 # the grade can never manufacture a black stretch out of dark-but-visible
 # footage.
+# MM31 COLOR GRADING, creative half: the look is a named, defined object so
+# the produce/QC reports can record exactly what was applied. The shadow
+# floor of 44 stays a hard bound; the MM31 addition is a highlight shoulder
+# - everything above the knee is compressed by the slope, so a 255 peak
+# lands near 230 instead of blowing out - while contrast and saturation
+# stay at the disciplined MM25 values.
+GRADE_LOOK = {
+    "name": "mm31_cinematic",
+    "contrast": 1.05,
+    "saturation": 1.06,
+    "gamma": 0.99,
+    "shadow_floor": 44,
+    "highlight_knee": 200,
+    "highlight_slope": 0.55,
+    "vignette_angle": "PI/5",
+}
+_GRADE_KNEE = GRADE_LOOK["highlight_knee"]
 GRADE_FILTER = (
-    "eq=contrast=1.05:saturation=1.06:gamma=0.99,"
+    f"eq=contrast={GRADE_LOOK['contrast']}:saturation={GRADE_LOOK['saturation']}"
+    f":gamma={GRADE_LOOK['gamma']},"
     "unsharp=5:5:0.35:5:5:0.0,"
-    "lutyuv=y='max(val,44)',"
+    f"lutyuv=y='max(if(gt(val,{_GRADE_KNEE}),"
+    f"{_GRADE_KNEE}+(val-{_GRADE_KNEE})*{GRADE_LOOK['highlight_slope']},val),"
+    f"{GRADE_LOOK['shadow_floor']})',"
     # MM25: a gentle vignette is the cinematic finish named in the
     # installed ultimate-video-editing compositing recipes. It runs after
     # the MM18 luma floor and darkens only the frame edges spatially, so
     # it cannot manufacture a black stretch the way the old grade did.
-    "vignette=angle=PI/5"
+    f"vignette=angle={GRADE_LOOK['vignette_angle']}"
+)
+
+# MM31 COLOR GRADING, matching half: every shot passes through this gentle
+# luma toe/shoulder curve BEFORE the creative grade, so clips from mixed
+# sources (bright archive, dark field footage, stills) meet the grade with
+# their extremes already pulled toward a common response: deep shadows
+# lift a little, near-blown highlights ease down, mid-tones are untouched.
+# The curve is a fixed deterministic mapping - NOT range estimation. The
+# FFmpeg `normalize` filter was evaluated for this job and rejected with
+# measurements: on low-range content it collapses a flat 216 frame to 95
+# and darkens a flat 41 frame to 26, the opposite of matching. This curve
+# moves a flat 41 to ~45 and a flat 216 to ~211, and its toe output for a
+# true-black input (11.5) stays below the blackdetect threshold, so the
+# per-segment black-gap checks keep their meaning.
+SHOT_MATCH_FILTER = (
+    "lutyuv=y='if(lt(val,64),val+(64-val)*0.18,"
+    "if(gt(val,192),val-(val-192)*0.22,val))'"
 )
 
 COVER_MODE = "cover"
@@ -492,8 +535,21 @@ def plan_shots(
             # MM19: a long still is cut into several Ken Burns shots at
             # sentence boundaries instead of one frozen push_in (run #171
             # scene 6: 28.9s, one shot). Short stills stay one shot.
-            else shot_count(scene_duration, shot_seconds, max_shots)
-            if kind == "reference_image" and scene_duration > LONG_STILL_SECONDS
+            # MM31 (visual audit): the split threshold drops from the
+            # MM19 10s to 6s and the count also guarantees no still shot
+            # holds longer than STILL_MAX_SHOT_SECONDS - a 10s still was
+            # still a single frozen frame under the MM19 rule whenever it
+            # carried no sentence bounds to split on. Split shots receive
+            # different motions and ladder punches below, so the split is
+            # a visible change, not a relabel.
+            else max(
+                shot_count(scene_duration, shot_seconds, max_shots),
+                min(
+                    STILL_MAX_SHOTS,
+                    math.ceil(scene_duration / STILL_MAX_SHOT_SECONDS),
+                ),
+            )
+            if kind == "reference_image" and scene_duration > STILL_SPLIT_SECONDS
             else 1
         )
         bounds = bounds_by_scene.get(scene_index) or bounds_by_scene.get(str(scene_index))
@@ -812,7 +868,7 @@ def _whole_frame_pan_filter(shot, *, width, height, fps):
         f"x='(iw-{canvas_width})*({pan})':y=(ih-{canvas_height})/2,"
         f"zoompan=z='{base:.4f}':x='iw/2-(iw/zoom/2)':"
         f"y='ih/2-(ih/zoom/2)':d=1:s={width}x{height}:fps={fps},"
-        "setsar=1,format=yuv420p[v]"
+        f"{SHOT_MATCH_FILTER},setsar=1,format=yuv420p[v]"
     )
 
 
@@ -845,7 +901,7 @@ def footage_shot_filter(shot, *, width, height, fps, blur_sigma=40):
         f"(iw-{canvas_width})*{bias:.4f}:(ih-{canvas_height})/2,"
         f"zoompan=z='{zoom}':x='{x_expr}':y='{y_expr}':d=1:"
         f"s={width}x{height}:fps={fps},"
-        "setsar=1,format=yuv420p[v]"
+        f"{SHOT_MATCH_FILTER},setsar=1,format=yuv420p[v]"
     )
 
 

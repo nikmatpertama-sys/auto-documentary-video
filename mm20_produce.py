@@ -324,13 +324,18 @@ def build_plan(script, package=None, title=None, mood=None, chapters=None):
         # MM26: the primary query is the filmable search_visual, with
         # Latin-binomial species queries right behind it; the original
         # stage-direction intent is kept on the scene for audit only.
+        # MM31: the group's query list is the query-craft ladder (exact
+        # intent -> subject -> Latin -> action -> shot type -> habitat),
+        # so the Latin rung MM26 added keeps its place inside a full
+        # ladder instead of standing alone behind the primary.
         primary = main.strip_camera_directives(group["search_visual"])
-        visual_queries = []
-        if primary:
-            visual_queries.append(primary)
-        for query in species_queries_for(group):
-            if query not in visual_queries:
-                visual_queries.append(query)
+        visual_queries = footage_queries.ladder_queries(
+            primary,
+            narration=group["narration"],
+            visual=group["visual"],
+        )
+        if not visual_queries and primary:
+            visual_queries = [primary]
         scenes.append({
             "narration": group["narration"],
             "visual_query": primary,
@@ -734,16 +739,151 @@ HOOK_OVERLAY_START = 0.5
 HOOK_OVERLAY_END = 5.4
 
 
+# MM31 caption chunking (edit/caption skill + the claude-shorts
+# distillation): Fase B captions are segmented on CLAUSE boundaries, not
+# by a greedy word count. A chunk wraps to at most two lines of about 32
+# characters, a one-word orphan line is not allowed, and a short discourse
+# fragment ("- instead,", "however,") is never split away from the clause
+# it introduces. The monolith keeps its own grouping in main.py.
+CAPTION_LINE_CHARS = 32
+_CLAUSE_ENDINGS = (",", ";", ":", "—")
+_FRAGMENT_WORDS = frozenset({
+    "instead", "however", "meanwhile", "then", "so", "but", "and", "yet",
+    "still", "now", "finally", "remarkably",
+})
+
+
+def _wrap_caption_lines(text):
+    """Wrap text to <=2 lines of <=CAPTION_LINE_CHARS, or None if it
+    cannot fit. The split point balances the two lines and never leaves
+    a single-word line when the chunk has four or more words."""
+    words = str(text).split()
+    if not words:
+        return []
+    joined = " ".join(words)
+    if len(joined) <= CAPTION_LINE_CHARS:
+        return [joined]
+    best = None
+    for index in range(1, len(words)):
+        first = " ".join(words[:index])
+        second = " ".join(words[index:])
+        if len(first) > CAPTION_LINE_CHARS or len(second) > CAPTION_LINE_CHARS:
+            continue
+        if len(words) >= 4 and (index == 1 or len(words) - index == 1):
+            continue  # an orphan one-word line
+        score = abs(len(first) - len(second))
+        if best is None or score < best[0]:
+            best = (score, [first, second])
+    return best[1] if best else None
+
+
+def _is_fragment(segment):
+    plain = []
+    for word in segment:
+        cleaned = str(word["text"]).strip("—-").strip(",;:").lower()
+        if cleaned:
+            plain.append(cleaned)
+    if not plain or len(plain) > 2:
+        return False
+    return (
+        plain[-1] in _FRAGMENT_WORDS
+        or str(segment[-1]["text"]).endswith(",")
+    )
+
+
+def _clause_segments(words):
+    """Split one sentence's word events at clause punctuation.
+
+    A fragment segment is carried into the clause that follows it; a
+    trailing segment of two words or fewer joins the previous one.
+    """
+    segments = []
+    current = []
+    for word in words:
+        current.append(word)
+        text = str(word["text"])
+        if text.endswith(_CLAUSE_ENDINGS) or text == "—":
+            segments.append(current)
+            current = []
+    if current:
+        segments.append(current)
+    merged = []
+    carry = []
+    for segment in segments:
+        candidate = carry + segment
+        if _is_fragment(candidate):
+            carry = candidate
+            continue
+        merged.append(candidate)
+        carry = []
+    if carry:
+        if merged:
+            merged[-1] = merged[-1] + carry
+        else:
+            merged.append(carry)
+    if len(merged) >= 2 and len(merged[-1]) <= 2:
+        merged[-2] = merged[-2] + merged[-1]
+        merged.pop()
+    return merged
+
+
+def _fits_caption(word_list):
+    text = " ".join(str(word["text"]) for word in word_list)
+    return _wrap_caption_lines(text) is not None
+
+
+def _split_long_segment(segment):
+    """Split an over-long clause into the fewest fitting word chunks."""
+    pieces = []
+    rest = list(segment)
+    while not _fits_caption(rest):
+        best_index = None
+        for index in range(2, len(rest)):
+            if _fits_caption(rest[:index]):
+                best_index = index
+        if best_index is None:
+            best_index = max(1, len(rest) // 2)
+        pieces.append(rest[:best_index])
+        rest = rest[best_index:]
+    pieces.append(rest)
+    return pieces
+
+
+def caption_chunks_for_sentence(words):
+    """Clause-aware caption chunks (word-event lists) for one sentence."""
+    chunks = []
+    current = []
+    for segment in _clause_segments(words):
+        if _fits_caption(current + segment):
+            current = current + segment
+            continue
+        if current:
+            chunks.append(current)
+            current = []
+        if _fits_caption(segment):
+            current = list(segment)
+            continue
+        pieces = _split_long_segment(segment)
+        chunks.extend(pieces[:-1])
+        current = list(pieces[-1])
+    if current:
+        chunks.append(current)
+    if (
+        len(chunks) >= 2
+        and len(chunks[-1]) <= 2
+        and _fits_caption(chunks[-2] + chunks[-1])
+    ):
+        chunks[-2] = chunks[-2] + chunks[-1]
+        chunks.pop()
+    return chunks
+
+
 def build_mm20_captions(sentence_word_events):
     """Write OUT/captions.ass with MM20 safe-zone geometry. Returns count."""
     lines = _ass_style_lines()
     events = 0
     for sentence_index, sentence_words in enumerate(sentence_word_events):
-        for group in main.build_caption_groups(
-            sentence_words,
-            max_words=CAPTION_MAX_WORDS,
-            max_chars=CAPTION_MAX_CHARS,
-        ):
+        for group in caption_chunks_for_sentence(sentence_words):
             start = group[0]["offset"]
             end = max(group[-1]["offset"] + group[-1]["duration"], start + 0.70)
             if sentence_index == 0:
@@ -757,16 +897,9 @@ def build_mm20_captions(sentence_word_events):
             phrase = reference_style.format_caption_text(
                 phrase, uppercase=main.CAPTION_STYLE["uppercase"]
             )
-            wrapped = _wrap_caption_phrase(phrase)
-            if len(wrapped) > CAPTION_MAX_LINES:
-                # Re-wrap wider once; the QC gate counts lines and reports
-                # any event that still exceeds the 1-2 line contract.
-                import textwrap
-
-                wrapped = textwrap.wrap(
-                    phrase, width=CAPTION_WRAP_CHARS + 6,
-                    break_long_words=False, break_on_hyphens=False,
-                ) or wrapped
+            # MM31: chunks are built to fit the two-line contract; the
+            # phrase wrap is the same balanced wrap the chunker used.
+            wrapped = _wrap_caption_lines(phrase) or _wrap_caption_phrase(phrase)
             text = r"\N".join(wrapped)
             text = text.replace("{", r"\{").replace("}", r"\}")
             lines.append(
@@ -1291,6 +1424,17 @@ def mm20_quality_gates(plan, captions_path):
     def add(name, status, detail):
         checks.append({"check": name, "status": status, "detail": detail})
 
+    # MM31: a Fase B film must carry a real SFX layer. The check only
+    # applies when the plan records the events (older/hand-built plans
+    # without the key are not failed retroactively); a recorded but empty
+    # list means the render produced no sound design and fails.
+    if "sfx_events" in plan:
+        sfx_events = plan.get("sfx_events") or []
+        add(
+            "mm20_sfx_events_present",
+            "pass" if sfx_events else "fail",
+            f"{len(sfx_events)} synthesised SFX event(s) in the mix",
+        )
     add(
         "mm20_moving_footage_share",
         "pass" if ratio >= MOVING_FOOTAGE_TARGET else "warn",
@@ -1452,6 +1596,11 @@ def run_produce_phase(script, out_dir, package=None, user_audio=None,
         track_path, track_provenance = music_for_mood(plan.get("mood"))
         if track_path:
             os.environ["MM20_MUSIC_FILE"] = str(track_path.resolve())
+        # MM31: the closing sting lands on the sources card; render()
+        # derives the chapter hits itself from the plan's chapters.
+        plan["sfx_cues"] = {
+            "closing_start": max(0.0, float(total_duration) - SOURCES_SECONDS)
+        }
         try:
             main.start_pipeline_stage("mm20_render")
             main.render(plan, sentence_events, total_duration,
@@ -1461,6 +1610,21 @@ def run_produce_phase(script, out_dir, package=None, user_audio=None,
         finally:
             os.environ.pop("MM20_MUSIC_FILE", None)
 
+        # MM31: the timeline and the reports carry the SFX events the
+        # render ACTUALLY mixed (build_sfx_track writes them out), not a
+        # reconstructed list - the old timeline invented an impact plus
+        # per-span whooshes whether or not synthesis had run.
+        sfx_events = []
+        sfx_events_path = main.OUT / "sfx_events.json"
+        if sfx_events_path.is_file():
+            try:
+                loaded = json.loads(sfx_events_path.read_text(encoding="utf-8"))
+                if isinstance(loaded, list):
+                    sfx_events = loaded
+            except (OSError, ValueError):
+                sfx_events = []
+        plan["sfx_events"] = sfx_events
+
         timeline = timeline_module.build_timeline(
             plan, spans, sentence_events, total_duration,
             fps=main.FPS, width=main.W, height=main.H,
@@ -1469,9 +1633,7 @@ def run_produce_phase(script, out_dir, package=None, user_audio=None,
                    "gain_db": main.MUSIC_GAIN_DB}
             if (main.OUT / "music_bed.wav").is_file() else None,
             sfx={"path": main.OUT / "sfx_track.wav",
-                 "events": [{"kind": "impact", "at": 0.55}] + [
-                     {"kind": "whoosh", "at": span[0]} for span in spans[1:]
-                 ]},
+                 "events": sfx_events},
             transition="crossfade" if main.CINEMATIC_EDIT else "cut",
             output_dir=str(main.OUT),
         )
@@ -1490,6 +1652,14 @@ def run_produce_phase(script, out_dir, package=None, user_audio=None,
         )
         gates = mm20_quality_gates(plan, main.OUT / "captions.ass")
         qc_report["mm20"] = gates
+        # MM31 COLOR GRADING + SFX metrics in the QC report: the grade
+        # the render recorded, and the real SFX event count.
+        qc_report["grade"] = {
+            "applied": bool(main.PIPELINE_STATE.get("grade_applied")),
+            "look": main.PIPELINE_STATE.get("grade_look"),
+        }
+        if isinstance(qc_report.get("audio"), dict):
+            qc_report["audio"]["sfx_events"] = len(sfx_events)
         gate_statuses = {c["check"]: c["status"] for c in gates["checks"]}
         if any(status == "fail" for status in gate_statuses.values()):
             qc_report["quality_status"] = "fail"
@@ -1522,6 +1692,15 @@ def run_produce_phase(script, out_dir, package=None, user_audio=None,
             "voice": voice_info,
             "music_track": str(track_path) if track_path else None,
             "music_provenance": track_provenance,
+            "sfx_events": len(sfx_events),
+            "sfx_event_kinds": sorted(
+                {str(event.get("kind")) for event in sfx_events
+                 if isinstance(event, dict)}
+            ),
+            "grade": {
+                "applied": bool(main.PIPELINE_STATE.get("grade_applied")),
+                "look": main.PIPELINE_STATE.get("grade_look"),
+            },
             "stills": stills,
             "merged_groups": merges,
             "hook_swap": hook_swap,

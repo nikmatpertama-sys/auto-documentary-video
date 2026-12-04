@@ -74,7 +74,9 @@ class GroupingTests(unittest.TestCase):
         plan = produce.build_plan(SCRIPT, package=package_for(SENTENCES))
         self.assertEqual(plan["hook"], SENTENCES[0])
         self.assertEqual(plan["cta"]["text"], CTA)
-        self.assertEqual(plan["scenes"][0]["visual_queries"], ["visual need 1"])
+        # MM31: the group's queries are the query-craft ladder; the exact
+        # filmable intent still leads it (further rungs follow behind).
+        self.assertEqual(plan["scenes"][0]["visual_queries"][0], "visual need 1")
         self.assertEqual(plan["mm20"]["sentence_count"], len(SENTENCES))
         self.assertEqual(len(plan["mm20"]["sources"]), len(SENTENCES))
 

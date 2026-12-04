@@ -294,6 +294,217 @@ def layered_queries(query, narration="", limit=6):
     return ordered
 
 
+# ---------------------------------------------------------------------------
+# MM31: the query ladder (footage query craft skill). A group's searches are
+# built as a ladder whose rungs keep the sentence's subject and widen one
+# step at a time: exact filmable intent -> subject phrase -> Latin name ->
+# subject + action verb -> subject + shot type -> subject + habitat. A query
+# made only of scenery words ("forest", "misty mountain") illustrates
+# nothing; when one is produced at all it is demoted to the tail, never the
+# lead - the MM29-era layered expansion let a bare "forest" outrank the
+# mycelium subject of its own sentence.
+# ---------------------------------------------------------------------------
+
+GENERIC_SCENERY_TERMS = frozenset({
+    "nature", "forest", "forests", "rainforest", "jungle", "woodland",
+    "woods", "ocean", "sea", "mountain", "mountains", "landscape",
+    "scenery", "sky", "sunset", "sunrise", "trees", "tree", "leaves",
+    "leaf", "water", "river", "desert", "valley", "hills", "hill",
+    "meadow", "wilderness", "earth", "planet", "world", "background",
+    "undergrowth", "canopy", "treetops", "foliage", "greenery", "mist",
+    "misty", "fog", "foggy", "clouds", "beach", "coast", "island",
+    "lake", "snow", "rain", "storm", "field", "fields", "garden",
+    "park", "wild", "outdoors", "environment", "habitat", "ecosystem",
+    "tropical", "savanna", "savannah", "grassland", "wetland", "marsh",
+    "swamp", "cave", "cliff", "waterfall", "valley",
+})
+
+
+def is_generic_scenery_query(query):
+    """True when every content term of the query is scenery or shot filler.
+
+    Such a query could illustrate a different documentary unchanged, which
+    is the query craft skill's definition of too generic.
+    """
+    terms = content_terms(query)
+    if not terms:
+        return False
+    return all(
+        term in GENERIC_SCENERY_TERMS or term in SHOT_WORDS for term in terms
+    )
+
+
+def _gerund_base(token):
+    """Approximate base form of an -ing verb for catalogue search."""
+    stem = token[:-3]
+    if len(stem) >= 2 and stem[-1] == stem[-2] and stem[-1] not in "aeiou":
+        return stem[:-1]  # hopping -> hop
+    if stem.endswith(("s", "x", "z", "c")) or len(stem) <= 3:
+        return stem + "e"  # releasing -> release, biting -> bite
+    return stem  # erupting -> erupt, growing -> grow
+
+
+def _intent_action_verbs(*texts):
+    """Action verbs a visual intent actually names, lexicon actions first.
+
+    ``detect_actions`` matches whole tokens, so inflected narration
+    ("erupts", "erupting") never fires it; the ladder de-inflects before
+    matching, then adds the intent's own gerunds in base form.
+    """
+    tokens = []
+    for text in texts:
+        tokens.extend(normalize(text))
+    bases = set(tokens)
+    for token in tokens:
+        if token.endswith("ing") and len(token) > 4:
+            bases.add(_gerund_base(token))
+        elif token.endswith("s") and len(token) > 3:
+            bases.add(token[:-1])
+    verbs = []
+    for action, terms in ACTION_LEXICON.items():
+        if action in bases or bases & terms:
+            verbs.append(action)
+    for token in tokens:
+        if token.endswith("ing") and len(token) > 4:
+            base = _gerund_base(token)
+            if base and base not in verbs:
+                verbs.append(base)
+    return verbs
+
+
+_SHOT_RUNG_WORDS = {
+    "close_up": "macro close up",
+    "aerial": "aerial",
+    "archive": "archive footage",
+    "process": "close up",
+}
+
+
+def _implied_shot_words(actions, *texts):
+    """Shot-type words the intent implies (never the default 'wide')."""
+    tokens = set()
+    for text in texts:
+        tokens.update(normalize(text))
+    words = []
+    for shot, terms in SHOT_TYPE_TERMS.items():
+        if shot in ("wide", "portrait"):
+            # Wide is the filler default; portrait footage is what the
+            # portrait gate rejects anyway.
+            continue
+        if tokens & terms and _SHOT_RUNG_WORDS[shot] not in words:
+            words.append(_SHOT_RUNG_WORDS[shot])
+    if (
+        "timelapse" in tokens
+        or ("time" in tokens and "lapse" in tokens)
+        or "grow" in actions
+    ):
+        if "timelapse" not in words:
+            words.append("timelapse")
+    return words
+
+
+# Sentence prose defeats the lexicon's phrase matching whenever a name is
+# followed by punctuation ("Ophiocordyceps unilateralis, drives ..."), so
+# the ladder also reads Latin binomials straight from the text. The stop
+# lists keep sentence furniture ("Unlike plants", "Carpenter ant") out of
+# the Latin rung.
+_BINOMIAL_STOP_GENERA = frozenset({
+    "the", "its", "what", "when", "this", "that", "some", "many", "most",
+    "unlike", "according", "their", "there", "these", "those", "about",
+    "after", "before", "while", "where", "which", "would", "could",
+    "should", "every", "other", "first", "second", "under", "over",
+    "into", "from", "with", "without", "time",
+})
+_BINOMIAL_STOP_SPECIES = frozenset({
+    "species", "plants", "animals", "people", "fungi", "insects",
+    "years", "year", "world", "part", "kind", "type", "group", "family",
+    "genus", "order", "class", "water", "land", "ant", "ants", "bee",
+    "wasp", "fish", "bird", "tree", "leaf", "leaves",
+})
+
+
+def _text_binomials(text):
+    """Latin binomials named in prose, in mention order."""
+    names = []
+    for match in re.finditer(r"\b([A-Z][a-z]{3,})\s+([a-z]{3,})\b", str(text or "")):
+        genus, species = match.group(1), match.group(2)
+        if genus.lower() in _BINOMIAL_STOP_GENERA:
+            continue
+        if species in _BINOMIAL_STOP_SPECIES:
+            continue
+        name = f"{genus} {species}"
+        if name not in names:
+            names.append(name)
+    return names
+
+
+def ladder_queries(search_visual, narration="", visual="", limit=10):
+    """The ordered query ladder for one Fase B sentence group.
+
+    Rungs: the exact filmable intent, the subject phrase(s), Latin-name
+    queries, subject + action variants, subject + shot-type variants and
+    finally subject + habitat. Pure-scenery queries are demoted to the
+    tail wherever they were produced.
+    """
+    intent = " ".join(str(search_visual or "").split()).strip().rstrip(".")
+    narration = str(narration or "")
+    visual = str(visual or "")
+    combined = " ".join(part for part in (intent, narration, visual) if part)
+
+    subjects = []
+    for text in (intent, narration):
+        for phrase in subject_phrases(text):
+            if (
+                phrase
+                and not is_generic_scenery_query(phrase)
+                and phrase not in subjects
+            ):
+                subjects.append(phrase)
+    if not subjects:
+        terms = [
+            term for term in content_terms(intent)
+            if term not in GENERIC_SCENERY_TERMS and term not in SHOT_WORDS
+        ]
+        if terms:
+            subjects.append(" ".join(terms[:2]))
+    subject = subjects[0] if subjects else ""
+
+    rungs = []
+    seen_keys = set()
+
+    def add(query):
+        cleaned = " ".join(str(query or "").split()).strip()
+        key = " ".join(content_terms(cleaned))
+        if cleaned and key and key not in seen_keys:
+            seen_keys.add(key)
+            rungs.append(cleaned)
+
+    add(intent)
+    for phrase in subjects[:2]:
+        add(phrase)
+    # Binomials the narration literally names lead the Latin rung; the
+    # lexicon's names for the matched entities follow.
+    latin_names = _text_binomials(combined)
+    for name in scientific_names_for(combined):
+        if name not in latin_names:
+            latin_names.append(name)
+    for name in latin_names:
+        add(f"{name} footage")
+    actions = _intent_action_verbs(intent, visual, narration)
+    if subject:
+        for verb in actions[:2]:
+            add(f"{subject} {verb}")
+        for word in _implied_shot_words(actions, intent, visual)[:2]:
+            add(f"{subject} {word}")
+        environment = _environment_phrase(combined)
+        if environment:
+            add(f"{subject} {environment}")
+
+    anchored = [query for query in rungs if not is_generic_scenery_query(query)]
+    generic = [query for query in rungs if is_generic_scenery_query(query)]
+    return (anchored + generic)[: max(1, int(limit))]
+
+
 def provider_query_variants(query, max_variants=4):
     """Progressively shorter variants for engines that AND every term."""
     terms = content_terms(query)
@@ -545,6 +756,23 @@ ENTITY_LEXICON = {
         "local_names": {"id": "semut"},
         "disambiguation": ["eusocial insect"],
         "archive_terms": ["ant colony macro"],
+    },
+    "cordyceps": {
+        "type": "organism",
+        "aliases": ["Cordyceps", "cordyceps fungus", "caterpillar fungus"],
+        "scientific_names": ["Cordyceps", "Ophiocordyceps"],
+        "local_names": {"id": "jamur cordyceps"},
+        "disambiguation": ["entomopathogenic fungus parasitising insects"],
+        "archive_terms": ["cordyceps fungus infected insect"],
+    },
+    "ophiocordyceps unilateralis": {
+        "type": "organism",
+        "aliases": ["Ophiocordyceps unilateralis", "zombie ant fungus",
+                    "zombie-ant fungus"],
+        "scientific_names": ["Ophiocordyceps unilateralis"],
+        "local_names": {"id": "jamur semut zombie"},
+        "disambiguation": ["parasitic fungus that manipulates carpenter ants"],
+        "archive_terms": ["zombie ant fungus infected ant"],
     },
     "axolotl": {
         "type": "organism",

@@ -382,7 +382,11 @@ class LongStillTests(unittest.TestCase):
             self.assertGreaterEqual(shot["duration"], editor.MIN_SHOT_SECONDS)
 
     def test_short_still_stays_one_shot(self):
-        result = self._plan_shots(8.0)
+        # MM31 lowered the split threshold from the MM19 10s to 6s (no
+        # still may hold longer than that without a visual change), so
+        # the "short" fixture is now 5s; an 8s still splits - see
+        # test_shot_variation.py.
+        result = self._plan_shots(5.0)
         self.assertEqual(len(result["shots"]), 1)
         self.assertEqual(result["shots"][0]["motion"], "push_in")
 
