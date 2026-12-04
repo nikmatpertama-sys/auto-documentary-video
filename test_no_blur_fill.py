@@ -72,6 +72,10 @@ class WholeFramePanTests(unittest.TestCase):
         edit = self._whole_frame_edit()
         shot = edit["shots"][0]
         self.assertEqual(shot["fill"], editor.FIT_MODE)
+        # MM32: the plan assigns moves by grammar (this shot is the
+        # hook push-in); the pan graph shape is pinned by forcing the
+        # pan move the MM30 tests were written for.
+        shot["motion"] = "pan_right"
         graph = editor.footage_shot_filter(shot, width=1080, height=1920, fps=30)
         self.assertNotIn("gblur", graph)
         self.assertNotIn("overlay", graph)
@@ -89,6 +93,7 @@ class WholeFramePanTests(unittest.TestCase):
         shot = edit["shots"][0]
         self.assertNotIn("pan_from", shot)
         self.assertNotIn("pan_to", shot)
+        shot["motion"] = "pan_right"  # MM32: see the pan test above.
         graph = editor.footage_shot_filter(shot, width=1080, height=1920, fps=30)
         self.assertIn("(0.0000+(1.0000-0.0000)*min(1,n/", graph)
 
@@ -103,6 +108,7 @@ class WholeFramePanTests(unittest.TestCase):
         shot = edit["shots"][0]
         self.assertAlmostEqual(shot["pan_from"], 0.8, places=3)
         self.assertAlmostEqual(shot["pan_to"], 0.2, places=3)
+        shot["motion"] = "pan_left"  # MM32: endpoints drive either pan.
         graph = editor.footage_shot_filter(shot, width=1080, height=1920, fps=30)
         self.assertIn("(0.8000+(0.2000-0.8000)*min(1,n/", graph)
         self.assertNotIn("gblur", graph)

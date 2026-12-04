@@ -17,7 +17,9 @@ This module turns the same approved footage into an edit:
 * a clip shorter than its shot is slowed down (a natural speed ramp) instead of
   being looped from black frame one - but never below half speed: a clip
   that cannot cover its scene is rejected, not stretched across it;
-* every shot has a camera move (push in, pull out, pan, drift) and alternating
+* every shot has a camera move from the MM32 grammar (push in, pull out,
+  pan, vertical drift, or a deliberate static hold — assigned by shot
+  function, never the same move twice in a row) and alternating
   shot sizes on one 1080x1920 canvas;
 * landscape footage always fills the vertical frame: a verified subject-aware
   crop when one exists, otherwise a deterministic cover crop - and when the
@@ -59,8 +61,35 @@ STILL_SPLIT_SECONDS = 6.0
 STILL_MAX_SHOT_SECONDS = 6.0
 STILL_MAX_SHOTS = 10
 
-# Motion vocabulary, cycled deterministically so neighbouring shots differ.
-MOTIONS = ("push_in", "pan_right", "pull_out", "pan_left", "drift")
+# Motion vocabulary (MM32 motion grammar). The MM17 cycle and the MM30
+# single horizontal pan are retired: moves are assigned by shot function
+# (see _grammar_motion) from this repertoire, and a repair pass then
+# guarantees no two adjacent shots share a move.
+MOTIONS = (
+    "push_in", "pull_out", "pan_right", "pan_left",
+    "drift_up", "drift_down", "static",
+)
+
+# MM32: group openers alternate between pulling out and drifting, so a
+# new sentence group opens the frame up instead of sliding sideways.
+_GROUP_OPENER_MOVES = ("pull_out", "drift_up", "drift_down")
+# MM32: detail shots inside a group alternate a small push-in and a
+# static hold — real edits hold still far more than they glide.
+_DETAIL_MOVES = ("push_in", "static")
+# MM32: when the repair pass must replace a repeated move, it takes the
+# first entry here that differs from the previous shot's move.
+_MOVE_REPAIR_PREFERENCE = (
+    "push_in", "static", "pull_out", "drift_up",
+    "pan_right", "drift_down", "pan_left",
+)
+
+# MM32 editorial slow motion: group openers play at 0.9x and the hook
+# shot at 0.75x with optical flow (minterpolate, that shot only — it
+# measured ~14x the plain chain's render cost, so it is never spent on
+# ordinary shots). The factors multiply the placement speed and are
+# clamped at MIN_SHOT_SPEED like every other slowdown.
+GROUP_OPENER_SPEED = 0.9
+HOOK_SHOT_SPEED = 0.75
 
 # Real shot-size ladder (MM17): the old alternation was 1.00 vs 1.06, a 6%
 # difference nobody can see. These steps read as wide -> medium -> detail.
@@ -255,6 +284,60 @@ def _pan_endpoints(scene, in_point, source_seconds):
     if abs(end - start) < 0.05:
         return None
     return start, end
+
+
+def _grammar_motion(scene_index, local):
+    """The MM32 motion grammar's move for one shot, by shot function.
+
+    The hook shot pushes in (the film leans toward the viewer as the
+    question lands). A group's first shot opens the frame up — pull
+    out or a vertical drift, alternating by group. Detail shots after
+    that alternate a small push-in and a static hold. Adjacent repeats
+    this table can still produce (a detail push-in behind a hook
+    push-in) are removed by :func:`_repair_adjacent_moves`.
+    """
+    if local == 1:
+        if scene_index == 1:
+            return "push_in"
+        return _GROUP_OPENER_MOVES[
+            (scene_index - 2) % len(_GROUP_OPENER_MOVES)
+        ]
+    return _DETAIL_MOVES[(local - 2) % len(_DETAIL_MOVES)]
+
+
+def _repair_adjacent_moves(shots):
+    """Enforce the hard MM32 rule in place: no move repeats adjacently.
+
+    Runs over the film's full shot order, so the rule holds across
+    scene/group boundaries too, not only inside a group. Deterministic:
+    a repeat is replaced by the first repair-preference move that
+    differs from the previous shot's (already repaired) move.
+    """
+    previous = None
+    for shot in shots:
+        if previous is not None and shot.get("motion") == previous:
+            for candidate in _MOVE_REPAIR_PREFERENCE:
+                if candidate != previous:
+                    shot["motion"] = candidate
+                    break
+        previous = shot.get("motion")
+
+
+def _editorial_speed(scene_index, local, kind):
+    """(speed factor, optical_flow) from the MM32 slow-motion grammar.
+
+    Only real footage has a playback rate to slow: stills and code
+    visuals keep 1.0. The hook shot is the film's one hero slow-motion
+    (0.75x, optical flow); every other group opener gets the subtle
+    0.9x lean; detail shots stay at full speed.
+    """
+    if kind != "footage":
+        return 1.0, False
+    if scene_index == 1 and local == 1:
+        return HOOK_SHOT_SPEED, True
+    if local == 1:
+        return GROUP_OPENER_SPEED, False
+    return 1.0, False
 
 
 def _fill_mode(scene, info):
@@ -676,7 +759,6 @@ def plan_shots(
                     ranges.append((in_point, in_point + source_seconds))
                     points.append(in_point)
 
-        motion_offset = (scene_index - 1) % len(MOTIONS)
         scene_shot_ids = []
         cursor = scene_start
         for local, frames in enumerate(frame_splits, 1):
@@ -684,13 +766,19 @@ def plan_shots(
             placement = placements.get(local) or {}
             shot_source = placement.get("source", source)
             in_point = float(placement.get("in_point", 0.0))
-            speed = float(placement.get("speed", 1.0))
-            source_seconds = float(
-                placement.get("source_seconds", shot_duration * speed)
+            # MM32: the editorial slow-motion factor multiplies the
+            # placement speed (and is clamped at the same half-speed
+            # floor); the source range shrinks by the same factor, so
+            # the non-overlap guarantee the placement bought still
+            # holds and the shot's timeline window is unchanged.
+            editorial_speed, optical_flow = _editorial_speed(
+                scene_index, local, kind
             )
-            motion = MOTIONS[(motion_offset + local - 1) % len(MOTIONS)]
-            if scene_index == 1 and local == 1:
-                motion = "push_in"
+            speed = float(placement.get("speed", 1.0)) * editorial_speed
+            if kind == "footage":
+                speed = max(MIN_SHOT_SPEED, speed)
+            source_seconds = shot_duration * speed
+            motion = _grammar_motion(scene_index, local)
             # A real shot-size ladder, cycled per shot inside the scene.
             punch = SHOT_SIZE_LADDER[(local - 1) % len(SHOT_SIZE_LADDER)]
 
@@ -706,6 +794,8 @@ def plan_shots(
                 "in_point": round(in_point, 3),
                 "source_end": round(in_point + source_seconds, 3),
                 "speed": round(speed, 4),
+                "editorial_speed": editorial_speed,
+                "optical_flow": bool(optical_flow),
                 "motion": motion,
                 "punch_in": punch,
                 "fill": fill,
@@ -713,9 +803,10 @@ def plan_shots(
                 "transition": transition_style if local == 1 and scene_index > 1 else "cut",
             }
             if fill == FIT_MODE:
-                # MM30: a whole-frame shot pans across the source width
-                # at render time; keep the verified plan's endpoints on
-                # the shot when the plan carries usable points.
+                # MM30/MM32: a whole-frame shot's window travels at
+                # render time; keep the verified plan's pan endpoints on
+                # the shot when the plan carries usable points (a pan
+                # move follows them, other moves ignore them).
                 endpoints = _pan_endpoints(scene, in_point, source_seconds)
                 if endpoints is not None:
                     shot["pan_from"] = round(endpoints[0], 4)
@@ -736,17 +827,32 @@ def plan_shots(
             "reused_from_scene": scene.get("reused_footage_from_scene"),
         })
 
+    # MM32 hard rule, applied over the film's whole shot order so it
+    # also holds across scene boundaries: no two adjacent shots share
+    # a camera move.
+    _repair_adjacent_moves(shots)
+
     summary = {
         "version": EDIT_VERSION,
         "shots": len(shots),
+        # MM32 motion grammar metrics: how many distinct moves the film
+        # uses, and proof the adjacent-repeat rule held (always 0 —
+        # the count is computed, not assumed).
+        "move_variety": len({shot["motion"] for shot in shots}),
+        "adjacent_move_repeats": sum(
+            1
+            for first, second in zip(shots, shots[1:])
+            if first["motion"] == second["motion"]
+        ),
         "scenes": len(scene_rows),
         "cuts": max(0, len(shots) - len(scene_rows)),
         "transitions": max(0, len(scene_rows) - 1),
         "crossfades": sum(1 for shot in shots if shot["transition"] != "cut"),
         "slow_motion_shots": sum(1 for shot in shots if shot["speed"] < 0.999),
         # MM30: "fit" shots are whole-frame shots; since MM30 they
-        # render as a full-bleed cover with a traversing pan, not the
-        # blurred fill the metric was named after in MM11.
+        # render as a full-bleed cover (MM32: driven by the shot's
+        # grammar move), not the blurred fill the metric was named
+        # after in MM11.
         "fit_fill_shots": sum(1 for shot in shots if shot["fill"] == FIT_MODE),
         "cover_fill_shots": sum(1 for shot in shots if shot["fill"] == COVER_MODE),
         "cutaway_scenes": sum(
@@ -804,6 +910,24 @@ def _run(command, run_command=None):
         )
 
 
+def _speed_chain(shot, fps):
+    """The setpts chain realising a shot's playback speed (MM32).
+
+    Ordinary shots are a plain ``setpts`` retime. The one optical-flow
+    shot (the hook) first interpolates to double frame rate with
+    motion-compensated frames, then retimes — the interpolated frames
+    are what make 0.75x read as slow motion instead of a stutter.
+    """
+    speed = max(0.05, float(shot.get("speed") or 1.0))
+    if shot.get("optical_flow") and speed < 0.999:
+        return (
+            f"minterpolate=fps={int(fps) * 2}:mi_mode=mci:"
+            "mc_mode=aobmc:me_mode=bidir,"
+            f"setpts=PTS/{speed:.6f},fps={fps}"
+        )
+    return f"setpts=PTS/{speed:.6f},fps={fps}"
+
+
 def _motion_expressions(shot, fps):
     """Zoom/pan expressions for zoompan (``on`` = output frame index).
 
@@ -816,6 +940,7 @@ def _motion_expressions(shot, fps):
     base = max(1.0, float(shot.get("punch_in") or 1.0))
     travel = 0.09
     motion = shot.get("motion") or "push_in"
+    y = "ih/2-(ih/zoom/2)"
     if motion == "push_in":
         zoom = f"{base:.4f}+{travel:.4f}*on/{last}"
         x = "iw/2-(iw/zoom/2)"
@@ -828,46 +953,91 @@ def _motion_expressions(shot, fps):
     elif motion == "pan_left":
         zoom = f"{base + travel * 0.6:.4f}"
         x = f"(iw-iw/zoom)*(1-on/{last})"
-    else:  # drift
-        zoom = f"{base + travel * 0.36:.4f}"
-        x = f"(iw-iw/zoom)*(0.5+0.28*(on/{last}-0.5))"
-    y = "ih/2-(ih/zoom/2)"
+    elif motion == "drift_down":
+        zoom = f"{base + travel * 0.6:.4f}"
+        x = "iw/2-(iw/zoom/2)"
+        y = f"(ih-ih/zoom)*(on/{last})"
+    elif motion == "static":
+        zoom = f"{base:.4f}"
+        x = "iw/2-(iw/zoom/2)"
+    else:  # drift_up (and the retired MM17 "drift")
+        zoom = f"{base + travel * 0.6:.4f}"
+        x = "iw/2-(iw/zoom/2)"
+        y = f"(ih-ih/zoom)*(1-on/{last})"
     return zoom, x, y
 
 
 def _whole_frame_pan_filter(shot, *, width, height, fps):
-    """Filter graph for a whole-frame shot: cover with a traversing pan.
+    """Filter graph for a whole-frame shot: cover with a grammar move.
 
-    MM30 replaces the MM11 blurred fit. The whole picture used to float
-    at 96% over a blurred copy of itself; the user called the blur
-    background distracting and un-cinematic, so the 9:16 window now pans
-    slowly across the full source width instead — every part of the
-    wide frame is shown in turn, full-bleed, with no blur and no
-    letterbox. The pan runs on the same oversized canvas as the cover
-    path, so the shot-size ladder's punch still applies inside zoompan.
-    The crop's x expression is driven by the frame counter ``n`` (the
-    stream is already conformed to ``fps``), so the window covers the
-    travel exactly once over the shot, never leaving the source.
+    MM30 replaced the MM11 blurred fit with a full-bleed cover whose
+    window panned horizontally across the source. MM32 retires that
+    single pan — the user: "kebanyakan slide dari kiri ke kanan" — and
+    the shot's grammar move now drives the window instead. Pans still
+    travel the crop stage (following the verified reframe endpoints
+    when the plan carries them, the full width in the move's direction
+    otherwise); pushes and pulls breathe through the zoompan stage;
+    drifts travel it vertically; a static shot holds the anchored
+    window. Every move is anchored on the shot's smart-crop bias, the
+    pan runs on the same oversized canvas as the cover path so the
+    shot-size ladder's punch still applies, and no graph contains a
+    blurred fill or a letterbox.
     """
-    speed = max(0.05, float(shot.get("speed") or 1.0))
     canvas_width = int(round(width * 1.125 / 2.0)) * 2
     canvas_height = int(round(height * 1.125 / 2.0)) * 2
     frames = max(2, _frames(shot["duration"], fps))
     last = frames - 1
-    pan_from = shot.get("pan_from")
-    pan_from = 0.0 if pan_from is None else min(0.99, max(0.0, float(pan_from)))
-    pan_to = shot.get("pan_to")
-    pan_to = 1.0 if pan_to is None else min(1.0, max(0.01, float(pan_to)))
-    pan = f"{pan_from:.4f}+({pan_to:.4f}-{pan_from:.4f})*min(1,n/{last})"
     base = max(1.0, float(shot.get("punch_in") or 1.0))
+    bias = min(0.99, max(0.01, float(shot.get("crop_bias") or 0.5)))
+    motion = shot.get("motion") or "pan_right"
+    travel = 0.09
+    anchor_x = f"(iw-iw/zoom)*{bias:.4f}"
+    centre_y = "ih/2-(ih/zoom/2)"
+    if motion in ("pan_left", "pan_right"):
+        pan_from = shot.get("pan_from")
+        pan_to = shot.get("pan_to")
+        if pan_from is None or pan_to is None:
+            pan_from, pan_to = (
+                (0.0, 1.0) if motion == "pan_right" else (1.0, 0.0)
+            )
+        pan_from = min(0.99, max(0.0, float(pan_from)))
+        pan_to = min(1.0, max(0.01, float(pan_to)))
+        pan = f"{pan_from:.4f}+({pan_to:.4f}-{pan_from:.4f})*min(1,n/{last})"
+        crop = (
+            f"crop={canvas_width}:{canvas_height}:"
+            f"x='(iw-{canvas_width})*({pan})':y=(ih-{canvas_height})/2"
+        )
+        zoom = f"{base:.4f}"
+        x = "iw/2-(iw/zoom/2)"
+        y = centre_y
+    else:
+        crop = (
+            f"crop={canvas_width}:{canvas_height}:"
+            f"x='(iw-{canvas_width})*{bias:.4f}':y=(ih-{canvas_height})/2"
+        )
+        x = anchor_x
+        if motion == "push_in":
+            zoom = f"{base:.4f}+{travel:.4f}*on/{last}"
+            y = centre_y
+        elif motion == "pull_out":
+            zoom = f"{base + travel:.4f}-{travel:.4f}*on/{last}"
+            y = centre_y
+        elif motion == "drift_down":
+            zoom = f"{base + travel * 0.6:.4f}"
+            y = f"(ih-ih/zoom)*(on/{last})"
+        elif motion == "static":
+            zoom = f"{base:.4f}"
+            y = centre_y
+        else:  # drift_up (and the retired MM17 "drift")
+            zoom = f"{base + travel * 0.6:.4f}"
+            y = f"(ih-ih/zoom)*(1-on/{last})"
     return (
-        f"[0:v]setpts=PTS/{speed:.6f},fps={fps},"
+        f"[0:v]{_speed_chain(shot, fps)},"
         f"scale={canvas_width}:{canvas_height}:"
         "force_original_aspect_ratio=increase:flags=lanczos,"
-        f"crop={canvas_width}:{canvas_height}:"
-        f"x='(iw-{canvas_width})*({pan})':y=(ih-{canvas_height})/2,"
-        f"zoompan=z='{base:.4f}':x='iw/2-(iw/zoom/2)':"
-        f"y='ih/2-(ih/zoom/2)':d=1:s={width}x{height}:fps={fps},"
+        f"{crop},"
+        f"zoompan=z='{zoom}':x='{x}':"
+        f"y='{y}':d=1:s={width}x{height}:fps={fps},"
         f"{SHOT_MATCH_FILTER},setsar=1,format=yuv420p[v]"
     )
 
@@ -885,7 +1055,6 @@ def footage_shot_filter(shot, *, width, height, fps, blur_sigma=40):
             shot, width=width, height=height, fps=fps
         )
 
-    speed = max(0.05, float(shot.get("speed") or 1.0))
     zoom, x_expr, y_expr = _motion_expressions(shot, fps)
 
     # Cover: crop the source to 9:16 first (subject biased when a verified crop
@@ -894,7 +1063,7 @@ def footage_shot_filter(shot, *, width, height, fps, blur_sigma=40):
     canvas_height = int(round(height * 1.125 / 2.0)) * 2
     bias = min(0.99, max(0.01, float(shot.get("crop_bias") or 0.5)))
     return (
-        f"[0:v]setpts=PTS/{speed:.6f},fps={fps},"
+        f"[0:v]{_speed_chain(shot, fps)},"
         f"scale={canvas_width}:{canvas_height}:force_original_aspect_ratio=increase:"
         "flags=lanczos,"
         f"crop={canvas_width}:{canvas_height}:"

@@ -61,7 +61,11 @@ class ShotPlanTests(unittest.TestCase):
             [(0.0, 9.0, 9.0)],
         )
         moves = [shot["motion"] for shot in edit["shots"]]
-        self.assertEqual(len(moves), len(set(moves)))
+        # MM32: the hard rule is ADJACENCY — the MM17 cycle's global
+        # uniqueness is gone; a move may return after a different one
+        # (push_in, static, push_in is a legal detail-shot rhythm).
+        for first, second in zip(moves, moves[1:]):
+            self.assertNotEqual(first, second, moves)
 
     def test_a_clip_shorter_than_its_shot_is_slowed_down_not_looped(self):
         # MM17: a moderately short clip is still slowed down instead of
@@ -133,6 +137,8 @@ class ShotPlanTests(unittest.TestCase):
         # MM30 supersedes the blurred fill this test used to lock in:
         # the whole-frame shot is a full-bleed cover whose window pans
         # across the source width — no blur, no black bars, no plate.
+        # MM32: moves are assigned by grammar (this shot is the hook
+        # push-in); force the pan move to pin the pan graph shape.
         edit = self.plan(
             [{
                 "media_file": "wide.mp4",
@@ -146,6 +152,7 @@ class ShotPlanTests(unittest.TestCase):
         )
         shot = edit["shots"][0]
         self.assertEqual(shot["fill"], editor.FIT_MODE)
+        shot["motion"] = "pan_right"
         graph = editor.footage_shot_filter(shot, width=1080, height=1920, fps=30)
         self.assertNotIn("gblur", graph)
         self.assertNotIn("color=c=0x0B0B0D", graph)
