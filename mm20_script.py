@@ -524,7 +524,15 @@ def fact_check_package(package, research_data):
 # Generation + phase runner
 # --------------------------------------------------------------------------
 
-def generate_script_package(topic, research_data, attempts=2):
+# MM28: the draft is the one call whose output quality is the product, so
+# it asks the text router for the writing routes first (OpenRouter's and
+# Groq's larger models, then Gemini). Cloudflare — whose small chat model
+# produced the generic "jamur parasit" draft while its quota pool looked
+# healthiest — remains only as the fallback tier.
+DRAFT_ROUTE_PREFERENCE = ("OpenRouter", "Groq", "Gemini")
+
+
+def generate_script_package(topic, research_data, attempts=3):
     """Generate + parse + validate a draft, retrying with feedback.
 
     Structural contract failures and fact-check contradictions are fed back
@@ -547,7 +555,7 @@ def generate_script_package(topic, research_data, attempts=2):
         # system prompt forces a JSON object, which the section parser
         # (correctly) reads as an empty draft (production run 47144019001).
         raw_text, provider = main.call_text_with_providers(
-            prompt, label="MM20 script draft"
+            prompt, label="MM20 script draft", prefer=DRAFT_ROUTE_PREFERENCE
         )
         package = parse_script_package(raw_text)
         package["provider"] = provider
@@ -719,7 +727,7 @@ def translate_topic_to_english(topic):
     return line[:120].strip()
 
 
-def run_script_phase(topic, out_dir, attempts=2):
+def run_script_phase(topic, out_dir, attempts=3):
     """Run Fase A end to end and write the draft package. Stops at the draft."""
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
@@ -758,7 +766,7 @@ def main_cli(argv=None):
     parser = argparse.ArgumentParser(description="MM20 Fase A — script draft phase")
     parser.add_argument("--topic", required=True)
     parser.add_argument("--out", default="output/mm20_script")
-    parser.add_argument("--attempts", type=int, default=2)
+    parser.add_argument("--attempts", type=int, default=3)
     args = parser.parse_args(argv)
     run_script_phase(args.topic, args.out, attempts=args.attempts)
     return 0

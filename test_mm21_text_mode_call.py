@@ -62,7 +62,7 @@ NO_CLAIMS = {"claims": [], "non_factual": [], "provider": "mock", "error": None}
 
 class GenerationUsesTextModeTests(unittest.TestCase):
     def test_sectioned_text_answer_parses_into_a_package(self):
-        def fake_call(prompt, label=""):
+        def fake_call(prompt, label="", prefer=()):
             return SECTIONED_ANSWER, "MockProvider"
 
         with mock.patch.object(phase_a.main, "call_text_with_providers", fake_call), \
@@ -82,7 +82,7 @@ class GenerationUsesTextModeTests(unittest.TestCase):
         self.assertTrue(package["script_clean"].endswith(phase_a.COMMENT_CTA))
 
     def test_json_shaped_answer_is_rejected_and_raw_reply_is_logged(self):
-        def fake_call(prompt, label=""):
+        def fake_call(prompt, label="", prefer=()):
             return JSON_SHAPED_ANSWER, "MockProvider"
 
         output = io.StringIO()

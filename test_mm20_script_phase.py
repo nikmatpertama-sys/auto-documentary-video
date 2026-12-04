@@ -140,7 +140,7 @@ class GenerationTests(unittest.TestCase):
         bad = SAMPLE_ANSWER.replace("mysterious", "spooky")
         calls = {"count": 0}
 
-        def fake_call(prompt, label=""):
+        def fake_call(prompt, label="", prefer=()):
             calls["count"] += 1
             return (bad if calls["count"] == 1 else SAMPLE_ANSWER), "MockProvider"
 

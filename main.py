@@ -1882,7 +1882,7 @@ def call_json_with_providers(prompt, label="auxiliary request"):
     return _call_with_providers(prompt, label, raw_text=False)
 
 
-def call_text_with_providers(prompt, label="text request"):
+def call_text_with_providers(prompt, label="text request", prefer=()):
     """Ask any available free provider for one plain-text document.
 
     Same quota-aware routes as the JSON helper, but every provider is called
@@ -1890,11 +1890,15 @@ def call_text_with_providers(prompt, label="text request"):
     type, and the model's raw reply is returned unparsed. Used by stages
     whose contract is a formatted document rather than a JSON object
     (the MM20 Fase A master prompt).
+
+    ``prefer`` names provider families in quality order for this call (the
+    Fase A draft passes its writing routes first); see
+    :func:`_call_with_providers`.
     """
-    return _call_with_providers(prompt, label, raw_text=True)
+    return _call_with_providers(prompt, label, raw_text=True, prefer=prefer)
 
 
-def _call_with_providers(prompt, label, raw_text=False):
+def _call_with_providers(prompt, label, raw_text=False, prefer=()):
     routes = []
     for key_index, api_key in enumerate(GROQ_KEYS, 1):
         routes.append(_quota_route(
@@ -1938,7 +1942,23 @@ def _call_with_providers(prompt, label, raw_text=False):
     retry_wait = None
     waited_for_cooldown = False
     while pending:
-        ranked = QUOTA_ROUTER.rank_routes(pending)
+        # MM28: a caller may name provider families in quality order
+        # (``prefer``). The quota router still ranks, but only inside the
+        # best remaining tier; when that tier is entirely in cooldown the
+        # call falls back to the remaining routes instead of starving —
+        # preference orders the routes, it never excludes them.
+        pool = pending
+        for family in prefer or ():
+            tier = [
+                route for route in pending
+                if str(route.get("provider") or "") == family
+            ]
+            if tier:
+                pool = tier
+                break
+        ranked = QUOTA_ROUTER.rank_routes(pool)
+        if not ranked and pool is not pending:
+            ranked = QUOTA_ROUTER.rank_routes(pending)
         if not ranked:
             if not waited_for_cooldown:
                 # Every route is inside a cooldown the router itself set (a Groq
