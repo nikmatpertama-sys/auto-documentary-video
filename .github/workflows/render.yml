@@ -16,7 +16,7 @@ on:
           - en
           - id
       mode:
-        description: "MM20 two-phase mode: script = Fase A draft only (human checkpoint), produce = Fase B from mm20_input/ files, full = legacy monolith"
+        description: "MM20 two-phase mode: script = Fase A draft only (human checkpoint), produce = Fase B from input/ files, full = legacy monolith"
         required: false
         default: "script"
         type: choice
@@ -291,7 +291,7 @@ jobs:
 
       - name: Verify runtime and complete test suite
         run: |
-          python -m py_compile main.py quota_router.py render.py footage.py research.py qc.py reference_style.py mm20_script.py mm20_produce.py
+          python -m py_compile main.py quota_router.py render.py footage.py research.py qc.py reference_style.py script.py produce.py
           python -m unittest discover -v
 
       - name: Verify provider credential wiring (names only)
@@ -374,7 +374,7 @@ jobs:
           GEMINI_MODEL: gemini-3.8-flash
           OPENROUTER_MODEL: openrouter/free
           CLOUDFLARE_CHAT_MODEL: "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
-        run: python mm20_script.py --topic "$INPUT_TOPIC" --out output/mm20_script
+        run: python script.py --topic "$INPUT_TOPIC" --out output/script
 
       - name: MM20 Fase B — produce from operator-approved script
         if: inputs.mode == 'produce'
@@ -451,28 +451,28 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          # The operator commits their approved inputs under mm20_input/
+          # The operator commits their approved inputs under input/
           # before dispatching mode=produce (workflow_dispatch cannot take
           # file uploads): final_script.txt is required; draft_package.json,
           # a voiceover recording and chapters.json are optional.
-          if [[ ! -f mm20_input/final_script.txt ]]; then
-            echo "mm20_input/final_script.txt is missing; commit the approved final script first." >&2
+          if [[ ! -f input/final_script.txt ]]; then
+            echo "input/final_script.txt is missing; commit the approved final script first." >&2
             exit 1
           fi
-          args=(--script mm20_input/final_script.txt --out output/mm20_produce)
-          if [[ -f mm20_input/draft_package.json ]]; then
-            args+=(--package mm20_input/draft_package.json)
+          args=(--script input/final_script.txt --out output/produce)
+          if [[ -f input/draft_package.json ]]; then
+            args+=(--package input/draft_package.json)
           fi
-          for candidate in mm20_input/voiceover.mp3 mm20_input/voiceover.wav mm20_input/voiceover.m4a; do
+          for candidate in input/voiceover.mp3 input/voiceover.wav input/voiceover.m4a; do
             if [[ -f "$candidate" ]]; then
               args+=(--voiceover "$candidate")
               break
             fi
           done
-          if [[ -f mm20_input/chapters.json ]]; then
-            args+=(--chapters mm20_input/chapters.json)
+          if [[ -f input/chapters.json ]]; then
+            args+=(--chapters input/chapters.json)
           fi
-          python mm20_produce.py "${args[@]}"
+          python produce.py "${args[@]}"
 
       - name: Generate documentary
         if: inputs.mode == 'full'
@@ -621,8 +621,8 @@ jobs:
             output/captions.ass
             output/music_bed.wav
             output/pipeline.log
-            output/mm20_script/**
-            output/mm20_produce/**
+            output/script/**
+            output/produce/**
           if-no-files-found: warn
           retention-days: 7
 

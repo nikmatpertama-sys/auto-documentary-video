@@ -27,8 +27,8 @@ import unittest
 from unittest import mock
 
 import main
-import mm20_produce as produce
-import mm20_script as phase_a
+import produce
+import script as phase_a
 import research
 
 

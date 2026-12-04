@@ -31,7 +31,7 @@ description: "Mix and sound-design the auto-documentary-video audio — voice-ov
 
 ## Music follows the script's mood
 
-- Fase A declares one MOOD per script; `mm20_produce.py` maps it to one of
+- Fase A declares one MOOD per script; `produce.py` maps it to one of
   the five bundled, licence-verified tracks in `assets/music/`
   (tense, mysterious, chill, classic, wondrous — see its `LICENSES.md`).
 - Never add a track without a verified licence entry next to it. Copyrighted

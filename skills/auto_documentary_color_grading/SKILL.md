@@ -32,7 +32,7 @@ description: "Grade and shot-match the auto-documentary-video picture across its
 
 - One grade, applied once, in `editor.py`'s shot filter (with the gentle
   vignette added in MM25). Do not stack extra `eq`/`curves` passes in
-  `main.py`, `mm20_produce.py` or per-source adapters — double grading is
+  `main.py`, `produce.py` or per-source adapters — double grading is
   how saturation and crushed shadows sneak back in.
 - If a LUT is introduced, load it in that same filter (`lut3d`), ship the
   `.cube` file in the repo with its licence noted, and keep the un-LUTed

@@ -11,10 +11,10 @@ import tempfile
 import unittest
 from pathlib import Path
 
-import mm20_produce as produce
-import mm20_script
+import produce
+import script
 
-CTA = mm20_script.COMMENT_CTA
+CTA = script.COMMENT_CTA
 
 BODY = [
     "What if a giant jellyfish could drift through the deep sea?",
@@ -30,7 +30,7 @@ BODY = [
     "Turtles follow the blooms for an easy meal.",
 ]
 SCRIPT = " ".join(BODY) + " " + CTA
-SENTENCES = mm20_script.split_script_sentences(SCRIPT)
+SENTENCES = script.split_script_sentences(SCRIPT)
 
 VISUALS = [
     "hook visual",

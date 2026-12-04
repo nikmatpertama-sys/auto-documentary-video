@@ -12,7 +12,7 @@ the spoken sentence. Round 2 attacks the two remaining causes:
   a capped number of candidates per group and keeps the
   highest-confidence PASS (early stop only at >= 0.90).
 
-The YouTube CC source tests live in test_mm27_youtube_cc.py.
+The YouTube CC source tests live in test_youtube_cc.py.
 """
 
 import os

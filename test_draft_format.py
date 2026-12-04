@@ -15,8 +15,8 @@ validation, chat rendering and the Fase B hand-off, nothing live.
 
 import unittest
 
-import mm20_produce as produce
-import mm20_script as phase_a
+import produce
+import script as phase_a
 
 ANSWER = """DOCUMENTARY TITLE:
 The Mountain That Breathes Fire

@@ -3,7 +3,7 @@
 Flow: final clean script (+ optional operator VO recording) -> voice-over
 timeline -> per-sentence footage -> edit -> render -> QC.
 
-The human checkpoint lives between Fase A (``mm20_script.py``) and this
+The human checkpoint lives between Fase A (``script.py``) and this
 module: the operator edited the draft (their own jokes/pantun/signature) and
 hands back the final clean text. This module never rewrites that text.
 
@@ -59,13 +59,13 @@ import requests
 import editor
 import footage_queries
 import main
-import mm20_script
+import script as script_module
 import qc as qc_module
 import reference_style
 import timeline as timeline_module
 
-COMMENT_CTA = mm20_script.COMMENT_CTA
-MOODS = mm20_script.MOODS
+COMMENT_CTA = script_module.COMMENT_CTA
+MOODS = script_module.MOODS
 
 # --------------------------------------------------------------------------
 # Safe-zone geometry (1080x1920). The bottom 30% of a vertical frame is
@@ -272,7 +272,7 @@ def group_sentences(sentences, package=None):
         # instead of an empty one.
         search_visual = str(record.get("search_visual") or "").strip()
         if not search_visual and visual:
-            search_visual = mm20_script.search_visual_for(
+            search_visual = script_module.search_visual_for(
                 visual, sentence, topic=str(package.get("topic") or "")
             )
         groups.append({
@@ -316,7 +316,7 @@ def build_plan(script, package=None, title=None, mood=None, chapters=None):
             f"({COMMENT_CTA!r}). Fase B produces the operator's text "
             "verbatim; fix the script's closing line first."
         )
-    sentences = mm20_script.split_script_sentences(clean)
+    sentences = script_module.split_script_sentences(clean)
     groups = group_sentences(sentences, package)
     scenes = []
     cursor = 0
@@ -1018,7 +1018,7 @@ def append_overlay_events(plan, sentence_events, total_duration):
 
 
 def _write_vo_reports(script, sentence_events, total_duration, voice_info):
-    sentences = mm20_script.split_script_sentences(script)
+    sentences = script_module.split_script_sentences(script)
     timing = {
         "sentences": sentence_events,
         "total_duration": total_duration,
@@ -1077,7 +1077,7 @@ def build_vo_timeline(script, user_audio=None):
     alignment; without one, the monolith's Speechify-first / Edge-fallback
     generators run under the same fail-closed policy as the monolith.
     """
-    sentences = mm20_script.split_script_sentences(script)
+    sentences = script_module.split_script_sentences(script)
     if not sentences:
         raise RuntimeError("The final script contains no speakable sentences.")
     main.OUT.mkdir(parents=True, exist_ok=True)
@@ -1736,7 +1736,7 @@ def main_cli(argv=None):
                         help="JSON file: [{sentence, title}] micro-chapters.")
     parser.add_argument("--title")
     parser.add_argument("--mood")
-    parser.add_argument("--out", default="output/mm20_produce")
+    parser.add_argument("--out", default="output/produce")
     args = parser.parse_args(argv)
     script = Path(args.script).read_text(encoding="utf-8")
     package = (

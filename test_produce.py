@@ -18,11 +18,11 @@ from pathlib import Path
 from unittest import mock
 
 import main
-import mm20_produce as produce
-import mm20_script
+import produce
+import script
 import qc
 
-CTA = mm20_script.COMMENT_CTA
+CTA = script.COMMENT_CTA
 SCRIPT = (
     "What if the tower had never been finished? "
     "Workers raised the iron frame floor by floor. "
@@ -30,7 +30,7 @@ SCRIPT = (
     "Parisians watched the skyline change forever. "
     + CTA
 )
-SENTENCES = mm20_script.split_script_sentences(SCRIPT)
+SENTENCES = script.split_script_sentences(SCRIPT)
 
 
 def package_for(sentences, shares=()):

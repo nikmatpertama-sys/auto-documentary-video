@@ -44,7 +44,7 @@ description: "Operate the yt-dlp based YouTube Creative Commons footage adapter 
   changes its extractors often, so a stale yt-dlp fails as "no results",
   not as an error. When the YouTube source goes quiet across several runs,
   bump yt-dlp first and re-run the mocked adapter tests
-  (`test_mm27_youtube_cc.py`) before suspecting the search code.
+  (`test_youtube_cc.py`) before suspecting the search code.
 - After any yt-dlp upgrade, re-verify the licence field still arrives in
   the metadata the adapter reads — the whole CC gate depends on that one
   field being present and honest.

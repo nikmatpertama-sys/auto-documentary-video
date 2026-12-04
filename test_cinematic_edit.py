@@ -170,7 +170,7 @@ class ShotPlanTests(unittest.TestCase):
         # LANDSCAPE still (1920x1080), which now fills the frame with the
         # full-bleed cover crop instead of the blurred fit (the user's
         # "no cheap letterbox" rule). MM30 extends the cover to stills
-        # of every orientation — see test_mm30_no_blur_fill.
+        # of every orientation — see test_no_blur_fill.
         edit = self.plan(
             [{"media_file": "map.jpg", "visual_type": "reference_image",
               "narration": "one"}],

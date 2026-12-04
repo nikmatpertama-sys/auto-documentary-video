@@ -13,7 +13,7 @@ from unittest import mock
 
 import editor
 import main
-import mm20_produce as produce
+import produce
 
 
 class GradeTests(unittest.TestCase):

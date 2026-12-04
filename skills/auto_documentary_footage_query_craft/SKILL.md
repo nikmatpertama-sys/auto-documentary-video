@@ -53,7 +53,7 @@ description: "Craft per-sentence stock footage search queries for the auto-docum
 
 - After the ladder's last rung plus the generic-topical fallback tier, stop
   searching and let the sentence fall to the licensed-still ladder in
-  `mm20_produce.py` (exact footage → generic topical footage → licensed
+  `produce.py` (exact footage → generic topical footage → licensed
   still with Ken Burns → share the neighbour's clip). A truthful still
   beats a confident-but-wrong clip.
 - Record which rung produced the accepted clip in the scene's diagnostics;

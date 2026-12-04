@@ -9,7 +9,7 @@ like "- instead," from the clause it introduces.
 
 import unittest
 
-import mm20_produce as produce
+import produce
 
 
 def _words(sentence, step=0.3):

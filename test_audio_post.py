@@ -19,7 +19,7 @@ from pathlib import Path
 from unittest import mock
 
 import main
-import mm20_produce as produce
+import produce
 import qc
 import reference_style
 

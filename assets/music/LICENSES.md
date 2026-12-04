@@ -1,7 +1,7 @@
 # Bundled music — licences and attribution
 
 These tracks are the MM20 mood library for the Fase B music bed. One track per
-script MOOD (see `mm20_script.py`). Every track was downloaded from Wikimedia
+script MOOD (see `script.py`). Every track was downloaded from Wikimedia
 Commons and its licence verified through the Commons API on 2026-12-03.
 Files were trimmed to at most 240 s and re-encoded to 96 kbps MP3 for size;
 the compositions and recordings are otherwise unaltered. CC BY tracks require

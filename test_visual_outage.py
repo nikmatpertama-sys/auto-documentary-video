@@ -208,7 +208,7 @@ class FramingAndQueryTests(unittest.TestCase):
     def test_the_scriptwriter_prompt_is_the_operators_mm20_prompt(self):
         # MM20: the master prompt file now holds the operator's own revised
         # script prompt (user decision 2026-12-03). The old scene/JSON prompt
-        # contract is superseded; Fase A (mm20_script.py) parses this format.
+        # contract is superseded; Fase A (script.py) parses this format.
         prompt = Path(__file__).with_name("SCRIPTWRITER_MASTER_PROMPT.md").read_text(
             encoding="utf-8"
         )

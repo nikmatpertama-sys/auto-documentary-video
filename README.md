@@ -32,7 +32,7 @@ still exists as the legacy `full` mode; the default flow is now two phases
 with a human edit in between, driven by the GitHub Actions `mode` input
 (`script` / `produce` / `full`).
 
-**Fase A — script (`mm20_script.py`, mode `script`).**
+**Fase A — script (`script.py`, mode `script`).**
 Topic → research → a draft written to the operator's own master prompt
 ([`SCRIPTWRITER_MASTER_PROMPT.md`](SCRIPTWRITER_MASTER_PROMPT.md)): a
 "What if…" hook, at most 250 words including the hook and the exact closing
@@ -44,8 +44,8 @@ with the same claim verifier the monolith uses, and the run stops at the
 checkpoint: `draft_for_chat.md` (the text the operator edits — their own
 jokes, pantun, signature) plus `draft_package.json` and the clean script.
 
-**Fase B — produce (`mm20_produce.py`, mode `produce`).**
-The operator commits the approved inputs under `mm20_input/`
+**Fase B — produce (`produce.py`, mode `produce`).**
+The operator commits the approved inputs under `input/`
 (`final_script.txt` required; `draft_package.json`, a voiceover recording
 and `chapters.json` optional) and dispatches mode `produce`. Fase B never
 rewrites the approved text.
@@ -65,7 +65,7 @@ rewrites the approved text.
   the opening question (overlay text + VO), not on a text card.
 - **Subtitles in the safe zone.** 1–2 lines synced to the VO, positioned
   clear of the bottom 30% of the frame (FB/YT app shell) and the right
-  action rail; the geometry is computed in `mm20_produce.py` and enforced
+  action rail; the geometry is computed in `produce.py` and enforced
   by QC. Micro-chapter titles from `chapters.json` overlay the footage in
   the same zone; a closing plate lists the research sources. No channel
   watermark, no playlist CTA.

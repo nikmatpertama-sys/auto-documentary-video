@@ -31,7 +31,7 @@ Outputs (in the chosen output directory):
 
 The phase stops at the draft on purpose: a human edits the script (their own
 jokes/pantun/signature) and hands the final text to Fase B
-(``mm20_produce.py``). Nothing here renders video.
+(``produce.py``). Nothing here renders video.
 """
 
 import argparse
@@ -927,7 +927,7 @@ def run_script_phase(topic, out_dir, attempts=3):
 def main_cli(argv=None):
     parser = argparse.ArgumentParser(description="MM20 Fase A — script draft phase")
     parser.add_argument("--topic", required=True)
-    parser.add_argument("--out", default="output/mm20_script")
+    parser.add_argument("--out", default="output/script")
     parser.add_argument("--attempts", type=int, default=3)
     args = parser.parse_args(argv)
     run_script_phase(args.topic, args.out, attempts=args.attempts)

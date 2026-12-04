@@ -10,7 +10,7 @@ hidden_files/mm25-cinematic-distillation.md.
 import unittest
 from pathlib import Path
 
-import mm20_produce as produce
+import produce
 import reference_style
 
 REPO = Path(__file__).resolve().parent

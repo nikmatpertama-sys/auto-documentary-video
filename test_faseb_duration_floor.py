@@ -14,7 +14,7 @@ import unittest
 from unittest import mock
 
 import main
-import mm20_produce as produce
+import produce
 
 
 class RenderFloorTests(unittest.TestCase):

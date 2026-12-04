@@ -16,8 +16,8 @@ import unittest
 import editor
 import footage_queries
 import main
-import mm20_produce as produce
-import mm20_script
+import produce
+import script
 import qc as qc_module
 
 # The real visual intents of the giant-jellyfish draft package
@@ -70,31 +70,31 @@ class SearchVisualTests(unittest.TestCase):
         for number, intent in REAL_INTENTS.items():
             with self.subTest(sentence=number):
                 self.assertEqual(
-                    mm20_script.normalize_search_visual(intent),
+                    script.normalize_search_visual(intent),
                     EXPECTED_SEARCH[number],
                 )
 
     def test_no_stage_vocabulary_survives(self):
         for intent in REAL_INTENTS.values():
-            cleaned = mm20_script.normalize_search_visual(intent).lower()
+            cleaned = script.normalize_search_visual(intent).lower()
             for word in STAGE_WORDS:
                 self.assertNotIn(word, cleaned, intent)
 
     def test_already_filmable_intent_is_untouched(self):
         intent = "Fishing boats hauling nets full of jellyfish"
         self.assertEqual(
-            mm20_script.normalize_search_visual(intent), intent
+            script.normalize_search_visual(intent), intent
         )
 
     def test_pure_staging_intent_normalises_to_empty(self):
         self.assertEqual(
-            mm20_script.normalize_search_visual(
+            script.normalize_search_visual(
                 "Animated diagram of the water cycle with text labels"
             ),
             "",
         )
-        self.assertEqual(mm20_script.normalize_search_visual(""), "")
-        self.assertEqual(mm20_script.normalize_search_visual(None), "")
+        self.assertEqual(script.normalize_search_visual(""), "")
+        self.assertEqual(script.normalize_search_visual(None), "")
 
     def test_parse_package_records_search_visual_and_keeps_intent(self):
         # MM29 format: unnumbered paragraphs; VISUAL PLAN and SOURCES
@@ -121,7 +121,7 @@ class SearchVisualTests(unittest.TestCase):
             "2. Example (https://example.org)\n"
             "3. Example (https://example.org)\n"
         )
-        package = mm20_script.parse_script_package(raw)
+        package = script.parse_script_package(raw)
         first, second = package["sentences"][0], package["sentences"][1]
         self.assertEqual(first["visual"], REAL_INTENTS[1])
         self.assertEqual(first["search_visual"], EXPECTED_SEARCH[1])
@@ -190,12 +190,12 @@ class LatinNameQueryTests(unittest.TestCase):
             ],
             "fact_check": {"status": "pass"},
         }
-        script = (
+        script_text = (
             "What if a giant jellyfish as large as a bus could drift? "
             "Lion’s mane jellyfish can reach a body length of 36 meters. "
-            + mm20_script.COMMENT_CTA
+            + script.COMMENT_CTA
         )
-        plan = produce.build_plan(script, package=package)
+        plan = produce.build_plan(script_text, package=package)
         first, second = plan["scenes"][0], plan["scenes"][1]
         self.assertEqual(first["visual_query"], EXPECTED_SEARCH[1])
         self.assertEqual(first["mm20_visual_intent"], REAL_INTENTS[1])
@@ -358,7 +358,7 @@ class ChapterTitleTests(unittest.TestCase):
             "Their tentacles can sting.",
             "Another giant, Nomura’s jellyfish can grow as large as an "
             "adult human.",
-        ] + mm20_script.split_script_sentences(mm20_script.COMMENT_CTA)
+        ] + script.split_script_sentences(script.COMMENT_CTA)
         package = {
             "title": "Giants Without Bones",
             "mood": "wondrous",
@@ -375,8 +375,8 @@ class ChapterTitleTests(unittest.TestCase):
             ],
             "fact_check": {"status": "pass"},
         }
-        script = " ".join(sentences)
-        plan = produce.build_plan(script, package=package)
+        script_text = " ".join(sentences)
+        plan = produce.build_plan(script_text, package=package)
         chapters = plan["chapters"]
         self.assertTrue(chapters)
         titles = [chapter["title"] for chapter in chapters]

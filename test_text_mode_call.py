@@ -19,7 +19,7 @@ import unittest
 from unittest import mock
 
 import main
-import mm20_script as phase_a
+import script as phase_a
 
 SECTIONED_ANSWER = """DOCUMENTARY TITLE:
 The Giant Drifters

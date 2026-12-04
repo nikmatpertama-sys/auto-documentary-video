@@ -14,7 +14,7 @@ pengetahuan operasionalnya.
 | Skill | Guna | Kapan dipakai |
 |---|---|---|
 | `auto_documentary_pipeline` | Peta tahap pipeline + invariant proyek | Setiap kali menyentuh repo ini |
-| `auto_documentary_research_factcheck` | Riset topik + fact-check per klaim | Fase A (`mm20_script.py`), tahap research/fact-check |
+| `auto_documentary_research_factcheck` | Riset topik + fact-check per klaim | Fase A (`script.py`), tahap research/fact-check |
 | `auto_documentary_footage_license` | Pencarian footage + disiplin lisensi | Tahap footage search & verifikasi lisensi |
 | `auto_documentary_edit_caption_qc` | Editing, caption, gate QC | `editor.py`, `reference_style.py`, `qc.py` |
 | `auto_documentary_provider_resilience` | Routing provider per kapabilitas & kuota | Kegagalan/kuota provider teks & vision |

@@ -1,14 +1,14 @@
 """MM20 Fase A (script phase) regression tests.
 
 All provider calls are mocked: these tests prove the parsing, contract
-validation, markup stripping and chat-draft rendering of mm20_script.py,
+validation, markup stripping and chat-draft rendering of script.py,
 not any live provider behaviour.
 """
 
 import unittest
 from unittest import mock
 
-import mm20_script as phase_a
+import script as phase_a
 
 SAMPLE_ANSWER = """DOCUMENTARY TITLE:
 The Night the Ocean Glows

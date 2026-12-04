@@ -15,7 +15,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-import mm20_produce as produce
+import produce
 import qc
 
 HAS_FFMPEG = shutil.which("ffmpeg") is not None
