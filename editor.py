@@ -104,6 +104,42 @@ GRADE_FILTER = (
 COVER_MODE = "cover"
 FIT_MODE = "fit"
 
+# MM25 panel layout: a landscape scene may be composed as a vertical
+# stack of three DIFFERENT clips (the installed ultimate-video-editing
+# compositing recipes' split-screen stack, adapted to the 9:16 canvas).
+# Three panels of 1080x640 fill 1080x1920 exactly — no black bars, no
+# forced vertical crop of a landscape frame.
+PANEL_COUNT = 3
+
+
+def panel_geometry(width=1080, height=1920, count=PANEL_COUNT):
+    """Panel rectangles ``(x, y, w, h)`` for the vertical stack.
+
+    The panels tile the canvas exactly: same width as the canvas, equal
+    heights, no gaps and no overlap.
+    """
+    count = max(1, int(count))
+    panel_height = int(height) // count
+    return [
+        (0, index * panel_height, int(width), panel_height)
+        for index in range(count)
+    ]
+
+
+def _valid_panel_spec(spec):
+    """True when a scene's MM25 panel spec can actually be rendered."""
+    if not isinstance(spec, dict):
+        return False
+    clips = spec.get("clips") or []
+    if len(clips) != PANEL_COUNT:
+        return False
+    sources = [str(clip.get("source") or "") for clip in clips]
+    if any(not source for source in sources):
+        return False
+    if len(set(sources)) != PANEL_COUNT:
+        return False
+    return bool(spec.get("windows"))
+
 
 # ------------------------------------------------------------------
 # planning
@@ -449,6 +485,82 @@ def plan_shots(
                     f"Scene {scene_index} has no media file for the edit engine."
                 )
             info = probe(source) or {}
+
+        # MM25: a scene carrying a valid panel spec becomes ONE panel
+        # shot — three different clips stacked on the canvas, the panel
+        # mapped to the spoken sentence playing while the other two hold
+        # a frozen frame. Planning/feasibility happened upstream (the
+        # produce phase); here the spec is only normalised onto the
+        # scene's visual length (narration length + transition tail).
+        panel_spec = scene.get("mm20_panels") if kind == "footage" else None
+        if _valid_panel_spec(panel_spec):
+            windows = []
+            for window in panel_spec["windows"]:
+                try:
+                    w_start = max(0.0, float(window["start"]))
+                    w_end = min(visual_seconds, float(window["end"]))
+                    w_panel = int(window["panel"])
+                except (TypeError, ValueError, KeyError):
+                    continue
+                if w_end - w_start >= 0.05 and 0 <= w_panel < PANEL_COUNT:
+                    windows.append({
+                        "start": round(w_start, 3),
+                        "end": round(w_end, 3),
+                        "panel": w_panel,
+                    })
+            windows.sort(key=lambda item: item["start"])
+            if windows:
+                windows[0]["start"] = 0.0
+                windows[-1]["end"] = round(visual_seconds, 3)
+                shot = {
+                    "index": len(shots) + 1,
+                    "scene": scene_index,
+                    "shot_in_scene": 1,
+                    "scene_start": round(scene_start, 3),
+                    "start": round(scene_start, 3),
+                    "duration": round(visual_seconds, 4),
+                    "kind": "panel_layout",
+                    "source": source,
+                    "in_point": 0.0,
+                    "source_end": 0.0,
+                    "speed": 1.0,
+                    "motion": "panel_stack",
+                    "punch_in": 1.0,
+                    "fill": "panel",
+                    "crop_bias": 0.5,
+                    "transition": (
+                        transition_style if scene_index > 1 else "cut"
+                    ),
+                    "panels": [
+                        {
+                            "source": str(clip.get("source")),
+                            "in_point": round(float(clip.get("in_point") or 0.0), 3),
+                            "freeze_point": round(
+                                float(clip.get("freeze_point") or 0.0), 3
+                            ),
+                            "speed": round(float(clip.get("speed") or 1.0), 4),
+                            "crop_bias": round(
+                                float(clip.get("crop_bias") or 0.5), 4
+                            ),
+                        }
+                        for clip in panel_spec["clips"]
+                    ],
+                    "panel_windows": windows,
+                }
+                shots.append(shot)
+                scene_rows.append({
+                    "scene": scene_index,
+                    "kind": kind,
+                    "layout": "panels",
+                    "start": round(scene_start, 3),
+                    "narration_seconds": round(scene_duration, 3),
+                    "visual_seconds": round(visual_frames / float(fps), 3),
+                    "shots": [shot["index"]],
+                    "fill": "panel",
+                    "sources": [panel["source"] for panel in shot["panels"]],
+                    "reused_from_scene": scene.get("reused_footage_from_scene"),
+                })
+                continue
 
         count = (
             shot_count(scene_duration, shot_seconds, max_shots)
@@ -801,6 +913,117 @@ def render_footage_shot(
         "-t", f"{input_seconds + 0.30:.3f}",
         "-i", str(source),
         "-an",
+        "-filter_complex", graph,
+        "-map", "[v]",
+        "-t", f"{duration:.3f}",
+        "-c:v", "libx264", "-preset", str(preset), "-crf", str(crf),
+        "-pix_fmt", "yuv420p", "-r", str(fps),
+        "-movflags", "+faststart",
+        str(output),
+    ]
+    _run(command, run_command)
+    return Path(output)
+
+
+def panel_shot_filter(shot, *, width=1080, height=1920, fps=30):
+    """Filter graph for one MM25 panel-stack shot.
+
+    Every panel is rebuilt window by window from the sentence map: in a
+    window owned by the panel, its clip plays (advancing a per-panel
+    playhead, slowed by the panel's speed when the clip is short); in
+    every other window the panel holds one frozen frame of its clip
+    (tpad clone). The three rebuilt panels are scaled to their stack
+    cells and vstacked onto the full canvas.
+    """
+    panels = shot["panels"]
+    windows = shot["panel_windows"]
+    geometry = panel_geometry(width, height, len(panels))
+    parts = []
+    panel_labels = []
+    for p_index, panel in enumerate(panels):
+        panel_w, panel_h = geometry[p_index][2], geometry[p_index][3]
+        speed = max(0.05, float(panel.get("speed") or 1.0))
+        bias = min(0.99, max(0.01, float(panel.get("crop_bias") or 0.5)))
+        playhead = float(panel.get("in_point") or 0.0)
+        freeze = float(panel.get("freeze_point") or 0.0)
+        split_labels = [f"p{p_index}s{k}" for k in range(len(windows))]
+        parts.append(
+            f"[{p_index}:v]split={len(windows)}"
+            + "".join(f"[{label}]" for label in split_labels)
+        )
+        scale_crop = (
+            f"scale={panel_w}:{panel_h}:force_original_aspect_ratio=increase:"
+            "flags=lanczos,"
+            f"crop={panel_w}:{panel_h}:(iw-{panel_w})*{bias:.4f}:"
+            f"(ih-{panel_h})/2,setsar=1"
+        )
+        piece_labels = []
+        for k, window in enumerate(windows):
+            duration = max(
+                0.05, float(window["end"]) - float(window["start"])
+            )
+            label = f"p{p_index}w{k}"
+            if int(window["panel"]) == p_index:
+                source_seconds = duration * speed
+                parts.append(
+                    f"[{split_labels[k]}]trim=start={playhead:.3f}:"
+                    f"duration={source_seconds:.3f},"
+                    f"setpts=PTS/{speed:.6f},fps={fps},{scale_crop},"
+                    f"trim=duration={duration:.3f},setpts=PTS-STARTPTS,"
+                    f"format=yuv420p[{label}]"
+                )
+                playhead += source_seconds
+            else:
+                parts.append(
+                    f"[{split_labels[k]}]trim=start={freeze:.3f}:"
+                    f"duration={1.0 / float(fps):.4f},setpts=PTS-STARTPTS,"
+                    f"fps={fps},{scale_crop},"
+                    f"tpad=stop_mode=clone:stop_duration={duration:.3f},"
+                    f"trim=duration={duration:.3f},setpts=PTS-STARTPTS,"
+                    f"format=yuv420p[{label}]"
+                )
+            piece_labels.append(f"[{label}]")
+        parts.append(
+            "".join(piece_labels)
+            + f"concat=n={len(windows)}:v=1:a=0[panel{p_index}]"
+        )
+        panel_labels.append(f"[panel{p_index}]")
+    parts.append(
+        "".join(panel_labels) + f"vstack=inputs={len(panels)}[v]"
+    )
+    return ";".join(parts)
+
+
+def render_panel_shot(
+    shot,
+    output,
+    *,
+    width=1080,
+    height=1920,
+    fps=30,
+    preset="veryfast",
+    crf="20",
+    run_command=None,
+):
+    """Render one MM25 panel-stack shot from its three approved clips."""
+    panels = shot.get("panels") or []
+    if len(panels) != PANEL_COUNT:
+        raise RuntimeError(
+            f"Panel shot {shot.get('index')} does not carry {PANEL_COUNT} panels."
+        )
+    for panel in panels:
+        source = panel.get("source")
+        if not source or not Path(str(source)).is_file():
+            raise RuntimeError(
+                f"Panel shot {shot.get('index')} points at missing footage: {source}"
+            )
+    duration = max(0.2, float(shot["duration"]))
+    graph = panel_shot_filter(shot, width=width, height=height, fps=fps)
+    inputs = []
+    for panel in panels:
+        inputs += ["-i", str(panel["source"])]
+    command = [
+        "ffmpeg", "-y", *inputs,
         "-filter_complex", graph,
         "-map", "[v]",
         "-t", f"{duration:.3f}",

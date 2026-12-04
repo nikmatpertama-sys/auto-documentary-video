@@ -11620,6 +11620,17 @@ def render_cinematic_edit(plan, spans, total_duration, sentence_events=None,
             output = OUT / f"shot_{scene_index:02d}_{shot['shot_in_scene']:02d}.mp4"
             if shot["kind"] == "code_visual":
                 render_code_visual_scene(scene, shot["duration"], output)
+            elif shot["kind"] == "panel_layout":
+                editor.render_panel_shot(
+                    shot,
+                    output,
+                    width=W,
+                    height=H,
+                    fps=FPS,
+                    preset=X264_PRESET,
+                    crf="20",
+                    run_command=run,
+                )
             elif shot["kind"] == "reference_image":
                 editor.render_still_shot(
                     shot,
