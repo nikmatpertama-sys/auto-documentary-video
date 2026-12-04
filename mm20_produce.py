@@ -24,8 +24,10 @@ Design rules locked by the operator (2026-12-03 blueprint):
   safe zone: nothing sits in the bottom 30% of the frame or under the
   right-hand FB/YT action rail. The geometry is computed in this module
   and enforced by the MM20 QC gates below.
-- Micro-chapter titles (when the operator supplies them) overlay the
-  footage in the same safe zone; the film never stops for a title card.
+- Micro-chapter titles overlay the footage in the same safe zone; the
+  film never stops for a title card. The operator may supply them
+  (chapters.json); when they do not, MM25 derives them from the script
+  structure (group boundaries after the hook sentence).
 - A closing sources plate (ASS overlay in the final seconds) lists the
   research sources. No channel watermark, no playlist CTA: the script
   itself ends with the operator's exact comment CTA.
@@ -82,10 +84,17 @@ CAPTION_WRAP_CHARS = 24
 CAPTION_MAX_LINES = 2
 
 CHAPTER_FONT_SIZE = 54
+CHAPTER_LABEL_FONT_SIZE = 30
 CHAPTER_MARGIN_L = 56
 CHAPTER_MARGIN_V = 1152
 CHAPTER_WRAP_CHARS = 22
 CHAPTER_SECONDS = 3.2
+# MM25: micro-chapters are derived from the script structure when the
+# operator supplies none (ATM: a long narration is carried by chapters).
+# Very short scripts stay chapterless — a 4-sentence film has no room
+# for chapter furniture.
+AUTO_CHAPTER_MIN_SENTENCES = 6
+AUTO_CHAPTER_TARGET_SENTENCES = 4
 
 SOURCES_FONT_SIZE = 44
 SOURCES_MARGIN_V = 700
@@ -140,7 +149,11 @@ def overlay_style_boxes():
         CHAPTER_MARGIN_L,
         CHAPTER_MARGIN_V,
         min(chapter_width, CANVAS_W),
-        CHAPTER_MARGIN_V + 2 * _line_height(CHAPTER_FONT_SIZE),
+        # MM25 two-part chapter overlay: the thin label line plus the
+        # bold title wrapped onto at most two lines.
+        CHAPTER_MARGIN_V
+        + _line_height(CHAPTER_LABEL_FONT_SIZE)
+        + 2 * _line_height(CHAPTER_FONT_SIZE),
     )
     sources_width = int(SOURCES_WRAP_CHARS * SOURCES_FONT_SIZE * 0.55)
     sources_box = (
@@ -237,6 +250,14 @@ def build_plan(script, package=None, title=None, mood=None, chapters=None):
             "mm20_source_url": group["source_url"],
         })
         cursor += len(group["sentence_numbers"])
+    resolved_chapters = list(chapters or [])
+    chapters_source = "operator" if resolved_chapters else "none"
+    if not resolved_chapters:
+        # MM25: no operator chapters -> derive micro-chapters from the
+        # script structure so the chapter-overlay grammar still applies.
+        resolved_chapters = derive_chapters(scenes, sentences)
+        if resolved_chapters:
+            chapters_source = "auto"
     resolved_title = (
         str(title or (package or {}).get("title") or "").strip()
         or "The Bigger Picture"
@@ -265,12 +286,13 @@ def build_plan(script, package=None, title=None, mood=None, chapters=None):
         "cta": {"text": COMMENT_CTA, "source": "mm20_operator_prompt"},
         "mood": resolved_mood,
         "scenes": scenes,
-        "chapters": list(chapters or []),
+        "chapters": resolved_chapters,
         "mm20": {
             "phase": "produce",
             "sentence_count": len(sentences),
             "sources": sources,
             "fact_check": (package or {}).get("fact_check"),
+            "chapters_source": chapters_source,
         },
     }
     return plan
@@ -299,6 +321,106 @@ def load_chapters(raw):
         if sentence >= 1 and title:
             chapters.append({"sentence": sentence, "title": title})
     chapters.sort(key=lambda item: item["sentence"])
+    return chapters
+
+
+_CHAPTER_STOPWORDS = {
+    "the", "a", "an", "and", "or", "but", "of", "to", "in", "on", "at",
+    "is", "are", "was", "were", "it", "its", "that", "this", "these",
+    "those", "with", "from", "by", "as", "can", "could", "would", "has",
+    "have", "had", "not", "no", "so", "if", "when", "than", "then",
+    "into", "over", "under", "about", "after", "before", "their", "they",
+    "them", "we", "you", "he", "she", "his", "her", "our", "your",
+}
+
+
+def _titlecase(text):
+    """Capitalise each word's first letter without mangling apostrophes."""
+    return " ".join(
+        word[:1].upper() + word[1:] for word in str(text).split() if word
+    )
+
+
+_CHAPTER_FRAMING_WORDS = {
+    "shot", "shots", "close-up", "closeup", "macro", "aerial", "drone",
+    "overhead", "view", "angle", "low-angle", "high-angle", "diagram",
+    "illustration", "image", "photo", "photograph", "footage", "clip",
+    "still", "camera", "wide", "anatomy", "slow-motion",
+}
+
+
+def _chapter_title(scene, sentences, start_sentence, end_sentence):
+    """Short chapter title from the group's visual intent or its narration.
+
+    The Fase A visual plan is the most deliberate description of what the
+    chapter shows. Its framing vocabulary (shot types, camera words) and
+    stopwords are filtered out and the first content words carry the
+    title; when the visual plan is missing, the most frequent content
+    words of the chapter's own narration take over. Deterministic either
+    way.
+    """
+    visual = str((scene or {}).get("visual_query") or "").strip()
+    words = [word.strip(".,;:!?\"'()") for word in visual.split()]
+    content = [
+        word for word in words
+        if word
+        and word.lower() not in _CHAPTER_STOPWORDS
+        and word.lower() not in _CHAPTER_FRAMING_WORDS
+    ]
+    if len(content) >= 2:
+        return _titlecase(" ".join(content[:3]))
+    counts = {}
+    order = []
+    for sentence in sentences[start_sentence - 1:end_sentence]:
+        for word in re.findall(r"[a-z][a-z'-]{2,}", sentence.lower()):
+            if word in _CHAPTER_STOPWORDS:
+                continue
+            if word not in counts:
+                order.append(word)
+            counts[word] = counts.get(word, 0) + 1
+    ranked = sorted(order, key=lambda word: (-counts[word], order.index(word)))
+    if ranked:
+        return _titlecase(" ".join(ranked[:2]))
+    return "The Story"
+
+
+def derive_chapters(scenes, sentences):
+    """Auto micro-chapters from the script structure (MM25, ATM rule 6).
+
+    Chapters start on group boundaries after the hook sentence and are
+    spaced evenly over the script, 3-5 of them for a chapterable script.
+    Returns [] for scripts too short to chapter.
+    """
+    total = len(sentences)
+    if total < AUTO_CHAPTER_MIN_SENTENCES or len(scenes) < 2:
+        return []
+    starts = []
+    scene_by_start = {}
+    for scene in scenes:
+        numbers = scene.get("mm20_sentence_numbers") or []
+        if numbers and numbers[0] >= 2:
+            starts.append(numbers[0])
+            scene_by_start[numbers[0]] = scene
+    if len(starts) < 2:
+        return []
+    target = max(3, min(5, round(total / AUTO_CHAPTER_TARGET_SENTENCES)))
+    if len(starts) <= target:
+        chosen = list(starts)
+    else:
+        chosen = []
+        for index in range(target):
+            pick = starts[round(index * (len(starts) - 1) / (target - 1))]
+            if pick not in chosen:
+                chosen.append(pick)
+    chapters = []
+    for index, start in enumerate(chosen):
+        end = chosen[index + 1] - 1 if index + 1 < len(chosen) else total
+        chapters.append({
+            "sentence": start,
+            "title": _chapter_title(
+                scene_by_start.get(start), sentences, start, end
+            ),
+        })
     return chapters
 
 
@@ -531,11 +653,19 @@ def build_mm20_captions(sentence_word_events):
 
 
 def chapter_overlay_events(plan, sentence_events):
-    """ASS dialogue lines for the micro-chapter titles (safe-zone overlay)."""
+    """ASS dialogue lines for the micro-chapter titles (safe-zone overlay).
+
+    MM25 applies the reference's two-part chapter grammar (ATM rule 5):
+    a thin, letter-spaced label ("CHAPTER 1", Oswald regular, soft alpha)
+    over a bold Oswald title, fading in and out while the footage keeps
+    playing underneath — never a title card.
+    """
     import textwrap
 
+    display = reference_style.DISPLAY_FONT_FAMILY
+    fade = int(CHAPTER_SECONDS * 0.18 * 1000)
     events = []
-    for chapter in plan.get("chapters") or []:
+    for number, chapter in enumerate(plan.get("chapters") or [], 1):
         index = int(chapter["sentence"]) - 1
         if index < 0 or index >= len(sentence_events):
             continue
@@ -546,7 +676,20 @@ def chapter_overlay_events(plan, sentence_events):
             width=CHAPTER_WRAP_CHARS,
             break_long_words=False, break_on_hyphens=False,
         )[:2]
-        text = r"\N".join(wrapped).replace("{", r"\{").replace("}", r"\}")
+        title = r"\N".join(wrapped).replace("{", r"\{").replace("}", r"\}")
+        # One \fad for the whole event (a second tag would override the
+        # first): fade in and out over the same window.
+        label_tag = (
+            r"{\fn" + display
+            + r"\fs" + str(CHAPTER_LABEL_FONT_SIZE)
+            + r"\b0\alpha&H40&\fsp8\fad(" + str(fade) + r"," + str(fade) + r")}"
+        )
+        title_tag = (
+            r"{\fn" + display
+            + r"\fs" + str(CHAPTER_FONT_SIZE)
+            + r"\b1\alpha&H00&\fsp0}"
+        )
+        text = f"{label_tag}CHAPTER {number}" + r"\N" + title_tag + title
         events.append(
             f"Dialogue: 1,{main.ass_time(start)},{main.ass_time(end)},"
             f"Chapter,,0,0,0,,{text}"
