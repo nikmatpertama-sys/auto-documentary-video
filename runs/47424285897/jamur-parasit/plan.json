@@ -1,0 +1,110 @@
+{
+  "scenes": [
+    {
+      "narration": "Ants dig tunnels under the soil.",
+      "visual_query": "ant colony underground",
+      "visual_queries": [
+        "ant colony underground"
+      ],
+      "visual_type": "unavailable",
+      "wants_macro_footage": true,
+      "visual_research": {
+        "scene": null,
+        "subject": "ant colony underground",
+        "entities": [
+          {
+            "name": "ant",
+            "canonical": "ant",
+            "type": "organism",
+            "matched": "ants",
+            "position": 2,
+            "aliases": [
+              "ant",
+              "ant",
+              "ants"
+            ],
+            "historic_names": [],
+            "scientific_names": [
+              "Formicidae",
+              "Camponotus",
+              "Formica"
+            ],
+            "modern_terms": [],
+            "local_names": {
+              "id": "semut"
+            },
+            "disambiguation": [
+              "eusocial insect"
+            ],
+            "archive_terms": [
+              "ant colony macro"
+            ]
+          }
+        ],
+        "action": "",
+        "environment": "",
+        "period": "",
+        "period_terms": [],
+        "shot_types": [
+          "wide"
+        ],
+        "needs": [
+          {
+            "id": "organism:ant",
+            "label": "Close view of ant",
+            "relation": "the organism itself",
+            "queries": [
+              "Formicidae footage",
+              "Camponotus footage",
+              "ant close up",
+              "ant colony macro",
+              "ant in natural habitat"
+            ]
+          },
+          {
+            "id": "habitat:ant",
+            "label": "Habitat around ant",
+            "relation": "the environment the organism lives in",
+            "queries": [
+              "ant habitat wide shot",
+              "ant colony in nature"
+            ]
+          }
+        ],
+        "keywords": [
+          "ant",
+          "colony",
+          "underground"
+        ],
+        "disambiguation": [
+          "eusocial insect"
+        ],
+        "negative_terms": [
+          "cartoon",
+          "animation",
+          "cgi",
+          "illustration",
+          "slideshow",
+          "logo",
+          "meme",
+          "video game",
+          "green screen",
+          "template",
+          "zoo enclosure",
+          "toy"
+        ],
+        "alternatives": [
+          "ant colony underground"
+        ],
+        "source_preference": [
+          "Wikimedia Commons",
+          "Internet Archive",
+          "Openverse"
+        ],
+        "language": "en"
+      },
+      "visual_status": "unavailable",
+      "visual_failure_reason": "No candidate passed the metadata relevance filter. 12 candidate(s) rejected because their reuse licence could not be confirmed."
+    }
+  ]
+}
