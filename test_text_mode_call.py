@@ -25,14 +25,24 @@ SECTIONED_ANSWER = """DOCUMENTARY TITLE:
 The Giant Drifters
 
 DOCUMENTARY SCRIPT:
-What if a creature with no brain could outlive every empire on Earth?
+What if a creature with no brain could outlive every empire? [**WAH**: Some giant jellyfish grow bells wider than a doorway.]
 
-**Giant jellyfish drift on ocean currents, pulsing gently to move through the water.** **<u>Some giant jellyfish grow bells wider than a doorway and trail tentacles longer than a blue whale.</u>**
+[**UMUM**: Giant jellyfish drift on ocean currents, pulsing gently to move through the water.] They have no heart, no bones, and no brain at all.
 
-What would you like to discover next? Let us know in the comments!
+Their tentacles trail behind them like living curtains of thread. [**UMUM**: A single jellyfish can trail tentacles longer than a blue whale.]
+
+The sting cells fire in less than a millionth of a second. Few weapons on Earth react faster than that.
+
+Yet these drifters are not hunters in any real sense. They simply wait for the ocean to deliver dinner.
+
+But the strangest chapter of their story is not their size. It is what happens when they grow old.
+
+One species refuses old age. [**WAH**: When it grows old or sick, it sinks and transforms back into a polyp, starting its life over again.]
+
+So the oldest creature in the ocean may simply be the one that restarts. What would you like to discover next? Let us know in the comments!
 
 WORD COUNT:
-47
+174
 
 MOOD:
 wondrous
@@ -40,12 +50,22 @@ wondrous
 VISUAL PLAN:
 1. Giant jellyfish silhouette drifting in deep blue water
 2. Jellyfish pulsing through open ocean
-3. Jellyfish drifting toward the light, berbagi klip dengan paragraf sebelumnya
+3. Long jellyfish tentacles trailing in the current
+4. Jellyfish tentacle stinging cells close up
+5. Jellyfish drifting and waiting in open water
+6. Old jellyfish sinking slowly in deep water
+7. Jellyfish polyp on the ocean floor
+8. Jellyfish drifting toward the light, berbagi klip dengan paragraf sebelumnya
 
 SOURCES & REFERENCES:
 1. Wikipedia — Jellyfish (https://en.wikipedia.org/wiki/Jellyfish)
 2. Wikipedia — Jellyfish (https://en.wikipedia.org/wiki/Jellyfish)
 3. Wikipedia — Jellyfish (https://en.wikipedia.org/wiki/Jellyfish)
+4. Wikipedia — Jellyfish (https://en.wikipedia.org/wiki/Jellyfish)
+5. Wikipedia — Jellyfish (https://en.wikipedia.org/wiki/Jellyfish)
+6. Wikipedia — Jellyfish (https://en.wikipedia.org/wiki/Jellyfish)
+7. Wikipedia — Jellyfish (https://en.wikipedia.org/wiki/Jellyfish)
+8. Wikipedia — Jellyfish (https://en.wikipedia.org/wiki/Jellyfish)
 """
 
 JSON_SHAPED_ANSWER = (
@@ -69,12 +89,12 @@ class GenerationUsesTextModeTests(unittest.TestCase):
             )
         self.assertEqual(package["title"], "The Giant Drifters")
         self.assertEqual(package["provider"], "MockProvider")
-        self.assertEqual(package["sentence_count"], 5)
+        self.assertEqual(package["sentence_count"], 17)
         self.assertEqual(
             package["word_count"], phase_a.count_words(package["script_clean"])
         )
-        self.assertGreaterEqual(package["word_count"], 10)
-        self.assertLessEqual(package["word_count"], 250)
+        self.assertGreaterEqual(package["word_count"], 160)
+        self.assertLessEqual(package["word_count"], 180)
         self.assertTrue(package["script_clean"].endswith(phase_a.COMMENT_CTA))
 
     def test_json_shaped_answer_is_rejected_and_raw_reply_is_logged(self):

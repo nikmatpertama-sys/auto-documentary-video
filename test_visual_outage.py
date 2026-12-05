@@ -206,9 +206,11 @@ class FramingAndQueryTests(unittest.TestCase):
         self.assertIn("video-game footage", source)
 
     def test_the_scriptwriter_prompt_is_the_operators_mm20_prompt(self):
-        # MM20: the master prompt file now holds the operator's own revised
-        # script prompt (user decision 2026-12-03). The old scene/JSON prompt
-        # contract is superseded; Fase A (script.py) parses this format.
+        # MM20: the master prompt file holds the operator's own script
+        # prompt. MM33 Bagian E replaced it with the canonical revision
+        # (user-supplied verbatim 2026-12-05): the 160-180 word range
+        # and the [**UMUM**: ...] / [**WAH**: ...] fact markers
+        # supersede the old 250-word ceiling and bold/underline markup.
         prompt = Path(__file__).with_name("SCRIPTWRITER_MASTER_PROMPT.md").read_text(
             encoding="utf-8"
         )
@@ -217,7 +219,9 @@ class FramingAndQueryTests(unittest.TestCase):
             "What would you like to discover next? Let us know in the comments!",
             prompt,
         )
-        self.assertIn("250 kata", prompt)
+        self.assertIn("160–180 kata", prompt)
+        self.assertIn("[**UMUM**:", prompt)
+        self.assertIn("[**WAH**:", prompt)
         self.assertIn("VISUAL PLAN", prompt)
         self.assertIn("[[TOPIC]]", prompt)
         self.assertIn("[[RESEARCH_BRIEF]]", prompt)

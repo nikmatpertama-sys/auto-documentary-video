@@ -14,39 +14,55 @@ SAMPLE_ANSWER = """DOCUMENTARY TITLE:
 The Night the Ocean Glows
 
 DOCUMENTARY SCRIPT:
-What if the sea could switch on its own lights?
+What if the sea could switch on its own lights? [**WAH**: One breaking wave can light an entire bay electric blue.]
 
-**Along dark tropical coasts, millions of tiny plankton drift in the warm surface water.** **<u>When a wave breaks, each cell flashes blue for a tenth of a second, turning the whole shoreline into liquid lightning.</u>**
+[**UMUM**: The glow comes from tiny plankton called dinoflagellates drifting in warm surface water.] One litre of seawater can hold over 100,000 of these cells.
 
-Sailors once feared these glowing seas. Today scientists read them as a living signal of a healthy ocean.
+[**UMUM**: For centuries, sailors reported seas that burned with cold fire at night.] Many captains dismissed the tales as superstition and rum.
 
-What would you like to discover next? Let us know in the comments!
+Inside each cell, a chemical called luciferin waits for oxygen and motion. A wave strike mixes them, flashing for a tenth of a second.
+
+The flash is not decoration, because it works like a burglar alarm. It startles grazers and summons bigger hunters toward the attacker.
+
+But the strangest glow of all never happens at the surface. It burns in the deep ocean, where no waves ever reach.
+
+Satellites have caught it from orbit. [**WAH**: In 1995, one satellite photographed a glowing patch of ocean larger than 15,000 square kilometres.]
+
+So the ocean does not need the moon to shine at night. What would you like to discover next? Let us know in the comments!
 
 WORD COUNT:
-61
+179
 
 MOOD:
 mysterious
 
 VISUAL PLAN:
 1. Night ocean shoreline with glowing blue waves
-2. Breaking wave glowing electric blue at night
-3. Marine biologist sampling glowing water at night
-4. Glowing shoreline wide shot, berbagi klip dengan paragraf sebelumnya
+2. Microscopic plankton drifting in warm seawater
+3. Old sailing ship on a glowing sea at night
+4. Breaking wave glowing electric blue at night
+5. Fish startled by a flash of blue light
+6. Deep ocean darkness far below the surface
+7. Satellite view of a glowing ocean patch
+8. Glowing shoreline wide shot, berbagi klip dengan paragraf sebelumnya
 
 SOURCES & REFERENCES:
 1. Wikipedia — Bioluminescence (https://en.wikipedia.org/wiki/Bioluminescence)
 2. Wikipedia — Bioluminescence (https://en.wikipedia.org/wiki/Bioluminescence)
 3. Wikipedia — Bioluminescence (https://en.wikipedia.org/wiki/Bioluminescence)
 4. Wikipedia — Bioluminescence (https://en.wikipedia.org/wiki/Bioluminescence)
+5. Wikipedia — Bioluminescence (https://en.wikipedia.org/wiki/Bioluminescence)
+6. Wikipedia — Bioluminescence (https://en.wikipedia.org/wiki/Bioluminescence)
+7. Wikipedia — Bioluminescence (https://en.wikipedia.org/wiki/Bioluminescence)
+8. Wikipedia — Bioluminescence (https://en.wikipedia.org/wiki/Bioluminescence)
 """
 
 
 class MarkupTests(unittest.TestCase):
     def test_strip_fact_markup_kinds_and_clean_text(self):
         marked = (
-            "What if? **The sky is blue.** "
-            "**<u>One bolt carries a billion joules.</u>** Done."
+            "What if? [**UMUM**: The sky is blue.] "
+            "[**WAH**: One bolt carries a billion joules.] Done."
         )
         clean, facts = phase_a.strip_fact_markup(marked)
         self.assertEqual(
@@ -56,16 +72,20 @@ class MarkupTests(unittest.TestCase):
         self.assertEqual(
             facts,
             [
-                {"text": "The sky is blue.", "kind": "common"},
-                {"text": "One bolt carries a billion joules.", "kind": "surprising"},
+                {"text": "The sky is blue.", "kind": "common", "word_index": 2},
+                {"text": "One bolt carries a billion joules.",
+                 "kind": "surprising", "word_index": 6},
             ],
         )
+        # The labels and brackets are edit aids only: they never count
+        # as words of the clean script.
+        self.assertEqual(phase_a.count_words(clean), 13)
 
     def test_marked_sentences_keep_their_markup(self):
         package = phase_a.parse_script_package(SAMPLE_ANSWER)
         marked = phase_a._marked_sentences(package)
-        self.assertIn("**Along dark tropical coasts", marked[2])
-        self.assertIn("<u>", marked[3])
+        self.assertIn("[**WAH**:", marked[2])
+        self.assertIn("[**UMUM**:", marked[3])
         self.assertNotIn("**", marked[1])
 
 
@@ -74,12 +94,13 @@ class ParseAndValidateTests(unittest.TestCase):
         package = phase_a.parse_script_package(SAMPLE_ANSWER)
         self.assertEqual(package["title"], "The Night the Ocean Glows")
         self.assertEqual(package["mood"], "mysterious")
-        self.assertEqual(package["sentence_count"], 7)
+        self.assertEqual(package["sentence_count"], 17)
         # Word count is computed from the clean script, never trusted.
         self.assertEqual(
             package["word_count"], phase_a.count_words(package["script_clean"])
         )
-        self.assertLessEqual(package["word_count"], 250)
+        self.assertGreaterEqual(package["word_count"], 160)
+        self.assertLessEqual(package["word_count"], 180)
         self.assertTrue(package["script_clean"].endswith(phase_a.COMMENT_CTA))
         self.assertNotIn("**", package["script_clean"])
         self.assertNotIn("<u>", package["script_clean"])
@@ -92,15 +113,17 @@ class ParseAndValidateTests(unittest.TestCase):
     def test_valid_package_passes_validation(self):
         package = phase_a.parse_script_package(SAMPLE_ANSWER)
         self.assertEqual(phase_a.validate_script_package(package), [])
+        self.assertEqual(phase_a.validate_editorial_rules(package), [])
 
     def test_overlong_script_is_rejected(self):
         answer = SAMPLE_ANSWER.replace(
-            "Sailors once feared these glowing seas.",
-            "Sailors once feared these glowing seas. " + "The sea glowed on. " * 80,
+            "Many captains dismissed the tales as superstition and rum.",
+            "Many captains dismissed the tales as superstition and rum. "
+            + "The sea glowed on. " * 80,
         )
         package = phase_a.parse_script_package(answer)
         problems = phase_a.validate_script_package(package)
-        self.assertTrue(any("250" in problem for problem in problems), problems)
+        self.assertTrue(any("180" in problem for problem in problems), problems)
 
     def test_missing_cta_is_rejected(self):
         answer = SAMPLE_ANSWER.replace(
@@ -157,7 +180,7 @@ class GenerationTests(unittest.TestCase):
         # and source lists sit below it, numbered by paragraph.
         self.assertNotIn("**1.**", text)
         self.assertIn("What if the sea could switch on its own lights?", text)
-        self.assertIn("**Along dark tropical coasts", text)
+        self.assertIn("[**UMUM**: The glow comes from tiny plankton", text)
         self.assertIn("**Visual per paragraf:**", text)
         self.assertIn("1. Night ocean shoreline with glowing blue waves", text)
         self.assertIn("**Sumber per paragraf:**", text)

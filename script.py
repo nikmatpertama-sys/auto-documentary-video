@@ -10,7 +10,7 @@ VISUAL PLAN / SOURCES & REFERENCES). MM29 format: the script itself is
 unnumbered plain paragraphs separated by blank lines, and the visual
 intents and sources live in their own lists below it, numbered by the
 paragraph they belong to. This module parses that answer, validates the
-contract (<= 250 words including hook and the exact comment CTA,
+contract (160-180 words including hook and the exact comment CTA,
 "What if..." hook, one MOOD word, a source and a visual intent for every
 paragraph), derives the internal per-sentence records Fase B consumes
 (each sentence inherits its paragraph's visual and source), strips the
@@ -18,9 +18,15 @@ fact markup into a clean speakable script, and fact-checks the clean
 script with the same claim pipeline the monolith uses
 (``main.analyse_script_claims`` + ``main._verify_claims``).
 
-Fact markup is an editing layer only: ``**bold**`` marks a common fact and
-``**<u>bold underlined</u>**`` marks a surprising fact. The clean script —
-the text that is voice-overed and subtitled in Fase B — never carries it.
+Fact markup is an editing layer only (MM33): a fact is wrapped as
+``[**UMUM**: <fact>]`` for a common fact or ``[**WAH**: <fact>]`` for a
+surprising one — the bold label inside the brackets is what the operator
+spots while editing; the fact itself stays in normal type. The labels
+and brackets never enter the clean script (the text that is
+voice-overed and subtitled in Fase B) and never count as words. The
+pre-MM33 bold / bold+underline markup is retired: any stray ``**`` or
+``<u>`` left in a draft is stripped from the clean text as a safety net
+but no longer records a fact.
 
 Outputs (in the chosen output directory):
 - ``draft_package.json`` — the full structured package.
@@ -47,7 +53,37 @@ import research as research_module
 PROMPT_PATH = Path(__file__).with_name("SCRIPTWRITER_MASTER_PROMPT.md")
 
 COMMENT_CTA = "What would you like to discover next? Let us know in the comments!"
-MAX_SCRIPT_WORDS = 250
+# MM33 (spec Bagian E.10): the old 250-word ceiling became a RANGE,
+# enforced in both directions by validate_editorial_rules — under the
+# floor the regeneration must add NEW facts from the research brief,
+# over the ceiling it must trim. At the measured narration paces (Enzo
+# ~108 wpm in the reference's pause-heavy edit, Speechify Keenan
+# ~130 wpm) 160-180 words land at roughly 75-100 seconds of film.
+MIN_SCRIPT_WORDS = 160
+MAX_SCRIPT_WORDS = 180
+# MM33 Bagian E.2: the hook is displayed as kinetic headline phrases of
+# 2-4 words; a longer question cannot build phrase by phrase.
+HOOK_MAX_WORDS = 16
+# MM33 Bagian E.3: one paragraph is one visual unit in Fase B; outside
+# this band a paragraph either starves its clip or stretches one clip
+# past 20 seconds. The final paragraph gets extra room for the exact
+# closing CTA (13 words) that must ride inside it.
+PARAGRAPH_MIN_WORDS = 15
+PARAGRAPH_MAX_WORDS = 25
+FINAL_PARAGRAPH_MAX_WORDS = 38
+# MM33 Bagian E.8 / canonical prompt §3: exactly one [WAH] lands
+# inside ±30 words AFTER the hook (the first ±15 seconds of
+# narration), the biggest [WAH] is held to the final third, and a
+# script carries 2-3 [WAH] facts in total.
+EARLY_WAH_WORDS_AFTER_HOOK = 30
+WAH_MIN_COUNT = 2
+WAH_MAX_COUNT = 3
+# Canonical prompt §5: one idea per sentence, ±20 words at most; the
+# validator allows a small tolerance for names and numbers.
+SENTENCE_MAX_WORDS = 22
+# The closing CTA is 13 words; a final paragraph that is the CTA
+# alone (or carries it) is judged against this floor, not 15.
+FINAL_PARAGRAPH_MIN_WORDS = 13
 MOODS = ("tense", "mysterious", "chill", "classic", "wondrous")
 _MOOD_ALIASES = {
     "calm": "chill",
@@ -115,27 +151,47 @@ def load_master_prompt(topic, research_brief=None):
 # Fact markup
 # --------------------------------------------------------------------------
 
+_FACT_LABEL_RE = re.compile(r"\[\*\*(UMUM|WAH)\*\*:\s*(.+?)\]", re.DOTALL)
+
+
+def _strip_legacy_markup(text):
+    """Remove retired pre-MM33 markup (``**``, ``<u>``) without recording it."""
+    text = _BOLD_RE.sub(lambda match: match.group(1), str(text or ""))
+    return text.replace("<u>", "").replace("</u>", "")
+
+
 def strip_fact_markup(marked_text):
     """Split a marked script into (clean_text, facts).
 
-    ``facts`` is a list of {"text", "kind"} in order of appearance, kind being
-    "common" for **bold** and "surprising" for **<u>bold underlined</u>**.
-    The clean text is what gets spoken and subtitled in Fase B.
+    ``facts`` is a list of {"text", "kind", "word_index"} in order of
+    appearance: kind is "common" for a ``[**UMUM**: ...]`` wrap and
+    "surprising" for ``[**WAH**: ...]``; ``word_index`` is the number of
+    clean-script words before the fact starts, which is what the
+    retention placement rules (Bagian E.8) are judged against. The
+    labels and brackets are editing aids only — they never reach the
+    clean text and never count as words. Retired bold/underline markup
+    is stripped as a safety net but records no fact.
     """
+    source = str(marked_text or "")
     facts = []
-
-    def _replace(match):
-        inner = match.group(1).strip()
-        kind = "common"
-        if "<u>" in inner:
-            kind = "surprising"
-            inner = inner.replace("<u>", "").replace("</u>", "").strip()
+    pieces = []
+    cursor = 0
+    for match in _FACT_LABEL_RE.finditer(source):
+        pieces.append(source[cursor:match.start()])
+        inner = _strip_legacy_markup(match.group(2)).strip()
+        prefix = _strip_legacy_markup(
+            _FACT_LABEL_RE.sub(lambda m: m.group(2), source[:match.start()])
+        )
         if inner:
-            facts.append({"text": inner, "kind": kind})
-        return inner
-
-    clean = _BOLD_RE.sub(_replace, str(marked_text or ""))
-    clean = clean.replace("<u>", "").replace("</u>", "")
+            facts.append({
+                "text": inner,
+                "kind": "surprising" if match.group(1) == "WAH" else "common",
+                "word_index": len(prefix.split()),
+            })
+        pieces.append(inner)
+        cursor = match.end()
+    pieces.append(source[cursor:])
+    clean = _strip_legacy_markup("".join(pieces))
     clean = re.sub(r"\s+", " ", clean).strip()
     return clean, facts
 
@@ -431,8 +487,12 @@ def parse_script_package(raw_text, topic=""):
     facts = []
     paragraphs = []
     sentence_records = []
+    words_before = 0
     for p_index, marked_p in enumerate(marked_paragraphs, 1):
         clean_p, p_facts = strip_fact_markup(marked_p)
+        for fact in p_facts:
+            fact["word_index"] = fact.get("word_index", 0) + words_before
+        words_before += count_words(clean_p)
         facts.extend(p_facts)
         entry = visuals_by_paragraph.get(p_index, {})
         visual = entry.get("visual", "")
@@ -467,6 +527,7 @@ def parse_script_package(raw_text, topic=""):
             "number": p_index,
             "text": clean_p,
             "marked": marked_p,
+            "word_count": count_words(clean_p),
             "sentence_numbers": numbers,
             "visual": visual,
             "source_name": source.get("name", ""),
@@ -558,6 +619,102 @@ def validate_script_package(package):
         if not (paragraph.get("source_url") or paragraph.get("source_name")):
             problems.append(
                 f"Paragraph {paragraph['number']} has no mapped source."
+            )
+    return problems
+
+
+def validate_editorial_rules(package):
+    """MM33 editorial contract (spec Bagian E). Returns a list of problems.
+
+    These are the rules the structural contract cannot express: the
+    160-180 word RANGE enforced in both directions, the hook length
+    cap, the per-paragraph word band, and the designed retention
+    placement of the [WAH] facts (exactly one inside the first ~15
+    seconds of narration, the biggest one held to the final third).
+    Generation feeds every problem back as a mandatory repair, so an
+    under-length draft is regenerated with NEW facts from the research
+    brief — never accepted short, never padded by repetition.
+    """
+    problems = []
+    clean = package.get("script_clean", "")
+    total = package.get("word_count", 0)
+    if 0 < total < MIN_SCRIPT_WORDS:
+        problems.append(
+            f"Script is {total} words; the required range is "
+            f"{MIN_SCRIPT_WORDS}-{MAX_SCRIPT_WORDS}. Add NEW verified "
+            "facts from the research material to reach the range; do "
+            "not repeat or pad existing sentences."
+        )
+    sentences = split_script_sentences(clean)
+    hook_words = count_words(sentences[0]) if sentences else 0
+    if sentences and hook_words > HOOK_MAX_WORDS:
+        problems.append(
+            f"The opening hook is {hook_words} words; it must fit "
+            f"the kinetic headline at {HOOK_MAX_WORDS} words or fewer."
+        )
+    for sentence in sentences:
+        words = count_words(sentence)
+        if words > SENTENCE_MAX_WORDS:
+            problems.append(
+                f"A sentence runs {words} words; one idea per sentence "
+                f"at ±20 words (validator ceiling {SENTENCE_MAX_WORDS}): "
+                f"{sentence[:80]}"
+            )
+    paragraphs = _paragraphs_of(package)
+    for position, paragraph in enumerate(paragraphs):
+        words = paragraph.get("word_count")
+        if words is None:
+            words = count_words(paragraph.get("text", ""))
+        is_final = position == len(paragraphs) - 1
+        floor = FINAL_PARAGRAPH_MIN_WORDS if is_final else PARAGRAPH_MIN_WORDS
+        ceiling = (
+            FINAL_PARAGRAPH_MAX_WORDS if is_final else PARAGRAPH_MAX_WORDS
+        )
+        if words < floor:
+            problems.append(
+                f"Paragraph {paragraph.get('number')} is {words} words; "
+                f"each paragraph must carry {PARAGRAPH_MIN_WORDS}-"
+                f"{PARAGRAPH_MAX_WORDS} words (one visual unit each)."
+            )
+        elif words > ceiling:
+            problems.append(
+                f"Paragraph {paragraph.get('number')} is {words} words; "
+                f"the per-paragraph ceiling is {ceiling} words so one "
+                "clip is never stretched across it."
+            )
+    wah = [
+        fact for fact in package.get("facts") or []
+        if fact.get("kind") == "surprising"
+    ]
+    if len(wah) < WAH_MIN_COUNT:
+        problems.append(
+            "The script needs at least two [WAH] facts: one early "
+            "payoff and the biggest one held back for the final third."
+        )
+    elif len(wah) > WAH_MAX_COUNT:
+        problems.append(
+            f"The script carries {len(wah)} [WAH] facts; the contract "
+            f"allows {WAH_MIN_COUNT}-{WAH_MAX_COUNT}."
+        )
+    else:
+        early_limit = hook_words + EARLY_WAH_WORDS_AFTER_HOOK
+        early = [
+            fact for fact in wah
+            if int(fact.get("word_index") or 0) < early_limit
+        ]
+        if len(early) != 1:
+            problems.append(
+                "Exactly one [WAH] fact must land within "
+                f"{EARLY_WAH_WORDS_AFTER_HOOK} words after the hook "
+                f"(the first ±15 seconds); found {len(early)}."
+            )
+        biggest = max(wah, key=lambda fact: count_words(fact.get("text", "")))
+        final_third_start = -(-2 * total // 3)
+        if int(biggest.get("word_index") or 0) < final_third_start:
+            problems.append(
+                "The biggest [WAH] fact must be held to the final "
+                "third of the script (it currently starts at word "
+                f"{int(biggest.get('word_index') or 0) + 1} of {total})."
             )
     return problems
 
@@ -677,7 +834,10 @@ def generate_script_package(topic, research_data, attempts=3):
         package = parse_script_package(raw_text, topic=topic)
         package["provider"] = provider
         package["topic"] = topic
-        problems = validate_script_package(package)
+        problems = (
+            validate_script_package(package)
+            + validate_editorial_rules(package)
+        )
         if not problems:
             record = fact_check_package(package, research_data)
             if record["overall"] == "revise":
@@ -792,7 +952,16 @@ def render_chat_draft(package):
     return "\n".join(lines).strip() + "\n"
 
 
-_MARKUP_TOKENS = ("**", "<u>", "</u>")
+# MM33: the markup tokens that contribute no plain characters — the
+# fact-label opener ``[**UMUM**:`` / ``[**WAH**:``, the label's closing
+# bracket, and the retired bold/underline tokens (still stripped so an
+# older marked script keeps mapping correctly).
+_MARKUP_TOKEN_RE = re.compile(r"\[\*\*(?:UMUM|WAH)\*\*:|\]|\*\*|</?u>")
+
+
+def _markup_token_at(text, index):
+    match = _MARKUP_TOKEN_RE.match(text, index)
+    return match.group(0) if match else None
 
 
 def _offset_map(marked_text):
@@ -810,7 +979,7 @@ def _offset_map(marked_text):
     pending_space = False
     space_marked_at = 0
     while i < len(marked_text):
-        token = next((t for t in _MARKUP_TOKENS if marked_text.startswith(t, i)), None)
+        token = _markup_token_at(marked_text, i)
         if token:
             i += len(token)
             continue
@@ -847,16 +1016,36 @@ def _marked_sentences(package):
         start = plain_to_marked[position]
         end = plain_to_marked[position + len(sentence)]
         # Include markup tokens that hug the sentence on either side (the
-        # opening ** of a fact span sits just before its first plain char).
+        # opening [**WAH**: of a fact span sits just before its first
+        # plain char, its closing ] just after the last one).
         moved = True
         while moved:
             moved = False
-            for token in _MARKUP_TOKENS:
-                if start >= len(token) and marked[start - len(token):start] == token:
-                    start -= len(token)
+            # A label opener may sit one space before the sentence's
+            # first plain character ("[**WAH**: One breaking wave...")
+            # — probe past that space to find the token.
+            probe = start
+            while probe > 0 and marked[probe - 1] == " ":
+                probe -= 1
+            for token in ("[**UMUM**:", "[**WAH**:", "**", "<u>", "</u>"):
+                if probe >= len(token) and marked[probe - len(token):probe] == token:
+                    start = probe - len(token)
                     moved = True
-                if marked[end:end + len(token)] == token:
-                    end += len(token)
+                    break
+            # End side: only CLOSING tokens hug the sentence — a label
+            # opener after a space belongs to the NEXT sentence's fact
+            # and must never be glued onto this one. "**" and "</u>"
+            # count as closers only when they touch the sentence end.
+            token = _markup_token_at(marked, end) if end < len(marked) else None
+            if token in ("**", "</u>"):
+                end += len(token)
+                moved = True
+            else:
+                probe = end
+                while probe < len(marked) and marked[probe] == " ":
+                    probe += 1
+                if probe < len(marked) and marked[probe] == "]":
+                    end = probe + 1
                     moved = True
         result[index] = marked[start:end].strip()
         cursor = position + len(sentence)

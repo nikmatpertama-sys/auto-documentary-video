@@ -285,6 +285,37 @@ try:
 except ValueError:
     SFX_GAIN_DB = -17.0
 
+# MM33 Bagian D: the mix gains are RELATIVE to the measured voice-over
+# level, not absolute constants — the music bed lands at 20% of the VO
+# level and the accent SFX at 50% below it (the user's numbers). The
+# old absolute gains stay only as fallbacks for when a level cannot be
+# measured. QC re-measures both ratios on the final mix (qc.py).
+MUSIC_VO_RATIO = 0.20
+SFX_ACCENT_VO_RATIO = 0.50
+
+
+def ratio_to_db(ratio):
+    """Amplitude ratio -> dB (20% -> -13.98 dB, 50% -> -6.02 dB)."""
+    return 20.0 * math.log10(float(ratio))
+
+
+def measure_audio_level_db(path, peak=False):
+    """Mean (or peak) level of an audio file in dBFS, or None."""
+    try:
+        result = subprocess.run(
+            ["ffmpeg", "-hide_banner", "-nostats", "-i", str(path),
+             "-vn", "-af", "volumedetect", "-f", "null", "-"],
+            capture_output=True, text=True, timeout=180,
+        )
+    except Exception:
+        return None
+    text = (result.stderr or "") + (result.stdout or "")
+    key = "max_volume" if peak else "mean_volume"
+    found = re.search(key + r":\s*(-?inf|-?\d+(?:\.\d+)?) dB", text)
+    if not found or "inf" in found.group(1):
+        return None
+    return float(found.group(1))
+
 W, H, FPS = 1080, 1920, 30
 TARGET_SOURCE_ASPECT = 9 / 16
 SOURCE_ASPECT_TOLERANCE = 0.003  # Native 9:16 is preferred; verified landscape reframing is allowed.
@@ -7296,6 +7327,189 @@ def context_rejection(scene, context):
     return None
 
 
+# --------------------------------------------------------------------------
+# MM33: the DEDICATED context checker (spec Bagian A).
+#
+# MM32 folded the context fields into the main relevance verdict and
+# the production providers simply never returned them — the gate sat
+# inert while a logo card and a soup bowl shipped at 0.90 confidence.
+# The fix the user locked in grill: a SEPARATE vision call whose whole
+# prompt is the context questions, fired per checked candidate, with a
+# full veto behind it. The required context is derived from the
+# SENTENCE itself by the user's connector rule: a culinary connector
+# word (sup, kaldu, soup, broth, ...) means the sentence NEEDS a food
+# context; without one it needs the subject in its natural setting.
+# --------------------------------------------------------------------------
+
+CONTEXT_CHECK_CANDIDATE_CAP = 3
+
+_CULINARY_CONNECTOR_RE = re.compile(
+    r"\b(soup|soups|broth|stew|stews|recipe|recipes|cooking|cooked|cook|"
+    r"dish|dishes|meal|meals|cuisine|restaurant|kitchen|eating|edible|"
+    r"taste|tastes|flavour|flavor|ingredient|ingredients|chef|fried|"
+    r"baked|grilled|boiled|seasoned|delicacy|noodles?|"
+    r"sup|kaldu|masakan|dimasak|resep|kuah|hidangan|makanan|dapur|"
+    r"bumbu|tumis|rebus|goreng|panggang|dimakan|disantap)\b",
+    re.IGNORECASE,
+)
+
+
+def required_context_for_text(text):
+    """The context a sentence NEEDS, by the user's connector rule.
+
+    "food" when the sentence itself carries a culinary connector word;
+    "natural" otherwise (the subject in its own habitat). The checker
+    only judges the CLIP's context; the match is computed against this.
+    """
+    return "food" if _CULINARY_CONNECTOR_RE.search(str(text or "")) else "natural"
+
+
+def context_check_prompt():
+    """The dedicated checker's whole prompt: three questions, one JSON."""
+    return (
+        "You are a strict CONTEXT checker for documentary footage. "
+        "You are NOT judging whether the subject matches a sentence; "
+        "another reviewer does that. Answer ONLY these questions about "
+        "the frames, in exactly one JSON object:\n"
+        "1. \"contains_logo_or_dominant_text\": true when any frame is "
+        "dominated by a brand logo, watermark, channel bug, title card "
+        "or large text overlay (logos usually sit in the first second "
+        "of a clip), otherwise false.\n"
+        "2. \"scene_context\": the setting the frames actually show — "
+        "one of \"nature\" (the subject in a natural habitat), "
+        "\"food_kitchen\" (food, cooking or a kitchen), "
+        "\"studio_product\" (a product or appliance presented "
+        "indoors), \"indoor_other\", or \"outdoor\".\n"
+        "3. \"confidence\": how sure you are, from 0 to 1.\n"
+        "Return JSON in this shape: {\"contains_logo_or_dominant_text\": "
+        "false, \"scene_context\": \"nature\", \"confidence\": 0.9}"
+    )
+
+
+def parse_context_check_reply(data):
+    """Validate one checker reply; None when it is empty or malformed.
+
+    An empty/malformed reply is NOT a clean verdict: the caller treats
+    None as "the checker could not answer", which is exactly the
+    failure mode that must stay visible (spec Bagian A.6).
+    """
+    if not isinstance(data, dict):
+        return None
+    logo = data.get("contains_logo_or_dominant_text")
+    scene_context = str(data.get("scene_context") or "").strip().lower()
+    if not isinstance(logo, bool) or scene_context not in SCENE_CONTEXTS:
+        return None
+    try:
+        confidence = float(data.get("confidence"))
+    except (TypeError, ValueError):
+        return None
+    if not 0.0 <= confidence <= 1.0:
+        return None
+    return {
+        "contains_logo_or_dominant_text": logo,
+        "scene_context": scene_context,
+        "confidence": confidence,
+    }
+
+
+def check_clip_context(frames):
+    """One dedicated context check over ``frames`` (JPEG byte strings).
+
+    Tries the vision providers in the pipeline's usual preference
+    order, each with the dedicated prompt and a JSON reply. Returns the
+    parsed context dict (with a "provider" key), or None when every
+    provider fails or answers empty — the caller must treat None as an
+    UNCHECKED candidate, never as a clean one.
+    """
+    frames = [frame for frame in (frames or []) if frame]
+    if not frames:
+        return None
+    prompt = context_check_prompt()
+    attempts = []
+    if GROQ_KEYS and provider_supports_job("Groq", JOB_VISUAL_VERIFICATION):
+        for key in GROQ_KEYS:
+            attempts.append((
+                "Groq",
+                lambda key=key: _verify_with_openai_compatible_vision(
+                    "Groq", key, GROQ_VISION_MODEL,
+                    frames[:vision_image_limit("Groq")], prompt,
+                    return_json=True,
+                ),
+            ))
+    if OPENROUTER_KEYS and provider_supports_job(
+        "OpenRouter", JOB_VISUAL_VERIFICATION
+    ):
+        for key in OPENROUTER_KEYS:
+            for model in (OPENROUTER_VISION_MODEL,
+                          OPENROUTER_VISION_FALLBACK_MODEL):
+                attempts.append((
+                    "OpenRouter",
+                    lambda key=key, model=model:
+                        _verify_with_openai_compatible_vision(
+                            "OpenRouter", key, model,
+                            frames[:vision_image_limit("OpenRouter")],
+                            prompt, return_json=True,
+                        ),
+                ))
+    if GEMINI_KEYS and provider_supports_job("Gemini", JOB_VISUAL_VERIFICATION):
+        for key in GEMINI_KEYS:
+            attempts.append((
+                "Gemini",
+                lambda key=key: _verify_with_gemini(
+                    frames, prompt, api_key=key, return_json=True
+                ),
+            ))
+    for provider_name, attempt in attempts:
+        try:
+            parsed = parse_context_check_reply(attempt())
+        except Exception as exc:
+            print(
+                f"Context checker: {provider_name} failed "
+                f"({str(exc)[:160]}); trying the next provider."
+            )
+            continue
+        if parsed is not None:
+            parsed["provider"] = provider_name
+            return parsed
+        print(
+            f"Context checker: {provider_name} answered without usable "
+            "context fields; trying the next provider."
+        )
+    return None
+
+
+def context_veto_reason(required, context):
+    """Why a checked candidate is DIRTY under ``required``, or None.
+
+    A logo/watermark/dominant-text flag is always dirty. A food/kitchen
+    clip is dirty when the sentence needs the subject's natural
+    context; any non-food clip is dirty when the sentence's own
+    connector words demand a food context.
+    """
+    if not isinstance(context, dict):
+        return None
+    if context.get("contains_logo_or_dominant_text"):
+        return (
+            "logo_or_dominant_text: the dedicated context checker "
+            "reports a logo, watermark or dominant text overlay in the "
+            "frames; branding is not footage of the sentence's subject."
+        )
+    clip_context = context.get("scene_context")
+    if required == "food" and clip_context != "food_kitchen":
+        return (
+            "context_mismatch: the sentence's own words demand a food "
+            f"context, but the checker places the clip in "
+            f"'{clip_context}'."
+        )
+    if required != "food" and clip_context == "food_kitchen":
+        return (
+            "context_mismatch: the checker places the clip in a "
+            "food/kitchen context, but the sentence carries no culinary "
+            "connector — it needs the subject in its natural context."
+        )
+    return None
+
+
 def verify_footage_visually(
     video_path,
     scene,
@@ -9391,6 +9605,46 @@ def fetch_footage(plan):
             visual_status = best["visual_status"]
             crop_status = best["crop_status"]
             crop_failure = best["crop_failure"]
+            # MM33: the verified runners-up are KEPT, not deleted with
+            # the stash dir — the context veto (Bagian A) promotes one
+            # when the winner is dirty, and the cutaway rule (Bagian C)
+            # intercuts one into long groups. Each alternate carries
+            # the provenance a promotion needs to stay honest.
+            alternates = []
+            runners = sorted(
+                (entry for entry in best_of_passes if entry is not best),
+                key=lambda entry: -entry["confidence_key"],
+            )[:2]
+            for rank, entry in enumerate(runners, 1):
+                alt_path = FOOT / f"scene_{i:02d}_alt{rank}.mp4"
+                try:
+                    shutil.copyfile(entry["stash"], alt_path)
+                    alt_hit = entry["selected"][1]
+                    alt_license = (
+                        alt_hit.get("_license_info")
+                        or footage_license.resolve_license(alt_hit)
+                    )
+                    alternates.append({
+                        "file": str(alt_path),
+                        "source": entry["source"],
+                        "id": entry["candidate_id"],
+                        "confidence": entry["confidence_key"],
+                        "page_url": alt_hit.get("page_url", ""),
+                        "creator": alt_hit.get("creator"),
+                        "license": alt_hit.get("license", ""),
+                        "license_info": alt_license,
+                        "license_reuse_confirmed": bool(
+                            alt_license.get("reuse_allowed")
+                        ),
+                        "vision_reason": entry["selected"][6],
+                        "vision_provider": entry["selected"][7],
+                        "query": entry["selected"][2],
+                    })
+                except Exception as exc:
+                    print(
+                        f"Scene {i}: could not preserve best-of "
+                        f"alternate {rank}: {str(exc)[:160]}"
+                    )
             scene["footage_best_of"] = {
                 "verified_candidates": len(best_of_passes),
                 "limit": MM20_BEST_OF_CANDIDATE_LIMIT,
@@ -9405,6 +9659,7 @@ def fetch_footage(plan):
                 ],
                 "chosen_confidence": best["confidence_key"],
                 "chosen": f"{best['source']}:{best['candidate_id']}",
+                "alternates": alternates,
             }
             print(
                 f"Scene {i}: best-of picked "
@@ -12581,8 +12836,8 @@ def render(plan, sentence_events, total_duration, min_duration=None,
                 total_duration, OUT / "music_bed.wav", run_command=run
             )
             print(
-                f"Music bed ready ({total_duration:.1f}s, original FFmpeg synthesis, "
-                f"{MUSIC_GAIN_DB:.0f} dB under the narration)."
+                f"Music bed ready ({total_duration:.1f}s, original FFmpeg synthesis; "
+                "its mix gain is set relative to the narration level below)."
             )
         except Exception as exc:
             print(f"Music bed synthesis failed; continuing with narration only: {exc}")
@@ -12636,6 +12891,41 @@ def render(plan, sentence_events, total_duration, min_duration=None,
             OUT / "captions.ass", hook_text, CAPTION_STYLE
         )
 
+    # MM33 Bagian D: set the music and SFX mix gains RELATIVE to the
+    # measured narration level — music at 20% of VO, accent SFX (the
+    # stem's peak is its loudest accent event) at 50% below VO. The
+    # sidechain ducker still dips the bed under speech; in voice-free
+    # windows the bed sits at the computed ratio, which is what QC
+    # measures. Unmeasurable levels fall back to the old constants.
+    vo_level_db = measure_audio_level_db(OUT / "voiceover.wav")
+    music_gain_db = MUSIC_GAIN_DB
+    if music_file and vo_level_db is not None:
+        bed_level_db = measure_audio_level_db(music_file)
+        if bed_level_db is not None:
+            music_gain_db = round(
+                vo_level_db + ratio_to_db(MUSIC_VO_RATIO) - bed_level_db, 2
+            )
+    sfx_gain_db = 0.0
+    if sfx_file and vo_level_db is not None:
+        sfx_peak_db = measure_audio_level_db(sfx_file, peak=True)
+        if sfx_peak_db is not None:
+            sfx_gain_db = round(
+                vo_level_db + ratio_to_db(SFX_ACCENT_VO_RATIO) - sfx_peak_db,
+                2,
+            )
+    PIPELINE_STATE["audio_relative"] = {
+        "vo_level_db": vo_level_db,
+        "music_gain_db": music_gain_db,
+        "music_target_ratio": MUSIC_VO_RATIO,
+        "sfx_gain_db": sfx_gain_db,
+        "sfx_target_ratio": SFX_ACCENT_VO_RATIO,
+    }
+    print(
+        f"Relative audio: VO {vo_level_db} dBFS; music gain "
+        f"{music_gain_db:+.2f} dB (target 20% of VO); SFX gain "
+        f"{sfx_gain_db:+.2f} dB (accents at 50% below VO)."
+    )
+
     fonts_dir = Path(__file__).with_name("fonts")
     captions_path = str((OUT / "captions.ass").resolve()).replace(":", r"\:")
     fonts_arg = ""
@@ -12665,7 +12955,7 @@ def render(plan, sentence_events, total_duration, min_duration=None,
         # The narration feeds both the mix and the ducker, so it must be split.
         graph_parts.append("[vo0]asplit=2[vo][vosc]")
         graph_parts.append(
-            f"[{music_index}:a]volume={MUSIC_GAIN_DB}dB[mus]"
+            f"[{music_index}:a]volume={music_gain_db:.2f}dB[mus]"
         )
         graph_parts.append(
             "[mus][vosc]sidechaincompress=threshold=0.032:ratio=8:"
@@ -12682,7 +12972,10 @@ def render(plan, sentence_events, total_duration, min_duration=None,
         sfx_index = len(inputs) // 2
         inputs += ["-i", str(sfx_file)]
         graph_parts.append(
-            f"{mix_label}[{sfx_index}:a]amix=inputs=2:duration=first:normalize=0[mixedsfx]"
+            f"[{sfx_index}:a]volume={sfx_gain_db:.2f}dB[sfxg]"
+        )
+        graph_parts.append(
+            f"{mix_label}[sfxg]amix=inputs=2:duration=first:normalize=0[mixedsfx]"
         )
         mix_label = "[mixedsfx]"
 

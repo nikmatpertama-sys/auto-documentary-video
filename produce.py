@@ -54,6 +54,7 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -62,6 +63,7 @@ import requests
 
 import editor
 import footage_queries
+import graphics as graphics_module
 import main
 import script as script_module
 import qc as qc_module
@@ -1092,6 +1094,50 @@ def append_overlay_events(plan, sentence_events, total_duration):
     }
 
 
+# ---------------------------------------------------------------------------
+# MM33 Bagian B — the designed graphics layer takes over the hook, the
+# fact pops and the sources frame from ASS. The ASS events for those
+# three elements are removed from captions.ass (the captions themselves
+# stay, shrunk to the small line under the headline, as in the RIVET
+# reference), the plates are composited after the render, and any
+# failure falls back to the ASS path with the reason on the record.
+# ---------------------------------------------------------------------------
+
+_GRAPHICS_ASS_STYLES = ("Hook", "FactPop", "Sources")
+GRAPHICS_CAPTION_FONT_SIZE = 40
+
+
+def strip_graphics_replaced_ass_events():
+    """Remove the Hook/FactPop/Sources dialogue lines from captions.ass."""
+    path = main.OUT / "captions.ass"
+    lines = path.read_text(encoding="utf-8").splitlines()
+    kept = [
+        line for line in lines
+        if not (
+            line.startswith("Dialogue:")
+            and any(f",{style}," in line for style in _GRAPHICS_ASS_STYLES)
+        )
+    ]
+    path.write_text("\n".join(kept) + "\n", encoding="utf-8")
+    return len(lines) - len(kept)
+
+
+def shrink_caption_style_for_graphics():
+    """Shrink the ASS Default caption to the reference's subtitle line."""
+    path = main.OUT / "captions.ass"
+    text = path.read_text(encoding="utf-8")
+
+    def _shrunk(match):
+        parts = match.group(0).split(",")
+        if len(parts) > 2:
+            parts[2] = str(GRAPHICS_CAPTION_FONT_SIZE)
+        return ",".join(parts)
+
+    updated = re.sub(r"Style: Default,[^\n]*", _shrunk, text, count=1)
+    path.write_text(updated, encoding="utf-8")
+    return updated != text
+
+
 def _write_vo_reports(script, sentence_events, total_duration, voice_info):
     sentences = script_module.split_script_sentences(script)
     timing = {
@@ -1349,6 +1395,295 @@ def merge_uncovered_groups(plan):
     return merges
 
 
+# --------------------------------------------------------------------------
+# MM33 context veto (Bagian A) + cutaway assignment (Bagian C)
+# --------------------------------------------------------------------------
+
+CUTAWAY_THRESHOLD_SECONDS = 8.0
+
+
+def _candidate_label(candidate):
+    source = candidate.get("source")
+    ident = candidate.get("id")
+    if source and ident:
+        return f"{source}:{ident}"
+    return str(candidate.get("file") or "unknown")
+
+
+def _scene_candidates(scene):
+    """The group's checked-candidate queue: winner first, then the
+    verified best-of alternates in confidence order (MM33 Bagian A)."""
+    winner = {
+        "file": scene.get("media_file"),
+        "source": scene.get("source") or scene.get("selected_footage_source"),
+        "id": None,
+        "confidence": (scene.get("visual_verification") or {}).get("confidence"),
+        "origin": "winner",
+    }
+    alternates = [
+        {**alt, "origin": "alternate"}
+        for alt in (scene.get("footage_best_of") or {}).get("alternates") or []
+    ]
+    return [winner] + alternates
+
+
+def _context_frames_for(path, is_still):
+    if not path:
+        return []
+    if is_still:
+        try:
+            return [Path(path).read_bytes()]
+        except OSError:
+            return []
+    try:
+        return main.extract_vision_frames(path, frame_count=5)
+    except Exception:
+        return []
+
+
+def _promote_alternate(scene, alt):
+    """Make a verified best-of alternate the group's clip, honestly.
+
+    The alternate was relevance-verified in the same fetch pass; its
+    own provenance (source, licence, verdict) replaces the vetoed
+    winner's, and the promotion is recorded on the scene.
+    """
+    scene["media_file"] = alt.get("file")
+    scene["visual_type"] = "footage"
+    scene["selected_footage_source"] = alt.get("source")
+    scene["selected_footage_url"] = alt.get("page_url", "")
+    scene["source"] = alt.get("source")
+    scene["creator"] = alt.get("creator")
+    scene["page_url"] = alt.get("page_url", "")
+    scene["license"] = alt.get("license", "")
+    scene["license_info"] = alt.get("license_info")
+    scene["license_reuse_confirmed"] = bool(alt.get("license_reuse_confirmed"))
+    scene["visual_verification"] = {
+        "status": "approved",
+        "method": f"{alt.get('vision_provider')} Vision",
+        "provider": alt.get("vision_provider"),
+        "confidence": alt.get("confidence"),
+        "reason": (
+            str(alt.get("vision_reason") or "")
+            + " | Promoted from the verified best-of pool after the "
+              "MM33 context veto removed the original winner."
+        ),
+        "query": alt.get("query"),
+        "frames": [],
+        "frame_count": 0,
+    }
+    scene["context_veto_promotion"] = {
+        "promoted": _candidate_label(alt),
+        "confidence": alt.get("confidence"),
+    }
+
+
+def _clear_scene_media(scene):
+    """Strip a vetoed group's media so the fallback ladder takes over."""
+    for key in _MEDIA_BUNDLE_KEYS:
+        scene.pop(key, None)
+    for key in (
+        "selected_footage_source", "selected_footage_url", "source",
+        "creator", "page_url", "license", "footage_best_of",
+    ):
+        scene.pop(key, None)
+
+
+def _new_context_state():
+    return {
+        "veto_log": [],
+        "checks_performed": 0,
+        "unchecked": [],
+        "promotions": [],
+        "cleared": [],
+        "checks_by_group": {},
+        "vetoed_files": {},
+    }
+
+
+def run_context_veto_stage(plan, kinds=("footage",), state=None, check_fn=None):
+    """MM33 Bagian A: the dedicated context check with a full veto.
+
+    For every group of the requested kinds, the winner is checked by
+    ONE dedicated vision call (logo/watermark + clip context +
+    confidence). A dirty verdict vetoes the candidate and the next
+    verified alternate is checked, up to the per-group cap of
+    ``main.CONTEXT_CHECK_CANDIDATE_CAP`` checks; a group whose
+    candidates all fail is cleared so the stills tier / neighbour
+    merge takes over. A checker outage (no provider returns a usable
+    verdict) never vetoes and never clears: the group is flagged
+    unchecked and the run's quality is degraded by the caller.
+    """
+    state = state if state is not None else _new_context_state()
+    check = check_fn or main.check_clip_context
+    cap = main.CONTEXT_CHECK_CANDIDATE_CAP
+    for scene in plan.get("scenes") or []:
+        if scene.get("reused_footage_from_scene") is not None:
+            # The clip is a neighbour's, already checked at its owner.
+            continue
+        is_still = scene.get("visual_type") == "reference_image"
+        if ("reference_image" if is_still else "footage") not in kinds:
+            continue
+        if not scene.get("media_file"):
+            continue
+        numbers = list(scene.get("mm20_sentence_numbers") or [])
+        key = ",".join(str(number) for number in numbers)
+        required = main.required_context_for_text(scene.get("narration") or "")
+        candidates = _scene_candidates(scene)
+        if is_still:
+            candidates = candidates[:1]
+        resolved = False
+        for candidate in candidates:
+            if state["checks_by_group"].get(key, 0) >= cap:
+                break
+            frames = _context_frames_for(candidate.get("file"), is_still)
+            context = check(frames) if frames else None
+            if context is None:
+                state["unchecked"].append({
+                    "sentences": numbers,
+                    "clip": _candidate_label(candidate),
+                    "stage": "still" if is_still else "footage",
+                    "reason": "the dedicated context checker returned "
+                              "no usable verdict on any provider",
+                })
+                resolved = "unchecked"
+                break
+            state["checks_performed"] += 1
+            state["checks_by_group"][key] = (
+                state["checks_by_group"].get(key, 0) + 1
+            )
+            reason = main.context_veto_reason(required, context)
+            if reason is None:
+                if candidate.get("origin") == "alternate":
+                    _promote_alternate(scene, candidate)
+                    state["promotions"].append({
+                        "sentences": numbers,
+                        "promoted": _candidate_label(candidate),
+                        "confidence": candidate.get("confidence"),
+                    })
+                resolved = True
+                break
+            state["vetoed_files"].setdefault(key, []).append(
+                candidate.get("file")
+            )
+            state["veto_log"].append({
+                "sentences": numbers,
+                "clip": _candidate_label(candidate),
+                "file": candidate.get("file"),
+                "stage": "still" if is_still else "footage",
+                "reason": reason,
+                "required_context": required,
+                "clip_context": context.get("scene_context"),
+                "checker_confidence": context.get("confidence"),
+                "checker_provider": context.get("provider"),
+            })
+        if not resolved:
+            _clear_scene_media(scene)
+            state["cleared"].append(numbers)
+    return state
+
+
+def group_vo_seconds(scene, sentence_events):
+    """The group's spoken duration: its sentences' VO windows summed."""
+    numbers = set(scene.get("mm20_sentence_numbers") or [])
+    total = 0.0
+    for number, event in enumerate(sentence_events or [], 1):
+        if number in numbers:
+            try:
+                total += float(event["end"]) - float(event["start"])
+            except (TypeError, ValueError, KeyError):
+                continue
+    return total
+
+
+def assign_cutaways(plan, sentence_events, state=None, check_fn=None):
+    """MM33 Bagian C: a second clip for every group spoken over 8s.
+
+    The cutaway candidate is a verified best-of runner-up that must
+    ALSO pass the dedicated context check (counted against the same
+    per-group cap and veto log as Bagian A). Without a clean runner-up
+    the group keeps one clip — the editor alternates distant ranges of
+    it — and the record flags the group so QC and the report say so.
+    """
+    state = state if state is not None else _new_context_state()
+    check = check_fn or main.check_clip_context
+    cap = main.CONTEXT_CHECK_CANDIDATE_CAP
+    records = []
+    for position, scene in enumerate(plan.get("scenes") or [], 1):
+        seconds = group_vo_seconds(scene, sentence_events)
+        if seconds <= CUTAWAY_THRESHOLD_SECONDS:
+            continue
+        if scene.get("visual_type") == "reference_image":
+            continue
+        if not scene.get("media_file"):
+            continue
+        numbers = list(scene.get("mm20_sentence_numbers") or [])
+        key = ",".join(str(number) for number in numbers)
+        required = main.required_context_for_text(scene.get("narration") or "")
+        vetoed = set(state["vetoed_files"].get(key) or [])
+        chosen = None
+        for alt in (scene.get("footage_best_of") or {}).get("alternates") or []:
+            if alt.get("file") == scene.get("media_file"):
+                continue
+            if alt.get("file") in vetoed:
+                continue
+            if state["checks_by_group"].get(key, 0) >= cap:
+                break
+            frames = _context_frames_for(alt.get("file"), False)
+            context = check(frames) if frames else None
+            if context is None:
+                state["unchecked"].append({
+                    "sentences": numbers,
+                    "clip": _candidate_label(alt),
+                    "stage": "cutaway",
+                    "reason": "the dedicated context checker returned "
+                              "no usable verdict on any provider",
+                })
+                break
+            state["checks_performed"] += 1
+            state["checks_by_group"][key] = (
+                state["checks_by_group"].get(key, 0) + 1
+            )
+            reason = main.context_veto_reason(required, context)
+            if reason is None:
+                chosen = alt
+                break
+            state["vetoed_files"].setdefault(key, []).append(alt.get("file"))
+            vetoed.add(alt.get("file"))
+            state["veto_log"].append({
+                "sentences": numbers,
+                "clip": _candidate_label(alt),
+                "file": alt.get("file"),
+                "stage": "cutaway",
+                "reason": reason,
+                "required_context": required,
+                "clip_context": context.get("scene_context"),
+                "checker_confidence": context.get("confidence"),
+                "checker_provider": context.get("provider"),
+            })
+        if chosen is not None:
+            scene["cutaway_file"] = chosen.get("file")
+            records.append({
+                "scene": position,
+                "sentences": numbers,
+                "vo_seconds": round(seconds, 3),
+                "status": "second_clip",
+                "cutaway": _candidate_label(chosen),
+            })
+        else:
+            records.append({
+                "scene": position,
+                "sentences": numbers,
+                "vo_seconds": round(seconds, 3),
+                "status": "same_clip_range_jump",
+                "note": "no context-clean verified runner-up; the "
+                        "editor alternates distant ranges of the same "
+                        "clip and QC flags this group",
+            })
+    plan["mm33_cutaways"] = records
+    return records
+
+
 def apply_hook_swap(plan):
     """Open the film on its most striking approved footage.
 
@@ -1556,17 +1891,33 @@ def mm20_quality_gates(plan, captions_path):
         f"{caption_lines_over} caption event(s) exceed {CAPTION_MAX_LINES} lines"
         if caption_lines_over else f"every caption event fits {CAPTION_MAX_LINES} lines",
     )
-    has_sources_frame = ",Sources," in captions_text
+    # MM33 Bagian B: when the graphics layer was applied, the pops
+    # and the sources frame live on rendered plates, not in the ASS.
+    graphics_applied = (
+        (plan.get("mm33_graphics") or {}).get("status") == "applied"
+    )
+    has_sources_frame = ",Sources," in captions_text or graphics_applied
     add(
         "mm20_sources_frame_present",
         "pass" if has_sources_frame else "warn",
-        "closing sources plate is in the cut" if has_sources_frame
+        "closing sources plate is in the cut"
+        if ",Sources," in captions_text
+        else "closing credits card rendered in the MM33 graphics layer"
+        if graphics_applied
         else "no sources plate (no sources recorded on the plan)",
     )
     # MM32 FACT POPS: when the plan carries pops, the cut must carry
     # their events (number + label = two events per pop).
     fact_pops = plan.get("fact_pops") or []
-    if fact_pops:
+    if fact_pops and graphics_applied:
+        add(
+            "mm20_fact_pops_present",
+            "pass",
+            f"{len(fact_pops)} fact pop(s) rendered in the MM33 "
+            "graphics layer (animated counters / data card): "
+            + ", ".join(str(pop.get("text")) for pop in fact_pops),
+        )
+    elif fact_pops:
         found = captions_text.count(",FactPop,")
         expected = sum(
             2 if pop.get("label") else 1 for pop in fact_pops
@@ -1628,6 +1979,75 @@ def mm20_quality_gates(plan, captions_path):
         if adjacent_reuse else
         "no clip appears in two neighbouring groups",
     )
+    # MM33 Bagian A: the dedicated context checker's own evidence.
+    # checks_performed == 0 on a real plan means the checker never
+    # fired — a FAIL, because that is exactly how MM32's gate died
+    # silently. Unchecked groups (checker outage) are a warning here;
+    # the runner turns them into a degraded quality status.
+    context_state = plan.get("mm33_context") or {}
+    if context_state:
+        performed = int(context_state.get("checks_performed") or 0)
+        vetoes = len(context_state.get("veto_log") or [])
+        unchecked = context_state.get("unchecked") or []
+        add(
+            "mm33_context_checks_performed",
+            "pass" if performed > 0 else "fail",
+            f"{performed} dedicated context check(s) performed, "
+            f"{vetoes} veto(es) logged"
+            + (
+                f"; {len(unchecked)} group(s) could not be checked "
+                "(checker outage) and are flagged"
+                if unchecked else ""
+            ),
+        )
+    # MM33 Bagian C: no group spoken over 8s may be cut from one
+    # continuous range of a single clip.
+    cutaway_records = plan.get("mm33_cutaways") or []
+    if cutaway_records:
+        problems = []
+        flagged = []
+        shots_by_scene = {}
+        for shot in edit_shots:
+            shots_by_scene.setdefault(shot.get("scene"), []).append(shot)
+        for record in cutaway_records:
+            scene_shots = shots_by_scene.get(record.get("scene")) or []
+            sources = {shot.get("source") for shot in scene_shots}
+            if record.get("status") == "second_clip":
+                if edit_shots and len(sources) < 2:
+                    problems.append(
+                        f"scene {record.get('scene')} planned a "
+                        "cutaway but the edit used a single source"
+                    )
+            else:
+                flagged.append(record.get("scene"))
+                ranges = sorted(
+                    (
+                        float(shot.get("in_point") or 0),
+                        float(shot.get("source_end") or 0),
+                    )
+                    for shot in scene_shots
+                )
+                if len(ranges) > 1 and all(
+                    nxt[0] <= prev[1] + 0.05
+                    for prev, nxt in zip(ranges, ranges[1:])
+                ):
+                    problems.append(
+                        f"scene {record.get('scene')} is spoken over "
+                        "8s and cut from one continuous range of a "
+                        "single clip"
+                    )
+        add(
+            "mm33_cutaway_groups",
+            "fail" if problems else "pass",
+            "; ".join(problems)
+            if problems else
+            f"{len(cutaway_records)} group(s) over 8s intercut or "
+            "range-jumped"
+            + (
+                f"; scene(s) {flagged} flagged same-clip range jump"
+                if flagged else ""
+            ),
+        )
     summary = {
         "sentences": total_sentences,
         "moving_footage_sentences": moving,
@@ -1644,6 +2064,17 @@ def mm20_quality_gates(plan, captions_path):
         },
         "move_variety": move_variety,
         "adjacent_move_repeats": adjacent_repeats,
+        # MM33: context veto + cutaway evidence, as facts.
+        "context_checks_performed": int(
+            context_state.get("checks_performed") or 0
+        ),
+        "context_vetoes": len(context_state.get("veto_log") or []),
+        "context_unchecked_groups": len(context_state.get("unchecked") or []),
+        "cutaway_groups": len(cutaway_records),
+        "cutaway_second_clip": sum(
+            1 for record in cutaway_records
+            if record.get("status") == "second_clip"
+        ),
     }
     return {"checks": checks, "summary": summary}
 
@@ -1691,7 +2122,17 @@ def run_produce_phase(script, out_dir, package=None, user_audio=None,
 
         main.start_pipeline_stage("mm20_footage_per_sentence")
         main.fetch_footage(plan)
+        # MM33 Bagian A: the dedicated context veto runs on the fetched
+        # winners (and their best-of alternates) BEFORE the stills
+        # tier, so a group cleared by the veto can still win a still;
+        # the stills it attaches are then context-checked themselves,
+        # and a vetoed still falls to the neighbour merge below.
+        context_state = run_context_veto_stage(plan, kinds=("footage",))
         stills = attach_stills_for_uncovered(plan)
+        run_context_veto_stage(
+            plan, kinds=("reference_image",), state=context_state
+        )
+        plan["mm33_context"] = context_state
         merges = merge_uncovered_groups(plan)
         if any(scene.get("code_visual") for scene in plan["scenes"]):
             raise RuntimeError(
@@ -1700,6 +2141,11 @@ def run_produce_phase(script, out_dir, package=None, user_audio=None,
             )
         main.ensure_every_scene_has_a_visual_source(plan)
         hook_swap = apply_hook_swap(plan)
+        # MM33 Bagian C: groups spoken over 8s get a context-checked
+        # second clip (or an honestly flagged same-clip range jump).
+        cutaways = assign_cutaways(
+            plan, sentence_events, state=context_state
+        )
         Path("plan.json").write_text(
             json.dumps(plan, indent=2, ensure_ascii=False), encoding="utf-8"
         )
@@ -1713,7 +2159,61 @@ def run_produce_phase(script, out_dir, package=None, user_audio=None,
             script_module.split_script_sentences(plan["script"]),
             sentence_events,
         )
-        overlays = append_overlay_events(plan, sentence_events, total_duration)
+        # MM33 Bagian B: build the designed graphics layer (plates for
+        # the header, the hook headline, the fact-pop counters and the
+        # data card) BEFORE the render burns its ASS content. If the
+        # plates build, the graphics layer owns those three elements
+        # and their ASS events are stripped; any failure leaves the
+        # ASS path untouched and says so in the report.
+        graphics_state = {
+            "status": "disabled", "engine": "pil-plates", "elements": {},
+        }
+        graphics_spec = None
+        graphics_plates = []
+        if graphics_module.graphics_enabled():
+            try:
+                graphics_spec = graphics_module.build_graphics_spec(
+                    plan, sentence_events, spans
+                )
+                graphics_plates, graphics_counts = (
+                    graphics_module.render_all_plates(
+                        plan, graphics_spec, Path("graphics")
+                    )
+                )
+                graphics_state = {
+                    "status": "planned", "engine": "pil-plates",
+                    "elements": graphics_counts,
+                }
+            except Exception as exc:  # noqa: BLE001 - visible fallback
+                graphics_spec = None
+                graphics_plates = []
+                graphics_state = {
+                    "status": "fallback_ass", "engine": "pil-plates",
+                    "elements": {}, "error": str(exc)[:300],
+                }
+                print(
+                    "MM33 graphics layer could not be built "
+                    f"({exc}); the ASS overlays stay."
+                )
+        plan["mm33_graphics"] = graphics_state
+        if graphics_spec is not None:
+            removed = strip_graphics_replaced_ass_events()
+            shrink_caption_style_for_graphics()
+            print(
+                "MM33 graphics layer planned: "
+                f"{graphics_state['elements']} (removed {removed} ASS "
+                "overlay events; captions shrunk to the subtitle line)."
+            )
+            overlays = {
+                "fact_pops": len(plan.get("fact_pops") or []),
+                "fact_pop_events": 0,
+                "sources_frame": False,
+                "graphics": True,
+            }
+        else:
+            overlays = append_overlay_events(
+                plan, sentence_events, total_duration
+            )
 
         track_path, track_provenance = music_for_mood(plan.get("mood"))
         if track_path:
@@ -1731,6 +2231,36 @@ def run_produce_phase(script, out_dir, package=None, user_audio=None,
             main.finish_pipeline_stage()
         finally:
             os.environ.pop("MM20_MUSIC_FILE", None)
+
+        if graphics_spec is not None:
+            # The credits backdrop needs a frame of the finished film,
+            # so the end card is rendered and the whole layer is
+            # composited only now. A failure here keeps the rendered
+            # film and flags the layer — never a silent downgrade.
+            try:
+                credit_plates = graphics_module.render_credits_plates(
+                    plan, graphics_spec, Path("graphics"), "documentary.mp4"
+                )
+                graphics_module.composite_over_video(
+                    "documentary.mp4", graphics_spec,
+                    graphics_plates + credit_plates,
+                    "documentary_graphics.mp4",
+                )
+                shutil.copyfile(
+                    "documentary.mp4", "documentary_pre_graphics.mp4"
+                )
+                shutil.move("documentary_graphics.mp4", "documentary.mp4")
+                graphics_state["status"] = "applied"
+                graphics_state["elements"]["credits"] = 1
+                print("MM33 graphics layer composited over the film.")
+            except Exception as exc:  # noqa: BLE001 - flagged, not silent
+                graphics_state["status"] = "composite_failed"
+                graphics_state["error"] = str(exc)[:300]
+                print(
+                    "MM33 graphics compositing failed "
+                    f"({exc}); the film ships without the layer."
+                )
+            plan["mm33_graphics"] = graphics_state
 
         # MM31: the timeline and the reports carry the SFX events the
         # render ACTUALLY mixed (build_sfx_track writes them out), not a
@@ -1765,7 +2295,9 @@ def run_produce_phase(script, out_dir, package=None, user_audio=None,
             fps=main.FPS, width=main.W, height=main.H,
             captions_path=main.OUT / "captions.ass",
             music={"path": main.OUT / "music_bed.wav",
-                   "gain_db": main.MUSIC_GAIN_DB}
+                   "gain_db": (
+                       main.PIPELINE_STATE.get("audio_relative") or {}
+                   ).get("music_gain_db", main.MUSIC_GAIN_DB)}
             if (main.OUT / "music_bed.wav").is_file() else None,
             sfx={"path": main.OUT / "sfx_track.wav",
                  "events": sfx_events},
@@ -1804,6 +2336,13 @@ def run_produce_phase(script, out_dir, package=None, user_audio=None,
             and qc_report["quality_status"] == "pass"
         ):
             qc_report["quality_status"] = "degraded"
+        # MM33 Bagian A.6: groups the context checker could not judge
+        # (every provider silent) degrade the film — the failure must
+        # never pass silently the way the MM32 gate did.
+        if context_state.get("unchecked") and (
+            qc_report["quality_status"] == "pass"
+        ):
+            qc_report["quality_status"] = "degraded"
         qc_module.write_qc_report(qc_report)
 
         music_provenance = (
@@ -1827,6 +2366,16 @@ def run_produce_phase(script, out_dir, package=None, user_audio=None,
             "voice": voice_info,
             "music_track": str(track_path) if track_path else None,
             "music_provenance": track_provenance,
+            # MM33 Bagian D: the relative gains the render actually
+            # applied, plus QC's measured ratios ride in the QC report.
+            "audio_relative": main.PIPELINE_STATE.get("audio_relative"),
+            "audio_measured": {
+                key: (qc_report.get("audio") or {}).get(key)
+                for key in (
+                    "vo_level_db", "music_bed_level_db", "music_ratio_db",
+                    "sfx_accent_level_db", "sfx_ratio_db",
+                )
+            },
             "sfx_events": len(sfx_events),
             "sfx_event_kinds": sorted(
                 {str(event.get("kind")) for event in sfx_events
@@ -1839,6 +2388,19 @@ def run_produce_phase(script, out_dir, package=None, user_audio=None,
             "stills": stills,
             "merged_groups": merges,
             "hook_swap": hook_swap,
+            # MM33 Bagian A.6: the veto log and the REAL count of
+            # context checks are mandatory report content — a produce
+            # run whose count is 0 has a dead checker, and that is a
+            # finding, not a detail.
+            "context_veto": {
+                "checks_performed": context_state.get("checks_performed", 0),
+                "veto_log": context_state.get("veto_log") or [],
+                "unchecked": context_state.get("unchecked") or [],
+                "promotions": context_state.get("promotions") or [],
+                "cleared_groups": context_state.get("cleared") or [],
+            },
+            "cutaways": cutaways,
+            "graphics": graphics_state,
             "hook": {
                 "style": "kinetic" if voice_info.get("hook_events")
                 else "static",

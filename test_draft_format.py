@@ -24,7 +24,7 @@ The Mountain That Breathes Fire
 DOCUMENTARY SCRIPT:
 What if a mountain could tear itself open in a single night?
 
-**Lava is molten rock that reaches the surface during an eruption.** **<u>Some eruptions release more energy in a day than every power plant on Earth combined.</u>**
+[**UMUM**: Lava is molten rock that reaches the surface during an eruption.] [**WAH**: Some eruptions release more energy in a day than every power plant on Earth combined.]
 
 Villagers living in the volcano's shadow watch the summit every morning. Their harvest depends on the ash that also threatens them.
 
@@ -50,9 +50,9 @@ SOURCES & REFERENCES:
 """
 
 ONE_LINE_ANSWER = ANSWER.replace(
-    "in a single night?\n\n**Lava", "in a single night?\n**Lava"
+    "in a single night?\n\n[**UMUM**: Lava", "in a single night?\n**Lava"
 ).replace(
-    "combined.</u>**\n\nVillagers", "combined.</u>**\nVillagers"
+    "combined.]\n\nVillagers", "combined.</u>**\nVillagers"
 ).replace(
     "threatens them.\n\nWhat would you", "threatens them.\nWhat would you"
 )
@@ -131,7 +131,7 @@ class ChatRenderTests(unittest.TestCase):
         text = phase_a.render_chat_draft(package)
         # Unnumbered paragraphs, markup intact, script before the lists.
         self.assertNotIn("**1.**", text)
-        self.assertIn("**Lava is molten rock", text)
+        self.assertIn("[**UMUM**: Lava is molten rock", text)
         script_at = text.index("What if a mountain")
         visuals_at = text.index("**Visual per paragraf:**")
         sources_at = text.index("**Sumber per paragraf:**")

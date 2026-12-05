@@ -199,27 +199,47 @@ GOOD_ANSWER = """DOCUMENTARY TITLE:
 Zombie Ants
 
 DOCUMENTARY SCRIPT:
-What if a fungus could steer an ant like a puppet?
+What if a fungus could steer an ant like a puppet? [**WAH**: The fungus orders the ant to climb, bite down, and die on cue.]
 
-**Cordyceps spores infect an ant and grow inside its body.** **<u>The fungus forces the ant to climb a plant stem before it dies.</u>**
+Cordyceps spores drift on the wind until they land on a single ant. The spores slip inside and begin growing through its body.
 
-What would you like to discover next? Let us know in the comments!
+[**UMUM**: Inside the ant, the fungus spreads as a network of threads called mycelium.] It feeds on the body but leaves the muscles working.
+
+After about three weeks, the fungus reaches the ant's brain. It floods the body with chemicals that rewrite behaviour.
+
+The ant leaves its colony and climbs a plant stem. It locks its jaws onto a leaf vein at noon.
+
+But the strangest part is not the killing itself. It is what the fungus does with the body next.
+
+The dead ant becomes a launch pad. [**WAH**: A stalk erupts from its head and rains spores for weeks onto the forest floor below.]
+
+So one dead ant can doom an entire colony below it. What would you like to discover next? Let us know in the comments!
 
 WORD COUNT:
-41
+175
 
 MOOD:
 mysterious
+
+VISUAL PLAN:
+1. Ant walking on a forest floor
+2. Diagram of spores inside an ant body
+3. Fungus threads growing inside an insect body
+4. Ant climbing a plant stem
+5. Ant biting into a leaf vein
+6. Dead ant hanging from a leaf
+7. Fungus stalk erupting from an ant head
+8. Ant colony on the forest floor, berbagi klip dengan paragraf sebelumnya
 
 SOURCES & REFERENCES:
 1. Wikipedia — Cordyceps (https://en.wikipedia.org/wiki/Cordyceps)
 2. Wikipedia — Cordyceps (https://en.wikipedia.org/wiki/Cordyceps)
 3. Wikipedia — Cordyceps (https://en.wikipedia.org/wiki/Cordyceps)
-
-VISUAL PLAN:
-1. Ant walking on a forest floor
-2. Diagram of spores inside an ant body
-3. Ant on a leaf, berbagi klip dengan paragraf sebelumnya
+4. Wikipedia — Cordyceps (https://en.wikipedia.org/wiki/Cordyceps)
+5. Wikipedia — Cordyceps (https://en.wikipedia.org/wiki/Cordyceps)
+6. Wikipedia — Cordyceps (https://en.wikipedia.org/wiki/Cordyceps)
+7. Wikipedia — Cordyceps (https://en.wikipedia.org/wiki/Cordyceps)
+8. Wikipedia — Cordyceps (https://en.wikipedia.org/wiki/Cordyceps)
 """
 
 NO_CLAIMS = {"claims": [], "non_factual": [], "provider": "mock", "error": None}
@@ -345,7 +365,9 @@ class AttemptBudgetTests(unittest.TestCase):
 class SearchVisualFallbackTests(unittest.TestCase):
     def test_diagram_intent_falls_back_to_narration_words(self):
         package = phase_a.parse_script_package(GOOD_ANSWER)
-        record = package["sentences"][1]
+        record = next(
+            r for r in package["sentences"] if "Diagram" in r["visual"]
+        )
         self.assertIn("Diagram", record["visual"])
         # The pure normaliser still returns "" for a diagram (MM26
         # contract); the package-level query must not be empty.

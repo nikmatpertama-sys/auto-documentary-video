@@ -166,6 +166,109 @@ def vo_free_windows(timeline, duration, min_window=0.4):
     return windows
 
 
+# MM33 Bagian D: audio levels are RELATIVE targets, measured on the
+# final mix — the music bed must sit at 20% of the voice-over level
+# and the accent SFX at 50% below it (the user's numbers). In dB:
+# 20% = -13.98 dB, 50% = -6.02 dB. A miss is a warning (the film is
+# degraded), never a silent pass, and the detail line carries the
+# measured numbers.
+MUSIC_VO_RATIO_TARGET_DB = -13.98
+SFX_VO_RATIO_TARGET_DB = -6.02
+AUDIO_RATIO_TOLERANCE_DB = 3.0
+
+
+def _window_levels(path, windows, peak=False, limit=6):
+    """Energy-averaged mean (or max peak) level over time windows."""
+    energy = 0.0
+    weight = 0.0
+    measured = 0
+    best_peak = None
+    for start, end in windows[:limit]:
+        result = subprocess.run(
+            ["ffmpeg", "-hide_banner", "-nostats",
+             "-ss", f"{start:.3f}", "-t", f"{end - start:.3f}",
+             "-i", str(path), "-vn", "-af", "volumedetect",
+             "-f", "null", "-"],
+            capture_output=True,
+            text=True,
+        )
+        text = (result.stderr or "") + (result.stdout or "")
+        if peak:
+            found = re.search(r"max_volume:\s*(-?\d+(?:\.\d+)?) dB", text)
+            if found:
+                value = float(found.group(1))
+                best_peak = value if best_peak is None else max(best_peak, value)
+                measured += 1
+            continue
+        found = re.search(r"mean_volume:\s*(-?\d+(?:\.\d+)?) dB", text)
+        if not found:
+            continue
+        level = float(found.group(1))
+        span = end - start
+        energy += (10.0 ** (level / 10.0)) * span
+        weight += span
+        measured += 1
+    if peak:
+        return best_peak, measured
+    if not measured or weight <= 0:
+        return None, 0
+    return round(10.0 * math.log10(energy / weight), 2), measured
+
+
+def probe_vo_level(path, timeline=None, duration=None):
+    """Mean level of the final mix inside VO-ACTIVE windows (MM33).
+
+    The complement of the music bed's voice-free windows: this is the
+    reference level every relative audio target is measured against.
+    """
+    free = vo_free_windows(timeline, duration)
+    total = float(duration or 0)
+    active = []
+    cursor = 0.0
+    for start, end in free:
+        if start - cursor >= 0.8:
+            active.append((cursor, start))
+        cursor = max(cursor, end)
+    if total and total - cursor >= 0.8:
+        active.append((cursor, total))
+    if not active and total:
+        active = [(0.0, total)]
+    level, measured = _window_levels(path, active)
+    return {"vo_level_db": level, "vo_windows": measured}
+
+
+# Accent kinds carry the punctuation of the film; whooshes are
+# transitions and deliberately sit below them (MM33 Bagian D).
+SFX_ACCENT_KINDS = ("riser", "impact", "fact_hit", "sting", "chapter_hit")
+
+
+def probe_sfx_accent_level(path, timeline=None):
+    """Loudest accent-SFX peak in the final mix, at the known times.
+
+    The timeline records every mixed SFX event with its timestamp, so
+    QC measures the mix in a short window around each accent event
+    instead of guessing where the effects are.
+    """
+    items = (
+        ((timeline or {}).get("tracks") or {}).get("sound_effects") or {}
+    ).get("items") or []
+    windows = []
+    for item in items:
+        if not isinstance(item, dict):
+            continue
+        if str(item.get("kind") or "") not in SFX_ACCENT_KINDS:
+            continue
+        try:
+            at = float(item.get("at") or 0)
+        except (TypeError, ValueError):
+            continue
+        windows.append((max(0.0, at - 0.05), at + 0.5))
+    if not windows:
+        return {"sfx_accent_level_db": None, "sfx_accent_windows": 0}
+    level, measured = _window_levels(path, windows, peak=True, limit=12)
+    return {"sfx_accent_level_db": level, "sfx_accent_windows": measured}
+
+
 def probe_music_bed_level(path, timeline=None, duration=None):
     """Mean level of the final mix inside voice-free windows (MM31).
 
@@ -544,6 +647,22 @@ def run_qc(
     loudness.update(
         probe_music_bed_level(final_path, timeline, media["duration"])
     )
+    # MM33 Bagian D: the relative levels, measured on this final mix.
+    loudness.update(probe_vo_level(final_path, timeline, media["duration"]))
+    loudness.update(probe_sfx_accent_level(final_path, timeline))
+    vo_level = loudness.get("vo_level_db")
+    music_level = loudness.get("music_bed_level_db")
+    sfx_level = loudness.get("sfx_accent_level_db")
+    loudness["music_ratio_db"] = (
+        round(music_level - vo_level, 2)
+        if music_level is not None and vo_level is not None else None
+    )
+    loudness["sfx_ratio_db"] = (
+        round(sfx_level - vo_level, 2)
+        if sfx_level is not None and vo_level is not None else None
+    )
+    loudness["music_ratio_target_db"] = MUSIC_VO_RATIO_TARGET_DB
+    loudness["sfx_ratio_target_db"] = SFX_VO_RATIO_TARGET_DB
     blacks = detect_black_frames(final_path)
     decode_errors = detect_decode_errors(final_path)
     silence_windows = detect_silence_windows(final_path)
@@ -623,6 +742,33 @@ def run_qc(
             "audio_not_clipping",
             loudness["peak_db"] is not None and loudness["peak_db"] <= MAX_AUDIO_PEAK_DB,
             f"peak {loudness['peak_db']} dBFS",
+            critical=False,
+        )
+    # MM33 Bagian D: relative audio targets on the final mix. A miss
+    # is a warning — the film is degraded, with the measured numbers
+    # on the record — never a silent pass (the MM32 bed measured
+    # -29.75 dB in voice-free windows while the report said "music:
+    # bundled track").
+    if loudness.get("music_ratio_db") is not None:
+        ratio = loudness["music_ratio_db"]
+        percent = 100.0 * (10.0 ** (ratio / 20.0))
+        add(
+            "music_bed_relative_level",
+            abs(ratio - MUSIC_VO_RATIO_TARGET_DB) <= AUDIO_RATIO_TOLERANCE_DB,
+            f"music bed is {percent:.0f}% of the VO level "
+            f"({ratio:+.2f} dB; target 20%, "
+            f"{MUSIC_VO_RATIO_TARGET_DB:+.2f} dB)",
+            critical=False,
+        )
+    if loudness.get("sfx_ratio_db") is not None:
+        ratio = loudness["sfx_ratio_db"]
+        percent = 100.0 * (10.0 ** (ratio / 20.0))
+        add(
+            "sfx_accent_relative_level",
+            abs(ratio - SFX_VO_RATIO_TARGET_DB) <= AUDIO_RATIO_TOLERANCE_DB,
+            f"accent SFX peak is {percent:.0f}% of the VO level "
+            f"({ratio:+.2f} dB; target 50% below VO, "
+            f"{SFX_VO_RATIO_TARGET_DB:+.2f} dB)",
             critical=False,
         )
     # MM7: the scene count follows the story; it is only sanity-checked, never
